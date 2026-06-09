@@ -1,0 +1,87 @@
+============================================================
+quantize.py  INT8 PTQ + accuracy measurement
+============================================================
+
+[1/5] Loading mnist_model.pth ...
+  OK
+
+[2/5] Loading MNIST test set ...
+  10000 images loaded
+
+[3/5] Measuring FP32 accuracy ...
+  FP32 accuracy = 99.1700%
+
+[4/5] Computing INT8 quantization parameters ...
+  conv1: weight_scale=0.00600700  bias_scale=0.00004730
+  conv2: weight_scale=0.00483272  bias_scale=0.00003805
+  fc1: weight_scale=0.00402665  bias_scale=0.00003171
+  fc2: weight_scale=0.00397128  bias_scale=0.00003127
+
+  Exporting weights and biases ...
+  conv1: w_entries=72 b_entries=8 w_scale=0.00600700 bias_scale=0.00004730
+    bias_q = [ 2538  5426   845  8441 -2271  -399  8239  -647]
+  conv2: w_entries=1152 b_entries=16 w_scale=0.00483272 bias_scale=0.00003805
+    bias_q = [-2215 -1323  3441  1409  3240 -2395  1008  1403  2562 -3525 -3096 -3233
+ -2456  3915 -1492  1236]
+  fc1: w_entries=51200 b_entries=128 w_scale=0.00402665 bias_scale=0.00003171
+    bias_q = [ -862    46   548  2330 -1674  2060  -361  2611  -908 -1067 -2205   964
+  1157  1643  1185   528  -944  2067  -819 -2097   236  2429  -150  3133
+  -430  -266 -2699  2473  -625  -681 -1322   738 -1167   417  1859 -2057
+  1181 -1928  -940   -16  1451  -773  -351  -882 -1862  1384  -201 -1499
+  -447  1461   790 -1249     4    93  2570   992 -1331  -965  -309  3254
+   -41    55   398  2058   215  -920    72   218   111   841   611   112
+  -327  -578 -1317   906  1107  3271   111  -677   619  -292 -1589  -922
+    16   662   501  2820 -1213 -1623   351   -59  1501 -1038  1388  -573
+   901   615   451   621  2320  -768 -2023  1699  1477    14   112  3179
+  2152   682 -1889 -1491 -2047  -418  -555 -1401 -2095  -602 -1960  -676
+  -529 -1748   539   546 -1128  -217    59   542]
+  fc2: w_entries=1280 b_entries=10 w_scale=0.00397128 bias_scale=0.00003127
+    bias_q = [-1618  1663   462   910  -286  1897 -2697 -1237    52   723]
+
+[5/5] Measuring INT8 accuracy ...
+  INT8 progress: 10000/10000  acc=57.00%
+
+  INT8 accuracy = 57.0000%
+
+============================================================
+MNIST CNN ASIC  MEASURED ACCURACY REPORT
+Generated : 2026-05-27 20:39:35
+============================================================
+
+RESULTS
+  FP32 accuracy  : 99.1700%
+  INT8 accuracy  : 57.0000%
+  Accuracy delta : -42.1700%
+  Test images    : 10,000
+  Calibration    : 60,000 (full training set)
+
+QUANTIZATION PARAMETERS
+  conv1  weight_scale=0.00600700  bias_scale=0.00004730  zero_point=0
+  conv2  weight_scale=0.00483272  bias_scale=0.00003805  zero_point=0
+  fc1    weight_scale=0.00402665  bias_scale=0.00003171  zero_point=0
+  fc2    weight_scale=0.00397128  bias_scale=0.00003127  zero_point=0
+
+METHODOLOGY
+  Method      : Post-Training Quantization PTQ
+  Scheme      : Per-layer symmetric min-max
+  Weights     : INT8  signed  [-128, 127]
+  Activations : INT8  post-ReLU clip  [0, 127]
+  Accumulator : INT32  matches RTL mac_unit.v
+  Bias scale  : weight_scale / 127  (= weight_scale x input_scale)
+  ReLU        : clamp to [0, 127]
+  Sim method  : Numpy int64 arithmetic  exact RTL match
+
+INTERVIEW ANSWER
+  FP32: 99.17%   INT8: 57.00%   drop: 42.17%
+  Per-layer PTQ symmetric min-max.
+  bias_q = round(b_fp32 / (weight_scale / 127))
+  INT32 accumulators match mac_unit.v exactly.
+
+============================================================
+
+Files written:
+  ../accuracy_report.txt
+  ../docs/accuracy_report.txt
+  ../accuracy_report.json
+  ../weights/hex/  (all layers, both _bias.hex and _biases.hex)
+  ../weights/scale_factors.txt

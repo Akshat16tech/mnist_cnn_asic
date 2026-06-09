@@ -1,0 +1,12 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1780861047" />
+    <testcase name="test_pipeline_latency" classname="test_mac" file="/home/ak_4682/mnist_cnn_asic/tb/test_mac/test_mac.py" lineno="66" time="0.002359628677368164" sim_time_ns="150.0" ratio_time="63569.32403758715" />
+    <testcase name="test_single_mac" classname="test_mac" file="/home/ak_4682/mnist_cnn_asic/tb/test_mac/test_mac.py" lineno="94" time="0.0018351078033447266" sim_time_ns="109.99999999999997" ratio_time="59941.98259061971" />
+    <testcase name="test_accumulation" classname="test_mac" file="/home/ak_4682/mnist_cnn_asic/tb/test_mac/test_mac.py" lineno="105" time="0.002062082290649414" sim_time_ns="190.0" ratio_time="92139.87281766678" />
+    <testcase name="test_clear_no_stale" classname="test_mac" file="/home/ak_4682/mnist_cnn_asic/tb/test_mac/test_mac.py" lineno="145" time="0.002899169921875" sim_time_ns="280.00000000000006" ratio_time="96579.36842105266" />
+    <testcase name="test_negative_weight" classname="test_mac" file="/home/ak_4682/mnist_cnn_asic/tb/test_mac/test_mac.py" lineno="189" time="0.0014955997467041016" sim_time_ns="110.0" ratio_time="73549.08974972102" />
+    <testcase name="test_neg_x_neg" classname="test_mac" file="/home/ak_4682/mnist_cnn_asic/tb/test_mac/test_mac.py" lineno="200" time="0.0014543533325195312" sim_time_ns="110.0" ratio_time="75634.99016393443" />
+    <testcase name="test_random_stress" classname="test_mac" file="/home/ak_4682/mnist_cnn_asic/tb/test_mac/test_mac.py" lineno="211" time="0.0328364372253418" sim_time_ns="3050.0" ratio_time="92884.62018790933" />
+  </testsuite>
+</testsuites>

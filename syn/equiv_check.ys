@@ -1,0 +1,40 @@
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/sky130_stubs.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/mac_unit.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/mac_array.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/conv_engine.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/fc_layer.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/feature_buffer.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/image_buffer.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/bias_rom.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/max_pool.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/axi_lite_slave.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/fsm_controller.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/weight_rom.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/mnist_cnn_top.v
+hierarchy -top mnist_cnn_top
+prep -top mnist_cnn_top -flatten
+memory_map
+opt -full
+techmap
+opt
+rename -top gold
+design -stash gold
+
+read_verilog ~/mnist_cnn_asic/syn/netlist_balanced.v
+hierarchy -top mnist_cnn_top
+prep -top mnist_cnn_top -flatten
+memory_map
+opt -full
+techmap
+opt
+rename -top gate
+design -stash gate
+
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+equiv_make gold gate equiv
+prep -flatten -top equiv
+opt
+equiv_simple
+equiv_induct
+equiv_status -assert

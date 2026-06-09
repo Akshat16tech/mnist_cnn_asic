@@ -1,0 +1,242 @@
+# test_top.py — Cocotb full system test for mnist_cnn_top
+# SIM=verilator. Reports pass/fail per image. All 10 images must pass.
+import cocotb
+from cocotb.clock import Clock
+from cocotb.triggers import RisingEdge, ClockCycles
+import os
+import json
+
+CLK_PERIOD = 10
+TIMEOUT_CYCLES = 50000
+
+async def reset_dut(dut):
+    dut.rst.value       = 1
+    dut.s_awvalid.value = 0
+    dut.s_wvalid.value  = 0
+    dut.s_bready.value  = 0
+    dut.s_arvalid.value = 0
+    dut.s_rready.value  = 0
+    dut.s_awaddr.value  = 0
+    dut.s_wdata.value   = 0
+    dut.s_araddr.value  = 0
+    await ClockCycles(dut.clk, 5)
+    dut.rst.value = 0
+    await ClockCycles(dut.clk, 2)
+
+async def axi_write(dut, addr, data):
+    dut.s_awaddr.value  = addr
+    dut.s_awvalid.value = 1
+    dut.s_wdata.value   = data
+    dut.s_wvalid.value  = 1
+    dut.s_bready.value  = 1
+    for _ in range(20):
+        await RisingEdge(dut.clk)
+        if dut.s_awready.value == 1 and dut.s_wready.value == 1:
+            break
+    await RisingEdge(dut.clk)
+    dut.s_awvalid.value = 0
+    dut.s_wvalid.value  = 0
+    for _ in range(20):
+        await RisingEdge(dut.clk)
+        if dut.s_bvalid.value == 1:
+            break
+    await RisingEdge(dut.clk)
+    dut.s_bready.value = 0
+
+async def axi_read(dut, addr):
+    dut.s_araddr.value  = addr
+    dut.s_arvalid.value = 1
+    dut.s_rready.value  = 1
+    for _ in range(20):
+        await RisingEdge(dut.clk)
+        if dut.s_arready.value == 1:
+            break
+    await RisingEdge(dut.clk)
+    dut.s_arvalid.value = 0
+    for _ in range(20):
+        await RisingEdge(dut.clk)
+        if dut.s_rvalid.value == 1:
+            break
+    data = int(dut.s_rdata.value)
+    await RisingEdge(dut.clk)
+    dut.s_rready.value = 0
+    return data
+
+async def load_image(dut, pixels):
+    for i, px in enumerate(pixels):
+        await axi_write(dut, 0x4, i)
+        await axi_write(dut, 0x8, int(px) & 0xFF)
+
+async def run_inference(dut):
+    await axi_write(dut, 0x0, 1)
+    for cyc in range(TIMEOUT_CYCLES):
+        await RisingEdge(dut.clk)
+        status = await axi_read(dut, 0x4)
+        if status & 0x1:
+            return cyc, True
+    return TIMEOUT_CYCLES, False
+
+def load_test_images():
+    base = os.path.dirname(os.path.abspath(__file__))
+    golden_path = os.path.join(base, '..', 'tb', 'golden_outputs.txt')
+    images = []
+    if os.path.exists(golden_path):
+        with open(golden_path) as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith('#'):
+                    continue
+                parts = line.split()
+                if len(parts) >= 2:
+                    label = int(parts[0])
+                    pixels = [int(p) for p in parts[1:785]]
+                    images.append((label, pixels))
+                if len(images) >= 10:
+                    break
+    if not images:
+        cocotb.log.warning("golden_outputs.txt not found — using zero image fallback")
+        for _ in range(10):
+            images.append((0, [0]*784))
+    return images
+
+@cocotb.test()
+async def test_full_inference(dut):
+    cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, units='ns').start())
+    await reset_dut(dut)
+
+    images = load_test_images()
+    passed = 0
+    failed = 0
+    results = []
+
+    for idx, (label, pixels) in enumerate(images):
+        await reset_dut(dut)
+        await load_image(dut, pixels)
+        cyc, done = await run_inference(dut)
+
+        if not done:
+            cocotb.log.error(f"Image {idx}: TIMEOUT after {cyc} cycles")
+            failed += 1
+            results.append({'image': idx, 'label': label, 'predicted': -1,
+                           'pass': False, 'cycles': cyc})
+            continue
+
+        result_reg = await axi_read(dut, 0x8)
+        predicted = result_reg & 0xF
+        ok = (predicted == label)
+        status = "PASS" if ok else "FAIL"
+        cocotb.log.info(f"Image {idx}: label={label} predicted={predicted} cycles={cyc} {status}")
+
+        if ok:
+            passed += 1
+        else:
+            failed += 1
+
+        results.append({'image': idx, 'label': label, 'predicted': predicted,
+                       'pass': ok, 'cycles': cyc})
+
+    base = os.path.dirname(os.path.abspath(__file__))
+    out_path = os.path.join(base, '..', 'sim', 'top_results.json')
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, 'w') as f:
+        json.dump({'passed': passed, 'failed': failed,
+                  'pass_rate': f"{passed}/10", 'results': results}, f, indent=2)
+
+    cocotb.log.info(f"SUMMARY: {passed}/10 images passed")
+    assert passed == 10, f"FAIL: only {passed}/10 images passed"
+
+@cocotb.test()
+async def test_mid_inference_reset(dut):
+    """Negative: reset mid-inference — FSM must return to IDLE"""
+    cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, units='ns').start())
+    await reset_dut(dut)
+    await load_image(dut, [128]*784)
+    await axi_write(dut, 0x0, 1)
+    await ClockCycles(dut.clk, 100)
+    await reset_dut(dut)
+    status = await axi_read(dut, 0x4)
+    assert (status & 0x2) == 0, f"FAIL mid-reset: busy still set status=0x{status:08x}"
+    cocotb.log.info("PASS test_mid_inference_reset: FSM returned to IDLE")
+
+@cocotb.test()
+async def test_double_start(dut):
+    """Negative: double start pulse — must not corrupt FSM"""
+    cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, units='ns').start())
+    await reset_dut(dut)
+    await load_image(dut, [64]*784)
+    await axi_write(dut, 0x0, 1)
+    await ClockCycles(dut.clk, 5)
+    await axi_write(dut, 0x0, 1)
+    for _ in range(TIMEOUT_CYCLES):
+        await RisingEdge(dut.clk)
+        status = await axi_read(dut, 0x4)
+        if status & 0x1:
+            break
+    else:
+        assert False, "FAIL double_start: inference never completed"
+    cocotb.log.info("PASS test_double_start: inference completed despite double start")
+
+@cocotb.test()
+async def test_all_zero_image(dut):
+    """Negative: all-zero input — must complete, result in 0-9"""
+    cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, units='ns').start())
+    await reset_dut(dut)
+    await load_image(dut, [0]*784)
+    cyc, done = await run_inference(dut)
+    assert done, f"FAIL all_zero: timeout after {cyc} cycles"
+    result = await axi_read(dut, 0x8)
+    predicted = result & 0xF
+    assert 0 <= predicted <= 9, f"FAIL all_zero: invalid class {predicted}"
+    cocotb.log.info(f"PASS test_all_zero_image: predicted={predicted} in {cyc} cycles")
+
+@cocotb.test()
+async def test_all_255_image(dut):
+    """Negative: all-255 input — must complete without overflow hang"""
+    cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, units='ns').start())
+    await reset_dut(dut)
+    await load_image(dut, [255]*784)
+    cyc, done = await run_inference(dut)
+    assert done, f"FAIL all_255: timeout after {cyc} cycles"
+    result = await axi_read(dut, 0x8)
+    predicted = result & 0xF
+    assert 0 <= predicted <= 9, f"FAIL all_255: invalid class {predicted}"
+    cocotb.log.info(f"PASS test_all_255_image: predicted={predicted} in {cyc} cycles")
+
+
+@cocotb.test()
+async def test_inference_throughput(dut):
+    """Measure inference latency and throughput at 100MHz"""
+    cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, units='ns').start())
+    await reset_dut(dut)
+
+    images = load_test_images()
+    label, pixels = images[0]
+    await load_image(dut, pixels)
+
+    cycle_start = 0
+    cycle_end = 0
+    counter = 0
+
+    async def count_cycles():
+        nonlocal counter
+        while True:
+            await RisingEdge(dut.clk)
+            counter += 1
+
+    cocotb.start_soon(count_cycles())
+    cycle_start = counter
+    cyc, done = await run_inference(dut)
+    cycle_end = counter
+
+    inference_cycles = cycle_end - cycle_start
+    clk_mhz = 1000.0 / CLK_PERIOD
+    inference_us = inference_cycles / clk_mhz
+    throughput = 1e6 / inference_us
+
+    cocotb.log.info(f"=== THROUGHPUT MEASUREMENT ===")
+    cocotb.log.info(f"Inference cycles: {inference_cycles}")
+    cocotb.log.info(f"Clock frequency: {clk_mhz:.1f} MHz")
+    cocotb.log.info(f"Inference latency: {inference_us:.1f} us")
+    cocotb.log.info(f"Throughput: {throughput:.1f} images/second")
+
+    assert done, f"Inference did not complete"
