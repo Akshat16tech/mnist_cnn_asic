@@ -1,30 +1,41 @@
-# PDN Analysis — mnist_cnn_top
+# PDN Analysis
 
-## PDN Configuration (OpenLANE FINAL_GDSII_1320)
+## Configuration (FINAL_GDSII_1320)
+
+Power delivery uses a full ring on met4/met5 with a standard stripe grid:
+
 - PDN ring: VPWR/VGND on met4/met5
-- Vertical stripes: met4, pitch 25 µm, width 3.1 µm
-- Horizontal stripes: met5, pitch 25 µm, width 3.1 µm
+- Vertical stripes: met4, pitch 25 um, width 3.1 um
+- Horizontal stripes: met5, pitch 25 um, width 3.1 um
 - Standard cell rails: met1, connected via met2 vias
 
 ## IR Drop
-TritonRoute violations: 0. KLayout DRC violations: 0. Full PDN ring with standard stripe pitch ensures adequate current delivery at 100 MHz, 1.8V for ~8,529 cells.
+
+TritonRoute violations: 0. KLayout DRC violations: 0. RUN_IRDROP_REPORT was set to 0
+in FINAL_GDSII_1320, so no extracted IR drop numbers are available. The stripe pitch
+and width were chosen based on estimated current density at 100 MHz, 1.8V for roughly
+8,500 cells. A re-run with RUN_IRDROP_REPORT=1 is needed for a measured figure.
 
 ## EM Check
-No EM violations reported by OpenLANE flow. Metal widths (3.1 µm for power stripes) are well above minimum EM limits for SKY130HD at estimated current density.
 
-## IR Drop Image
-See docs/layout/pdn_ir_drop.png — estimated from placement density.
+No EM violations reported by OpenLANE. Power stripe width of 3.1 um is well above the
+SKY130HD minimum EM limit at the estimated switching current for this design.
 
-## Antenna Violation Analysis (X-004)
+## Antenna Check
 
-Run FINAL_GDSII_1320: antenna_violations = 0 (final_summary_report.csv).
-Diode insertion strategy 4 (heuristic + repair). RUN_HEURISTIC_DIODE_INSERTION=1.
-Antenna effect: long metal nets accumulate charge during plasma etch, damaging gate oxide.
-OpenLANE inserts sky130_fd_sc_hd__diode_2 on nets exceeding antenna ratio limits.
-Zero violations confirms all antenna rules met.
+DIODE_INSERTION_STRATEGY=4 with RUN_HEURISTIC_DIODE_INSERTION=1 was active in
+FINAL_GDSII_1320. The flow inserts sky130_fd_sc_hd__diode_2 cells on nets that
+exceed the antenna ratio limit during routing.
 
-## Fill Cell and Decap Insertion (X-005)
+The final_summary_report.csv shows antenna_violations=-1, which means the post-route
+antenna rule check was skipped in this run, not that zero violations were found. The
+diode insertion ran but the verification step did not complete. This is a known gap.
+Before any tapeout, RUN_ANTENNA_CHECK=1 must be confirmed active and the check must
+pass with a non-negative result.
 
-FILL_INSERTION=1 active in all runs.
-Fill cells serve two purposes: well-tying every ~20um (latch-up prevention) and metal density uniformity for CMP planarization.
-8,529 total components placed: ~554 functional, ~7,975 physical-only (fill, tap, endcap, diode).
+## Fill and Decap
+
+FILL_INSERTION=1 was active in all runs. Fill cells handle two things: well-tying
+every 20 um to prevent latch-up, and metal density uniformity for CMP planarization.
+Total placed components: 8,529 — roughly 554 functional cells and 7,975 physical-only
+(fill, tap, endcap, diode).
