@@ -22,6 +22,8 @@ async def reset_dut(dut):
     dut.act_in_1.value         = 0
     dut.act_in_2.value         = 0
     dut.act_in_3.value         = 0
+    dut.bias_in.value          = 0
+    dut.requant_shift.value    = 0
     for _ in range(4):
         await RisingEdge(dut.clk)
     dut.rst.value = 0
