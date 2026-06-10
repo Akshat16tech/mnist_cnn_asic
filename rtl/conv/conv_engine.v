@@ -24,140 +24,177 @@ module conv_engine #(
     output reg         out_valid,
     output reg         done
 );
-localparam TOTAL    = KERNEL * KERNEL * NUM_IN_CH;
+
+localparam TOTAL    = KERNEL * KERNEL * NUM_IN_CH;  // 9 weights per filter
+
+// FSM states
 localparam IDLE     = 3'd0;
-localparam CLEAR    = 3'd1;
-localparam ADDR0    = 3'd2;
-localparam ADDR1    = 3'd3;
-localparam RUN      = 3'd4;
-localparam FLUSH    = 3'd5;
-localparam DONE_OUT = 3'd6;
+localparam PRELOAD  = 3'd1;  // load all 4x9 weights into registers
+localparam CLEAR    = 3'd2;
+localparam ADDR0    = 3'd3;
+localparam ADDR1    = 3'd4;
+localparam RUN      = 3'd5;
+localparam FLUSH    = 3'd6;
+localparam DONE_OUT = 3'd7;
+
 reg [2:0]  state;
+reg [5:0]  pre_cnt;   // counts 0..35 (4 filters x 9 weights)
 reg [3:0]  mac_cnt;
 reg [3:0]  flush_cnt;
 reg [1:0]  clear_cnt;
-reg [1:0]  filter_sel;
-reg mac_en;
-reg mac_clear;
-reg mac_valid_0;
-reg signed [31:0] cur_bias_0, cur_bias_1, cur_bias_2, cur_bias_3;
-reg [15:0] cur_base_0, cur_base_1, cur_base_2, cur_base_3;
-reg signed [7:0] w_r0;
+
+reg mac_en, mac_clear, mac_valid;
 reg signed [7:0] a_r;
-reg signed [31:0] acc_hold_0, acc_hold_1, acc_hold_2;
-wire signed [31:0] mac_acc_0;
-wire v0;
 
-// Active base/bias for current filter_sel
-reg [15:0] cur_base_act;
-reg signed [31:0] cur_bias_act;
-always @(*) begin
-    case (filter_sel)
-        2'd0: begin cur_base_act = cur_base_0; cur_bias_act = cur_bias_0; end
-        2'd1: begin cur_base_act = cur_base_1; cur_bias_act = cur_bias_1; end
-        2'd2: begin cur_base_act = cur_base_2; cur_bias_act = cur_bias_2; end
-        2'd3: begin cur_base_act = cur_base_3; cur_bias_act = cur_bias_3; end
-    endcase
-end
+// Weight registers: 4 filters x 9 positions
+reg signed [7:0] wbank_0 [0:8];
+reg signed [7:0] wbank_1 [0:8];
+reg signed [7:0] wbank_2 [0:8];
+reg signed [7:0] wbank_3 [0:8];
 
-mac_unit u_mac (
+// Current weight driven to each MAC
+reg signed [7:0] w0, w1, w2, w3;
+
+wire signed [31:0] acc_0, acc_1, acc_2, acc_3;
+wire v0, v1, v2, v3;
+
+reg [15:0] base_0, base_1, base_2, base_3;
+
+mac_array u_mac_array (
     .clk(clk), .rst(rst), .en(mac_en), .clear(mac_clear),
-    .valid_in(mac_valid_0), .weight(w_r0), .activation(a_r),
-    .bias(cur_bias_act), .accumulator(mac_acc_0), .valid_out(v0)
+    .valid_in_0(mac_valid), .valid_in_1(mac_valid),
+    .valid_in_2(mac_valid), .valid_in_3(mac_valid),
+    .weight_0(w0), .weight_1(w1), .weight_2(w2), .weight_3(w3),
+    .act_0(a_r), .act_1(a_r), .act_2(a_r), .act_3(a_r),
+    .bias_0(bias_0), .bias_1(bias_1), .bias_2(bias_2), .bias_3(bias_3),
+    .acc_0(acc_0), .acc_1(acc_1), .acc_2(acc_2), .acc_3(acc_3),
+    .valid_0(v0), .valid_1(v1), .valid_2(v2), .valid_3(v3)
 );
+
+integer i;
 
 always @(posedge clk) begin
     if (rst) begin
-        state<=IDLE; mac_en<=0; mac_clear<=0;
-        mac_valid_0<=0;
-        mac_cnt<=0; flush_cnt<=0; clear_cnt<=0; rom_addr<=0;
-        filter_sel<=0;
-        cur_bias_0<=0; cur_bias_1<=0; cur_bias_2<=0; cur_bias_3<=0;
-        cur_base_0<=0; cur_base_1<=0; cur_base_2<=0; cur_base_3<=0;
-        acc_hold_0<=0; acc_hold_1<=0; acc_hold_2<=0;
-        w_r0<=0; a_r<=0;
-        out_acc_0<=0; out_acc_1<=0; out_acc_2<=0; out_acc_3<=0;
-        out_valid<=0; done<=0;
+        state <= IDLE;
+        mac_en <= 0; mac_clear <= 0; mac_valid <= 0;
+        mac_cnt <= 0; flush_cnt <= 0; clear_cnt <= 0;
+        pre_cnt <= 0; rom_addr <= 0;
+        base_0 <= 0; base_1 <= 0; base_2 <= 0; base_3 <= 0;
+        w0 <= 0; w1 <= 0; w2 <= 0; w3 <= 0; a_r <= 0;
+        out_acc_0 <= 0; out_acc_1 <= 0; out_acc_2 <= 0; out_acc_3 <= 0;
+        out_valid <= 0; done <= 0;
+        for (i = 0; i < 9; i = i + 1) begin
+            wbank_0[i] <= 0; wbank_1[i] <= 0;
+            wbank_2[i] <= 0; wbank_3[i] <= 0;
+        end
     end else begin
-        mac_clear<=0;
-        mac_valid_0<=0;
-        out_valid<=0; done<=0;
+        mac_clear <= 0;
+        mac_valid <= 0;
+        out_valid <= 0; done <= 0;
+
         case (state)
             IDLE: begin
-                mac_en<=0; clear_cnt<=0; filter_sel<=0;
+                mac_en <= 0; pre_cnt <= 0; clear_cnt <= 0;
                 if (start) begin
-                    cur_base_0<=filter_base_0; cur_bias_0<=bias_0;
-                    cur_base_1<=filter_base_1; cur_bias_1<=bias_1;
-                    cur_base_2<=filter_base_2; cur_bias_2<=bias_2;
-                    cur_base_3<=filter_base_3; cur_bias_3<=bias_3;
-                    state<=CLEAR;
+                    base_0 <= filter_base_0; base_1 <= filter_base_1;
+                    base_2 <= filter_base_2; base_3 <= filter_base_3;
+                    rom_addr <= filter_base_0;
+                    state <= PRELOAD;
                 end
             end
-            CLEAR: begin
-                mac_en<=1; mac_clear<=1; mac_cnt<=0;
-                rom_addr<=cur_base_act;
-                if (clear_cnt==2'd2) begin
-                    clear_cnt<=0; state<=ADDR0;
+
+            // Load 9 weights for filter 0, then filter 1, 2, 3.
+            // ROM has 1-cycle latency so we address N, latch data next cycle.
+            PRELOAD: begin
+                // pre_cnt 0..8   -> filter 0 positions 0..8
+                // pre_cnt 9..17  -> filter 1 positions 0..8
+                // pre_cnt 18..26 -> filter 2 positions 0..8
+                // pre_cnt 27..35 -> filter 3 positions 0..8
+                if (pre_cnt < 6'd9) begin
+                    if (pre_cnt > 0)
+                        wbank_0[pre_cnt - 1] <= rom_data;
+                    rom_addr <= base_0 + pre_cnt;
+                end else if (pre_cnt < 6'd18) begin
+                    if (pre_cnt == 6'd9)
+                        wbank_0[8] <= rom_data;
+                    else
+                        wbank_1[pre_cnt - 10] <= rom_data;
+                    rom_addr <= base_1 + (pre_cnt - 9);
+                end else if (pre_cnt < 6'd27) begin
+                    if (pre_cnt == 6'd18)
+                        wbank_1[8] <= rom_data;
+                    else
+                        wbank_2[pre_cnt - 19] <= rom_data;
+                    rom_addr <= base_2 + (pre_cnt - 18);
                 end else begin
-                    clear_cnt<=clear_cnt+1;
+                    if (pre_cnt == 6'd27)
+                        wbank_2[8] <= rom_data;
+                    else if (pre_cnt <= 6'd35)
+                        wbank_3[pre_cnt - 28] <= rom_data;
+                    if (pre_cnt < 6'd35)
+                        rom_addr <= base_3 + (pre_cnt - 27);
+                end
+
+                if (pre_cnt == 6'd36) begin
+                    wbank_3[8] <= rom_data;
+                    pre_cnt <= 0;
+                    state <= CLEAR;
+                end else begin
+                    pre_cnt <= pre_cnt + 1;
                 end
             end
+
+            CLEAR: begin
+                mac_en <= 1; mac_clear <= 1; mac_cnt <= 0;
+                if (clear_cnt == 2'd2) begin
+                    clear_cnt <= 0; state <= ADDR0;
+                end else begin
+                    clear_cnt <= clear_cnt + 1;
+                end
+            end
+
             ADDR0: begin
-                mac_en<=1;
-                w_r0<=rom_data;
-                a_r<=act_in;
-                rom_addr<=cur_base_act+1;
-                state<=ADDR1;
+                mac_en <= 1;
+                w0 <= wbank_0[0]; w1 <= wbank_1[0];
+                w2 <= wbank_2[0]; w3 <= wbank_3[0];
+                a_r <= act_in;
+                state <= ADDR1;
             end
+
             ADDR1: begin
-                mac_en<=1;
-                mac_valid_0<=1;
-                a_r<=act_in;
-                rom_addr<=cur_base_act+2;
-                mac_cnt<=1;
-                state<=RUN;
+                mac_en <= 1; mac_valid <= 1;
+                a_r <= act_in;
+                mac_cnt <= 1;
+                state <= RUN;
             end
+
             RUN: begin
-                mac_en<=1;
-                mac_valid_0<=1;
-                w_r0<=rom_data;
-                a_r<=act_in;
-                rom_addr<=cur_base_act+{12'd0,mac_cnt}+2;
-                mac_cnt<=mac_cnt+1;
-                if (mac_cnt==TOTAL-1) begin
-                    flush_cnt<=0; state<=FLUSH;
+                mac_en <= 1; mac_valid <= 1;
+                w0 <= wbank_0[mac_cnt]; w1 <= wbank_1[mac_cnt];
+                w2 <= wbank_2[mac_cnt]; w3 <= wbank_3[mac_cnt];
+                a_r <= act_in;
+                mac_cnt <= mac_cnt + 1;
+                if (mac_cnt == TOTAL - 1) begin
+                    flush_cnt <= 0; state <= FLUSH;
                 end
             end
+
             FLUSH: begin
-                mac_en<=1;
-                flush_cnt<=flush_cnt+1;
-                if (flush_cnt==4'd8) begin
-                    // Save result for current filter, advance to next
-                    case (filter_sel)
-                        2'd0: acc_hold_0 <= mac_acc_0;
-                        2'd1: acc_hold_1 <= mac_acc_0;
-                        2'd2: acc_hold_2 <= mac_acc_0;
-                        2'd3: begin
-                            out_acc_0 <= acc_hold_0;
-                            out_acc_1 <= acc_hold_1;
-                            out_acc_2 <= acc_hold_2;
-                            out_acc_3 <= mac_acc_0;
-                            mac_en<=0; state<=DONE_OUT;
-                        end
-                    endcase
-                    if (filter_sel != 2'd3) begin
-                        filter_sel <= filter_sel + 1;
-                        clear_cnt  <= 0;
-                        mac_en     <= 1;
-                        state      <= CLEAR;
-                    end
+                mac_en <= 1;
+                flush_cnt <= flush_cnt + 1;
+                if (flush_cnt == 4'd8) begin
+                    out_acc_0 <= acc_0; out_acc_1 <= acc_1;
+                    out_acc_2 <= acc_2; out_acc_3 <= acc_3;
+                    mac_en <= 0; state <= DONE_OUT;
                 end
             end
+
             DONE_OUT: begin
-                out_valid<=1; done<=1;
-                state<=IDLE;
+                out_valid <= 1; done <= 1;
+                state <= IDLE;
             end
-            default: state<=IDLE;
+
+            default: state <= IDLE;
         endcase
     end
 end
