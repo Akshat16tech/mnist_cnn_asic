@@ -10,6 +10,7 @@ VERILOG_SOURCES = \
     $(PWD)/../rtl/memory/bias_rom.v \
     $(PWD)/../rtl/pooling/max_pool.v \
     $(PWD)/../rtl/fc/fc_layer.v \
+    $(PWD)/../rtl/control/rst_sync.v \
     $(PWD)/../rtl/control/fsm_controller.v \
     $(PWD)/../rtl/axi/axi_lite_slave.v \
     $(PWD)/../rtl/top/mnist_cnn_top.v
