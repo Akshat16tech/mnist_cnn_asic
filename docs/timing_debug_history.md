@@ -1,3 +1,7 @@
+> **Note:** This is a debug record from an intermediate PnR run (FINAL_CLEAN_RUN),
+> not the final signoff. The -7.95 ns slack shown here was the failure that motivated
+> the SDC changes documented in TIMING_ANALYSIS.md. Final result: WNS = 0.00 ns.
+
 # Critical Path Analysis — mnist_cnn_top (FINAL_CLEAN_RUN, post-CTS)
 
 ## Top 3 Worst Paths
