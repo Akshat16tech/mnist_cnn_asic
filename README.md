@@ -78,13 +78,14 @@ GDS built from submission/mnist_cnn_top.synthesis_preroute.v, run FINAL_GDSII_13
 WNS: 0.00ns, TNS: 0.00ns, DRC: 0 violations, LVS: 0 errors.
 Active config: pnr/openlane/config.json (all other config variants deleted).
 
-## BUG-003 Fix — conv_engine Sequential Filter Execution (2026-06-07)
 
-Previous behavior: All 4 MAC lanes received filter_base_0 weights. cur_base_1/2/3 were loaded but never used. out_acc_1/2/3 computed incorrect results using filter_0 weights.
+## Convolution Engine — Design Notes
 
-Fix: Replaced broken parallel execution with sequential 4-pass execution using filter_sel (2-bit counter). Each pass selects correct cur_base_N and cur_bias_N via combinational mux (cur_base_act). Results captured in acc_hold_0/1/2 and committed to out_acc_0-3 on final pass.
+The conv engine went through two iterations before landing on the current approach.
 
-Latency impact: 4x increase per pixel. Throughput unchanged for batch inference.
+The first version tried to run all 4 filters in parallel but had a wiring mistake — all four MAC lanes were reading from the same weight base, so filters 1-3 were computing with filter 0's weights. Results looked plausible on zero-weight tests, which is why it slipped through initially.
 
-File changed: rtl/conv/conv_engine.v (backup: rtl/conv/conv_engine.v.orig)
+The interim fix serialized the four filters through a single MAC to get correct results fast. That worked but it meant 4x the cycles per pixel, which wasn't acceptable long-term.
+
+The current implementation uses a PRELOAD state that loads all 36 weights (4 filters x 9 positions) into local registers before the MAC run starts. This sidesteps the single-port ROM bottleneck cleanly — once preloaded, all four MACs fire in parallel on the same activation stream with no arbitration needed. Latency is back to single-pass. All 5 conv testbench cases pass.
 
