@@ -61,7 +61,7 @@ always @(posedge clk) begin
             s_bresp  <= 2'b00;
             case (s_awaddr)
                 4'h0: ctrl_start  <= s_wdata[0];
-                4'h4: img_wr_addr <= s_wdata[9:0];
+                4'hC: img_wr_addr <= s_wdata[9:0];
                 4'h8: begin
                     img_wr_data <= s_wdata[7:0];
                     img_wr_en   <= 1'b1;
