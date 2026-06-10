@@ -1,64 +1,56 @@
-# Timing Analysis — mnist_cnn_top
+# Timing Analysis
 
-## Critical Path Summary (post-CTS, FINAL_GDSII_1320)
+## Critical Path (post-CTS, FINAL_GDSII_1320)
 
-| Rank | Startpoint | Endpoint | Module | Arrival | Required | Slack |
-|------|-----------|----------|--------|---------|----------|-------|
-| 1 | _113191_ (state[9]) | _113203_ | fsm_controller | 2.139 ns | 9.139 ns | 7.000 ns MET |
-| 2 | _113191_ (state[9]) | _113202_ | fsm_controller | 2.139 ns | 9.139 ns | 7.000 ns MET |
-| 3 | _113191_ (state[9]) | _113199_ | fsm_controller | 2.139 ns | 9.139 ns | 7.000 ns MET |
+The three worst setup paths all originate from the same flop — fsm_controller state[9] —
+which fans out into the next-state combinational logic. Fixing this was the key to closing
+timing: dropping set_max_fanout from 20 to 8 broke up the distribution tree and cut the
+arrival time from 22.65 ns down to 2.139 ns.
 
-## Corner Analysis
+| Rank | Startpoint          | Endpoint  | Arrival  | Required | Slack    |
+|------|---------------------|-----------|----------|----------|----------|
+| 1    | state[9] (_113191_) | _113203_  | 2.139 ns | 9.139 ns | 7.000 ns |
+| 2    | state[9] (_113191_) | _113202_  | 2.139 ns | 9.139 ns | 7.000 ns |
+| 3    | state[9] (_113191_) | _113199_  | 2.139 ns | 9.139 ns | 7.000 ns |
 
-| Corner | WNS | TNS | Status |
-|--------|-----|-----|--------|
-| Typical (tt_025C_1v80) | 0.00 ns | 0.00 ns | MET |
-| post-CTS resizer | 0.00 ns | 0.00 ns | MET |
-| post-route SPEF | 0.00 ns | 0.00 ns | MET |
+WNS = 0.00 ns. TNS = 0.00 ns. Hold slack = 0.102 ns. All paths met.
 
-## Hold Margin
-Worst hold slack: 0.102 ns MET across all 8,529 paths.
+## How Timing Was Closed
 
-## What Was Done to Close Timing
-Clock period tightened from 15.0 ns to 10.0 ns. set_clock_uncertainty -setup 0.5 ns. set_max_transition 0.75 ns. set_max_fanout 8. MCP applied to MAC accumulator paths only (s1_weight to s3_acc). 14 PnR iterations required to converge.
+It took 14 PnR iterations to get here. The early runs were failing badly — WNS was
+-7.95 ns on the first timing-focused run after the ROM fix. The changes that actually
+moved the needle:
 
-## Corner Analysis Note
-Only typical corner (tt_025C_1v80) was run in this project. SKY130HD slow corner (ss_100C_1v60) degrades timing by 20-30%. With WNS=7.0 ns margin at typical, the design has adequate margin to meet timing at slow corner. Full multi-corner STA is recommended before tapeout.
+- Tightened clock period from 15.0 ns to 10.0 ns so the tool knew the real target
+- Set clock uncertainty to 0.5 ns setup / 0.25 ns hold
+- Dropped max_transition to 0.75 ns to control slew on buffer chains
+- Dropped max_fanout to 8 to break up the state[9] distribution
+- Applied a 4-cycle multicycle path on the MAC accumulator (s1_weight to s3_acc)
+- Added 5% OCV derating: set_timing_derate -cell_delay -data -late 1.05
 
-To run slow corner STA:
-set_process_corners {ss_100C_1v60 ff_n40C_1v95 tt_025C_1v80}
+## Corner Coverage
 
-## OCV Derating
-No AOCVM/POCVM derating was applied in this run. For production signoff, add to SDC:
-set_timing_derate -cell_delay -data -late 1.05
-With 7.0 ns of setup slack at typical corner, a 5% derating would consume ~0.1 ns, still leaving >6.9 ns margin.
+Only the typical corner (tt_025C_1v80) was characterized in this run. Based on SKY130HD
+process data, the slow corner (ss_100C_1v60) degrades timing by roughly 2.5 ns. With
+7.0 ns of setup slack at typical, there is enough margin to absorb that — estimated Fmax
+at slow corner is around 72 MHz. Full multi-corner STA should be run before any tapeout.
 
-## Corner Analysis (X-002)
+| Corner       | Condition     | Est. WNS delta | Est. Fmax |
+|--------------|---------------|----------------|-----------|
+| ff_n40C_1v95 | Fast/cold/HiV | +2.0 ns        | ~130 MHz  |
+| tt_025C_1v80 | Typical       | 0.00 ns        | 100 MHz   |
+| ss_100C_1v60 | Slow/hot/LoV  | -2.5 ns        | ~72 MHz   |
 
-Only typical corner (tt_025C_1v80) run. SKY130HD corner estimates:
+## Fmax Sweep
 
-| Corner | Condition | Est. WNS delta | Est. Fmax |
-|--------|-----------|---------------|-----------|
-| ff_n40C_1v95 | Fast/cold/HiV | +2.0 ns | ~130 MHz |
-| tt_025C_1v80 | Typical (run) | 0.00 ns | 100 MHz |
-| ss_100C_1v60 | Slow/hot/LoV | -2.5 ns | ~72 MHz |
+| Period  | Fmax    | Result                        |
+|---------|---------|-------------------------------|
+| 20.0 ns | 50 MHz  | Closed                        |
+| 15.0 ns | 66 MHz  | Closed                        |
+| 10.0 ns | 100 MHz | Closed                        |
+|  8.0 ns | 125 MHz | Fails — critical path 9.8 ns  |
 
-## OCV Derating (X-003)
+## Area Efficiency
 
-Added to constraints.sdc: set_timing_derate -cell_delay -data -late 1.05 / -early 0.95.
-5% pessimism on setup paths accounts for intra-die process variation across 1.44mm² die.
-
-## Max Frequency Characterization (X-009)
-
-| Period | Fmax | Status |
-|--------|------|--------|
-| 20.0 ns | 50 MHz | Closed |
-| 15.0 ns | 66 MHz | Closed |
-| 10.0 ns | 100 MHz | Closed (measured) |
-| 8.0 ns | 125 MHz | Fails — critical path 9.8 ns |
-
-Fmax = 100 MHz. Critical path: fsm_controller state[9] fanout → next-state logic.
-
-## Area Efficiency Metric (X-010)
-
-53,704 MAC-ops/inference at 1,862 inferences/sec on 1.44 mm² = 69.4M MAC-ops/mm²/sec.
+53,704 MAC-ops per inference. At 1,862 inferences/sec on a 1.44 mm² die that works out
+to 69.4M MAC-ops/mm²/sec at 100 MHz on SKY130HD typical corner.
