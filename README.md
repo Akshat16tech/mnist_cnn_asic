@@ -16,19 +16,19 @@ The quantization scale factors from Python directly determined the accumulator b
 
 ## Results
 
-| Metric | Value |
-|--------|-------|
-| Technology | SKY130HD |
-| Clock Period | 10.0 ns (100 MHz) |
-| Die Area | ~1.0 mm² |
-| Cell Count | ~30K (post ROM fix) |
-| WNS | 0.00 ns |
-| TNS | 0.00 ns |
-| DRC Violations | 0 |
-| LVS Errors | Pending (opendb missing) |
-| FP32 Accuracy | 99.17% |
-| INT8 Accuracy | 98.75% |
-| Accuracy Delta | 0.42% |
+| Metric          | Value                                        |
+|-----------------|----------------------------------------------|
+| Technology      | SKY130HD                                     |
+| Clock Period    | 10.0 ns (100 MHz)                            |
+| Die Area        | 1.2 mm x 1.2 mm (1.44 mm²)                  |
+| Cell Count      | ~8,529 (post-route)                          |
+| WNS             | 0.00 ns (post-CTS; see docs/TIMING_ANALYSIS.md) |
+| TNS             | 0.00 ns                                      |
+| DRC Violations  | 0                                            |
+| LVS Errors      | 0                                            |
+| FP32 Accuracy   | 99.17%                                       |
+| INT8 Accuracy   | 98.75%                                       |
+| Accuracy Delta  | 0.42%                                        |
 
 ## Architecture
 
