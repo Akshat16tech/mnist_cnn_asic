@@ -1,27 +1,34 @@
+# Build artifacts
+sim_build/
+obj_dir/
+__pycache__/
+
+# Python
+*.pyc
+*.pyo
+
+# Simulation outputs
+*.vcd
+
+# Backup files
 *.bak
+*.bak2
+*.orig
 *.backup
 *.unused
 *.save
-*.bak
-*.orig
-__pycache__/
-*.pyc
-sim_top/obj_dir/
-tb/test_top/sim_build/
-data/
-submission/*.gds
-submission/*.def
-submission/*.spef
-submission/*.v
-submission/*.gds
-submission/*.def
-submission/*.spef
-submission/*.v
-sim_build/
-obj_dir/
-**/data/MNIST/
-*.vcd
-*.bak2
+
+# Binary model files
 *.pth
 *.bin
 *.npy
+
+# MNIST raw data
+data/
+**/data/MNIST/
+
+# Large submission files
+submission/*.gds
+submission/*.def
+submission/*.spef
+submission/*.lef
