@@ -1,53 +1,53 @@
-# Design Specification
+# Design Specification — mnist_cnn_top
+
+## What this is
+
+A fixed-point INT8 CNN inference accelerator for MNIST digit classification, built on SKY130HD via OpenLANE. Takes a 28x28 grayscale image over AXI4-Lite and returns the predicted digit class. One clock domain, 100 MHz.
 
 ## Architecture
 
-Single-clock INT8 CNN inference accelerator for MNIST digit classification, implemented
-on SKY130HD. The conv engine processes 4 filters sequentially per pixel using a single
-pipelined MAC unit. The FC layer uses a single MAC unit with sequential neuron evaluation.
-Weight and bias ROMs are combinational, blackboxed during PnR to avoid mux explosion.
-Reset is asynchronous with a 2-FF synchronizer on deassertion.
+The conv engine instantiates mac_array.v — four mac_unit instances running in parallel. Before each convolution position, a PRELOAD state loads all 36 weights (4 filters x 9 positions) into local registers from the single-port weight ROM. Once loaded, all four MACs accumulate over the same activation stream simultaneously. This avoids any ROM arbitration and keeps the FSM simple.
+
+The FC layer uses a single MAC unit with sequential neuron evaluation. For FC1 (400 inputs, 128 neurons) and FC2 (128 inputs, 10 neurons), each neuron's dot product runs to completion before moving to the next.
+
+Weight and bias ROMs are combinational read, blackboxed during PnR. Synthesizing them as flip-flop arrays produced 181K cells and timing failure on the first run — blackboxing brought cell count down to ~3,400 and timing closed at 100 MHz.
+
+Reset is synchronous to the clock domain with a 2-FF synchronizer on the async reset input.
 
 ## Datapath
+image_buffer (784 x 8-bit pixels, loaded over AXI)
+-> conv1: 3x3, 8 filters, 4 parallel MACs      -> 26x26x8
+-> pool1: 2x2 max pool                          -> 13x13x8
+-> conv2: 3x3, 16 filters, 4 parallel MACs      -> 11x11x16
+-> pool2: 2x2 max pool                          -> 5x5x16 (400 values)
+-> fc1: 400 -> 128, ReLU + INT8 requantize
+-> fc2: 128 -> 10
+-> argmax -> result_class[3:0]
+## Measured results
 
-image_buffer (784 pixels)
-  -> conv_engine: 3x3 conv, 8 filters, sequential 4-filter groups
-  -> max_pool: 2x2, 13x13 output per channel
-  -> conv_engine: 3x3 conv, 16 filters, sequential 4-filter groups
-  -> max_pool: 2x2, 5x5 output per channel
-  -> fc_layer: 400 -> 128 neurons
-  -> fc_layer: 128 -> 10 neurons
-  -> argmax -> result_class[3:0]
+| Metric           | Target   | Result              |
+|------------------|----------|---------------------|
+| Clock            | 100 MHz  | 100 MHz             |
+| WNS              | >= 0 ns  | 0.00 ns             |
+| DRC violations   | 0        | 0                   |
+| LVS errors       | 0        | 0                   |
+| FP32 accuracy    | —        | 99.17%              |
+| INT8 accuracy    | > 98%    | 98.75%              |
+| Accuracy drop    | < 1%     | 0.42%               |
+| Power (est.)     | < 15 mW  | ~10.6 mW (estimated)|
 
-## Interface
+Power is estimated from cell count and activity. No post-route IR drop extraction was run (RUN_IRDROP_REPORT=0). The 10.6 mW figure should be treated as a rough estimate until extraction is done.
 
-AXI4-Lite slave, 4 registers. See docs/REGISTER_MAP.md for full map.
-Single clock domain, 100 MHz target. Async reset with 2-FF synchronizer.
+Inference latency depends on image load time plus compute cycles. A full latency breakdown is in RESULTS.md.
 
-## Results vs Targets
+## Tools
 
-| Target            | Goal              | Achieved           | Status |
-|-------------------|-------------------|--------------------|--------|
-| Clock             | 100 MHz           | 100 MHz            | PASS   |
-| WNS               | >= 0 ns           | 0.00 ns            | PASS   |
-| DRC               | 0 violations      | 0                  | PASS   |
-| LVS               | 0 errors          | 0                  | PASS   |
-| INT8 accuracy     | > 98%             | 98.75%             | PASS   |
-| Accuracy drop     | < 1%              | 0.42%              | PASS   |
-| Inference latency | < 1 ms            | ~507 us            | PASS   |
-| Power             | < 15 mW           | ~10.6 mW (est.)    | PASS   |
-
-Power is estimated from cell count and switching activity. A post-route IR drop
-extraction run with RUN_IRDROP_REPORT=1 is needed for a measured figure.
-
-## Tool Versions
-
-| Tool           | Version          | Role              |
-|----------------|------------------|-------------------|
-| Yosys          | 0.65+57          | Synthesis         |
-| OpenLANE       | FINAL_GDSII_1320 | PnR flow          |
-| SKY130HD PDK   | 0fe599b2         | Target technology |
-| Verilator      | 5.048            | Lint + simulation |
-| cocotb         | latest           | Testbenches       |
-| Magic          | 8.3 rev 621      | GDS generation    |
-| KLayout        | 0.28             | DRC               |
+| Tool         | Version          | Role          |
+|--------------|------------------|---------------|
+| Yosys        | 0.65+57          | Synthesis     |
+| OpenLANE     | FINAL_GDSII_1320 | PnR           |
+| SKY130HD PDK | 0fe599b2         | Technology    |
+| Verilator    | 5.048            | Lint          |
+| cocotb       | 2.0.1            | Testbenches   |
+| Magic        | 8.3 rev 621      | GDS           |
+| KLayout      | 0.28             | DRC           |
