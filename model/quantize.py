@@ -250,6 +250,30 @@ def export_weights(model, scales):
         for name in ['conv1', 'conv2', 'fc1', 'fc2']:
             f.write(f'{name} weight_scale={scales[name]:.8f} bias_scale={scales[name]/127.0:.8f} zero_point=0\n')
 
+    # Concatenate all layer weight hex files into weights_all.hex
+    # This is the single file loaded by weight_rom.v at simulation/synthesis time.
+    # Provenance: quantize.py symmetric INT8, zero_point=0, scale=abs_max/127.0
+    hex_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weights', 'hex')
+    all_hex = os.path.join(hex_dir, 'weights_all.hex')
+    with open(all_hex, 'w') as fout:
+        for name in ['conv1', 'conv2', 'fc1', 'fc2']:
+            with open(os.path.join(hex_dir, f'{name}_weights.hex')) as fin:
+                fout.write(fin.read())
+    print(f"  weights_all.hex written: {sum(1 for _ in open(all_hex))} entries")
+    hex_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weights', 'hex')
+    all_hex = os.path.join(hex_dir, 'weights_all.hex')
+    with open(all_hex, 'w') as fout:
+        for name in ['conv1', 'conv2', 'fc1', 'fc2']:
+            with open(os.path.join(hex_dir, f'{name}_weights.hex')) as fin:
+                fout.write(fin.read())
+    print(f"  weights_all.hex written: {sum(1 for _ in open(all_hex))} entries")
+    hex_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weights', 'hex')
+    all_hex = os.path.join(hex_dir, 'weights_all.hex')
+    with open(all_hex, 'w') as fout:
+        for name in ['conv1', 'conv2', 'fc1', 'fc2']:
+            with open(os.path.join(hex_dir, f'{name}_weights.hex')) as fin:
+                fout.write(fin.read())
+    print(f"  weights_all.hex written: {sum(1 for _ in open(all_hex))} entries")
     return W_out, B_out
 
 
