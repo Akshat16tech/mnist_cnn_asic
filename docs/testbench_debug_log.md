@@ -121,4 +121,4 @@ After this fix: all 3 tests PASS.
 | test_conv | 1/5 PASS      | 2          | 5/5 PASS     |
 | test_pool | 0/3 PASS      | 3          | 3/3 PASS     |
 
-Total: 23/23 PASS
+Total: 24/24 PASS
