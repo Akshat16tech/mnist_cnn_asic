@@ -21,3 +21,28 @@ The R/W direction is determined by the AXI transaction type (write channel vs re
 4. Write 0x1 to 0x0 to start inference
 5. Poll 0x4 until Bit[0]=1
 6. Read 0x8 — Bits[3:0] are the predicted digit
+
+## C Driver Pseudocode
+```c
+#include <stdint.h>
+
+#define CNN_BASE     0x40000000UL
+#define REG_CONTROL  (*(volatile uint32_t *)(CNN_BASE + 0x0))
+#define REG_STATUS   (*(volatile uint32_t *)(CNN_BASE + 0x4))
+#define REG_PIXEL    (*(volatile uint32_t *)(CNN_BASE + 0x8))
+#define REG_ADDR     (*(volatile uint32_t *)(CNN_BASE + 0xC))
+
+int cnn_infer(const uint8_t pixels[784]) {
+    /* 1. Load image */
+    for (int i = 0; i < 784; i++) {
+        REG_ADDR  = (uint32_t)i;       /* set pixel address */
+        REG_PIXEL = (uint32_t)pixels[i]; /* write pixel, pulses img_wr_en */
+    }
+    /* 2. Start inference */
+    REG_CONTROL = 0x1;
+    /* 3. Poll done */
+    while ((REG_STATUS & 0x1) == 0);
+    /* 4. Read result — bits[3:0] = predicted class */
+    return (int)(REG_PIXEL & 0xF);
+}
+```
