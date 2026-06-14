@@ -1,8 +1,9 @@
 import numpy as np
 import os
 
-HEX_PATH = "/home/ak_4682/OpenLane/designs/mnist_cnn_top/src/weights_all.hex"
-OUT_V    = "/home/ak_4682/OpenLane/designs/mnist_cnn_top/src/weight_rom.v"
+_REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+HEX_PATH = os.path.join(_REPO, "weights", "hex", "weights_all.hex")
+OUT_V    = os.path.join(_REPO, "rtl", "memory", "weight_rom.v")
 
 # Read hex file
 weights = []
