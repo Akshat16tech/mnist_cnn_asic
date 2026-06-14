@@ -12,10 +12,10 @@ reg signed [31:0] mem [0:161];
 `endif
 
 initial begin
-    $readmemh({`BIAS_HEX_DIR, "/conv1_bias.hex"}, mem,   0,   7);
-    $readmemh({`BIAS_HEX_DIR, "/conv2_bias.hex"}, mem,   8,  23);
-    $readmemh({`BIAS_HEX_DIR, "/fc1_bias.hex"},   mem,  24, 151);
-    $readmemh({`BIAS_HEX_DIR, "/fc2_bias.hex"},   mem, 152, 161);
+    $readmemh("/home/ak_4682/mnist_cnn_asic/weights/hex/conv1_bias.hex", mem,   0,   7);
+    $readmemh("/home/ak_4682/mnist_cnn_asic/weights/hex/conv2_bias.hex", mem,   8,  23);
+    $readmemh("/home/ak_4682/mnist_cnn_asic/weights/hex/fc1_bias.hex",   mem,  24, 151);
+    $readmemh("/home/ak_4682/mnist_cnn_asic/weights/hex/fc2_bias.hex",   mem, 152, 161);
 end
 
 always @(*) begin
