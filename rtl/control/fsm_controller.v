@@ -74,6 +74,7 @@ localparam SUB_NEXT   = 2'd2;
 localparam SUB_WRITE4 = 2'd3;
 
 reg [1:0]  sub;
+reg [1:0]  done_hold;
 reg [9:0]  pixel_cnt;
 reg [4:0]  filter_cnt;
 reg [7:0]  neuron_cnt;
@@ -129,7 +130,7 @@ always @(posedge clk) begin
     if (rst) begin
         state<=ST_IDLE; sub<=SUB_START;
         conv_start<=0; pool_start<=0; pool_valid_in<=0; fc_start<=0;
-        pixel_cnt<=0; filter_cnt<=0; neuron_cnt<=0;
+        pixel_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
         pool_rd_cnt<=0; argmax_cnt<=0; wr4_cnt<=0;
         act_wr_en<=0; act_wr_bank<=0; act_wr_addr<=0; act_wr_data<=0;
         act_rd_en<=0; act_rd_bank<=0; act_rd_addr<=0;
@@ -152,7 +153,7 @@ always @(posedge clk) begin
                 busy<=0; sub<=SUB_START;
                 if (start) begin
                     state<=ST_LOAD; busy<=1;
-                    pixel_cnt<=0; filter_cnt<=0; neuron_cnt<=0;
+                    pixel_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
                     act_wr_addr<=0; act_rd_addr<=0;
                     act_wr_bank<=0; act_rd_bank<=0;
                 end
@@ -404,11 +405,15 @@ always @(posedge clk) begin
 
             ST_DONE: begin
                 inference_done<=1; busy<=0;
-                // FIX R-10: reset counters regardless of next state
-                pixel_cnt   <= 10'd0;
-                filter_cnt  <= 5'd0;
-                neuron_cnt  <= 8'd0;
-                state <= start ? ST_LOAD : ST_IDLE;
+                pixel_cnt  <= 10'd0;
+                filter_cnt <= 5'd0;
+                neuron_cnt <= 8'd0;
+                if (done_hold == 2'd3) begin
+                    done_hold <= 2'd0;
+                    state <= ST_IDLE;
+                end else begin
+                    done_hold <= done_hold + 2'd1;
+                end
             end
 
             default: state<=ST_IDLE;

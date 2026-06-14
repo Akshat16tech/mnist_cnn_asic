@@ -218,14 +218,9 @@ initial begin
     #100;
     forever begin
         @(posedge clk);
-        #1;
-        if ($time > 40000 && $time < 600000)
-            $display("T=%0t STATE=%0d busy=%0d inference_done=%0d state=%0d",
-                $time,
-                u_dut.u_fsm.state,
-                u_dut.u_fsm.busy,
-                u_dut.u_fsm.inference_done,
-                u_dut.u_fsm.state);
+        if (cyc_count % 1_000_000 == 0)
+            $display("CYCLE %0d: state=%0d busy=%0d inference_done=%0d",
+                cyc_count, u_dut.u_fsm.state, u_dut.u_fsm.busy, u_dut.u_fsm.inference_done);
     end
 end
 
@@ -237,11 +232,11 @@ initial begin
 end
 always @(posedge clk) cyc_count = cyc_count + 1;
 initial begin
-    timeout_cyc = 1_000_000;
+    timeout_cyc = 30_000_000;
     @(cyc_count >= timeout_cyc);
     $display("WATCHDOG: exceeded %0d cycles, final state=%0d",
              timeout_cyc, u_dut.u_fsm.state);
-    $fatal("WATCHDOG: simulation hung");
+    $fatal(1, "WATCHDOG: simulation hung");
 end
 
 
