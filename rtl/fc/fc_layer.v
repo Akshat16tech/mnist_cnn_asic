@@ -11,10 +11,7 @@ module fc_layer (
     input  wire        start,
     input  wire [10:0] input_len,
     input  wire [15:0] neuron_base_addr,
-    input  wire signed [7:0] act_in_0,
-    input  wire signed [7:0] act_in_1,
-    input  wire signed [7:0] act_in_2,
-    input  wire signed [7:0] act_in_3,
+    input  wire signed [7:0] act_in,
     output reg  [15:0] rom_addr,
     input  wire signed [7:0] rom_data,
     output reg  signed [7:0]  out_relu,
@@ -53,10 +50,7 @@ mac_unit u_mac (
     .bias(bias_in), .accumulator(mac_acc_0), .valid_out(v0)
 );
 
-wire signed [7:0] act_mux =
-    (mac_cnt[1:0] == 2'd0) ? act_in_0 :
-    (mac_cnt[1:0] == 2'd1) ? act_in_1 :
-    (mac_cnt[1:0] == 2'd2) ? act_in_2 : act_in_3;
+wire signed [7:0] act_mux = act_in;
 
 // FIX A-03: requantize before ReLU clamp.
 // Right-shift matches Python act_scales_calibrated per layer:
