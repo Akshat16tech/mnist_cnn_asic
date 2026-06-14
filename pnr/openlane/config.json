@@ -12,12 +12,13 @@
         "dir::../../rtl/memory/image_buffer.v",
         "dir::../../rtl/pooling/max_pool.v",
         "dir::../../rtl/control/fsm_controller.v",
+        "dir::../../rtl/control/rst_sync.v",
         "dir::../../rtl/axi/axi_lite_slave.v"
     ],
     "CLOCK_PORT": "clk",
     "CLOCK_NET": "clk",
     "CLOCK_PERIOD": "10.0",
-    "SYNTH_STRATEGY": "AREA 0",
+    "SYNTH_STRATEGY": "DELAY 1",
     "SYNTH_MAX_FANOUT": 6,
     "SYNTH_READ_BLACKBOX_LIB": 1,
     "FP_CORE_UTIL": 45,
@@ -60,26 +61,6 @@
     "FP_IO_MODE": 1,
     "FP_IO_HLENGTH": 2,
     "FP_IO_VLENGTH": 2,
-    "VDD_NETS": [
-        "VDD"
-    ],
-    "GND_NETS": [
-        "VSS"
-    ],
-    "REPORT_STAGES": [
-        "synthesis",
-        "floorplan",
-        "placement",
-        "cts",
-        "routing",
-        "signoff"
-    ],
-    "SYNTH_EXTRA_MAPPING_FILE": "",
-    "SYNTH_ELABORATE_ONLY": false,
-    "SYNTH_NO_FLAT": false,
-    "SYNTH_EXCLUSION_CELLS": [
-        "sky130_fd_sc_hd__lpflow_inputiso1p_1",
-        "sky130_fd_sc_hd__lpflow_isobufsrc_1"
-    ],
-    "RUN_CTS": 1
+    "VDD_NETS": ["VDD"],
+    "GND_NETS": ["VSS"]
 }
