@@ -159,11 +159,10 @@ always @(posedge clk) begin
                       bias_mux_addr <= conv_bias_addr_0_w;
                       bload_state   <= 3'd1;
                   end
-            3'd1: begin bias_mux_addr <= conv_bias_addr_1_w; bload_state <= 3'd2; end
-            3'd2: begin bias_reg_0 <= bias_data_w; bias_mux_addr <= conv_bias_addr_2_w; bload_state <= 3'd3; end
-            3'd3: begin bias_reg_1 <= bias_data_w; bias_mux_addr <= conv_bias_addr_3_w; bload_state <= 3'd4; end
-            3'd4: begin bias_reg_2 <= bias_data_w; bload_state <= 3'd5; end
-            3'd5: begin bias_reg_3 <= bias_data_w; conv_start_gated <= 1'b1; bload_state <= 3'd0; end
+            3'd1: begin bias_reg_0 <= bias_data_w; bias_mux_addr <= conv_bias_addr_1_w; bload_state <= 3'd2; end
+            3'd2: begin bias_reg_1 <= bias_data_w; bias_mux_addr <= conv_bias_addr_2_w; bload_state <= 3'd3; end
+            3'd3: begin bias_reg_2 <= bias_data_w; bias_mux_addr <= conv_bias_addr_3_w; bload_state <= 3'd4; end
+            3'd4: begin bias_reg_3 <= bias_data_w; conv_start_gated <= 1'b1; bload_state <= 3'd0; end
             default: bload_state <= 3'd0;
         endcase
     end
