@@ -7,10 +7,8 @@ wire [15:0] rom_addr;
 wire signed [7:0] rom_data;
 wire signed [31:0] out_acc_0, out_acc_1, out_acc_2, out_acc_3;
 wire out_valid, done;
-
-// Real registered ROM — timing is handled correctly by iverilog
+// Combinational ROM — zero-latency, no clk port
 weight_rom u_rom (
-    .clk(clk),
     .addr(rom_addr),
     .data_out(rom_data)
 );
@@ -127,9 +125,9 @@ initial begin
     repeat(4) @(posedge clk);
     if (fail == 0)
         $display("ALL PASS — conv_engine_tb complete");
-    else
-        $display("%0d FAILURES", fail);
-    $finish;
+    else begin
+        $display("%0d FAILURES", fail); $fatal(1, "conv_engine_tb FAILED");
+    end
 end
 
 initial begin
