@@ -1,7 +1,6 @@
 /* verilator lint_off UNUSEDSIGNAL */
 `timescale 1ns/1ps
 module weight_rom (
-    input  wire        clk,
     input  wire [15:0] addr,
     output reg  signed [7:0] data_out
 );

@@ -121,7 +121,6 @@ wire in_fc = (fsm_state == 4'd6 || fsm_state == 4'd7);
 wire [15:0] weight_rom_addr_w = in_fc ? fc_rom_addr_w : conv_rom_addr_w;
 
 weight_rom u_weight_rom (
-    .clk(clk),
     .addr(weight_rom_addr_w),
     .data_out(weight_data_w)
 );
