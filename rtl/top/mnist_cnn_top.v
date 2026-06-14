@@ -234,7 +234,7 @@ wire       pool_done_sig;
 assign pool_wr_en_r   = pool_wr_en_reg;
 assign pool_wr_addr_r = pool_wr_addr_reg;
 assign pool_wr_bank   = act_wr_bank_w;
-assign pool_done_w    = pool_done_sig;
+assign pool_done_w    = pool_done_r;
 
 // Accumulate 4 conv outputs sequentially into max_pool
 reg [1:0]  mp_feed_cnt;
