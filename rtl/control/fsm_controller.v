@@ -37,9 +37,9 @@ module fsm_controller (
     output reg         act_rd_en,
     output reg         act_rd_bank,
     output reg  [12:0] act_rd_addr,
-    // Image buffer
-    output reg         img_rd_en,
-    output reg  [9:0]  img_rd_addr,
+    // Image buffer — conv_engine now owns img_rd_en/img_rd_addr directly;
+    // fsm_controller only supplies the base address for the current output pixel.
+    output wire [9:0]  img_base_addr,
     // Bias ROM — single port, muxed by top for FC; conv uses conv_bias_addr_0..3
     output reg  [7:0]  bias_addr,
     // FC result capture
@@ -110,6 +110,10 @@ wire [15:0] fc1_nb = 16'd1224 + ({8'd0,neuron_cnt}<<8)
 // fc2: 52424 + n*128
 wire [15:0] fc2_nb = 16'd52424 + ({12'd0,neuron_cnt[3:0]}<<7);
 
+// Conv1 output grid is 26x26. pixel_cnt (0..675) -> row*28+col base address
+// into the 28x28 image buffer. conv_engine adds the 3x3 window offsets itself.
+assign img_base_addr = (pixel_cnt / 10'd26) * 10'd28 + (pixel_cnt % 10'd26);
+
 // FIX A-03: requantize with calibrated right-shift before clamp
 // conv1 shift=5, conv2 shift=4, fc1 shift=2, fc2 shift=0
 function [7:0] requant_relu_clip;
@@ -134,7 +138,6 @@ always @(posedge clk) begin
         pool_rd_cnt<=0; argmax_cnt<=0; wr4_cnt<=0;
         act_wr_en<=0; act_wr_bank<=0; act_wr_addr<=0; act_wr_data<=0;
         act_rd_en<=0; act_rd_bank<=0; act_rd_addr<=0;
-        img_rd_en<=0; img_rd_addr<=0;
         bias_addr<=0;
         conv_filter_base_0<=0; conv_filter_base_1<=0;
         conv_filter_base_2<=0; conv_filter_base_3<=0;
@@ -146,7 +149,7 @@ always @(posedge clk) begin
         for (i=0;i<10;i=i+1) fc2_buf[i]<=0;
     end else begin
         conv_start<=0; pool_start<=0; pool_valid_in<=0; fc_start<=0;
-        act_wr_en<=0; act_rd_en<=0; img_rd_en<=0; inference_done<=0;
+        act_wr_en<=0; act_rd_en<=0; inference_done<=0;
 
         case (state)
             ST_IDLE: begin
@@ -176,14 +179,10 @@ always @(posedge clk) begin
                         conv_bias_addr_1 <= {5'd0, filter_cnt[2:0]} + 8'd1;
                         conv_bias_addr_2 <= {5'd0, filter_cnt[2:0]} + 8'd2;
                         conv_bias_addr_3 <= {5'd0, filter_cnt[2:0]} + 8'd3;
-                        img_rd_en   <= 1;
-                        img_rd_addr <= pixel_cnt;
                         conv_start  <= 1;
                         sub         <= SUB_WAIT;
                     end
                     SUB_WAIT: begin
-                        img_rd_en   <= 1;
-                        img_rd_addr <= pixel_cnt;
                         conv_start  <= 0;
                         if (conv_done) begin
                             wr4_cnt <= 0;

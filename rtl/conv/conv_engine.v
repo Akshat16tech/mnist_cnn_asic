@@ -1,12 +1,16 @@
 `timescale 1ns/1ps
 module conv_engine #(
     parameter NUM_IN_CH = 1,
-    parameter KERNEL    = 3
+    parameter KERNEL    = 3,
+    parameter IMG_WIDTH = 28
 )(
     input  wire        clk,
     input  wire        rst,
     input  wire        start,
-    input  wire signed [7:0]  act_in,
+    input  wire [9:0]  img_base_addr,
+    output reg          img_rd_en,
+    output reg  [9:0]   img_rd_addr,
+    input  wire signed [7:0]  img_rd_data,
     output reg  [15:0] rom_addr,
     input  wire signed [7:0]  rom_data,
     input  wire [15:0] filter_base_0,
@@ -29,7 +33,7 @@ localparam TOTAL    = KERNEL * KERNEL * NUM_IN_CH;  // 9 weights per filter
 
 // FSM states
 localparam IDLE     = 3'd0;
-localparam PRELOAD  = 3'd1;  // load all 4x9 weights into registers
+localparam PRELOAD  = 3'd1;  // load all 4x9 weights + 9 activations in parallel
 localparam CLEAR    = 3'd2;
 localparam ADDR0    = 3'd3;
 localparam ADDR1    = 3'd4;
@@ -39,6 +43,7 @@ localparam DONE_OUT = 3'd7;
 
 reg [2:0]  state;
 reg [5:0]  pre_cnt;   // counts 0..35 (4 filters x 9 weights)
+reg [3:0]  act_cnt;   // counts 0..9 (9 image taps, 3x3 window)
 reg [3:0]  mac_cnt;
 reg [3:0]  flush_cnt;
 reg [1:0]  clear_cnt;
@@ -52,6 +57,9 @@ reg signed [7:0] wbank_1 [0:8];
 reg signed [7:0] wbank_2 [0:8];
 reg signed [7:0] wbank_3 [0:8];
 
+// Activation registers: 9 positions (3x3 window around img_base_addr)
+reg signed [7:0] act_bank [0:8];
+
 // Current weight driven to each MAC
 reg signed [7:0] w0, w1, w2, w3;
 
@@ -59,6 +67,24 @@ wire signed [31:0] acc_0, acc_1, acc_2, acc_3;
 wire v0, v1, v2, v3;
 
 reg [15:0] base_0, base_1, base_2, base_3;
+
+function [9:0] win_offset;
+    input [3:0] idx;
+    begin
+        case (idx)
+            4'd0: win_offset = 10'd0;
+            4'd1: win_offset = 10'd1;
+            4'd2: win_offset = 10'd2;
+            4'd3: win_offset = IMG_WIDTH[9:0];
+            4'd4: win_offset = IMG_WIDTH[9:0] + 10'd1;
+            4'd5: win_offset = IMG_WIDTH[9:0] + 10'd2;
+            4'd6: win_offset = (IMG_WIDTH[9:0] << 1);
+            4'd7: win_offset = (IMG_WIDTH[9:0] << 1) + 10'd1;
+            4'd8: win_offset = (IMG_WIDTH[9:0] << 1) + 10'd2;
+            default: win_offset = 10'd0;
+        endcase
+    end
+endfunction
 
 mac_array u_mac_array (
     .clk(clk), .rst(rst), .en(mac_en), .clear(mac_clear),
@@ -78,7 +104,8 @@ always @(posedge clk) begin
         state <= IDLE;
         mac_en <= 0; mac_clear <= 0; mac_valid <= 0;
         mac_cnt <= 0; flush_cnt <= 0; clear_cnt <= 0;
-        pre_cnt <= 0; rom_addr <= 0;
+        pre_cnt <= 0; act_cnt <= 0; rom_addr <= 0;
+        img_rd_en <= 0; img_rd_addr <= 0;
         base_0 <= 0; base_1 <= 0; base_2 <= 0; base_3 <= 0;
         w0 <= 0; w1 <= 0; w2 <= 0; w3 <= 0; a_r <= 0;
         out_acc_0 <= 0; out_acc_1 <= 0; out_acc_2 <= 0; out_acc_3 <= 0;
@@ -86,6 +113,7 @@ always @(posedge clk) begin
         for (i = 0; i < 9; i = i + 1) begin
             wbank_0[i] <= 0; wbank_1[i] <= 0;
             wbank_2[i] <= 0; wbank_3[i] <= 0;
+            act_bank[i] <= 0;
         end
     end else begin
         mac_clear <= 0;
@@ -94,22 +122,23 @@ always @(posedge clk) begin
 
         case (state)
             IDLE: begin
-                mac_en <= 0; pre_cnt <= 0; clear_cnt <= 0;
+                mac_en <= 0; pre_cnt <= 0; clear_cnt <= 0; act_cnt <= 0;
                 if (start) begin
                     base_0 <= filter_base_0; base_1 <= filter_base_1;
                     base_2 <= filter_base_2; base_3 <= filter_base_3;
                     rom_addr <= filter_base_0;
+                    img_rd_en   <= 1;
+                    img_rd_addr <= img_base_addr + win_offset(4'd0);
                     state <= PRELOAD;
                 end
             end
 
-            // Load 9 weights for filter 0, then filter 1, 2, 3.
-            // ROM has 1-cycle latency so we address N, latch data next cycle.
+            // Load 9 weights per filter (4 filters) AND 9 activation taps,
+            // in parallel — independent memories/ports, so both finish
+            // well within the same window (act finishes in 10 cycles,
+            // weights take 37).
             PRELOAD: begin
-                // pre_cnt 0..8   -> filter 0 positions 0..8
-                // pre_cnt 9..17  -> filter 1 positions 0..8
-                // pre_cnt 18..26 -> filter 2 positions 0..8
-                // pre_cnt 27..35 -> filter 3 positions 0..8
+                // ---- weight loading (unchanged) ----
                 if (pre_cnt < 6'd9) begin
                     if (pre_cnt > 0)
                         wbank_0[pre_cnt - 1] <= rom_data;
@@ -138,9 +167,24 @@ always @(posedge clk) begin
                 if (pre_cnt == 6'd36) begin
                     wbank_3[8] <= rom_data;
                     pre_cnt <= 0;
-                    state <= CLEAR;
                 end else begin
                     pre_cnt <= pre_cnt + 1;
+                end
+
+                // ---- activation window loading (new) ----
+                if (act_cnt < 4'd9) begin
+                    if (act_cnt > 0)
+                        act_bank[act_cnt - 1] <= img_rd_data;
+                    img_rd_addr <= img_base_addr + win_offset(act_cnt);
+                    act_cnt <= act_cnt + 1;
+                end else if (act_cnt == 4'd9) begin
+                    act_bank[8] <= img_rd_data;
+                    img_rd_en <= 0;
+                    act_cnt <= act_cnt + 1;
+                end
+
+                if (pre_cnt == 6'd36) begin
+                    state <= CLEAR;
                 end
             end
 
@@ -157,13 +201,13 @@ always @(posedge clk) begin
                 mac_en <= 1;
                 w0 <= wbank_0[0]; w1 <= wbank_1[0];
                 w2 <= wbank_2[0]; w3 <= wbank_3[0];
-                a_r <= act_in;
+                a_r <= act_bank[0];
                 state <= ADDR1;
             end
 
             ADDR1: begin
                 mac_en <= 1; mac_valid <= 1;
-                a_r <= act_in;
+                a_r <= act_bank[1];
                 mac_cnt <= 1;
                 state <= RUN;
             end
@@ -172,7 +216,7 @@ always @(posedge clk) begin
                 mac_en <= 1; mac_valid <= 1;
                 w0 <= wbank_0[mac_cnt]; w1 <= wbank_1[mac_cnt];
                 w2 <= wbank_2[mac_cnt]; w3 <= wbank_3[mac_cnt];
-                a_r <= act_in;
+                a_r <= act_bank[mac_cnt];
                 mac_cnt <= mac_cnt + 1;
                 if (mac_cnt == TOTAL - 1) begin
                     flush_cnt <= 0; state <= FLUSH;

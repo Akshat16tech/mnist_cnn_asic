@@ -1,0 +1,920 @@
+=== Image 0  true label=7 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 75497
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 24960
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 10, 6, 0, 0, 0, 10, 0, 0, 0, 0, 5, 0, 0]
+checksum(all)       : 13984
+
+--- POOL2 ---
+pix(0,0) all channels: [30, 0, 20, 22, 16, 0, 0, 0, 10, 37, 0, 28, 0, 39, 0, 0]
+checksum(all)        : 7055
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=-5185 requant=0
+  neuron=1 raw=14448 requant=21
+  neuron=2 raw=23045 requant=34
+  neuron=3 raw=20982 requant=31
+  neuron=4 raw=-23852 requant=0
+  neuron=5 raw=-6354 requant=0
+  neuron=6 raw=-50905 requant=0
+  neuron=7 raw=-18303 requant=0
+  neuron=8 raw=17540 requant=26
+  neuron=9 raw=-15819 requant=0
+  neuron=10 raw=-59887 requant=0
+  neuron=11 raw=27755 requant=42
+  neuron=12 raw=1638 requant=2
+  neuron=13 raw=9861 requant=14
+  neuron=14 raw=14638 requant=22
+  neuron=15 raw=-68124 requant=0
+  neuron=16 raw=33027 requant=50
+  neuron=17 raw=-46280 requant=0
+  neuron=18 raw=-19061 requant=0
+  neuron=19 raw=-6650 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-12693, -6482, -7512, -2550, -17221, -21609, -29108, 25216, -4827, -8363]
+  predicted class: 7   true label: 7
+=== Image 1  true label=2 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 87596
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 30973
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 7, 9, 0, 0, 0, 10, 0, 0, 0, 0, 2, 0, 0]
+checksum(all)       : 18225
+
+--- POOL2 ---
+pix(0,0) all channels: [37, 0, 17, 18, 9, 0, 9, 5, 10, 10, 0, 0, 0, 25, 27, 0]
+checksum(all)        : 8588
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=-10710 requant=0
+  neuron=1 raw=70490 requant=106
+  neuron=2 raw=-36069 requant=0
+  neuron=3 raw=-55775 requant=0
+  neuron=4 raw=36588 requant=55
+  neuron=5 raw=11733 requant=17
+  neuron=6 raw=-16904 requant=0
+  neuron=7 raw=30217 requant=45
+  neuron=8 raw=-27507 requant=0
+  neuron=9 raw=-30769 requant=0
+  neuron=10 raw=-21637 requant=0
+  neuron=11 raw=-33528 requant=0
+  neuron=12 raw=11698 requant=17
+  neuron=13 raw=1187 requant=1
+  neuron=14 raw=636 requant=0
+  neuron=15 raw=-32586 requant=0
+  neuron=16 raw=11391 requant=17
+  neuron=17 raw=6526 requant=9
+  neuron=18 raw=-25330 requant=0
+  neuron=19 raw=-12341 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-3301, -13858, 33221, -23664, -21135, -31912, -759, -33524, 3035, -20733]
+  predicted class: 2   true label: 2
+=== Image 2  true label=1 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 62795
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 19816
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 8676
+
+--- POOL2 ---
+pix(0,0) all channels: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)        : 3955
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=-1385 requant=0
+  neuron=1 raw=10811 requant=16
+  neuron=2 raw=6230 requant=9
+  neuron=3 raw=22974 requant=34
+  neuron=4 raw=-19445 requant=0
+  neuron=5 raw=4734 requant=7
+  neuron=6 raw=12030 requant=18
+  neuron=7 raw=44172 requant=66
+  neuron=8 raw=-25498 requant=0
+  neuron=9 raw=-9945 requant=0
+  neuron=10 raw=6071 requant=9
+  neuron=11 raw=34257 requant=51
+  neuron=12 raw=369 requant=0
+  neuron=13 raw=5917 requant=8
+  neuron=14 raw=8437 requant=12
+  neuron=15 raw=14900 requant=22
+  neuron=16 raw=15795 requant=23
+  neuron=17 raw=23549 requant=35
+  neuron=18 raw=-10891 requant=0
+  neuron=19 raw=8948 requant=13
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-13122, 14249, -13601, -26061, -5143, -8082, -12326, -5167, -4750, -21017]
+  predicted class: 1   true label: 1
+=== Image 3  true label=0 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 88051
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 30481
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 19278
+
+--- POOL2 ---
+pix(0,0) all channels: [0, 0, 0, 10, 13, 0, 0, 0, 11, 0, 0, 0, 0, 3, 0, 0]
+checksum(all)        : 9326
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=21572 requant=32
+  neuron=1 raw=49000 requant=74
+  neuron=2 raw=-22735 requant=0
+  neuron=3 raw=-24981 requant=0
+  neuron=4 raw=-15922 requant=0
+  neuron=5 raw=10506 requant=15
+  neuron=6 raw=6193 requant=9
+  neuron=7 raw=-10402 requant=0
+  neuron=8 raw=2609 requant=3
+  neuron=9 raw=-39102 requant=0
+  neuron=10 raw=26195 requant=39
+  neuron=11 raw=-26362 requant=0
+  neuron=12 raw=-45780 requant=0
+  neuron=13 raw=3064 requant=4
+  neuron=14 raw=-28943 requant=0
+  neuron=15 raw=-24537 requant=0
+  neuron=16 raw=20801 requant=31
+  neuron=17 raw=-39656 requant=0
+  neuron=18 raw=-30470 requant=0
+  neuron=19 raw=-68027 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [26476, -30544, -3209, -11848, -4908, -5694, 373, -15572, -4291, 563]
+  predicted class: 0   true label: 0
+=== Image 4  true label=4 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 73663
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 26188
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 14289
+
+--- POOL2 ---
+pix(0,0) all channels: [0, 0, 0, 13, 13, 0, 0, 0, 11, 0, 0, 0, 0, 7, 0, 0]
+checksum(all)        : 7270
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=69925 requant=105
+  neuron=1 raw=-5967 requant=0
+  neuron=2 raw=-11814 requant=0
+  neuron=3 raw=46115 requant=69
+  neuron=4 raw=-29624 requant=0
+  neuron=5 raw=-1824 requant=0
+  neuron=6 raw=30495 requant=46
+  neuron=7 raw=18427 requant=27
+  neuron=8 raw=20538 requant=31
+  neuron=9 raw=-23264 requant=0
+  neuron=10 raw=-26030 requant=0
+  neuron=11 raw=10588 requant=16
+  neuron=12 raw=-58286 requant=0
+  neuron=13 raw=-17648 requant=0
+  neuron=14 raw=-23387 requant=0
+  neuron=15 raw=-15112 requant=0
+  neuron=16 raw=58898 requant=89
+  neuron=17 raw=7543 requant=11
+  neuron=18 raw=-26655 requant=0
+  neuron=19 raw=-41140 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-10532, -31425, -11427, -21427, 30643, -12839, -8668, -16519, 4136, 8369]
+  predicted class: 4   true label: 4
+=== Image 5  true label=1 ===
+Input pixel range: min=0 max=254
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 65154
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 20623
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 9712
+
+--- POOL2 ---
+pix(0,0) all channels: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)        : 4289
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=-3005 requant=0
+  neuron=1 raw=13672 requant=20
+  neuron=2 raw=1115 requant=1
+  neuron=3 raw=21363 requant=32
+  neuron=4 raw=-28394 requant=0
+  neuron=5 raw=7784 requant=11
+  neuron=6 raw=4633 requant=7
+  neuron=7 raw=51212 requant=77
+  neuron=8 raw=-30052 requant=0
+  neuron=9 raw=-10875 requant=0
+  neuron=10 raw=1934 requant=2
+  neuron=11 raw=42016 requant=63
+  neuron=12 raw=-1273 requant=0
+  neuron=13 raw=3540 requant=5
+  neuron=14 raw=6361 requant=9
+  neuron=15 raw=22842 requant=34
+  neuron=16 raw=17056 requant=25
+  neuron=17 raw=24799 requant=37
+  neuron=18 raw=-11980 requant=0
+  neuron=19 raw=6983 requant=10
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-13934, 16872, -13701, -33417, -7134, -13976, -11424, -813, -3384, -20921]
+  predicted class: 1   true label: 1
+=== Image 6  true label=4 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 78815
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 28940
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 16281
+
+--- POOL2 ---
+pix(0,0) all channels: [39, 0, 8, 24, 13, 0, 0, 0, 10, 13, 0, 0, 0, 21, 0, 0]
+checksum(all)        : 8514
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=62002 requant=93
+  neuron=1 raw=11288 requant=17
+  neuron=2 raw=-3698 requant=0
+  neuron=3 raw=65850 requant=99
+  neuron=4 raw=-22397 requant=0
+  neuron=5 raw=-3665 requant=0
+  neuron=6 raw=-4744 requant=0
+  neuron=7 raw=52584 requant=79
+  neuron=8 raw=-6292 requant=0
+  neuron=9 raw=-28350 requant=0
+  neuron=10 raw=-104497 requant=0
+  neuron=11 raw=24502 requant=37
+  neuron=12 raw=3338 requant=5
+  neuron=13 raw=-36476 requant=0
+  neuron=14 raw=-36025 requant=0
+  neuron=15 raw=-51634 requant=0
+  neuron=16 raw=61271 requant=92
+  neuron=17 raw=-4751 requant=0
+  neuron=18 raw=-24138 requant=0
+  neuron=19 raw=-10338 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-23180, -27371, -15275, -26803, 28196, -14134, -18650, -14698, 17321, 2387]
+  predicted class: 4   true label: 4
+=== Image 7  true label=9 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 74844
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 25913
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 12921
+
+--- POOL2 ---
+pix(0,0) all channels: [0, 0, 0, 9, 13, 0, 0, 0, 11, 0, 0, 0, 0, 3, 0, 0]
+checksum(all)        : 6557
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=21379 requant=32
+  neuron=1 raw=-19883 requant=0
+  neuron=2 raw=-13603 requant=0
+  neuron=3 raw=38986 requant=59
+  neuron=4 raw=-3450 requant=0
+  neuron=5 raw=568 requant=0
+  neuron=6 raw=-6836 requant=0
+  neuron=7 raw=26492 requant=40
+  neuron=8 raw=27995 requant=42
+  neuron=9 raw=-26269 requant=0
+  neuron=10 raw=-114161 requant=0
+  neuron=11 raw=357 requant=0
+  neuron=12 raw=-37565 requant=0
+  neuron=13 raw=-33915 requant=0
+  neuron=14 raw=-28692 requant=0
+  neuron=15 raw=-20506 requant=0
+  neuron=16 raw=36224 requant=54
+  neuron=17 raw=40343 requant=61
+  neuron=18 raw=-21541 requant=0
+  neuron=19 raw=-21657 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-24166, -19074, -6022, -12181, 7390, -7712, -27327, -19974, 9798, 12675]
+  predicted class: 9   true label: 9
+=== Image 8  true label=5 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 88795
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 31699
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 18775
+
+--- POOL2 ---
+pix(0,0) all channels: [4, 0, 0, 20, 13, 0, 0, 0, 9, 0, 0, 0, 0, 19, 0, 0]
+checksum(all)        : 9068
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=45154 requant=68
+  neuron=1 raw=-2443 requant=0
+  neuron=2 raw=-33019 requant=0
+  neuron=3 raw=-1017 requant=0
+  neuron=4 raw=-29330 requant=0
+  neuron=5 raw=31037 requant=47
+  neuron=6 raw=-13629 requant=0
+  neuron=7 raw=-16614 requant=0
+  neuron=8 raw=-12248 requant=0
+  neuron=9 raw=-39517 requant=0
+  neuron=10 raw=-44242 requant=0
+  neuron=11 raw=-45474 requant=0
+  neuron=12 raw=-55103 requant=0
+  neuron=13 raw=-22274 requant=0
+  neuron=14 raw=-27348 requant=0
+  neuron=15 raw=-23393 requant=0
+  neuron=16 raw=12151 requant=18
+  neuron=17 raw=-36191 requant=0
+  neuron=18 raw=-21118 requant=0
+  neuron=19 raw=-1144 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-1685, -32448, -16107, -23409, -18215, 22565, 11320, -31644, 3619, -6076]
+  predicted class: 5   true label: 5
+=== Image 9  true label=9 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 85907
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 30733
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 17787
+
+--- POOL2 ---
+pix(0,0) all channels: [0, 0, 0, 5, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)        : 8486
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=48235 requant=73
+  neuron=1 raw=-3129 requant=0
+  neuron=2 raw=-6842 requant=0
+  neuron=3 raw=58971 requant=89
+  neuron=4 raw=-57067 requant=0
+  neuron=5 raw=1629 requant=2
+  neuron=6 raw=-11147 requant=0
+  neuron=7 raw=7057 requant=10
+  neuron=8 raw=2949 requant=4
+  neuron=9 raw=-24265 requant=0
+  neuron=10 raw=-97241 requant=0
+  neuron=11 raw=11210 requant=16
+  neuron=12 raw=-40848 requant=0
+  neuron=13 raw=-879 requant=0
+  neuron=14 raw=-15555 requant=0
+  neuron=15 raw=2514 requant=3
+  neuron=16 raw=48198 requant=73
+  neuron=17 raw=-19901 requant=0
+  neuron=18 raw=-20979 requant=0
+  neuron=19 raw=-33834 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-23026, -36329, -24058, -10627, 9720, -9685, -36614, -1119, 4671, 24428]
+  predicted class: 9   true label: 9
+=== Image 10  true label=0 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 86317
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 31790
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 19201
+
+--- POOL2 ---
+pix(0,0) all channels: [19, 0, 1, 15, 13, 0, 0, 0, 12, 1, 0, 0, 0, 17, 0, 0]
+checksum(all)        : 8892
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=-1285 requant=0
+  neuron=1 raw=73722 requant=111
+  neuron=2 raw=-47302 requant=0
+  neuron=3 raw=-44980 requant=0
+  neuron=4 raw=-9132 requant=0
+  neuron=5 raw=2557 requant=3
+  neuron=6 raw=-38247 requant=0
+  neuron=7 raw=-2208 requant=0
+  neuron=8 raw=6121 requant=9
+  neuron=9 raw=-29521 requant=0
+  neuron=10 raw=35728 requant=54
+  neuron=11 raw=-92931 requant=0
+  neuron=12 raw=-18017 requant=0
+  neuron=13 raw=18292 requant=27
+  neuron=14 raw=-41231 requant=0
+  neuron=15 raw=-20469 requant=0
+  neuron=16 raw=-4026 requant=0
+  neuron=17 raw=-77936 requant=0
+  neuron=18 raw=-27145 requant=0
+  neuron=19 raw=-36275 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [40181, -22982, -2682, -24752, -23905, -6898, -7842, -13449, -10163, 4333]
+  predicted class: 0   true label: 0
+=== Image 11  true label=6 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 86374
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 33109
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 19266
+
+--- POOL2 ---
+pix(0,0) all channels: [21, 0, 6, 20, 13, 0, 0, 0, 9, 0, 0, 0, 0, 22, 0, 0]
+checksum(all)        : 9822
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=45318 requant=68
+  neuron=1 raw=54918 requant=83
+  neuron=2 raw=-16687 requant=0
+  neuron=3 raw=-30186 requant=0
+  neuron=4 raw=7207 requant=10
+  neuron=5 raw=33888 requant=51
+  neuron=6 raw=8990 requant=13
+  neuron=7 raw=33348 requant=50
+  neuron=8 raw=-29777 requant=0
+  neuron=9 raw=-35891 requant=0
+  neuron=10 raw=-16375 requant=0
+  neuron=11 raw=-11882 requant=0
+  neuron=12 raw=-5153 requant=0
+  neuron=13 raw=-1123 requant=0
+  neuron=14 raw=-40905 requant=0
+  neuron=15 raw=-52066 requant=0
+  neuron=16 raw=40242 requant=60
+  neuron=17 raw=-39246 requant=0
+  neuron=18 raw=-30216 requant=0
+  neuron=19 raw=-28243 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [10193, -43964, -8606, -25956, -6025, -703, 31746, -34196, 11201, -19679]
+  predicted class: 6   true label: 6
+=== Image 12  true label=9 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 77738
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 27861
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 15031
+
+--- POOL2 ---
+pix(0,0) all channels: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)        : 8186
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=57275 requant=86
+  neuron=1 raw=-15562 requant=0
+  neuron=2 raw=-9774 requant=0
+  neuron=3 raw=57102 requant=86
+  neuron=4 raw=-41625 requant=0
+  neuron=5 raw=-10225 requant=0
+  neuron=6 raw=8686 requant=13
+  neuron=7 raw=6342 requant=9
+  neuron=8 raw=12019 requant=18
+  neuron=9 raw=-31712 requant=0
+  neuron=10 raw=-56136 requant=0
+  neuron=11 raw=13037 requant=19
+  neuron=12 raw=-44892 requant=0
+  neuron=13 raw=4858 requant=7
+  neuron=14 raw=-5455 requant=0
+  neuron=15 raw=8949 requant=13
+  neuron=16 raw=44285 requant=67
+  neuron=17 raw=460 requant=0
+  neuron=18 raw=-26578 requant=0
+  neuron=19 raw=-20734 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-16782, -38650, -19489, -6267, 5169, -12305, -32124, -9132, 6390, 22595]
+  predicted class: 9   true label: 9
+=== Image 13  true label=0 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 82910
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 30283
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 17605
+
+--- POOL2 ---
+pix(0,0) all channels: [0, 0, 0, 11, 13, 0, 0, 0, 11, 0, 0, 0, 0, 5, 0, 0]
+checksum(all)        : 8285
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=4258 requant=6
+  neuron=1 raw=50761 requant=76
+  neuron=2 raw=-21692 requant=0
+  neuron=3 raw=-10849 requant=0
+  neuron=4 raw=-20547 requant=0
+  neuron=5 raw=2911 requant=4
+  neuron=6 raw=-24897 requant=0
+  neuron=7 raw=462 requant=0
+  neuron=8 raw=4314 requant=6
+  neuron=9 raw=-34050 requant=0
+  neuron=10 raw=26579 requant=40
+  neuron=11 raw=-74933 requant=0
+  neuron=12 raw=-30459 requant=0
+  neuron=13 raw=9513 requant=14
+  neuron=14 raw=-49986 requant=0
+  neuron=15 raw=1909 requant=2
+  neuron=16 raw=3398 requant=5
+  neuron=17 raw=-58669 requant=0
+  neuron=18 raw=-25222 requant=0
+  neuron=19 raw=-41400 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [31949, -19222, -12277, -17897, -19009, -540, -5140, -6152, -4949, 209]
+  predicted class: 0   true label: 0
+=== Image 14  true label=1 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 66856
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 21291
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 10342
+
+--- POOL2 ---
+pix(0,0) all channels: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)        : 4647
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=-12025 requant=0
+  neuron=1 raw=15432 requant=23
+  neuron=2 raw=3398 requant=5
+  neuron=3 raw=11745 requant=17
+  neuron=4 raw=-12675 requant=0
+  neuron=5 raw=3588 requant=5
+  neuron=6 raw=1853 requant=2
+  neuron=7 raw=39130 requant=59
+  neuron=8 raw=-22288 requant=0
+  neuron=9 raw=-13424 requant=0
+  neuron=10 raw=-23704 requant=0
+  neuron=11 raw=31210 requant=47
+  neuron=12 raw=9268 requant=14
+  neuron=13 raw=5889 requant=8
+  neuron=14 raw=-7429 requant=0
+  neuron=15 raw=14933 requant=22
+  neuron=16 raw=18941 requant=28
+  neuron=17 raw=32763 requant=49
+  neuron=18 raw=-14558 requant=0
+  neuron=19 raw=256 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-14627, 17948, -16013, -15734, -11627, -6796, -14579, -11581, 271, -12280]
+  predicted class: 1   true label: 1
+=== Image 15  true label=5 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 86329
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 31697
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 18343
+
+--- POOL2 ---
+pix(0,0) all channels: [25, 0, 17, 18, 13, 0, 0, 0, 9, 4, 0, 0, 0, 22, 0, 0]
+checksum(all)        : 8940
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=-13191 requant=0
+  neuron=1 raw=18808 requant=28
+  neuron=2 raw=-5277 requant=0
+  neuron=3 raw=-26147 requant=0
+  neuron=4 raw=34907 requant=52
+  neuron=5 raw=-4894 requant=0
+  neuron=6 raw=-58552 requant=0
+  neuron=7 raw=724 requant=1
+  neuron=8 raw=3072 requant=4
+  neuron=9 raw=-41007 requant=0
+  neuron=10 raw=-127568 requant=0
+  neuron=11 raw=-75287 requant=0
+  neuron=12 raw=33056 requant=50
+  neuron=13 raw=2346 requant=3
+  neuron=14 raw=-36161 requant=0
+  neuron=15 raw=-52812 requant=0
+  neuron=16 raw=-6934 requant=0
+  neuron=17 raw=-38110 requant=0
+  neuron=18 raw=-29668 requant=0
+  neuron=19 raw=45954 requant=69
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-32076, -10625, -24832, 7697, -35559, 25269, -22007, -18492, 964, -4791]
+  predicted class: 5   true label: 5
+=== Image 16  true label=9 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 79415
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 28085
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 16273
+
+--- POOL2 ---
+pix(0,0) all channels: [5, 0, 0, 21, 13, 0, 0, 0, 9, 0, 0, 0, 0, 16, 0, 0]
+checksum(all)        : 8602
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=57024 requant=86
+  neuron=1 raw=-13101 requant=0
+  neuron=2 raw=-12281 requant=0
+  neuron=3 raw=32012 requant=48
+  neuron=4 raw=-32311 requant=0
+  neuron=5 raw=-12316 requant=0
+  neuron=6 raw=-13278 requant=0
+  neuron=7 raw=-19399 requant=0
+  neuron=8 raw=28766 requant=43
+  neuron=9 raw=-24619 requant=0
+  neuron=10 raw=-54592 requant=0
+  neuron=11 raw=-11971 requant=0
+  neuron=12 raw=-60772 requant=0
+  neuron=13 raw=-3791 requant=0
+  neuron=14 raw=-26288 requant=0
+  neuron=15 raw=-15126 requant=0
+  neuron=16 raw=55691 requant=84
+  neuron=17 raw=-12961 requant=0
+  neuron=18 raw=-27563 requant=0
+  neuron=19 raw=-40060 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-13674, -38760, -13853, -11004, 3471, -16395, -21100, -6127, 5987, 25154]
+  predicted class: 9   true label: 9
+=== Image 17  true label=7 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 78882
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 27589
+
+--- CONV2 ---
+pix(0,0) all filters: [11, 0, 0, 31, 5, 0, 0, 0, 4, 8, 0, 0, 0, 32, 0, 0]
+checksum(all)       : 15597
+
+--- POOL2 ---
+pix(0,0) all channels: [22, 0, 38, 42, 15, 0, 0, 0, 7, 76, 0, 91, 0, 42, 4, 0]
+checksum(all)        : 7358
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=-7151 requant=0
+  neuron=1 raw=21261 requant=32
+  neuron=2 raw=31741 requant=48
+  neuron=3 raw=8675 requant=13
+  neuron=4 raw=-18275 requant=0
+  neuron=5 raw=-20732 requant=0
+  neuron=6 raw=-36810 requant=0
+  neuron=7 raw=-33200 requant=0
+  neuron=8 raw=30124 requant=45
+  neuron=9 raw=-17675 requant=0
+  neuron=10 raw=-60982 requant=0
+  neuron=11 raw=30439 requant=46
+  neuron=12 raw=-1408 requant=0
+  neuron=13 raw=10884 requant=16
+  neuron=14 raw=-1082 requant=0
+  neuron=15 raw=-77054 requant=0
+  neuron=16 raw=30920 requant=46
+  neuron=17 raw=-65782 requant=0
+  neuron=18 raw=-18921 requant=0
+  neuron=19 raw=-9778 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-8825, -13989, -5512, 73, -19841, -22231, -25487, 26283, -10410, -6102]
+  predicted class: 7   true label: 7
+=== Image 18  true label=3 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 94283
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 35770
+
+--- CONV2 ---
+pix(0,0) all filters: [26, 0, 1, 25, 0, 0, 0, 0, 0, 13, 0, 0, 0, 30, 0, 0]
+checksum(all)       : 19854
+
+--- POOL2 ---
+pix(0,0) all channels: [69, 18, 12, 25, 36, 15, 29, 69, 25, 50, 0, 25, 0, 31, 23, 0]
+checksum(all)        : 9510
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=26258 requant=39
+  neuron=1 raw=18530 requant=28
+  neuron=2 raw=-20870 requant=0
+  neuron=3 raw=126 requant=0
+  neuron=4 raw=12381 requant=18
+  neuron=5 raw=-6499 requant=0
+  neuron=6 raw=-21686 requant=0
+  neuron=7 raw=-4627 requant=0
+  neuron=8 raw=-513 requant=0
+  neuron=9 raw=-31178 requant=0
+  neuron=10 raw=-180420 requant=0
+  neuron=11 raw=-46945 requant=0
+  neuron=12 raw=-5929 requant=0
+  neuron=13 raw=-14972 requant=0
+  neuron=14 raw=-29974 requant=0
+  neuron=15 raw=-92706 requant=0
+  neuron=16 raw=30566 requant=46
+  neuron=17 raw=-19415 requant=0
+  neuron=18 raw=-31352 requant=0
+  neuron=19 raw=17483 requant=26
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-9827, -25487, -10527, 1618, -5539, -1515, -16835, -20430, 9088, 942]
+  predicted class: 8   true label: 3
+=== Image 19  true label=4 ===
+Input pixel range: min=0 max=255
+
+--- CONV1 ---
+pix(0,0) all filters: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)       : 70395
+
+--- POOL1 ---
+pix(0,0) all channels: [7, 17, 2, 26, 0, 0, 25, 0]
+checksum(all)        : 24254
+
+--- CONV2 ---
+pix(0,0) all filters: [0, 0, 0, 4, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+checksum(all)       : 12381
+
+--- POOL2 ---
+pix(0,0) all channels: [0, 0, 0, 7, 13, 0, 0, 0, 10, 0, 0, 0, 0, 2, 0, 0]
+checksum(all)        : 6754
+
+Flattened length: 400 (expect 400)
+
+--- FC1 (first 20 neurons) ---
+  neuron=0 raw=62131 requant=94
+  neuron=1 raw=-11239 requant=0
+  neuron=2 raw=6401 requant=9
+  neuron=3 raw=65795 requant=99
+  neuron=4 raw=-28230 requant=0
+  neuron=5 raw=-12634 requant=0
+  neuron=6 raw=41022 requant=62
+  neuron=7 raw=45206 requant=68
+  neuron=8 raw=3717 requant=5
+  neuron=9 raw=-29389 requant=0
+  neuron=10 raw=-49550 requant=0
+  neuron=11 raw=31064 requant=47
+  neuron=12 raw=-22747 requant=0
+  neuron=13 raw=-19790 requant=0
+  neuron=14 raw=-6690 requant=0
+  neuron=15 raw=-13962 requant=0
+  neuron=16 raw=41139 requant=62
+  neuron=17 raw=26775 requant=40
+  neuron=18 raw=-22072 requant=0
+  neuron=19 raw=-8190 requant=0
+
+--- FC2 (raw INT32, argmax = prediction) ---
+  values: [-27361, -17176, -6997, -25647, 35538, -9601, -13829, -3700, -4506, -10081]
+  predicted class: 4   true label: 4
