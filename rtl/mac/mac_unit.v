@@ -22,7 +22,7 @@ reg               s2_clear;
 reg signed [31:0] s2_bias;
 reg signed [31:0] s3_acc;
 reg               s3_valid;
-always @(posedge clk or posedge rst) begin
+always @(posedge clk) begin
     if (rst) begin
         s1_weight<=0; s1_act<=0; s1_valid<=0; s1_clear<=0; s1_bias<=0;
         s2_product<=0; s2_valid<=0; s2_clear<=0; s2_bias<=0;

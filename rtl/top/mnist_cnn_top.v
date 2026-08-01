@@ -3,6 +3,10 @@
 /* verilator lint_off UNUSEDSIGNAL */
 `timescale 1ns/1ps
 module mnist_cnn_top (
+`ifdef USE_POWER_PINS
+    inout wire          VDD,
+    inout wire          VSS,
+`endif
     input  wire        clk,
     input  wire        rst,
     input  wire [3:0]  s_awaddr,
@@ -31,6 +35,32 @@ rst_sync u_rst_sync (
     .rst_sync_out(rst_synced)
 );
 
+// ============================================================
+// RESET FANOUT BUFFER TREE (fixes BUG-003: single rst_synced net
+// was fanning out to ~1370 flip-flops across the whole die)
+// ============================================================
+wire rst_axi, rst_fsm, rst_bload, rst_imgbuf, rst_featbuf;
+wire rst_conv, rst_pooltot, rst_maxpool, rst_fc;
+
+// STEP 7 DECISION: reset fanout is deliberately, manually buffered here
+// rather than left to OpenROAD's automatic resizer. Reset trees need
+// controlled, predictable skew across clock/functional domains; a resizer
+// optimizing purely for area/timing on a normal net does not carry the
+// same reset-safety priority. rst_conv uses buf_16 (vs buf_4 elsewhere)
+// because the conv engine's reset fanout load is heavier -- a deliberate
+// drive-strength sizing decision, not an accident. Kept as-is; not routed
+// through automatic fanout repair.
+sky130_fd_sc_hd__buf_4 u_rstbuf_axi     (.A(rst_synced), .X(rst_axi));
+sky130_fd_sc_hd__buf_4 u_rstbuf_fsm     (.A(rst_synced), .X(rst_fsm));
+sky130_fd_sc_hd__buf_4 u_rstbuf_bload   (.A(rst_synced), .X(rst_bload));
+sky130_fd_sc_hd__buf_4 u_rstbuf_imgbuf  (.A(rst_synced), .X(rst_imgbuf));
+sky130_fd_sc_hd__buf_4 u_rstbuf_featbuf (.A(rst_synced), .X(rst_featbuf));
+sky130_fd_sc_hd__buf_16 u_rstbuf_conv   (.A(rst_synced), .X(rst_conv));
+sky130_fd_sc_hd__buf_4 u_rstbuf_pooltot (.A(rst_synced), .X(rst_pooltot));
+sky130_fd_sc_hd__buf_4 u_rstbuf_maxpool (.A(rst_synced), .X(rst_maxpool));
+sky130_fd_sc_hd__buf_4 u_rstbuf_fc      (.A(rst_synced), .X(rst_fc));
+// ============================================================
+
 // ---- AXI slave ----
 wire        ctrl_start;
 wire        status_done;
@@ -41,7 +71,7 @@ wire [9:0]  img_wr_addr_w;
 wire [7:0]  img_wr_data_w;
 
 axi_lite_slave u_axi (
-    .clk(clk),.rst(rst_synced),
+    .clk(clk),.rst(rst_axi),
     .s_awaddr(s_awaddr),.s_awvalid(s_awvalid),.s_awready(s_awready),
     .s_wdata(s_wdata),.s_wvalid(s_wvalid),.s_wready(s_wready),
     .s_bresp(s_bresp),.s_bvalid(s_bvalid),.s_bready(s_bready),
@@ -75,15 +105,30 @@ wire [12:0] act_wr_addr_w;
 wire [7:0]  act_wr_data_w;
 wire        act_rd_en_w, act_rd_bank_w;
 wire [12:0] act_rd_addr_w;
-wire        img_rd_en_w;
-wire [9:0]  img_rd_addr_w;
 wire [7:0]  bias_addr_w;
 wire signed [31:0] conv_out_0_w, conv_out_1_w, conv_out_2_w, conv_out_3_w;
 wire signed [31:0] fc_out_acc_w;
 wire signed [31:0] bias_data_w;
 
+wire [12:0] img_base_addr_w;
+wire [3:0]  conv_num_channels_w;
+wire [12:0] conv_chan_stride_w;
+wire [12:0] conv_plane_width_w;
+wire        conv_bank_sel_w;
+wire        conv_bank_sel_a, conv_bank_sel_b, conv_bank_sel_c;
+// STEP 7 DECISION: conv_bank_sel is manually split into 3 buffered copies
+// (a/b/c) rather than left as one heavily-loaded net for the automatic
+// resizer to fan out. This gives the resizer three independently-sized,
+// lighter loads instead of one large one. Verified via Step 2 timing
+// analysis that this net is NOT part of the current setup-violating path
+// (that path traces to auto-inserted fanoutNNNN cells on a different net,
+// u_conv.state[8] -- see docs/canonical_run.md).
+sky130_fd_sc_hd__buf_16 u_cbsbuf_a (.A(conv_bank_sel_w), .X(conv_bank_sel_a));
+sky130_fd_sc_hd__buf_16 u_cbsbuf_b (.A(conv_bank_sel_w), .X(conv_bank_sel_b));
+sky130_fd_sc_hd__buf_16 u_cbsbuf_c (.A(conv_bank_sel_w), .X(conv_bank_sel_c));
+
 fsm_controller u_fsm (
-    .clk(clk),.rst(rst_synced),.start(ctrl_start),
+    .clk(clk),.rst(rst_fsm),.start(ctrl_start),
     .conv_start(conv_start_w),.conv_done(conv_done_w),
     .conv_filter_base_0(conv_filter_base_0_w),
     .conv_filter_base_1(conv_filter_base_1_w),
@@ -99,14 +144,17 @@ fsm_controller u_fsm (
     .act_wr_en(act_wr_en_w),.act_wr_bank(act_wr_bank_w),
     .act_wr_addr(act_wr_addr_w),.act_wr_data(act_wr_data_w),
     .act_rd_en(act_rd_en_w),.act_rd_bank(act_rd_bank_w),.act_rd_addr(act_rd_addr_w),
-    .img_rd_en(img_rd_en_w),.img_rd_addr(img_rd_addr_w),
+    .img_base_addr(img_base_addr_w),
+    .conv_num_channels(conv_num_channels_w),
+    .conv_chan_stride(conv_chan_stride_w),
+    .conv_plane_width(conv_plane_width_w),
+    .conv_bank_sel(conv_bank_sel_w),
     .bias_addr(bias_addr_w),
     .fc_out_acc(fc_out_acc_w),
     .conv_out_0(conv_out_0_w),.conv_out_1(conv_out_1_w),
     .conv_out_2(conv_out_2_w),.conv_out_3(conv_out_3_w),
     .state(fsm_state),.inference_done(fsm_inference_done),
-    .busy(fsm_busy),.result_class(fsm_result_class),
-    .fc_requant_shift(fc_requant_shift_w)
+    .busy(fsm_busy),.result_class(fsm_result_class)
 );
 
 assign status_done       = fsm_inference_done;
@@ -121,10 +169,10 @@ wire in_fc = (fsm_state == 4'd6 || fsm_state == 4'd7);
 wire [15:0] weight_rom_addr_w = in_fc ? fc_rom_addr_w : conv_rom_addr_w;
 
 weight_rom u_weight_rom (
+    .clk(clk),
     .addr(weight_rom_addr_w),
     .data_out(weight_data_w)
 );
-
 // ---- Bias ROM + BUG-003 pre-loader ----
 wire in_conv = (fsm_state == 4'd2 || fsm_state == 4'd4);
 
@@ -143,7 +191,7 @@ bias_rom u_bias_rom (
 );
 
 always @(posedge clk) begin
-    if (rst_synced) begin
+    if (rst_bload) begin
         bload_state      <= 3'd0;
         bias_reg_0       <= 32'd0;
         bias_reg_1       <= 32'd0;
@@ -169,14 +217,17 @@ end
 
 // ---- Image Buffer ----
 wire signed [7:0] img_rd_data_w;
+wire        conv_img_rd_en_w;
+wire [12:0] conv_img_rd_addr_w;
+wire        conv_img_rd_bank_w;
 
 image_buffer u_img_buf (
-    .clk(clk),.rst(rst_synced),
+    .clk(clk),.rst(rst_imgbuf),
     .wr_en(img_wr_en_w),
     .wr_addr(img_wr_addr_w),
     .wr_data(img_wr_data_w),
-    .rd_en(img_rd_en_w),
-    .rd_addr(img_rd_addr_w),
+    .rd_en(conv_img_rd_en_w & ~conv_bank_sel_a),
+    .rd_addr(conv_img_rd_addr_w[9:0]),
     .rd_data(img_rd_data_w)
 );
 
@@ -186,29 +237,75 @@ wire signed [7:0] act_rd_data_w;
 wire        pool_wr_en_r;
 wire        pool_wr_bank;
 wire [12:0] pool_wr_addr_r;
-wire signed [7:0] pool_out_0_w;
+
+// BUG-FIX (Option A, approved): pool_out_0_w now driven directly from
+// mp_acc_r, the inline 4-way max accumulator in the pooling always-block
+// below (POOL1/POOL2 read-address restructure feeds it 4 real spatial
+// samples and it already computes the correct running max). Previously
+// this wire was driven by u_max_pool's pool_out_0 output instead, which
+// only received acc_in_0=act_rd_data_w with acc_in_1..3 hardwired to 0 —
+// i.e. it never actually reduced 4 samples, just relu-clipped whichever
+// single sample was on the bus when the valid pulse fired. mp_acc_r was
+// computed correctly but never consumed. u_max_pool is no longer wired
+// into the data path (see its instantiation below) but is NOT deleted
+// pending a separate, explicit confirmation step.
+function signed [7:0] mp_relu_clip;
+    input signed [31:0] v;
+    begin
+        if (v <= 0)        mp_relu_clip = 8'sd0;
+        else if (v > 127)  mp_relu_clip = 8'sd127;
+        else               mp_relu_clip = v[7:0];
+    end
+endfunction
+
+wire signed [7:0] pool_out_0_w = pool_out_captured_r;
 
 wire        fb_wr_en   = pool_wr_en_r ? 1'b1          : act_wr_en_w;
 wire        fb_wr_bank = pool_wr_en_r ? pool_wr_bank   : act_wr_bank_w;
 wire [12:0] fb_wr_addr = pool_wr_en_r ? pool_wr_addr_r : act_wr_addr_w;
 wire [7:0]  fb_wr_data = pool_wr_en_r ? pool_out_0_w   : act_wr_data_w;
 
+// fc_layer's own activation-address outputs (Option A1) — previously
+// left unconnected, causing the two PINMISSING warnings and disabling
+// feature_buffer reads entirely during FC1/FC2.
+wire        fc_act_rd_en_w;
+wire [12:0] fc_act_rd_addr_w;
+
+// 3-way read-port mux (was 2-way): CONV2 uses conv_engine's own read
+// interface; FC1/FC2 (in_fc) use fc_layer's own act_rd_en/act_rd_addr
+// (Option A1); everything else (POOL1/POOL2) uses the FSM's act_rd_en/
+// act_rd_addr, which is the only regime where the FSM still drives this
+// port directly. rd_bank_sel is unchanged: conv_engine's bank for CONV2,
+// FSM-owned act_rd_bank_w otherwise (FC1/FC2 rely on the FSM setting
+// act_rd_bank as a static per-call value, confirmed in fc_layer.v's own
+// comments — it does not own bank selection, only addr/en).
 feature_buffer u_feat_buf (
-    .clk(clk),.rst(rst_synced),
+    .clk(clk),.rst(rst_featbuf),
     .wr_en(fb_wr_en),.wr_bank_sel(fb_wr_bank),
     .wr_addr(fb_wr_addr),.wr_data(fb_wr_data),
-    .rd_en(act_rd_en_w),.rd_bank_sel(act_rd_bank_w),
-    .rd_addr(act_rd_addr_w),.rd_data(act_rd_data_w)
+    .rd_en(conv_bank_sel_b ? conv_img_rd_en_w :
+           (in_fc          ? fc_act_rd_en_w   : act_rd_en_w)),
+    .rd_bank_sel(conv_bank_sel_b ? conv_img_rd_bank_w : act_rd_bank_w),
+    .rd_addr(conv_bank_sel_b ? conv_img_rd_addr_w :
+             (in_fc          ? fc_act_rd_addr_w   : act_rd_addr_w)),
+    .rd_data(act_rd_data_w)
 );
 
 // ---- Conv Engine ----
-wire in_conv2 = (fsm_state == 4'd4);
-wire signed [7:0] conv_act_in = in_conv2 ? act_rd_data_w : img_rd_data_w;
+wire signed [7:0] conv_img_rd_data_w = conv_bank_sel_c ? act_rd_data_w : img_rd_data_w;
 
-conv_engine #(.NUM_IN_CH(1),.KERNEL(3)) u_conv (
-    .clk(clk),.rst(rst_synced),
+conv_engine #(.KERNEL(3)) u_conv (
+    .clk(clk),.rst(rst_conv),
     .start(conv_start_gated),
-    .act_in(conv_act_in),
+    .img_base_addr(img_base_addr_w),
+    .chan_stride(conv_chan_stride_w),
+    .num_channels(conv_num_channels_w),
+    .plane_width(conv_plane_width_w),
+    .bank_sel(conv_bank_sel_a),
+    .img_rd_en(conv_img_rd_en_w),
+    .img_rd_addr(conv_img_rd_addr_w),
+    .img_rd_bank(conv_img_rd_bank_w),
+    .img_rd_data(conv_img_rd_data_w),
     .rom_addr(conv_rom_addr_w),
     .rom_data(weight_data_w),
     .filter_base_0(conv_filter_base_0_w),
@@ -235,27 +332,28 @@ assign pool_wr_addr_r = pool_wr_addr_reg;
 assign pool_wr_bank   = act_wr_bank_w;
 assign pool_done_w    = pool_done_r;
 
-// Accumulate 4 conv outputs sequentially into max_pool
 reg [1:0]  mp_feed_cnt;
 reg        mp_valid_r;
 reg signed [31:0] mp_acc_r;
+reg signed [7:0]  pool_out_captured_r;
 reg [10:0] pool_out_cnt;
 reg [10:0] pool_total;
 
 always @(posedge clk) begin
-    if (rst_synced) begin
-        pool_total <= 11'd338;
+    if (rst_pooltot) begin
+        pool_total <= 11'd1352;
     end else begin
-        if (fsm_state == 4'd3) pool_total <= 11'd338;
-        else if (fsm_state == 4'd5) pool_total <= 11'd484;
+        if (fsm_state == 4'd3) pool_total <= 11'd1352;
+        else if (fsm_state == 4'd5) pool_total <= 11'd400;
     end
 end
 
 always @(posedge clk) begin
-    if (rst_synced) begin
+    if (rst_maxpool) begin
         mp_feed_cnt      <= 0;
         mp_valid_r       <= 0;
         mp_acc_r         <= 0;
+        pool_out_captured_r <= 0;
         pool_wr_en_reg   <= 0;
         pool_wr_addr_reg <= 0;
         pool_out_cnt     <= 0;
@@ -276,10 +374,14 @@ always @(posedge clk) begin
                 2'd2: mp_acc_r <= ($signed({{24{act_rd_data_w[7]}},act_rd_data_w}) > $signed(mp_acc_r)) ? {{24{act_rd_data_w[7]}},act_rd_data_w} : mp_acc_r;
                 2'd3: begin
                     mp_acc_r   <= ($signed({{24{act_rd_data_w[7]}},act_rd_data_w}) > $signed(mp_acc_r)) ? {{24{act_rd_data_w[7]}},act_rd_data_w} : mp_acc_r;
+                    pool_out_captured_r <= mp_relu_clip(($signed({{24{act_rd_data_w[7]}},act_rd_data_w}) > $signed(mp_acc_r)) ? {{24{act_rd_data_w[7]}},act_rd_data_w} : mp_acc_r);
                     mp_valid_r <= 1;
                 end
             endcase
             mp_feed_cnt <= mp_feed_cnt + 1;
+`ifdef COCOTB_SIM
+            $display("TRACE_POOL_RACE t=%0t mp_feed_cnt=%0d mp_acc_r=%0d mp_valid_r=%0d pool_wr_en_reg=%0d pool_out_cnt=%0d act_rd_data=%0d", $time, mp_feed_cnt, mp_acc_r, mp_valid_r, pool_wr_en_reg, pool_out_cnt, act_rd_data_w);
+`endif
         end
         if (mp_valid_r) begin
             pool_wr_en_reg   <= 1;
@@ -291,34 +393,25 @@ always @(posedge clk) begin
     end
 end
 
-max_pool #(.DATA_WIDTH(32)) u_max_pool (
-    .clk      (clk),
-    .rst      (rst_synced),
-    .start    (pool_start_w),
-    .valid_in (pool_valid_in_w),
-    .acc_in_0 ({{24{act_rd_data_w[7]}}, act_rd_data_w}),
-    .acc_in_1 (32'd0),
-    .acc_in_2 (32'd0),
-    .acc_in_3 (32'd0),
-    .pool_out_0(pool_out_0_w),
-    .done     (pool_done_sig)
-);
+// REMOVED (confirmed dead, both outputs unused): u_max_pool instance
+// previously here. pool_out_0 was already disconnected per the prior
+// BUG-FIX comment; verified done->pool_done_sig also had zero downstream
+// readers before deletion. Live pooling path is mp_acc_r/mp_relu_clip
+// logic above, unrelated to this module.
 
 // ---- FC Layer ----
-wire signed [7:0] fc_out_relu_w;
-wire [1:0] fc_requant_shift_w;
 
 fc_layer u_fc (
-    .clk(clk),.rst(rst_synced),
+    .clk(clk),.rst(rst_fc),
     .start(fc_start_w),
     .input_len(fc_input_len_w),
     .neuron_base_addr(fc_neuron_base_w),
     .act_in(act_rd_data_w),
+    .act_rd_en(fc_act_rd_en_w),
+    .act_rd_addr(fc_act_rd_addr_w),
     .rom_addr(fc_rom_addr_w),
     .rom_data(weight_data_w),
     .bias_in(bias_data_w),
-    .requant_shift(fc_requant_shift_w),
-    .out_relu(fc_out_relu_w),
     .out_acc(fc_out_acc_w),
     .out_valid(),.done(fc_done_w)
 );

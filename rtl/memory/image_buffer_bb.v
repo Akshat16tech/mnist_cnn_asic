@@ -1,3 +1,4 @@
+(* blackbox *)
 module image_buffer (
     input  wire        clk,
     input  wire        rst,
@@ -6,6 +7,6 @@ module image_buffer (
     input  wire [9:0]  wr_addr,
     input  wire [9:0]  rd_addr,
     input  wire signed [7:0] wr_data,
-    output reg  signed [7:0] rd_data
+    output wire signed [7:0] rd_data
 );
 endmodule

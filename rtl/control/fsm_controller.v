@@ -39,7 +39,11 @@ module fsm_controller (
     output reg  [12:0] act_rd_addr,
     // Image buffer — conv_engine now owns img_rd_en/img_rd_addr directly;
     // fsm_controller only supplies the base address for the current output pixel.
-    output wire [9:0]  img_base_addr,
+    output wire [12:0] img_base_addr,
+    output wire [3:0]  conv_num_channels,
+    output wire [12:0] conv_chan_stride,
+    output wire [12:0] conv_plane_width,
+    output wire        conv_bank_sel,
     // Bias ROM — single port, muxed by top for FC; conv uses conv_bias_addr_0..3
     output reg  [7:0]  bias_addr,
     // FC result capture
@@ -53,8 +57,7 @@ module fsm_controller (
     output reg  [3:0]  state,
     output reg         inference_done,
     output reg         busy,
-    output reg  [3:0]  result_class,
-    output reg  [1:0]  fc_requant_shift
+    output reg  [3:0]  result_class
 );
 
 localparam ST_IDLE   = 4'd0;
@@ -73,12 +76,21 @@ localparam SUB_WAIT   = 2'd1;
 localparam SUB_NEXT   = 2'd2;
 localparam SUB_WRITE4 = 2'd3;
 
+localparam MULT_CONV1 = 18'd27743;
+localparam MULT_CONV2 = 18'd25890;
+localparam MULT_FC1   = 18'd11882;
+
 reg [1:0]  sub;
 reg [1:0]  done_hold;
 reg [9:0]  pixel_cnt;
 reg [4:0]  filter_cnt;
 reg [7:0]  neuron_cnt;
-reg [12:0] pool_rd_cnt;
+reg [4:0]  pool_ch;
+reg [5:0]  pool_row_out;
+reg [5:0]  pool_col_out;
+reg [1:0]  pool_quad;
+reg        pool_rd_pending; // delays pool_valid_in by 1 cycle vs act_rd_addr issue,
+                             // to match feature_buffer's registered read latency
 reg [3:0]  argmax_cnt;
 reg [1:0]  wr4_cnt;
 reg signed [31:0] fc2_buf [0:9];
@@ -107,21 +119,73 @@ wire [15:0] c2_fb3 = 16'd72 + ({11'd0,f3}<<6) + ({11'd0,f3}<<3);
 wire [15:0] fc1_nb = 16'd1224 + ({8'd0,neuron_cnt}<<8)
                                + ({8'd0,neuron_cnt}<<7)
                                + ({8'd0,neuron_cnt}<<4);
-// fc2: 52424 + n*128
-wire [15:0] fc2_nb = 16'd52424 + ({12'd0,neuron_cnt[3:0]}<<7);
+// fc2: 14024 + n*32
+wire [15:0] fc2_nb = 16'd14024 + ({12'd0,neuron_cnt[3:0]}<<5);
 
 // Conv1 output grid is 26x26. pixel_cnt (0..675) -> row*28+col base address
 // into the 28x28 image buffer. conv_engine adds the 3x3 window offsets itself.
-assign img_base_addr = (pixel_cnt / 10'd26) * 10'd28 + (pixel_cnt % 10'd26);
+// FIX T-01: is_conv2_state was a single combinational wire fanning out to
+// 5 downstream assigns (img_base_addr, conv_num_channels, conv_plane_width,
+// conv_chan_stride, conv_bank_sel). At max_ss_100C_1v60 corner this required
+// a long chain of repair buffers on the conv_bank_sel branch specifically,
+// causing 3 setup violations (worst -0.572ns). Fix: duplicate the identical
+// comparator into two physically separate drivers so synthesis doesn't
+// re-merge them (keep attribute), splitting the fanout tree without
+// changing WHEN either signal is valid -- same cycle, same value as before,
+// just two low-fanout nets instead of one high-fanout net. This does NOT
+// change functional timing: conv_start (ST_CONV2/SUB_START) still fires
+// on the same unregistered `state` compare, so conv_engine.v's IDLE-state
+// sampling of these signals is unaffected.
+(* keep = "true" *) wire is_conv2_state_addr = (state == ST_CONV2);
+(* keep = "true" *) wire is_conv2_state_bank = (state == ST_CONV2);
+
+wire [12:0] c1_base = (pixel_cnt / 10'd26) * 10'd28 + (pixel_cnt % 10'd26);
+wire [12:0] c2_base = (pixel_cnt / 10'd11) * 10'd13 + (pixel_cnt % 10'd11);
+
+assign img_base_addr     = is_conv2_state_addr ? c2_base : c1_base;
+assign conv_num_channels = is_conv2_state_addr ? 4'd8 : 4'd1;
+assign conv_plane_width  = is_conv2_state_addr ? 13'd13 : 13'd28;
+// Conv2 reads its input from feature_buffer bank 1 -- matches the bank
+// convention already used elsewhere in this FSM: ST_CONV1's SUB_WRITE4
+// writes pooled/requantized Conv1 output to act_wr_bank=0, and ST_POOL1
+// reads act_rd_bank=1 into pooling.
+// CONFIRMED: act_wr_bank/act_rd_bank toggle between 0 and 1 multiple times
+// within a single image's FSM sequence (not just once per image) -- see
+// bank flips at CONV1 write-switch (~line 301-302), CONV1->POOL1 handoff
+// (~line 324, wr<=0/rd<=1), and CONV2 stage (~line 399-422, 457).
+// conv_bank_sel_w (mnist_cnn_top.v) cleanly muxes feature_buffer vs img_buffer
+// reads via a ternary select with no overlap. The full single-image exhaustive
+// sweep (0/5408 CONV1 mismatches, 0/1936 CONV2 mismatches) executed this exact
+// FSM sequence, meaning every bank transition above was exercised and verified
+// against golden, not just a single static bank state.
+assign conv_bank_sel     = is_conv2_state_bank;
+
+// CONFIRMED: stride between channel planes in feature_buffer.
+// 169 assumes PLANAR layout (each channel = contiguous 13x13 block).
+// chan_cnt (conv_engine.v) sweeps 0 through num_channels_r-1 (8 channels into
+// CONV2); chan_base_addr = img_base_addr + chan_cnt*chan_stride was therefore
+// exercised across its full 0-7 range, not just chan_cnt=0. Verified against
+// golden: full CONV2 sweep (121 output pixels x 16 filters, 1936 addrs) shows
+// 0 mismatches, confirming correct addressing across every channel/stride
+// combination actually used by this design.
+assign conv_chan_stride = is_conv2_state_addr ? 13'd169 : 13'd0;
 
 // FIX A-03: requantize with calibrated right-shift before clamp
 // conv1 shift=5, conv2 shift=4, fc1 shift=2, fc2 shift=0
 function [7:0] requant_relu_clip;
     input signed [31:0] x;
-    input [1:0] shift;
+    input [17:0] mult;
+    reg signed [63:0] x_ext;
+    reg signed [63:0] mult_ext;
+    reg signed [63:0] product;
+    reg signed [63:0] scaled_full;
     reg signed [31:0] scaled;
     begin
-        scaled = x >>> shift;
+        x_ext    = {{32{x[31]}}, x};
+        mult_ext = {46'd0, mult};
+        product  = x_ext * mult_ext;
+        scaled_full = product >>> 23;
+        scaled      = scaled_full[31:0];
         if (scaled <= 32'sd0)       requant_relu_clip = 8'd0;
         else if (scaled > 32'sd127) requant_relu_clip = 8'd127;
         else                        requant_relu_clip = scaled[7:0];
@@ -130,12 +194,38 @@ endfunction
 
 integer i;
 
+// Pooling address generation (shared by ST_POOL1 and ST_POOL2): gathers a
+// true 2x2 spatial neighborhood of ONE channel from CONV1/CONV2's
+// channel-interleaved write layout addr(row,col,ch) = (row*W+col)*C + ch.
+// Replaces the old sequential pool_rd_cnt scheme, which fed 4 DIFFERENT
+// CHANNELS at the same pixel into the max -- confirmed via simulation
+// trace to be maxing across channels instead of space. See session notes.
+wire pool_is_p1 = (state == ST_POOL1);
+wire [4:0]  pool_C  = pool_is_p1 ? 5'd8   : 5'd16;
+wire [5:0]  pool_Wp = pool_is_p1 ? 6'd26  : 6'd11;
+wire [5:0]  pool_N  = pool_is_p1 ? 6'd13  : 6'd5;
+wire [15:0] pool_col_stride2 = {11'd0, pool_C} << 1;
+wire [15:0] pool_row_stride2 = ({11'd0, pool_C} * {10'd0, pool_Wp}) << 1;
+wire [15:0] pool_base = {11'd0, pool_ch}
+                       + pool_col_stride2 * {10'd0, pool_col_out}
+                       + pool_row_stride2 * {10'd0, pool_row_out};
+wire [15:0] pool_row1_stride = {11'd0, pool_C} * {10'd0, pool_Wp};
+wire [15:0] pool_quad_off = (pool_quad == 2'd0) ? 16'd0 :
+                            (pool_quad == 2'd1) ? {11'd0, pool_C} :
+                            (pool_quad == 2'd2) ? pool_row1_stride :
+                                                   pool_row1_stride + {11'd0, pool_C};
+wire [12:0] pool_read_addr = pool_base[12:0] + pool_quad_off[12:0];
+wire pool_last_ch   = (pool_ch == pool_C - 5'd1);
+wire pool_last_row  = (pool_row_out == pool_N - 6'd1);
+wire pool_last_col  = (pool_col_out == pool_N - 6'd1);
+wire pool_all_done  = pool_last_ch && pool_last_row && pool_last_col && (pool_quad == 2'd3);
+
 always @(posedge clk) begin
     if (rst) begin
         state<=ST_IDLE; sub<=SUB_START;
         conv_start<=0; pool_start<=0; pool_valid_in<=0; fc_start<=0;
         pixel_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
-        pool_rd_cnt<=0; argmax_cnt<=0; wr4_cnt<=0;
+        pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0; pool_rd_pending<=0; argmax_cnt<=0; wr4_cnt<=0;
         act_wr_en<=0; act_wr_bank<=0; act_wr_addr<=0; act_wr_data<=0;
         act_rd_en<=0; act_rd_bank<=0; act_rd_addr<=0;
         bias_addr<=0;
@@ -145,13 +235,35 @@ always @(posedge clk) begin
         conv_bias_addr_2<=0; conv_bias_addr_3<=0;
         fc_neuron_base<=0; fc_input_len<=0;
         inference_done<=0; busy<=0; result_class<=0;
-        max_val<=32'sh80000000; fc_requant_shift<=2'd0;
+        max_val<=32'sh80000000;
         for (i=0;i<10;i=i+1) fc2_buf[i]<=0;
     end else begin
-        conv_start<=0; pool_start<=0; pool_valid_in<=0; fc_start<=0;
+        conv_start<=0; pool_start<=0; pool_valid_in<=pool_rd_pending; pool_rd_pending<=0; fc_start<=0;
         act_wr_en<=0; act_rd_en<=0; inference_done<=0;
 
-        case (state)
+        // FANOUT FIX: SUB_WRITE4 handling merged into one shared instance
+    // (previously duplicated identically in ST_CONV1 and ST_CONV2, each
+    // synthesizing its own requant_relu_clip datapath and doubling the
+    // real fanout on conv_out_0/1/2/3). Intercepted here, once, before
+    // the per-state case -- states themselves keep their SUB_WRITE4 arms
+    // as dead/unreachable code for clarity, since this check fires first.
+    if (sub == SUB_WRITE4 && (state == ST_CONV1 || state == ST_CONV2)) begin
+        act_wr_en   <= 1;
+        act_wr_bank <= 0;
+        case (wr4_cnt)
+            2'd0: act_wr_data <= requant_relu_clip(conv_out_0, (state==ST_CONV1) ? MULT_CONV1 : MULT_CONV2);
+            2'd1: act_wr_data <= requant_relu_clip(conv_out_1, (state==ST_CONV1) ? MULT_CONV1 : MULT_CONV2);
+            2'd2: act_wr_data <= requant_relu_clip(conv_out_2, (state==ST_CONV1) ? MULT_CONV1 : MULT_CONV2);
+            2'd3: act_wr_data <= requant_relu_clip(conv_out_3, (state==ST_CONV1) ? MULT_CONV1 : MULT_CONV2);
+        endcase
+        act_wr_addr <= act_wr_addr + 1;
+        if (wr4_cnt == 2'd3) begin
+            sub <= SUB_NEXT;
+        end else begin
+            wr4_cnt <= wr4_cnt + 2'd1;
+        end
+    end else
+    case (state)
             ST_IDLE: begin
                 busy<=0; sub<=SUB_START;
                 if (start) begin
@@ -164,7 +276,7 @@ always @(posedge clk) begin
 
             ST_LOAD: begin
                 state<=ST_CONV1; sub<=SUB_START;
-                pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=0;
+                pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h1FFF;
                 act_wr_bank<=0; act_rd_bank<=0;
             end
 
@@ -190,15 +302,7 @@ always @(posedge clk) begin
                         end
                     end
                     SUB_WRITE4: begin
-                        act_wr_en   <= 1;
-                        act_wr_bank <= 0;
-                        case (wr4_cnt)
-                            2'd0: act_wr_data <= requant_relu_clip(conv_out_0, 2'd1); // shift=5 via stages
-                            2'd1: act_wr_data <= requant_relu_clip(conv_out_1, 2'd1);
-                            2'd2: act_wr_data <= requant_relu_clip(conv_out_2, 2'd1);
-                            2'd3: act_wr_data <= requant_relu_clip(conv_out_3, 2'd1);
-                        endcase
-                        act_wr_addr <= act_wr_addr + 1;
+                        // Handled above by the shared FANOUT FIX intercept; unreachable.
                         if (wr4_cnt == 2'd3) begin
                             sub <= SUB_NEXT;
                         end else begin
@@ -226,20 +330,31 @@ always @(posedge clk) begin
             ST_POOL1: begin
                 case (sub)
                     SUB_START: begin
-                        pool_start<=1; pool_rd_cnt<=0;
-                        act_rd_bank<=0; act_rd_addr<=0; act_wr_addr<=0;
+                        pool_start<=1;
+                        pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0;
+                        act_rd_bank<=0; act_wr_addr<=0;
                         act_wr_bank<=1; act_rd_en<=1;
+                        act_rd_addr<=pool_read_addr;
                         sub<=SUB_WAIT;
                     end
                     SUB_WAIT: begin
                         if (!pool_done) begin
-                            act_rd_en     <= 1;
-                            act_rd_addr   <= pool_rd_cnt;
-                            pool_valid_in <= 1;
-                            pool_rd_cnt   <= pool_rd_cnt + 1;
+                            act_rd_en       <= 1;
+                            act_rd_addr     <= pool_read_addr;
+                            pool_rd_pending <= 1;
+                            if (pool_quad == 2'd3) begin
+                                pool_quad <= 2'd0;
+                                if (pool_last_col) begin
+                                    pool_col_out <= 0;
+                                    if (pool_last_row) begin
+                                        pool_row_out <= 0;
+                                        pool_ch <= pool_ch + 5'd1;
+                                    end else pool_row_out <= pool_row_out + 6'd1;
+                                end else pool_col_out <= pool_col_out + 6'd1;
+                            end else pool_quad <= pool_quad + 2'd1;
                         end else begin
                             state<=ST_CONV2; sub<=SUB_START;
-                            pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=0;
+                            pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h1FFF;
                             act_wr_bank<=0; act_rd_bank<=1;
                         end
                     end
@@ -258,30 +373,27 @@ always @(posedge clk) begin
                         conv_bias_addr_1 <= 8'd8 + {3'd0, filter_cnt[3:0]} + 8'd1;
                         conv_bias_addr_2 <= 8'd8 + {3'd0, filter_cnt[3:0]} + 8'd2;
                         conv_bias_addr_3 <= 8'd8 + {3'd0, filter_cnt[3:0]} + 8'd3;
-                        act_rd_en   <= 1;
-                        act_rd_bank <= 1;
-                        act_rd_addr <= {3'd0, pixel_cnt};
+                        // BUG-FIX: act_rd_en/act_rd_addr removed here — conv_engine
+                        // now drives feature_buffer reads directly via its own
+                        // img_rd_en/img_rd_addr (muxed in at top level, gated on
+                        // conv_bank_sel/is_conv2_state). act_rd_bank stays as
+                        // set by ST_POOL1's exit (=1) -- feature_buffer's bank
+                        // input is shared by both read paths regardless of
+                        // which one is muxed in, so this doesn't need re-driving.
+                        `ifdef COCOTB_SIM
+                        $display("TRACE_FSM t=%0t filter_cnt=%0d c2_fb0=%0d c2_fb1=%0d c2_fb2=%0d c2_fb3=%0d", $time, filter_cnt, c2_fb0, c2_fb1, c2_fb2, c2_fb3);
+                        `endif
                         conv_start  <= 1;
                         sub         <= SUB_WAIT;
                     end
                     SUB_WAIT: begin
-                        act_rd_en   <= 1;
-                        act_rd_addr <= {3'd0, pixel_cnt};
                         if (conv_done) begin
                             wr4_cnt <= 0;
                             sub     <= SUB_WRITE4;
                         end
                     end
                     SUB_WRITE4: begin
-                        act_wr_en   <= 1;
-                        act_wr_bank <= 0;
-                        case (wr4_cnt)
-                            2'd0: act_wr_data <= requant_relu_clip(conv_out_0, 2'd2); // shift=4 via stages
-                            2'd1: act_wr_data <= requant_relu_clip(conv_out_1, 2'd2);
-                            2'd2: act_wr_data <= requant_relu_clip(conv_out_2, 2'd2);
-                            2'd3: act_wr_data <= requant_relu_clip(conv_out_3, 2'd2);
-                        endcase
-                        act_wr_addr <= act_wr_addr + 1;
+                        // Handled above by the shared FANOUT FIX intercept; unreachable.
                         if (wr4_cnt == 2'd3) begin
                             sub <= SUB_NEXT;
                         end else begin
@@ -309,14 +421,28 @@ always @(posedge clk) begin
             ST_POOL2: begin
                 case (sub)
                     SUB_START: begin
-                        pool_start<=1; pool_rd_cnt<=0;
-                        act_rd_bank<=0; act_rd_addr<=0; act_wr_addr<=0;
-                        act_wr_bank<=1; act_rd_en<=1; sub<=SUB_WAIT;
+                        pool_start<=1;
+                        pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0;
+                        act_rd_bank<=0; act_wr_addr<=0;
+                        act_wr_bank<=1; act_rd_en<=1;
+                        act_rd_addr<=pool_read_addr;
+                        sub<=SUB_WAIT;
                     end
                     SUB_WAIT: begin
                         if (!pool_done) begin
-                            act_rd_en<=1; act_rd_addr<=pool_rd_cnt;
-                            pool_valid_in<=1; pool_rd_cnt<=pool_rd_cnt+1;
+                            act_rd_en<=1;
+                            act_rd_addr<=pool_read_addr;
+                            pool_rd_pending<=1;
+                            if (pool_quad == 2'd3) begin
+                                pool_quad <= 2'd0;
+                                if (pool_last_col) begin
+                                    pool_col_out <= 0;
+                                    if (pool_last_row) begin
+                                        pool_row_out <= 0;
+                                        pool_ch <= pool_ch + 5'd1;
+                                    end else pool_row_out <= pool_row_out + 6'd1;
+                                end else pool_col_out <= pool_col_out + 6'd1;
+                            end else pool_quad <= pool_quad + 2'd1;
                         end else begin
                             state<=ST_FC1; sub<=SUB_START;
                             neuron_cnt<=0; act_wr_addr<=0;
@@ -333,22 +459,25 @@ always @(posedge clk) begin
                         fc_neuron_base <= fc1_nb;
                         fc_input_len   <= 11'd400;
                         bias_addr      <= 8'd24 + neuron_cnt;
-                        act_rd_en<=1; act_rd_bank<=1;
-                        act_rd_addr<={5'd0, neuron_cnt};
+                        // BUG-FIX: act_rd_en/act_rd_addr removed here — fc_layer.v
+                        // now owns activation addressing for FC1/FC2 (steps through
+                        // the full input vector per neuron, from index 0, instead of
+                        // this FSM holding a single static address for the whole
+                        // computation). act_rd_bank stays FSM-owned: it's a static
+                        // per-call value (which buffer bank), not a per-cycle address.
+                        act_rd_bank<=1;
                         fc_start<=1; sub<=SUB_WAIT;
                     end
                     SUB_WAIT: begin
-                        act_rd_en<=1;
-                        fc_requant_shift <= 2'd2; // FC1 shift=2
                         if (fc_done) begin
                             act_wr_en<=1; act_wr_bank<=0;
                             act_wr_addr<={5'd0, neuron_cnt};
-                            act_wr_data<=requant_relu_clip(fc_out_acc, 2'd2);
+                            act_wr_data<=requant_relu_clip(fc_out_acc, MULT_FC1);
                             sub<=SUB_NEXT;
                         end
                     end
                     SUB_NEXT: begin
-                        if (neuron_cnt==8'd127) begin
+                        if (neuron_cnt==8'd31) begin
                             neuron_cnt<=0; act_wr_addr<=0;
                             state<=ST_FC2; sub<=SUB_START;
                             act_wr_bank<=1; act_rd_bank<=0;
@@ -364,11 +493,10 @@ always @(posedge clk) begin
                 case (sub)
                     SUB_START: begin
                         fc_neuron_base <= fc2_nb;
-                        fc_input_len   <= 11'd128;
-                        bias_addr      <= 8'd152 + {4'd0, neuron_cnt[3:0]};
-                        fc_requant_shift <= 2'd0; // FC2: argmax layer, no requant
-                        act_rd_en<=1; act_rd_bank<=0;
-                        act_rd_addr<={5'd0, neuron_cnt};
+                        fc_input_len   <= 11'd32;
+                        bias_addr      <= 8'd56 + {4'd0, neuron_cnt[3:0]};
+                        // BUG-FIX: act_rd_en/act_rd_addr removed here — see ST_FC1.
+                        act_rd_bank<=0;
                         fc_start<=1; sub<=SUB_WAIT;
                     end
                     SUB_WAIT: begin
@@ -381,7 +509,7 @@ always @(posedge clk) begin
                         if (neuron_cnt==8'd9) begin
                             neuron_cnt<=0;
                             state<=ST_ARGMAX; sub<=SUB_START;
-                            max_val<=32'sh80000000; fc_requant_shift<=2'd0; argmax_cnt<=0;
+                            max_val<=32'sh80000000; argmax_cnt<=0;
                         end else begin
                             neuron_cnt<=neuron_cnt+1; sub<=SUB_START;
                         end

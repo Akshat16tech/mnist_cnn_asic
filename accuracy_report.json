@@ -1,26 +1,26 @@
 {
-  "fp32_accuracy": 99.17,
-  "int8_accuracy": 98.75,
-  "accuracy_delta": 0.42,
+  "fp32_accuracy": 99.03,
+  "int8_accuracy": 99.02,
+  "accuracy_delta": 0.01,
   "test_set_size": 10000,
   "calibration_set_size": 1000,
   "calibration_indices": "0-999",
   "weight_scales": {
-    "conv1": 0.006007,
-    "conv2": 0.00483272,
-    "fc1": 0.00402665,
-    "fc2": 0.00397128
+    "conv1": 0.00613928,
+    "conv2": 0.00663118,
+    "fc1": 0.00430882,
+    "fc2": 0.00388438
   },
   "bias_scales": {
-    "conv1": 4.72992e-05,
-    "conv2": 3.80529e-05,
-    "fc1": 3.17059e-05,
-    "fc2": 3.12699e-05
+    "conv1": 0.0001363928,
+    "conv2": 0.0002734755,
+    "fc1": 0.0003818047,
+    "fc2": 0.0010470098
   },
   "act_scales_calibrated": {
-    "conv1": 0.04241477,
-    "conv2": 0.07756939,
-    "fc1": 0.20618891
+    "conv1": 0.04124082,
+    "conv2": 0.08860996,
+    "fc1": 0.26954326
   },
   "zero_points": {
     "conv1": 0,
@@ -28,5 +28,5 @@
     "fc1": 0,
     "fc2": 0
   },
-  "generated": "2026-05-29T16:10:33.586902"
+  "generated": "2026-07-27T11:22:56.087998"
 }

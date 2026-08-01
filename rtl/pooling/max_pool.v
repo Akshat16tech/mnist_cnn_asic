@@ -37,7 +37,7 @@ reg [1:0] collect_cnt;
 reg active;
 reg [7:0] group_cnt;
 
-always @(posedge clk or posedge rst) begin
+always @(posedge clk) begin
     if (rst) begin
         collect_cnt <= 0;
         group_cnt   <= 0;

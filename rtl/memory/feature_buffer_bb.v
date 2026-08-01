@@ -1,3 +1,4 @@
+(* blackbox *)
 module feature_buffer (
     input  wire        clk,
     input  wire        rst,
@@ -8,6 +9,6 @@ module feature_buffer (
     input  wire        rd_en,
     input  wire        rd_bank_sel,
     input  wire [12:0] rd_addr,
-    output reg  signed [7:0] rd_data
+    output wire signed [7:0] rd_data
 );
 endmodule
