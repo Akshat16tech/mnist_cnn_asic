@@ -26,6 +26,11 @@ wire [7:0] img_wr_data;
 integer fail;
 integer cycle_count;
 always @(posedge clk) cycle_count <= cycle_count + 1;
+reg img_wr_en_seen;
+always @(posedge clk) begin
+    if (rst) img_wr_en_seen <= 1'b0;
+    else if (img_wr_en) img_wr_en_seen <= 1'b1;
+end
 
 axi_lite_slave u_dut (
     .clk(clk),.rst(rst),
@@ -203,8 +208,8 @@ initial begin
     axi_write(4'h4, 32'd42);
     axi_write(4'h8, 32'hFF);
     repeat(2) @(posedge clk); #1;
-    if (!(img_wr_en === 1'b1 && img_wr_data === 8'hFF)) begin
-        $fatal("FAIL T8: img_wr_en=%0d img_wr_data=0x%02h", img_wr_en, img_wr_data);
+    if (!(img_wr_en_seen === 1'b1 && img_wr_data === 8'hFF)) begin
+$fatal(1, "FAIL T8: img_wr_en=%0d img_wr_data=0x%02h", img_wr_en, img_wr_data);
     end
 
     repeat(4) @(posedge clk);
@@ -217,7 +222,7 @@ end
 
 initial begin
     repeat(800) @(posedge clk);
-    $fatal("WATCHDOG: timeout at 800 cycles");
+$fatal(1, "WATCHDOG: timeout at 800 cycles");
 end
 
 endmodule

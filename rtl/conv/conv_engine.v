@@ -177,7 +177,7 @@ always @(posedge clk) begin
                     img_rd_addr <= img_base_addr + win_offset(4'd0, plane_width);
                     state <= PRELOAD;
                     `ifdef COCOTB_SIM
-                    $display("TRACE_C2_ADDR t=%0t base=%0d rd_addr=%0d chan=%0d filter_base_0=%0d", $time, img_base_addr, img_rd_addr, chan_cnt, filter_base_0);
+                    //$display("TRACE_C2_ADDR t=%0t base=%0d rd_addr=%0d chan=%0d filter_base_0=%0d", $time, img_base_addr, img_rd_addr, chan_cnt, filter_base_0);
                     `endif
                 end
             end
@@ -202,7 +202,7 @@ always @(posedge clk) begin
             PRELOAD: begin
                 if (pre_cnt <= 6'd37)
                     `ifdef COCOTB_SIM
-                    $display("TRACE t=%0t chan=%0d pre_cnt=%0d rom_addr=%0d rom_data=%0d", $time, chan_cnt, pre_cnt, rom_addr, rom_data);
+                    //                    $display("TRACE t=%0t chan=%0d pre_cnt=%0d rom_addr=%0d rom_data=%0d", $time, chan_cnt, pre_cnt, rom_addr, rom_data);
                     `endif
                 // ---- Address issue: same cadence as before, wbank_3 range fixed ----
                 if (pre_cnt < 6'd9)
@@ -252,12 +252,12 @@ if (pre_cnt >= 6'd2 && pre_cnt <= 6'd10)
                 else if (act_cnt == 4'd9)
                     img_rd_en <= 0;
 
-                `ifdef COCOTB_SIM
-                if (act_cnt < 4'd12) $display("TRACE_ACT_CAP t=%0t act_cnt=%0d img_rd_addr=%0d img_rd_data=%0d chan_base=%0d", $time, act_cnt, img_rd_addr, img_rd_data, chan_base_addr);
-                `endif
-                `ifdef COCOTB_SIM
-                if (act_cnt < 4'd12) $display("TRACE_ACT_CAP t=%0t act_cnt=%0d img_rd_addr=%0d img_rd_data=%0d chan_base=%0d", $time, act_cnt, img_rd_addr, img_rd_data, chan_base_addr);
-                `endif
+                //                `ifdef COCOTB_SIM
+                //if (act_cnt < 4'd12) $display("TRACE_ACT_CAP t=%0t act_cnt=%0d img_rd_addr=%0d img_rd_data=%0d chan_base=%0d", $time, act_cnt, img_rd_addr, img_rd_data, chan_base_addr);
+                //`endif
+                //                `ifdef COCOTB_SIM
+                //if (act_cnt < 4'd12) $display("TRACE_ACT_CAP t=%0t act_cnt=%0d img_rd_addr=%0d img_rd_data=%0d chan_base=%0d", $time, act_cnt, img_rd_addr, img_rd_data, chan_base_addr);
+                //`endif
                 if (act_cnt >= 4'd2 && act_cnt <= 4'd10)
                     act_bank[act_cnt - 4'd2] <= img_rd_data;
 
@@ -307,7 +307,7 @@ if (pre_cnt >= 6'd2 && pre_cnt <= 6'd10)
 
             RUN: begin
                 `ifdef COCOTB_SIM
-                $display("TRACE_RUN t=%0t base0=%0d chan=%0d mac_cnt=%0d w0=%0d w1=%0d w2=%0d w3=%0d a_r=%0d", $time, base_0, chan_cnt, mac_cnt, wbank_0[mac_cnt], wbank_1[mac_cnt], wbank_2[mac_cnt], wbank_3[mac_cnt], act_bank[mac_cnt]);
+                //$display("TRACE_RUN t=%0t base0=%0d chan=%0d mac_cnt=%0d w0=%0d w1=%0d w2=%0d w3=%0d a_r=%0d", $time, base_0, chan_cnt, mac_cnt, wbank_0[mac_cnt], wbank_1[mac_cnt], wbank_2[mac_cnt], wbank_3[mac_cnt], act_bank[mac_cnt]);
                 `endif
                 mac_en <= 1; mac_valid <= 1;
                 w0 <= wbank_0[mac_cnt]; w1 <= wbank_1[mac_cnt];

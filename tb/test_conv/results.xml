@@ -1,10 +1,7 @@
 <testsuites name="results">
   <testsuite name="all" package="all">
-    <property name="random_seed" value="1780862454" />
-    <testcase name="test_done_pulses_once" classname="test_conv" file="/home/ak_4682/mnist_cnn_asic/tb/test_conv/test_conv.py" lineno="69" time="0.15102887153625488" sim_time_ns="3120.0" ratio_time="20658.30174233299" />
-    <testcase name="test_all_ones" classname="test_conv" file="/home/ak_4682/mnist_cnn_asic/tb/test_conv/test_conv.py" lineno="87" time="0.013252973556518555" sim_time_ns="370.0" ratio_time="27918.26290319679" />
-    <testcase name="test_single_pixel_single_filter" classname="test_conv" file="/home/ak_4682/mnist_cnn_asic/tb/test_conv/test_conv.py" lineno="95" time="0.009471654891967773" sim_time_ns="370.0" ratio_time="39063.923276361165" />
-    <testcase name="test_zero_weights" classname="test_conv" file="/home/ak_4682/mnist_cnn_asic/tb/test_conv/test_conv.py" lineno="103" time="0.008394956588745117" sim_time_ns="369.99999999999955" ratio_time="44074.08139501855" />
-    <testcase name="test_filter_base_addr" classname="test_conv" file="/home/ak_4682/mnist_cnn_asic/tb/test_conv/test_conv.py" lineno="111" time="0.008946418762207031" sim_time_ns="370.0" ratio_time="41357.33077497069" />
+    <property name="random_seed" value="1784700807" />
+    <testcase name="test_single_filter_conv" classname="test_conv_single" file="/home/ak_4682/mnist_cnn_asic/tb/test_conv/test_conv_single.py" lineno="48" time="0.05619621276855469" sim_time_ns="700.0" ratio_time="12456.355428842955" />
+    <testcase name="test_two_channel_accumulate" classname="test_conv_single" file="/home/ak_4682/mnist_cnn_asic/tb/test_conv/test_conv_single.py" lineno="97" time="0.05231952667236328" sim_time_ns="1290.0" ratio_time="24656.18636189643" />
   </testsuite>
 </testsuites>

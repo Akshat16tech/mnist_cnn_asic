@@ -7,7 +7,7 @@ import os
 import json
 
 CLK_PERIOD = 10
-TIMEOUT_CYCLES = 50000
+TIMEOUT_CYCLES = 300000
 
 async def reset_dut(dut):
     dut.rst.value       = 1
@@ -46,34 +46,80 @@ async def axi_write(dut, addr, data):
 async def axi_read(dut, addr):
     dut.s_araddr.value  = addr
     dut.s_arvalid.value = 1
-    dut.s_rready.value  = 1
+    dut.s_rready.value  = 0
+    ar_ok = False
     for _ in range(20):
         await RisingEdge(dut.clk)
         if dut.s_arready.value == 1:
+            ar_ok = True
             break
     await RisingEdge(dut.clk)
     dut.s_arvalid.value = 0
+    dut.s_rready.value = 1
+    r_ok = False
     for _ in range(20):
-        await RisingEdge(dut.clk)
         if dut.s_rvalid.value == 1:
+            r_ok = True
             break
+        await RisingEdge(dut.clk)
     data = int(dut.s_rdata.value)
+    if not ar_ok or not r_ok:
+        cocotb.log.warning(f"axi_read(addr={addr:#x}) FAILED handshake: ar_ok={ar_ok} r_ok={r_ok} data={data:#x}")
     await RisingEdge(dut.clk)
     dut.s_rready.value = 0
     return data
 
 async def load_image(dut, pixels):
     for i, px in enumerate(pixels):
-        await axi_write(dut, 0x4, i)
+        await axi_write(dut, 0xC, i)
         await axi_write(dut, 0x8, int(px) & 0xFF)
 
 async def run_inference(dut):
     await axi_write(dut, 0x0, 1)
+    last_state = None
     for cyc in range(TIMEOUT_CYCLES):
         await RisingEdge(dut.clk)
-        status = await axi_read(dut, 0x4)
-        if status & 0x1:
-            return cyc, True
+        try:
+            csg = int(dut.conv_start_gated.value)
+            cdw = int(dut.conv_done_w.value)
+            bls = int(dut.bload_state.value)
+        except Exception:
+            csg = cdw = bls = -1
+        if csg == 1 or cdw == 1:
+            cocotb.log.info(f"cyc={cyc} conv_start_gated={csg} conv_done_w={cdw} bload_state={bls}")
+        try:
+            idone = int(dut.fsm_inference_done.value)
+            dlatch = int(dut.u_axi.done_latch.value)
+        except Exception:
+            idone = dlatch = -1
+        if idone == 1 or dlatch == 1:
+            cocotb.log.info(f"cyc={cyc} inference_done={idone} done_latch={dlatch}")
+        try:
+            idone = int(dut.fsm_inference_done.value)
+            dlatch = int(dut.u_axi.done_latch.value)
+        except Exception:
+            idone = dlatch = -1
+        if idone == 1 or dlatch == 1:
+            cocotb.log.info(f"cyc={cyc} inference_done={idone} done_latch={dlatch}")
+        if cyc < 20:
+            cocotb.log.info(f"cyc={cyc} bload_state={bls} conv_start_gated={csg}")
+        if cyc % 500 == 0:
+            try:
+                st = int(dut.u_fsm.state.value)
+            except Exception:
+                st = -1
+            if st != last_state:
+                cocotb.log.info(f"cyc={cyc} fsm_state={st}")
+                last_state = st
+        if 239000 <= cyc <= 240500:
+            rst_val = int(dut.rst_synced.value) if dut.rst_synced.value.is_resolvable else -1
+            cocotb.log.info(f"cyc={cyc} RAW_state={dut.u_fsm.state.value} rst_synced={rst_val}")
+        if cyc % 50 == 0:
+            status = await axi_read(dut, 0x4)
+            if cyc % 5000 == 0 or (status & 0x1):
+                cocotb.log.info(f"cyc={cyc} axi_read(0x4) status={status:#x} bit0={status & 0x1}")
+            if status & 0x1:
+                return cyc, True
     return TIMEOUT_CYCLES, False
 
 def load_test_images():

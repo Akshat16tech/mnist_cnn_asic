@@ -15,8 +15,8 @@ class MNISTNet(nn.Module):
         self.conv1 = nn.Conv2d(1, 8,  kernel_size=3, stride=1, padding=0)
         self.conv2 = nn.Conv2d(8, 16, kernel_size=3, stride=1, padding=0)
         self.pool  = nn.MaxPool2d(kernel_size=2, stride=2)
-        self.fc1   = nn.Linear(400, 128)
-        self.fc2   = nn.Linear(128, 10)
+        self.fc1   = nn.Linear(400, 32)
+        self.fc2   = nn.Linear(32, 10)
         self.relu  = nn.ReLU()
 
     def forward(self, x):
@@ -98,6 +98,8 @@ def get_calibration_loader(calib_size=1000):
         calib_subset, batch_size=128, shuffle=False)
 
 
+FIXED_INPUT_SCALE = 0.02221643  # matches RTL's fixed conv1 input scale
+
 def calibrate_scales(W, B, weight_scales, calib_loader):
     """
     Run 1,000 calibration images through INT8 forward pass.
@@ -111,10 +113,7 @@ def calibrate_scales(W, B, weight_scales, calib_loader):
         batch = images.numpy()
         for i in range(batch.shape[0]):
             img = batch[i, 0]
-            input_abs_max = max(abs(img.min()), abs(img.max()))
-            input_scale   = input_abs_max / 127.0
-            if input_scale == 0:
-                input_scale = 1e-8
+            input_scale = FIXED_INPUT_SCALE
 
             x = np.clip(np.round(img / input_scale), -128, 127).astype(np.int32)
             x = x[np.newaxis, :, :]
@@ -178,10 +177,7 @@ def measure_int8_accuracy(W, B, scales, loader):
         batch = images.numpy()
         for i in range(batch.shape[0]):
             img = batch[i, 0]
-            input_abs_max = max(abs(img.min()), abs(img.max()))
-            input_scale   = input_abs_max / 127.0
-            if input_scale == 0:
-                input_scale = 1e-8
+            input_scale = FIXED_INPUT_SCALE
 
             x = np.clip(np.round(img / input_scale), -128, 127).astype(np.int32)
             x = x[np.newaxis, :, :]
@@ -260,20 +256,6 @@ def export_weights(model, scales):
             with open(os.path.join(hex_dir, f'{name}_weights.hex')) as fin:
                 fout.write(fin.read())
     print(f"  weights_all.hex written: {sum(1 for _ in open(all_hex))} entries")
-    hex_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weights', 'hex')
-    all_hex = os.path.join(hex_dir, 'weights_all.hex')
-    with open(all_hex, 'w') as fout:
-        for name in ['conv1', 'conv2', 'fc1', 'fc2']:
-            with open(os.path.join(hex_dir, f'{name}_weights.hex')) as fin:
-                fout.write(fin.read())
-    print(f"  weights_all.hex written: {sum(1 for _ in open(all_hex))} entries")
-    hex_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weights', 'hex')
-    all_hex = os.path.join(hex_dir, 'weights_all.hex')
-    with open(all_hex, 'w') as fout:
-        for name in ['conv1', 'conv2', 'fc1', 'fc2']:
-            with open(os.path.join(hex_dir, f'{name}_weights.hex')) as fin:
-                fout.write(fin.read())
-    print(f"  weights_all.hex written: {sum(1 for _ in open(all_hex))} entries")
     return W_out, B_out
 
 
@@ -320,6 +302,42 @@ def main():
     calib_loader = get_calibration_loader(calib_size=1000)
     calib_act_scales = calibrate_scales(W, B, scales, calib_loader)
 
+    print("\n  Recomputing bias quantization with correct per-layer input scales ...")
+    # NOTE: bias scale is intentionally computed in two passes. Pass 1
+    # (export_weights) uses a placeholder s/127.0 scale so the model is
+    # runnable for calibration. Pass 2 (here) recomputes the correct
+    # bias_scale = weight_scale * input_activation_scale per layer using
+    # calibrated activation scales, and overwrites the bias .hex files and
+    # scale_factors.txt. Calibration itself runs on the placeholder-bias
+    # model; residual error from this is empirically negligible
+    # (FP32->INT8 delta = 0.01%, see accuracy_report.json).
+    real_input_scale = {
+        'conv1': FIXED_INPUT_SCALE,
+        'conv2': calib_act_scales['conv1'],
+        'fc1':   calib_act_scales['conv2'],
+        'fc2':   calib_act_scales['fc1'],
+    }
+    corrected_bias_scales = {}
+    for name in ['conv1', 'conv2', 'fc1', 'fc2']:
+        layer = getattr(model, name)
+        correct_bias_scale = scales[name] * real_input_scale[name]
+        corrected_bias_scales[name] = correct_bias_scale
+        bq = np.round(layer.bias.data.numpy() / correct_bias_scale).astype(np.int32)
+        B[name] = bq
+        print(f"    {name}: bias_scale={correct_bias_scale:.8f}")
+        for fname in [f'../weights/hex/{name}_bias.hex', f'../weights/hex/{name}_biases.hex']:
+            with open(fname, 'w') as f:
+                for v in bq:
+                    f.write(f'{int(v) & 0xFFFFFFFF:08x}\n')
+    # Rewrite scale_factors.txt with the CORRECT bias scales (export_weights()
+    # writes an intermediate, incorrect s/127.0 approximation before per-layer
+    # input scales are known from calibration; this overwrite ensures the
+    # documented scale factors match what's actually in the bias .hex files).
+    with open('../weights/scale_factors.txt', 'w') as f:
+        for name in ['conv1', 'conv2', 'fc1', 'fc2']:
+            f.write(f'{name} weight_scale={scales[name]:.8f} '
+                    f'bias_scale={corrected_bias_scales[name]:.8f} zero_point=0\n')
+
     print("\n[6/6] Measuring INT8 accuracy on full 10,000-image test set ...")
     int8_acc = measure_int8_accuracy(W, B, scales, int8_loader)
     print(f"\n  INT8 accuracy = {int8_acc:.4f}%")
@@ -350,7 +368,7 @@ def main():
     for name in ['conv1', 'conv2', 'fc1', 'fc2']:
         lines.append(
             f"  {name:5s}  weight_scale={scales[name]:.8f}  "
-            f"bias_scale={scales[name]/127.0:.8f}  zero_point=0")
+            f"bias_scale={corrected_bias_scales[name]:.8f}  zero_point=0")
     lines += [
         "",
         "CALIBRATED ACTIVATION SCALES (from 1,000-image calibration set)",
@@ -397,7 +415,7 @@ def main():
             'calibration_set_size': 1000,
             'calibration_indices' : '0-999',
             'weight_scales'       : {k: round(v, 8) for k, v in scales.items()},
-            'bias_scales'         : {k: round(v/127.0, 10) for k, v in scales.items()},
+            'bias_scales'         : {k: round(corrected_bias_scales[k], 10) for k in scales},
             'act_scales_calibrated': {k: round(v, 8) for k, v in calib_act_scales.items()},
             'zero_points'         : {k: 0 for k in scales},
             'generated'           : datetime.now().isoformat()

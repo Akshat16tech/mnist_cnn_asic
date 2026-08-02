@@ -10,7 +10,7 @@ AXI_RESULT  = 0x8
 AXI_ADDR    = 0xC
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data", "MNIST", "raw")
-N_IMAGES = 10  # matches the Level-1 Python golden-model check for direct comparison
+N_IMAGES = 500  # extended verification run, see docs/PROVENANCE.md
 
 async def axi_write(dut, addr, data):
     await RisingEdge(dut.clk)
@@ -57,6 +57,17 @@ async def reset_dut(dut):
     for _ in range(2):
         await RisingEdge(dut.clk)
 
+MEAN = 0.1307
+STD  = 0.3081
+FIXED_INPUT_SCALE = 0.02221643  # from fix_input_quantization.py, confirmed fresh this session
+
+def quantize_pixel(raw_byte):
+    x = raw_byte / 255.0
+    x = (x - MEAN) / STD
+    q = round(x / FIXED_INPUT_SCALE)
+    q = max(-128, min(127, q))
+    return q & 0xFF
+
 def load_mnist(n):
     img_path = os.path.join(DATA_DIR, "t10k-images-idx3-ubyte")
     lbl_path = os.path.join(DATA_DIR, "t10k-labels-idx1-ubyte")
@@ -72,7 +83,7 @@ async def run_real_inference(dut, pixels, image_id):
     # Correct protocol: for each pixel, set address (0xC) then write data (0x8)
     for i, px in enumerate(pixels):
         await axi_write(dut, AXI_ADDR, i)
-        await axi_write(dut, AXI_RESULT, int(px) & 0xFF)
+        await axi_write(dut, AXI_RESULT, quantize_pixel(int(px)))
 
     await axi_write(dut, AXI_CTRL, 1)  # assert start
 
@@ -181,6 +192,6 @@ async def test_trace_conv1_timing(dut):
         a_r = int(dut.u_conv.a_r.value.signed_integer)
         mac_cnt = int(dut.u_conv.mac_cnt.value)
         mac_valid = int(dut.u_conv.mac_valid.value)
-        img_addr = int(dut.img_rd_addr_w.value)
+        img_addr = int(dut.img_wr_addr_w.value)
         img_data = int(dut.img_rd_data_w.value.signed_integer)
         cocotb.log.info(f"cyc={cycle} state={state} img_addr={img_addr} img_data={img_data} w0={w0} a_r={a_r} mac_cnt={mac_cnt} mac_valid={mac_valid}")

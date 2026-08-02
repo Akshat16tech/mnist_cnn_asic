@@ -1,19 +1,39 @@
-VERSION 5.7 ;
-BUSBITCHARS "[]" ;
-DIVIDERCHAR "/" ;
-
 MACRO weight_rom
   CLASS BLOCK ;
   ORIGIN 0.0 0.0 ;
   FOREIGN weight_rom 0.0 0.0 ;
-  SIZE 299.92 BY 299.2 ;
+  SIZE 300.0 BY 300.00 ;
   SYMMETRY X Y ;
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met1 ;
+        RECT 0.0 296.00 300.0 300.00 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met1 ;
+        RECT 0.0 0.0 300.0 4.00 ;
+    END
+  END VSS
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met1 ;
+        RECT 0.0 4.28 0.32 4.60 ;
+    END
+  END clk
   PIN addr[0]
     DIRECTION INPUT ;
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 2.00 0.32 2.32 ;
+        RECT 0.0 7.00 0.32 7.32 ;
     END
   END addr[0]
   PIN addr[1]
@@ -21,7 +41,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 4.72 0.32 5.04 ;
+        RECT 0.0 9.72 0.32 10.04 ;
     END
   END addr[1]
   PIN addr[2]
@@ -29,7 +49,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 7.44 0.32 7.76 ;
+        RECT 0.0 12.44 0.32 12.76 ;
     END
   END addr[2]
   PIN addr[3]
@@ -37,7 +57,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 10.16 0.32 10.48 ;
+        RECT 0.0 15.16 0.32 15.48 ;
     END
   END addr[3]
   PIN addr[4]
@@ -45,7 +65,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 12.88 0.32 13.20 ;
+        RECT 0.0 17.88 0.32 18.20 ;
     END
   END addr[4]
   PIN addr[5]
@@ -53,7 +73,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 15.60 0.32 15.92 ;
+        RECT 0.0 20.60 0.32 20.92 ;
     END
   END addr[5]
   PIN addr[6]
@@ -61,7 +81,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 18.32 0.32 18.64 ;
+        RECT 0.0 23.32 0.32 23.64 ;
     END
   END addr[6]
   PIN addr[7]
@@ -69,7 +89,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 21.04 0.32 21.36 ;
+        RECT 0.0 26.04 0.32 26.36 ;
     END
   END addr[7]
   PIN addr[8]
@@ -77,7 +97,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 23.76 0.32 24.08 ;
+        RECT 0.0 28.76 0.32 29.08 ;
     END
   END addr[8]
   PIN addr[9]
@@ -85,7 +105,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 26.48 0.32 26.80 ;
+        RECT 0.0 31.48 0.32 31.80 ;
     END
   END addr[9]
   PIN addr[10]
@@ -93,7 +113,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 29.20 0.32 29.52 ;
+        RECT 0.0 34.20 0.32 34.52 ;
     END
   END addr[10]
   PIN addr[11]
@@ -101,7 +121,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 31.92 0.32 32.24 ;
+        RECT 0.0 36.92 0.32 37.24 ;
     END
   END addr[11]
   PIN addr[12]
@@ -109,7 +129,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 34.64 0.32 34.96 ;
+        RECT 0.0 39.64 0.32 39.96 ;
     END
   END addr[12]
   PIN addr[13]
@@ -117,7 +137,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 37.36 0.32 37.68 ;
+        RECT 0.0 42.36 0.32 42.68 ;
     END
   END addr[13]
   PIN addr[14]
@@ -125,7 +145,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 40.08 0.32 40.40 ;
+        RECT 0.0 45.08 0.32 45.40 ;
     END
   END addr[14]
   PIN addr[15]
@@ -133,7 +153,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 0.0 42.80 0.32 43.12 ;
+        RECT 0.0 47.80 0.32 48.12 ;
     END
   END addr[15]
   PIN data_out[0]
@@ -141,7 +161,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 299.6 2.00 299.92 2.32 ;
+        RECT 0.0 50.52 0.32 50.84 ;
     END
   END data_out[0]
   PIN data_out[1]
@@ -149,7 +169,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 299.6 4.72 299.92 5.04 ;
+        RECT 0.0 53.24 0.32 53.56 ;
     END
   END data_out[1]
   PIN data_out[2]
@@ -157,7 +177,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 299.6 7.44 299.92 7.76 ;
+        RECT 0.0 55.96 0.32 56.28 ;
     END
   END data_out[2]
   PIN data_out[3]
@@ -165,7 +185,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 299.6 10.16 299.92 10.48 ;
+        RECT 0.0 58.68 0.32 59.00 ;
     END
   END data_out[3]
   PIN data_out[4]
@@ -173,7 +193,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 299.6 12.88 299.92 13.20 ;
+        RECT 0.0 61.40 0.32 61.72 ;
     END
   END data_out[4]
   PIN data_out[5]
@@ -181,7 +201,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 299.6 15.60 299.92 15.92 ;
+        RECT 0.0 64.12 0.32 64.44 ;
     END
   END data_out[5]
   PIN data_out[6]
@@ -189,7 +209,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 299.6 18.32 299.92 18.64 ;
+        RECT 0.0 66.84 0.32 67.16 ;
     END
   END data_out[6]
   PIN data_out[7]
@@ -197,9 +217,7 @@ MACRO weight_rom
     USE SIGNAL ;
     PORT
       LAYER met1 ;
-        RECT 299.6 21.04 299.92 21.36 ;
+        RECT 0.0 69.56 0.32 69.88 ;
     END
   END data_out[7]
 END weight_rom
-
-END LIBRARY

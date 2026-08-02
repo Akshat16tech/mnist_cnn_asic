@@ -9,8 +9,8 @@ class MNISTNet(nn.Module):
         self.conv1 = nn.Conv2d(1, 8, kernel_size=3, stride=1, padding=0)
         self.conv2 = nn.Conv2d(8, 16, kernel_size=3, stride=1, padding=0)
         self.pool  = nn.MaxPool2d(kernel_size=2, stride=2)
-        self.fc1   = nn.Linear(400, 128)
-        self.fc2   = nn.Linear(128, 10)
+        self.fc1   = nn.Linear(400, 32)
+        self.fc2   = nn.Linear(32, 10)
         self.relu  = nn.ReLU()
 
     def forward(self, x):
@@ -65,7 +65,7 @@ def export_weights(model_path='mnist_model.pth'):
         np.save(f'../weights/{name}_weights_int8.npy', q)
         with open(f'../weights/hex/{name}_weights.hex', 'w') as f:
             for val in q:
-                f.write(f'{val & 0xFF:02x}\n')
+                f.write(f'{int(val) & 0xFF:02x}\n')
         print(f'{name}_weights.hex: {q.shape[0]} entries, scale={scale:.6f}, zp={zp}')
 
     input_scale = 1.0 / 127.0
@@ -77,7 +77,7 @@ def export_weights(model_path='mnist_model.pth'):
             bias_q     = np.round(bias / bias_scale).astype(np.int32)
             with open(f'../weights/hex/{name}_bias.hex', 'w') as f:
                 for val in bias_q:
-                    f.write(f'{val & 0xFFFFFFFF:08x}\n')
+                    f.write(f'{int(val) & 0xFFFFFFFF:08x}\n')
             print(f'{name}_bias.hex: {bias_q.shape[0]} entries')
 
     with open('../weights/scale_factors.txt', 'w') as f:

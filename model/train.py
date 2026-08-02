@@ -11,8 +11,8 @@ class MNISTNet(nn.Module):
         self.conv1 = nn.Conv2d(1, 8, kernel_size=3, stride=1, padding=0)
         self.conv2 = nn.Conv2d(8, 16, kernel_size=3, stride=1, padding=0)
         self.pool  = nn.MaxPool2d(kernel_size=2, stride=2)
-        self.fc1   = nn.Linear(400, 128)
-        self.fc2   = nn.Linear(128, 10)
+        self.fc1   = nn.Linear(400, 32)
+        self.fc2   = nn.Linear(32, 10)
         self.relu  = nn.ReLU()
 
     def forward(self, x):

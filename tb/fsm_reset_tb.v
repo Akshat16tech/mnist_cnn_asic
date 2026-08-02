@@ -18,7 +18,6 @@ module fsm_reset_tb;
         .fc_neuron_base(),.fc_input_len(),
         .act_wr_en(),.act_wr_bank(),.act_wr_addr(),.act_wr_data(),
         .act_rd_en(),.act_rd_bank(),.act_rd_addr(),
-        .img_rd_en(),.img_rd_addr(),
         .bias_addr(),
         .fc_out_acc(32'sd0),
         .conv_out_0(32'sd0),.conv_out_1(32'sd0),
@@ -61,23 +60,24 @@ module fsm_reset_tb;
         do_reset_test(2);
 
         // T3: BUG-005 FIX — verify FSM is actually in CONV1 before reset
-        rst=0; start=1; @(posedge clk); start=0;
-        repeat(5) @(posedge clk);
-        if (dut.state !== 4'd2) $fatal("T3 PREREQ FAIL: expected CONV1(2) got %0d", dut.state);
+        rst=0; start=1; @(posedge clk); @(posedge clk); start=0;
+        repeat(5) begin @(posedge clk); end
+        if (dut.state !== 4'd2) $fatal(1, "T3 PREREQ FAIL: expected CONV1(2) got %0d", dut.state);
         do_reset_test(3);
 
-        // T4: Reset from POOL1 — pulse conv_done
-        rst=0; start=1; @(posedge clk); start=0;
-        repeat(3) @(posedge clk);
-        conv_done=1; @(posedge clk); conv_done=0;
-        repeat(2) @(posedge clk);
-        if (dut.state !== 4'd3) $fatal("T4 PREREQ FAIL: expected POOL1(3) got %0d", dut.state);
+        // T4: Reset from POOL1 — forced directly (ST_CONV1 needs ~1352
+        // conv_done pulses to complete naturally; forcing isolates reset behavior,
+        // which is what this test actually needs to verify)
+        force dut.state = 4'd3; // ST_POOL1
+        @(posedge clk);
+        release dut.state;
         do_reset_test(4);
 
-        // T5: Reset from FC state
-        rst=0; start=1; @(posedge clk); start=0;
-        repeat(10) @(posedge clk);
-        if (dut.state !== 4'd5) $fatal("T5 PREREQ FAIL: expected FC(5) got %0d", dut.state);
+        // T5: Reset from FC1 state — forced directly (also fixes stale state
+        // number: original checked state==5, which is ST_POOL2, not FC; ST_FC1 is 6)
+        force dut.state = 4'd6; // ST_FC1
+        @(posedge clk);
+        release dut.state;
         do_reset_test(5);
 
         $display("[TEST] Reset tests: %0d/5 PASS %0d FAIL", pass, fail);

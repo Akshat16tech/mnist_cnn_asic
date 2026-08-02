@@ -1,4 +1,6 @@
 read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/sky130_stubs.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/sky130_sram_1kbyte_1rw1r_8x1024_8_stub.v
+read_verilog /home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v
 read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/mac_unit.v
 read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/mac_array.v
 read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/conv_engine.v
@@ -20,6 +22,12 @@ opt
 rename -top gold
 design -stash gold
 
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/sky130_sram_1kbyte_1rw1r_8x1024_8_stub.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/weight_rom.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/feature_buffer.v
+read_verilog /home/ak_4682/OpenLane/designs/mnist_cnn_top/src/image_buffer.v
+read_verilog -lib /home/ak_4682/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd__blackbox.v
+read_verilog -lib /home/ak_4682/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd__blackbox_pp.v
 read_verilog ~/mnist_cnn_asic/syn/netlist_balanced.v
 hierarchy -top mnist_cnn_top
 prep -top mnist_cnn_top -flatten

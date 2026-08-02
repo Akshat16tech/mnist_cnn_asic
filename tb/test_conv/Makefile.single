@@ -1,0 +1,8 @@
+TOPLEVEL_LANG   = verilog
+VERILOG_SOURCES = $(HOME)/mnist_cnn_asic/rtl/mac/mac_unit.v \
+                  $(HOME)/mnist_cnn_asic/rtl/mac/mac_array.v \
+                  $(HOME)/mnist_cnn_asic/rtl/conv/conv_engine.v
+TOPLEVEL        = conv_engine
+MODULE          = test_conv_single
+SIM             = icarus
+include $(shell cocotb-config --makefiles)/Makefile.sim

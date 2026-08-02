@@ -6,7 +6,7 @@ Bit-exact (to the extent possible) reference model of the MNIST CNN ASIC,
 using the SAME fixed-point hardware math as the RTL:
     - INT8 weights/activations, INT32 accumulators
     - requant: scaled = (acc * MULT) >>> 23 ; clip to [0,127] ; else 0 if <=0
-    - MULT_CONV1 = 26394, MULT_CONV2 = 22167, MULT_FC1 = 12707  (from fsm_controller.v)
+    - MULT_CONV1 = 27743, MULT_CONV2 = 25890, MULT_FC1 = 12707  (from fsm_controller.v)
     - FC2: no requant, raw INT32 accumulator -> argmax
 
 This does NOT use PyTorch's dynamic per-image quantization (that was the
@@ -28,9 +28,9 @@ import os
 
 BASE = os.path.expanduser("~/mnist_cnn_asic")
 
-MULT_CONV1 = 26394
-MULT_CONV2 = 22167
-MULT_FC1   = 12707
+MULT_CONV1 = 27743
+MULT_CONV2 = 25890
+MULT_FC1   = 11882
 SHIFT      = 23
 
 
@@ -115,8 +115,8 @@ def main():
     w_dir = os.path.join(BASE, "weights")
     conv1_w = np.load(os.path.join(w_dir, "conv1_weights_int8.npy")).astype(np.int64).reshape(8, 1, 3, 3)
     conv2_w = np.load(os.path.join(w_dir, "conv2_weights_int8.npy")).astype(np.int64).reshape(16, 8, 3, 3)
-    fc1_w   = np.load(os.path.join(w_dir, "fc1_weights_int8.npy")).astype(np.int64).reshape(128, 400)
-    fc2_w   = np.load(os.path.join(w_dir, "fc2_weights_int8.npy")).astype(np.int64).reshape(10, 128)
+    fc1_w   = np.load(os.path.join(w_dir, "fc1_weights_int8.npy")).astype(np.int64).reshape(32, 400)
+    fc2_w   = np.load(os.path.join(w_dir, "fc2_weights_int8.npy")).astype(np.int64).reshape(10, 32)
 
     hex_dir = os.path.join(w_dir, "hex")
     conv1_b = load_bias_hex(os.path.join(hex_dir, "conv1_bias.hex"))
@@ -128,12 +128,33 @@ def main():
     x0 = pixels[np.newaxis, :, :]  # (1,28,28)
     conv1_raw = conv2d_multi_in(x0, conv1_w, conv1_b, in_ch=1, out_ch=8, out_h=26, out_w=26)
     conv1_q   = requant_relu_clip(conv1_raw, MULT_CONV1)  # (8,26,26)
+    import json as _json
+    _conv1_full = {}
+    for ch in range(8):
+        for r in range(26):
+            for c in range(26):
+                addr = (r*26 + c)*8 + ch
+                _conv1_full[addr] = int(conv1_q[ch, r, c])
+    with open(f"conv1_golden_full_img{args.image_index}.json", "w") as _f:
+        _json.dump(_conv1_full, _f)
+    print(f"Wrote conv1_golden_full_img{args.image_index}.json: {len(_conv1_full)} entries")
+    print(f"conv1_raw pix(0,0) all filters: {conv1_raw[:, 0, 0].tolist()}")
     print(f"\n--- CONV1 ---")
     print(f"pix(0,0) all filters: {conv1_q[:, 0, 0].tolist()}")
     print(f"checksum(all)       : {int(conv1_q.sum())}")
 
     # ---- Pool1 ----
     pool1 = maxpool2x2(conv1_q)  # (8,13,13)
+    import json
+    pool1_full = {}
+    for ch in range(8):
+        for r in range(13):
+            for c in range(13):
+                addr = ch*169 + r*13 + c
+                pool1_full[addr] = int(pool1[ch, r, c])
+    with open(f"pool1_golden_full_img{args.image_index}.json", "w") as f:
+        json.dump(pool1_full, f)
+    print(f"Wrote pool1_golden_full_img{args.image_index}.json: {len(pool1_full)} entries")
     print(f"\n--- POOL1 ---")
     print(f"pix(0,0) all channels: {pool1[:, 0, 0].tolist()}")
     print(f"checksum(all)        : {int(pool1.sum())}")
@@ -141,6 +162,7 @@ def main():
     # ---- Conv2 ----
     conv2_raw = conv2d_multi_in(pool1, conv2_w, conv2_b, in_ch=8, out_ch=16, out_h=11, out_w=11)
     conv2_q   = requant_relu_clip(conv2_raw, MULT_CONV2)  # (16,11,11)
+    print(f"conv2_raw pix(0,0) all filters: {conv2_raw[:, 0, 0].tolist()}")
     print(f"\n--- CONV2 ---")
     print(f"pix(0,0) all filters: {conv2_q[:, 0, 0].tolist()}")
     print(f"checksum(all)       : {int(conv2_q.sum())}")
@@ -151,25 +173,46 @@ def main():
     print(f"pix(0,0) all channels: {pool2[:, 0, 0].tolist()}")
     print(f"checksum(all)        : {int(pool2.sum())}")
 
+    pool2_full = {}
+    for ch in range(16):
+        for r in range(5):
+            for c in range(5):
+                addr = ch*25 + r*5 + c
+                pool2_full[addr] = int(pool2[ch, r, c])
+    with open(f"pool2_golden_full_img{args.image_index}.json", "w") as f:
+        json.dump(pool2_full, f)
+    print(f"Wrote pool2_golden_full_img{args.image_index}.json: {len(pool2_full)} entries")
+
     # ---- Flatten: MUST match RTL's channel-interleaved order ----
     # conv1 dump used addr = (r*26+c)*8 + f  -> channel-interleaved (row,col,channel)
     # Assume same order for pool2 -> fc1 flatten: (row, col, channel)
 
     flat = pool2.flatten().astype(np.int64)  # (16*5*5,) = 400, channel-major — matches PyTorch's x.view(-1, 400)
     print(f"\nFlattened length: {flat.shape[0]} (expect 400)")
+    print(f"flat min={flat.min()} max={flat.max()}")
 
     # ---- FC1 ----
-    fc1_raw = fc_layer(flat, fc1_w, fc1_b, out_n=128, in_n=400)
+    fc1_raw = fc_layer(flat, fc1_w, fc1_b, out_n=32, in_n=400)
     fc1_q   = requant_relu_clip(fc1_raw, MULT_FC1)
     print(f"\n--- FC1 (first 20 neurons) ---")
     for i in range(20):
         print(f"  neuron={i} raw={fc1_raw[i]} requant={fc1_q[i]}")
 
+    fc1_full = {i: int(fc1_q[i]) for i in range(32)}
+    with open(f"fc1_golden_full_img{args.image_index}.json", "w") as f:
+        json.dump(fc1_full, f)
+    print(f"Wrote fc1_golden_full_img{args.image_index}.json: {len(fc1_full)} entries")
+
     # ---- FC2 (no requant) ----
-    fc2_raw = fc_layer(fc1_q, fc2_w, fc2_b, out_n=10, in_n=128)
+    fc2_raw = fc_layer(fc1_q, fc2_w, fc2_b, out_n=10, in_n=32)
     print(f"\n--- FC2 (raw INT32, argmax = prediction) ---")
     print(f"  values: {fc2_raw.tolist()}")
     print(f"  predicted class: {int(np.argmax(fc2_raw))}   true label: {label}")
+
+    fc2_full = {i: int(fc2_raw[i]) for i in range(10)}
+    with open(f"fc2_golden_full_img{args.image_index}.json", "w") as f:
+        json.dump(fc2_full, f)
+    print(f"Wrote fc2_golden_full_img{args.image_index}.json: {len(fc2_full)} entries")
 
 
 if __name__ == "__main__":

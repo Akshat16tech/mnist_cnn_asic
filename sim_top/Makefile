@@ -17,5 +17,5 @@ VERILOG_SOURCES = \
 TOPLEVEL = mnist_cnn_top
 MODULE   = test_top
 SIM      = verilator
-EXTRA_ARGS = --timescale 1ns/1ps --coverage-toggle
+EXTRA_ARGS = --timescale 1ns/1ps --coverage-toggle -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC
 include $(shell cocotb-config --makefiles)/Makefile.sim
