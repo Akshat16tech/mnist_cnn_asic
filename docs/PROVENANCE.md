@@ -7,7 +7,7 @@ Canonical run:RUN_2026-07-28_16-58-26
 - LVS: pnr/openlane/runs/RUN_2026-07-28_16-58-26/69-netgen-lvs/
 - DRC (Magic + KLayout): same run, steps 63-66
 - Timing (9-corner, post-route, propagated): 55-openroad-stapostpnr/summary.rpt
-- Utilization: PL_TARGET_DENSITY 0.62, actual 54.3%
+- Utilization: PL_TARGET_DENSITY 0.62, actual 36.1%
 - Antenna: 2 pin / 2 net violations, met1, ratios 1.31/1.13 vs 400 required
 - Clock period: 30ns (33.3 MHz)
 
@@ -33,6 +33,6 @@ and required spacing/halos -- this floorplan figure is the correct total.)
 
 - **Antenna violations**: 2 nets on met1, ~20-30% over ratio. Fix in progress.
 - **Power analysis**: no real switching-activity power report yet — in progress.
-- **Formal equivalence (EQY)**: attempted; OpenLane re-runs floorplan/placement to reach this step in this version. Functional correctness verified via cocotb simulation (98/98 real MNIST images correct) plus LVS device-for-device match instead.
+- **Formal equivalence (EQY)**: attempted; OpenLane re-runs floorplan/placement to reach this step in this version. Functional correctness verified via cocotb simulation (497/500 real MNIST images correct, extended regression, see tb/test_top/results.xml) plus LVS device-for-device match instead.
 - **DFT/scan**: not implemented — out of scope for this project.
 - **Clock domain**: single clock domain throughout.

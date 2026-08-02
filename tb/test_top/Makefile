@@ -19,7 +19,7 @@ VERILOG_SOURCES += $(shell pwd)/../../rtl/control/fsm_controller.v
 VERILOG_SOURCES += $(shell pwd)/../../rtl/axi/axi_lite_slave.v
 VERILOG_SOURCES += $(shell pwd)/../../rtl/top/mnist_cnn_top.v
 
-EXTRA_ARGS += --trace --timescale 1ns/1ps --coverage-toggle --coverage-toggle -Wno-WIDTHEXPAND
+EXTRA_ARGS += --timescale 1ns/1ps --coverage-toggle --coverage-toggle -Wno-WIDTHEXPAND
 EXTRA_ARGS += -DCOCOTB_SIM
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
