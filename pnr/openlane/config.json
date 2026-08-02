@@ -1,5 +1,7 @@
 {
     "DESIGN_NAME": "mnist_cnn_top",
+    "PNR_SDC_FILE": "dir::../../syn/constraints.sdc",
+    "SIGNOFF_SDC_FILE": "dir::../../syn/constraints.sdc",
     "VERILOG_FILES": [
         "/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v",
         "/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v",
@@ -8,21 +10,20 @@
         "/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v",
         "/home/ak_4682/mnist_cnn_asic/rtl/memory/weight_rom_bb.v",
         "/home/ak_4682/mnist_cnn_asic/rtl/memory/bias_rom.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/pooling/max_pool.v",
+        "/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer_bb.v",
+        "/home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer_bb.v",
         "/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v",
         "/home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v",
         "/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v"
     ],
     "CLOCK_PORT": "clk",
     "CLOCK_NET": "clk",
-    "CLOCK_PERIOD": "10.0",
-    "SYNTH_STRATEGY": "DELAY 1",
-    "SYNTH_MAX_FANOUT": 6,
+    "CLOCK_PERIOD": "30.0",
+    "SYNTH_STRATEGY": "DELAY 3",
+    "SYNTH_MAX_FANOUT": 16,
     "SYNTH_CAP_LOAD": 17.65,
     "SYNTH_READ_BLACKBOX_LIB": 1,
-    "FP_CORE_UTIL": 45,
+    "FP_CORE_UTIL": 30,
     "FP_ASPECT_RATIO": 1.0,
     "FP_PDN_VPITCH": 40,
     "FP_PDN_HPITCH": 40,
@@ -48,7 +49,11 @@
     "MAGIC_ZEROIZE_ORIGIN": true,
     "MAGIC_WRITE_FULL_LEF": false,
     "RUN_KLAYOUT_XOR": true,
-    "RUN_KLAYOUT_DRC": false,
+    "KLAYOUT_XOR_IGNORE_LAYERS": [
+        "235/4",
+        "81/14"
+    ],
+    "RUN_KLAYOUT_DRC": true,
     "RUN_MAGIC_DRC": true,
     "RUN_MAGIC_SPICEEXPORT": true,
     "RUN_NETGEN": true,
@@ -62,6 +67,8 @@
     "FP_IO_MODE": 1,
     "FP_IO_HLENGTH": 2,
     "FP_IO_VLENGTH": 2,
+    "FP_PDN_ENABLE_RAILS": 1,
+    "SYNTH_USE_PG_PINS_DEFINES": "USE_POWER_PINS",
     "VDD_NETS": [
         "VDD"
     ],
@@ -69,8 +76,29 @@
         "VSS"
     ],
     "EXTRA_LEFS": [
+        "/home/ak_4682/mnist_cnn_asic/pnr/openlane/feature_buffer.lef",
+        "/home/ak_4682/mnist_cnn_asic/pnr/openlane/image_buffer.lef",
         "/home/ak_4682/mnist_cnn_asic/pnr/openlane/weight_rom.lef"
     ],
-    "FP_MACRO_HORIZONTAL_HALO": 10,
-    "FP_MACRO_VERTICAL_HALO": 10
+    "FP_MACRO_HORIZONTAL_HALO": 20,
+    "FP_MACRO_VERTICAL_HALO": 20,
+    "SYNTH_NO_FLAT": false,
+    "MACRO_PLACEMENT_CFG": "/home/ak_4682/mnist_cnn_asic/pnr/openlane/macro_placement.cfg",
+    "PDN_MACRO_CONNECTIONS": [
+        "u_feat_buf VDD VSS VDD VSS",
+        "u_img_buf VDD VSS VDD VSS",
+        "u_weight_rom VDD VSS VDD VSS"
+    ],
+    "FP_PDN_CFG": "/home/ak_4682/mnist_cnn_asic/pnr/openlane/custom_pdn_cfg.tcl",
+    "EXTRA_GDS_FILES": [
+        "/home/ak_4682/mnist_cnn_asic/pnr/openlane/macro_gds/feature_buffer.gds",
+        "/home/ak_4682/mnist_cnn_asic/pnr/openlane/macro_gds/image_buffer.gds",
+        "/home/ak_4682/mnist_cnn_asic/pnr/openlane/macro_gds/weight_rom.gds"
+    ],
+    "FP_TAPCELL_DIST": 7,
+    "LVS_FLATTEN_CELLS": [
+        "mnist_cnn_top"
+    ],
+    "DESIGN_REPAIR_REMOVE_BUFFERS": true,
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 5
 }
