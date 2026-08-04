@@ -1,0 +1,23 @@
+=== ORIGINAL config.json (as run): 10 keys silently dropped ===
+    SYNTH_MAX_FANOUT = 16
+    SYNTH_CAP_LOAD = 17.65
+    PL_TARGET_DENSITY = 0.62
+    CTS_CLK_BUFFER_LIST = ['sky130_fd_sc_hd__clkbuf_4', 'sky130_fd_sc_hd__clkbuf_8']
+    ANTENNA_MARGIN = 10
+    RUN_MAGIC_SPICEEXPORT = True
+    RUN_NETGEN = True
+    RUN_ANTENNA_CHECK = True
+    SYNTH_USE_PG_PINS_DEFINES = USE_POWER_PINS
+    SYNTH_NO_FLAT = False
+
+=== AFTER Step 1 cleanup: 10 remain ===
+    SYNTH_MAX_FANOUT = 16
+    SYNTH_CAP_LOAD = 17.65
+    PL_TARGET_DENSITY = 0.62
+    CTS_CLK_BUFFER_LIST = ['sky130_fd_sc_hd__clkbuf_4', 'sky130_fd_sc_hd__clkbuf_8']
+    ANTENNA_MARGIN = 10
+    RUN_MAGIC_SPICEEXPORT = True
+    RUN_NETGEN = True
+    RUN_ANTENNA_CHECK = True
+    SYNTH_USE_PG_PINS_DEFINES = USE_POWER_PINS
+    SYNTH_NO_FLAT = False
