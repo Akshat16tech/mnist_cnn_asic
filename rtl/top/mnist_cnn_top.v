@@ -50,6 +50,7 @@ wire rst_conv, rst_pooltot, rst_maxpool, rst_fc;
 // because the conv engine's reset fanout load is heavier -- a deliberate
 // drive-strength sizing decision, not an accident. Kept as-is; not routed
 // through automatic fanout repair.
+/* verilator lint_off PINMISSING */
 sky130_fd_sc_hd__buf_4 u_rstbuf_axi     (.A(rst_synced), .X(rst_axi));
 sky130_fd_sc_hd__buf_4 u_rstbuf_fsm     (.A(rst_synced), .X(rst_fsm));
 sky130_fd_sc_hd__buf_4 u_rstbuf_bload   (.A(rst_synced), .X(rst_bload));
@@ -59,6 +60,7 @@ sky130_fd_sc_hd__buf_16 u_rstbuf_conv   (.A(rst_synced), .X(rst_conv));
 sky130_fd_sc_hd__buf_4 u_rstbuf_pooltot (.A(rst_synced), .X(rst_pooltot));
 sky130_fd_sc_hd__buf_4 u_rstbuf_maxpool (.A(rst_synced), .X(rst_maxpool));
 sky130_fd_sc_hd__buf_4 u_rstbuf_fc      (.A(rst_synced), .X(rst_fc));
+/* verilator lint_on PINMISSING */
 // ============================================================
 
 // ---- AXI slave ----
@@ -123,9 +125,11 @@ wire        conv_bank_sel_a, conv_bank_sel_b, conv_bank_sel_c;
 // analysis that this net is NOT part of the current setup-violating path
 // (that path traces to auto-inserted fanoutNNNN cells on a different net,
 // u_conv.state[8] -- see docs/canonical_run.md).
+/* verilator lint_off PINMISSING */
 sky130_fd_sc_hd__buf_16 u_cbsbuf_a (.A(conv_bank_sel_w), .X(conv_bank_sel_a));
 sky130_fd_sc_hd__buf_16 u_cbsbuf_b (.A(conv_bank_sel_w), .X(conv_bank_sel_b));
 sky130_fd_sc_hd__buf_16 u_cbsbuf_c (.A(conv_bank_sel_w), .X(conv_bank_sel_c));
+/* verilator lint_on PINMISSING */
 
 fsm_controller u_fsm (
     .clk(clk),.rst(rst_fsm),.start(ctrl_start),

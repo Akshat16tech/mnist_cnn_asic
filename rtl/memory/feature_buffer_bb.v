@@ -1,4 +1,6 @@
 (* blackbox *)
+/* verilator lint_off UNDRIVEN */
+/* verilator lint_off UNUSEDSIGNAL */
 module feature_buffer (
     input  wire        clk,
     input  wire        rst,
@@ -11,4 +13,6 @@ module feature_buffer (
     input  wire [12:0] rd_addr,
     output wire signed [7:0] rd_data
 );
+/* verilator lint_on UNUSEDSIGNAL */
+/* verilator lint_on UNDRIVEN */
 endmodule

@@ -1,0 +1,138 @@
+=== 0. Pre-flight ===
+  WARNING: working tree is not clean. git mv below can behave oddly on
+  already-modified files. Consider committing/stashing first.
+
+=== D1: stray './...' dir (mistyped cd) ===
+    contains: ./.../LVS_RUN
+    contains: ./.../LVS_RUN/results
+    contains: ./.../LVS_RUN/results/routing
+    contains: ./.../LVS_RUN/results/magic
+  removed        './...'  (./...)
+
+=== D2-D4: dead RTL (not referenced in VERILOG_FILES) ===
+  archived       rtl/pooling/max_pool.v  -> archive/dead_rtl_2026-08/
+  archived       rtl/mac/mac_unit_dbg.v  -> archive/dead_rtl_2026-08/
+  archived       rtl/feature_buffer_bus_adapter.v  -> archive/dead_rtl_2026-08/
+
+=== D5: .bak files under rtl/ ===
+    rtl/top/mnist_cnn_top.v.bak
+    rtl/memory/feature_buffer_bb.v.bak
+    rtl/memory/image_buffer_bb.v.bak
+    rtl/memory/weight_rom_bb.v.bak
+    rtl/conv/conv_engine.v.bak
+    rtl/control/fsm_controller.v.bak
+  removed all .bak files listed above
+
+=== D6: stray log in rtl/control ===
+  removed        single_image_run2.log  (rtl/control/single_image_run2.log)
+
+=== D7: misplaced hex file ===
+  archived       weights_all.hex  -> weights/hex/
+
+=== D8+D9: stale syn/ artifacts, incl. the unverifiable LEC result ===
+  archived       syn/netlist_area.v
+  archived       syn/netlist_speed.v
+  archived       syn/qor_area.log
+  archived       syn/qor_speed.log
+  archived       syn/synth_area_fresh.log
+  archived       syn/synth_balanced.ys
+  archived       syn/synth_sky130_area.ys
+  archived       syn/synth_sky130_balanced.ys
+  archived       syn/synth_sky130_speed.ys
+  archived       syn/equiv_result.txt
+  archived       syn/equiv_check.ys
+    syn/ should now contain only constraints.sdc -- verify:
+    constraints.sdc
+
+=== D10: orphan submission GDS (matches no run on disk) ===
+  archived       mnist_cnn_top.gds  -> archive/orphan_gds_2026-08/
+
+=== D11: old pnr/*.log (orphaned runs) ===
+  archived 8 file(s) -> archive/old_pnr_logs_2026-08/
+
+=== D12: superseded run dirs -- confirm names match before this acts ===
+    Actual contents of pnr/openlane/runs/:
+      antenna_fix_attempt
+      canonical_v2
+      equiv_check_run
+      RUN_2026-07-28_16-58-26
+    Expected to archive: equiv_check_run, RUN_2026-07-28_16-58-26, antenna_fix_attempt
+    (keeping canonical_v2 -- that's the run every finding is sourced from)
+
+
+=== 1.4: OpenLane-1 config keys silently dropped by OL2 ===
+  removed: CTS_TARGET_SKEW, DIODE_INSERTION_STRATEGY, QUIT_ON_TIMING_VIOLATIONS, QUIT_ON_MAGIC_DRC, QUIT_ON_LVS_ERROR, GLB_RT_MINLAYER, GLB_RESIZER_TIMING_OPTIMIZATIONS, SYNTH_READ_BLACKBOX_LIB, FP_IO_MODE
+
+=== Misc: scratch files ===
+  kept + git-added demo_images_verified.json (evidence -- do not delete)
+  removed        relevant_files.txt  (relevant_files.txt)
+  review/ exists -- listing contents instead of deleting blind:
+    total 924
+    drwxr-xr-x  2 ak_4682 ak_4682   4096 Aug  4 02:19 .
+    drwxr-xr-x 19 ak_4682 ak_4682  20480 Aug  5 00:00 ..
+    -rwxr-xr-x  1 ak_4682 ak_4682   7374 Aug  4 02:19 00_inventory.sh
+    -rw-r--r--  1 ak_4682 ak_4682 908363 Aug  4 02:19 00_inventory.txt
+
+=== DONE. Full log saved to cleanup_log_20260804_235546.txt ===
+Next: read the log above, then if it looks right:
+  git status
+  git commit -m 'Cleanup: dead RTL, stale synth artifacts, unverifiable LEC result,
+  orphan submission GDS, superseded runs, 9 dropped OL1 config keys.'
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ [7mcd ~/mnist_cnn_asic[27m
+
+[7mgit status --porcelain              # expect ~22 lines (the Verilator pragmas)[27m
+[7mgit stash list[27m
+[7mgit rev-parse HEAD[27m
+[7mgit describe --always --dirty       # expect signoff-v2-5-g764eb89-dirty[27m
+
+[7m# commit the dirty tree so nothing is lost, then tag the pre-deletion state[27m
+[7mgit add -A[27m
+[7mgit commit -m "WIP: state at start of remediation (Verilator pragmas)"[27m
+[7mgit tag pre-remediation[27m[A[A[A[A[A[A[A[A[A[A]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ cd ~/mnist_cnn_asic
+
+git status --porcelain              # expect ~22 lines (the Verilator pragmas)
+git stash list
+git rev-parse HEAD
+git describe --always --dirty       # expect signoff-v2-5-g764eb89-dirty
+
+# commit the dirty tree so nothing is lost, then tag the pre-deletion state
+git add -A
+git commit -m "WIP: state at start of remediation (Verilator pragmas)"
+git tag pre-remediation
+[?2004lR  rtl/feature_buffer_bus_adapter.v -> archive/dead_rtl_2026-08/feature_buffer_bus_adapter.v
+R  rtl/mac/mac_unit_dbg.v -> archive/dead_rtl_2026-08/mac_unit_dbg.v
+R  rtl/pooling/max_pool.v -> archive/dead_rtl_2026-08/max_pool.v
+R  syn/equiv_check.ys -> archive/stale_syn_2026-08/equiv_check.ys
+R  syn/equiv_result.txt -> archive/stale_syn_2026-08/equiv_result.txt
+R  syn/netlist_area.v -> archive/stale_syn_2026-08/netlist_area.v
+R  syn/netlist_speed.v -> archive/stale_syn_2026-08/netlist_speed.v
+R  syn/qor_area.log -> archive/stale_syn_2026-08/qor_area.log
+R  syn/qor_speed.log -> archive/stale_syn_2026-08/qor_speed.log
+R  syn/synth_area_fresh.log -> archive/stale_syn_2026-08/synth_area_fresh.log
+R  syn/synth_balanced.ys -> archive/stale_syn_2026-08/synth_balanced.ys
+R  syn/synth_sky130_area.ys -> archive/stale_syn_2026-08/synth_sky130_area.ys
+R  syn/synth_sky130_balanced.ys -> archive/stale_syn_2026-08/synth_sky130_balanced.ys
+R  syn/synth_sky130_speed.ys -> archive/stale_syn_2026-08/synth_sky130_speed.ys
+A  demo_images_verified.json
+ M pnr/openlane/config.json
+ D pnr/openlane_final.log
+ D pnr/openlane_submission_run.log
+ D pnr/openlane_timing_close_v5.log
+ M rtl/control/fsm_controller.v
+ D rtl/control/single_image_run2.log
+ M rtl/conv/conv_engine.v
+ M rtl/memory/feature_buffer_bb.v
+ M rtl/memory/image_buffer_bb.v
+ M rtl/memory/weight_rom_bb.v
+ D rtl/memory/weights_all.hex
+ M rtl/top/mnist_cnn_top.v
+ M weights/hex/weights_all.hex
+?? cleanup_log_20260804_235546.txt
+?? docs/CANONICAL_COMMIT
+?? docs/review/
+?? review/
+?? scripts/gds_fingerprint.py
+?? scripts/gds_strnames.py
+?? scripts/promote_to_submission.sh
+86d1a4b094b20972629026b0827886ad2d4f07a1
+signoff-v2-6-g86d1a4b-dirty

@@ -1,4 +1,6 @@
 (* blackbox *)
+/* verilator lint_off UNDRIVEN */
+/* verilator lint_off UNUSEDSIGNAL */
 module image_buffer (
     input  wire        clk,
     input  wire        rst,
@@ -9,4 +11,6 @@ module image_buffer (
     input  wire signed [7:0] wr_data,
     output wire signed [7:0] rd_data
 );
+/* verilator lint_on UNUSEDSIGNAL */
+/* verilator lint_on UNDRIVEN */
 endmodule

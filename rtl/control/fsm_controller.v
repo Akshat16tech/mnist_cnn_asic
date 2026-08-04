@@ -139,8 +139,10 @@ wire [15:0] fc2_nb = 16'd14024 + ({12'd0,neuron_cnt[3:0]}<<5);
 (* keep = "true" *) wire is_conv2_state_addr = (state == ST_CONV2);
 (* keep = "true" *) wire is_conv2_state_bank = (state == ST_CONV2);
 
+/* verilator lint_off WIDTHEXPAND */
 wire [12:0] c1_base = (pixel_cnt / 10'd26) * 10'd28 + (pixel_cnt % 10'd26);
 wire [12:0] c2_base = (pixel_cnt / 10'd11) * 10'd13 + (pixel_cnt % 10'd11);
+/* verilator lint_on WIDTHEXPAND */
 
 assign img_base_addr     = is_conv2_state_addr ? c2_base : c1_base;
 assign conv_num_channels = is_conv2_state_addr ? 4'd8 : 4'd1;

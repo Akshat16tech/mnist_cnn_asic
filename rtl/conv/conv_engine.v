@@ -206,6 +206,7 @@ always @(posedge clk) begin
                     `endif
                 // ---- Address issue: same cadence as before, wbank_3 range fixed ----
                 if (pre_cnt < 6'd9)
+/* verilator lint_off WIDTHEXPAND */
                     rom_addr <= base_0 + chan_wrom_off + pre_cnt;
                 else if (pre_cnt < 6'd18)
                     rom_addr <= base_1 + chan_wrom_off + (pre_cnt - 9);
@@ -213,6 +214,7 @@ always @(posedge clk) begin
                     rom_addr <= base_2 + chan_wrom_off + (pre_cnt - 18);
                 else if (pre_cnt < 6'd36)  // was < 6'd35 — BUG-FIX #2
                     rom_addr <= base_3 + chan_wrom_off + (pre_cnt - 27);
+/* verilator lint_on WIDTHEXPAND */
 
                 // ---- Data capture: 2-cycle-delayed via rom_data_d1,
                 //      indexed by (pre_cnt - 2) to match the address
@@ -341,8 +343,10 @@ if (pre_cnt >= 6'd2 && pre_cnt <= 6'd10)
                     pre_cnt  <= 0;
                     act_cnt  <= 0;
                     img_rd_en   <= 1;
+/* verilator lint_off WIDTHEXPAND */
                     img_rd_addr <= img_base_addr + (chan_cnt + 4'd1) * chan_stride + win_offset(4'd0, plane_width);
                     rom_addr    <= base_0 + (chan_cnt + 4'd1) * 16'd9;
+/* verilator lint_on WIDTHEXPAND */
                     state <= PRELOAD;
                 end
             end
