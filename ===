@@ -1,3 +1,1039 @@
+=== 0. Pre-flight ===
+  WARNING: working tree is not clean. git mv below can behave oddly on
+  already-modified files. Consider committing/stashing first.
+
+=== D1: stray './...' dir (mistyped cd) ===
+    contains: ./.../LVS_RUN
+    contains: ./.../LVS_RUN/results
+    contains: ./.../LVS_RUN/results/routing
+    contains: ./.../LVS_RUN/results/magic
+  removed        './...'  (./...)
+
+=== D2-D4: dead RTL (not referenced in VERILOG_FILES) ===
+  archived       rtl/pooling/max_pool.v  -> archive/dead_rtl_2026-08/
+  archived       rtl/mac/mac_unit_dbg.v  -> archive/dead_rtl_2026-08/
+  archived       rtl/feature_buffer_bus_adapter.v  -> archive/dead_rtl_2026-08/
+
+=== D5: .bak files under rtl/ ===
+    rtl/top/mnist_cnn_top.v.bak
+    rtl/memory/feature_buffer_bb.v.bak
+    rtl/memory/image_buffer_bb.v.bak
+    rtl/memory/weight_rom_bb.v.bak
+    rtl/conv/conv_engine.v.bak
+    rtl/control/fsm_controller.v.bak
+  removed all .bak files listed above
+
+=== D6: stray log in rtl/control ===
+  removed        single_image_run2.log  (rtl/control/single_image_run2.log)
+
+=== D7: misplaced hex file ===
+  archived       weights_all.hex  -> weights/hex/
+
+=== D8+D9: stale syn/ artifacts, incl. the unverifiable LEC result ===
+  archived       syn/netlist_area.v
+  archived       syn/netlist_speed.v
+  archived       syn/qor_area.log
+  archived       syn/qor_speed.log
+  archived       syn/synth_area_fresh.log
+  archived       syn/synth_balanced.ys
+  archived       syn/synth_sky130_area.ys
+  archived       syn/synth_sky130_balanced.ys
+  archived       syn/synth_sky130_speed.ys
+  archived       syn/equiv_result.txt
+  archived       syn/equiv_check.ys
+    syn/ should now contain only constraints.sdc -- verify:
+    constraints.sdc
+
+=== D10: orphan submission GDS (matches no run on disk) ===
+  archived       mnist_cnn_top.gds  -> archive/orphan_gds_2026-08/
+
+=== D11: old pnr/*.log (orphaned runs) ===
+  archived 8 file(s) -> archive/old_pnr_logs_2026-08/
+
+=== D12: superseded run dirs -- confirm names match before this acts ===
+    Actual contents of pnr/openlane/runs/:
+      antenna_fix_attempt
+      canonical_v2
+      equiv_check_run
+      RUN_2026-07-28_16-58-26
+    Expected to archive: equiv_check_run, RUN_2026-07-28_16-58-26, antenna_fix_attempt
+    (keeping canonical_v2 -- that's the run every finding is sourced from)
+
+
+=== 1.4: OpenLane-1 config keys silently dropped by OL2 ===
+  removed: CTS_TARGET_SKEW, DIODE_INSERTION_STRATEGY, QUIT_ON_TIMING_VIOLATIONS, QUIT_ON_MAGIC_DRC, QUIT_ON_LVS_ERROR, GLB_RT_MINLAYER, GLB_RESIZER_TIMING_OPTIMIZATIONS, SYNTH_READ_BLACKBOX_LIB, FP_IO_MODE
+
+=== Misc: scratch files ===
+  kept + git-added demo_images_verified.json (evidence -- do not delete)
+  removed        relevant_files.txt  (relevant_files.txt)
+  review/ exists -- listing contents instead of deleting blind:
+    total 924
+    drwxr-xr-x  2 ak_4682 ak_4682   4096 Aug  4 02:19 .
+    drwxr-xr-x 19 ak_4682 ak_4682  20480 Aug  5 00:00 ..
+    -rwxr-xr-x  1 ak_4682 ak_4682   7374 Aug  4 02:19 00_inventory.sh
+    -rw-r--r--  1 ak_4682 ak_4682 908363 Aug  4 02:19 00_inventory.txt
+
+=== DONE. Full log saved to cleanup_log_20260804_235546.txt ===
+Next: read the log above, then if it looks right:
+  git status
+  git commit -m 'Cleanup: dead RTL, stale synth artifacts, unverifiable LEC result,
+  orphan submission GDS, superseded runs, 9 dropped OL1 config keys.'
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ [7mcd ~/mnist_cnn_asic[27m
+
+[7mgit status --porcelain              # expect ~22 lines (the Verilator pragmas)[27m
+[7mgit stash list[27m
+[7mgit rev-parse HEAD[27m
+[7mgit describe --always --dirty       # expect signoff-v2-5-g764eb89-dirty[27m
+
+[7m# commit the dirty tree so nothing is lost, then tag the pre-deletion state[27m
+[7mgit add -A[27m
+[7mgit commit -m "WIP: state at start of remediation (Verilator pragmas)"[27m
+[7mgit tag pre-remediation[27m[A[A[A[A[A[A[A[A[A[A]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ cd ~/mnist_cnn_asic
+
+git status --porcelain              # expect ~22 lines (the Verilator pragmas)
+git stash list
+git rev-parse HEAD
+git describe --always --dirty       # expect signoff-v2-5-g764eb89-dirty
+
+# commit the dirty tree so nothing is lost, then tag the pre-deletion state
+git add -A
+git commit -m "WIP: state at start of remediation (Verilator pragmas)"
+git tag pre-remediation
+[?2004lR  rtl/feature_buffer_bus_adapter.v -> archive/dead_rtl_2026-08/feature_buffer_bus_adapter.v
+R  rtl/mac/mac_unit_dbg.v -> archive/dead_rtl_2026-08/mac_unit_dbg.v
+R  rtl/pooling/max_pool.v -> archive/dead_rtl_2026-08/max_pool.v
+R  syn/equiv_check.ys -> archive/stale_syn_2026-08/equiv_check.ys
+R  syn/equiv_result.txt -> archive/stale_syn_2026-08/equiv_result.txt
+R  syn/netlist_area.v -> archive/stale_syn_2026-08/netlist_area.v
+R  syn/netlist_speed.v -> archive/stale_syn_2026-08/netlist_speed.v
+R  syn/qor_area.log -> archive/stale_syn_2026-08/qor_area.log
+R  syn/qor_speed.log -> archive/stale_syn_2026-08/qor_speed.log
+R  syn/synth_area_fresh.log -> archive/stale_syn_2026-08/synth_area_fresh.log
+R  syn/synth_balanced.ys -> archive/stale_syn_2026-08/synth_balanced.ys
+R  syn/synth_sky130_area.ys -> archive/stale_syn_2026-08/synth_sky130_area.ys
+R  syn/synth_sky130_balanced.ys -> archive/stale_syn_2026-08/synth_sky130_balanced.ys
+R  syn/synth_sky130_speed.ys -> archive/stale_syn_2026-08/synth_sky130_speed.ys
+A  demo_images_verified.json
+ M pnr/openlane/config.json
+ D pnr/openlane_final.log
+ D pnr/openlane_submission_run.log
+ D pnr/openlane_timing_close_v5.log
+ M rtl/control/fsm_controller.v
+ D rtl/control/single_image_run2.log
+ M rtl/conv/conv_engine.v
+ M rtl/memory/feature_buffer_bb.v
+ M rtl/memory/image_buffer_bb.v
+ M rtl/memory/weight_rom_bb.v
+ D rtl/memory/weights_all.hex
+ M rtl/top/mnist_cnn_top.v
+ M weights/hex/weights_all.hex
+?? cleanup_log_20260804_235546.txt
+?? docs/CANONICAL_COMMIT
+?? docs/review/
+?? review/
+?? scripts/gds_fingerprint.py
+?? scripts/gds_strnames.py
+?? scripts/promote_to_submission.sh
+86d1a4b094b20972629026b0827886ad2d4f07a1
+signoff-v2-6-g86d1a4b-dirty
+[master e1e0ba8] WIP: state at start of remediation (Verilator pragmas)
+ 50 files changed, 12497 insertions(+), 86999 deletions(-)
+ rename {rtl => archive/dead_rtl_2026-08}/feature_buffer_bus_adapter.v (100%)
+ rename {rtl/mac => archive/dead_rtl_2026-08}/mac_unit_dbg.v (100%)
+ rename {rtl/pooling => archive/dead_rtl_2026-08}/max_pool.v (100%)
+ rename {syn => archive/stale_syn_2026-08}/equiv_check.ys (100%)
+ rename {syn => archive/stale_syn_2026-08}/equiv_result.txt (100%)
+ rename {syn => archive/stale_syn_2026-08}/netlist_area.v (100%)
+ rename {syn => archive/stale_syn_2026-08}/netlist_speed.v (100%)
+ rename {syn => archive/stale_syn_2026-08}/qor_area.log (100%)
+ rename {syn => archive/stale_syn_2026-08}/qor_speed.log (100%)
+ rename {syn => archive/stale_syn_2026-08}/synth_area_fresh.log (100%)
+ rename {syn => archive/stale_syn_2026-08}/synth_balanced.ys (100%)
+ rename {syn => archive/stale_syn_2026-08}/synth_sky130_area.ys (100%)
+ rename {syn => archive/stale_syn_2026-08}/synth_sky130_balanced.ys (100%)
+ rename {syn => archive/stale_syn_2026-08}/synth_sky130_speed.ys (100%)
+ create mode 100644 cleanup_log_20260804_235546.txt
+ create mode 100644 demo_images_verified.json
+ create mode 100644 docs/CANONICAL_COMMIT
+ create mode 100644 docs/review/00_layout.txt
+ create mode 100644 docs/review/01_config.txt
+ create mode 100644 docs/review/02_gitignore.txt
+ create mode 100644 docs/review/03_runs_list.txt
+ create mode 100644 docs/review/04_run_structure.txt
+ create mode 100644 docs/review/05_dots_dir.txt
+ create mode 100644 docs/review/06_sdc_paths.txt
+ create mode 100644 docs/review/07_sdc_source.txt
+ create mode 100644 docs/review/08_sdc_final.txt
+ create mode 100644 docs/review/09_resolved.json
+ create mode 100644 docs/review/10_resolved_key.txt
+ create mode 100644 docs/review/11_warnings.txt
+ create mode 100644 docs/review/12_errors.txt
+ create mode 100644 docs/review/13_metrics_paths.txt
+ create mode 100644 docs/review/14_final_metrics.json
+ create mode 100644 docs/review/reports_bundle.tgz
+ delete mode 100644 pnr/openlane_final.log
+ delete mode 100644 pnr/openlane_submission_run.log
+ delete mode 100644 pnr/openlane_timing_close_v5.log
+ create mode 100755 review/00_inventory.sh
+ create mode 100644 review/00_inventory.txt
+ delete mode 100644 rtl/control/single_image_run2.log
+ create mode 100644 scripts/gds_fingerprint.py
+ create mode 100644 scripts/gds_strnames.py
+ create mode 100755 scripts/promote_to_submission.sh
+ rename {rtl/memory => weights/hex}/weights_all.hex (100%)
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ [7mcd ~[27m
+[7mtar czf mnist_cnn_asic_PREDELETE_$(date +%Y%m%d).tgz mnist_cnn_asic[27m
+[7mls -lh mnist_cnn_asic_PREDELETE_*.tgz[27m[A[A]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ cd ~
+tar czf mnist_cnn_asic_PREDELETE_$(date +%Y%m%d).tgz mnist_cnn_asic
+ls -lh mnist_cnn_asic_PREDELETE_*.tgz
+[?2004l
+-rw-r--r-- 1 ak_4682 ak_4682 1.6G Aug  5 01:04 mnist_cnn_asic_PREDELETE_20260805.tgz
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~[00m$ [7mls -lh ~/mnist_cnn_asic_PREDELETE_*.tgz[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls -lh ~/mnist_cnn_asic_PREDELETE_*.tgz
+[?2004l-rw-r--r-- 1 ak_4682 ak_4682 1.6G Aug  5 01:04 /home/ak_4682/mnist_cnn_asic_PREDELETE_20260805.tgz
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~[00m$ [7mcd ~/mnist_cnn_asic[27m
+
+[7m# 1) Almost certainly answers most of the above in one shot — read it in full[27m
+[7mcat cleanup_log_20260804_235546.txt[27m[A[A[Acd ~/mnist_cnn_asic
+
+# 1) Almost certainly answers most of the above in one shot — read it in full
+cat cleanup_log_20260804_235546.txt
+[?2004l=== 0. Pre-flight ===
+  WARNING: working tree is not clean. git mv below can behave oddly on
+  already-modified files. Consider committing/stashing first.
+
+=== D1: stray './...' dir (mistyped cd) ===
+    contains: ./.../LVS_RUN
+    contains: ./.../LVS_RUN/results
+    contains: ./.../LVS_RUN/results/routing
+    contains: ./.../LVS_RUN/results/magic
+  removed        './...'  (./...)
+
+=== D2-D4: dead RTL (not referenced in VERILOG_FILES) ===
+  archived       rtl/pooling/max_pool.v  -> archive/dead_rtl_2026-08/
+  archived       rtl/mac/mac_unit_dbg.v  -> archive/dead_rtl_2026-08/
+  archived       rtl/feature_buffer_bus_adapter.v  -> archive/dead_rtl_2026-08/
+
+=== D5: .bak files under rtl/ ===
+    rtl/top/mnist_cnn_top.v.bak
+    rtl/memory/feature_buffer_bb.v.bak
+    rtl/memory/image_buffer_bb.v.bak
+    rtl/memory/weight_rom_bb.v.bak
+    rtl/conv/conv_engine.v.bak
+    rtl/control/fsm_controller.v.bak
+  removed all .bak files listed above
+
+=== D6: stray log in rtl/control ===
+  removed        single_image_run2.log  (rtl/control/single_image_run2.log)
+
+=== D7: misplaced hex file ===
+  archived       weights_all.hex  -> weights/hex/
+
+=== D8+D9: stale syn/ artifacts, incl. the unverifiable LEC result ===
+  archived       syn/netlist_area.v
+  archived       syn/netlist_speed.v
+  archived       syn/qor_area.log
+  archived       syn/qor_speed.log
+  archived       syn/synth_area_fresh.log
+  archived       syn/synth_balanced.ys
+  archived       syn/synth_sky130_area.ys
+  archived       syn/synth_sky130_balanced.ys
+  archived       syn/synth_sky130_speed.ys
+  archived       syn/equiv_result.txt
+  archived       syn/equiv_check.ys
+    syn/ should now contain only constraints.sdc -- verify:
+    constraints.sdc
+
+=== D10: orphan submission GDS (matches no run on disk) ===
+  archived       mnist_cnn_top.gds  -> archive/orphan_gds_2026-08/
+
+=== D11: old pnr/*.log (orphaned runs) ===
+  archived 8 file(s) -> archive/old_pnr_logs_2026-08/
+
+=== D12: superseded run dirs -- confirm names match before this acts ===
+    Actual contents of pnr/openlane/runs/:
+      antenna_fix_attempt
+      canonical_v2
+      equiv_check_run
+      RUN_2026-07-28_16-58-26
+    Expected to archive: equiv_check_run, RUN_2026-07-28_16-58-26, antenna_fix_attempt
+    (keeping canonical_v2 -- that's the run every finding is sourced from)
+
+
+=== 1.4: OpenLane-1 config keys silently dropped by OL2 ===
+  removed: CTS_TARGET_SKEW, DIODE_INSERTION_STRATEGY, QUIT_ON_TIMING_VIOLATIONS, QUIT_ON_MAGIC_DRC, QUIT_ON_LVS_ERROR, GLB_RT_MINLAYER, GLB_RESIZER_TIMING_OPTIMIZATIONS, SYNTH_READ_BLACKBOX_LIB, FP_IO_MODE
+
+=== Misc: scratch files ===
+  kept + git-added demo_images_verified.json (evidence -- do not delete)
+  removed        relevant_files.txt  (relevant_files.txt)
+  review/ exists -- listing contents instead of deleting blind:
+    total 924
+    drwxr-xr-x  2 ak_4682 ak_4682   4096 Aug  4 02:19 .
+    drwxr-xr-x 19 ak_4682 ak_4682  20480 Aug  5 00:00 ..
+    -rwxr-xr-x  1 ak_4682 ak_4682   7374 Aug  4 02:19 00_inventory.sh
+    -rw-r--r--  1 ak_4682 ak_4682 908363 Aug  4 02:19 00_inventory.txt
+
+=== DONE. Full log saved to cleanup_log_20260804_235546.txt ===
+Next: read the log above, then if it looks right:
+  git status
+  git commit -m 'Cleanup: dead RTL, stale synth artifacts, unverifiable LEC result,
+  orphan submission GDS, superseded runs, 9 dropped OL1 config keys.'
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ [7mcd ~/mnist_cnn_asic[27m
+
+[7mgit status --porcelain              # expect ~22 lines (the Verilator pragmas)[27m
+[7mgit stash list[27m
+[7mgit rev-parse HEAD[27m
+[7mgit describe --always --dirty       # expect signoff-v2-5-g764eb89-dirty[27m
+
+[7m# commit the dirty tree so nothing is lost, then tag the pre-deletion state[27m
+[7mgit add -A[27m
+[7mgit commit -m "WIP: state at start of remediation (Verilator pragmas)"[27m
+[7mgit tag pre-remediation[27m[A[A[A[A[A[A[A[A[A[A]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ cd ~/mnist_cnn_asic
+
+git status --porcelain              # expect ~22 lines (the Verilator pragmas)
+git stash list
+git rev-parse HEAD
+git describe --always --dirty       # expect signoff-v2-5-g764eb89-dirty
+
+# commit the dirty tree so nothing is lost, then tag the pre-deletion state
+git add -A
+git commit -m "WIP: state at start of remediation (Verilator pragmas)"
+git tag pre-remediation
+[?2004lR  rtl/feature_buffer_bus_adapter.v -> archive/dead_rtl_2026-08/feature_buffer_bus_adapter.v
+R  rtl/mac/mac_unit_dbg.v -> archive/dead_rtl_2026-08/mac_unit_dbg.v
+R  rtl/pooling/max_pool.v -> archive/dead_rtl_2026-08/max_pool.v
+R  syn/equiv_check.ys -> archive/stale_syn_2026-08/equiv_check.ys
+R  syn/equiv_result.txt -> archive/stale_syn_2026-08/equiv_result.txt
+R  syn/netlist_area.v -> archive/stale_syn_2026-08/netlist_area.v
+R  syn/netlist_speed.v -> archive/stale_syn_2026-08/netlist_speed.v
+R  syn/qor_area.log -> archive/stale_syn_2026-08/qor_area.log
+R  syn/qor_speed.log -> archive/stale_syn_2026-08/qor_speed.log
+R  syn/synth_area_fresh.log -> archive/stale_syn_2026-08/synth_area_fresh.log
+R  syn/synth_balanced.ys -> archive/stale_syn_2026-08/synth_balanced.ys
+R  syn/synth_sky130_area.ys -> archive/stale_syn_2026-08/synth_sky130_area.ys
+R  syn/synth_sky130_balanced.ys -> archive/stale_syn_2026-08/synth_sky130_balanced.ys
+R  syn/synth_sky130_speed.ys -> archive/stale_syn_2026-08/synth_sky130_speed.ys
+A  demo_images_verified.json
+ M pnr/openlane/config.json
+ D pnr/openlane_final.log
+ D pnr/openlane_submission_run.log
+ D pnr/openlane_timing_close_v5.log
+ M rtl/control/fsm_controller.v
+ D rtl/control/single_image_run2.log
+ M rtl/conv/conv_engine.v
+ M rtl/memory/feature_buffer_bb.v
+ M rtl/memory/image_buffer_bb.v
+ M rtl/memory/weight_rom_bb.v
+ D rtl/memory/weights_all.hex
+ M rtl/top/mnist_cnn_top.v
+ M weights/hex/weights_all.hex
+?? cleanup_log_20260804_235546.txt
+?? docs/CANONICAL_COMMIT
+?? docs/review/
+?? review/
+?? scripts/gds_fingerprint.py
+?? scripts/gds_strnames.py
+?? scripts/promote_to_submission.sh
+86d1a4b094b20972629026b0827886ad2d4f07a1
+signoff-v2-6-g86d1a4b-dirty
+[master e1e0ba8] WIP: state at start of remediation (Verilator pragmas)
+ 50 files changed, 12497 insertions(+), 86999 deletions(-)
+ rename {rtl => archive/dead_rtl_2026-08}/feature_buffer_bus_adapter.v (100%)
+ rename {rtl/mac => archive/dead_rtl_2026-08}/mac_unit_dbg.v (100%)
+ rename {rtl/pooling => archive/dead_rtl_2026-08}/max_pool.v (100%)
+ rename {syn => archive/stale_syn_2026-08}/equiv_check.ys (100%)
+ rename {syn => archive/stale_syn_2026-08}/equiv_result.txt (100%)
+ rename {syn => archive/stale_syn_2026-08}/netlist_area.v (100%)
+ rename {syn => archive/stale_syn_2026-08}/netlist_speed.v (100%)
+ rename {syn => archive/stale_syn_2026-08}/qor_area.log (100%)
+ rename {syn => archive/stale_syn_2026-08}/qor_speed.log (100%)
+ rename {syn => archive/stale_syn_2026-08}/synth_area_fresh.log (100%)
+ rename {syn => archive/stale_syn_2026-08}/synth_balanced.ys (100%)
+ rename {syn => archive/stale_syn_2026-08}/synth_sky130_area.ys (100%)
+ rename {syn => archive/stale_syn_2026-08}/synth_sky130_balanced.ys (100%)
+ rename {syn => archive/stale_syn_2026-08}/synth_sky130_speed.ys (100%)
+ create mode 100644 cleanup_log_20260804_235546.txt
+ create mode 100644 demo_images_verified.json
+ create mode 100644 docs/CANONICAL_COMMIT
+ create mode 100644 docs/review/00_layout.txt
+ create mode 100644 docs/review/01_config.txt
+ create mode 100644 docs/review/02_gitignore.txt
+ create mode 100644 docs/review/03_runs_list.txt
+ create mode 100644 docs/review/04_run_structure.txt
+ create mode 100644 docs/review/05_dots_dir.txt
+ create mode 100644 docs/review/06_sdc_paths.txt
+ create mode 100644 docs/review/07_sdc_source.txt
+ create mode 100644 docs/review/08_sdc_final.txt
+ create mode 100644 docs/review/09_resolved.json
+ create mode 100644 docs/review/10_resolved_key.txt
+ create mode 100644 docs/review/11_warnings.txt
+ create mode 100644 docs/review/12_errors.txt
+ create mode 100644 docs/review/13_metrics_paths.txt
+ create mode 100644 docs/review/14_final_metrics.json
+ create mode 100644 docs/review/reports_bundle.tgz
+ delete mode 100644 pnr/openlane_final.log
+ delete mode 100644 pnr/openlane_submission_run.log
+ delete mode 100644 pnr/openlane_timing_close_v5.log
+ create mode 100755 review/00_inventory.sh
+ create mode 100644 review/00_inventory.txt
+ delete mode 100644 rtl/control/single_image_run2.log
+ create mode 100644 scripts/gds_fingerprint.py
+ create mode 100644 scripts/gds_strnames.py
+ create mode 100755 scripts/promote_to_submission.sh
+ rename {rtl/memory => weights/hex}/weights_all.hex (100%)
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ [7mcd ~[27m
+[7mtar czf mnist_cnn_asic_PREDELETE_$(date +%Y%m%d).tgz mnist_cnn_asic[27m
+[7mls -lh mnist_cnn_asic_PREDELETE_*.tgz[27m[A[A]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ cd ~
+tar czf mnist_cnn_asic_PREDELETE_$(date +%Y%m%d).tgz mnist_cnn_asic
+ls -lh mnist_cnn_asic_PREDELETE_*.tgz
+[?2004l
+-rw-r--r-- 1 ak_4682 ak_4682 1.6G Aug  5 01:04 mnist_cnn_asic_PREDELETE_20260805.tgz
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~[00m$ [7mls -lh ~/mnist_cnn_asic_PREDELETE_*.tgz[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls -lh ~/mnist_cnn_asic_PREDELETE_*.tgz
+[?2004l-rw-r--r-- 1 ak_4682 ak_4682 1.6G Aug  5 01:04 /home/ak_4682/mnist_cnn_asic_PREDELETE_20260805.tgz
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~[00m$ [7mcd ~/mnist_cnn_asic[27m
+
+[7m# 1) Almost certainly answers most of the above in one shot — read it in full[27m
+[7mcat cleanup_log_20260804_235546.txt[27m[A[A[Acd ~/mnist_cnn_asic
+
+# 1) Almost certainly answers most of the above in one shot — read it in full
+cat cleanup_log_20260804_235546.txt
+[?2004l[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ [7m# 2) Scale check before dumping full diffs — small edit vs r[27m[7me[27m[7mwrite? [27m
+[7mgit diff HEAD~1 HEAD --stat -- rtl/ pnr/openlane/config.json weights/hex/weights_all.hex[27m[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C# 2) Scale check before dumping full diffs — small edit vs rewrite?
+git diff HEAD~1 HEAD --stat -- rtl/ pnr/openlane/config.json weights/hex/weights_all.hex
+[?2004l pnr/openlane/config.json          |     9 -
+ rtl/control/fsm_controller.v      |     2 +
+ rtl/control/single_image_run2.log |     1 -
+ rtl/conv/conv_engine.v            |     4 +
+ rtl/feature_buffer_bus_adapter.v  |   112 -
+ rtl/mac/mac_unit_dbg.v            |    46 -
+ rtl/memory/feature_buffer_bb.v    |     4 +
+ rtl/memory/image_buffer_bb.v      |     4 +
+ rtl/memory/weight_rom_bb.v        |     4 +
+ rtl/memory/weights_all.hex        | 14344 ---------------------
+ rtl/pooling/max_pool.v            |    78 -
+ rtl/top/mnist_cnn_top.v           |     4 +
+ weights/hex/weights_all.hex       | 23932 ++++++++++++++++++------------------
+ 13 files changed, 11988 insertions(+), 26556 deletions(-)
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ [7m# 3) The one that matters most — did someone start fixing th[27m[7me[27m[7m root cause? [27m
+[7mgit diff HEAD~1 HEAD -- rtl/memory/feature_buffer_bb.v[27m
+[7mgit diff HEAD~1 HEAD -- rtl/memory/image_buffer_bb.v[27m
+[7mgit diff HEAD~1 HEAD -- rtl/memory/weight_rom_bb.v[27m
+[7mgit diff HEAD~1 HEAD -- rtl/control/fsm_controller.v[27m
+[7mgit diff HEAD~1 HEAD -- rtl/conv/conv_engine.v[27m
+[7mgit diff HEAD~1 HEAD -- rtl/top/mnist_cnn_top.v[27m[A[A[A[A[A[A[A# 3) The one that matters most — did someone start fixing the root cause?
+git diff HEAD~1 HEAD -- rtl/memory/feature_buffer_bb.v
+git diff HEAD~1 HEAD -- rtl/memory/image_buffer_bb.v
+git diff HEAD~1 HEAD -- rtl/memory/weight_rom_bb.v
+git diff HEAD~1 HEAD -- rtl/control/fsm_controller.v
+git diff HEAD~1 HEAD -- rtl/conv/conv_engine.v
+git diff HEAD~1 HEAD -- rtl/top/mnist_cnn_top.v
+[?2004ldiff --git a/rtl/memory/feature_buffer_bb.v b/rtl/memory/feature_buffer_bb.v
+index 381fd27..8ab8158 100644
+--- a/rtl/memory/feature_buffer_bb.v
++++ b/rtl/memory/feature_buffer_bb.v
+@@ -1,4 +1,6 @@
+ (* blackbox *)
++/* verilator lint_off UNDRIVEN */
++/* verilator lint_off UNUSEDSIGNAL */
+ module feature_buffer (
+     input  wire        clk,
+     input  wire        rst,
+@@ -11,4 +13,6 @@ module feature_buffer (
+     input  wire [12:0] rd_addr,
+     output wire signed [7:0] rd_data
+ );
++/* verilator lint_on UNUSEDSIGNAL */
++/* verilator lint_on UNDRIVEN */
+ endmodule
+diff --git a/rtl/memory/image_buffer_bb.v b/rtl/memory/image_buffer_bb.v
+index 77411a4..c8f8475 100644
+--- a/rtl/memory/image_buffer_bb.v
++++ b/rtl/memory/image_buffer_bb.v
+@@ -1,4 +1,6 @@
+ (* blackbox *)
++/* verilator lint_off UNDRIVEN */
++/* verilator lint_off UNUSEDSIGNAL */
+ module image_buffer (
+     input  wire        clk,
+     input  wire        rst,
+@@ -9,4 +11,6 @@ module image_buffer (
+     input  wire signed [7:0] wr_data,
+     output wire signed [7:0] rd_data
+ );
++/* verilator lint_on UNUSEDSIGNAL */
++/* verilator lint_on UNDRIVEN */
+ endmodule
+diff --git a/rtl/memory/weight_rom_bb.v b/rtl/memory/weight_rom_bb.v
+index 3288dfc..6ac8ba9 100644
+--- a/rtl/memory/weight_rom_bb.v
++++ b/rtl/memory/weight_rom_bb.v
+@@ -1,7 +1,11 @@
+ (* blackbox *)
++/* verilator lint_off UNDRIVEN */
++/* verilator lint_off UNUSEDSIGNAL */
+ module weight_rom (
+     input  wire        clk,
+     input  wire [15:0] addr,
+     output wire signed [7:0] data_out
+ );
++/* verilator lint_on UNUSEDSIGNAL */
++/* verilator lint_on UNDRIVEN */
+ endmodule
+diff --git a/rtl/control/fsm_controller.v b/rtl/control/fsm_controller.v
+index 560d539..e75f4af 100644
+--- a/rtl/control/fsm_controller.v
++++ b/rtl/control/fsm_controller.v
+@@ -139,8 +139,10 @@ wire [15:0] fc2_nb = 16'd14024 + ({12'd0,neuron_cnt[3:0]}<<5);
+ (* keep = "true" *) wire is_conv2_state_addr = (state == ST_CONV2);
+ (* keep = "true" *) wire is_conv2_state_bank = (state == ST_CONV2);
+ 
++/* verilator lint_off WIDTHEXPAND */
+ wire [12:0] c1_base = (pixel_cnt / 10'd26) * 10'd28 + (pixel_cnt % 10'd26);
+ wire [12:0] c2_base = (pixel_cnt / 10'd11) * 10'd13 + (pixel_cnt % 10'd11);
++/* verilator lint_on WIDTHEXPAND */
+ 
+ assign img_base_addr     = is_conv2_state_addr ? c2_base : c1_base;
+ assign conv_num_channels = is_conv2_state_addr ? 4'd8 : 4'd1;
+diff --git a/rtl/conv/conv_engine.v b/rtl/conv/conv_engine.v
+index c9cd63a..4406758 100644
+--- a/rtl/conv/conv_engine.v
++++ b/rtl/conv/conv_engine.v
+@@ -206,6 +206,7 @@ always @(posedge clk) begin
+                     `endif
+                 // ---- Address issue: same cadence as before, wbank_3 range fixed ----
+                 if (pre_cnt < 6'd9)
++/* verilator lint_off WIDTHEXPAND */
+                     rom_addr <= base_0 + chan_wrom_off + pre_cnt;
+                 else if (pre_cnt < 6'd18)
+                     rom_addr <= base_1 + chan_wrom_off + (pre_cnt - 9);
+@@ -213,6 +214,7 @@ always @(posedge clk) begin
+                     rom_addr <= base_2 + chan_wrom_off + (pre_cnt - 18);
+                 else if (pre_cnt < 6'd36)  // was < 6'd35 — BUG-FIX #2
+                     rom_addr <= base_3 + chan_wrom_off + (pre_cnt - 27);
++/* verilator lint_on WIDTHEXPAND */
+ 
+                 // ---- Data capture: 2-cycle-delayed via rom_data_d1,
+                 //      indexed by (pre_cnt - 2) to match the address
+@@ -341,8 +343,10 @@ if (pre_cnt >= 6'd2 && pre_cnt <= 6'd10)
+                     pre_cnt  <= 0;
+                     act_cnt  <= 0;
+                     img_rd_en   <= 1;
++/* verilator lint_off WIDTHEXPAND */
+                     img_rd_addr <= img_base_addr + (chan_cnt + 4'd1) * chan_stride + win_offset(4'd0, plane_width);
+                     rom_addr    <= base_0 + (chan_cnt + 4'd1) * 16'd9;
++/* verilator lint_on WIDTHEXPAND */
+                     state <= PRELOAD;
+                 end
+             end
+diff --git a/rtl/top/mnist_cnn_top.v b/rtl/top/mnist_cnn_top.v
+index df62c7e..b3d59f5 100644
+--- a/rtl/top/mnist_cnn_top.v
++++ b/rtl/top/mnist_cnn_top.v
+@@ -50,6 +50,7 @@ wire rst_conv, rst_pooltot, rst_maxpool, rst_fc;
+ // because the conv engine's reset fanout load is heavier -- a deliberate
+ // drive-strength sizing decision, not an accident. Kept as-is; not routed
+ // through automatic fanout repair.
++/* verilator lint_off PINMISSING */
+ sky130_fd_sc_hd__buf_4 u_rstbuf_axi     (.A(rst_synced), .X(rst_axi));
+ sky130_fd_sc_hd__buf_4 u_rstbuf_fsm     (.A(rst_synced), .X(rst_fsm));
+ sky130_fd_sc_hd__buf_4 u_rstbuf_bload   (.A(rst_synced), .X(rst_bload));
+@@ -59,6 +60,7 @@ sky130_fd_sc_hd__buf_16 u_rstbuf_conv   (.A(rst_synced), .X(rst_conv));
+ sky130_fd_sc_hd__buf_4 u_rstbuf_pooltot (.A(rst_synced), .X(rst_pooltot));
+ sky130_fd_sc_hd__buf_4 u_rstbuf_maxpool (.A(rst_synced), .X(rst_maxpool));
+ sky130_fd_sc_hd__buf_4 u_rstbuf_fc      (.A(rst_synced), .X(rst_fc));
++/* verilator lint_on PINMISSING */
+ // ============================================================
+ 
+ // ---- AXI slave ----
+@@ -123,9 +125,11 @@ wire        conv_bank_sel_a, conv_bank_sel_b, conv_bank_sel_c;
+ // analysis that this net is NOT part of the current setup-violating path
+ // (that path traces to auto-inserted fanoutNNNN cells on a different net,
+ // u_conv.state[8] -- see docs/canonical_run.md).
++/* verilator lint_off PINMISSING */
+ sky130_fd_sc_hd__buf_16 u_cbsbuf_a (.A(conv_bank_sel_w), .X(conv_bank_sel_a));
+ sky130_fd_sc_hd__buf_16 u_cbsbuf_b (.A(conv_bank_sel_w), .X(conv_bank_sel_b));
+ sky130_fd_sc_hd__buf_16 u_cbsbuf_c (.A(conv_bank_sel_w), .X(conv_bank_sel_c));
++/* verilator lint_on PINMISSING */
+ 
+ fsm_controller u_fsm (
+     .clk(clk),.rst(rst_fsm),.start(ctrl_start),
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ [7m# 4) config.json — the 9 dead keys, or something bigger (MAC[27m[7mR[27m[7mOS, RSZ_CORNERS)? [27m
+[7mgit diff HEAD~1 HEAD -- pnr/openlane/config.json[27m[A[A# 4) config.json — the 9 dead keys, or something bigger (MACROS, RSZ_CORNERS)?
+git diff HEAD~1 HEAD -- pnr/openlane/config.json
+[?2004ldiff --git a/pnr/openlane/config.json b/pnr/openlane/config.json
+index 9bac45c..ce513c0 100644
+--- a/pnr/openlane/config.json
++++ b/pnr/openlane/config.json
+@@ -22,7 +22,6 @@
+     "SYNTH_STRATEGY": "DELAY 3",
+     "SYNTH_MAX_FANOUT": 16,
+     "SYNTH_CAP_LOAD": 17.65,
+-    "SYNTH_READ_BLACKBOX_LIB": 1,
+     "FP_CORE_UTIL": 30,
+     "FP_ASPECT_RATIO": 1.0,
+     "FP_PDN_VPITCH": 40,
+@@ -37,10 +36,7 @@
+         "sky130_fd_sc_hd__clkbuf_4",
+         "sky130_fd_sc_hd__clkbuf_8"
+     ],
+-    "CTS_TARGET_SKEW": 150,
+     "CTS_SINK_CLUSTERING_SIZE": 16,
+-    "GLB_RESIZER_TIMING_OPTIMIZATIONS": true,
+-    "GLB_RT_MINLAYER": 2,
+     "GRT_ADJUSTMENT": 0.05,
+     "GRT_ALLOW_CONGESTION": false,
+     "GRT_OVERFLOW_ITERS": 50,
+@@ -59,12 +55,7 @@
+     "RUN_NETGEN": true,
+     "RUN_ANTENNA_CHECK": true,
+     "RUN_IRDROP_REPORT": true,
+-    "QUIT_ON_TIMING_VIOLATIONS": 1,
+-    "QUIT_ON_MAGIC_DRC": 1,
+-    "QUIT_ON_LVS_ERROR": 1,
+-    "DIODE_INSERTION_STRATEGY": 4,
+     "RUN_HEURISTIC_DIODE_INSERTION": true,
+-    "FP_IO_MODE": 1,
+     "FP_IO_HLENGTH": 2,
+     "FP_IO_VLENGTH": 2,
+     "FP_PDN_ENABLE_RAILS": 1,
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ [7m# 6) Physical state of the 5 unaccounted D11 logs — git stat[27m[7mu[27m[7ms alone can't tell us [27m
+[7mls -la pnr/openlane_*.log 2>/dev/null[27m
+[7mfind ~ -maxdepth 4 \( -iname "openlane_final_submission.log" -o -iname "openlane_run.log" \[27m
+[7m  -o -iname "openlane_submission.log" -o -iname "openlane_area_strategy.log" \[27m
+[7m  -o -iname "openlane_timing_fixed.log" \) 2>/dev/null[27m[A[A[A[A[A# 6) Physical state of the 5 unaccounted D11 logs — git status alone can't tell us
+ls -la pnr/openlane_*.log 2>/dev/null
+find ~ -maxdepth 4 \( -iname "openlane_final_submission.log" -o -iname "openlane_run.log" \
+  -o -iname "openlane_submission.log" -o -iname "openlane_area_strategy.log" \
+  -o -iname "openlane_timing_fixed.log" \) 2>/dev/null
+[?2004ltotal 3832
+drwxr-xr-x 19 ak_4682 ak_4682   20480 Aug  5 00:00 .
+drwxr-x--- 40 ak_4682 ak_4682    4096 Aug  5 00:54 ..
+-rw-r--r--  1 ak_4682 ak_4682     654 Jul 27 11:22 accuracy_report.json
+-rw-r--r--  1 ak_4682 ak_4682    1741 Jul 27 11:22 accuracy_report.txt
+drwxr-xr-x 12 ak_4682 ak_4682    4096 Aug  4 23:55 archive
+drwxr-xr-x  3 ak_4682 ak_4682    4096 Jul 30 13:35 backups
+-rw-r--r--  1 ak_4682 ak_4682 3480480 Aug  2 19:39 canonical_v2_run.log
+-rw-r--r--  1 ak_4682 ak_4682   30728 Aug  5 01:04 cleanup_log_20260804_235546.txt
+-rw-r--r--  1 ak_4682 ak_4682       0 Jul 26 15:18 compile_top_log.txt
+drwxr-xr-x  3 ak_4682 ak_4682    4096 Jun  9 15:30 data
+-rw-r--r--  1 ak_4682 ak_4682   40212 Aug  3 00:26 demo_images_verified.json
+drwxr-xr-x  8 ak_4682 ak_4682    4096 Aug  3 13:53 docs
+drwxr-xr-x  8 ak_4682 ak_4682    4096 Aug  5 00:54 .git
+-rw-r--r--  1 ak_4682 ak_4682    1063 Aug  2 23:42 .gitignore
+drwxr-xr-x  4 ak_4682 ak_4682    4096 Jul 28 22:16 mac_debug
+-rw-r--r--  1 ak_4682 ak_4682    2496 Jul 27 11:39 Makefile
+drwxr-xr-x  4 ak_4682 ak_4682    4096 Aug  2 16:38 model
+drwxr-xr-x  4 ak_4682 ak_4682    4096 Aug  4 23:55 pnr
+drwxr-xr-x  2 ak_4682 ak_4682    4096 Aug  4 02:19 review
+drwxr-xr-x 11 ak_4682 ak_4682    4096 Aug  4 23:55 rtl
+drwxr-xr-x  2 ak_4682 ak_4682    4096 Aug  4 20:20 scripts
+drwxr-xr-x  2 ak_4682 ak_4682    4096 Jul 28 20:02 sim
+-rw-r--r--  1 ak_4682 ak_4682   16893 Jul 26 15:28 sim_log_after_bias_fix.txt
+-rw-r--r--  1 ak_4682 ak_4682   30158 Jul 25 14:50 sim_log_after_buf16.txt
+-rw-r--r--  1 ak_4682 ak_4682   30158 Jul 25 11:55 sim_log_after_bugfix_buf4.txt
+-rw-r--r--  1 ak_4682 ak_4682   30158 Jul 25 16:58 sim_log_after_cbs_split.txt
+-rw-r--r--  1 ak_4682 ak_4682   30158 Jul 25 12:05 sim_log_after_pg_pins.txt
+-rw-r--r--  1 ak_4682 ak_4682   30158 Jul 24 01:28 sim_log_fixed.txt
+-rw-r--r--  1 ak_4682 ak_4682   30177 Jul 26 12:12 sim_log_post_rstfix.txt
+-rw-r--r--  1 ak_4682 ak_4682   30311 Jul 20 13:01 sim_log_recheck.txt
+-rw-r--r--  1 ak_4682 ak_4682      36 Jul  8 11:10 sim_log.txt
+drwxr-xr-x  6 ak_4682 ak_4682    4096 Jul 23 11:09 sim_top
+drwxr-xr-x  2 ak_4682 ak_4682    4096 Aug  4 23:55 submission
+drwxr-xr-x  2 ak_4682 ak_4682    4096 Aug  4 23:55 syn
+drwxr-xr-x 10 ak_4682 ak_4682    4096 Jul 30 13:35 tb
+drwxr-xr-x  3 ak_4682 ak_4682    4096 Jul  7 23:55 weights
+/home/ak_4682/proj5/pnr/openlane_timing_fixed.log
+/home/ak_4682/proj5/pnr/openlane_submission.log
+/home/ak_4682/proj5/pnr/openlane_run.log
+/home/ak_4682/proj5/pnr/openlane_final_submission.log
+/home/ak_4682/proj/pnr/openlane_timing_fixed.log
+/home/ak_4682/proj/pnr/openlane_submission.log
+/home/ak_4682/proj/pnr/openlane_run.log
+/home/ak_4682/proj/pnr/openlane_final_submission.log
+/home/ak_4682/OpenLane/openlane_run.log
+/home/ak_4682/mnist_cnn_asic_BACKUP_20260603_1611/pnr/openlane_submission.log
+/home/ak_4682/mnist_cnn_asic_BACKUP_20260603_1611/pnr/openlane_run.log
+/home/ak_4682/mnist_cnn_asic_BACKUP_20260603_1611/pnr/openlane_final_submission.log
+/home/ak_4682/mnist_cnn_asic/archive/old_pnr_logs_2026-08/openlane_timing_fixed.log
+/home/ak_4682/mnist_cnn_asic/archive/old_pnr_logs_2026-08/openlane_submission.log
+/home/ak_4682/mnist_cnn_asic/archive/old_pnr_logs_2026-08/openlane_run.log
+/home/ak_4682/mnist_cnn_asic/archive/old_pnr_logs_2026-08/openlane_area_strategy.log
+/home/ak_4682/mnist_cnn_asic/archive/old_pnr_logs_2026-08/openlane_final_submission.log
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ [7m# 7) Read, do NOT execute — especially the submission script[27m 
+[7mcat scripts/promote_to_submission.sh[27m
+[7mcat scripts/gds_fingerprint.py[27m
+[7mcat scripts/gds_strnames.py[27m[A[A[A[A]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ # 7) Read, do NOT execute — especially the submission script 
+cat scripts/promote_to_submission.sh
+cat scripts/gds_fingerprint.py
+cat scripts/gds_strnames.py
+[?2004l#!/usr/bin/env bash
+set -euo pipefail
+
+if [ $# -ne 1 ]; then
+  echo "usage: $0 <path-to-source-gds>"
+  exit 1
+fi
+
+SRC="$1"
+DEST="submission/mnist_cnn_top.gds"
+
+[ -f "$SRC" ] || { echo "source not found: $SRC"; exit 1; }
+
+cp "$SRC" "$DEST"
+
+SRC_HASH=$(sha256sum "$SRC" | awk '{print $1}')
+DEST_HASH=$(sha256sum "$DEST" | awk '{print $1}')
+
+if [ "$SRC_HASH" != "$DEST_HASH" ]; then
+  echo "COPY VERIFICATION FAILED: hashes differ"
+  exit 1
+fi
+
+{
+  echo "source_run: $SRC"
+  echo "sha256: $DEST_HASH"
+  echo "promoted_at: $(date -Iseconds)"
+  if git rev-parse HEAD >/dev/null 2>&1; then
+    echo "git_commit: $(git rev-parse HEAD)"
+  else
+    echo "git_commit: n/a"
+  fi
+} > submission/PROVENANCE.txt
+
+echo "promoted: $SRC -> $DEST"
+echo "sha256:   $DEST_HASH"
+echo "provenance written to submission/PROVENANCE.txt"
+import struct, sys, hashlib
+
+RT = {0x00:'HEADER',0x01:'BGNLIB',0x02:'LIBNAME',0x03:'UNITS',
+      0x04:'ENDLIB',0x05:'BGNSTR',0x06:'STRNAME',0x07:'ENDSTR'}
+
+def fingerprint(path):
+    libname=None; ver=None; mod=None; units=None
+    nstr=0; names=[]
+    ch=hashlib.sha256()          # content hash, timestamps excluded
+    with open(path,'rb') as f:
+        while True:
+            hdr=f.read(4)
+            if len(hdr)<4: break
+            ln,rt,dt=struct.unpack('>HBB',hdr)
+            if ln<4: break
+            data=f.read(ln-4)
+            if rt==0x00 and len(data)>=2:
+                ver=struct.unpack('>h',data[:2])[0]
+            elif rt==0x01:
+                v=struct.unpack('>12h',data[:24])
+                mod="%04d-%02d-%02d %02d:%02d:%02d"%v[0:6]
+            elif rt==0x02:
+                libname=data.rstrip(b'\x00').decode('ascii','replace')
+            elif rt==0x03 and len(data)>=16:
+                units=struct.unpack('>8B',data[:8]),  # raw, just for compare
+                units=data[:16].hex()
+            elif rt==0x05:
+                nstr+=1
+            elif rt==0x06:
+                n=data.rstrip(b'\x00').decode('ascii','replace')
+                if len(names)<5: names.append(n)
+            # exclude BGNLIB/BGNSTR (timestamp-bearing) from content hash
+            if rt not in (0x01,0x05):
+                ch.update(bytes([rt,dt])); ch.update(data)
+    return dict(ver=ver,lib=libname,mod=mod,units=units,nstr=nstr,
+                names=names,content=ch.hexdigest())
+
+for p in sys.argv[1:]:
+    try: r=fingerprint(p)
+    except Exception as e:
+        print(f"{p}: PARSE ERROR {e}"); continue
+    print(f"--- {p}")
+    print(f"    gds_ver   : {r['ver']}")
+    print(f"    libname   : {r['lib']}")
+    print(f"    written   : {r['mod']}")
+    print(f"    units     : {r['units']}")
+    print(f"    structures: {r['nstr']}")
+    print(f"    first cells: {r['names']}")
+    print(f"    CONTENT-SHA(no timestamps): {r['content']}")
+import struct, sys
+def strnames(path):
+    names=[]
+    with open(path,'rb') as f:
+        while True:
+            hdr=f.read(4)
+            if len(hdr)<4: break
+            ln,rt,dt=struct.unpack('>HBB',hdr)
+            if ln<4: break
+            data=f.read(ln-4)
+            if rt==0x06:  # STRNAME
+                names.append(data.rstrip(b'\x00').decode('ascii','replace'))
+    return names
+n=strnames(sys.argv[1])
+for x in n: print(x)
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ V[K[7m# 8) Provenance file + the second audit pass[27m
+[7mcat docs/CANONICAL_COMMIT[27m
+[7mcat review/00_inventory.sh[27m
+[7mcat review/00_inventory.txt[27m
+[7mls -la docs/review/[27m[A[A[A[A]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ # 8) Provenance file + the second audit pass
+cat docs/CANONICAL_COMMIT
+cat review/00_inventory.sh
+cat review/00_inventory.txt
+ls -la docs/review/
+[?2004l9d6e994e8fb5934ba8c03b00918070fcfab5aa7e
+#!/usr/bin/env bash
+set -uo pipefail
+
+cd "$(dirname "$0")/.."
+
+OUT=review/00_inventory.txt
+
+{
+echo "=================================================================="
+echo "SECTION 0: PROJECT INVENTORY"
+echo "=================================================================="
+echo "Date UTC:"
+date -u
+echo
+echo "Hostname:"
+hostname
+echo
+echo "Current directory:"
+pwd
+echo
+echo "Kernel:"
+uname -a
+echo
+
+echo "=================================================================="
+echo "SECTION 1: TOP-LEVEL LS"
+echo "=================================================================="
+ls -la
+echo
+
+echo "=================================================================="
+echo "SECTION 2: DIRECTORY MAP, DEPTH 3"
+echo "=================================================================="
+find . -maxdepth 3 -type d | sort
+echo
+
+echo "=================================================================="
+echo "SECTION 3: TOTAL FILE COUNT"
+echo "=================================================================="
+find . -type f | wc -l
+echo
+
+echo "=================================================================="
+echo "SECTION 4: ALL FILES"
+echo "=================================================================="
+find . -type f | sort
+echo
+
+echo "=================================================================="
+echo "SECTION 5: IMPORTANT FILE SIZES"
+echo "=================================================================="
+find . -type f \
+\( \
+  -name '*.log' \
+  -o -name '*.rpt' \
+  -o -name '*.report' \
+  -o -name '*.txt' \
+  -o -name '*.csv' \
+  -o -name '*.json' \
+  -o -name '*.tcl' \
+  -o -name '*.sdc' \
+  -o -name '*.v' \
+  -o -name '*.sv' \
+  -o -name '*.py' \
+  -o -name '*.sh' \
+  -o -name 'Makefile' \
+  -o -name '*.cfg' \
+  -o -name '*.def' \
+  -o -name '*.lef' \
+  -o -name '*.gds' \
+  -o -name '*.gds2' \
+  -o -name '*.mag' \
+  -o -name '*.cdl' \
+  -o -name '*.spice' \
+  -o -name '*.spef' \
+  -o -name '*.saif' \
+  -o -name '*.vcd' \
+\) -exec ls -lh {} \; 2>/dev/null | sort -k9
+echo
+
+echo "=================================================================="
+echo "SECTION 6: GIT STATUS IF AVAILABLE"
+echo "=================================================================="
+if git rev-parse --show-toplevel >/dev/null 2>&1; then
+  echo "Git repo found"
+  git rev-parse --show-toplevel
+  echo
+  echo "Last commit:"
+  git log -1 --oneline
+  echo
+  echo "Git status:"
+  git status --short
+else
+  echo "Not a git repository"
+fi
+echo
+
+echo "=================================================================="
+echo "SECTION 7: RELEVANT ENVIRONMENT VARIABLES"
+echo "=================================================================="
+env | grep -Ei 'openlane|pdk|sky130|gf180|std_cells|design|yosys|openroad|magic|netgen' | sort || true
+echo
+
+echo "=================================================================="
+echo "SECTION 8: PDK ROOT CHECK"
+echo "=================================================================="
+echo "PDK_ROOT=${PDK_ROOT:-UNSET}"
+if [ -n "${PDK_ROOT:-}" ]; then
+  ls -ld "$PDK_ROOT" 2>/dev/null || echo "PDK_ROOT directory not visible"
+  ls -la "$PDK_ROOT" 2>/dev/null || true
+else
+  echo "PDK_ROOT is unset"
+fi
+echo
+
+echo "=================================================================="
+echo "SECTION 9: TOOL VERSIONS"
+echo "=================================================================="
+for tool in yosys openroad magic netgen klayout iverilog verilator vvp gtkwave python3 tclsh git make; do
+  if command -v "$tool" >/dev/null 2>&1; then
+    echo "---- $tool ----"
+    "$tool" --version 2>&1 | head -n 3 || "$tool" -version 2>&1 | head -n 3 || true
+    echo
+  else
+    echo "---- $tool ----"
+    echo "NOT FOUND"
+    echo
+  fi
+done
+
+echo "=================================================================="
+echo "SECTION 10: OPENLANE INSTALLATION SEARCH"
+echo "=================================================================="
+for d in "$HOME/OpenLane" "$HOME/openlane" /opt/OpenLane /opt/openlane /openlane; do
+  if [ -d "$d" ]; then
+    echo "Found possible OpenLane directory: $d"
+    ls -ld "$d"
+    if [ -d "$d/.git" ]; then
+      echo "Git HEAD:"
+      git -C "$d" log -1 --oneline || true
+      echo "Git status:"
+      git -C "$d" status --short || true
+    fi
+    ls -l "$d"/flow.tcl 2>/dev/null || true
+    echo
+  fi
+done
+echo
+
+echo "=================================================================="
+echo "SECTION 11: MAKEFILE"
+echo "=================================================================="
+if [ -f Makefile ]; then
+  echo "FILE: Makefile"
+  ls -lh Makefile
+  echo
+  head -n 400 Makefile
+  echo
+  echo "---- Makefile tail ----"
+  tail -n 200 Makefile
+else
+  echo "Makefile not found"
+fi
+echo
+
+echo "=================================================================="
+echo "SECTION 12: SCRIPTS DIRECTORY LIST"
+echo "=================================================================="
+if [ -d scripts ]; then
+  ls -la scripts
+else
+  echo "scripts directory not found"
+fi
+echo
+
+echo "=================================================================="
+echo "SECTION 13: SYN DIRECTORY LIST"
+echo "=================================================================="
+if [ -d syn ]; then
+  find syn -maxdepth 4 -type f | sort
+else
+  echo "syn directory not found"
+fi
+echo
+
+echo "=================================================================="
+echo "SECTION 14: PNR DIRECTORY LIST"
+echo "=================================================================="
+if [ -d pnr ]; then
+  find pnr -maxdepth 4 -type f | sort
+else
+  echo "pnr directory not found"
+fi
+echo
+
+echo "=================================================================="
+echo "SECTION 15: RTL DIRECTORY LIST"
+echo "=================================================================="
+if [ -d rtl ]; then
+  find rtl -maxdepth 4 -type f | sort
+else
+  echo "rtl directory not found"
+fi
+echo
+
+echo "=================================================================="
+echo "SECTION 16: TESTBENCH DIRECTORY LIST"
+echo "=================================================================="
+if [ -d tb ]; then
+  find tb -maxdepth 4 -type f | sort
+else
+  echo "tb directory not found"
+fi
+echo
+
+echo "=================================================================="
+echo "SECTION 17: WEIGHTS DIRECTORY LIST"
+echo "=================================================================="
+if [ -d weights ]; then
+  find weights -maxdepth 4 -type f | sort
+else
+  echo "weights directory not found"
+fi
+echo
+
+echo "=================================================================="
+echo "SECTION 18: DOCS DIRECTORY LIST"
+echo "=================================================================="
+if [ -d docs ]; then
+  find docs -maxdepth 4 -type f | sort
+else
+  echo "docs directory not found"
+fi
+echo
+
+echo "=================================================================="
+echo "SECTION 19: SIM DIRECTORY LIST"
+echo "=================================================================="
+if [ -d sim ]; then
+  find sim -maxdepth 4 -type f | sort
+else
+  echo "sim directory not found"
+fi
+echo
+
+echo "=================================================================="
+echo "SECTION 20: SUBMISSION DIRECTORY LIST"
+echo "=================================================================="
+if [ -d submission ]; then
+  find submission -maxdepth 4 -type f | sort
+else
+  echo "submission directory not found"
+fi
+echo
+
+} > "$OUT" 2>&1
+
+echo "WROTE: $OUT"
 ==================================================================
 SECTION 0: PROJECT INVENTORY
 ==================================================================
@@ -9763,3 +10799,30 @@ Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
 OpenROAD ad808fd83c0766ab5e0401381d56d485e92b2845 
 Features included (+) or not (-): +Charts +GPU +GUI +Python : None
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
+total 320
+drwxr-xr-x 2 ak_4682 ak_4682   4096 Aug  3 14:58 .
+drwxr-xr-x 8 ak_4682 ak_4682   4096 Aug  3 13:53 ..
+-rw-r--r-- 1 ak_4682 ak_4682     47 Aug  3 13:53 00_layout.txt
+-rw-r--r-- 1 ak_4682 ak_4682   3670 Aug  3 13:54 01_config.txt
+-rw-r--r-- 1 ak_4682 ak_4682   1063 Aug  3 13:54 02_gitignore.txt
+-rw-r--r-- 1 ak_4682 ak_4682     73 Aug  3 13:54 03_runs_list.txt
+-rw-r--r-- 1 ak_4682 ak_4682   1941 Aug  3 13:54 04_run_structure.txt
+-rw-r--r-- 1 ak_4682 ak_4682    169 Aug  3 13:54 05_dots_dir.txt
+-rw-r--r-- 1 ak_4682 ak_4682   5062 Aug  3 13:54 06_sdc_paths.txt
+-rw-r--r-- 1 ak_4682 ak_4682   1140 Aug  3 14:58 07_sdc_source.txt
+-rw-r--r-- 1 ak_4682 ak_4682  10761 Aug  3 14:58 08_sdc_final.txt
+-rw-r--r-- 1 ak_4682 ak_4682 172712 Aug  3 14:58 09_resolved.json
+-rw-r--r-- 1 ak_4682 ak_4682   1794 Aug  3 14:58 10_resolved_key.txt
+-rw-r--r-- 1 ak_4682 ak_4682    353 Aug  3 14:58 11_warnings.txt
+-rw-r--r-- 1 ak_4682 ak_4682      0 Aug  3 14:58 12_errors.txt
+-rw-r--r-- 1 ak_4682 ak_4682     50 Aug  3 14:58 13_metrics_paths.txt
+-rw-r--r-- 1 ak_4682 ak_4682  16531 Aug  3 14:58 14_final_metrics.json
+-rw-r--r-- 1 ak_4682 ak_4682  58178 Aug  3 13:53 reports_bundle.tgz
+[?2004h]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ [7mcd ~/mnist_cnn_asic[27m
+
+[7m# 1) Almost certainly answers most of the above in one shot — read it in full[27m
+[7mcat cleanup_log_20260804_235546.txt[27m[A[A[A]0;ak_4682@LAPTOP-NJGTRK2F: ~/mnist_cnn_asic[01;32mak_4682@LAPTOP-NJGTRK2F[00m:[01;34m~/mnist_cnn_asic[00m$ cd ~/mnist_cnn_asic
+
+# 1) Almost certainly answers most of the above in one shot — read it in full
+cat cleanup_log_20260804_235546.txt\
+[?2004l[?2004h> 
