@@ -44,41 +44,36 @@ async def axi_write(dut, addr, data):
     dut.s_bready.value = 0
 
 async def axi_read(dut, addr):
-    """AXI4-Lite read. Samples with ReadOnly() so values are settled, and
-    always advances at least one clock before checking s_rvalid - the
-    previous version could break on a stale s_rvalid from the prior
-    transaction and return 0."""
+    """AXI4-Lite read.
+
+    The slave asserts s_arready as a 1-cycle pulse, latches on
+    (s_arvalid && s_arready), then drives s_rvalid for a single cycle -
+    and clears it immediately because s_rready is already high. Phasing
+    two separate wait loops walks straight past that pulse. So: one loop,
+    sample s_arready and s_rvalid on every edge, capture s_rdata the
+    instant s_rvalid is seen."""
     dut.s_araddr.value  = addr
     dut.s_arvalid.value = 1
     dut.s_rready.value  = 1
 
     ar_ok = False
-    for _ in range(50):
+    r_ok  = False
+    data  = 0
+
+    for _ in range(60):
         await RisingEdge(dut.clk)
         await ReadOnly()
         if dut.s_arready.value == 1:
             ar_ok = True
-            break
-    # s_arready is a 1-cycle pulse and the slave latches on
-    # (s_arvalid && s_arready). Hold s_arvalid through that edge,
-    # then drop it - dropping it too early was why s_rvalid never
-    # asserted and every read returned 0.
-    await RisingEdge(dut.clk)
-    await RisingEdge(dut.clk)
-    dut.s_arvalid.value = 0
-
-    r_ok = False
-    data = 0
-    for _ in range(50):
-        await RisingEdge(dut.clk)
-        await ReadOnly()
         if dut.s_rvalid.value == 1:
             data = int(dut.s_rdata.value)
             r_ok = True
             break
 
     await RisingEdge(dut.clk)
-    dut.s_rready.value = 0
+    dut.s_arvalid.value = 0
+    dut.s_rready.value  = 0
+    await RisingEdge(dut.clk)
 
     if not ar_ok or not r_ok:
         cocotb.log.warning(
