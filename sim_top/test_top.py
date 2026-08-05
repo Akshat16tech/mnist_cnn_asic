@@ -128,10 +128,37 @@ async def load_image(dut, pixels):
     for i, px in enumerate(pixels):
         await axi_write(dut, 0xC, i)
         await axi_write(dut, 0x8, int(px) & 0xFF)
-    nz = [(i, int(v)) for i, v in enumerate(pixels) if int(v) != -19][:12]
-    cocotb.log.info(f"LOADED {len(pixels)} px  min={min(pixels)} max={max(pixels)} "
-                    f"sum={sum(pixels)}  first_nonbg={nz}")
+    cocotb.log.info(f"LOADED {len(pixels)} px, first 8 sent = {[int(p) & 0xFF for p in pixels[:8]]}")
     await probe_image_buffer(dut, 8)
+
+async def conv1_raw_monitor(dut, out, n=8):
+    """Capture the first n conv1 raw accumulator outputs."""
+    seen = 0
+    while seen < n:
+        await RisingEdge(dut.clk)
+        await ReadOnly()
+        try:
+            if int(dut.pool_wr_en_r.value) == 1 and seen < n:
+                out.append([int(dut.conv_out_0_w.value.signed_integer),
+                            int(dut.conv_out_1_w.value.signed_integer),
+                            int(dut.conv_out_2_w.value.signed_integer),
+                            int(dut.conv_out_3_w.value.signed_integer)])
+                seen += 1
+        except Exception:
+            pass
+
+
+async def conv1_monitor(dut, out):
+    """Checksum conv1 outputs as they are written to the feature buffer."""
+    while True:
+        await RisingEdge(dut.clk)
+        await ReadOnly()
+        try:
+            if int(dut.pool_wr_en_r.value) == 1:
+                out.append(int(dut.pool_out_0_w.value.signed_integer))
+        except Exception:
+            pass
+
 
 async def run_inference(dut):
     await axi_write(dut, 0x0, 1)
@@ -192,43 +219,51 @@ async def run_inference(dut):
     return TIMEOUT_CYCLES, False
 
 def load_test_images():
-    """Load raw 0-255 MNIST pixels from demo_images_verified.json.
+    """Parse golden_outputs.txt as a flat token stream.
 
-    ROOT CAUSE of the 1/10 failures: tb/golden_outputs.txt holds
-    PRE-QUANTIZED pixels (range -19..127, i.e. round(raw * 146/255) - 19).
-    The RTL performs its own quantization internally, so feeding it
-    pre-quantized values applied the scale-and-shift twice and every
-    image collapsed to the same class.
+    The file is 10 records of [label, 784 pixels] = 7850 numbers, but the
+    records are WRAPPED across many physical lines. The previous parser
+    assumed one image per line, so each 'image' was a ~36-value fragment
+    of border pixels (all -19) - identical for every image, which is why
+    the design predicted the same class 10/10 times.
 
-    Verified by direct comparison of the same image in both files:
-        demo   label=7: [0, 0, 84, 185, 159, 151, 60, 36, 0, ...]
-        golden label=7: [-19, -19, 29, 87, 72, 67, 15, 2, -19, ...]
-
-    demo_images_verified.json is the raw 0-255 format the design expects,
-    and recorded label=7 -> rtl=7 MATCH on this same hardware.
+    Pixels are signed and zero-point shifted: background -19, peak ~126.
     """
     base = os.path.dirname(os.path.abspath(__file__))
-    demo_path = os.path.join(base, '..', 'demo_images_verified.json')
+    golden_path = os.path.join(base, '..', 'tb', 'golden_outputs.txt')
     images = []
-    if os.path.exists(demo_path):
-        with open(demo_path) as f:
-            data = json.load(f)
-        for rec in data[:10]:
-            images.append((int(rec['true']), [int(v) for v in rec['pixels']]))
-        cocotb.log.info(f"demo_images_verified.json: {len(images)} images, raw 0-255")
+    if os.path.exists(golden_path):
+        toks = []
+        with open(golden_path) as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith('#'):
+                    continue
+                toks.extend(int(t) for t in line.split())
+        cocotb.log.info(f"golden_outputs.txt: {len(toks)} tokens "
+                        f"({len(toks)/785.0:.2f} records of 785)")
+        i = 0
+        while i + 785 <= len(toks) and len(images) < 10:
+            label  = toks[i]
+            pixels = toks[i+1:i+785]
+            images.append((label, pixels))
+            i += 785
     if not images:
-        cocotb.log.warning("no test images found - zero image fallback")
+        cocotb.log.warning("golden_outputs.txt not usable - zero image fallback")
         for _ in range(10):
             images.append((0, [0]*784))
     return images
 
-@cocotb.test()
 @cocotb.test()
 async def test_full_inference(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, units='ns').start())
     await reset_dut(dut)
 
     images = load_test_images()
+    pool1_vals = []
+    cocotb.start_soon(conv1_monitor(dut, pool1_vals))
+    raw_vals = []
+    cocotb.start_soon(conv1_raw_monitor(dut, raw_vals))
     passed = 0
     failed = 0
     results = []
@@ -250,6 +285,25 @@ async def test_full_inference(dut):
         ok = (predicted == label)
         status = "PASS" if ok else "FAIL"
         cocotb.log.info(f"Image {idx}: label={label} predicted={predicted} cycles={cyc} {status}")
+        if idx == 0:
+            try:
+                gp = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                  '..', 'pool1_golden_full_img0.json')
+                gold = json.load(open(gp))
+                if isinstance(gold, dict):
+                    gold = list(gold.values())
+                gold = [int(v) for v in gold]
+                got  = pool1_vals[:len(gold)]
+                cocotb.log.info(f"POOL1 rtl_count={len(pool1_vals)} golden_count={len(gold)}")
+                cocotb.log.info(f"POOL1 rtl[0:16]    = {got[:16]}")
+                cocotb.log.info(f"POOL1 golden[0:16] = {gold[:16]}")
+                cocotb.log.info(f"POOL1 rtl_sum={sum(got)} golden_sum={sum(gold)}")
+                mism = [(i,a,b) for i,(a,b) in enumerate(zip(got,gold)) if a!=b]
+                cocotb.log.info(f"POOL1 mismatches={len(mism)} first5={mism[:5]}")
+                cocotb.log.info(f"CONV1_RAW rtl first 4 writes = {raw_vals[:4]}")
+                cocotb.log.info(f"CONV1_RAW golden pix(0,0)   = [3317, -2034, 5250, -1806]")
+            except Exception as e:
+                cocotb.log.info(f"POOL1 compare failed: {e}")
 
         if ok:
             passed += 1
