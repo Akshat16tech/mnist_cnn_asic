@@ -59,6 +59,11 @@ async def axi_read(dut, addr):
         if dut.s_arready.value == 1:
             ar_ok = True
             break
+    # s_arready is a 1-cycle pulse and the slave latches on
+    # (s_arvalid && s_arready). Hold s_arvalid through that edge,
+    # then drop it - dropping it too early was why s_rvalid never
+    # asserted and every read returned 0.
+    await RisingEdge(dut.clk)
     await RisingEdge(dut.clk)
     dut.s_arvalid.value = 0
 
