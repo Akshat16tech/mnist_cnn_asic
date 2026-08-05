@@ -115,10 +115,21 @@ async def axi_read(dut, addr):
             f"ar_ok={ar_ok} r_ok={r_ok} data={data:#x}")
     return data
 
+async def probe_image_buffer(dut, n=8):
+    """Read image_buffer contents directly to prove writes landed."""
+    try:
+        vals = [int(dut.u_img_buf.mem[i].value) for i in range(n)]
+        cocotb.log.info(f"PROBE image_buffer[0:{n}] = {vals}")
+    except Exception as e:
+        cocotb.log.info(f"PROBE failed: {e}")
+
+
 async def load_image(dut, pixels):
     for i, px in enumerate(pixels):
         await axi_write(dut, 0xC, i)
         await axi_write(dut, 0x8, int(px) & 0xFF)
+    cocotb.log.info(f"LOADED {len(pixels)} px, first 8 sent = {[int(p) & 0xFF for p in pixels[:8]]}")
+    await probe_image_buffer(dut, 8)
 
 async def run_inference(dut):
     await axi_write(dut, 0x0, 1)
@@ -131,7 +142,7 @@ async def run_inference(dut):
             bls = int(dut.bload_state.value)
         except Exception:
             csg = cdw = bls = -1
-        if csg == 1 or cdw == 1:
+        if False:
             cocotb.log.info(f"cyc={cyc} conv_start_gated={csg} conv_done_w={cdw} bload_state={bls}")
         try:
             idone = int(dut.fsm_inference_done.value)
@@ -140,6 +151,16 @@ async def run_inference(dut):
             idone = dlatch = -1
         if idone == 1 or dlatch == 1:
             cocotb.log.info(f"cyc={cyc} inference_done={idone} done_latch={dlatch}")
+        if cyc in (100, 500, 1000, 2000, 5000, 10000, 20000, 50000):
+            try:
+                bs  = int(dut.conv_bank_sel_w.value)
+                ren = int(dut.conv_img_rd_en_w.value)
+                rad = int(dut.conv_img_rd_addr_w.value)
+                dat = int(dut.conv_img_rd_data_w.value)
+                img = int(dut.img_rd_data_w.value)
+                cocotb.log.info(f"BANK cyc={cyc} sel={bs} rd_en={ren} addr={rad} conv_sees={dat} img_buf={img}")
+            except Exception as e:
+                cocotb.log.info(f"BANK probe failed: {e}")
         try:
             idone = int(dut.fsm_inference_done.value)
             dlatch = int(dut.u_axi.done_latch.value)
@@ -169,24 +190,37 @@ async def run_inference(dut):
     return TIMEOUT_CYCLES, False
 
 def load_test_images():
+    """Parse golden_outputs.txt as a flat token stream.
+
+    The file is 10 records of [label, 784 pixels] = 7850 numbers, but the
+    records are WRAPPED across many physical lines. The previous parser
+    assumed one image per line, so each 'image' was a ~36-value fragment
+    of border pixels (all -19) - identical for every image, which is why
+    the design predicted the same class 10/10 times.
+
+    Pixels are signed and zero-point shifted: background -19, peak ~126.
+    """
     base = os.path.dirname(os.path.abspath(__file__))
     golden_path = os.path.join(base, '..', 'tb', 'golden_outputs.txt')
     images = []
     if os.path.exists(golden_path):
+        toks = []
         with open(golden_path) as f:
             for line in f:
                 line = line.strip()
                 if not line or line.startswith('#'):
                     continue
-                parts = line.split()
-                if len(parts) >= 2:
-                    label = int(parts[0])
-                    pixels = [int(p) for p in parts[1:785]]
-                    images.append((label, pixels))
-                if len(images) >= 10:
-                    break
+                toks.extend(int(t) for t in line.split())
+        cocotb.log.info(f"golden_outputs.txt: {len(toks)} tokens "
+                        f"({len(toks)/785.0:.2f} records of 785)")
+        i = 0
+        while i + 785 <= len(toks) and len(images) < 10:
+            label  = toks[i]
+            pixels = toks[i+1:i+785]
+            images.append((label, pixels))
+            i += 785
     if not images:
-        cocotb.log.warning("golden_outputs.txt not found — using zero image fallback")
+        cocotb.log.warning("golden_outputs.txt not usable - zero image fallback")
         for _ in range(10):
             images.append((0, [0]*784))
     return images
