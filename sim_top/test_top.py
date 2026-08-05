@@ -7,7 +7,7 @@ import os
 import json
 
 CLK_PERIOD = 30   # 33.33 MHz - matches signoff SDC (was 10 = 100 MHz, unfounded)
-TIMEOUT_CYCLES = 300000
+TIMEOUT_CYCLES = 600000   # inference is ~444,023 cycles; 300k timed out before completion
 
 async def reset_dut(dut):
     dut.rst.value       = 1
