@@ -192,15 +192,20 @@ async def run_inference(dut):
     return TIMEOUT_CYCLES, False
 
 def load_test_images():
-    """Load raw 0-255 MNIST pixels.
+    """Load raw 0-255 MNIST pixels from demo_images_verified.json.
 
-    tb/golden_outputs.txt holds PRE-QUANTIZED pixels (background -19,
-    peak 126 - already zero-point shifted and scaled). The RTL performs
-    its own quantization internally, so feeding it pre-shifted values
-    applies the transform twice and every image classifies the same.
+    ROOT CAUSE of the 1/10 failures: tb/golden_outputs.txt holds
+    PRE-QUANTIZED pixels (range -19..127, i.e. round(raw * 146/255) - 19).
+    The RTL performs its own quantization internally, so feeding it
+    pre-quantized values applied the scale-and-shift twice and every
+    image collapsed to the same class.
 
-    demo_images_verified.json holds raw 0-255 pixels and is the format
-    the design expects - it recorded label=7 -> rtl=7 on this hardware.
+    Verified by direct comparison of the same image in both files:
+        demo   label=7: [0, 0, 84, 185, 159, 151, 60, 36, 0, ...]
+        golden label=7: [-19, -19, 29, 87, 72, 67, 15, 2, -19, ...]
+
+    demo_images_verified.json is the raw 0-255 format the design expects,
+    and recorded label=7 -> rtl=7 MATCH on this same hardware.
     """
     base = os.path.dirname(os.path.abspath(__file__))
     demo_path = os.path.join(base, '..', 'demo_images_verified.json')
@@ -210,8 +215,7 @@ def load_test_images():
             data = json.load(f)
         for rec in data[:10]:
             images.append((int(rec['true']), [int(v) for v in rec['pixels']]))
-        cocotb.log.info(f"demo_images_verified.json: {len(images)} images, "
-                        f"raw 0-255 encoding")
+        cocotb.log.info(f"demo_images_verified.json: {len(images)} images, raw 0-255")
     if not images:
         cocotb.log.warning("no test images found - zero image fallback")
         for _ in range(10):
