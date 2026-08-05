@@ -24,24 +24,53 @@ async def reset_dut(dut):
     await ClockCycles(dut.clk, 2)
 
 async def axi_write(dut, addr, data):
+    """AXI4-Lite write.
+
+    Same defect class as axi_read had: the slave latches on
+    (awvalid && awready && wvalid && wready), and the ready signals are
+    short pulses. Sampling without ReadOnly() and dropping the valids
+    during the ready pulse meant writes never committed - so no pixel
+    ever reached image_buffer and every image produced the same
+    prediction. One unified loop, ReadOnly() sampling, valids held
+    until the handshake is confirmed."""
     dut.s_awaddr.value  = addr
     dut.s_awvalid.value = 1
     dut.s_wdata.value   = data
+    dut.s_wstrb.value   = 0xF if hasattr(dut, "s_wstrb") else 0
     dut.s_wvalid.value  = 1
     dut.s_bready.value  = 1
-    for _ in range(20):
+
+    aw_ok = False
+    w_ok  = False
+    for _ in range(60):
         await RisingEdge(dut.clk)
-        if dut.s_awready.value == 1 and dut.s_wready.value == 1:
+        await ReadOnly()
+        if dut.s_awready.value == 1:
+            aw_ok = True
+        if dut.s_wready.value == 1:
+            w_ok = True
+        if aw_ok and w_ok:
             break
+
     await RisingEdge(dut.clk)
     dut.s_awvalid.value = 0
     dut.s_wvalid.value  = 0
-    for _ in range(20):
+
+    b_ok = False
+    for _ in range(60):
         await RisingEdge(dut.clk)
+        await ReadOnly()
         if dut.s_bvalid.value == 1:
+            b_ok = True
             break
+
     await RisingEdge(dut.clk)
     dut.s_bready.value = 0
+
+    if not (aw_ok and w_ok and b_ok):
+        cocotb.log.warning(
+            f"axi_write(addr={addr:#x}, data={data:#x}) FAILED handshake: "
+            f"aw_ok={aw_ok} w_ok={w_ok} b_ok={b_ok}")
 
 async def axi_read(dut, addr):
     """AXI4-Lite read.
