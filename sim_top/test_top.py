@@ -128,7 +128,9 @@ async def load_image(dut, pixels):
     for i, px in enumerate(pixels):
         await axi_write(dut, 0xC, i)
         await axi_write(dut, 0x8, int(px) & 0xFF)
-    cocotb.log.info(f"LOADED {len(pixels)} px, first 8 sent = {[int(p) & 0xFF for p in pixels[:8]]}")
+    nz = [(i, int(v)) for i, v in enumerate(pixels) if int(v) != -19][:12]
+    cocotb.log.info(f"LOADED {len(pixels)} px  min={min(pixels)} max={max(pixels)} "
+                    f"sum={sum(pixels)}  first_nonbg={nz}")
     await probe_image_buffer(dut, 8)
 
 async def run_inference(dut):
@@ -190,41 +192,33 @@ async def run_inference(dut):
     return TIMEOUT_CYCLES, False
 
 def load_test_images():
-    """Parse golden_outputs.txt as a flat token stream.
+    """Load raw 0-255 MNIST pixels.
 
-    The file is 10 records of [label, 784 pixels] = 7850 numbers, but the
-    records are WRAPPED across many physical lines. The previous parser
-    assumed one image per line, so each 'image' was a ~36-value fragment
-    of border pixels (all -19) - identical for every image, which is why
-    the design predicted the same class 10/10 times.
+    tb/golden_outputs.txt holds PRE-QUANTIZED pixels (background -19,
+    peak 126 - already zero-point shifted and scaled). The RTL performs
+    its own quantization internally, so feeding it pre-shifted values
+    applies the transform twice and every image classifies the same.
 
-    Pixels are signed and zero-point shifted: background -19, peak ~126.
+    demo_images_verified.json holds raw 0-255 pixels and is the format
+    the design expects - it recorded label=7 -> rtl=7 on this hardware.
     """
     base = os.path.dirname(os.path.abspath(__file__))
-    golden_path = os.path.join(base, '..', 'tb', 'golden_outputs.txt')
+    demo_path = os.path.join(base, '..', 'demo_images_verified.json')
     images = []
-    if os.path.exists(golden_path):
-        toks = []
-        with open(golden_path) as f:
-            for line in f:
-                line = line.strip()
-                if not line or line.startswith('#'):
-                    continue
-                toks.extend(int(t) for t in line.split())
-        cocotb.log.info(f"golden_outputs.txt: {len(toks)} tokens "
-                        f"({len(toks)/785.0:.2f} records of 785)")
-        i = 0
-        while i + 785 <= len(toks) and len(images) < 10:
-            label  = toks[i]
-            pixels = toks[i+1:i+785]
-            images.append((label, pixels))
-            i += 785
+    if os.path.exists(demo_path):
+        with open(demo_path) as f:
+            data = json.load(f)
+        for rec in data[:10]:
+            images.append((int(rec['true']), [int(v) for v in rec['pixels']]))
+        cocotb.log.info(f"demo_images_verified.json: {len(images)} images, "
+                        f"raw 0-255 encoding")
     if not images:
-        cocotb.log.warning("golden_outputs.txt not usable - zero image fallback")
+        cocotb.log.warning("no test images found - zero image fallback")
         for _ in range(10):
             images.append((0, [0]*784))
     return images
 
+@cocotb.test()
 @cocotb.test()
 async def test_full_inference(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, units='ns').start())
