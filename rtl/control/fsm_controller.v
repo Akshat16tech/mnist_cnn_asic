@@ -278,7 +278,7 @@ always @(posedge clk) begin
 
             ST_LOAD: begin
                 state<=ST_CONV1; sub<=SUB_START;
-                pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h1FFF;
+                pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h0FFF;
                 act_wr_bank<=0; act_rd_bank<=0;
             end
 
@@ -356,7 +356,7 @@ always @(posedge clk) begin
                             end else pool_quad <= pool_quad + 2'd1;
                         end else begin
                             state<=ST_CONV2; sub<=SUB_START;
-                            pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h1FFF;
+                            pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h0FFF;
                             act_wr_bank<=0; act_rd_bank<=1;
                         end
                     end

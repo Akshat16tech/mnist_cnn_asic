@@ -16,8 +16,8 @@ module feature_buffer (
     output reg  signed [7:0] rd_data
 );
 
-reg [7:0] bank0 [0:8191];
-reg [7:0] bank1 [0:8191];
+reg [7:0] bank0 [0:4095];   // was 8191 - halved for physical closure on 4-core/7.8GB host
+reg [7:0] bank1 [0:4095];   // algorithm needs 3136/bank (8ch x 28 x 28)
 
 // integer i; — removed unused loop variable
 

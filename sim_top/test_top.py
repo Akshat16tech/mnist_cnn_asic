@@ -2,11 +2,11 @@
 # SIM=verilator. Reports pass/fail per image. All 10 images must pass.
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import RisingEdge, ClockCycles
+from cocotb.triggers import RisingEdge, ClockCycles, ReadOnly
 import os
 import json
 
-CLK_PERIOD = 10
+CLK_PERIOD = 30   # 33.33 MHz - matches signoff SDC (was 10 = 100 MHz, unfounded)
 TIMEOUT_CYCLES = 300000
 
 async def reset_dut(dut):
@@ -44,29 +44,41 @@ async def axi_write(dut, addr, data):
     dut.s_bready.value = 0
 
 async def axi_read(dut, addr):
+    """AXI4-Lite read. Samples with ReadOnly() so values are settled, and
+    always advances at least one clock before checking s_rvalid - the
+    previous version could break on a stale s_rvalid from the prior
+    transaction and return 0."""
     dut.s_araddr.value  = addr
     dut.s_arvalid.value = 1
-    dut.s_rready.value  = 0
+    dut.s_rready.value  = 1
+
     ar_ok = False
-    for _ in range(20):
+    for _ in range(50):
         await RisingEdge(dut.clk)
+        await ReadOnly()
         if dut.s_arready.value == 1:
             ar_ok = True
             break
     await RisingEdge(dut.clk)
     dut.s_arvalid.value = 0
-    dut.s_rready.value = 1
+
     r_ok = False
-    for _ in range(20):
+    data = 0
+    for _ in range(50):
+        await RisingEdge(dut.clk)
+        await ReadOnly()
         if dut.s_rvalid.value == 1:
+            data = int(dut.s_rdata.value)
             r_ok = True
             break
-        await RisingEdge(dut.clk)
-    data = int(dut.s_rdata.value)
-    if not ar_ok or not r_ok:
-        cocotb.log.warning(f"axi_read(addr={addr:#x}) FAILED handshake: ar_ok={ar_ok} r_ok={r_ok} data={data:#x}")
+
     await RisingEdge(dut.clk)
     dut.s_rready.value = 0
+
+    if not ar_ok or not r_ok:
+        cocotb.log.warning(
+            f"axi_read(addr={addr:#x}) FAILED handshake: "
+            f"ar_ok={ar_ok} r_ok={r_ok} data={data:#x}")
     return data
 
 async def load_image(dut, pixels):

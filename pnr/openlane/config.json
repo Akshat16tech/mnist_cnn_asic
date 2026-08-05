@@ -8,40 +8,55 @@
         "/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v",
         "/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_array.v",
         "/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/memory/weight_rom_bb.v",
+        "/home/ak_4682/mnist_cnn_asic/rtl/memory/weight_rom.v",
         "/home/ak_4682/mnist_cnn_asic/rtl/memory/bias_rom.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer_bb.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer_bb.v",
+        "/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v",
+        "/home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer.v",
         "/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v",
         "/home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v",
         "/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v"
     ],
+    "VERILOG_DEFINES": [
+        "WEIGHT_HEX_PATH=\"/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex\""
+    ],
+    "VERILOG_POWER_DEFINE": "USE_POWER_PINS",
     "CLOCK_PORT": "clk",
     "CLOCK_NET": "clk",
-    "CLOCK_PERIOD": "30.0",
-    "SYNTH_STRATEGY": "DELAY 3",
-    "SYNTH_MAX_FANOUT": 16,
-    "SYNTH_CAP_LOAD": 17.65,
-    "FP_CORE_UTIL": 30,
+    "CLOCK_PERIOD": 30.0,
+    "SYNTH_STRATEGY": "AREA 0",
+    "MAX_FANOUT_CONSTRAINT": 16,
+    "OUTPUT_CAP_LOAD": 17.65,
+    "SYNTH_HIERARCHY_MODE": "flatten",
+    "FP_CORE_UTIL": 40,
     "FP_ASPECT_RATIO": 1.0,
+    "FP_TAPCELL_DIST": 7,
+    "FP_IO_HLENGTH": 2,
+    "FP_IO_VLENGTH": 2,
     "FP_PDN_VPITCH": 40,
     "FP_PDN_HPITCH": 40,
     "FP_PDN_VWIDTH": 3.0,
     "FP_PDN_HWIDTH": 3.0,
-    "PL_TARGET_DENSITY": 0.62,
+    "FP_PDN_ENABLE_RAILS": true,
+    "PL_TARGET_DENSITY_PCT": 55,
     "PL_TIME_DRIVEN": true,
     "PL_ROUTABILITY_DRIVEN": true,
     "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
-    "CTS_CLK_BUFFER_LIST": [
+    "CTS_CLK_BUFFERS": [
         "sky130_fd_sc_hd__clkbuf_4",
         "sky130_fd_sc_hd__clkbuf_8"
     ],
-    "CTS_SINK_CLUSTERING_SIZE": 16,
     "GRT_ADJUSTMENT": 0.05,
     "GRT_ALLOW_CONGESTION": false,
     "GRT_OVERFLOW_ITERS": 50,
+    "GRT_ANTENNA_MARGIN": 10,
     "DRT_OPT_ITERS": 64,
-    "ANTENNA_MARGIN": 10,
+    "RUN_HEURISTIC_DIODE_INSERTION": true,
+    "VDD_NETS": [
+        "VDD"
+    ],
+    "GND_NETS": [
+        "VSS"
+    ],
     "MAGIC_ZEROIZE_ORIGIN": true,
     "MAGIC_WRITE_FULL_LEF": false,
     "RUN_KLAYOUT_XOR": true,
@@ -51,45 +66,14 @@
     ],
     "RUN_KLAYOUT_DRC": true,
     "RUN_MAGIC_DRC": true,
-    "RUN_MAGIC_SPICEEXPORT": true,
-    "RUN_NETGEN": true,
-    "RUN_ANTENNA_CHECK": true,
     "RUN_IRDROP_REPORT": true,
-    "RUN_HEURISTIC_DIODE_INSERTION": true,
-    "FP_IO_HLENGTH": 2,
-    "FP_IO_VLENGTH": 2,
-    "FP_PDN_ENABLE_RAILS": 1,
-    "SYNTH_USE_PG_PINS_DEFINES": "USE_POWER_PINS",
-    "VDD_NETS": [
-        "VDD"
-    ],
-    "GND_NETS": [
-        "VSS"
-    ],
-    "EXTRA_LEFS": [
-        "/home/ak_4682/mnist_cnn_asic/pnr/openlane/feature_buffer.lef",
-        "/home/ak_4682/mnist_cnn_asic/pnr/openlane/image_buffer.lef",
-        "/home/ak_4682/mnist_cnn_asic/pnr/openlane/weight_rom.lef"
-    ],
-    "FP_MACRO_HORIZONTAL_HALO": 20,
-    "FP_MACRO_VERTICAL_HALO": 20,
-    "SYNTH_NO_FLAT": false,
-    "MACRO_PLACEMENT_CFG": "/home/ak_4682/mnist_cnn_asic/pnr/openlane/macro_placement.cfg",
-    "PDN_MACRO_CONNECTIONS": [
-        "u_feat_buf VDD VSS VDD VSS",
-        "u_img_buf VDD VSS VDD VSS",
-        "u_weight_rom VDD VSS VDD VSS"
-    ],
-    "FP_PDN_CFG": "/home/ak_4682/mnist_cnn_asic/pnr/openlane/custom_pdn_cfg.tcl",
-    "EXTRA_GDS_FILES": [
-        "/home/ak_4682/mnist_cnn_asic/pnr/openlane/macro_gds/feature_buffer.gds",
-        "/home/ak_4682/mnist_cnn_asic/pnr/openlane/macro_gds/image_buffer.gds",
-        "/home/ak_4682/mnist_cnn_asic/pnr/openlane/macro_gds/weight_rom.gds"
-    ],
-    "FP_TAPCELL_DIST": 7,
     "LVS_FLATTEN_CELLS": [
         "mnist_cnn_top"
     ],
     "DESIGN_REPAIR_REMOVE_BUFFERS": true,
-    "DESIGN_REPAIR_MAX_SLEW_PCT": 5
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 5,
+    "RSZ_DONT_TOUCH_LIST": [
+        "u_rstbuf_*",
+        "u_cbsbuf_*"
+    ]
 }
