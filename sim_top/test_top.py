@@ -36,7 +36,6 @@ async def axi_write(dut, addr, data):
     dut.s_awaddr.value  = addr
     dut.s_awvalid.value = 1
     dut.s_wdata.value   = data
-    dut.s_wstrb.value   = 0xF if hasattr(dut, "s_wstrb") else 0
     dut.s_wvalid.value  = 1
     dut.s_bready.value  = 1
 
@@ -53,16 +52,22 @@ async def axi_write(dut, addr, data):
             break
 
     await RisingEdge(dut.clk)
+    await ReadOnly()
+    # s_bvalid is a single-cycle pulse and is cleared immediately because
+    # s_bready is pre-asserted. Check it on this edge too, not only in the
+    # loop below - same defect that made axi_read miss s_rvalid.
+    b_ok = (dut.s_bvalid.value == 1)
+    await RisingEdge(dut.clk)
     dut.s_awvalid.value = 0
     dut.s_wvalid.value  = 0
 
-    b_ok = False
-    for _ in range(60):
-        await RisingEdge(dut.clk)
-        await ReadOnly()
-        if dut.s_bvalid.value == 1:
-            b_ok = True
-            break
+    if not b_ok:
+        for _ in range(60):
+            await RisingEdge(dut.clk)
+            await ReadOnly()
+            if dut.s_bvalid.value == 1:
+                b_ok = True
+                break
 
     await RisingEdge(dut.clk)
     dut.s_bready.value = 0
