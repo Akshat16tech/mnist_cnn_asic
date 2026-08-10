@@ -7,23 +7,36 @@ Canonical run:RUN_2026-07-28_16-58-26
 - LVS: pnr/openlane/runs/RUN_2026-07-28_16-58-26/69-netgen-lvs/
 - DRC (Magic + KLayout): same run, steps 63-66
 - Timing (9-corner, post-route, propagated): 55-openroad-stapostpnr/summary.rpt
-- Utilization: PL_TARGET_DENSITY 0.62, actual 36.1%
+- Utilization: PL_TARGET_DENSITY_PCT 55 (config.json), actual 36.06% total / 24.05% stdcell-only (metrics.json)
 - Antenna: 2 pin / 2 net violations, met1, ratios 1.31/1.13 vs 400 required
 - Clock period: 30ns (33.3 MHz)
 
 Materials in docs/ARCHIVE_STALE/ predate the FC array fix (commit 8713e17)
 and are kept for history only — do not cite for signoff claims.
 
-Functional verification: 10/10 real MNIST images correctly classified,
-confirmed via clean rebuild on July 30, 2026.
+Functional verification (RTL, cocotb, commit ee6f716):
+- 10/10 demo images correctly classified -- docs/rtl_accuracy_10of10.json
+- 6/6 cocotb tests PASS (full inference, mid-inference reset, double start,
+  all-zero image, all-255 image, throughput)
+
+NOT to be confused with the Python quantization model result:
+FP32 99.03% / INT8 99.02% over 10,000 MNIST test images
+(docs/accuracy_report.txt). That figure characterises the PTQ scheme,
+not the RTL.
 
 ## Throughput
 
-70,989 cycles per inference at 30ns clock period = 2.13ms/inference (~470 inferences/sec).
+354,951 cycles per inference at 30 ns = 10.648 ms, 93.9 images/sec.
+Measured by cocotb test_inference_throughput (commit ee6f716).
+Independently derived from FSM/conv_engine cycle counts: ~329,000
+(CONV1 82k + POOL1 5.4k + CONV2 226k + POOL2 1.6k + FC1 13.1k + FC2 0.4k).
+
+The previously stated 70,989 cycles / 2.13 ms / 470 img/s was wrong by 5x
+and is retracted.
 
 ## Die Area (macro-inclusive, from floorplan)
 
-Die area: 1352.72 x 1363.44 um = ~1,844,395 um^2
+Die area (canonical_v2): 1319.175 x 1329.895 um = 1,754,360 um^2 (metrics.json)
 Core area: 1341.36 x 1340.96 um = ~1,798,972 um^2
 
 (Earlier logic-only synthesis figure of 269,921 um^2 excludes SRAM macros
