@@ -148,6 +148,27 @@ async def conv1_raw_monitor(dut, out, n=8):
             pass
 
 
+async def pool_monitor(dut, store):
+    """Record {pool_wr_addr: pool_out} keyed by the RTL's OWN write address.
+
+    The previous monitor appended in arrival order and compared positionally
+    against a channel-major golden file. The RTL writes pixel-major /
+    channel-minor (addr = pixel*8 + ch), so those orderings are transposes of
+    each other and the comparison mismatched on a fixed set of indices
+    regardless of any RTL change - which is exactly what we observed
+    (98 mismatches, unchanged across three separate RTL edits)."""
+    while True:
+        await RisingEdge(dut.clk)
+        await ReadOnly()
+        try:
+            if int(dut.pool_wr_en_r.value) == 1:
+                a = int(dut.pool_wr_addr_reg.value)
+                v = int(dut.pool_out_0_w.value.signed_integer)
+                store[a] = v
+        except Exception:
+            pass
+
+
 async def conv1_monitor(dut, out):
     """Checksum conv1 outputs as they are written to the feature buffer."""
     while True:
@@ -262,6 +283,8 @@ async def test_full_inference(dut):
     images = load_test_images()
     pool1_vals = []
     cocotb.start_soon(conv1_monitor(dut, pool1_vals))
+    pool_map = {}
+    cocotb.start_soon(pool_monitor(dut, pool_map))
     raw_vals = []
     cocotb.start_soon(conv1_raw_monitor(dut, raw_vals))
     passed = 0
@@ -269,6 +292,8 @@ async def test_full_inference(dut):
     results = []
 
     for idx, (label, pixels) in enumerate(images):
+        pool1_vals.clear()
+        pool_map.clear()
         await reset_dut(dut)
         await load_image(dut, pixels)
         cyc, done = await run_inference(dut)
@@ -285,10 +310,10 @@ async def test_full_inference(dut):
         ok = (predicted == label)
         status = "PASS" if ok else "FAIL"
         cocotb.log.info(f"Image {idx}: label={label} predicted={predicted} cycles={cyc} {status}")
-        if idx == 0:
+        if idx in (0, 6):
             try:
                 gp = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                  '..', 'pool1_golden_full_img0.json')
+                                  '..', f'pool1_golden_full_img{idx}.json')
                 gold = json.load(open(gp))
                 if isinstance(gold, dict):
                     gold = list(gold.values())
@@ -300,6 +325,48 @@ async def test_full_inference(dut):
                 cocotb.log.info(f"POOL1 rtl_sum={sum(got)} golden_sum={sum(gold)}")
                 mism = [(i,a,b) for i,(a,b) in enumerate(zip(got,gold)) if a!=b]
                 cocotb.log.info(f"POOL1 mismatches={len(mism)} first5={mism[:5]}")
+                pos = [(i//169, (i%169)//13, (i%169)%13) for i,_,_ in mism]
+                cols = {}
+                rows = {}
+                for c,r,cc in pos:
+                    cols[cc]=cols.get(cc,0)+1
+                    rows[r]=rows.get(r,0)+1
+                cocotb.log.info(f"POOL1 fails by COL: {dict(sorted(cols.items()))}")
+                cocotb.log.info(f"POOL1 fails by ROW: {dict(sorted(rows.items()))}")
+                cocotb.log.info("POOL1 --- ADDRESS-MAPPED COMPARISON ---")
+                bad = []
+                miss = 0
+                for gi, gv in enumerate(gold):
+                    ch = gi // 169
+                    pix = gi % 169
+                    addr = pix * 8 + ch
+                    if addr not in pool_map:
+                        miss += 1
+                        continue
+                    if pool_map[addr] != gv:
+                        bad.append((gi, addr, pool_map[addr], gv))
+                cocotb.log.info(f"POOL1 ADDR-MAPPED: checked={len(gold)-miss} "
+                                f"missing={miss} mismatches={len(bad)}")
+                cocotb.log.info(f"POOL1 ADDR-MAPPED first5 (gidx,addr,rtl,gold)={bad[:5]}")
+                cocotb.log.info(f"POOL1 pool_map size={len(pool_map)} "
+                                f"addr range={min(pool_map) if pool_map else None}"
+                                f"..{max(pool_map) if pool_map else None}")
+                cocotb.log.info(f"POOL1 SORTED equal? {sorted(got)==sorted(gold)}  "
+                                f"rtl_multiset_diff={len(set(got)^set(gold))}")
+                from collections import Counter
+                cg, cd = Counter(got), Counter(gold)
+                cocotb.log.info(f"POOL1 only_in_rtl={sorted(set(got)-set(gold))} "
+                                f"only_in_gold={sorted(set(gold)-set(got))}")
+                diffs = {v:(cg.get(v,0)-cd.get(v,0)) for v in set(cg)|set(cd)
+                         if cg.get(v,0)!=cd.get(v,0)}
+                cocotb.log.info(f"POOL1 count_deltas={dict(sorted(diffs.items()))}")
+                best=(None,10**9)
+                for off in range(0,40):
+                    g2=gold; r2=pool1_vals[off:off+len(gold)]
+                    if len(r2)<len(gold): break
+                    n=sum(1 for a,b in zip(r2,g2) if a!=b)
+                    if n<best[1]: best=(off,n)
+                cocotb.log.info(f"POOL1 BEST OFFSET={best[0]} mismatches={best[1]} (was {len(mism)} at offset 0)")
                 cocotb.log.info(f"CONV1_RAW rtl first 4 writes = {raw_vals[:4]}")
                 cocotb.log.info(f"CONV1_RAW golden pix(0,0)   = [3317, -2034, 5250, -1806]")
             except Exception as e:

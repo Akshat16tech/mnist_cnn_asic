@@ -16,8 +16,8 @@ module feature_buffer (
     output reg  signed [7:0] rd_data
 );
 
-reg [7:0] bank0 [0:4095];   // was 8191 - halved for physical closure on 4-core/7.8GB host
-reg [7:0] bank1 [0:4095];   // algorithm needs 3136/bank (8ch x 28 x 28)
+reg [7:0] bank0 [0:8191];   // 8192 deep: CONV1 writes 26*26*8=5408 activations. 13-bit act_wr_addr uses
+reg [7:0] bank1 [0:8191];   // sentinel 0x1FFF, wrapping to 0 on the first SUB_WRITE4 increment.
 
 // integer i; — removed unused loop variable
 

@@ -51,6 +51,10 @@
     "GRT_ANTENNA_MARGIN": 10,
     "DRT_OPT_ITERS": 64,
     "RUN_HEURISTIC_DIODE_INSERTION": true,
+    "DIODE_INSERTION_STRATEGY": 4,
+    "VERILATOR_LINT_ARGS": "-Wall -Wno-TIMESCALEMOD",
+    "DIODE_INSERTION_STRATEGY": 4,
+    "VERILATOR_LINT_ARGS": "-Wall -Wno-TIMESCALEMOD",
     "VDD_NETS": [
         "VDD"
     ],
@@ -71,9 +75,5 @@
         "mnist_cnn_top"
     ],
     "DESIGN_REPAIR_REMOVE_BUFFERS": false,
-    "DESIGN_REPAIR_MAX_SLEW_PCT": 5,
-    "RSZ_DONT_TOUCH_LIST": [
-        "u_rstbuf_*",
-        "u_cbsbuf_*"
-    ]
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 5
 }

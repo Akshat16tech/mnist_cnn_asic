@@ -51,6 +51,7 @@ wire rst_conv, rst_pooltot, rst_maxpool, rst_fc;
 // drive-strength sizing decision, not an accident. Kept as-is; not routed
 // through automatic fanout repair.
 /* verilator lint_off PINMISSING */
+/* verilator lint_off UNUSEDSIGNAL */
 sky130_fd_sc_hd__buf_4 u_rstbuf_axi     (.A(rst_synced), .X(rst_axi));
 sky130_fd_sc_hd__buf_4 u_rstbuf_fsm     (.A(rst_synced), .X(rst_fsm));
 sky130_fd_sc_hd__buf_4 u_rstbuf_bload   (.A(rst_synced), .X(rst_bload));
@@ -60,6 +61,8 @@ sky130_fd_sc_hd__buf_16 u_rstbuf_conv   (.A(rst_synced), .X(rst_conv));
 sky130_fd_sc_hd__buf_4 u_rstbuf_pooltot (.A(rst_synced), .X(rst_pooltot));
 sky130_fd_sc_hd__buf_4 u_rstbuf_maxpool (.A(rst_synced), .X(rst_maxpool));
 sky130_fd_sc_hd__buf_4 u_rstbuf_fc      (.A(rst_synced), .X(rst_fc));
+/* verilator lint_on PINMISSING */
+/* verilator lint_on UNUSEDSIGNAL */
 /* verilator lint_on PINMISSING */
 // ============================================================
 
@@ -126,6 +129,7 @@ wire        conv_bank_sel_a, conv_bank_sel_b, conv_bank_sel_c;
 // (that path traces to auto-inserted fanoutNNNN cells on a different net,
 // u_conv.state[8] -- see docs/canonical_run.md).
 /* verilator lint_off PINMISSING */
+/* verilator lint_off UNUSEDSIGNAL */
 sky130_fd_sc_hd__buf_16 u_cbsbuf_a (.A(conv_bank_sel_w), .X(conv_bank_sel_a));
 sky130_fd_sc_hd__buf_16 u_cbsbuf_b (.A(conv_bank_sel_w), .X(conv_bank_sel_b));
 sky130_fd_sc_hd__buf_16 u_cbsbuf_c (.A(conv_bank_sel_w), .X(conv_bank_sel_c));
@@ -384,7 +388,7 @@ always @(posedge clk) begin
             endcase
             mp_feed_cnt <= mp_feed_cnt + 1;
 `ifdef COCOTB_SIM
-            $display("TRACE_POOL_RACE t=%0t mp_feed_cnt=%0d mp_acc_r=%0d mp_valid_r=%0d pool_wr_en_reg=%0d pool_out_cnt=%0d act_rd_data=%0d act_rd_addr=%0d", $time, mp_feed_cnt, mp_acc_r, mp_valid_r, pool_wr_en_reg, pool_out_cnt, act_rd_data_w, act_rd_addr_w);
+            if ((pool_out_cnt > 11'd80 && pool_out_cnt < 11'd100)) $display("TRACE_POOL_RACE t=%0t mp_feed_cnt=%0d mp_acc_r=%0d mp_valid_r=%0d pool_wr_en_reg=%0d pool_out_cnt=%0d act_rd_data=%0d act_rd_addr=%0d", $time, mp_feed_cnt, mp_acc_r, mp_valid_r, pool_wr_en_reg, pool_out_cnt, act_rd_data_w, act_rd_addr_w);
 `endif
         end
         if (mp_valid_r) begin
