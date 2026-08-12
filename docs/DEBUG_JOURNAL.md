@@ -527,6 +527,40 @@ Finding 2 drift in place, so that the origin shift can be confirmed gone without
 second variable moving at the same time. Restoring the drifted keys is the next run,
 not this one.
 
+**RESULT — `canonical_v3_zerofix`, completed 2026-08-12, exit 0.** Finding 1 is
+**confirmed and closed**. `MAGIC_ZEROIZE_ORIGIN: false` took the KLayout XOR from
+**13,534,842 to 0** (`runs/canonical_v3_zerofix/final/metrics.csv:282`,
+`design__xor_difference__count,0`). The flow ran to completion through the XOR and
+checker steps. The +90 nm translation is gone and the layout now matches
+`canonical_v2` exactly, which is the direct confirmation that the difference was a
+coordinate frame and never a physical change.
+
+**Finding 2 is now measured, and it is worse than "unintended".** The post-PnR STA
+summaries of `canonical_v3_zerofix` and `canonical_v3_postfix` are **byte-identical**
+(`diff` of the two `*stapostpnr*/summary.rpt` reports no differences). That is the
+expected result — `MAGIC_ZEROIZE_ORIGIN` is a Magic GDS-write option and cannot affect
+timing — and it makes the pair a clean control. Against `canonical_v2`:
+
+| metric (worst corner `max_ss_100C_1v60`) | canonical_v2 | v3_postfix **and** v3_zerofix |
+|---|---|---|
+| Setup WNS | **+4.9087 ns** | **+1.7572 ns** |
+| Hold WNS | **+0.0918 ns** | **−0.3782 ns** |
+| Hold violation count | **0** | **63** (21 × 3 ss corners) |
+| Hold TNS | 0.0000 | **−6.0572** |
+| Max slew violations | 1188 | 934 |
+| Max cap violations | 2 | 0 |
+
+So the ten silently-reverted keys cost roughly **3.15 ns of setup margin and broke hold
+outright** in all three `ss` corners. None of the 63 hold violations are reg-to-reg
+("of which reg to reg" = 0). This is no longer a provenance nit: the current committed
+config does not produce a signoff-clean run, and `canonical_v2` remains the only
+hold-clean result this project has.
+
+*This does not change the Finding 1 conclusion*, and it is not caused by the
+`MAGIC_ZEROIZE_ORIGIN` edit — the byte-identical summaries prove that edit is timing
+neutral. It raises the priority of restoring the drifted keys, which remains the next
+run and is still **not done**.
+
 ### D-010 — 2026-08-12 — OPEN — the 455 lint warnings are 441 generated-file noise and 14 real ones; two have physical consequences
 
 **Nothing was fixed under this entry.** This is a measurement record only. `bias_rom`
@@ -623,3 +657,115 @@ confirmed by reading each cited line. *Confidence: high on Finding A's synthesis
 consequence*, since `bias_rom.v`'s presence in `VERILOG_FILES` and the absence of a
 `bias_rom_bb.v` are both directly checkable. *Not measured:* the actual area and timing
 cost of Finding A, which is exactly what Phase 1 must establish first.
+
+### D-011 — 2026-08-12 — OPEN — Phase 1A's premise is wrong: the dividers are not on the critical path, `chan_cnt * chan_stride` is
+
+**Analysis only. No RTL was changed.** This is the pre-change baseline Phase 1A was
+supposed to have and did not.
+
+**Baseline** — `canonical_v2/55-openroad-stapostpnr`, binding corner `max_ss_100C_1v60`:
+
+| metric | value |
+|---|---|
+| Clock period | 30 ns |
+| Setup WNS | +4.9087 ns |
+| Hold WNS | +0.0918 ns (`min_ff_n40C_1v95`) |
+| Setup / hold violations | 0 / 0 |
+| Implied critical path | ≈ 25.09 ns → **≈ 39.9 MHz** |
+
+That fmax is indicative only: shrinking the period re-runs CTS, so it does not scale
+linearly and must not be quoted as a closure claim. Note also that the roadmap's Phase 1A
+text asserts "31.25 MHz with ~25 ns of path", which is **internally inconsistent** — 25 ns
+is 40 MHz. Use the figure above.
+
+**Critical path startpoint: `u_conv.chan_cnt[2]` → `conv_img_rd_addr_w[11]`, slack
++4.909.** Endpoint resolved through `final/nl/mnist_cnn_top.nl.v` (the STA report shows
+only flattened names such as `_41345_`; the antenna diode instances carry the readable
+net). This is not a single outlier — the twelve worst paths in the design alternate
+between exactly two startpoints:
+
+- `u_conv.chan_cnt[2]` → `conv_img_rd_addr_w[6..11]`, slacks 4.909 / 5.148 / 5.265 /
+  5.597 / 5.606 / 5.766. Monotonic in bit index: an adder carry chain.
+- `u_fsm.state[3]` → six endpoints, slacks 5.050 … 5.748.
+
+Startpoint frequency over all 1000 reported paths: `rst_synced` 318, `u_fsm.state[3]` 253,
+`u_conv.state[5]` 88, `u_conv.pre_cnt[0]` 76, `u_conv.chan_cnt[2]` only 12. `chan_cnt` is
+rare but owns the worst path.
+
+**Finding 1 — the roadmap's "kill the dividers first" premise is falsified.**
+
+`fsm_controller.v:143-144`:
+
+```verilog
+wire [12:0] c1_base = (pixel_cnt / 10'd26) * 10'd28 + (pixel_cnt % 10'd26);
+wire [12:0] c2_base = (pixel_cnt / 10'd11) * 10'd13 + (pixel_cnt % 10'd11);
+```
+
+`pixel_cnt` appears **zero times** in `max.rpt` — not as a startpoint, not anywhere —
+across 1000 paths whose slacks span 4.909 to 21.878 ns. The divisors are constants, so
+Yosys strength-reduces them to multiply-by-reciprocal plus shift; whatever that costs, it
+lands with **> 21.9 ns of slack**.
+
+The subtlety worth keeping: `img_base_addr` *is* in the same logic cone as the critical
+path — `c1_base`/`c2_base` have exactly one consumer between them (`fsm_controller.v:147`
+→ `img_base_addr`), which feeds the very adder the critical path terminates at. But it is
+the **short** input to that adder; `chan_cnt` is the long one. Replacing the dividers with
+row/col counters shortens a leg that already has ~17 ns of margin.
+
+*Still worth doing for area and readability, not for fmax.* The replacement carries
+`pixel_row`/`pixel_col` registers instead of recomputing the decomposition: reset
+alongside `pixel_cnt` at all five reset sites (lines 229, 273, 281, 359, 537), wrap at both
+increment sites (line 322 wrapping at 675 for CONV1, line 413 wrapping at 120 for CONV2),
+after which `c1_base`/`c2_base` collapse to `pixel_row*28 + pixel_col` and
+`pixel_row*13 + pixel_col` — constant shift-adds. Cost: a new failure mode where none
+exists today, since `pixel_cnt` is currently the sole source of truth for that
+decomposition and the counters must stay consistent across seven sites.
+
+**Finding 2 — the actual bottleneck is `conv_engine.v:109`.**
+
+```verilog
+wire [12:0] chan_base_addr = img_base_addr + chan_cnt * chan_stride;
+```
+
+`chan_stride` is a 13-bit *runtime port* from the FSM, so this synthesizes as a genuine
+4×13 variable multiplier feeding a 13-bit adder — the carry ladder visible in the
+`[6..11]` slack ordering. But it only ever takes two values (`fsm_controller.v:173`:
+`assign conv_chan_stride = is_conv2_state_addr ? 13'd169 : 13'd0;`), so the product is
+really `is_conv2 ? chan_cnt*169 : 0` with 169 constant. Collapsing it to a constant
+multiply plus a mux removes the variable multiplier from the worst path in the design.
+The sequential twin at `conv_engine.v:355` needs the same treatment.
+
+**Finding 3 — `chan_cnt * 9` is already fine; do not "fix" it.** The roadmap groups the
+two multiplies together ("pipeline or pre-compute both"). They share the `chan_cnt`
+startpoint and split immediately — sibling paths to different endpoints, not the same path:
+
+| | `chan_cnt * chan_stride` | `chan_cnt * 9` |
+|---|---|---|
+| Expression | `conv_engine.v:109` `chan_base_addr` | `conv_engine.v:121` `chan_wrom_off` |
+| Consumers | `:253` → `img_rd_addr` | `:210,212,214,216` → `rom_addr` |
+| Sequential twin | `:355` `(chan_cnt+1)*chan_stride` | `:356` `(chan_cnt+1)*9` |
+| Endpoint | `conv_img_rd_addr_w[*]` | `rom_addr` |
+| In worst 1000 paths? | **yes — all six worst** | **no** |
+
+`chan_cnt * 9` is a constant multiply synthesizing to `(x<<3)+x`. That is why it never
+appears, and why the two must not be treated as one item.
+
+**Finding 4 — ~1.35 ns of the worst path is fanout repair before any arithmetic.**
+`chan_cnt[2]/Q` arrives at 3.16 ns, then passes through two back-to-back fanout-33
+buffers (`fanout964` `buf_4`, `fanout963` `clkbuf_8`) and does not reach the first real
+gate until 4.54 ns — roughly 5% of the 30 ns budget. This is the same structural fanout
+problem the roadmap files under 1C and `DRV_ANALYSIS.md` documents; 1A and 1C interact on
+this path and should be measured together.
+
+*Confidence: high.* All figures are read directly from
+`canonical_v2/55-openroad-stapostpnr/max_ss_100C_1v60/max.rpt`, `summary.rpt`, and
+`final/nl/mnist_cnn_top.nl.v`. *Falsifier:* a `report_checks` run that shows a `pixel_cnt`
+startpoint with slack below the `chan_cnt[2]` path would overturn Finding 1. It is absent
+from the worst 1000, so that would require the divider path to have been optimized away
+differently under a changed configuration.
+
+**Roadmap consequence (not yet applied).** `docs/plan/MNIST_ASIC_Roadmap_v3.md` §1A is
+titled "Kill the dividers (do this first — biggest single win)" and leads with
+`c1_base`/`c2_base`. That ordering is wrong by the measurement above and should lead with
+`chan_cnt * chan_stride`. **The roadmap edit has not been made** — this entry stands as
+the record until it is.
