@@ -764,8 +764,20 @@ startpoint with slack below the `chan_cnt[2]` path would overturn Finding 1. It 
 from the worst 1000, so that would require the divider path to have been optimized away
 differently under a changed configuration.
 
-**Roadmap consequence (not yet applied).** `docs/plan/MNIST_ASIC_Roadmap_v3.md` §1A is
-titled "Kill the dividers (do this first — biggest single win)" and leads with
-`c1_base`/`c2_base`. That ordering is wrong by the measurement above and should lead with
-`chan_cnt * chan_stride`. **The roadmap edit has not been made** — this entry stands as
-the record until it is.
+**Roadmap consequence — APPLIED 2026-08-13.** `docs/plan/MNIST_ASIC_Roadmap_v3.md` §1A
+was titled "Kill the dividers (do this first — biggest single win)" and led with
+`c1_base`/`c2_base`. It now leads with `chan_cnt * chan_stride`, carries the measured
+baseline, and states explicitly that `chan_cnt * 9` must not be "fixed". Three further
+propagations of the falsified premise were corrected in the same pass:
+
+- The "Timing quality" scorecard row cited a bare 31.25 MHz; it now cites the constrained
+  30 ns / 33.3 MHz and the +4.909 ns → ~39.9 MHz implied figure.
+- The "Also unresolved: v2 quotes 31.25 MHz (32 ns) vs 30 ns / 33.3 MHz" note is now
+  marked resolved. Three quantities were being conflated and **only two are real**: the
+  30 ns constrained clock, and the ~39.9 MHz implied by `canonical_v2`'s WNS. The
+  31.25 MHz figure is **not a measurement at all** — it is the reciprocal of the
+  constrained period of `runs/sweep_32ns`, which stopped at step 43 (detailed routing)
+  with no `final/` and no post-PnR STA. It must not be cited.
+- Interview story #3, "The divider in my critical path — profiling → restructure →
+  2.2× fmax", asserted a speedup from a restructure that was never done on a bottleneck
+  that was never the bottleneck. Rewritten as "The bottleneck that wasn't the divider".

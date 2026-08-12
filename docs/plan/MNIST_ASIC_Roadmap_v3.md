@@ -51,7 +51,7 @@ run postdates the fixes you already made.
 | Signoff honesty | 3/10 | 2,372 DRV violations omitted from manifest (0D still open) | no |
 | Functional correctness | **5/10 (provisional)** | Per-layer sweep now 0 mismatches CONV1→FC2, but on **one image**, and the tests still cannot fail | **yes — see below** |
 | Design scale | 3/10 | ~22,223 real logic cells; 4-lane MAC | no |
-| Timing quality | 5/10 | 31.25 MHz; 42% of critical path is repair buffers | no |
+| Timing quality | 5/10 | 30 ns / 33.3 MHz constrained, +4.909 ns WNS → ~39.9 MHz implied (D-011); 42% of critical path is repair buffers | no |
 | Analysis depth | 8/10 | `MACRO_UNCERTAINTY.md` is genuinely excellent | no |
 | Reproducibility | **4/10** | Build breakage fixed (`dabdae9`), but SDC/config provenance still open (0E) | partially |
 | **Overall** | **~7/10** | Strong shell, core now correct but barely tested | — |
@@ -104,8 +104,18 @@ A 26,301-cycle gap (8%) between two numbers both described as measured. Resolve 
 before either appears in a deck: identify which testbench and which start/stop events
 each counted, and whether one includes AXI image load. Until then, cite neither.
 
-**Also unresolved:** v2 quotes 31.25 MHz (32 ns) while `PROVENANCE.md` quotes 30 ns /
-33.3 MHz. Same root cause — settle both together.
+**~~Also unresolved~~ — RESOLVED by D-011 (2026-08-12).** v2 quoted 31.25 MHz (32 ns)
+against `PROVENANCE.md`'s 30 ns / 33.3 MHz. Three different quantities were being
+conflated, and only two of them are real:
+
+- **30 ns / 33.3 MHz** — the constrained clock. Correct, and now the only one:
+  `CLOCK_PERIOD` and `create_clock` agree at 30 ns (D-008 / 0E).
+- **≈ 25.09 ns / ≈ 39.9 MHz** — the *implied* maximum from `canonical_v2`'s +4.909 ns
+  setup WNS at `max_ss_100C_1v60`. Indicative only; shrinking the period re-runs CTS.
+- **31.25 MHz (32 ns)** — **not a measurement.** It is the reciprocal of the constrained
+  period of `runs/sweep_32ns`, an abandoned run that stopped at step 43 (detailed
+  routing) with no `final/` and no post-PnR STA. It was never an fmax result. **Do not
+  cite it.**
 
 ---
 
@@ -250,20 +260,90 @@ pooling *and* `fc_layer` stories end to end.
 > never asked for more. Raising to ≥4 is adopted, and it interacts with Phase 6A —
 > decide bank count *before* investing in Liberty characterization.
 
-### 1A. Kill the dividers (do this first — biggest single win)
+### 1A. Collapse `chan_cnt * chan_stride` (do this first — it owns the critical path)
+
+> **SUPERSEDED BY `docs/DEBUG_JOURNAL.md` D-011 (2026-08-12).** This section previously
+> read *"Kill the dividers (do this first — biggest single win)"* and led with
+> `c1_base`/`c2_base`. **That premise was never measured and is false.** `pixel_cnt` does
+> not appear anywhere in the worst 1000 setup paths of `canonical_v2`. The dividers are
+> not the bottleneck. What follows leads with what the STA report actually shows. Do not
+> reinstate the old ordering without a measurement that contradicts D-011.
+
+**Measured baseline** — `canonical_v2/55-openroad-stapostpnr`, binding corner
+`max_ss_100C_1v60`: setup WNS **+4.9087 ns** at a 30 ns period → critical path
+≈ **25.09 ns ≈ 39.9 MHz**.
+
+> The previous text here said *"You are at 31.25 MHz with ~25 ns of path"*. That is
+> internally inconsistent — 25 ns is 40 MHz, not 31.25 MHz. Use the measured figure.
+> Treat it as indicative, not a closure claim: shrinking the period re-runs CTS, so it
+> does not scale linearly.
+
+**Critical path: `u_conv.chan_cnt[2]` → `conv_img_rd_addr_w[11]`, slack +4.909 ns.**
+Not an outlier — the twelve worst paths alternate between exactly two startpoints:
+
+- `u_conv.chan_cnt[2]` → `conv_img_rd_addr_w[6..11]`, slacks 4.909 / 5.148 / 5.265 /
+  5.597 / 5.606 / 5.766 ns. Monotonic in bit index: an adder carry chain.
+- `u_fsm.state[3]` → six endpoints, slacks 5.050 … 5.748 ns.
+
+**The target — `conv_engine.v:109`:**
+
+```verilog
+wire [12:0] chan_base_addr = img_base_addr + chan_cnt * chan_stride;
+```
+
+`chan_stride` is a 13-bit **runtime port** from the FSM, so this synthesizes as a genuine
+4×13 variable multiplier feeding a 13-bit adder — the carry ladder visible in the
+`[6..11]` slack ordering above. But it only ever takes two values
+(`fsm_controller.v:173`: `assign conv_chan_stride = is_conv2_state_addr ? 13'd169 : 13'd0;`),
+so the product is really `is_conv2 ? chan_cnt*169 : 0` with 169 constant. Collapse it to a
+constant multiply plus a mux and the variable multiplier leaves the worst path in the
+design. Apply the same treatment to the sequential twin at `conv_engine.v:355`.
+
+**Do NOT "fix" `chan_cnt * 9`.** This section used to group the two multiplies together
+("pipeline or pre-compute both"). They share the `chan_cnt` startpoint and split
+immediately — sibling paths to different endpoints, not the same path:
+
+| | `chan_cnt * chan_stride` | `chan_cnt * 9` |
+|---|---|---|
+| Expression | `conv_engine.v:109` `chan_base_addr` | `conv_engine.v:121` `chan_wrom_off` |
+| Consumers | `:253` → `img_rd_addr` | `:210,212,214,216` → `rom_addr` |
+| Sequential twin | `:355` `(chan_cnt+1)*chan_stride` | `:356` `(chan_cnt+1)*9` |
+| Endpoint | `conv_img_rd_addr_w[*]` | `rom_addr` |
+| In worst 1000 paths? | **yes — all six worst** | **no** |
+
+`chan_cnt * 9` is a constant multiply synthesizing to `(x<<3)+x`. That is why it never
+appears, and why the two must not be treated as one item.
+
+**Secondary, same path — ~1.35 ns is fanout repair before any arithmetic.**
+`chan_cnt[2]/Q` arrives at 3.16 ns, then passes through two back-to-back fanout-33
+buffers (`fanout964` `buf_4`, `fanout963` `clkbuf_8`) and does not reach the first real
+gate until 4.54 ns — roughly 5% of the 30 ns budget. Same structural problem as **1C**;
+the two interact on this path and should be measured together.
+
+**The dividers are now an area/clarity item, not a timing item.**
 
 ```verilog
 wire [12:0] c1_base = (pixel_cnt / 10'd26) * 10'd28 + (pixel_cnt % 10'd26);
 wire [12:0] c2_base = (pixel_cnt / 10'd11) * 10'd13 + (pixel_cnt % 10'd11);
 ```
 
-Two full combinational dividers by non-power-of-2 constants, evaluated **every cycle**.
-Replace with `row`/`col` counters that increment and wrap. The critical path also runs
-through `chan_cnt * chan_stride` (13-bit multiply) and `chan_cnt * 9` — pipeline or
-pre-compute both.
+Constant divisors, so Yosys strength-reduces them to multiply-by-reciprocal plus shift;
+whatever that costs, it lands with **> 21.9 ns of slack**. `c1_base`/`c2_base` have
+exactly one consumer between them (`fsm_controller.v:147` → `img_base_addr`) — and that
+leg *is* in the critical path's logic cone, but it is the **short** input to the very
+adder the critical path terminates at. `chan_cnt` is the long one.
+
+Still worth doing for area and readability. The replacement carries `pixel_row`/`pixel_col`
+registers instead of recomputing the decomposition: reset alongside `pixel_cnt` at all
+five reset sites (`fsm_controller.v` lines 229, 273, 281, 359, 537) and wrap at both
+increment sites (line 322, wrapping at 675 for CONV1; line 413, wrapping at 120 for
+CONV2), after which `c1_base`/`c2_base` collapse to `pixel_row*28 + pixel_col` and
+`pixel_row*13 + pixel_col` — constant shift-adds. **But it will not move fmax**, and it
+adds a failure mode that does not exist today: `pixel_cnt` is currently the sole source of
+truth for that decomposition, and the counters must stay consistent across all seven sites.
 
 **Measure before and after:** instance count, comb cell count, fmax, critical-path
-startpoint. You are at 31.25 MHz with ~25 ns of path. **Target ≥ 70 MHz.**
+startpoint. **Target ≥ 70 MHz.**
 
 ### 1B. Build a real PE array
 
@@ -761,7 +841,10 @@ delta → what it cost.
    latency, why the unit test was dead
 2. **Four broken checkers and one real bug** — how I learned to validate the instrument
    before believing the measurement (D-008)
-3. **The divider in my critical path** — profiling → restructure → 2.2× fmax
+3. **The bottleneck that wasn't the divider** — the obvious suspect (two combinational
+   dividers) versus what STA actually showed (`pixel_cnt` absent from the worst 1000
+   paths; `chan_cnt * chan_stride`, a multiply by a port that only ever holds two values,
+   owning all six worst paths). Measure before you restructure — D-011
 4. **1,182 fanout violations identical at every corner** — why structural, how fixed
 5. **The unroutable floorplan I made routable** — 30,648 DRCs to zero in 7 iterations
 6. **43.8% of my area had no timing model** — locating, quantifying, then closing it
