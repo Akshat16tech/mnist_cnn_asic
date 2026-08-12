@@ -351,6 +351,59 @@ cannot fail, and 497/500 is currently reported by an assertion nobody expects to
   as this whole entry demonstrates, argmax is nearly blind to datapath error — it hid
   the `fc_layer` bug behind a 10,730-point margin. The two claims are not substitutes.
 
+#### D-008 continued — 2026-08-12 — the third always-failing gate
+
+`flow_guard.py --check-modules` was defined as "no two files in `rtl/` may define the same
+module." **This repo can never satisfy that.** `weight_rom`, `feature_buffer` and
+`image_buffer` each intentionally have two sources — a behavioural `.v` for simulation and a
+same-named `_bb.v` blackbox for OpenLane macro hookup — and both files exist on disk
+permanently. The gate returned exit 1 on every invocation ever made, regardless of the
+design's state.
+
+**That is the third gate found today that cannot report the state it exists to report:**
+
+| Gate | Failure mode |
+|---|---|
+| `tb/test_pool` | could not build at all — pointed at deleted `rtl/pooling/max_pool.v` |
+| `test_real_mnist.py:128` | asserts `correct == N_IMAGES`, so 497/500 can never pass |
+| `flow_guard --check-modules` | duplicate-module rule unsatisfiable by design, always exit 1 |
+
+Two of the three fail always, one passes always. Both are the same defect: a gate whose
+output does not vary with the thing it measures. An alarm that always rings gets ignored,
+and the day it means something nobody notices — which is exactly how a check that had been
+"passing" for weeks turned out never to have run.
+
+**Fixed.** The check now asks the question that actually matters — not *is this module
+defined twice*, but *did the flow pick the right one*:
+
+    PnR -> _bb.v blackbox   (behavioural memories once synthesised as ~900k
+                             flip-flops: the golden_v1 defect)
+    sim -> behavioural .v   (the blackbox simulates as empty memory)
+
+Known dual-source pairs are declared in a `DUAL_SOURCE` table; a duplicate outside that
+table, both members in the flow, neither member, or the wrong member all exit 1. A `--flow
+{pnr,sim}` argument selects the expectation, defaulting to `pnr`.
+
+**Shown to both pass and fail**, per the rule that a checker never demonstrated to fail is
+not evidence:
+
+- `--check-modules pnr/openlane/config.json` → **exit 0**,
+  "3 dual-source pair(s) correctly resolved for flow=pnr"
+- same config with `--flow sim` → **exit 1**, three `WRONG MEMBER` reports
+- `VERILOG_FILES` temporarily repointed at `rtl/memory/feature_buffer.v` — i.e. the
+  golden_v1 defect reproduced deliberately → **exit 1**:
+
+      'feature_buffer': WRONG MEMBER in the pnr flow
+          in flow : rtl/memory/feature_buffer.v
+          expected: rtl/memory/feature_buffer_bb.v
+
+  `preflight.py` caught the same injection independently ("behavioral feature_buffer.v in
+  VERILOG_FILES"), which is the cross-check working as designed. Injection reverted;
+  `config.json` verified clean against HEAD.
+
+**Both gates then passed and `canonical_v3_postfix` was launched** — the first PnR run on
+post-`dabdae9` RTL, and the run that unblocks 0D.
+
 **Score for the two days: four broken checkers, two real defects.**
 
 Checkers: ungated `conv1_monitor`; positional compare against a transposed golden;
