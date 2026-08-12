@@ -268,6 +268,89 @@ positions 1-3. Had the image been degenerate, the two reduction tests could have
 against an accumulator wired to a single sample — the precise defect the deleted
 `max_pool.v` had, with `acc_in_1..3` hardwired to 0.
 
+#### D-008 continued — 2026-08-12 — 0E: one SDC, and three exceptions that never applied
+
+There were two constraint files. `config.json` pointed at `syn/constraints.sdc` (v1 content);
+the audited, corrected `syn/constraints_v2.sdc` was referenced by **nothing** and had never
+been used by any run. Two SDCs with different clock periods, one of them dead, is a provenance
+defect in its own right. v2's content is now merged into `constraints.sdc` and v2 is retired —
+one SDC, recoverable from history.
+
+**The three exceptions removed were inert, and this was proven rather than assumed.**
+`canonical_v2` ran with v1, all three present. Its own `warning.log`:
+
+    [STA-0361] net 'u_rst_sync/sync_ff[0]' not found.       x78
+    [STA-0471] no valid objects specified for -from.       x156
+    [STA-0473] no valid objects specified for -to.         x156
+    [STA-0472] no valid objects specified for -through      x78
+
+- `set_false_path -through [get_nets {u_rst_sync/sync_ff[0]}]` — the hierarchical name does not
+  survive `SYNTH_HIERARCHY_MODE: flatten`. The port-based `set_false_path -from [get_ports rst]`
+  was already present alongside it in v1 and is what actually covers the reset tree; it is kept.
+- `set_multicycle_path 4 -setup` / `3 -hold`, `s1_weight` → `s3_acc` — no such path exists.
+  `mac_unit.v` has two register stages: `s1_weight` (:32) → `s2_product <= s1_weight*s1_act`
+  (:34) → `s3_acc <= s3_acc + s2_product` (:38). Nothing both starts at `s1_weight` and ends at
+  `s3_acc`, hence 156 `-from` and 156 `-to` "no valid objects" warnings.
+
+So **canonical_v2's +4.909 ns worst setup slack was measured with these exceptions present but
+contributing nothing.** Removing them cannot move timing. The only substantive change in the
+merged file is `set_driving_cell` on all inputs, which makes input paths *harder*.
+
+`repo-notes.md` claimed the SDC carried "matching false paths and MAC multicycle exceptions." That
+was wrong — they matched nothing — and has been corrected. The manual `buf_4`/`buf_16`
+instances remain deliberate; nothing protecting them was lost.
+
+**Clock period: 30 ns, in both files.** Chosen on evidence. canonical_v2 closed at 30 ns
+(worst setup +4.909 ns, worst hold +0.093 ns at `max_ss_100C_1v60`, from
+`55-openroad-stapostpnr/max_ss_100C_1v60/{max,min}.rpt`, 1000 paths each — note `metrics.csv`
+reads `timing__setup__wns = 0.0` because WNS is clamped at zero when nothing violates). 32 ns
+was rejected as unproven: `sweep_32ns` never finished, has no `final/metrics.json`, and its log
+stops mid detailed-route at "70% with 9060 violations". The 32 in both files was uncommitted
+residue from `run_sweep.sh`'s `sed`, not a considered setting.
+
+**Carry this caveat:** `baseline_v3b`, also 30 ns and also v1, reports setup WNS −0.535 /
+hold WNS −0.160. It differs from canonical_v2 by using honest macro views (`a2b9443`). 30 ns
+closes on canonical_v2's macro views and does *not* close on baseline_v3b's. Never quote a
+closure claim without naming the run.
+
+#### D-008 continued — 2026-08-12 — post-fix 500-image regression: 497/500, unchanged
+
+**The `fc_layer` fix is bit-exactness only. It has no accuracy impact.**
+
+    RESULT: 497/500 correct
+    Mismatches: [(340, 5, 3), (449, 3, 5), (460, 5, 9)]
+
+Identical to the pre-fix figure in D-003 — same count, same three images, same
+wrong digit on each: 340 (true 5, pred 3), 449 (true 3, pred 5), 460 (true 5, pred 9).
+D-003 called these "visually-adjacent digit confusions, consistent with expected
+quantization noise at the 99.02% INT8 baseline, not a functional defect." That reading
+now has stronger support: the FC datapath was *also* wrong when D-003 was measured, and
+correcting it moved none of the three. They are quantization noise, not fallout from the
+capture bug.
+
+**Provenance.**
+- RTL as compiled: `c74c612` (`rtl/` byte-identical; the `fc_layer` fix itself is `dabdae9`)
+- Log: `docs/evidence/regression_500_postfix_2026-08-12.log` (sha256 `96f9df2584914513…`)
+- 500 images, 12.3 h wall (`44323.79 s`), `tb/test_top`, `TESTCASE=test_real_mnist_images`
+- The `bc8e8b9` SDC change postdates this run but cannot affect it — an SDC constrains
+  PnR and STA, not simulation.
+
+**`TESTS=1 PASS=0 FAIL=1` and exit 2 are the expected result, not a broken run.**
+`test_real_mnist.py:128` asserts `correct == N_IMAGES`, so any figure below a perfect
+500/500 fails the test. The number to read is the `RESULT:` line above it. This is the
+0B problem in its inverted form: a test that cannot pass is as uninformative as one that
+cannot fail, and 497/500 is currently reported by an assertion nobody expects to hold.
+
+**What this does and does not license.**
+- The 497/500 figure is numerically unchanged, so it is *still true* — but it must be
+  re-sourced. `docs/SIGNOFF_MANIFEST.md` cites `/tmp/pool_fix_check.log`, a path outside
+  the repo, from a pre-`dabdae9` run. Regenerate it against this log (item 0D).
+- `docs/PROVENANCE.md`'s functional-verification section needs the same re-sourcing.
+- Bit-exactness against the golden model (CONV1 0/5408, CONV2 0/1936, POOL2 0/400,
+  FC1 0/32, FC2 0/10) is proven on **image 0 only**. 497/500 is an argmax result and,
+  as this whole entry demonstrates, argmax is nearly blind to datapath error — it hid
+  the `fc_layer` bug behind a 10,730-point margin. The two claims are not substitutes.
+
 **Score for the two days: four broken checkers, two real defects.**
 
 Checkers: ungated `conv1_monitor`; positional compare against a transposed golden;
