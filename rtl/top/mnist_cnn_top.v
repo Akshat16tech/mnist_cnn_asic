@@ -388,7 +388,7 @@ always @(posedge clk) begin
             endcase
             mp_feed_cnt <= mp_feed_cnt + 1;
 `ifdef COCOTB_SIM
-            if ((pool_out_cnt > 11'd80 && pool_out_cnt < 11'd100)) $display("TRACE_POOL_RACE t=%0t mp_feed_cnt=%0d mp_acc_r=%0d mp_valid_r=%0d pool_wr_en_reg=%0d pool_out_cnt=%0d act_rd_data=%0d act_rd_addr=%0d", $time, mp_feed_cnt, mp_acc_r, mp_valid_r, pool_wr_en_reg, pool_out_cnt, act_rd_data_w, act_rd_addr_w);
+            //if ((pool_out_cnt > 11'd80 && pool_out_cnt < 11'd100)) $display("TRACE_POOL_RACE t=%0t mp_feed_cnt=%0d mp_acc_r=%0d mp_valid_r=%0d pool_wr_en_reg=%0d pool_out_cnt=%0d act_rd_data=%0d act_rd_addr=%0d", $time, mp_feed_cnt, mp_acc_r, mp_valid_r, pool_wr_en_reg, pool_out_cnt, act_rd_data_w, act_rd_addr_w);
 `endif
         end
         if (mp_valid_r) begin

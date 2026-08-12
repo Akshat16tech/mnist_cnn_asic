@@ -383,7 +383,7 @@ always @(posedge clk) begin
                         // input is shared by both read paths regardless of
                         // which one is muxed in, so this doesn't need re-driving.
                         `ifdef COCOTB_SIM
-                        $display("TRACE_FSM t=%0t filter_cnt=%0d c2_fb0=%0d c2_fb1=%0d c2_fb2=%0d c2_fb3=%0d", $time, filter_cnt, c2_fb0, c2_fb1, c2_fb2, c2_fb3);
+                        //$display("TRACE_FSM t=%0t filter_cnt=%0d c2_fb0=%0d c2_fb1=%0d c2_fb2=%0d c2_fb3=%0d", $time, filter_cnt, c2_fb0, c2_fb1, c2_fb2, c2_fb3);
                         `endif
                         conv_start  <= 1;
                         sub         <= SUB_WAIT;

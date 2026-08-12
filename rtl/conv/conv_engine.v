@@ -264,8 +264,8 @@ if (pre_cnt >= 6'd2 && pre_cnt <= 6'd10)
                     act_bank[act_cnt - 4'd2] <= img_rd_data;
 `ifdef COCOTB_SIM
                 if (pre_cnt < 6'd40)
-                    $display("TRACE_ACT t=%0t pre_cnt=%0d act_cnt=%0d img_rd_addr=%0d img_rd_data=%0d chan_base=%0d",
-                             $time, pre_cnt, act_cnt, img_rd_addr, img_rd_data, chan_base_addr);
+                    //$display("TRACE_ACT t=%0t pre_cnt=%0d act_cnt=%0d img_rd_addr=%0d img_rd_data=%0d chan_base=%0d",
+                             //$time, pre_cnt, act_cnt, img_rd_addr, img_rd_data, chan_base_addr);
 `endif
 
                 if (act_cnt < 4'd11)
@@ -279,6 +279,9 @@ if (pre_cnt >= 6'd2 && pre_cnt <= 6'd10)
             end
 
             CLEAR: begin
+`ifdef DBG_BIAS
+                if (clear_cnt == 0) $display("BIAS_AT_CLEAR t=%0t base=%0d chan=%0d fb0=%0d fb3=%0d b0=%0d b1=%0d b2=%0d b3=%0d", $time, img_base_addr, chan_cnt, base_0, base_3, bias_0, bias_1, bias_2, bias_3);
+`endif
                 mac_en <= 1; mac_clear <= 1; mac_cnt <= 0;
                 if (clear_cnt == 2'd2) begin
                     clear_cnt <= 0; state <= ADDR0;
