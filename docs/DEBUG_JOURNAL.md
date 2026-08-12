@@ -218,6 +218,56 @@ two cannot be separated without tracing FC2's taps the same way.
 497/500, the 10/10, and the `baseline_v3b` GDS. Any fix invalidates that regression
 baseline until it is re-run.
 
+#### D-008 continued — 2026-08-12 — 0H: `tb/test_pool` retargeted, and shown to fail
+
+The design had **zero pooling tests**. `tb/test_pool/Makefile:2` pointed at
+`rtl/pooling/max_pool.v`, deleted after being confirmed dead, leaving `rtl/pooling/`
+an empty directory — so the testbench could not even build. That gap is what let the
+POOL1 confusion above run for two days.
+
+Retargeted at the live inline path (`mp_acc_r` / `mp_feed_cnt` / `pool_out_captured_r` /
+`pool_wr_en_r` in `mnist_cnn_top.v`). The logic is not a module, so the tests elaborate
+the full top and monitor the pooling **write bus**. Expected values are computed from
+the conv values *the RTL itself wrote*, not from a software conv model, so a conv bug
+can neither fail nor pass these tests — they test pooling only. All four failure modes
+catalogued above are avoided by construction: writes bucketed by `fsm_state` and
+separated by `pool_wr_en_r`; every comparison keyed by the RTL's own `pool_wr_addr_r`;
+values captured on the write bus at the cycle written, never read back out of
+`feature_buffer` after POOL2 has overwritten `bank1[0..399]`.
+
+Clean run: **`TESTS=5 PASS=5 FAIL=0`**, capture `conv1=5408 conv2=1936 pool_writes=1752`.
+
+**Fault injection — the tests were shown to fail.** A checker never demonstrated to
+fail is not evidence. `mnist_cnn_top.v:382` was temporarily changed to
+`2'd2: mp_acc_r <= mp_acc_r;`, dropping sample 2 of every 4-sample window, and the
+suite rerun:
+
+| Test | Result | Assertion |
+|---|---|---|
+| `test_pool_write_counts_and_addresses` | PASS | — (count/addressing unaffected by the fault) |
+| **`test_pool1_reduces_conv1_correctly`** | **FAIL** | `assert not bad` → `POOL1: 61/1352 windows wrong` |
+| **`test_pool2_reduces_conv2_correctly`** | **FAIL** | `assert not bad` → `POOL2: 38/400 windows wrong` |
+| `test_stimulus_exercises_all_four_positions` | PASS | — (property of the image, not the RTL) |
+| `test_pool_outputs_within_relu_clip_range` | PASS | — (dropped sample cannot leave `[0,127]`) |
+
+`TESTS=5 PASS=3 FAIL=2`. First mismatches POOL1 `(addr, expected, rtl)`
+`[(30,60,45), (31,27,17), (49,76,49), (54,4,0), (72,10,0)]`; POOL2
+`[(1,4,0), (7,12,9), (9,22,0), (34,5,0), (68,7,0)]` — RTL strictly below expected in
+every case, the correct signature for a dropped sample in a max reduction. Three tests
+passing is the point: the suite discriminates rather than failing loudly on everything.
+
+**The fault corrupted only 61 of 1352 POOL1 windows — 4.5%.** A defect that narrow is
+invisible to argmax, which is exactly why this test had to exist. The injection was
+reverted and `rtl/` verified clean against `c74c612` before committing; the faulted
+`sim_build` was cleared so no stale binary can reproduce those failures.
+
+**Stimulus adequacy is asserted, not assumed.** POOL1 window-max position histogram for
+image 0 is `{0: 1130, 1: 63, 2: 71, 3: 88}`. Position 0 dominates because MNIST borders
+are flat and ties resolve to the first index, but 222 windows take their maximum from
+positions 1-3. Had the image been degenerate, the two reduction tests could have passed
+against an accumulator wired to a single sample — the precise defect the deleted
+`max_pool.v` had, with `acc_in_1..3` hardwired to 0.
+
 **Score for the two days: four broken checkers, two real defects.**
 
 Checkers: ungated `conv1_monitor`; positional compare against a transposed golden;
