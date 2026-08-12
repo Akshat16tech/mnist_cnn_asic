@@ -419,3 +419,207 @@ layers and in the taped-out GDS.
 retraction above. The measuring apparatus in this repo has been wrong more often
 than the RTL, but not always, and the cost of assuming otherwise is that the one
 true signal gets filed as noise.
+
+### D-009 — 2026-08-12 — OPEN — `canonical_v3_postfix` differs from `canonical_v2` by a rigid +90 nm origin shift, and by eleven other config keys nobody intended to change
+
+Two separate findings. The first explains the GDS diff and is closed. The second is
+worse than the first and is why this entry stays OPEN.
+
+**Finding 1 — the layer XOR is a rigid translation, not a layout change.**
+
+Comparing `canonical_v2` against `canonical_v3_postfix` layer-by-layer, every layer
+XORs to **exactly zero** once `canonical_v3_postfix` is shifted uniformly by **+90 nm
+in X**. Not "nearly zero", not "zero except on metal" — zero, on every layer, under
+one single global translation. A design whose placement, routing, or synthesis had
+actually changed cannot produce that: a rigid whole-layout translation with no
+residual is a coordinate-frame difference, not a physical difference.
+
+*Root cause.* `MAGIC_ZEROIZE_ORIGIN: true` has been set in `config.json` continuously
+since the initial commit `d35cf1a` (present at HEAD, line 62). Under `canonical_v2`'s
+`FP_SIZING: "relative"` the die origin was already at zero, so zeroizing was a no-op
+and the key had no observable effect for the entire life of the project. `config.json`
+now sets `FP_SIZING: "absolute"` with `DIE_AREA: "0 0 1500 1500"` and
+`CORE_AREA: "10 10 1490 1490"` (lines 83-85). Under absolute sizing the origin is no
+longer implicitly zero, so the same long-standing key became a **real** translation for
+the first time. The key did not change; the thing it operates on did.
+
+*Confidence: high.* Falsifier: if this were a genuine layout difference, the XOR
+residual would be non-zero on at least one layer under every candidate translation.
+A single global shift zeroing all layers simultaneously is not something a placement
+or routing delta can fake.
+
+*Consequence.* The fix is one key — `MAGIC_ZEROIZE_ORIGIN: false` — and it is the only
+change made before the re-run launched under this entry. **This finding does not, by
+itself, invalidate `canonical_v3_postfix`'s timing or DRC results**, since a rigid
+translation does not change them. It is Finding 2 that does.
+
+**Finding 2 — the config drifted on eleven further keys, and the three suspect ones
+turned out to be legitimate.**
+
+The prior suspicion was that `canonical_v2` had run with `FP_PPL_MODE`,
+`CTS_SINK_CLUSTERING_SIZE` and `RUN_POST_GRT_RESIZER_TIMING` values that exist in no
+commit — i.e. that `canonical_v2` was unreproducible. **That suspicion is wrong, and is
+retracted.** All three trace to committed configs; two arrived through OpenLane's
+deprecated-alias mechanism, which is why a literal grep for the modern names missed them:
+
+| resolved key (v2) | value | how it got there | committed as |
+|---|---|---|---|
+| `FP_PPL_MODE` | `random_equidistant` | deprecated alias | `"FP_IO_MODE": 1` |
+| `RUN_POST_GRT_RESIZER_TIMING` | `true` | deprecated alias | `"GLB_RESIZER_TIMING_OPTIMIZATIONS": true` |
+| `CTS_SINK_CLUSTERING_SIZE` | `16` | set verbatim | `"CTS_SINK_CLUSTERING_SIZE": 16` |
+
+The alias table is in the installed OpenLane, not in this repo:
+`openlane/steps/openroad.py:1028` declares `FP_PPL_MODE` with
+`deprecated_names=[("FP_IO_MODE", _migrate_ppl_mode)]`, the migration mapping int
+`0 → "matching"`, `1 → "random_equidistant"`; `openlane/flows/classic.py:162` declares
+`RUN_POST_GRT_RESIZER_TIMING` with `deprecated_names=["GLB_RESIZER_TIMING_OPTIMIZATIONS"]`.
+Both migrations reproduce `canonical_v2/resolved.json` exactly.
+
+Scanning every revision of `pnr/openlane/config.json` in order, all three keys were
+present from `d35cf1a` (2026-06-10) through `a6c2fbb` (2026-08-02) — and `a6c2fbb` is
+the config D-007 names as the one `canonical_v2` was run from. `e1e0ba8` then dropped
+`FP_IO_MODE` and `GLB_RESIZER_TIMING_OPTIMIZATIONS`; `dc4fbbd` dropped
+`CTS_SINK_CLUSTERING_SIZE`. Both commits are 2026-08-05 remediation-era cleanups.
+`canonical_v2` is reproducible from a committed config. Its provenance stands.
+
+*The real problem.* Diffing `canonical_v2/resolved.json` against
+`canonical_v3_postfix/resolved.json` gives 16 differing keys, 12 after excluding paths:
+
+| key | canonical_v2 | canonical_v3_postfix |
+|---|---|---|
+| `FP_SIZING` | `relative` | `absolute` |
+| `DIE_AREA` | *(none)* | `0 0 1500 1500` |
+| `CORE_AREA` | *(none)* | `10 10 1490 1490` |
+| `FP_CORE_UTIL` | `30` | `40` |
+| `PL_TARGET_DENSITY_PCT` | `62` | `45` |
+| `SYNTH_STRATEGY` | `DELAY 3` | `AREA 0` |
+| `FP_PPL_MODE` | `random_equidistant` | `matching` |
+| `CTS_SINK_CLUSTERING_SIZE` | `16` | `25` |
+| `RUN_POST_GRT_RESIZER_TIMING` | `true` | `false` |
+| `DRT_OPT_ITERS` | `64` | `20` |
+| `DESIGN_REPAIR_REMOVE_BUFFERS` | `true` | `false` |
+| `MACRO_PLACEMENT_CFG` | `macro_placement.cfg` | `macro_placement_v2.cfg` |
+
+Only two of these were deliberate: `DESIGN_REPAIR_REMOVE_BUFFERS: false` is the
+documented `f984c49` fix protecting the manual fanout buffers, and
+`macro_placement_v2.cfg` accompanies the honest macro views. The other ten are
+**silent reversions to OpenLane defaults**, caused by deleting keys from `config.json`
+during the 2026-08-05 cleanups without recording that deletion changes behaviour. A
+deleted key is not a neutral act; it hands the value to whatever the tool's default is.
+`SYNTH_STRATEGY` moving from `DELAY 3` to `AREA 0` and `FP_CORE_UTIL` from 30 to 40 are
+not cosmetic — they change the netlist and the floorplan.
+
+*Therefore:* `canonical_v3_postfix` is **not** a controlled comparison against
+`canonical_v2`. It confounds the `dabdae9` `fc_layer` fix with ten unintended config
+changes, so **no PPA or timing delta between the two runs is attributable to the RTL
+fix**, and none should be quoted as such. This supersedes any such comparison made
+before today.
+
+*Confidence: high* — the table is a direct key-by-key diff of the two runs' own
+`resolved.json` files, which are OpenLane's post-resolution record, not our
+reconstruction.
+
+**What is NOT yet established:** whether restoring the ten drifted keys reproduces
+`canonical_v2`'s +4.909 ns setup WNS on the current macro views. That is a separate
+run and has not been done. The re-run launched under this entry changes
+**`MAGIC_ZEROIZE_ORIGIN` only** — it isolates Finding 1 and deliberately leaves the
+Finding 2 drift in place, so that the origin shift can be confirmed gone without a
+second variable moving at the same time. Restoring the drifted keys is the next run,
+not this one.
+
+### D-010 — 2026-08-12 — OPEN — the 455 lint warnings are 441 generated-file noise and 14 real ones; two have physical consequences
+
+**Nothing was fixed under this entry.** This is a measurement record only. `bias_rom`
+in particular is a Phase 1 item and is to be **measured before it is changed** — see
+the note at the end.
+
+Source: `pnr/openlane/runs/canonical_v3_postfix/01-verilator-lint/verilator-lint.log`
+(Verilator 5.048), the lint step of the run described in D-009.
+
+**441 of 455 are not ours.** Every `TIMESCALEMOD` warning points at a single
+OpenLane-generated blackbox stub in the run's own scratch dir —
+`runs/canonical_v3_postfix/tmp/91aa61dddcc44b588ba4a47594eb72ad.bb.v` — one warning
+per module inside it. Not one originates in `rtl/`. The filename is a content hash and
+changes from run tag to run tag, so this count is not a stable metric and should not be
+tracked as one.
+
+*Related:* `config.json` sets `VERILATOR_LINT_ARGS`, which OpenLane reports as **"an
+unknown key ... provided"** and ignores (visible in the D-009 re-run's startup log).
+Whatever suppression that key was meant to apply has never been in effect, which is the
+likely reason this generated-file noise has never been filtered.
+
+**The 14 real findings**, all `UNUSEDSIGNAL`, in three hand-written files. Note that
+lint runs on the *PnR* file list, so the blackboxed memories (`weight_rom`,
+`feature_buffer`, `image_buffer`) contribute nothing here — their internals are not
+being linted at all.
+
+| # | Site | Signal | Class |
+|---|---|---|---|
+| 1 | `rtl/memory/bias_rom.v:3` | `clk` | **physical** |
+| 2 | `rtl/memory/bias_rom.v:4` | `addr[7]` | dead address bit |
+| 3-6 | `rtl/conv/conv_engine.v:84` | `v0`,`v1`,`v2`,`v3` | **physical / design-intent** |
+| 7-10 | `rtl/conv/conv_engine.v:123-126` | `wbank_{0..3}_idx_full[5:4]` | informational |
+| 11 | `rtl/control/fsm_controller.v:183` | `scaled_full[63:32]` | informational |
+| 12 | `rtl/control/fsm_controller.v:211` | `pool_base[15:13]` | informational |
+| 13 | `rtl/control/fsm_controller.v:215` | `pool_quad_off[15:13]` | informational |
+| 14 | `rtl/control/fsm_controller.v:223` | `pool_all_done` | dead logic |
+
+**Finding A — `bias_rom` is the only memory that synthesizes into standard cells, and
+its read is asynchronous.**
+
+`bias_rom.v` declares a `clk` port and never references it; the read is combinational.
+It is also the **only** memory in the design without a `_bb.v` blackbox — `rtl/memory/`
+holds `_bb.v` stubs for `feature_buffer`, `image_buffer` and `weight_rom`, and the
+`DUAL_SOURCE` table in `flow_guard.py` covers exactly those three. `config.json:12`
+puts the behavioral `bias_rom.v` directly into `VERILOG_FILES`. Consequence: 66 × 32 =
+2112 bits of `$readmemh` constant ROM are synthesized into real combinational logic on
+every PnR run, on an unclocked read path, and this has been true of every run this
+project has ever done including the taped-out one. `addr[7]` is dead for the same
+reason the array is small — `mem` is `[0:65]`, so the top address bit can never assert.
+
+*This is a measurement target, not a bug report.* The area and timing contribution of
+that 2112-bit combinational ROM has never been isolated. It must be measured on a real
+run before anyone changes the module — converting it to a clocked read or blackboxing
+it would move both the area number and the bias-preload timing that
+`mnist_cnn_top.v`'s 5-state `bload_state` machine depends on, and doing that blind
+would destroy the baseline it should be compared against.
+
+**Finding B — the conv MAC array's valid handshake is wired up and then discarded.**
+
+`conv_engine.v:84` declares `wire v0, v1, v2, v3`. These are not stray declarations:
+lines 139-140 connect them to the MAC array's `valid_0..valid_3` outputs, and nothing
+in the file ever reads them. The engine therefore ignores the MACs' own completion
+signalling and sequences entirely on fixed-latency counting via `pre_cnt`.
+
+That is correct **only** while MAC latency remains exactly what the counters assume.
+It is the same hazard class as the registered-`weight_rom`/`PRELOAD` coupling repo-notes.md
+already flags: a silent timing contract between two modules, enforced by nothing, with
+the signal that *would* enforce it present in the netlist and unread. Synthesis will
+trim `v0..v3` as dead, so there is no area cost — the cost is that any future change to
+MAC pipeline depth will produce wrong data rather than a stall or an error.
+
+**The remaining 6 are informational and are recorded so they are not re-investigated.**
+
+- `scaled_full[63:32]` (`fsm_controller.v:183`) — the requant path computes
+  `product = x_ext * mult_ext; scaled_full = product >>> 23; scaled = scaled_full[31:0]`.
+  The truncation is unguarded but **provably cannot overflow**: `x` is 32-bit so
+  `|x| ≤ 2³¹`, `mult` is declared 18-bit, giving `|product| < 2⁴⁹` and
+  `|product >>> 23| < 2²⁶` — three bits of headroom inside 32 at the declared width, and
+  far more at the actual multipliers (27743 / 25890 / 11882, all < 2¹⁵). Do not re-open
+  this as a suspected overflow.
+- `wbank_{0..3}_idx_full[5:4]` (`conv_engine.v:123-126`) — 6-bit subtracts
+  (`pre_cnt - 2/11/20/29`) whose low 4 bits are taken at lines 127-130. Deliberate
+  mod-16 wrap; the discarded bits are the borrow on out-of-window counts.
+- `pool_base[15:13]` / `pool_quad_off[15:13]` (`fsm_controller.v:211,215`) — 16-bit
+  address arithmetic narrowed to the 13-bit `pool_read_addr`. Consistent with
+  `feature_buffer`'s 8192 depth.
+- `pool_all_done` (`fsm_controller.v:223`) — computed from four terms and referenced
+  exactly once in the file: its own declaration. The pooling terminal condition is
+  derived and discarded; termination actually happens via `pool_total`. Dead logic,
+  reads as a refactor leftover.
+
+*Confidence: high on the counts and locations* — taken directly from the lint log and
+confirmed by reading each cited line. *Confidence: high on Finding A's synthesis
+consequence*, since `bias_rom.v`'s presence in `VERILOG_FILES` and the absence of a
+`bias_rom_bb.v` are both directly checkable. *Not measured:* the actual area and timing
+cost of Finding A, which is exactly what Phase 1 must establish first.
