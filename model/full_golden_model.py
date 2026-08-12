@@ -6,7 +6,7 @@ Bit-exact (to the extent possible) reference model of the MNIST CNN ASIC,
 using the SAME fixed-point hardware math as the RTL:
     - INT8 weights/activations, INT32 accumulators
     - requant: scaled = (acc * MULT) >>> 23 ; clip to [0,127] ; else 0 if <=0
-    - MULT_CONV1 = 27743, MULT_CONV2 = 25890, MULT_FC1 = 12707  (from fsm_controller.v)
+    - MULT_CONV1 = 27743, MULT_CONV2 = 25890, MULT_FC1 = 11882  (from fsm_controller.v)
     - FC2: no requant, raw INT32 accumulator -> argmax
 
 This does NOT use PyTorch's dynamic per-image quantization (that was the
