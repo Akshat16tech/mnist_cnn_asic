@@ -148,13 +148,22 @@ always @(posedge clk) begin
                     act_rd_en <= 1'b0;  // no more addresses to issue
                 end
 
-                if (req_cnt >= 11'd1) begin
+                // D-008 FIX: was `req_cnt >= 11'd1`, which captured one cycle
+                // before index 0's weight reached rom_data_d1 (weight_rom is
+                // registered + rom_data_d1 adds a second stage = 2 cycles), so
+                // the first mac_valid multiplied stale bus data. Now matches the
+                // documented index-(req_cnt-2) mapping above.
+                if (req_cnt >= 11'd2) begin
                     w_r <= rom_data_d1;
                     a_r <= act_in_d1;
                     mac_valid <= 1'b1;
                 end
 
-                if (req_cnt == input_len) begin
+                // D-008 FIX: was `req_cnt == input_len`, which ended the loop one
+                // cycle early so the final tap (index input_len-1) was never
+                // captured. Both halves are required: fixing only the capture
+                // condition would drop tap 0 as well.
+                if (req_cnt == input_len + 11'd1) begin
                     // Last capture happened THIS cycle — done issuing & capturing.
                     flush_cnt <= 0;
                     state <= FLUSH;

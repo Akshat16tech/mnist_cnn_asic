@@ -608,6 +608,20 @@ async def test_single_image_trace(dut):
                 ]
                 golden_pool1[(ch, prow, pcol)] = max(block)
 
+    # === DEFINITIVE: hardware POOL1 vs golden POOL1 ===
+    pool1_mismatches = []
+    for ch in range(8):
+        for prow in range(13):
+            for pcol in range(13):
+                a = ch*169 + prow*13 + pcol
+                hw = int(dut.u_feat_buf.bank1[a].value.signed_integer)
+                gd = golden_pool1[(ch, prow, pcol)]
+                if hw != gd:
+                    pool1_mismatches.append((a, ch, prow, pcol, gd, hw))
+    cocotb.log.info(f"POOL1 HW-vs-GOLDEN: {len(pool1_mismatches)}/1352 mismatches")
+    if pool1_mismatches:
+        cocotb.log.info(f"POOL1 first 20: {pool1_mismatches[:20]}")
+
     # CONV2 weights/bias, per fsm_controller.v: filter f base = 72 + f*72
     # (72 = 8 conv1 filters * 9 taps), 72 entries per filter (8 channels * 9
     # taps, channel-major: chan*9 + tap). Bias ROM offset = 8 + f.
@@ -764,16 +778,44 @@ async def test_single_image_trace(dut):
                     swap_candidates.append((i, j))
         cocotb.log.info(f"Candidate nearby index-swap pairs (i,j) matching diff exactly: {swap_candidates}")
         cocotb.log.info(f"=== Neuron 0 captured {len(fc1_n0_tap_trace)} real MAC taps (expect 400) ===")
-        real_tap_mismatches = []
+
+        # PHASE-CORRECTED comparison. fc_layer.v's RUN state captures on
+        # `req_cnt >= 1` while its own comment says index (req_cnt-2), i.e. it
+        # begins capturing one cycle early. Trace entry 0 is therefore a STALE
+        # bus sample, not tap 0, and trace entry k holds golden tap k-1. Compare
+        # on that alignment; the unshifted compare reports ~all 400 as wrong and
+        # says nothing.
+        stale_rc, stale_w, stale_a, stale_prod = fc1_n0_tap_trace[0]
+        cocotb.log.info(f"SPURIOUS TAP 0 (stale bus, not a real tap): req_cnt={stale_rc} "
+                        f"w={stale_w} a={stale_a} product={stale_prod}")
+        shifted_mismatches = []
         for idx, (rc, w_val, a_val, prod) in enumerate(fc1_n0_tap_trace):
-            if idx >= 400:
+            if idx == 0:
+                continue
+            g = idx - 1
+            if g >= 400:
                 break
-            gold_w = w0[idx]
-            gold_a = a0[idx]
-            if w_val != gold_w or a_val != gold_a:
-                real_tap_mismatches.append((idx, rc, gold_w, w_val, gold_a, a_val))
-        cocotb.log.info(f"Real tap mismatches (idx, req_cnt, gold_w, rtl_w, gold_a, rtl_a): {real_tap_mismatches[:20]}")
-        cocotb.log.info(f"Total real tap mismatches: {len(real_tap_mismatches)}")
+            if w_val != w0[g] or a_val != a0[g]:
+                shifted_mismatches.append((g, rc, w0[g], w_val, a0[g], a_val))
+        cocotb.log.info(f"PHASE-CORRECTED tap mismatches (gold_idx, req_cnt, gold_w, rtl_w, gold_a, rtl_a): {shifted_mismatches[:20]}")
+        cocotb.log.info(f"PHASE-CORRECTED total tap mismatches: {len(shifted_mismatches)}")
+
+        # Highest golden index the RTL actually captured, and the tap(s) it never did.
+        captured_gold_idx = len(fc1_n0_tap_trace) - 1
+        dropped = list(range(captured_gold_idx, 400))
+        cocotb.log.info(f"Highest golden tap index captured: {captured_gold_idx - 1}; "
+                        f"NEVER captured: {dropped}")
+        dropped_sum = sum(n0_products[i] for i in dropped)
+        for i in dropped:
+            cocotb.log.info(f"DROPPED TAP {i}: w={w0[i]} a={a0[i]} product={n0_products[i]}")
+
+        # The whole discrepancy should be: one spurious stale product added,
+        # and the dropped tail products never added.
+        predicted_rtl = fc1_raw_acc_debug.get(0) + stale_prod - dropped_sum
+        cocotb.log.info(f"LOCALISATION: golden={fc1_raw_acc_debug.get(0)} "
+                        f"+ stale({stale_prod}) - dropped({dropped_sum}) "
+                        f"= predicted_rtl {predicted_rtl}  actual_rtl {fc1_rtl_raw_acc.get(0)}  "
+                        f"{'EXACT MATCH' if predicted_rtl == fc1_rtl_raw_acc.get(0) else 'RESIDUAL ' + str(predicted_rtl - fc1_rtl_raw_acc.get(0))}")
     cocotb.log.info(f"FC1 FULL SWEEP RESULT: {len(fc1_mismatches)}/32 mismatches, {len(fc1_missing)}/32 never captured")
     if fc1_missing:
         cocotb.log.info(f"FC1 neurons never captured by RTL write monitor: {fc1_missing}")

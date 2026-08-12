@@ -6,7 +6,6 @@ TESTCASE      =
 
 VERILOG_SOURCES  = $(shell pwd)/../../rtl/pdk_stubs/sky130_stubs.v
 VERILOG_SOURCES += $(shell pwd)/../../rtl/mac/mac_unit.v
-VERILOG_SOURCES += $(shell pwd)/../../rtl/mac/mac_unit_dbg.v
 VERILOG_SOURCES  += $(shell pwd)/../../rtl/mac/mac_array.v
 VERILOG_SOURCES  += $(shell pwd)/../../rtl/control/rst_sync.v
 VERILOG_SOURCES += $(shell pwd)/../../rtl/conv/conv_engine.v

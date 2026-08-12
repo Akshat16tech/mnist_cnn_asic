@@ -21,7 +21,6 @@ TB_DIR  := tb
 SIM_RTL_FILES := \
     $(RTL_DIR)/pdk_stubs/sky130_stubs.v \
     $(RTL_DIR)/mac/mac_unit.v \
-    $(RTL_DIR)/mac/mac_unit_dbg.v \
     $(RTL_DIR)/mac/mac_array.v \
     $(RTL_DIR)/control/rst_sync.v \
     $(RTL_DIR)/conv/conv_engine.v \
@@ -38,7 +37,6 @@ SIM_RTL_FILES := \
 SYNTH_BB_FILES := \
     $(RTL_DIR)/pdk_stubs/sky130_stubs.v \
     $(RTL_DIR)/mac/mac_unit.v \
-    $(RTL_DIR)/mac/mac_unit_dbg.v \
     $(RTL_DIR)/mac/mac_array.v \
     $(RTL_DIR)/control/rst_sync.v \
     $(RTL_DIR)/conv/conv_engine.v \
