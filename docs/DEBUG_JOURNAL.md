@@ -781,3 +781,141 @@ propagations of the falsified premise were corrected in the same pass:
 - Interview story #3, "The divider in my critical path — profiling → restructure →
   2.2× fmax", asserted a speedup from a restructure that was never done on a bottleneck
   that was never the bottleneck. Rewritten as "The bottleneck that wasn't the divider".
+
+### D-012 — 2026-08-13 — the ten keys were the setup cause and the restore worked; the hold failures are an SDC change and were never config at all
+
+`canonical_v4_restore` answers the question D-009 left open. It splits cleanly into two
+results that had been running together under one label ("v3 is worse than v2").
+
+**Premise correction first, because the reading that prompted this entry was wrong.**
+The figures `−0.5356 / −6.1650 / 24` at `max_ss_100C_1v60` were read as v4's *setup*
+numbers. They are v4's **hold** numbers. Setup and hold sit in adjacent column groups in
+`summary.rpt` and are easy to cross. v4's setup at that corner is **+4.7245 ns with zero
+violating paths**. Recorded because the misreading inverts the conclusion: it turns a
+success into a regression.
+
+**Result 1 — the ten restored keys fixed setup. D-009 Finding 2 is confirmed and closed.**
+
+| corner | run | setup WNS | setup TNS | setup vio | hold WNS | hold TNS | hold vio |
+|---|---|---|---|---|---|---|---|
+| max_ss | canonical_v2 | +4.9087 | 0.0000 | 0 | +0.0929 | 0.0000 | 0 |
+| | v3_zerofix | +1.7572 | 0.0000 | 0 | −0.3782 | −6.0572 | 21 |
+| | **v4_restore** | **+4.7245** | 0.0000 | 0 | −0.5356 | −6.1650 | 24 |
+| min_ss | canonical_v2 | +5.9979 | 0.0000 | 0 | +0.2922 | 0.0000 | 0 |
+| | v3_zerofix | +2.3954 | 0.0000 | 0 | −0.1434 | −0.9557 | 21 |
+| | **v4_restore** | **+5.8608** | 0.0000 | 0 | −0.2713 | −1.8533 | 13 |
+| nom_ss | canonical_v2 | +5.4739 | 0.0000 | 0 | +0.1940 | 0.0000 | 0 |
+| | v3_zerofix | +2.1199 | 0.0000 | 0 | −0.2637 | −3.6951 | 21 |
+| | **v4_restore** | **+5.2912** | 0.0000 | 0 | −0.3954 | −3.6658 | 18 |
+| Overall | canonical_v2 | +4.9087 | 0.0000 | 0 | +0.0918 | 0.0000 | 0 |
+| | v3_zerofix | +1.7572 | 0.0000 | 0 | −0.3782 | −6.0572 | 63 |
+| | **v4_restore** | **+4.7245** | 0.0000 | 0 | −0.5356 | −6.1650 | 55 |
+
+Setup went +1.7572 → +4.7245 against v2's +4.9087 — **96% of the margin recovered, zero
+setup violations in any corner**. The ~3.15 ns loss D-009 attributed to the ten silently
+reverted keys was correctly attributed. v4's worst setup path is startpoint `_41292_` at
+**+4.7245 MET**.
+
+*Corollary:* the question "is `SYNTH_STRATEGY DELAY 3` or `PL_TARGET_DENSITY_PCT 62` the
+cause" **dissolves** — nothing regressed on setup, so there is nothing to attribute. The
+residual 0.18 ns gap to v2 is real but small and is confounded with the macro views
+(below); do not attribute it to a single key without a controlled run.
+
+**Result 2 — the hold failures are not config, not floorplan, and not the macro views.
+They are an SDC change, and they are entirely on I/O.**
+
+Every hold violator is a **top-level input port**. `of which reg to reg = 0` in every
+corner of every run. Classifying `min.rpt` startpoints at `max_ss_100C_1v60`: 971
+flip-flop, 29 input port — and **every violating path is an AXI slave port**:
+`s_awaddr[3]` (7 paths), `s_araddr[1]` (4), `s_wdata[2,3,5,6,7,8,9]`, `s_wvalid`. Not one
+internal path fails hold in any run.
+
+The cause is the 0E SDC merge. `canonical_v2` ran against the SDC at `a6c2fbb`:
+
+```tcl
+set_input_delay  2.0 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
+set_output_delay 2.0 -clock clk [all_outputs]
+```
+
+The current SDC (`bc8e8b9`) adds a line that did not exist then:
+
+```tcl
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin Y [all_inputs]
+```
+
+and its own header records the intent: *"ADDED set_driving_cell on all inputs (v1 assumed
+ideal drivers)."* **`canonical_v2`'s zero hold violations were obtained under ideal input
+drivers.** Modelling a real `inv_2` puts genuine transition time on the I/O paths, and the
+AXI input hold checks fail — with one `set_input_delay 2.0` serving both min and max
+analysis, since there is no `-min`/`-max` split.
+
+This is the same shape as the macro-views story: **the number got worse because the
+constraint got more honest, not because the design did.** It also means "canonical_v2 is
+the only hold-clean run this project has" (stated in D-009) is true but misleading, and
+should not be read as a design regression since.
+
+**Finding 3 — `−0.5356` vs `baseline_v3b`'s `−0.5346` is a coincidence, and not even the
+same kind of check.**
+
+| | baseline_v3b −0.5346 | v4_restore −0.5356 |
+|---|---|---|
+| Check | **setup** | **hold** |
+| Startpoint | `_38553_` — internal flip-flop | `s_wdata[8]` — top-level input port |
+| Corner | max_ss_100C_1v60 | max_ss_100C_1v60 |
+
+Two different timing checks and two different startpoint classes. The four-digit agreement
+is chance. Do not build an argument on it.
+
+**Finding 4 — every v2-vs-later comparison has the macro views as an uncontrolled
+variable.** `canonical_v2` is the **only** run on the old views:
+
+| run | EXTRA_LEFS | EXTRA_GDS | MACRO_PLACEMENT_CFG |
+|---|---|---|---|
+| canonical_v2 | `pnr/openlane/` | `macro_gds/` | `macro_placement.cfg` |
+| baseline_v3b | `macro_views_v2/` | `macro_gds_v2/` | `macro_placement_v2.cfg` |
+| canonical_v3_postfix | `macro_views_v2/` | `macro_gds_v2/` | `macro_placement_v2.cfg` |
+| canonical_v3_zerofix | `macro_views_v2/` | `macro_gds_v2/` | `macro_placement_v2.cfg` |
+| canonical_v4_restore | `macro_views_v2/` | `macro_gds_v2/` | `macro_placement_v2.cfg` |
+
+This is exactly what repo-notes.md's "never quote a closure claim without naming the run"
+guards against, and it is why the residual 0.18 ns setup gap must not be pinned on a
+config key.
+
+**Finding 5 — v4 vs v2 is not a controlled comparison either, and neither is any other
+pair in this entry.** `canonical_v4_restore` differs from `canonical_v2` by **at least
+three independent things at once**:
+
+1. the ten restored config keys (now equal — no longer a variable),
+2. the **macro views** (`macro_views_v2` + `macro_gds_v2` + `macro_placement_v2.cfg`
+   versus v2's originals), and
+3. the **SDC** (`bc8e8b9` with `set_driving_cell`, versus `a6c2fbb` without),
+
+plus the two deliberately-kept deltas `DESIGN_REPAIR_REMOVE_BUFFERS: false` (`f984c49`)
+and the RTL itself (`dabdae9`'s `fc_layer` fix, which v2 predates).
+
+So the honest reading of Result 1 is narrower than "the restore reproduced v2": it is
+"restoring the ten keys recovered setup margin from +1.7572 to +4.7245 **on the current
+macro views and current SDC**". Whether v2's exact +4.9087 is reachable at all on the
+honest views is **untested**, and the 0.18 ns gap has at least two candidate causes
+(views, SDC) before any config key is implicated. Likewise, Result 2's SDC attribution is
+supported by the port-class evidence and the `git show` diff — not by v4-vs-v2 arithmetic,
+which cannot isolate it.
+
+**The general lesson, which this project has now hit three times** (D-009's ten keys,
+D-011's divider premise, and this entry): a run tagged as "the same but for X" in this
+repo has usually differed by more than X. Enumerate the resolved-config and SDC deltas
+*before* attributing a number to a cause.
+
+*Confidence: high.* All figures read directly from each run's
+`*stapostpnr*/summary.rpt`, `max_ss_100C_1v60/{max,min}.rpt`, and `resolved.json`; the SDC
+comparison is `git show a6c2fbb:syn/constraints.sdc` against the working tree.
+*Falsifier for Result 2:* a run on the current config with `set_driving_cell` removed (or
+with `-min`/`-max` input delays) that still shows I/O hold violations would refute the SDC
+attribution.
+
+**Next, and NOT yet done — neither is a config revert:**
+
+1. Split `set_input_delay` into `-min`/`-max` rather than one value serving both checks.
+2. Decide whether `inv_2` is the right driver model for AXI ports that are in reality
+   driven by a testbench or an off-chip master. The hold result follows from that choice,
+   so the choice should be made deliberately and written down, not inherited.
