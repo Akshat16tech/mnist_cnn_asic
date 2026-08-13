@@ -1292,3 +1292,77 @@ widened `TIMING_VIOLATION_CORNERS` to `["*tt*","*ss*","*ff*"]`, all seven residu
 any re-run that does not clear every one of them fails the flow and produces no `final/`
 — the D-013-B outcome, harder. The widening is correct and should stay; it just means the
 next run has to actually fix hold rather than relocate it.
+
+---
+
+#### D-013-D — `RSZ_CORNERS` is structurally incapable of fixing this; a verified null result
+
+`canonical_v6_rszcorners` set `RSZ_CORNERS` to the `max_*` triplet — one variable, commit
+`00b6c65`. It failed the same way (`OPENLANE EXIT=2`, gated on hold, no `final/`), and the
+informative part is that it failed **identically**.
+
+**The manipulation demonstrably took effect.** Both resizer steps received the retargeted
+corners:
+
+```
+RSZ_CORNER_0 = max_tt_025C_1v80     (v5 had nom_tt_025C_1v80)
+RSZ_CORNER_1 = max_ss_100C_1v60
+RSZ_CORNER_2 = max_ff_n40C_1v95
+```
+
+**And nothing moved.** `diff` of v5's and v6's `55-openroad-stapostpnr/summary.rpt` reports
+**no differences** — byte-identical across all nine corners. Resizer behaviour is identical
+too: post-CTS `Found 2061 endpoints with hold violations` → `Inserted 2005 hold buffers`;
+post-GRT `No hold violations found`. Same 7 violations, same corners, same slacks.
+
+**Why — the lever is dead by construction, not unlucky.**
+`scripts/openroad/common/resizer.tcl:14-42` (`load_rsz_corners`) consumes `RSZ_CORNER_N`
+for exactly two things: the corner *name* and its *liberty files*. The liberty behind both
+labels is the same file:
+
+| run | `RSZ_CORNER_0` name | liberty |
+|---|---|---|
+| v5 | `nom_tt_025C_1v80` | `sky130_fd_sc_hd__tt_025C_1v80.lib` |
+| v6 | `max_tt_025C_1v80` | `sky130_fd_sc_hd__tt_025C_1v80.lib` |
+
+`nom`/`min`/`max` are **RC corners, not liberty corners** — they differ only in *extracted
+parasitics*. The resizer never reads SPEF; it calls `estimate_parasitics` and computes its
+own. So retargeting `RSZ_CORNERS` changed the corner's label and nothing else. **The axis
+that distinguishes the failing corners is invisible to the resizer by construction.**
+
+This retires D-013-C's Lever 1 — not as "didn't help this time" but as *cannot help*.
+
+**Methodological note: two null results, only one of which proves anything.**
+
+D-013-A originally proposed setting `RSZ_CORNERS` to all nine corners. D-013-C showed that
+would dedup straight back to the same three `nom_*` representatives — so it would have
+produced a **null result because the manipulation never reached the resizer at all**. Read
+naively, that null says "corner selection is not the cause", which is *the correct-looking
+conclusion for entirely the wrong reason*, and it would have sent the investigation off
+toward the margin lever on false evidence.
+
+The `max_*` experiment produced a null result too. The difference is that here the
+manipulation was **verified to have landed** — `RSZ_CORNER_0/1/2` were read back out of the
+step's own `_env.tcl` and confirmed changed — before the outcome was interpreted. Only then
+does "no change in the result" license the conclusion "this input does not control that
+output".
+
+**The rule: a null result is evidence only if you can show the independent variable actually
+changed at the point of use.** Otherwise you have measured your own plumbing. This project
+has now produced five broken checkers and one no-op-experiment-narrowly-avoided; the
+difference each time was reading back the actual value rather than trusting the config.
+
+**Remaining levers, re-ranked after v6.**
+
+1. **A post-RCX hold repair pass — structurally the correct fix.** It is the only candidate
+   that puts *extracted* parasitics in front of the resizer, which is precisely the axis
+   every corner-selection knob cannot reach. All seven residuals exist because the resizer
+   optimised against estimates and signoff measured extraction; nothing that leaves that
+   ordering intact can close the gap except by luck. **Not attempted.**
+2. **Raise the hold margin** (`PL_RESIZER_HOLD_SLACK_MARGIN` 0.1 / `GRT_RESIZER_HOLD_SLACK_MARGIN`
+   0.05). Now clearly a *compensation* for estimation error rather than a fix: it would have
+   to over-buffer at estimated corners by enough to survive extraction. D-013-C's evidence
+   already argues against it — the margin is 0.1 and `nom_tt` still finished at +0.0020 —
+   and v6 adds that the estimate/extract gap, not corner choice, is what it would be
+   fighting. Defensible only as a blunt fallback.
+3. ~~`RSZ_CORNERS` retargeting~~ — **retired by this entry.**
