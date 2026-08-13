@@ -1014,3 +1014,103 @@ attribution.
 2. Decide whether `inv_2` is the right driver model for AXI ports that are in reality
    driven by a testbench or an off-chip master. The hold result follows from that choice,
    so the choice should be made deliberately and written down, not inherited.
+
+### D-013 — 2026-08-13 — OPEN — honest I/O delays cleared all 55 ss-corner hold violations; 7 residuals relocated to tt/ff
+
+`canonical_v5_iodelay` tests D-012's follow-up 1. One SDC change, nothing else:
+`set_input_delay` split to `-max 6.0 / -min 0.3`, `set_output_delay` to
+`-max 6.0 / -min 0.0`. `set_clock_uncertainty -hold` deliberately left at 0.25 so the
+input-delay effect is isolated (that reduction remains a separate, still-untaken change
+worth ~0.15 ns). Post-PnR STA landed 4592 s in; the run's DRC/LVS tail was still going
+when this was written.
+
+**Result — the ss corners are hold-clean, and better than `canonical_v2` at the binding
+corner.**
+
+| corner | run | setup WNS | setup vio | hold WNS | hold TNS | hold vio |
+|---|---|---|---|---|---|---|
+| max_ss | canonical_v2 | +4.9087 | 0 | +0.0929 | 0.0000 | 0 |
+| | v4_restore | +4.7245 | 0 | −0.5356 | −6.1650 | 24 |
+| | **v5_iodelay** | **+4.2719** | 0 | **+0.1095** | 0.0000 | **0** |
+| min_ss | canonical_v2 | +5.9979 | 0 | +0.2922 | 0.0000 | 0 |
+| | v4_restore | +5.8608 | 0 | −0.2713 | −1.8533 | 13 |
+| | **v5_iodelay** | **+5.7975** | 0 | **+0.3537** | 0.0000 | **0** |
+| nom_ss | canonical_v2 | +5.4739 | 0 | +0.1940 | 0.0000 | 0 |
+| | v4_restore | +5.2912 | 0 | −0.3954 | −3.6658 | 18 |
+| | **v5_iodelay** | **+5.0884** | 0 | **+0.2469** | 0.0000 | **0** |
+
+Setup cost is the expected ~0.45 ns from `-max` 2.0→6.0, with zero setup violations in any
+corner. **Output ports, now measured rather than unreported** (via
+`scripts/sta_io_report.sh`, which reproduces v5's signoff exactly at +4.271946 / +0.109523):
+setup worst `s_wready` +21.7799 → **+17.7299** (−4.05, the `-max` change), hold worst
+`s_bvalid` +5.7577 → **+3.6931** (−2.06, the `-min` change). Both comfortable, neither near
+violating.
+
+**A note on the prediction.** D-012's commit predicted −2.2356 by applying v5's constraints
+to v4's *placement*. The run landed at +0.1095 in that corner. The static prediction bounds
+the **unrepaired** case only — it says nothing about what CTS and hold repair will recover
+once they run under the new constraints. Do not quote such a prediction as an expected
+outcome.
+
+---
+
+#### OPEN ITEM D-013-A — the residual 7 hold violations in tt/ff
+
+**This design is not hold-clean overall.** The violations did not disappear; they
+**relocated out of the ss corners and shrank by an order of magnitude**: worst
+−0.5356 → −0.0837, TNS −6.1650 → −0.1317, count 55 → 7.
+
+| corner | hold WNS | hold vio |
+|---|---|---|
+| max_tt_025C_1v80 | **−0.0837** | **3** |
+| max_ff_n40C_1v95 | **−0.0607** | **3** |
+| nom_ff_n40C_1v95 | **−0.0015** | **1** |
+| nom_tt_025C_1v80 | +0.0020 | 0 |
+| min_tt_025C_1v80 | +0.0674 | 0 |
+| min_ff_n40C_1v95 | +0.0469 | 0 |
+| all three ss | positive | 0 |
+
+`of which reg to reg = 0` — still entirely I/O paths, as in D-012.
+
+**Hypothesis A — margin.** `PL_RESIZER_HOLD_SLACK_MARGIN` is `0.1` and
+`GRT_RESIZER_HOLD_SLACK_MARGIN` is `0.05`. All three residuals (0.0837, 0.0607, 0.0015)
+are **smaller than the 0.1 margin**, so a repair that actually achieved that margin at
+these corners would have cleared them. *Weakened by its own evidence:* `nom_tt` finishes at
+**+0.0020**, not +0.1 — the margin is not being achieved even where repair appears to have
+worked, so "margin too small" does not fit on its own.
+
+**Hypothesis B — corner selection, the stronger one.** `RSZ_CORNERS` is **`None`** while
+`STA_CORNERS` lists all nine, and `DEFAULT_CORNER` is `nom_tt_025C_1v80`. If the resizer
+optimizes against a single corner rather than the full MCMM set, residuals elsewhere are
+the expected outcome. The tt corners bracket zero almost exactly — `nom_tt` +0.0020,
+`min_tt` +0.0674, `max_tt` −0.0837 — which is the signature of repair driving one corner to
+*just* non-negative and stopping. *Falsifier:* set `RSZ_CORNERS` to the full corner list and
+re-run; if B is right the residuals clear, at some setup and area cost.
+
+**Also observed, effect not verified:** `TIMING_VIOLATION_CORNERS` is `['*tt*']` while
+`HOLD_VIOLATION_CORNERS` is `None`. If that filter governs what the violation checkers
+*report*, then only the 3 `max_tt` residuals would be flagged and the 3 `max_ff` + 1
+`nom_ff` would pass silently. This is **not confirmed** — earlier runs' checkers did warn
+about `ss` corners, which is inconsistent with a strict `*tt*` filter — and v5 had not
+reached its checker steps when this was written. Worth resolving before anyone treats a
+green checker as proof of hold closure.
+
+**Nothing fixed.** Both hypotheses are corrections to flow configuration with their own PPA
+consequences and belong in their own runs.
+
+---
+
+#### Phase 3 (MCMM) — a question this project can now answer from its own data
+
+*"Which corner does hold repair optimize against, and what does it leave behind?"* is no
+longer a textbook question here — `canonical_v4_restore` and `canonical_v5_iodelay` are a
+matched pair that differ **only** in I/O constraints, with per-corner hold slack recorded
+for all nine corners in both. Between them they show the violation set moving from
+`ss` to `tt`/`ff` while shrinking 55 → 7, with `RSZ_CORNERS` unset throughout.
+
+That is a real MCMM exercise with real data behind it, and it belongs in **Phase 3B
+(Multi-Corner Multi-Mode signoff harness)** in `docs/plan/MNIST_ASIC_Roadmap_v3.md`. The
+concrete experiment is the Hypothesis B falsifier above: re-run with `RSZ_CORNERS` set to
+the full nine-corner list and compare per-corner hold slack, setup slack and instance count
+against v5. It is one of the few places in this project where the interesting question, the
+baseline, and the controlled comparison all already exist.
