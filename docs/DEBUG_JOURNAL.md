@@ -1087,6 +1087,15 @@ the expected outcome. The tt corners bracket zero almost exactly — `nom_tt` +0
 *just* non-negative and stopping. *Falsifier:* set `RSZ_CORNERS` to the full corner list and
 re-run; if B is right the residuals clear, at some setup and area cost.
 
+> **CORRECTED 2026-08-13 by D-013-C — read that before acting on this.** Hypothesis B is
+> *directionally* right (corner selection is the cause) but wrong in mechanism, and **the
+> falsifier stated above is a no-op that would have proved nothing.** The resizer does not
+> optimize against "a single corner"; it optimizes against three (`nom_tt`, `nom_ss`,
+> `nom_ff`), and setting `RSZ_CORNERS` to the full nine-corner list would dedup straight
+> back to those same three. The reasoning above — inferring the mechanism from the shape of
+> the tt bracket rather than from the tool — is exactly the failure mode this journal keeps
+> recording. The measured mechanism and the experiment that actually bites are in D-013-C.
+
 **Also observed, effect not verified:** `TIMING_VIOLATION_CORNERS` is `['*tt*']` while
 `HOLD_VIOLATION_CORNERS` is `None`. If that filter governs what the violation checkers
 *report*, then only the 3 `max_tt` residuals would be flagged and the 3 `max_ff` + 1
@@ -1110,10 +1119,10 @@ for all nine corners in both. Between them they show the violation set moving fr
 
 That is a real MCMM exercise with real data behind it, and it belongs in **Phase 3B
 (Multi-Corner Multi-Mode signoff harness)** in `docs/plan/MNIST_ASIC_Roadmap_v3.md`. The
-concrete experiment is the Hypothesis B falsifier above: re-run with `RSZ_CORNERS` set to
-the full nine-corner list and compare per-corner hold slack, setup slack and instance count
-against v5. It is one of the few places in this project where the interesting question, the
-baseline, and the controlled comparison all already exist.
+concrete experiment is the one in **D-013-C** — `RSZ_CORNERS` set to the **`max_*` triplet**,
+not the full nine-corner list — compared against v5 on per-corner hold slack, setup slack and
+instance count. It is one of the few places in this project where the interesting question,
+the baseline, and the controlled comparison all already exist.
 
 ---
 
@@ -1179,3 +1188,107 @@ re-run it, and after `31341c7` that re-run will gate on `ss` and `ff` too.
 This is the fifth broken checker this project has produced, and the second one I wrote
 (see D-008's tally). The rule it re-teaches is D-008's: *validate the instrument before
 believing the measurement* — including when the instrument is a three-line shell loop.
+
+---
+
+#### D-013-C — measured: the hold resizer never sees the corners that fail, and the D-013-A falsifier was a no-op
+
+Analysis only, no run, no edits. This supersedes D-013-A's Hypothesis B.
+
+**Which corners does the hold resizer optimize against? Exactly three.** Read directly from
+both resizer steps' `_env.tcl` in `canonical_v5_iodelay`:
+
+```
+RSZ_CORNER_0 = nom_tt_025C_1v80
+RSZ_CORNER_1 = nom_ss_100C_1v60
+RSZ_CORNER_2 = nom_ff_n40C_1v95
+```
+
+**Why — and why `RSZ_CORNERS` is a red herring.** `ResizerStep.run`
+(`openlane/steps/openroad.py:1985`) does `corners = self.config["RSZ_CORNERS"] or
+self.config["STA_CORNERS"]`, so an unset `RSZ_CORNERS` already means **all nine** corners,
+not one. It then **dedups by liberty-file set**:
+
+```python
+lib_set = frozenset(libs)
+if lib_set in lib_set_set:   # "Liberty files for '<corner>' already accounted for- skipped"
+    continue
+```
+
+`nom`/`min`/`max` are **RC/parasitic** corners, not liberty corners — all three `*_tt_*`
+corners share `sky130_fd_sc_hd__tt_025C_1v80`. Nine corners therefore collapse to three
+liberty sets; first-seen wins; `STA_CORNERS` lists the `nom_*` variants first. **The `min_*`
+and `max_*` RC corners are never presented to the resizer at all.**
+
+This maps one-to-one onto where v5's residuals are:
+
+| corner | resizer analyses it? | v5 hold WNS | vio |
+|---|---|---|---|
+| nom_tt | **yes** | +0.0020 | 0 |
+| nom_ss | **yes** | +0.2469 | 0 |
+| nom_ff | **yes** | −0.0015 | 1 |
+| min_tt / min_ss / min_ff | no | +0.0674 / +0.3537 / +0.0469 | 0 |
+| **max_tt** | **no** | **−0.0837** | **3** |
+| max_ss | no | +0.1095 | 0 |
+| **max_ff** | **no** | **−0.0607** | **3** |
+
+**6 of the 7 violations are in corners the resizer never analyzed.**
+
+**Correction to D-013-A.** Its falsifier — "set `RSZ_CORNERS` to the full corner list and
+re-run" — **would have changed nothing**: the dedup collapses the nine straight back to the
+same three `nom_*` representatives. Had it been run, a null result would have been read as
+"corner selection is not the cause", which is the opposite of the truth. The experiment that
+actually bites is:
+
+```json
+"RSZ_CORNERS": ["max_tt_025C_1v80", "max_ss_100C_1v60", "max_ff_n40C_1v95"]
+```
+
+which makes `max_*` the first-seen representative of each liberty set, putting the parasitics
+that actually produce the violations in front of the resizer.
+
+**A second, independent cause — estimated vs extracted parasitics.** The resizer runs on
+`estimate_parasitics -placement` (post-CTS) and `-global_routing` (post-GRT); signoff STA
+uses RCX-extracted SPEF. The logs show it:
+
+- post-CTS (step 36): `Found 2061 endpoints with hold violations` → `Inserted 2005 hold buffers`
+- post-GRT (step 42): `No hold violations found` — nothing left to do
+- signoff STA (step 55): **7 violations**
+
+`nom_ff` (−0.0015) is a corner the resizer *did* analyse and declared clean. That one is not
+corner coverage — it is estimated-vs-extracted RC. **So corner retargeting alone is not
+guaranteed to reach zero either.**
+
+**Would raising `PL_RESIZER_HOLD_SLACK_MARGIN` above 0.0837 clear the residuals? No, and
+0.0837 is the wrong target.** The margin only acts at `nom_*`, so clearing `max_*` requires
+the resizer to *over-achieve* at `nom_*` by the nom→max gap:
+
+| liberty | nom slack | max slack | gap to close |
+|---|---|---|---|
+| tt | +0.0020 | −0.0837 | **0.0857** |
+| ff | −0.0015 | −0.0607 | **0.0592** |
+| ss | +0.2469 | +0.1095 | 0.1374 (already clean) |
+
+The decisive evidence against this lever: **the margin is already `0.1` and `nom_tt`
+finished at +0.0020.** The mechanism is falling ~0.098 short of the margin it already has,
+measured at signoff. Raising the number asks for more from something already not delivering
+what it is asked for, and it is not free — 2005 hold buffers are already inserted, with
+timing-repair buffers at 3344 instances / 31368.84 area units. Note also that the *final*
+word belongs to the post-GRT resizer, whose margin is `GRT_RESIZER_HOLD_SLACK_MARGIN = 0.05`,
+not the post-CTS `0.1`.
+
+**Ranked levers, neither taken:**
+
+1. **`RSZ_CORNERS` → the `max_*` triplet.** Direct: puts the failing parasitics in front of
+   the resizer. Expected cost: more hold buffers, some setup and area.
+2. **Raise the hold margin.** Blunt and indirect; only defensible as a fallback, and its own
+   evidence argues against it.
+
+Each is a single-key change and belongs in its own run — the lesson D-009, D-011 and D-012
+have each already taught at cost.
+
+**Do not start either run before deciding what "done" means.** After commit `31341c7`
+widened `TIMING_VIOLATION_CORNERS` to `["*tt*","*ss*","*ff*"]`, all seven residuals gate, so
+any re-run that does not clear every one of them fails the flow and produces no `final/`
+— the D-013-B outcome, harder. The widening is correct and should stay; it just means the
+next run has to actually fix hold rather than relocate it.
