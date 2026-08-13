@@ -27,12 +27,47 @@ CHECK 2 (--post): which config.json keys did OpenLane silently drop?
     Any key present in config.json but absent from the run's resolved.json
     had no effect. OpenLane accepts unknown keys without warning.
 
+CHECK 3 (--check-keys): which config.json keys are deprecated, unknown, or
+    trigger a hidden migration -- and what does each one actually resolve to?
+
+    This repo has been bitten three times by keys whose real effect was
+    invisible to a grep for the modern name (DEBUG_JOURNAL D-009, D-012):
+
+      * FP_IO_MODE / GLB_RESIZER_TIMING_OPTIMIZATIONS -- deprecated aliases.
+        canonical_v2 was configured through them, so deleting those lines during
+        a cleanup silently reverted two keys to OpenLane defaults, costing
+        ~3.15 ns of setup margin with no visible diff (D-009).
+      * VERILATOR_LINT_ARGS -- not a variable in OpenLane 2 at all. Accepted,
+        warned about once, then ignored forever.
+      * DIODE_INSERTION_STRATEGY -- not a Variable; a migration in
+        openlane/config/config.py that FORCE-WRITES three other keys, one of
+        which (RUN_ANTENNA_REPAIR) it sets to False, overriding a default of
+        True. Antenna repair was therefore off in every run this project has
+        ever done, including the taped-out one (D-012 Finding 8).
+
+    The variable table is read from the installed OpenLane, not hardcoded, so
+    this cannot drift from the tool. Exits 1 if anything is flagged.
+
 Usage:
     python3 scripts/flow_guard.py --check-modules pnr/openlane/config.json
     python3 scripts/flow_guard.py --check-modules <cfg> --flow sim
     python3 scripts/flow_guard.py --post pnr/openlane/runs/canonical_v2
+    python3 scripts/flow_guard.py --check-keys pnr/openlane/config.json
 """
 import json, sys, glob, os
+
+# Keys that are NOT OpenLane Variables but are intercepted by migration code in
+# openlane/config/config.py, which force-writes other keys. Introspection cannot
+# see these, so they are declared here. Value is the human description of what
+# the migration actually does.
+MIGRATIONS = {
+    "DIODE_INSERTION_STRATEGY": (
+        "force-writes GRT_REPAIR_ANTENNAS (alias of RUN_ANTENNA_REPAIR, default True), "
+        "RUN_HEURISTIC_DIODE_INSERTION and DIODE_ON_PORTS. Strategy 4 leaves "
+        "RUN_ANTENNA_REPAIR=False, disabling OpenROAD.RepairAntennas. "
+        "Set those three keys explicitly instead."
+    ),
+}
 
 # Modules that legitimately have two sources. Value is the suffix of the file
 # that each flow is REQUIRED to use. Adding an entry here is a deliberate
@@ -128,10 +163,86 @@ def check_dropped_keys(run_dir):
     return dropped
 
 
+def _openlane_variables():
+    """modern-name -> Variable, and deprecated-alias -> modern-name.
+
+    Read from the installed OpenLane so the table cannot drift from the tool.
+    """
+    from openlane.flows import Flow
+    from openlane.config import universal_flow_config_variables
+
+    flow = Flow.factory.get("Classic")
+    modern = {}
+    for src in (getattr(flow, "config_vars", []), universal_flow_config_variables):
+        for v in src:
+            modern[v.name] = v
+    for step in flow.Steps:
+        for v in getattr(step, "config_vars", []):
+            modern[v.name] = v
+
+    deprecated = {}
+    for name, v in modern.items():
+        for d in (getattr(v, "deprecated_names", None) or []):
+            # entries are either "OLD_NAME" or ("OLD_NAME", migration_callable)
+            deprecated[d[0] if isinstance(d, tuple) else d] = name
+    return modern, deprecated
+
+
+def check_keys(cfg_path):
+    """Flag deprecated / unknown / migration-triggering keys in config.json."""
+    try:
+        modern, deprecated = _openlane_variables()
+    except Exception as e:
+        print(f"FAIL: could not introspect OpenLane variables: {e}")
+        sys.exit(2)
+
+    cfg = json.load(open(cfg_path))
+
+    dep_hits, unknown_hits, migration_hits = [], [], []
+    for k in cfg:
+        if k in MIGRATIONS:
+            migration_hits.append(k)
+        elif k in modern:
+            continue
+        elif k in deprecated:
+            dep_hits.append(k)
+        elif k.startswith("//") or k in ("DESIGN_DIR", "meta"):
+            continue  # comment / harness keys, not OpenLane variables
+        else:
+            unknown_hits.append(k)
+
+    total = len(dep_hits) + len(unknown_hits) + len(migration_hits)
+    if not total:
+        print(f"OK: {len(cfg)} config keys, none deprecated / unknown / migration-triggering "
+              f"(checked against {len(modern)} OpenLane variables, {len(deprecated)} aliases)")
+        return 0
+
+    if migration_hits:
+        print(f"*** {len(migration_hits)} KEY(S) TRIGGERING A HIDDEN MIGRATION ***")
+        for k in migration_hits:
+            print(f"    {k} = {json.dumps(cfg[k])}")
+            print(f"        -> {MIGRATIONS[k]}")
+    if dep_hits:
+        print(f"*** {len(dep_hits)} DEPRECATED KEY(S) ***")
+        for k in dep_hits:
+            print(f"    {k} = {json.dumps(cfg[k])}")
+            print(f"        -> resolves to {deprecated[k]}; write that name instead")
+    if unknown_hits:
+        print(f"*** {len(unknown_hits)} UNKNOWN KEY(S) -- ACCEPTED AND IGNORED ***")
+        for k in unknown_hits:
+            print(f"    {k} = {json.dumps(cfg[k])}")
+            print(f"        -> not a variable in this OpenLane; it has NO effect")
+
+    print(f"\nFAIL: {total} config key(s) do not mean what they appear to mean")
+    return 1
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         print(__doc__)
         sys.exit(2)
+    if sys.argv[1] == "--check-keys":
+        sys.exit(check_keys(sys.argv[2]))
     if sys.argv[1] == "--check-modules":
         flow = "pnr"
         if "--flow" in sys.argv:

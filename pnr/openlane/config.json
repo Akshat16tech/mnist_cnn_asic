@@ -51,8 +51,13 @@
     "GRT_ANTENNA_MARGIN": 10,
     "DRT_OPT_ITERS": 64,
     "RUN_HEURISTIC_DIODE_INSERTION": true,
-    "DIODE_INSERTION_STRATEGY": 4,
-    "VERILATOR_LINT_ARGS": "-Wall -Wno-TIMESCALEMOD",
+    "DIODE_ON_PORTS": "in",
+    "RUN_ANTENNA_REPAIR": false,
+    "TIMING_VIOLATION_CORNERS": [
+        "*tt*",
+        "*ss*",
+        "*ff*"
+    ],
     "VDD_NETS": [
         "VDD"
     ],
