@@ -48,10 +48,19 @@ REQUIRED_KEYS = [
     "power__switching__total",
     "power__leakage__total",
     "power__total",
+    "timing__setup__ws",
     "timing__setup__wns",
     "timing__setup__tns",
+    "timing__hold__ws",
     "timing__hold__wns",
     "timing__hold__tns",
+    "timing__setup_vio__count",
+    "timing__hold_vio__count",
+    "design__max_fanout_violation__count",
+    "design__max_slew_violation__count",
+    "design__max_cap_violation__count",
+    "design__disconnected_pin__count",
+    "design__critical_disconnected_pin__count",
     "design__power_grid_violation__count",
     "antenna__violating__nets",
     "antenna__violating__pins",
@@ -290,20 +299,69 @@ def main():
 
     lines.append("## Static timing")
     lines.append("")
-    lines.append(f"- Setup WNS (worst across corners): {get(metrics, 'timing__setup__wns')} ns")
+    lines.append(f"- Setup worst slack (WS, actual margin): {get(metrics, 'timing__setup__ws')} ns")
+    lines.append(f"- Setup WNS (worst *negative* slack): {get(metrics, 'timing__setup__wns')} ns")
     lines.append(f"- Setup TNS (worst across corners): {get(metrics, 'timing__setup__tns')} ns")
-    lines.append(f"- Hold WNS (worst across corners): {get(metrics, 'timing__hold__wns')} ns")
+    lines.append(f"- Hold worst slack (WS, actual margin): {get(metrics, 'timing__hold__ws')} ns")
+    lines.append(f"- Hold WNS (worst *negative* slack): {get(metrics, 'timing__hold__wns')} ns")
     lines.append(f"- Hold TNS (worst across corners): {get(metrics, 'timing__hold__tns')} ns")
+    lines.append(f"- Setup violating paths (all corners): {get(metrics, 'timing__setup_vio__count')}")
+    lines.append(f"- Hold violating paths (all corners): {get(metrics, 'timing__hold_vio__count')}")
+    lines.append("")
+    lines.append("> **WNS vs WS.** OpenLane's `__wns` is worst *negative* slack and is "
+                 "clamped to `0.0` when nothing is negative — so a WNS of 0.0 means "
+                 "\"no violations\", NOT \"zero margin\". The actual margin is `__ws`. "
+                 "Quote WS when reporting how much headroom the design has, and WNS only "
+                 "when reporting how far it is in violation. Earlier versions of this "
+                 "manifest printed WNS alone, which made +4.72 ns of setup margin read as "
+                 "0.0.")
     if corners:
         lines.append("")
-        lines.append("| Corner | Setup WNS | Setup TNS | Hold WNS | Hold TNS |")
-        lines.append("|---|---|---|---|---|")
+        lines.append("| Corner | Setup WS | Setup TNS | Setup vio | Hold WS | Hold TNS | Hold vio |")
+        lines.append("|---|---|---|---|---|---|---|")
         for c in corners:
-            sw = get(metrics, f"timing__setup__wns__corner:{c}")
+            sw = get(metrics, f"timing__setup__ws__corner:{c}")
             st = get(metrics, f"timing__setup__tns__corner:{c}")
-            hw = get(metrics, f"timing__hold__wns__corner:{c}")
+            sv = get(metrics, f"timing__setup_vio__count__corner:{c}")
+            hw = get(metrics, f"timing__hold__ws__corner:{c}")
             ht = get(metrics, f"timing__hold__tns__corner:{c}")
-            lines.append(f"| {c} | {sw} | {st} | {hw} | {ht} |")
+            hv = get(metrics, f"timing__hold_vio__count__corner:{c}")
+            lines.append(f"| {c} | {sw} | {st} | {sv} | {hw} | {ht} | {hv} |")
+    lines.append("")
+    lines.append("> **Read the per-corner columns, not the flow's exit code.** OpenLane's "
+                 "violation checkers gate only on corners matching "
+                 "`TIMING_VIOLATION_CORNERS`; violations at any other corner are emitted as "
+                 "a WARNING and the flow still exits 0 "
+                 "(`openlane/steps/checker.py`, err_violating_corner vs "
+                 "warn_violating_corner). `canonical_v4_restore` exited 0 with "
+                 "**55 hold violating paths** for exactly this reason — every one was in an "
+                 "`ss` corner while the sky130 default filter was `[\"*tt*\"]`. "
+                 "A zero exit code is therefore NOT evidence of timing closure at any "
+                 "corner this manifest does not show. See DEBUG_JOURNAL D-013-B.")
+    lines.append("")
+
+    lines.append("## Design rule violations (DRV)")
+    lines.append("")
+    lines.append(f"- Max fanout violations: {get(metrics, 'design__max_fanout_violation__count')}")
+    lines.append(f"- Max slew violations: {get(metrics, 'design__max_slew_violation__count')}")
+    lines.append(f"- Max cap violations: {get(metrics, 'design__max_cap_violation__count')}")
+    lines.append(f"- Disconnected pins: {get(metrics, 'design__disconnected_pin__count')}")
+    lines.append(f"- Disconnected pins (critical): {get(metrics, 'design__critical_disconnected_pin__count')}")
+    if corners:
+        lines.append("")
+        lines.append("| Corner | Max fanout vio | Max slew vio | Max cap vio |")
+        lines.append("|---|---|---|---|")
+        for c in corners:
+            fo = get(metrics, f"design__max_fanout_violation__count__corner:{c}")
+            sl = get(metrics, f"design__max_slew_violation__count__corner:{c}")
+            cp = get(metrics, f"design__max_cap_violation__count__corner:{c}")
+            lines.append(f"| {c} | {fo} | {sl} | {cp} |")
+    lines.append("")
+    lines.append("> The aggregate figures above are the **worst across corners**, not a sum. "
+                 "Max-slew and max-cap checkers declare `corner_override = [\"\"]` "
+                 "(match-none) in `openlane/steps/checker.py`, so they **never gate** "
+                 "regardless of `TIMING_VIOLATION_CORNERS` — they are reported here and "
+                 "nowhere enforced.")
     lines.append("")
 
     lines.append("## Power grid")
