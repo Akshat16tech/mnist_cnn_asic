@@ -1366,3 +1366,31 @@ difference each time was reading back the actual value rather than trusting the 
    and v6 adds that the estimate/extract gap, not corner choice, is what it would be
    fighting. Defensible only as a blunt fallback.
 3. ~~`RSZ_CORNERS` retargeting~~ — **retired by this entry.**
+
+### D-014 — 2026-08-13 — Phase 0 closed: final status of 0A–0H
+
+| Item | Status | Evidence |
+|---|---|---|
+| **0A** Pooling pipeline | **CLOSED** | Gate met before this session; D-008 additionally showed the apparent POOL1 defect was three measurement bugs, not RTL. |
+| **0B** Make the test suite capable of failing | **CLOSED** | `20f7b5b`. Five stage sweeps in `tb/test_top/test_single_image_trace.py` converted from logging to asserts. Demonstrated **both ways**: clean → `TESTS=1 PASS=1`, sweeps `0/5408`, `0/1936`, `0/400`, `0/32`+`0/32`, `0/10`; injected CONV1 fault → `MAKE EXIT=2`, `PASS=0 FAIL=1`, `AssertionError: CONV1: 1/5408 … First: (59, 7, 0, 7, 3, 1, 0)`. |
+| **0C** False `CONFIRMED:` claims in RTL | **SUPERSEDED** | Unchanged this session. |
+| **0D** Honest signoff manifest | **CLOSED** | `e3d582d`. `gen_signoff.py` extended with fanout/slew/cap/disconnected-pin (all four verified present in `canonical_v4_restore/final/metrics.csv` first), per-corner DRV table, and per-corner setup/hold **violation counts**. Manifest regenerated against `canonical_v4_restore` with zero `NOT FOUND` placeholders. |
+| **0E** Provenance chain | **CLOSED** | One canonical SDC at 30 ns (`bc8e8b9`); D-009 established `canonical_v2` *is* reproducible from a committed config, retracting the suspicion that it was not. |
+| **0F** Repo hygiene | **CLOSED** | `rtl/conv/conv_engine.v.bak` deleted (`c361d51`) — a stale duplicate `conv_engine` predating `dabdae9`, exactly the glob hazard repo-notes.md warns about. |
+| **0G** Validate the checkers | **CLOSED** | `flow_guard --check-modules` made a gate that can pass (`ba856ac`); `--check-keys` added (`31341c7`), introspecting 330 OpenLane variables / 117 aliases, shown to fail on the old config and on an injected `FP_IO_MODE`, and to pass on the current one. |
+| **0H** Restore the broken build paths | **CLOSED** | `cd tb/test_top && make MODULE=test_single_image_trace` runs end-to-end and reports `PASS` — exercised repeatedly under 0B. |
+
+**Two findings from 0D worth carrying forward, because both were silent:**
+
+1. `gen_signoff.py` reported only `timing__setup__wns`, which OpenLane clamps to `0.0`
+   when no slack is negative — so the manifest printed **"Setup WNS: 0.0"** for a design
+   with **+4.72 ns** of margin. `__ws` is the actual margin; both are now emitted and
+   labelled.
+2. A zero flow exit code is **not** evidence of timing closure. See D-013-B: OpenLane's
+   checkers gate only on corners matching `TIMING_VIOLATION_CORNERS`, so
+   `canonical_v4_restore` exited 0 with 55 hold violations. The manifest now reports hold
+   per corner and says this explicitly.
+
+**Phase 0 is closed. Phase 1 timing work remains open**, and is not blocked by any of the
+above: D-013-A/D-013-D leave 7 I/O hold residuals unfixed, with a post-RCX repair pass as
+the only structurally correct remaining lever.
