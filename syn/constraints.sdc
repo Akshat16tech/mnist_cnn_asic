@@ -65,8 +65,29 @@ set_clock_uncertainty -setup 0.5  [get_clocks clk]
 set_clock_uncertainty -hold  0.25 [get_clocks clk]
 set_clock_transition  0.15        [get_clocks clk]
 
-set_input_delay 2.0 -clock clk [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
-set_output_delay 2.0 -clock clk [all_outputs]
+# I/O delays: split -min/-max (D-012). A single 2.0 served BOTH checks, which
+# silently over-constrained setup and under-constrained hold. The -min value is
+# the hold-critical one: it asserts the earliest the master's output can change
+# after the clock edge, and hold slack moves 1:1 with it.
+#
+#   -max 6.0  = 20% of the 30 ns period. A conventional budget for a cross-block
+#               or off-chip master. The old 2.0 implicitly claimed the master
+#               consumed only 6.7% of the cycle, which nothing justified.
+#   -min 0.3  = minimum clock-to-Q of a synchronous master in this PDK. The old
+#               2.0 was ~1.7 ns MORE generous to hold than any real master, and
+#               was masking a genuine I/O hold problem.
+#
+# This is expected to make reported hold WORSE, not better. That is the point:
+# the 55 violations in canonical_v4_restore were measured against an input delay
+# no master would honour. See docs/DEBUG_JOURNAL.md D-012.
+set_input_delay -max 6.0 -clock clk [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
+set_input_delay -min 0.3 -clock clk [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
+
+# Outputs: -min 0.0 asserts no external hold requirement, the neutral assumption
+# when no receiver is specified. It is the relaxed direction, so it cannot create
+# new output hold violations.
+set_output_delay -max 6.0 -clock clk [all_outputs]
+set_output_delay -min 0.0 -clock clk [all_outputs]
 
 # Reset: asynchronous input, synchronized by the 2-FF rst_sync before use.
 # Port-based so it survives hierarchy flattening.
