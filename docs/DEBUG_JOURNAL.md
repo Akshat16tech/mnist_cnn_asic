@@ -906,6 +906,101 @@ D-011's divider premise, and this entry): a run tagged as "the same but for X" i
 repo has usually differed by more than X. Enumerate the resolved-config and SDC deltas
 *before* attributing a number to a cause.
 
+**Finding 6 — `canonical_v4_restore` completed, exit 0. Physical signoff is clean.**
+
+| check | v4_restore | canonical_v2 |
+|---|---|---|
+| Magic DRC | **0** | 0 |
+| KLayout DRC | **0** | 0 |
+| Route DRC | **0** (32882 → 0 over 8 iterations) | 0 |
+| LVS errors | **0** (0 device / net / pin / property differences) | 0 |
+| KLayout XOR | **0** | — |
+| Antenna violating nets | **4** | **1** |
+| Setup WNS | +4.7245, 0 violations | +4.9087, 0 |
+| Hold WNS | −0.5356, violations | +0.0918, 0 |
+| Instances | 105,440 | 82,636 |
+| of which antenna diodes | 19,881 | 20,009 |
+
+*Log-reading hazard.* The checker output prints `WARNING Hold violations found`
+immediately followed by `VERBOSE No hold violations found` — different corner groups
+reported in sequence, not a contradiction. Grepping this log for "No hold violations
+found" yields a **false clean**. `summary.rpt` and `final/metrics.csv` are authoritative.
+
+**Finding 7 — the antenna 1 → 4 change is NOT caused by any antenna setting. All three
+candidates are byte-identical between the runs.**
+
+The four violating nets in v4, from `46-openroad-checkantennas-1/reports/antenna.rpt`:
+
+| net | violating pin | cell | layer | check | required |
+|---|---|---|---|---|---|
+| `u_conv.a_r[5]` | `_36346_/A_N` | `nand2b_1` | met1 | Side area | 400 |
+| `u_conv.rom_data[4]` | `_38717_/A` | `and3_1` | met2 | Side area | 400 |
+| `u_fc.mac_en` | `fanout602/A` | `clkbuf_4` | met1 | Side area | 400 |
+| `net428` | `_32334_/D` | `or4_1` | met1 | Side area | 400 |
+
+`canonical_v2`'s single violation: `net940`, pin `_33285_/B` (`or2_1`), **met1, Side area,
+required 400** — the *same class*. This is not a new failure mode, it is four instances of
+the one v2 already had.
+
+*Are they on macro pins?* **No.** All four violating pins are standard-cell inputs. One
+*net* is macro-driven — `u_conv.rom_data[4]` is `weight_data_w`, driven by
+`u_weight_rom.data_out` (`mnist_cnn_top.v:179-182`) — but the violation is reported at a
+std-cell gate pin downstream, not at the macro pin. Note separately that
+`60-odb-checkdesignantennaproperties` warns the top cell has 22 input pins without antenna
+gate information and 32 output pins without antenna diffusion information, so port-level
+antenna checking is incomplete in both runs.
+
+*The three named candidates, compared directly in `resolved.json`:*
+
+| key | canonical_v2 | v4_restore | same? |
+|---|---|---|---|
+| `DIODE_INSERTION_STRATEGY` | *absent* | *absent* | yes |
+| `GRT_ANTENNA_MARGIN` | 10 | 10 | yes |
+| `RUN_HEURISTIC_DIODE_INSERTION` | True | True | yes |
+| `RUN_ANTENNA_REPAIR` | False | False | yes |
+| `DIODE_ON_PORTS` | in | in | yes |
+| `GRT_ANTENNA_ITERS` | 3 | 3 | yes |
+| `GRT_ADJUSTMENT` / `GRT_OVERFLOW_ITERS` | 0.05 / 50 | 0.05 / 50 | yes |
+| `PL_TARGET_DENSITY_PCT` / `FP_CORE_UTIL` / `DRT_OPT_ITERS` | 62 / 30 / 64 | 62 / 30 / 64 | yes |
+
+**None of DIODE_INSERTION_STRATEGY, GRT_ANTENNA_MARGIN, or routing density is
+responsible** — every one is identical. Diode count actually went *down* slightly
+(20,009 → 19,881), which is inconsistent with a weakened insertion strategy and consistent
+with a different routing solution.
+
+By elimination, the cause is the remaining v4-vs-v2 deltas from Finding 5 — the **macro
+views / macro placement**, the SDC, and the `dabdae9` RTL — all of which change placement
+and therefore routing topology. Antenna side-area ratio is a pure routing-geometry
+outcome. *Confidence: high on the exclusions* (direct config comparison); *medium on the
+attribution*, which is elimination plus mechanism, not a controlled experiment. The
+controlled test would be v2's macro views with v4's config.
+
+**Finding 8 — latent, and the same class as D-009: antenna repair has never run.**
+
+`config.json:54` sets `"DIODE_INSERTION_STRATEGY": 4`. OpenLane 2 deprecates that variable
+and migrates it (`openlane/config/config.py:936-943`) by force-writing three others:
+
+```python
+mutable["GRT_REPAIR_ANTENNAS"] = False
+mutable["RUN_HEURISTIC_DIODE_INSERTION"] = False
+mutable["DIODE_ON_PORTS"] = "none"
+if dis in [3, 6]: mutable["GRT_REPAIR_ANTENNAS"] = True
+if dis in [4, 6]: mutable["RUN_HEURISTIC_DIODE_INSERTION"] = True
+                  mutable["DIODE_ON_PORTS"] = "in"
+```
+
+`GRT_REPAIR_ANTENNAS` is the deprecated alias for **`RUN_ANTENNA_REPAIR`, whose default is
+`True`** (`openlane/flows/classic.py:172-178`). Strategy 4 is not in `[3, 6]`, so the
+migration leaves it `False` — **silently disabling the `OpenROAD.RepairAntennas` step,
+overriding a default that would otherwise have enabled it.** Confirmed `False` in the
+resolved config of both runs, so this is true of `canonical_v2` and of the taped-out GDS.
+
+This does **not** explain 1 → 4, since it is identical in both runs. It is recorded because
+it is the third instance of the same defect class: a deprecated variable in `config.json`
+silently determining behaviour that nobody chose, invisible to a grep for the modern key.
+**Not fixed** — enabling antenna repair is a deliberate change with its own PPA
+consequences and belongs in its own run.
+
 *Confidence: high.* All figures read directly from each run's
 `*stapostpnr*/summary.rpt`, `max_ss_100C_1v60/{max,min}.rpt`, and `resolved.json`; the SDC
 comparison is `git show a6c2fbb:syn/constraints.sdc` against the working tree.
