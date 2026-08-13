@@ -1,3 +1,9 @@
+> **RETRACTED 2026-08-14.** This document cites RUN_2026-07-28_16-58-26,
+> which does not exist on disk, plus a target density and die area that
+> match no surviving run, and a commit SHA conflicting with
+> docs/CANONICAL_COMMIT. Superseded by docs/evidence/D-015_baseline_audit.md.
+> Do not cite this file.
+
 # Signoff Provenance
 
 All timing, area, and manufacturability numbers cited for this project come from:
