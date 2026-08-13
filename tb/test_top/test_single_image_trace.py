@@ -588,6 +588,16 @@ async def test_single_image_trace(dut):
         cocotb.log.info(f"First 20 mismatches (addr, pixel, row, col, filter, golden, rtl): {full_mismatches[:20]}")
         first = full_mismatches[0]
         cocotb.log.info(f"FIRST mismatch: addr={first[0]} pixel={first[1]} (row={first[2]},col={first[3]}) filter={first[4]} golden={first[5]} rtl={first[6]}")
+    # 0B: this sweep must be able to FAIL, not just log. The count guard matters
+    # as much as the mismatch guard -- if the monitor captured nothing, `checked`
+    # is 0 and `full_mismatches` is empty, so asserting on mismatches alone would
+    # pass vacuously.
+    assert checked == 26 * 26 * 8, (
+        f"CONV1 sweep checked {checked} addresses, expected {26*26*8}")
+    assert not full_mismatches, (
+        f"CONV1: {len(full_mismatches)}/{checked} addresses mismatch golden. "
+        f"First: {full_mismatches[0]}")
+
     # === FULL CONV2-vs-GOLDEN SWEEP: 121 output pixels x 16 filters (1936 addrs) ===
     cocotb.log.info("=== FULL CONV2-vs-GOLDEN SWEEP: all 121 output pixels x 16 filters (1936 addrs) ===")
 
@@ -668,7 +678,14 @@ async def test_single_image_trace(dut):
         first2 = conv2_mismatches[0]
         cocotb.log.info(f"CONV2 FIRST mismatch: addr={first2[0]} pixel={first2[1]} (row={first2[2]},col={first2[3]}) filter={first2[4]} golden={first2[5]} rtl={first2[6]}")
     else:
-        cocotb.log.info("ALL 5408 CONV1 ADDRESSES MATCH GOLDEN")
+        cocotb.log.info("ALL 1936 CONV2 ADDRESSES MATCH GOLDEN")
+
+    # 0B: assert, don't just log. See the CONV1 note on why the count is checked.
+    assert checked2 == 11 * 11 * 16, (
+        f"CONV2 sweep checked {checked2} addresses, expected {11*11*16}")
+    assert not conv2_mismatches, (
+        f"CONV2: {len(conv2_mismatches)}/{checked2} addresses mismatch golden. "
+        f"First: {conv2_mismatches[0]}")
 
     # ==========================================================
     # FC1 FULL SWEEP: 32 neurons x 400 inputs each
@@ -711,6 +728,12 @@ async def test_single_image_trace(dut):
     cocotb.log.info(f"POOL2->FC1 INPUT DIFF: {len(pool2_input_mismatches)}/400 addresses mismatch")
     if pool2_input_mismatches:
         cocotb.log.info(f"First 20 pool2 input mismatches (addr, golden, rtl): {pool2_input_mismatches[:20]}")
+
+    # 0B: assert. A missing address reads back as None from pool2_writes.get()
+    # and is already counted as a mismatch, so this guard has teeth on its own.
+    assert not pool2_input_mismatches, (
+        f"POOL2->FC1: {len(pool2_input_mismatches)}/400 addresses mismatch golden. "
+        f"First: {pool2_input_mismatches[0]}")
 
     biases_fc1  = [int(dut.u_bias_rom.mem[24 + n].value.signed_integer) for n in range(32)]
     weights_fc1 = [[int(dut.u_weight_rom.rom[1224 + n*400 + i].value.signed_integer) for i in range(400)] for n in range(32)]
@@ -824,6 +847,15 @@ async def test_single_image_trace(dut):
     if not fc1_mismatches and not fc1_missing:
         cocotb.log.info("ALL 32 FC1 NEURONS MATCH GOLDEN")
 
+    # 0B: assert on BOTH lists. fc1_missing holds neurons the RTL write monitor
+    # never captured; those are absent from fc1_mismatches by construction, so
+    # asserting on mismatches alone would let a silently-dropped neuron pass.
+    assert not fc1_missing, (
+        f"FC1: {len(fc1_missing)}/32 neurons never captured by the RTL write "
+        f"monitor: {fc1_missing}")
+    assert not fc1_mismatches, (
+        f"FC1: {len(fc1_mismatches)}/32 neurons mismatch golden: {fc1_mismatches}")
+
     # ==========================================================
     # FC2 FULL SWEEP: 10 neurons x 32 inputs, NO requant (raw -> argmax)
     # bias_addr = 56 + neuron_cnt (confirmed fsm_controller.v ST_FC2)
@@ -847,5 +879,17 @@ async def test_single_image_trace(dut):
         cocotb.log.info(f"FC2 mismatches (neuron, golden, rtl): {fc2_mismatches}")
     else:
         cocotb.log.info("ALL 10 FC2 NEURONS MATCH GOLDEN")
+
+    # 0B: assert -- and the length guard is load-bearing here, not decoration.
+    # The sweep above reads `fc2_raw[n] if n < len(fc2_raw) else None` and only
+    # records a mismatch when rtl_val is not None. So if the monitor captured
+    # fewer than 10 neurons, every uncaptured one is SILENTLY SKIPPED and
+    # fc2_mismatches stays empty. Asserting on mismatches alone would pass even
+    # if the RTL produced nothing at all.
+    assert len(fc2_raw) == 10, (
+        f"FC2: monitor captured {len(fc2_raw)}/10 raw accumulator values; "
+        f"neurons {list(range(len(fc2_raw), 10))} were never checked")
+    assert not fc2_mismatches, (
+        f"FC2: {len(fc2_mismatches)}/10 neurons mismatch golden: {fc2_mismatches}")
 
     mon.kill()
