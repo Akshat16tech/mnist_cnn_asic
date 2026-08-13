@@ -1114,3 +1114,68 @@ concrete experiment is the Hypothesis B falsifier above: re-run with `RSZ_CORNER
 the full nine-corner list and compare per-corner hold slack, setup slack and instance count
 against v5. It is one of the few places in this project where the interesting question, the
 baseline, and the controlled comparison all already exist.
+
+---
+
+#### D-013-B — v5 FAILED the flow: `OPENLANE EXIT=2`, gated by hold at `max_tt`
+
+`canonical_v5_iodelay` ran all 75 steps and then **quit non-zero**:
+
+```
+ERROR  One or more deferred errors were encountered:
+       Hold violations found in the following corners:
+       * max_tt_025C_1v80
+ERROR  OpenLane will now quit.
+```
+
+**This is the first time hold has actually gated in this project.** The mechanism is the
+error/warning split in `openlane/steps/checker.py:530-585`: violations at corners matching
+the configured wildcards go to `err_violating_corner` and `raise DeferredStepError`;
+everything else goes to `warn_violating_corner` and is only warned about. v5 ran under the
+sky130 default `TIMING_VIOLATION_CORNERS = ["*tt*"]`, so its 7 residuals split:
+
+| corner | hold vio | matches `*tt*` | outcome |
+|---|---|---|---|
+| `max_tt_025C_1v80` | 3 | **yes** | **`DeferredStepError` — flow fails** |
+| `max_ff_n40C_1v95` | 3 | no | warning only |
+| `nom_ff_n40C_1v95` | 1 | no | warning only |
+
+**The asymmetry is the finding.** `canonical_v4_restore` exited **0** with **55** hold
+violations, because every one was in an `ss` corner the filter ignored. `canonical_v5_iodelay`
+exits **2** with **7**, because 3 of them happen to land in a gating corner. The gate was
+never measuring how bad hold was — only *where* it was. The Group A widening to
+`["*tt*","*ss*","*ff*"]` (commit `31341c7`) removes this; v5 predates it and could not
+benefit.
+
+`Checker.MaxSlewViolations` warned at all eight corners and did **not** gate, confirming the
+`corner_override = [""]` (match-none) behaviour that Group A relied on when widening — the
+934 slew violations do not start failing runs.
+
+**Consequence: v5 has no physical signoff.** The flow quit before promoting artifacts, so
+there is **no `final/` directory** — no GDS, no `metrics.csv`, no DRC / LVS / XOR / antenna
+results for this run. The step-55 STA is unaffected and everything in D-013 and D-013-A
+stands; there is simply no physical result to cite for v5. Anyone wanting v5's GDS must
+re-run it, and after `31341c7` that re-run will gate on `ss` and `ff` too.
+
+**Measurement hazard — two ways the exit code lied, both mine.**
+
+1. *The task-completion notification reported "exit code 0" for a run that exited 2.* The
+   launch command is `python3 -m openlane … > log 2>&1; echo "OPENLANE EXIT=$?"`. The
+   harness reports the exit status of the **whole compound command**, and the trailing
+   `echo` always succeeds. **Never read a run's success from that notification.** The same
+   caveat applies to `canonical_v4_restore`'s "exit code 0" notification — that run really
+   did succeed, but the notification was not the evidence; its `final/metrics.csv` was.
+2. *The watcher armed to catch this could never have fired correctly.* It grepped the
+   **log** for `OPENLANE EXIT`, but that string is produced by the `echo` *after* the
+   redirect, so it only ever lands in the harness task-output file. The watcher would have
+   spun until its `pgrep` fallback fired the wrong branch (`V5_PROCESS_GONE`, "died or was
+   killed") on a run that had exited normally. Stopped and not re-armed.
+
+   *Correct form for next time:* have the launched command write its own status into the
+   log — `…; echo "OPENLANE EXIT=$?" >> "$LOG"` — or watch for OpenLane's own terminal
+   strings (`OpenLane will now quit` / the flow-complete banner) rather than a marker the
+   redirect cannot capture.
+
+This is the fifth broken checker this project has produced, and the second one I wrote
+(see D-008's tally). The rule it re-teaches is D-008's: *validate the instrument before
+believing the measurement* — including when the instrument is a three-line shell loop.
