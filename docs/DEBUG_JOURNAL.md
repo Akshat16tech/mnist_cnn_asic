@@ -1478,3 +1478,42 @@ was never constrained. The sharper statement: a documented intent with no SDC
 constraint is not an instruction to the tool, and the DEF shows the tool acting
 accordingly. `set_dont_touch` on all 12 instances added to `syn/constraints.sdc`;
 status stays OPEN until a re-run confirms the cells hold their RTL sizes.
+
+### D-019 — 2026-08-14 — OPEN — macro area density assumption is unsourced and ~6.8x optimistic
+
+`scripts/gen_macro_lef.py:3` asserts "Density target 0.4 bits/um2 (OpenRAM sky130
+reference range 0.3-0.5)". No citation exists in the repo. `grep -rni "openram"`
+over non-archive, non-runs paths returns 6 hits in 2 files: that docstring, and
+forward-looking roadmap text at `docs/plan/MNIST_ASIC_Roadmap_v3.md:634,639-641,663,892`.
+`docs/MACRO_UNCERTAINTY.md` carries no density figure and states at :45-49 that the
+gap was not closed.
+
+**Measured against the PDK's own OpenRAM-generated macros**
+(`.volare/.../sky130A/libs.ref/sky130_sram_macros/lef/`):
+
+| macro | bits | area um2 | b/um2 |
+|---|---|---|---|
+| sky130_sram_1kbyte_1rw1r_8x1024_8 | 8192 | 203,273 | 0.0403 |
+| sky130_sram_1kbyte_1rw1r_32x256_8 | 8192 | 190,713 | 0.0430 |
+| sram_1rw1r_32_256_8_sky130 | 8192 | 167,999 | 0.0488 |
+| sky130_sram_2kbyte_1rw1r_32x512_8 | 16384 | 284,538 | 0.0576 |
+
+Measured range 0.040-0.058 b/um2. The assumed 0.39 (feature_buffer: 131,072 b in
+580x580 um, `pnr/openlane/macro_views_v2/feature_buffer.lef:5`) is 6.8x denser than
+the densest real macro on hand; the claimed 0.3-0.5 range does not overlap the
+measured range at all. At 0.0576 b/um2, 131,072 bits needs 2,276,308 um2 — a 1509 um
+square against the 580 um reserved.
+
+**Caveats, both optimistic, neither sufficient.** All four PDK macros are 1rw1r
+dual-port; ours is single-port. Periphery amortizes at larger capacity (the 2 kbyte
+part is 1.4x denser than the 1 kbyte parts), but no 16 kbyte sky130 macro is available
+to bound where that trend stops. Neither closes 6.8x.
+
+**Also.** `pnr/openram_configs/weight_rom_config.py` was never executed (its
+`output_path` `pnr/openlane/weight_rom_macro` does not exist) and carries
+`num_words = 53760` against the actual weight_rom depth of 14344.
+
+**Status.** OPEN. All three macro areas derive from this constant, so die area,
+utilization, and every PPA figure downstream of the floorplan are affected. Closing
+it requires either a real OpenRAM run (installed at ~/OpenRAM, never invoked) or an
+explicit documented derating.
