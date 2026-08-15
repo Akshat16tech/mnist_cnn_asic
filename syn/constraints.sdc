@@ -101,3 +101,23 @@ set_max_fanout     16   [current_design]
 
 set_timing_derate -cell_delay -data -late  1.05
 set_timing_derate -cell_delay -data -early 0.95
+
+# ---------------------------------------------------------------------------
+# Manual buffer trees: protect sizing, not just existence.
+#
+# DESIGN_REPAIR_REMOVE_BUFFERS=false prevented DELETION but not RESIZING.
+# Evidence, canonical_v6_rszcorners DEF (53-odb-cellfrequencytables):
+#   10 of 12 hand-instantiated buffers were re-sized by the resizer.
+#   u_rstbuf_conv  buf_16 -> buf_8   (the one RESET_TREE.md sizes up for the
+#                                     heaviest fanout — now weaker than
+#                                     u_rstbuf_axi, which became clkbuf_16)
+#   u_cbsbuf_a     buf_16 -> buf_1   (16x drive reduction)
+#   u_rstbuf_{featbuf,imgbuf,pooltot} buf_4 -> buf_1
+#   clkbuf_* cells appeared on reset nets (axi, bload, maxpool)
+# The domain SPLIT survived; the SIZING did not. RESET_TREE.md predicted this
+# ("repair_design treats it like any other net") — the missing piece was that
+# a documented intent with no constraint is not an instruction to the tool.
+set_dont_touch [get_cells {u_rstbuf_axi u_rstbuf_fsm u_rstbuf_bload \
+                           u_rstbuf_imgbuf u_rstbuf_featbuf u_rstbuf_conv \
+                           u_rstbuf_pooltot u_rstbuf_maxpool u_rstbuf_fc \
+                           u_cbsbuf_a u_cbsbuf_b u_cbsbuf_c}]

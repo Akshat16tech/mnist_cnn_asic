@@ -15,6 +15,8 @@ area of this chip.** None has a Liberty timing model.
 | **Delay unmodelled** | No `.lib` → no access, setup, or hold arcs for the macros | Every timing number is fabric-only |
 | **IR analysis blind** | `56-openroad-irdropreport` models standard-cell current only | Worst VDD drop (101 µV) is a fabric result |
 
+| **Contents absent** | `06-yosys-synthesis`: 36 references to the three macros, zero module bodies. `$readmemh` is a simulation construct and does not survive synthesis; the macros are instantiated as empty blackboxes. | The trained weights are **not present in the GDS**. A fabricated die would read undefined data from `weight_rom`. |
+
 ## The point
 
 These are not four separate gaps. **They are one gap, seen four ways,
