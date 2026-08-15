@@ -1394,3 +1394,87 @@ difference each time was reading back the actual value rather than trusting the 
 **Phase 0 is closed. Phase 1 timing work remains open**, and is not blocked by any of the
 above: D-013-A/D-013-D leave 7 I/O hold residuals unfixed, with a post-RCX repair pass as
 the only structurally correct remaining lever.
+
+### D-016 — 2026-08-14 — CLOSED — model/RTL divergence was an unquantized golden file, not hardware
+
+**Symptom.** `run_batch_analysis.py` scored 490/500 against RTL's 497/500, with only
+2 of 3 misses shared and 8 model-only failures, 5 of which predicted class 8.
+
+**Two defects, both in the Python reference path.**
+
+1. *Wrong FC dimensions.* The script reshaped fc1 to (128,400) and fc2 to (10,128).
+   The weights are 12800 and 320 elements — 400x32 and 32x10. Those reshapes raise
+   ValueError, so `batch_results.json` (2026-07-07) predates the edit and was never
+   reproducible. Corrected to (32,400) and (10,32): 484/500 -> 490/500.
+   `full_golden_model.py` was never affected; it has always used 32.
+
+2. *Unquantized input.* `tb/golden_outputs_real500.txt` stores RAW MNIST bytes
+   (verified: 668 zeros in row 0, max 255), while `tb/golden_outputs.txt` stores
+   pre-quantized INT8 from `regenerate_golden_outputs()`. Same naming convention,
+   opposite content. The RTL TB applies quantize_pixel() (norm -> mean/std ->
+   /0.02221643 -> round -> clip) to raw bytes before AXI write; the model applied
+   nothing. Applying the identical transform: 490/500 -> **497/500, miss set
+   [(340,5,3),(449,3,5),(460,5,9)] — identical to RTL, image for image.**
+
+**Ruled out on evidence, not assumption.** The pool2->fc1 flatten order was tested
+directly: CHW vs HWC on all 8 divergent images. HWC never recovered the true label
+and was worse on every image. The model's CHW flatten is correct.
+
+**Status.** RTL bit-matches the integer golden model on all 500 images including
+all 3 misclassifications. The 3 errors are quantization loss. No RTL defect existed.
+
+### D-017 — 2026-08-14 — CLOSED — the 421/1936 CONV2 sweep failure was the undriven img_rd_bank
+
+`docs/evidence/mismatch_extract.txt` (2026-08-11, now annotated STALE) recorded
+`CONV2 FULL SWEEP RESULT: 421/1936 mismatches` while CONV1 was clean at 0/5408.
+Cause, per the fix comment at `conv_engine.v:110-117`: `img_rd_bank` was declared
+but never driven, so it held its reset value 0 permanently. CONV2 therefore read
+feature_buffer bank 0 — CONV1's stale pre-pool activations — instead of bank 1,
+POOL1's actual output, regardless of `bank_sel`. CONV1 was unaffected because it
+sources from image_buffer, not feature_buffer, which is exactly the observed
+clean/broken split. Fixed by `assign img_rd_bank = bank_sel;` (combinational, not
+registered at each of the three img_rd_en/img_rd_addr sites, which would recreate
+a sync-drift bug between the three copies). Post-fix: `logs/0B_assert_check.log`
+reports CONV2 0/1936, and Roadmap v3:133 cites the same.
+
+### D-018 — 2026-08-14 — OPEN — the manual buffer trees were re-sized by the resizer; DESIGN_REPAIR_REMOVE_BUFFERS is not sizing protection
+
+`RESET_TREE.md` and the STEP 7 comments in `mnist_cnn_top.v` document a
+deliberately hand-sized reset tree (buf_16 for conv, buf_4 elsewhere) and a
+3-way buf_16 split of conv_bank_sel, with `DESIGN_REPAIR_REMOVE_BUFFERS: false`
+in config.json cited as the protection. That flag prevents DELETION only.
+
+**Evidence** — `canonical_v6_rszcorners/53-odb-cellfrequencytables/mnist_cnn_top.def`,
+10 of 12 instances re-sized:
+
+| instance | RTL | DEF |
+|---|---|---|
+| u_rstbuf_axi | buf_4 | clkbuf_16 |
+| u_rstbuf_bload | buf_4 | clkbuf_2 |
+| u_rstbuf_conv | buf_16 | buf_8 |
+| u_rstbuf_fc | buf_4 | buf_4 (unchanged) |
+| u_rstbuf_featbuf | buf_4 | buf_1 |
+| u_rstbuf_fsm | buf_4 | buf_4 (unchanged) |
+| u_rstbuf_imgbuf | buf_4 | buf_1 |
+| u_rstbuf_maxpool | buf_4 | clkbuf_1 |
+| u_rstbuf_pooltot | buf_4 | buf_1 |
+| u_cbsbuf_a | buf_16 | buf_1 |
+| u_cbsbuf_b | buf_16 | clkbuf_16 |
+| u_cbsbuf_c | buf_16 | buf_12 |
+
+The intended conv > others drive ratio is INVERTED in silicon: u_rstbuf_conv is
+buf_8 while u_rstbuf_axi is clkbuf_16. CTS-class cells (clkbuf_*) appear on three
+reset nets. The domain split (9 separate nets) survived; the sizing did not.
+
+**Two further defects visible in the same data.** (1) Placement spans ~900x700 um
+(u_rstbuf_featbuf at 36.8,65.3 to u_rstbuf_bload at 946.2,598.4), so the
+`rst_synced` net feeding all nine buffer INPUTS is itself long and unsplit — only
+the output fanout was partitioned. (2) The three conv_bank_sel buffers sit in a
+~90 um cluster (713-770 um in x) rather than near their three separate consumers,
+which is close to one driver with triple fanout.
+
+**Root cause.** `RESET_TREE.md`'s Honest limitation section already said the skew
+was never constrained. The sharper statement: a documented intent with no SDC
+constraint is not an instruction to the tool, and the DEF shows the tool acting
+accordingly. `set_dont_touch` on all 12 instances added to `syn/constraints.sdc`;
+status stays OPEN until a re-run confirms the cells hold their RTL sizes.
