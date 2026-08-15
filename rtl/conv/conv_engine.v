@@ -186,8 +186,9 @@ always @(posedge clk) begin
             // plus 9 activation taps for the CURRENT channel's plane.
             //
             // BUG-FIX #1 (coordinated w/ weight_rom.v sync change): capture
-            // logic now reads rom_data_d1 (2-cycle-delayed) indexed by
-            // (pre_cnt - 2), instead of rom_data indexed by (pre_cnt - 1).
+            // logic now reads rom_data indexed by (pre_cnt - 2), instead of
+            // (pre_cnt - 1) — weight_rom became synchronous, adding a cycle
+            // on top of the already-registered rom_addr.
             // PRELOAD now runs pre_cnt 0..37 (38 cycles) instead of 0..36,
             // to give the extra pipeline stage time to drain.
             //
@@ -216,9 +217,20 @@ always @(posedge clk) begin
                     rom_addr <= base_3 + chan_wrom_off + (pre_cnt - 27);
 /* verilator lint_on WIDTHEXPAND */
 
-                // ---- Data capture: 2-cycle-delayed via rom_data_d1,
-                //      indexed by (pre_cnt - 2) to match the address
-                //      issued 2 cycles ago ----
+                // ---- Data capture: rom_data, indexed by (pre_cnt - 2).
+                //      rom_addr is a REGISTERED output and weight_rom is
+                //      synchronous, so the path from the pre_cnt value that
+                //      computed an address to that word appearing on rom_data
+                //      is exactly 2 cycles. Capturing rom_data at pre_cnt=k
+                //      therefore stores the word addressed at pre_cnt=k-2 —
+                //      which is what wbank_*_idx = pre_cnt-N encodes.
+                //      NOTE: there is no rom_data_d1 in this module. An
+                //      earlier comment claimed one; that stage exists only in
+                //      fc_layer.v, where it aligns the 2-cycle weight_rom
+                //      against the 1-cycle feature_buffer. Here weights and
+                //      activations have independent counters (pre_cnt/act_cnt)
+                //      each carrying their own -2 offset, so no extra stage is
+                //      needed. Adding rom_data_d1 here would capture tap-1. ----
 if (pre_cnt >= 6'd2 && pre_cnt <= 6'd10)
                     wbank_0[wbank_0_idx] <= rom_data;
                 else if (pre_cnt >= 6'd11 && pre_cnt <= 6'd19)
@@ -332,7 +344,7 @@ if (pre_cnt >= 6'd2 && pre_cnt <= 6'd10)
             DRAIN: begin
                 mac_en <= 1;
                 drain_cnt <= drain_cnt + 1;
-                if (drain_cnt == 4'd8) begin
+                if (drain_cnt == 4'd3) begin  // was 4'd8: mac_unit is s1->s2->s3->accumulator = 4 stages
                     mac_en <= 0;
                     state <= CH_ADV;
                 end
