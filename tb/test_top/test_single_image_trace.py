@@ -319,6 +319,46 @@ async def test_single_image_trace(dut):
             except Exception:
                 pass
 
+    # === POOL1 LIVE SNAPSHOT ===
+    # A post-simulation backdoor read of bank1 cannot see POOL1 output: by then
+    # ST_POOL2 has overwritten bank1[0..399] with its own 5*5*16=400 values
+    # (fsm_controller.v ST_POOL2/SUB_START sets act_wr_bank<=1). That produced a
+    # spurious 308/1352 "mismatch" -- 400 overwritten addresses minus 92 that
+    # coincidentally agreed -- while POOL1 hardware was in fact correct.
+    #
+    # This coroutine copies all 1352 values at the ST_POOL1 -> ST_CONV2 handoff,
+    # after the last POOL1 write has committed and before ST_POOL2 runs. It is a
+    # separate task rather than a branch inside monitor() on purpose: monitor()
+    # wraps its whole body in `except Exception: pass`, so a failing hierarchy
+    # access there would be silent. Here a failure leaves pool1_live short and
+    # the length assert below fails loudly.
+    pool1_live = {}
+
+    async def pool1_snapshot():
+        prev = None
+        while True:
+            await RisingEdge(dut.clk)
+            try:
+                st = int(dut.u_fsm.state.value)
+            except Exception:
+                prev = None
+                continue
+            if prev == ST_POOL1 and st == ST_CONV2:
+                for _ch in range(8):
+                    for _pr in range(13):
+                        for _pc in range(13):
+                            _a = _ch*169 + _pr*13 + _pc
+                            pool1_live[(_ch, _pr, _pc)] = int(
+                                dut.u_feat_buf.g_sram[6 + (_a >> 10)]
+                                   .u_sram.mem[_a & 0x3FF].value.signed_integer)
+                cocotb.log.info(
+                    f"POOL1 LIVE SNAPSHOT: {len(pool1_live)}/1352 values captured "
+                    f"at ST_POOL1->ST_CONV2")
+                return
+            prev = st
+
+    snap = cocotb.start_soon(pool1_snapshot())
+
     mon = cocotb.start_soon(monitor())
 
     for i, px_norm in enumerate(img_norm):
@@ -618,19 +658,26 @@ async def test_single_image_trace(dut):
                 ]
                 golden_pool1[(ch, prow, pcol)] = max(block)
 
-    # === DEFINITIVE: hardware POOL1 vs golden POOL1 ===
+    # === DEFINITIVE: hardware POOL1 vs golden POOL1 (from the live snapshot) ===
+    assert len(pool1_live) == 1352, (
+        f"POOL1 live snapshot holds {len(pool1_live)}/1352 values -- the "
+        f"ST_POOL1->ST_CONV2 transition was never observed, or the bank1 "
+        f"hierarchy read failed partway. Comparison below would be vacuous.")
     pool1_mismatches = []
     for ch in range(8):
         for prow in range(13):
             for pcol in range(13):
                 a = ch*169 + prow*13 + pcol
-                hw = int(dut.u_feat_buf.bank1[a].value.signed_integer)
+                hw = pool1_live[(ch, prow, pcol)]
                 gd = golden_pool1[(ch, prow, pcol)]
                 if hw != gd:
                     pool1_mismatches.append((a, ch, prow, pcol, gd, hw))
-    cocotb.log.info(f"POOL1 HW-vs-GOLDEN: {len(pool1_mismatches)}/1352 mismatches")
+    cocotb.log.info(f"POOL1 HW-vs-GOLDEN (live): {len(pool1_mismatches)}/1352 mismatches")
     if pool1_mismatches:
         cocotb.log.info(f"POOL1 first 20: {pool1_mismatches[:20]}")
+    assert not pool1_mismatches, (
+        f"POOL1: {len(pool1_mismatches)}/1352 addresses mismatch golden. "
+        f"First: {pool1_mismatches[0]}")
 
     # CONV2 weights/bias, per fsm_controller.v: filter f base = 72 + f*72
     # (72 = 8 conv1 filters * 9 taps), 72 entries per filter (8 channels * 9

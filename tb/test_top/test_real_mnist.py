@@ -164,7 +164,7 @@ async def test_check_buffer_contents(dut):
 
     readback = []
     for addr in range(5):
-        val = int(dut.u_img_buf.mem[addr].value)
+        val = int(dut.u_img_buf.u_sram.mem[addr].value)
         readback.append(val)
 
     cocotb.log.info(f"Wrote: {test_pixels[:5]}")

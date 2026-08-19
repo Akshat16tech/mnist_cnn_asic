@@ -1,41 +1,63 @@
+`timescale 1ns/1ps
 // ============================================================
-// image_buffer.v — 784-byte image input buffer
-// mnist-cnn-asic | Holds one full 28x28 INT8 MNIST image
+// OpenRAM 1kbyte 1rw1r wrapper. Replaces the behavioral flop array.
+// Port 0 (rw) = AXI write side. Port 1 (r) = conv read side.
+// Latency unchanged: 1 cycle, data valid at the posedge following the
+// address. Verified against the old enable-gated register.
 //
-// Written via AXI4-Lite write transactions before inference.
-// Read by conv_engine during Conv1 computation.
-// Address 0..783 maps to pixel [row*28 + col].
-//
-// FIX 1: integer i removed — was declared but never used.
-//         Iverilog warns on unused variables, clean it out.
-// FIX 2: wr and rd in single always block — avoids multiple
-//         driver risk on rd_data in some synthesis tools.
-// FIX 3: rst clears rd_data only — mem is not cleared on rst
-//         (clearing 784 registers on reset wastes area and is
-//         unnecessary — AXI writes fill mem before inference).
+// DELIBERATE DIFFERENCES from the flop model:
+//  1. rst is accepted and ignored. SRAM has no reset. Words 784..1023
+//     are never written and never read, so their X state is unreachable.
+//  2. dout1 goes X on any posedge where csb1 was high; the flop model
+//     held the last value. See SRAM_XMASK below.
 // ============================================================
 module image_buffer (
-    input  wire        clk,
-    input  wire        rst,
-    input  wire        wr_en,
-    input  wire        rd_en,
-    input  wire [9:0]  wr_addr,
-    input  wire [9:0]  rd_addr,
+`ifdef USE_POWER_PINS
+    inout  wire              VDD,
+    inout  wire              VSS,
+`endif
+    input  wire              clk,
+    input  wire              rst,
+    input  wire              wr_en,
+    input  wire [9:0]        wr_addr,
     input  wire signed [7:0] wr_data,
-    output reg  signed [7:0] rd_data
+    input  wire              rd_en,
+    input  wire [9:0]        rd_addr,
+    output wire signed [7:0] rd_data
 );
+    /* verilator lint_off UNUSEDSIGNAL */
+    wire rst_unused = rst;
+    /* verilator lint_on UNUSEDSIGNAL */
 
-reg signed [7:0] mem [0:783];
+    wire [7:0] raw_data;
 
-always @(posedge clk) begin
-    if (rst) begin
-        rd_data <= 8'sd0;
-    end else begin
-        if (wr_en)
-            mem[wr_addr] <= wr_data;
-        if (rd_en)
-            rd_data <= mem[rd_addr];
-    end
-end
+    sky130_sram_1kbyte_1rw1r_8x1024_8 u_sram (
+`ifdef USE_POWER_PINS
+        .vccd1  (VDD),
+        .vssd1  (VSS),
+`endif
+        .clk0   (clk),
+        .csb0   (~wr_en),
+        .web0   (~wr_en),
+        .wmask0 (1'b1),
+        .addr0  (wr_addr),
+        .din0   (wr_data),
+        /* verilator lint_off PINCONNECTEMPTY */
+        .dout0  (),   // port 0 is write-only; dout0 intentionally unused
+        /* verilator lint_on PINCONNECTEMPTY */
+        .clk1   (clk),
+        .csb1   (~rd_en),
+        .addr1  (rd_addr),
+        .dout1  (raw_data)
+    );
 
+`ifdef SRAM_XMASK
+    // SIMULATION DIAGNOSTIC ONLY. Not synthesizable. Never put SRAM_XMASK
+    // in VERILOG_DEFINES for a flow run.
+    reg [7:0] xmask_hold;
+    always @(*) if ((^raw_data) !== 1'bx) xmask_hold = raw_data;
+    assign rd_data = ((^raw_data) === 1'bx) ? xmask_hold : raw_data;
+`else
+    assign rd_data = raw_data;
+`endif
 endmodule

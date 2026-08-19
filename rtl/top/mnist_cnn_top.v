@@ -230,6 +230,10 @@ wire [12:0] conv_img_rd_addr_w;
 wire        conv_img_rd_bank_w;
 
 image_buffer u_img_buf (
+`ifdef USE_POWER_PINS
+    .VDD(VDD),
+    .VSS(VSS),
+`endif
     .clk(clk),.rst(rst_imgbuf),
     .wr_en(img_wr_en_w),
     .wr_addr(img_wr_addr_w),
@@ -288,6 +292,10 @@ wire [12:0] fc_act_rd_addr_w;
 // act_rd_bank as a static per-call value, confirmed in fc_layer.v's own
 // comments — it does not own bank selection, only addr/en).
 feature_buffer u_feat_buf (
+`ifdef USE_POWER_PINS
+    .VDD(VDD),
+    .VSS(VSS),
+`endif
     .clk(clk),.rst(rst_featbuf),
     .wr_en(fb_wr_en),.wr_bank_sel(fb_wr_bank),
     .wr_addr(fb_wr_addr),.wr_data(fb_wr_data),

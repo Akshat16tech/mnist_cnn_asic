@@ -117,7 +117,30 @@ set_timing_derate -cell_delay -data -early 0.95
 # The domain SPLIT survived; the SIZING did not. RESET_TREE.md predicted this
 # ("repair_design treats it like any other net") — the missing piece was that
 # a documented intent with no constraint is not an instruction to the tool.
-set_dont_touch [get_cells {u_rstbuf_axi u_rstbuf_fsm u_rstbuf_bload \
-                           u_rstbuf_imgbuf u_rstbuf_featbuf u_rstbuf_conv \
-                           u_rstbuf_pooltot u_rstbuf_maxpool u_rstbuf_fc \
-                           u_cbsbuf_a u_cbsbuf_b u_cbsbuf_c}]
+# GUARD (added after sram_v2 step 12 failure): set_dont_touch is an OpenROAD
+# resizer command. OpenROAD.STAPrePNR shells out to standalone OpenSTA
+# ('sta -no_splash -exit'), which does not define it, and the step aborted with
+#   Error: constraints.sdc, 123 invalid command name "set_dont_touch"
+# Testing for the command keeps this constraint live in every OpenROAD step --
+# which is where it matters, because that is where repair_design and the resizer
+# run -- and silently skips it in pure-STA steps that resize nothing.
+#
+# NOTE: u_rstbuf_imgbuf and u_rstbuf_featbuf now warn "not found". They were
+# optimized away once image_buffer/feature_buffer became SRAM wrappers that
+# accept rst and ignore it, leaving rst_imgbuf and rst_featbuf with no load.
+# The remaining 10 instances still exist. Left in the list deliberately: the
+# warning is the record that the reset tree lost two branches.
+# DISABLED (sram_v4 step 27): marking these cells dont_touch from the SDC made
+# the mark live during OpenROAD.GlobalPlacement, which runs -timing_driven and
+# invokes the resizer to reweight nets (GPL-0100). That resizer raised
+#   [ODB-0370] Attempt to disconnect iterm of dont_touch instance u_cbsbuf_b
+# and aborted gpl.tcl. set_dont_touch is a tool directive, not a timing
+# constraint, and an SDC sourced by every step is the wrong place for it.
+# Moved to RSZ_DONT_TOUCH_LIST in pnr/openlane/config.json, which OpenLane
+# applies to resizer steps only. u_rstbuf_imgbuf and u_rstbuf_featbuf are not
+# in that list: they no longer exist, having been optimised away when the SRAM
+# wrappers stopped using rst.
+#
+# if {[llength [info commands set_dont_touch]]} {
+#     set_dont_touch [get_cells {...}]
+# }

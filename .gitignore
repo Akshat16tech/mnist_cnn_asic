@@ -84,3 +84,22 @@ archive/superseded_runs/*/final/odb/
 # added: root-level ad-hoc sim logs
 logs/*.log
 sim_top/*.log
+*.mag
+
+# --- session artifacts (2026-08-19 SRAM swap) ---
+*.tgz
+*.bak
+*.prev
+*.predt
+*.predt2
+*.prepdn
+*.prepatch
+*.presdc
+*.prelint
+*.sram
+*.flops
+design_dump.txt
+tb/**/coverage.dat
+tb/**/sim_build/
+tb/**/results.xml
+tb/**/__pycache__/

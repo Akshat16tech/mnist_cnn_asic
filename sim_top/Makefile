@@ -18,3 +18,4 @@ MODULE   = test_top
 SIM      = verilator
 EXTRA_ARGS = --timescale 1ns/1ps --coverage-toggle -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -DWEIGHT_HEX_PATH=\"$(PWD)/../weights/hex/weights_all.hex\" -DCOCOTB_SIM
 include $(shell cocotb-config --makefiles)/Makefile.sim
+COMPILE_ARGS += -DDBG_BIAS
