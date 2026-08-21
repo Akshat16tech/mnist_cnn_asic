@@ -81,7 +81,6 @@ reg signed [7:0] act_bank [0:8];
 reg signed [7:0] w0, w1, w2, w3;
 
 wire signed [31:0] acc_0, acc_1, acc_2, acc_3;
-wire v0, v1, v2, v3;
 
 reg [15:0] base_0, base_1, base_2, base_3;
 
@@ -120,10 +119,12 @@ assign img_rd_bank = bank_sel;
 // channel-major layout: filter_base + chan*9 + local_tap.
 wire [15:0] chan_wrom_off = {12'd0, chan_cnt} * 16'd9;
 
+/* verilator lint_off UNUSEDSIGNAL */
 wire [5:0] wbank_0_idx_full = pre_cnt - 6'd2;
 wire [5:0] wbank_1_idx_full = pre_cnt - 6'd11;
 wire [5:0] wbank_2_idx_full = pre_cnt - 6'd20;
 wire [5:0] wbank_3_idx_full = pre_cnt - 6'd29;
+/* verilator lint_on UNUSEDSIGNAL */
 wire [3:0] wbank_0_idx = wbank_0_idx_full[3:0];
 wire [3:0] wbank_1_idx = wbank_1_idx_full[3:0];
 wire [3:0] wbank_2_idx = wbank_2_idx_full[3:0];
@@ -137,7 +138,7 @@ mac_array u_mac_array (
     .act_0(a_r), .act_1(a_r), .act_2(a_r), .act_3(a_r),
     .bias_0(bias_0), .bias_1(bias_1), .bias_2(bias_2), .bias_3(bias_3),
     .acc_0(acc_0), .acc_1(acc_1), .acc_2(acc_2), .acc_3(acc_3),
-    .valid_0(v0), .valid_1(v1), .valid_2(v2), .valid_3(v3)
+    .valid_0(), .valid_1(), .valid_2(), .valid_3()
 );
 
 integer i;

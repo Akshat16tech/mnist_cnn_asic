@@ -180,7 +180,9 @@ function [7:0] requant_relu_clip;
     reg signed [63:0] x_ext;
     reg signed [63:0] mult_ext;
     reg signed [63:0] product;
+    /* verilator lint_off UNUSEDSIGNAL */
     reg signed [63:0] scaled_full;
+    /* verilator lint_on UNUSEDSIGNAL */
     reg signed [31:0] scaled;
     begin
         x_ext    = {{32{x[31]}}, x};
@@ -208,6 +210,7 @@ wire [5:0]  pool_Wp = pool_is_p1 ? 6'd26  : 6'd11;
 wire [5:0]  pool_N  = pool_is_p1 ? 6'd13  : 6'd5;
 wire [15:0] pool_col_stride2 = {11'd0, pool_C} << 1;
 wire [15:0] pool_row_stride2 = ({11'd0, pool_C} * {10'd0, pool_Wp}) << 1;
+/* verilator lint_off UNUSEDSIGNAL */
 wire [15:0] pool_base = {11'd0, pool_ch}
                        + pool_col_stride2 * {10'd0, pool_col_out}
                        + pool_row_stride2 * {10'd0, pool_row_out};
@@ -216,11 +219,11 @@ wire [15:0] pool_quad_off = (pool_quad == 2'd0) ? 16'd0 :
                             (pool_quad == 2'd1) ? {11'd0, pool_C} :
                             (pool_quad == 2'd2) ? pool_row1_stride :
                                                    pool_row1_stride + {11'd0, pool_C};
+/* verilator lint_on UNUSEDSIGNAL */
 wire [12:0] pool_read_addr = pool_base[12:0] + pool_quad_off[12:0];
 wire pool_last_ch   = (pool_ch == pool_C - 5'd1);
 wire pool_last_row  = (pool_row_out == pool_N - 6'd1);
 wire pool_last_col  = (pool_col_out == pool_N - 6'd1);
-wire pool_all_done  = pool_last_ch && pool_last_row && pool_last_col && (pool_quad == 2'd3);
 
 always @(posedge clk) begin
     if (rst) begin
