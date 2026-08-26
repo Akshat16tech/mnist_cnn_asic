@@ -79,3 +79,19 @@ arrangement under test, not an alternative to it.
 The 700 um pitch / 245 um channel arrangement applied 2026-08-26 is therefore
 untested, and `GRT_MACRO_EXTENSION` stays at 0 for the probe so channel width is
 the only variable.
+
+## Previously attempted, from D-021 (commit 38e2113, 2026-08-21)
+
+`GRT_MACRO_EXTENSION` was raised 0 -> 2 and reverted; the current config carries
+0. The two config snapshots committed with that work
+(`config.json.pregrt`, `config.json.pregrt2`) differ in that key alone --
+`GRT_ADJUSTMENT` is 0.05 in both and in the current config, so despite the
+commit subject it was never swept there.
+
+`macro_placement_v2.cfg.grid30`, also committed with D-021, is byte-identical to
+the failing pitch (485.30 X / 476.46 Y, 30 um channels). It is a snapshot of the
+arrangement under test, not an alternative to it.
+
+The 700 um pitch / 245 um channel arrangement applied 2026-08-26 is therefore
+untested, and `GRT_MACRO_EXTENSION` stays at 0 for the probe so channel width is
+the only variable.
