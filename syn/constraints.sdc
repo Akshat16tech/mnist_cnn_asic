@@ -100,6 +100,59 @@ set_output_delay -min 0.0 -clock clk [all_outputs]
 # Port-based so it survives hierarchy flattening.
 set_false_path -from [get_ports rst]
 
+# sdc_assert.tcl MUST be sourced before the first assert_nonempty call.
+# It was below it (line 166 vs 143) after the reset-tree block was inserted,
+# which would have aborted every OpenROAD step with
+#   invalid command name "assert_nonempty"
+# -- the same failure class as the set_dont_touch line that halted
+# cts16_ablation at step 12 of 75.
+source /home/ak_4682/mnist_cnn_asic/scripts/sdc_assert.tcl
+
+# ---------------------------------------------------------------------------
+# RESET TREE TIMING (defect 10). RESET_TREE.md documents a nine-domain manual
+# buffer split whose skew "was never constrained or measured." This is why it
+# could not be: set_false_path -from [get_ports rst] above removes recovery and
+# removal arcs on all 2,511 flops, so STA never examined the tree at all. The
+# false path remains correct for the ASYNCHRONOUS ASSERT -- rst is genuinely
+# async and is synchronised by u_rst_sync before use -- but it also silently
+# untimed the synchronous DEASSERT path through the buffers.
+#
+# Bounded here instead. Endpoints chosen for stability under
+# SYNTH_HIERARCHY_MODE=flatten + SYNTH_AUTONAME=false:
+#   - rst_synced is a NET and survives flattening (netlist line 20608, driven
+#     by the .Q of the second synchroniser flop)
+#   - u_rstbuf_* are EXPLICITLY INSTANTIATED cells and keep their RTL names
+#     verbatim -- verified in
+#     pnr/openlane/runs/canonical_v4_restore/06-yosys-synthesis/mnist_cnn_top.nl.v
+# Do NOT anchor on the synchroniser flop instance: yosys named it _40325_, an
+# auto-generated identifier that is not stable across synthesis runs. That is
+# the same failure mode that killed three of four exceptions in the v1 SDC --
+# see docs/artifacts/03_constraint_audit.md.
+#
+# 2.0 ns on a 30 ns period is a skew BOUND, not a delay target: wide enough that
+# no realistic buffer delay violates it, narrow enough that a pathological
+# placement does. The number is a starting bound, not a derived requirement.
+# The first run's reported slack is the measurement RESET_TREE.md says was
+# never taken.
+#
+# u_rstbuf_featbuf was deleted 2026-08-26: feature_buffer.v contains only
+# `wire rst_unused = rst;` so that branch had no load. Eight domains remain.
+set_max_delay 2.0 -from [get_nets rst_synced] -to [get_pins {
+    u_rstbuf_axi/A
+    u_rstbuf_fsm/A
+    u_rstbuf_bload/A
+    u_rstbuf_imgbuf/A
+    u_rstbuf_conv/A
+    u_rstbuf_pooltot/A
+    u_rstbuf_maxpool/A
+    u_rstbuf_fc/A
+}]
+
+assert_nonempty [get_pins {
+    u_rstbuf_axi/A u_rstbuf_fsm/A u_rstbuf_bload/A u_rstbuf_imgbuf/A
+    u_rstbuf_conv/A u_rstbuf_pooltot/A u_rstbuf_maxpool/A u_rstbuf_fc/A
+}] "reset tree buffer inputs"
+
 # ---------------------------------------------------------------------------
 # SDC EFFICACY GATE (artifact 03_constraint_audit.md).
 #
@@ -118,7 +171,6 @@ set_false_path -from [get_ports rst]
 # step or is swallowed into a warning. The first run settles it. If it warns
 # rather than fails, this gate is itself a gate that does not gate -- the exact
 # failure class it was written to prevent -- and that is worth recording.
-source /home/ak_4682/mnist_cnn_asic/scripts/sdc_assert.tcl
 assert_nonempty [get_ports rst] "false_path rst port"
 assert_nonempty [all_inputs]    "all_inputs (driving cell)"
 assert_nonempty [all_outputs]   "all_outputs (output delay + load)"
