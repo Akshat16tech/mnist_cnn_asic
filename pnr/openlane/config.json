@@ -23,6 +23,7 @@
     "CLOCK_PORT": "clk",
     "CLOCK_NET": "clk",
     "CLOCK_PERIOD": 30.0,
+    "CLOCK_UNCERTAINTY_CONSTRAINT": 0.5,
     "SYNTH_STRATEGY": "DELAY 3",
     "MAX_FANOUT_CONSTRAINT": 16,
     "OUTPUT_CAP_LOAD": 17.65,
@@ -137,5 +138,17 @@
         "sky130_fd_sc_hd__conb_1"
     ],
     "STA_MACRO_PRIORITIZE_NL": true,
-    "RSZ_DONT_TOUCH_LIST": null
+    "RSZ_DONT_TOUCH_LIST": [
+        "u_rstbuf_axi",
+        "u_rstbuf_fsm",
+        "u_rstbuf_bload",
+        "u_rstbuf_imgbuf",
+        "u_rstbuf_conv",
+        "u_rstbuf_pooltot",
+        "u_rstbuf_maxpool",
+        "u_rstbuf_fc",
+        "u_cbsbuf_a",
+        "u_cbsbuf_b",
+        "u_cbsbuf_c"
+    ]
 }

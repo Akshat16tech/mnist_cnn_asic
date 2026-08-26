@@ -53,6 +53,13 @@
 #   close on canonical_v2's macro views and demonstrated NOT to close on
 #   baseline_v3b's. Do not quote a closure claim without naming the run.
 #
+#   SUPERSEDED 2026-08-26: both runs cited above belong to the RETIRED canonical
+#   line (docs/RETIRED_CANONICAL.md). Their macros are hand-generated abstracts
+#   understating real sky130 SRAM area by 7.25x. The 30 ns period is carried
+#   forward into the sram line unchanged, but NO closure claim from either run
+#   transfers. The sram line signs off at three tt corners only, because
+#   sky130_sram_macros ships one Liberty (TT_1p8V_25C).
+#
 # NOTE: mnist_cnn_top.v hand-instantiates sky130 buf_4/buf_16 for the reset tree
 # and conv_bank_sel, and DESIGN_REPAIR_REMOVE_BUFFERS is false in config.json to
 # protect them. Those INSTANCES are deliberate; the SDC exceptions removed above
@@ -93,6 +100,29 @@ set_output_delay -min 0.0 -clock clk [all_outputs]
 # Port-based so it survives hierarchy flattening.
 set_false_path -from [get_ports rst]
 
+# ---------------------------------------------------------------------------
+# SDC EFFICACY GATE (artifact 03_constraint_audit.md).
+#
+# scripts/sdc_assert.tcl defines assert_nonempty, which raises a Tcl error if a
+# collection resolves to zero objects. Three of four exceptions in the v1 SDC
+# bound to nothing for an entire run and warned at every OpenROAD invocation
+# across all 75 steps; nothing failed and nothing noticed. This is what stops
+# that recurring.
+#
+# Unlike set_dont_touch (see the block at the foot of this file), assert_nonempty
+# uses only llength and error -- both core Tcl -- so it is safe in standalone
+# OpenSTA (OpenROAD.STAPrePNR shells out to 'sta -no_splash -exit') as well as
+# in every OpenROAD step. No [info commands] guard is needed.
+#
+# UNVERIFIED: whether a Tcl error raised inside a sourced SDC aborts the OpenLane
+# step or is swallowed into a warning. The first run settles it. If it warns
+# rather than fails, this gate is itself a gate that does not gate -- the exact
+# failure class it was written to prevent -- and that is worth recording.
+source /home/ak_4682/mnist_cnn_asic/scripts/sdc_assert.tcl
+assert_nonempty [get_ports rst] "false_path rst port"
+assert_nonempty [all_inputs]    "all_inputs (driving cell)"
+assert_nonempty [all_outputs]   "all_outputs (output delay + load)"
+
 set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin Y [all_inputs]
 set_load 0.05 [all_outputs]
 
@@ -117,29 +147,33 @@ set_timing_derate -cell_delay -data -early 0.95
 # The domain SPLIT survived; the SIZING did not. RESET_TREE.md predicted this
 # ("repair_design treats it like any other net") — the missing piece was that
 # a documented intent with no constraint is not an instruction to the tool.
-# GUARD (added after sram_v2 step 12 failure): set_dont_touch is an OpenROAD
-# resizer command. OpenROAD.STAPrePNR shells out to standalone OpenSTA
-# ('sta -no_splash -exit'), which does not define it, and the step aborted with
-#   Error: constraints.sdc, 123 invalid command name "set_dont_touch"
-# Testing for the command keeps this constraint live in every OpenROAD step --
-# which is where it matters, because that is where repair_design and the resizer
-# run -- and silently skips it in pure-STA steps that resize nothing.
 #
-# NOTE: u_rstbuf_imgbuf and u_rstbuf_featbuf now warn "not found". They were
-# optimized away once image_buffer/feature_buffer became SRAM wrappers that
-# accept rst and ignore it, leaving rst_imgbuf and rst_featbuf with no load.
-# The remaining 10 instances still exist. Left in the list deliberately: the
-# warning is the record that the reset tree lost two branches.
-# DISABLED (sram_v4 step 27): marking these cells dont_touch from the SDC made
-# the mark live during OpenROAD.GlobalPlacement, which runs -timing_driven and
-# invokes the resizer to reweight nets (GPL-0100). That resizer raised
+# GUARD HISTORY (why this block is commented out, not live):
+# set_dont_touch is an OpenROAD resizer command. OpenROAD.STAPrePNR shells out
+# to standalone OpenSTA ('sta -no_splash -exit'), which does not define it, and
+# the step aborted with
+#   Error: constraints.sdc, 123 invalid command name "set_dont_touch"
+# An [info commands] test was then added to skip it in pure-STA steps. That was
+# still wrong: with the mark live during OpenROAD.GlobalPlacement, which runs
+# -timing_driven and invokes the resizer to reweight nets (GPL-0100), the
+# resizer raised
 #   [ODB-0370] Attempt to disconnect iterm of dont_touch instance u_cbsbuf_b
-# and aborted gpl.tcl. set_dont_touch is a tool directive, not a timing
-# constraint, and an SDC sourced by every step is the wrong place for it.
-# Moved to RSZ_DONT_TOUCH_LIST in pnr/openlane/config.json, which OpenLane
-# applies to resizer steps only. u_rstbuf_imgbuf and u_rstbuf_featbuf are not
-# in that list: they no longer exist, having been optimised away when the SRAM
-# wrappers stopped using rst.
+# and aborted gpl.tcl (sram_v4 step 27). set_dont_touch is a tool directive, not
+# a timing constraint, and an SDC sourced by every step is the wrong place for it.
+#
+# RESOLVED 2026-08-26: the ten surviving instances are now listed in
+# RSZ_DONT_TOUCH_LIST in pnr/openlane/config.json, which OpenLane applies to
+# resizer steps ONLY. That key was present and null in every run on disk, which
+# is why canonical_v6_rszcorners shows 10 of 12 buffers resized -- the protection
+# existed in neither the SDC nor the config. u_rstbuf_imgbuf and u_rstbuf_featbuf
+# are absent from the list: both were optimised away once image_buffer and
+# feature_buffer became SRAM wrappers accepting rst and ignoring it (each
+# contains only 'wire rst_unused = rst;'), leaving those two nets with no load.
+#
+# VERIFY the key survived into the run:
+#   python3 scripts/flow_guard.py --post pnr/openlane/runs/<tag>
+# then confirm the sizes held:
+#   grep -c 'buf_16' pnr/openlane/runs/<tag>/53-odb-cellfrequencytables/*.def
 #
 # if {[llength [info commands set_dont_touch]]} {
 #     set_dont_touch [get_cells {...}]

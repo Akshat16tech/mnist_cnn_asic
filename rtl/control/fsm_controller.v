@@ -221,7 +221,6 @@ wire [15:0] pool_quad_off = (pool_quad == 2'd0) ? 16'd0 :
                                                    pool_row1_stride + {11'd0, pool_C};
 /* verilator lint_on UNUSEDSIGNAL */
 wire [12:0] pool_read_addr = pool_base[12:0] + pool_quad_off[12:0];
-wire pool_last_ch   = (pool_ch == pool_C - 5'd1);
 wire pool_last_row  = (pool_row_out == pool_N - 6'd1);
 wire pool_last_col  = (pool_col_out == pool_N - 6'd1);
 
@@ -306,14 +305,6 @@ always @(posedge clk) begin
                             sub     <= SUB_WRITE4;
                         end
                     end
-                    SUB_WRITE4: begin
-                        // Handled above by the shared FANOUT FIX intercept; unreachable.
-                        if (wr4_cnt == 2'd3) begin
-                            sub <= SUB_NEXT;
-                        end else begin
-                            wr4_cnt <= wr4_cnt + 2'd1;
-                        end
-                    end
                     SUB_NEXT: begin
                         // filter_cnt steps by 4; Conv1 has 8 filters: 2 groups
                         if (filter_cnt >= 5'd4) begin
@@ -395,14 +386,6 @@ always @(posedge clk) begin
                         if (conv_done) begin
                             wr4_cnt <= 0;
                             sub     <= SUB_WRITE4;
-                        end
-                    end
-                    SUB_WRITE4: begin
-                        // Handled above by the shared FANOUT FIX intercept; unreachable.
-                        if (wr4_cnt == 2'd3) begin
-                            sub <= SUB_NEXT;
-                        end else begin
-                            wr4_cnt <= wr4_cnt + 2'd1;
                         end
                     end
                     SUB_NEXT: begin

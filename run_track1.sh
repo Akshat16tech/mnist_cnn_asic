@@ -1,4 +1,9 @@
 #!/bin/bash
+
+# --- A3 gates (2026-08-26). Both were written and never wired: preflight.py
+# --- appeared only in scripts/run_sweep.sh:20, flow_guard.py nowhere at all.
+python3 scripts/preflight.py || exit 1
+python3 scripts/flow_guard.py --check-keys pnr/openlane/config.json || exit 1
 set -e
 
 # Resolve the repo root BEFORE any cd -- BASH_SOURCE is relative when the script

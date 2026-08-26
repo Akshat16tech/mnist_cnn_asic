@@ -639,10 +639,11 @@ stated anywhere.
 
 Note that 24 `lint_off` pragmas in `rtl/` suppress categories before they are
 counted, including 2 × `WIDTHTRUNC` (`bias_rom.v:22`, `weight_rom.v:27`) and
-3 × `WIDTHEXPAND` (`conv_engine.v` ×2, `fsm_controller.v` ×1). `mnist_cnn_top.v:1`
-disables `SYNCASYNCNET` file-wide and never re-enables it.
+3 × `WIDTHEXPAND` (`conv_engine.v` ×2, `fsm_controller.v` ×1). `mnist_cnn_top.v:1` disabled `SYNCASYNCNET` file-wide and never re-enabled it -- suppressing, in the one file containing the async reset distribution, the exact check that would catch a genuine mixed sync/async use.
 
-**`pool_all_done`** (`fsm_controller.v:223`) is computed and never read — one of the
+**Corrected 2026-08-26.** The waiver is now scoped to the `rst_sync` instantiation alone. With the check live across the rest of the design it **reports nothing**: no signal outside `rst_sync` is used as both a synchronous and an asynchronous reset. The file-wide suppression was hiding a clean result. `pool_last_ch` has been deleted.
+
+**`pool_last_ch`** (`fsm_controller.v:224`; earlier revisions of this document named it `pool_all_done` at `:223` -- wrong identifier, adjacent line) was computed and never read — one of the
 14. It is the read-side pooling completion condition, derived from the address
 generator's own counters. The FSM instead terminates on the write-side `pool_done`,
 derived from the hardcoded `pool_total`. The two agree today by arithmetic
@@ -814,7 +815,9 @@ One SDC, `syn/constraints.sdc`, 123 lines. Content:
 - Timing derate ±5% on cell delay (`:102-103`).
 - `set_dont_touch` on the 12 manual buffer instances (`:120-123`).
 
-**The file in its current state cannot complete a flow.** `set_dont_touch` is an
+**Corrected 2026-08-26: the file is now flow-safe.** The `set_dont_touch` block is fully commented out and the protection moved to `RSZ_DONT_TOUCH_LIST` in `config.json`, a key that was present but **null** in every run on disk -- so the protection existed in neither place, which is why `canonical_v6_rszcorners` shows 10 of 12 buffers resized. The SDC now also sources `scripts/sdc_assert.tcl` and calls `assert_nonempty` on three collections. The paragraph below records the original failure.
+
+**Historical: the file could not complete a flow.** `set_dont_touch` is an
 OpenROAD command, not an OpenSTA one, and OpenLane's `STAPrePNR` step invokes the
 standalone `sta` binary, which rejects it:
 
@@ -947,3 +950,17 @@ are single-port, and periphery amortizes at larger capacity.
 - **Absolute paths are hardcoded** in `config.json`, `bias_rom.v`,
   `tb/test_conv/Makefile`, and the macro-generation `.tcl` files. Relocating the
   repository requires editing all of them.
+
+- **The exported abstract LEF carries no antenna annotation.**
+  `60-odb-checkdesignantennaproperties` reports 22 input pins without gate
+  information and 32 output pins without diffusion information on
+  `mnist_cnn_top.lef`, because `MAGIC_WRITE_FULL_LEF` is false. The step's
+  `[INFO ODB-0128] Design: empty` is not a defect -- it loads an empty DEF as a
+  container and checks the exported abstract; `canonical_v6_rszcorners` shows
+  the identical message. Consequence is limited to reuse of this block as a
+  macro in a larger integration.
+- **The canonical line is retired** (docs/RETIRED_CANONICAL.md). Sections 7.2,
+  7.3 and 7.4 describe that line and its numbers do not transfer to the sram
+  line, which uses nine real `sky130_sram_1kbyte_1rw1r_8x1024_8` macros and
+  signs off at three `tt` corners because the PDK ships one Liberty for that
+  part.

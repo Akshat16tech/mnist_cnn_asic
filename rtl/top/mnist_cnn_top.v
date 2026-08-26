@@ -1,4 +1,3 @@
-/* verilator lint_off SYNCASYNCNET */
 /* verilator lint_off PINCONNECTEMPTY */
 /* verilator lint_off UNUSEDSIGNAL */
 `timescale 1ns/1ps
@@ -29,17 +28,24 @@ module mnist_cnn_top (
 
 // ---- Reset Synchronizer (BUG-002) ----
 wire rst_synced;
+// SYNCASYNCNET is waived HERE ONLY, not file-wide as before. rst_async is used
+// as an async reset inside rst_sync and nowhere else; every downstream domain
+// consumes the synchronised rst_synced. A file-wide lint_off on the one file
+// containing the async reset distribution suppressed the exact check that would
+// catch a genuine mixed sync/async use.
+/* verilator lint_off SYNCASYNCNET */
 rst_sync u_rst_sync (
     .clk        (clk),
     .rst_async  (rst),
     .rst_sync_out(rst_synced)
 );
+/* verilator lint_on SYNCASYNCNET */
 
 // ============================================================
 // RESET FANOUT BUFFER TREE (fixes BUG-003: single rst_synced net
 // was fanning out to ~1370 flip-flops across the whole die)
 // ============================================================
-wire rst_axi, rst_fsm, rst_bload, rst_imgbuf, rst_featbuf;
+wire rst_axi, rst_fsm, rst_bload, rst_imgbuf;
 wire rst_conv, rst_pooltot, rst_maxpool, rst_fc;
 
 // STEP 7 DECISION: reset fanout is deliberately, manually buffered here
@@ -56,7 +62,6 @@ sky130_fd_sc_hd__buf_4 u_rstbuf_axi     (.A(rst_synced), .X(rst_axi));
 sky130_fd_sc_hd__buf_4 u_rstbuf_fsm     (.A(rst_synced), .X(rst_fsm));
 sky130_fd_sc_hd__buf_4 u_rstbuf_bload   (.A(rst_synced), .X(rst_bload));
 sky130_fd_sc_hd__buf_4 u_rstbuf_imgbuf  (.A(rst_synced), .X(rst_imgbuf));
-sky130_fd_sc_hd__buf_4 u_rstbuf_featbuf (.A(rst_synced), .X(rst_featbuf));
 sky130_fd_sc_hd__buf_16 u_rstbuf_conv   (.A(rst_synced), .X(rst_conv));
 sky130_fd_sc_hd__buf_4 u_rstbuf_pooltot (.A(rst_synced), .X(rst_pooltot));
 sky130_fd_sc_hd__buf_4 u_rstbuf_maxpool (.A(rst_synced), .X(rst_maxpool));
@@ -296,7 +301,7 @@ feature_buffer u_feat_buf (
     .VDD(VDD),
     .VSS(VSS),
 `endif
-    .clk(clk),.rst(rst_featbuf),
+    .clk(clk),.rst(rst_synced),
     .wr_en(fb_wr_en),.wr_bank_sel(fb_wr_bank),
     .wr_addr(fb_wr_addr),.wr_data(fb_wr_data),
     .rd_en(conv_bank_sel_b ? conv_img_rd_en_w :

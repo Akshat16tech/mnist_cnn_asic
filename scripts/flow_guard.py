@@ -73,10 +73,18 @@ MIGRATIONS = {
 # that each flow is REQUIRED to use. Adding an entry here is a deliberate
 # statement that the duplication is intended -- do not add one to silence a
 # genuine duplicate.
+#
+# CHANGED 2026-08-26: pnr now requires ".v", not "_bb.v". The blackbox stubs
+# belong to the RETIRED canonical line, where the three memories were hand-drawn
+# abstracts with no contents. On the sram line the behavioural wrappers are the
+# correct pnr source: feature_buffer.v and image_buffer.v instantiate real
+# sky130_sram_1kbyte_1rw1r_8x1024_8 macros, and weight_rom.v synthesises to
+# logic, which is what puts the trained weights in the GDS. The *_bb.v files
+# remain on disk as history; this check now fails if one enters the flow.
 DUAL_SOURCE = {
-    "weight_rom":     {"pnr": "_bb.v", "sim": ".v"},
-    "feature_buffer": {"pnr": "_bb.v", "sim": ".v"},
-    "image_buffer":   {"pnr": "_bb.v", "sim": ".v"},
+    "weight_rom":     {"pnr": ".v", "sim": ".v"},
+    "feature_buffer": {"pnr": ".v", "sim": ".v"},
+    "image_buffer":   {"pnr": ".v", "sim": ".v"},
 }
 
 

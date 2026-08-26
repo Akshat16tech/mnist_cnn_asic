@@ -30,6 +30,14 @@ module axi_lite_slave (
 
 reg done_latch;
 
+// D-011: s_wdata[31:10] were unconnected -- the 22 disconnected pins the flow
+// reports (0 critical). Only [9:0] (pixel address, 0x0C) and [7:0] (pixel data,
+// 0x08) are decoded. Consumed here so the netlist carries no dangling input
+// pins, without narrowing the AXI4-Lite data bus, which must stay 32-bit.
+/* verilator lint_off UNUSEDSIGNAL */
+wire _unused_wdata_hi = |s_wdata[31:10];
+/* verilator lint_on UNUSEDSIGNAL */
+
 always @(posedge clk) begin
     if (rst) begin
         s_awready <= 1'b0;
