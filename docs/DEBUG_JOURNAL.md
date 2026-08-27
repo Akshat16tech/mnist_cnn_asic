@@ -1517,3 +1517,208 @@ to bound where that trend stops. Neither closes 6.8x.
 utilization, and every PPA figure downstream of the floorplan are affected. Closing
 it requires either a real OpenRAM run (installed at ~/OpenRAM, never invoked) or an
 explicit documented derating.
+
+### D-020 — 2026-08-19 — CLOSED — the three macros contained no transistors; replaced with real PDK SRAM
+
+Transcribed from commit `9e03001`, which carried the finding in its message and
+never reached this file. Numbers below marked (c) are from that commit; (v) were
+re-verified 2026-08-27 against `pnr/openlane/runs/grt_probe_03/final/metrics.json`
+and `sky130_sram_1kbyte_1rw1r_8x1024_8.lef`.
+
+**Finding.** A GDS layer dump of the three hand-generated macro abstracts returned
+`{68 met1, 81 areaid, 235 prBoundary}` and nothing else — no diffusion, no poly,
+no li1 (c). 644,900 um2, 21% of the die, storing nothing. On disk the files are
+1,974 to 3,454 bytes (v). No `.lib` was supplied, so STA carried zero timing arcs
+through any memory: the +4.2719 ns setup slack at max_ss described control logic
+and I/O only (c).
+
+**Substitution.**
+
+| module | before | after |
+|---|---|---|
+| `image_buffer` | 130x130 um abstract | 1 x `sky130_sram_1kbyte_1rw1r_8x1024_8` |
+| `feature_buffer` | 580x580 um abstract | 8 x same (bank0 x6, bank1 x2) + decode + delayed output mux |
+| `weight_rom` | 540x540 um abstract | synthesised logic, 56,803 um2 measured (c) |
+
+`weight_rom` as logic is the correct call, not a fallback: as SRAM it would need
+~1.99 mm2 at 17.37 um2/bit (c). A ROM is a truth table, not storage. It is also
+what puts the trained weights into the GDS — `$readmemh` is a simulation
+construct and does not survive synthesis, so the abstracts were empty in the
+literal sense that a fabricated die would have read undefined data.
+
+**Cost.** Die 3.03 -> 4.84 mm2 (v: 2200x2200). Macro instance area 644,900 ->
+1,829,460 um2 (v; the commit states 1,829,459). Instance count 99,668, of which
+9 macros (v).
+
+**Corners.** `STA_CORNERS` narrowed to the tt triplet. The PDK ships SRAM Liberty
+at `TT_1p8V_25C` only; process corner selects the library while nom/min/max
+select RC extraction, so all three declared corners are fully annotated. SS and FF
+are out of scope, stated not hidden (c). The nine-corner figure the canonical line
+reported was an artifact of not timing the macros at all.
+
+**Verification with real memories in the path** (c): CONV1 0/5408, POOL1 0/1352
+captured live at ST_POOL1->ST_CONV2, CONV2 0/1936, POOL2->FC1 0/400, FC1 0/32,
+FC2 0/10, and 0 same-instance SRAM port collisions across 9 instances.
+
+**Provenance caveat.** This entry and the commit message it transcribes were both
+produced by AI sessions reading the same evidence. They are one reconstruction,
+not two independent ones. The layer dump, the LEF dimensions and the metrics are
+the primary sources; the interpretation is not corroborated.
+
+### D-021 — 2026-08-21 — the commit subject overstates what the artifacts show
+
+Commit `38e2113` is titled "findings document, GRT_ADJUSTMENT root cause, four
+hypotheses refuted". It has **no message body**, and the findings document it
+names has never been located: it is not `docs/FINDINGS.md` (absent), and this
+journal ended at D-019. What the commit actually contains, read 2026-08-27:
+
+| file | content |
+|---|---|
+| `config.json.pregrt` / `.pregrt2` | differ in **one key**: `GRT_MACRO_EXTENSION` 0 -> 2 |
+| `macro_placement_v2.cfg.grid30` | byte-identical to the failing pitch — 485.30 X / 476.46 Y |
+| `fsm_controller.v`, `conv_engine.v` | three `lint_off UNUSEDSIGNAL` pragmas, nothing functional |
+
+**`GRT_ADJUSTMENT` was never swept.** It is 0.05 in `.pregrt`, in `.pregrt2`, and
+in the current config. Whatever root cause the subject line refers to is not in
+these artifacts.
+
+**`GRT_MACRO_EXTENSION` was tried at 2 and reverted.** The current config carries
+0. That is a datapoint — the experiment ran and was rolled back — not a
+conclusion, because no record states what it produced.
+
+**`.grid30` is a snapshot of the arrangement under test, not an alternative to
+it.** It preserves the 30 um channels, so it cannot be read as a spacing
+experiment.
+
+**Status.** The four refuted hypotheses are unrecoverable from the repository. A
+commit subject is not a finding: it asserts a conclusion with no traceable
+evidence, which is the failure mode D-015 documented for `PROVENANCE.md`.
+
+### D-022 — 2026-08-26 — OPEN — the sram line refuses global routing; the cause is macro spacing, not memory
+
+**Symptom, four independent observations.**
+
+| run | step | evidence |
+|---|---|---|
+| `sram_v11_grtadj` | 01 global routing | `[GRT-0118] Routing congestion too high` |
+| `sram_v11_grt03_nodiode` | 01 global routing | same |
+| `sram_v10_nodiode` | 04 detailed routing | 203,057 violations at the 3rd optimisation iteration |
+| `grt_probe_03` | 01 global routing | 1753 antenna-violating nets / 3942 pins; 3,373,200 um estimated wirelength |
+
+**Not a memory failure, and the distinction cost a wrong hypothesis.**
+`sram_v10_nodiode`'s DRT log reports memory at 2697.42, 2697.42, 2697.34, 2702.52
+and 2752.09 MB across 1h40m of iteration 3 — flat, against a 5.79 GiB WSL cap
+(`.wslconfig memory=6GB`, host 7.84 GiB physical, so the cap is not raisable).
+The design was not approaching an OOM. It was failing to route. `sram_v8`'s
+disappearance at step 44 — no `state_out.json`, no `error.log`, log ending
+mid-iteration at 23:24:52 with `Completing 10% with 0 violations` — was initially
+diagnosed as an OOM on that basis and the diagnosis was wrong; 10% of iteration 0
+is not evidence of clean routing when a sibling run reaches 203,057 violations by
+iteration 3. `sram_v8` remains unexplained.
+
+**Mechanism.** `macro_placement_v2.cfg` used a pitch of 485.30 um in X and
+476.46 um in Y. The SRAM is 455.3 x 446.46 (`sky130_sram_1kbyte_1rw1r_8x1024_8.lef`).
+Channels were therefore **exactly 30.0 um on both axes** — the pitch was
+constructed as macro + 30. `FP_MACRO_HORIZONTAL_HALO` and `FP_MACRO_VERTICAL_HALO`
+are both 20, so two adjacent macros project 40 um of placement blockage into a
+30 um channel: fully blocked, with 10 um of overlap. Every standard cell was
+pushed outside the macro field, and every net reaching a macro pin had to cross
+into a 30 um slot.
+
+**Compounding, from the LEF.** `OBS` blocks met1 and met2 as full-area rectangles
+(`0.62 0.62 454.68 445.84`) and met3 as a dense partial set; **met4 and met5 are
+clear**, so over-macro routing exists on two layers only. Pins are on met3 (left
+edge) and met4 (top and bottom edges) — and met4 is also `FP_PDN_VERTICAL_LAYER`
+at 40 um pitch and 3 um width, so power straps land across pin rows. Bottom-edge
+pins sit at x = 64.6 to 128.9 with 5.44-6.8 um spacing. The DRT guide query
+confirms the squeeze: li1 142,733 / met1 125,771 / met2 77,251 against met3
+14,136 / met4 4,567 / met5 653. `GRT_MACRO_EXTENSION` was 0.
+
+**Change applied 2026-08-26.** 3x3 arrangement, 700 um pitch, die unchanged at
+2200 x 2200. X origins 149.96 / 850.12 / 1550.28 (rightmost extent 2005.58 < 2170
+core); Y origins 149.60 / 848.64 / 1547.68 (top extent 1994.14). Channels
+**244.86 um X, 252.58 um Y**. Rows 0-1 hold feature_buffer bank 0; row 2 holds
+bank 1 plus image_buffer, matching the decode in `feature_buffer.v` which never
+activates both banks on one instance.
+
+**A proposal to convert `image_buffer` to a flop array was made and reversed.**
+784 x 8 = 6,272 flops against 2,511 current sequential cells is a 3.5x clock-tree
+sink increase, and macro count was never the variable. Spacing was.
+
+**Status.** OPEN. `GRT_MACRO_EXTENSION` stays at 0 so channel width is the only
+variable under test. Whether 245 um clears GRT-0118 is unverified.
+
+### D-023 — 2026-08-27 — the canonical line is retired, and three gates were found unwired
+
+**Retirement.** Real sky130 SRAM is 455.3 x 446.46 um per 1 kB instance.
+Substituting real parts into the canonical design needs 4,675,509 um2 against a
+3,028,040 um2 die — **1.54x the whole chip**, a 7.25x understatement across the
+three abstracts. No floorplan edit or re-run reconciles that. Repairing the
+canonical line means becoming the sram line. `docs/RETIRED_CANONICAL.md` carries
+the arithmetic and the list of figures that must not be quoted without it.
+
+**Three gates existed in the repository and not in the flow.**
+
+| gate | state found | state now |
+|---|---|---|
+| `scripts/preflight.py` | invoked once, in `scripts/run_sweep.sh:20`, and **failing** — it asserted `len(EXTRA_LEFS)==3` and required the `_bb.v` stubs, canonical-line policy against an sram config | rewritten for the sram invariant, wired into `run_track1.sh` |
+| `scripts/flow_guard.py` | invoked **nowhere** | `--check-keys` wired into `run_track1.sh`; `DUAL_SOURCE` pnr target changed `_bb.v` -> `.v` |
+| `scripts/sdc_assert.tcl` | **never sourced.** `docs/artifacts/03_constraint_audit.md` presents `assert_nonempty` as what makes the dead-exception bug unable to recur | sourced from `syn/constraints.sdc`, four calls |
+
+`RSZ_DONT_TOUCH_LIST` was **null in every run on disk**, while the SDC stated the
+protection had been "moved to RSZ_DONT_TOUCH_LIST in pnr/openlane/config.json".
+It existed in neither place, which is the direct explanation for D-018's 10 of 12
+resized buffers. Now populated with 11 instances.
+
+**D-013 inverted.** See the amendment at that entry. `canonical_v5_iodelay` and
+`canonical_v6_rszcorners` both died at `72-checker-holdviolations` with no
+`state_out.json`; `steps=75` in a run listing means directories were created
+through 75, not that steps completed, and `final=n metrics=n` is the corroborating
+signal. `error.log` absence is **not** reliable evidence against a checker
+failure — that inference was made and was wrong.
+
+**D-B5's mechanism refuted.** The register attributes 1,038 slew violations to the
+macro LEF lacking `CAPACITANCE`. The LEF indeed has none (`grep -c` returns 0), but
+`sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib` carries 14 `capacitance`
+entries plus real `timing()` groups — `setup_rising` on `din0[7:0]`, `non_unate`
+on `dout0[7:0]`, both related to `clk0`. STA and the resizer read Liberty. The
+slew cause is unknown and the stated one is wrong. `ANTENNAGATEAREA` is genuinely
+absent from the LEF and Liberty does not supply it, so the antenna checker has no
+gate area for 405 macro input pins — that gap stands.
+
+**Reset tree bounded (D-D2, and the mechanism behind `RESET_TREE.md`'s "never
+constrained or measured").** `set_false_path -from [get_ports rst]` removes
+recovery and removal arcs on all 2,511 flops; the false path is correct for the
+asynchronous assert but also untimed the synchronous deassert through the buffer
+tree. `set_max_delay 2.0` now runs from `[get_nets rst_synced]` to the eight
+`u_rstbuf_*/A` pins. Endpoints were chosen from the synthesised netlist:
+explicitly-instantiated cells keep their RTL names verbatim under
+`SYNTH_HIERARCHY_MODE=flatten` + `SYNTH_AUTONAME=false`, while the synchroniser
+flop is `_40325_` — auto-generated, unstable, and never to be referenced. 2.0 ns
+is a bound, not a derived requirement.
+
+**RTL freeze, verified.** `bias_rom` registered (was `always @(*)` with an unused
+`clk` — the only zero-latency memory in the design and unmappable to any
+synchronous macro), `addr` narrowed 8 -> 7, `BIAS_HEX_DIR` now actually used, and
+the bias preloader extended 5 -> 6 states to absorb the extra cycle. Also removed:
+`u_rstbuf_featbuf` (drove only `wire rst_unused`), `pool_last_ch` (read-side
+pooling termination, never read — `DESIGN_SUMMARY §6.3` misnamed it
+`pool_all_done` at `:223`), two unreachable `SUB_WRITE4` arms, and the file-wide
+`SYNCASYNCNET` suppression at `mnist_cnn_top.v:1`. That last one mattered: with
+the check scoped to the `rst_sync` instantiation and live everywhere else, it
+**reports nothing** — the suppression was hiding a clean result in the one file
+containing the async reset distribution.
+
+**Regression.** 497/500, mismatches `[(340,5,3), (449,3,5), (460,5,9)]` —
+byte-identical to `docs/evidence/regression_500_postfix_2026-08-12.log:1021` and,
+per D-016, identical to the golden model image for image. The three failures are
+quantisation losses the fixed-point reference reproduces exactly, not RTL defects.
+`docs/evidence/regression_497of500_2026-08-27.xml`.
+
+**Open measurement discrepancy.** `results.xml` reports `sim_time_ns` 1,675,800,090
+for 500 images = 3,351,600 ns each. The testbench clocks at **10 ns**
+(`Clock(dut.clk, 10, units="ns")`) while the SDC and config specify 30 ns, so that
+is 335,160 cycles per image — a **fifth** figure alongside D-G1's 328,650 /
+354,951 / 361,280 / 444,023, and near but not equal to the first. The
+`ctrl_start`->`done` count is 65,773, identical on every image. Neither number has
+a documented measurement boundary. Unresolved.
