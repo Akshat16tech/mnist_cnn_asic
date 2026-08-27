@@ -1,0 +1,17 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1787809819" />
+    <testcase name="test_real_mnist_images" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="101" time="2760.1861011981964" sim_time_ns="252953400.0" ratio_time="91643.60326653082">
+      <failure error_type="KeyboardInterrupt" error_msg="" />
+    </testcase>
+    <testcase name="test_distinct_patterns" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="130" time="2760.2099330425262" sim_time_ns="252953400.0" ratio_time="91642.8120092932">
+      <failure error_type="SimFailure" error_msg="Simulator shut down prematurely" />
+    </testcase>
+    <testcase name="test_check_buffer_contents" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="151" time="0" sim_time_ns="0" ratio_time="nan">
+      <failure error_type="SimFailure" error_msg="Simulator shut down prematurely" />
+    </testcase>
+    <testcase name="test_trace_conv1_timing" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="174" time="0" sim_time_ns="0" ratio_time="nan">
+      <failure error_type="SimFailure" error_msg="Simulator shut down prematurely" />
+    </testcase>
+  </testsuite>
+</testsuites>
