@@ -502,13 +502,47 @@ def compute_row(sid, cls, in_flow, resolved, metrics, exec_state) -> Dict[str, A
     arming_val, arming_src = resolved_repr(arming_name, arming)
     scope_val, scope_src = resolved_repr(scope_name, scope)
 
+    # Corner scoping. checker.py TimingViolations.get_corner_wildcards():
+    #     self.config.get(<PER_CHECKER>) or self.config.get(TIMING_VIOLATION_CORNERS)
+    # The per-checker name comes from get_corner_variable() (line 474), which
+    # rewrites TIMING_VIOLATION_CORNERS -> <TYPE>_VIOLATION_CORNERS. Guessing
+    # which List[str] in config_vars is the right one picks the wrong variable:
+    # MAX_SLEW_VIOLATION_CORNERS = [''] does NOT fall through to ['*tt*'],
+    # because [''] is truthy. [''] is documented (line 447) as the wildcard
+    # matching NO corners -- the gate is off at every corner, not narrowed.
     globs: List[str] = []
-    if scope_name:
-        raw = resolved.get(scope_name, getattr(scope, "default", None))
+    glob_var = ""
+    glob_note = ""
+
+    def _as_globs(raw):
         if isinstance(raw, str):
-            globs = [raw]
-        elif isinstance(raw, (list, tuple)):
-            globs = [str(x) for x in raw]
+            return [raw]
+        if isinstance(raw, (list, tuple)):
+            return [str(x) for x in raw]
+        return None
+
+    per_name = ""
+    getcv = getattr(cls, "get_corner_variable", None)
+    if getcv is not None:
+        try:
+            per_name = str(getattr(getcv(), "name", ""))
+        except Exception:  # noqa: BLE001
+            per_name = ""
+
+    base_name = str(getattr(cls, "base_corner_var_name", "") or "")
+
+    for cand in [n for n in (per_name, base_name, scope_name) if n]:
+        if cand not in resolved:
+            continue
+        g = _as_globs(resolved[cand])
+        if g:                      # truthy list stops the fallback chain
+            globs, glob_var = g, cand
+            break
+
+    if globs and all(x == "" for x in globs):
+        glob_note = "%s=[''] matches NO corners (checker.py:447) -> gate off everywhere" % glob_var
+    elif glob_var:
+        glob_note = "wildcards from %s" % glob_var
 
     tstat, threshold, tdetail = resolve_threshold(cls, resolved)
 
@@ -537,10 +571,12 @@ def compute_row(sid, cls, in_flow, resolved, metrics, exec_state) -> Dict[str, A
                          "%s resolved %r -> checker disarmed" % (arming_name, raw_arm))
     elif threshold is None:
         verdict, note = "REPORTS-ONLY", tdetail
+    elif globs and all(x == "" for x in globs):
+        verdict, note = "REPORTS-ONLY", glob_note
     elif globs and variants:
         verdict = "GATES-CORNER-SCOPED"
-        note = "counts only corners matching %s (%d of %d)" % (
-            globs, len(inside), len(variants))
+        note = "%s: %s -> %d of %d corners" % (
+            glob_var, globs, len(inside), len(variants))
     elif threshold <= 0:
         verdict, note = "GATES", "threshold %s, strict > (checker.py:115)" % threshold
     else:
@@ -584,7 +620,7 @@ def compute_row(sid, cls, in_flow, resolved, metrics, exec_state) -> Dict[str, A
         "arming_var": arming_name or "-",
         "arming_value": arming_val,
         "arming_src": arming_src or "-",
-        "scope_var": scope_name or "-",
+        "scope_var": glob_var or scope_name or "-",
         "scope_globs": ";".join(globs) if globs else "-",
         "scope_src": scope_src or "-",
         "threshold": "-" if threshold is None else str(threshold),
