@@ -55,46 +55,98 @@ MISSING = object()
 # --------------------------------------------------------------------------- #
 
 METRIC_MAP: List[Tuple[str, List[str], str]] = [
-    ("die_area_um2",        ["design__die__area"],                         "first"),
-    ("core_area_um2",       ["design__core__area"],                        "first"),
-    ("inst_area_um2",       ["design__instance__area"],                    "first"),
-    ("utilization",         ["design__instance__utilization"],             "first"),
-    ("inst_count",          ["design__instance__count"],                   "first"),
-    ("unmapped_cells",      ["design__instance_unmapped__count"],          "max"),
-    ("synth_check_errors",  ["design__synthesis_check_error__count"],      "max"),
-    ("setup_ws_ns",         ["timing__setup__ws"],                         "min"),
-    ("setup_wns_ns",        ["timing__setup__wns"],                        "min"),
-    ("setup_tns_ns",        ["timing__setup__tns"],                        "min"),
-    ("hold_ws_ns",          ["timing__hold__ws"],                          "min"),
-    ("hold_wns_ns",         ["timing__hold__wns"],                         "min"),
-    ("hold_tns_ns",         ["timing__hold__tns"],                         "min"),
-    ("setup_vio",           ["timing__setup_vio__count"],                  "max"),
-    ("hold_vio",            ["timing__hold_vio__count"],                   "max"),
-    ("max_slew_vio",        ["design__max_slew_violation__count"],         "max"),
-    ("max_cap_vio",         ["design__max_cap_violation__count"],          "max"),
-    ("max_fanout_vio",      ["design__max_fanout_violation__count"],       "max"),
-    ("tr_drc",              ["route__drc_errors", "route__drc_errors__iter"], "max"),
-    ("magic_drc",           ["magic__drc_error__count"],                   "max"),
-    ("klayout_drc",         ["klayout__drc_error__count"],                 "max"),
-    ("illegal_overlaps",    ["magic__illegal_overlap__count"],             "max"),
-    ("lvs_errors",          ["design__lvs_error__count",
-                             "design__lvs_errors__count"],                 "max"),
-    ("xor_diff",            ["design__xor_difference__count"],             "max"),
-    ("disconnected_pins",   ["design__disconnected_pin__count"],           "max"),
-    ("antenna_vio",         ["route__antenna_violation__count",
-                             "antenna__violating__nets"],                  "max"),
-    ("wirelength_total_um", ["route__wirelength__estimated",
-                             "route__wirelength"],                         "max"),
-    ("wirelength_max_um",   ["route__wirelength__max"],                    "max"),
-    ("route_vias",          ["route__vias"],                               "max"),
-    ("power_total_w",       ["power__total"],                              "max"),
-    ("clock_skew_ns",       ["clock__skew__worst"],                        "max"),
+    # --- geometry -------------------------------------------------------- #
+    ("die_area_um2",         ["design__die__area"],                          "first"),
+    ("core_area_um2",        ["design__core__area"],                         "first"),
+    ("inst_area_um2",        ["design__instance__area"],                     "first"),
+    ("stdcell_area_um2",     ["design__instance__area__stdcell"],            "first"),
+    ("macro_area_um2",       ["design__instance__area__macros"],             "first"),
+    ("utilization",          ["design__instance__utilization"],              "first"),
+    ("utilization_stdcell",  ["design__instance__utilization__stdcell"],     "first"),
+    # --- cells ----------------------------------------------------------- #
+    ("inst_count",           ["design__instance__count"],                    "first"),
+    ("stdcell_count",        ["design__instance__count__stdcell"],           "first"),
+    ("macro_count",          ["design__instance__count__macros"],            "first"),
+    ("seq_count",            ["design__instance__count__class:sequential_cell"], "first"),
+    ("buf_count",            ["design__instance__count__class:buffer"],      "first"),
+    ("clkbuf_count",         ["design__instance__count__class:clock_buffer"], "first"),
+    ("hold_buf_count",       ["design__instance__count__hold_buffer"],       "first"),
+    ("setup_buf_count",      ["design__instance__count__setup_buffer"],      "first"),
+    ("repair_buf_count",     ["design__instance__count__class:timing_repair_buffer"], "first"),
+    ("fill_count",           ["design__instance__count__class:fill_cell"],   "first"),
+    ("tap_count",            ["design__instance__count__class:tap_cell"],    "first"),
+    ("diode_count",          ["design__instance__count__class:antenna_cell"], "first"),
+    ("displacement_max_um",  ["design__instance__displacement__max"],        "first"),
+    ("displacement_mean_um", ["design__instance__displacement__mean"],       "first"),
+    # --- synthesis / lint ------------------------------------------------ #
+    ("unmapped_cells",       ["design__instance_unmapped__count"],           "max"),
+    ("synth_check_errors",   ["synthesis__check_error__count"],              "max"),
+    ("inferred_latches",     ["design__inferred_latch__count"],              "max"),
+    ("lint_errors",          ["design__lint_error__count"],                  "max"),
+    ("lint_warnings",        ["design__lint_warning__count"],                "max"),
+    ("lint_timing_ctor",     ["design__lint_timing_construct__count"],       "max"),
+    # --- timing: slacks (worst across corners) --------------------------- #
+    ("setup_ws_ns",          ["timing__setup__ws"],                          "min"),
+    ("setup_wns_ns",         ["timing__setup__wns"],                         "min"),
+    ("setup_tns_ns",         ["timing__setup__tns"],                         "min"),
+    ("setup_r2r_ws_ns",      ["timing__setup_r2r__ws"],                      "min"),
+    ("hold_ws_ns",           ["timing__hold__ws"],                           "min"),
+    ("hold_wns_ns",          ["timing__hold__wns"],                          "min"),
+    ("hold_tns_ns",          ["timing__hold__tns"],                          "min"),
+    ("hold_r2r_ws_ns",       ["timing__hold_r2r__ws"],                       "min"),
+    # --- timing: counts (worst across corners) --------------------------- #
+    ("setup_vio",            ["timing__setup_vio__count"],                   "max"),
+    ("setup_r2r_vio",        ["timing__setup_r2r_vio__count"],               "max"),
+    ("hold_vio",             ["timing__hold_vio__count"],                    "max"),
+    ("hold_r2r_vio",         ["timing__hold_r2r_vio__count"],                "max"),
+    ("max_slew_vio",         ["design__max_slew_violation__count"],          "max"),
+    ("max_cap_vio",          ["design__max_cap_violation__count"],           "max"),
+    ("max_fanout_vio",       ["design__max_fanout_violation__count"],        "max"),
+    ("clock_skew_setup_ns",  ["clock__skew__worst_setup"],                   "max"),
+    ("clock_skew_hold_ns",   ["clock__skew__worst_hold"],                    "max"),
+    ("unannotated_nets",     ["timing__unannotated_net__count"],             "max"),
+    ("floating_nets",        ["timing__drv__floating__nets"],                "max"),
+    ("floating_pins",        ["timing__drv__floating__pins"],                "max"),
+    # --- route ----------------------------------------------------------- #
+    ("grt_wirelength_um",    ["route__wirelength__estimated"],               "first"),
+    ("drt_wirelength_um",    ["route__wirelength"],                          "first"),
+    ("wirelength_max_um",    ["route__wirelength__max"],                     "first"),
+    ("route_nets",           ["route__net"],                                 "first"),
+    ("route_vias",           ["route__vias"],                                "first"),
+    ("vias_singlecut",       ["route__vias__singlecut"],                     "first"),
+    ("tr_drc",               ["route__drc_errors"],                          "first"),
+    ("tr_drc_iters",         ["route__drc_errors"],                          "count_iters"),
+    ("tr_drc_iter1",         ["route__drc_errors"],                          "first_iter"),
+    ("antenna_vio",          ["route__antenna_violation__count"],            "max"),
+    ("antenna_nets",         ["antenna__violating__nets"],                   "max"),
+    ("antenna_pins",         ["antenna__violating__pins"],                   "max"),
+    # --- signoff --------------------------------------------------------- #
+    ("magic_drc",            ["magic__drc_error__count"],                    "max"),
+    ("klayout_drc",          ["klayout__drc_error__count"],                  "max"),
+    ("illegal_overlaps",     ["magic__illegal_overlap__count"],              "max"),
+    ("lvs_errors",           ["design__lvs_error__count"],                   "max"),
+    ("lvs_unmatched_nets",   ["design__lvs_unmatched_net__count"],           "max"),
+    ("lvs_unmatched_dev",    ["design__lvs_unmatched_device__count"],        "max"),
+    ("lvs_unmatched_pins",   ["design__lvs_unmatched_pin__count"],           "max"),
+    ("xor_diff",             ["design__xor_difference__count"],              "max"),
+    ("disconnected_pins",    ["design__disconnected_pin__count"],            "max"),
+    ("crit_disconn_pins",    ["design__critical_disconnected_pin__count"],   "max"),
+    # --- power / PDN ----------------------------------------------------- #
+    ("power_total_w",        ["power__total"],                               "first"),
+    ("power_leakage_w",      ["power__leakage__total"],                      "first"),
+    ("pdn_vio",              ["design__power_grid_violation__count"],        "max"),
+    ("ir_drop_worst_v",      ["design_powergrid__drop__worst",
+                              "ir__drop__worst"],                            "first"),
+    # --- flow aggregates ------------------------------------------------- #
+    ("design_violations",    ["design__violations"],                         "max"),
+    ("flow_errors",          ["flow__errors__count"],                        "max"),
+    ("flow_warnings",        ["flow__warnings__count"],                      "max"),
 ]
 
 TIMING_COLS = {
-    "setup_ws_ns", "setup_wns_ns", "setup_tns_ns",
-    "hold_ws_ns", "hold_wns_ns", "hold_tns_ns",
-    "setup_vio", "hold_vio", "max_slew_vio", "max_cap_vio", "max_fanout_vio",
+    "setup_ws_ns", "setup_wns_ns", "setup_tns_ns", "setup_r2r_ws_ns",
+    "hold_ws_ns", "hold_wns_ns", "hold_tns_ns", "hold_r2r_ws_ns",
+    "setup_vio", "setup_r2r_vio", "hold_vio", "hold_r2r_vio",
 }
 
 CONFIG_COLS = [
@@ -280,38 +332,82 @@ def classify_stop(recs: List[Tuple[int, str, str, bool]]):
             last_completed, n_started, n_completed)
 
 
+def corner_census(metrics: Dict[str, Any]) -> Tuple[int, str]:
+    """How many distinct STA corners this run actually produced metrics for."""
+    cors = set()
+    for k in metrics:
+        if CORNER_SEP in k:
+            cors.add(k.split(CORNER_SEP, 1)[1])
+    return (len(cors), "|".join(sorted(cors)))
+
+
 def aggregate_metric(metrics: Dict[str, Any], bases: List[str], how: str):
     """
     -> (value, corner_or_key, all_keys_matched)
-    Handles bare keys, __corner:<name> suffixes and __iter:<n> suffixes.
+
+    Modes:
+      first        bare (unsuffixed) key only. For OpenLane metrics that are
+                   overwritten in place each iteration, the bare key IS the
+                   final value -- taking max over __iter:N gives iteration 1.
+      min / max    worst across corners. If ANY __corner: variant exists the
+                   bare key is excluded, so the reported corner is always a
+                   real corner name and never the bare metric name.
+      count_iters  number of __iter:N variants (how many DRT passes ran)
+      first_iter   value at the lowest __iter:N
     """
-    hits: List[Tuple[str, Any]] = []
+    bare: List[Tuple[str, Any]] = []
+    corners: List[Tuple[str, Any]] = []
+    iters: List[Tuple[str, Any]] = []
     for base in bases:
         if base in metrics:
-            hits.append((base, metrics[base]))
+            bare.append((base, metrics[base]))
         for k, v in metrics.items():
-            if k.startswith(base + CORNER_SEP) or k.startswith(base + "__iter:"):
-                hits.append((k, v))
-    if not hits:
+            if k.startswith(base + CORNER_SEP):
+                corners.append((k, v))
+            elif k.startswith(base + "__iter:"):
+                iters.append((k, v))
+
+    def _num(v):
+        d = to_decimal(v)
+        return d if d is not None else v
+
+    if how == "count_iters":
+        if not iters:
+            return (MISSING, "", [])
+        return (Decimal(len(iters)), "", [k for k, _ in iters])
+
+    if how == "first_iter":
+        if not iters:
+            return (MISSING, "", [])
+
+        def _n(t):
+            try:
+                return int(t[0].rsplit(":", 1)[1])
+            except (ValueError, IndexError):
+                return 0
+
+        k, v = min(iters, key=_n)
+        return (_num(v), k, [k])
+
+    if how == "first":
+        pool = bare or corners or iters
+        if not pool:
+            return (MISSING, "", [])
+        k, v = pool[0]
+        return (_num(v), k, [k])
+
+    pool = corners if corners else (bare + iters)
+    if not pool:
         return (MISSING, "", [])
-
-    keys = [k for k, _ in hits]
-
-    bare = [(k, v) for k, v in hits if k in bases]
-    if how == "first" and bare:
-        return (to_decimal(bare[0][1]) if to_decimal(bare[0][1]) is not None
-                else bare[0][1], bare[0][0], keys)
-
-    numeric = [(k, to_decimal(v)) for k, v in hits]
+    keys = [k for k, _ in pool]
+    numeric = [(k, to_decimal(v)) for k, v in pool]
     numeric = [(k, d) for k, d in numeric if d is not None]
     if not numeric:
-        return (hits[0][1], hits[0][0], keys)
-
+        return (pool[0][1], pool[0][0], keys)
     if how == "min":
         k, d = min(numeric, key=lambda t: t[1])
     else:
         k, d = max(numeric, key=lambda t: t[1])
-
     corner = k.split(CORNER_SEP, 1)[1] if CORNER_SEP in k else ""
     return (d, corner or k, keys)
 
@@ -367,6 +463,7 @@ def build_header(extra_config: List[str]) -> List[str]:
         if col in TIMING_COLS:
             cols.append(col + "_corner")
     cols += [
+        "sta_corners", "sta_corner_set",
         "status", "stop_kind", "stop_step", "stop_step_dir",
         "deferred_gap_steps", "last_completed_step",
         "steps_started", "steps_completed", "final_dir",
@@ -432,7 +529,10 @@ def build_row(run_dir: str, extra_config: List[str], use_openlane: bool,
     else:
         status = "FAIL_HARD"
 
+    ncor, corset = corner_census(metrics)
     row.update({
+        "sta_corners": str(ncor),
+        "sta_corner_set": corset,
         "status": status,
         "stop_kind": stop_kind,
         "stop_step": name_of(stop_slug) if stop_slug else "",
@@ -506,11 +606,16 @@ def main() -> int:
     for r in rows:
         sys.stderr.write("  ".join(str(r.get(c, ""))[:w_].ljust(w_) for c, w_ in brief) + "\n")
 
-    miss = sorted({m for r in rows for m in r["metrics_missing"].split(";") if m})
+    sets = [set(x for x in r["metrics_missing"].split(";") if x) for r in rows]
+    miss = sorted(set.intersection(*sets)) if sets else []
     if miss:
-        sys.stderr.write("\nmetrics never found in any run (fix METRIC_MAP): %s\n"
+        sys.stderr.write("\nmetrics missing in EVERY run (fix METRIC_MAP): %s\n"
                          % ", ".join(miss))
         sys.stderr.write("run with --dump-metric-names to see the real keys.\n")
+    partial = sorted({x for st in sets for x in st} - set(miss))
+    if partial:
+        sys.stderr.write("\nmetrics absent in SOME runs (expected, run died early): %d keys\n"
+                         % len(partial))
     return 0
 
 
