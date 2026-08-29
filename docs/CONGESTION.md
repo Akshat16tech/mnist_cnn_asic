@@ -95,3 +95,46 @@ arrangement under test, not an alternative to it.
 The 700 um pitch / 245 um channel arrangement applied 2026-08-26 is therefore
 untested, and `GRT_MACRO_EXTENSION` stays at 0 for the probe so channel width is
 the only variable.
+
+## Measured, 2026-08-27 — the congestion is on met1/met2, not the macro layers
+
+`RUN_2026-08-27_13-18-13`, 3x3 floorplan at 245 um channels, completed GRT under
+`-allow_congestion` (a measurement, not a signoff — the route has 301,158 units
+of overflow and hundreds of `GRT-0026 Missing route to pin`):
+
+| layer | resource | demand | usage | overflow |
+|---|---|---|---|---|
+| li1 | 0 | 72,398 | — | 72,398 |
+| **met1** | 663,815 | 533,313 | **80.34%** | **101,478** |
+| **met2** | 619,399 | 438,437 | **70.78%** | **69,758** |
+| met3 | 428,999 | 199,797 | 46.57% | 35,078 |
+| met4 | 196,588 | 81,674 | 41.55% | 16,768 |
+| met5 | 55,433 | 21,816 | 39.36% | 5,678 |
+| total | 1,964,234 | 1,347,435 | 68.60% | 301,158 |
+
+met1 and met2 carry 57% of all overflow. met3/met4/met5 — the layers macro
+geometry most affects — are the least loaded. **The 245 um channel change
+addressed the wrong layers.** Channel width is refuted as the binding variable.
+
+Total wirelength 12,234,824 um across 34,789 routed nets.
+
+Cell census, from the same run: 9 macros (1,829,459 um2), 63,928 tap cells,
+4,810 decap, 3,282 timing-repair buffers, 2,512 sequential, 28,069 multi-input
+combinational. 103,649 instances total, of which ~34,400 are real logic.
+
+## Refuted mechanisms
+
+| hypothesis | how it was eliminated |
+|---|---|
+| memory ceiling / OOM | peak RSS 937 MiB against a 5.79 GiB cap |
+| macro channel width 30 -> 245 um | met3/met4/met5 at 46/41/39% |
+| met5 saturation | least-loaded layer at 39.36% |
+| hold-repair netlist bloat | 3,900 buffers total, essentially no `dlygate` |
+| feature_buffer broadcast nets | ~112,000 um of 12.2M, 1-2% |
+| cell dispersion / die shrink | see D-025: capacity falls faster than demand |
+
+## Deliberate acceptances
+
+`FP_TAPCELL_DIST` stays at 7 (PDK default 13) and both macro halos stay at 20
+(default 10) — see D-024. Changing them during a congestion investigation would
+add variables; they are recorded as findings, not adjusted.

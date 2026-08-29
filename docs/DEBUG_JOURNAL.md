@@ -1722,3 +1722,100 @@ is 335,160 cycles per image — a **fifth** figure alongside D-G1's 328,650 /
 354,951 / 361,280 / 444,023, and near but not equal to the first. The
 `ctrl_start`->`done` count is 65,773, identical on every image. Neither number has
 a documented measurement boundary. Unresolved.
+
+### D-024 — 2026-08-27 — three PDK parameters overridden with no recorded justification
+
+| parameter | PDK default | config.json | recorded reason |
+|---|---|---|---|
+| `FP_TAPCELL_DIST` | 13 (`$PDK/libs.tech/openlane/config.tcl:79`) | **7** | none |
+| `FP_MACRO_HORIZONTAL_HALO` | 10 (OpenLane `TapEndcapInsertion` var default) | **20** | none |
+| `FP_MACRO_VERTICAL_HALO` | 10 (same) | **20** | none |
+
+All three bear directly on the congestion failure under investigation in D-022.
+`FP_TAPCELL_DIST` at 7 rather than 13 produced 63,928 tap cells — **62% of all
+103,649 instances** in `RUN_2026-08-27_13-18-13` — every one of them tying to
+met1 power rails, on the layer that reached 80.34% usage and carried 101,478 of
+301,158 total overflow. The halos at 20 project 40 um of placement blockage
+between adjacent macros rather than 20.
+
+None appears in this journal, in `syn/constraints.sdc`'s comments, or in any
+document under `docs/`. They were set at some point and carried through every
+run since.
+
+**Class.** This is the third instance in this project of an explicit value with
+nothing behind it: `RSZ_DONT_TOUCH_LIST` was `null` in every run while the SDC
+stated the protection had been moved there (D-023); `scripts/sdc_assert.tcl` was
+presented in `docs/artifacts/03_constraint_audit.md` as the gate preventing
+recurrence of the dead-exception bug and was never sourced (D-023); and these
+three overrides look deliberate precisely because they are explicit.
+
+**Status.** Recorded, not changed. `FP_TAPCELL_DIST` stays at 7 for now so that
+the congestion investigation keeps one variable at a time. Whether tap cells
+consume incremental met1 routing resource, or only the power rails that exist at
+0.48 um per row regardless, is unresolved — the rails are already counted in the
+structural derate, so the taps may cost nothing beyond their pin geometry.
+
+### D-025 — 2026-08-27 — the die-shrink hypothesis is refuted by arithmetic, and the comparison that motivated it was invalid
+
+**The model.** met1 original resource scales with die area; structural derate is
+macro blockage plus PDN rails and adjustment (~16.6%):
+
+    met1_capacity(A) = 0.419 x (0.834*A - M)
+
+At A = 4,840,000 um2 and M = 1,829,547 this predicts 924,738 against a measured
+925,718 — 0.1%.
+
+**Applied.** M is fixed by macro count. Demand scales as sqrt(placeable area);
+capacity scales as (0.834A - M), which collapses faster.
+
+| die | macro % | met1 capacity | placeable | predicted demand | usage |
+|---|---|---|---|---|---|
+| 2200^2 | 37.8% | 925,718 | 2,671,653 | 533,313 | 58% |
+| 1800^2 | 56.5% | 365,625 | 1,183,653 | 354,974 | 97% |
+| 1700^2 | 63.3% | 243,319 | 858,153 | 302,388 | **124%** |
+
+Shrinking to 1700 cuts demand 43% and capacity 74%. The run was not made.
+
+**The invalid comparison.** The dispersion hypothesis rested on 356 um/cell in
+this run against 37 um/cell in `canonical_v4_restore`, attributed to placement
+density. Densities were 12.3% and 16.1% — nearly the same. The real difference is
+that canonical's macros were the hand-drawn abstracts of D-020, whose GDS
+contained `{68 met1, 81 areaid, 235 prBoundary}` and whose LEF blocked
+essentially nothing. Real SRAM blocks met1 and met2 as full-area rectangles and
+met3 densely across 37.8% of the die. The 9.6x wirelength gap is **macro
+opacity**, not dispersion. That comparison was used three times before it was
+checked.
+
+**Caveat on the refutation.** GRT failed with 301,158 overflow at 68.6% *average*
+usage and per-GCell maxima of 81 H / 141 V. The failure is local. Global capacity
+arithmetic correctly rules out the die shrink, which makes global capacity worse,
+but it does not establish that reducing M fixes local hotspots.
+
+### D-026 — 2026-08-27 — feature_buffer is already at minimum macro count; D-F7 as stated is wrong
+
+The Master Register's D-F7 reads "feature_buffer 16 KB, peak live 5,408 B -> 33%
+used, macro could halve." The 33% is computed against 16,384 bytes across both
+banks. **The banks are not fungible.**
+
+From `rtl/memory/feature_buffer.v`: bank0 holds CONV1 output at 26x26x8 = 5,408
+entries; bank1 holds POOL1 output at 13x13x8 = 1,352. The header records that
+read and write always target opposite banks in every FSM state, so port 0 and
+port 1 never contend on one instance. Minimum instances are therefore
+ceil(5408/1024) = 6 for bank0 and ceil(1352/1024) = 2 for bank1 — **8, plus
+image_buffer = 9, which is the current count.**
+
+**The `0x1FFF` sentinel is not the obstacle.** `act_wr_addr <= 13'h1FFF` is set at
+ST_LOAD and at both CONV entries; the write path pre-increments before the first
+real write, so 0x1FFF+1 wraps to 0. At 12 bits, 0xFFF+1 wraps identically. What
+broke when depth went to 4096 at commit `ee6f716` was **capacity**: 4096 < 5,408,
+so the last 1,312 CONV1 entries overwrote the first 1,312 and POOL1 read
+corrupted data. Unrelated to the sentinel.
+
+**What could reduce M**, none of them config changes:
+1. `sky130_sram_2kbyte_1rw1r_32x512_8` — 0.0576 b/um2 vs 0.0403, 43% denser per
+   bit. 6,760 bytes fits in 4 instances, M -> 1,138,152 um2 (-38%). Requires a
+   4:1 byte mux on read and `wmask` byte-enables on write; the current wrapper
+   ties `wmask0` to 1'b1 and the datapath is 8-bit.
+2. Fused conv-pool: only 2 rows of 26x8 = 416 bytes need be live. Significant FSM
+   restructure to a datapath verified at 497/500.
+3. Accept 9 macros and attack demand rather than capacity.
