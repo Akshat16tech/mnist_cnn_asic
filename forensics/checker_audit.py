@@ -2,53 +2,91 @@
 """
 forensics/checker_audit.py
 
-Introspect every MetricChecker step registered in OpenLane 2, intersect it with
-the step list of the flow that actually ran, resolve the config variable that
-arms each checker, and emit a verdict against a run's resolved.json.
+Introspect every MetricChecker step registered in OpenLane 2, resolve the
+threshold each one actually uses, and emit a verdict against a run's
+resolved.json plus the metrics on disk.
 
-Verdicts
-  GATES           Checker raises on ANY nonzero value of its metric.
-                  (bool arming var == True, OR numeric threshold <= 0,
-                   OR the checker declares no arming variable at all)
-  GATES-NARROWLY  Numeric arming var resolved to a threshold > 0. The checker
-                  only raises above that value; everything at or below passes.
-  REPORTS-ONLY    Arming var resolved to None / False. Step executes, emits its
-                  metric, and can never raise.
-  NO-CHECKER      No such checker step in this flow's Steps list. Nothing gates
-                  that metric in this run at all.
+WHY v2 EXISTS
+-------------
+v1 inferred thresholds from the type of a checker's single config_var. That was
+wrong twice, and the tool caught both:
 
-Extra columns that matter more than the verdict:
-  reached     did the step actually execute in this run (dir + state_out.json)
-  observed    the metric value found in the run's merged metrics
-  would_fire  given observed value vs resolved threshold, did/would it raise
+  1. Checker.WireLength declares config_vars = [ERROR_ON_LONG_WIRE] (bool) but
+     OVERRIDES get_threshold() to return the PDK variable WIRE_LENGTH_THRESHOLD,
+     which is not in config_vars at all. v1 assumed bool -> threshold 0 and
+     reported would_fire=YES on a run that legitimately passed.
 
-`would_fire == no` with `verdict == REPORTS-ONLY` means the run is clean because
-the gate was disarmed, not because the design is clean. That distinction is the
-whole point of this script.
+  2. The timing checkers declare config_vars = [TIMING_VIOLATION_CORNERS], a
+     List[str] of corner globs. v1 did not recognise the type and fell through
+     to REPORTS-ONLY -- a default that looks like a measurement and is not.
 
-Must run inside the OpenLane 2 environment (nix shell / venv) because it imports
-the openlane package to introspect the step registry.
+v2 does not infer. It calls MetricChecker.get_threshold() through a config shim
+backed by the run's own resolved.json, and reports UNKNOWN when that fails.
+A forensics tool that silently defaults to "disarmed" is the exact failure class
+it exists to detect.
+
+SOURCE FACTS THIS RELIES ON (openlane/steps/checker.py, 2.3.10)
+---------------------------------------------------------------
+  line  99  MetricChecker.get_threshold(self) -> Optional[Decimal]
+  line 106  threshold = self.get_threshold()
+  line 108  if threshold is None:              -> check is skipped
+  line 113  metric_value = state_in.metrics.get(self.metric_name)
+  line 115  if metric_value > threshold:       -> STRICTLY greater
+  line  79  deferred: ClassVar[bool] = True    -> default is deferred
+  line 271  WireLength.get_threshold reads config["WIRE_LENGTH_THRESHOLD"]
+
+  NOTE: the generated docstring at line 92 says ">=" while the code at line 115
+  says ">". They disagree. This script follows the CODE.
+
+VERDICTS
+--------
+  GATES                threshold resolved <= 0, no corner scoping. Any value
+                       above it fires. (threshold 0 + strict > means >= 1.)
+  GATES-NARROWLY       threshold resolved > 0. Fires only above that value.
+  GATES-CORNER-SCOPED  armed, but a List[str] corner glob restricts which
+                       corners are counted. See masked / worst_out_scope.
+  REPORTS-ONLY         get_threshold() returned None. Check is skipped
+                       (checker.py line 108). This is a real disarm.
+  NO-CHECKER           step is not in this flow's Steps list.
+  UNKNOWN              threshold could not be resolved. NOT a claim that the
+                       checker is disarmed. See the note column.
+
+KEY COLUMNS
+-----------
+  masked      YES  the worst OUT-OF-SCOPE corner exceeds the threshold while
+                   the worst IN-SCOPE corner does not. The run passed because
+                   the violating corner was excluded by the glob, not because
+                   the design is clean. This is the column to read.
+  would_fire  computed from the scoped value when a glob applies, else from
+                   the bare metric.
+
+Requires the OpenLane 2 environment (it imports openlane).
 
 Usage
-  python3 forensics/checker_audit.py runs/RUN_2026-08-20_11-04-33
+  python3 forensics/checker_audit.py <run_dir>
+  python3 forensics/checker_audit.py <run_dir> --wide
   python3 forensics/checker_audit.py <run_dir> --csv audit.csv
-  python3 forensics/checker_audit.py <run_dir> --flow Classic
-  python3 forensics/checker_audit.py <run_dir> --all-registered
+  python3 forensics/checker_audit.py <run_dir> --only-gaps
+  python3 forensics/checker_audit.py <run_dir> --source Checker.HoldViolations
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import fnmatch
+import inspect
 import json
 import os
 import re
 import sys
 import typing
+from collections.abc import Mapping
 from decimal import Decimal, InvalidOperation
 from typing import Any, Dict, List, Optional, Tuple
 
 MISSING = object()
+CORNER_SEP = "__corner:"
 
 
 # --------------------------------------------------------------------------- #
@@ -62,8 +100,7 @@ def load_openlane():
     except Exception as e:  # noqa: BLE001
         sys.exit(
             "FATAL: cannot import openlane (%s).\n"
-            "Run this inside the OpenLane 2 environment "
-            "(nix-shell / `source venv/bin/activate`)." % e
+            "Run this inside the OpenLane 2 environment." % e
         )
     MetricChecker = None
     try:
@@ -142,20 +179,6 @@ def flow_step_ids(Flow, flow_name: str) -> Optional[List[str]]:
     return out
 
 
-def arming_variable(cls):
-    """The config Variable that arms this checker, or None if unconditional."""
-    cvs = list(getattr(cls, "config_vars", []) or [])
-    if not cvs:
-        return None
-    if len(cvs) == 1:
-        return cvs[0]
-    for v in cvs:
-        n = str(getattr(v, "name", "")).upper()
-        if n.startswith("ERROR_ON") or n.startswith("QUIT_ON") or n.endswith("_THRESHOLD"):
-            return v
-    return cvs[0]
-
-
 # --------------------------------------------------------------------------- #
 # type classification
 # --------------------------------------------------------------------------- #
@@ -181,10 +204,13 @@ def unwrap_optional(t) -> Tuple[Any, bool]:
 
 
 def classify_type(t) -> str:
+    """-> bool | numeric | strlist | other"""
     if isinstance(t, str):
         low = t.lower()
         if "bool" in low:
             return "bool"
+        if "list" in low and "str" in low:
+            return "strlist"
         if "int" in low or "decimal" in low or "float" in low:
             return "numeric"
         return "other"
@@ -193,6 +219,14 @@ def classify_type(t) -> str:
         return "bool"
     if base in (int, float, Decimal):
         return "numeric"
+    origin = typing.get_origin(base)
+    if origin in (list, set, tuple):
+        args = typing.get_args(base)
+        if args and args[0] is str:
+            return "strlist"
+        return "other"
+    if base is list:
+        return "strlist"
     return "other"
 
 
@@ -205,6 +239,131 @@ def to_decimal(v) -> Optional[Decimal]:
         return Decimal(str(v))
     except (InvalidOperation, ValueError, TypeError):
         return None
+
+
+def classify_vars(cls) -> Dict[str, Any]:
+    """
+    Split a checker's config_vars by role instead of collapsing to one.
+      arming  : bool ERROR_ON_* / QUIT_ON_*
+      scope   : List[str] corner globs
+      thresh  : numeric *_THRESHOLD
+      other   : everything else
+    """
+    roles: Dict[str, Any] = {"arming": None, "scope": None, "thresh": None, "other": []}
+    for v in list(getattr(cls, "config_vars", []) or []):
+        name = str(getattr(v, "name", ""))
+        kind = classify_type(getattr(v, "type", None))
+        up = name.upper()
+        if kind == "bool" and (up.startswith("ERROR_ON") or up.startswith("QUIT_ON")):
+            roles["arming"] = roles["arming"] or v
+        elif kind == "strlist":
+            roles["scope"] = roles["scope"] or v
+        elif kind == "numeric" and up.endswith("THRESHOLD"):
+            roles["thresh"] = roles["thresh"] or v
+        elif kind == "bool" and roles["arming"] is None:
+            roles["arming"] = v
+        else:
+            roles["other"].append(v)
+    return roles
+
+
+def source_config_keys(cls) -> List[str]:
+    """Every self.config["KEY"] literal in this class's own source."""
+    try:
+        src = inspect.getsource(cls)
+    except Exception:  # noqa: BLE001
+        return []
+    keys = re.findall(r'self\.config\[\s*["\']([A-Z0-9_]+)["\']\s*\]', src)
+    seen, out = set(), []
+    for k in keys:
+        if k not in seen:
+            seen.add(k)
+            out.append(k)
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# config shim: call the checker's own get_threshold()
+# --------------------------------------------------------------------------- #
+
+class ResolvedConfig(Mapping):
+    """
+    Duck-types openlane's Config for the narrow purpose of calling
+    MetricChecker.get_threshold(). Numeric scalars are handed back as Decimal
+    because WireLength.get_threshold asserts isinstance(threshold, Decimal).
+    """
+
+    def __init__(self, d: Dict[str, Any]):
+        self._d = dict(d)
+
+    @staticmethod
+    def _coerce(v):
+        if v is None or isinstance(v, bool):
+            return v
+        if isinstance(v, (int, float)):
+            return Decimal(str(v))
+        if isinstance(v, str):
+            s = v.strip()
+            if re.fullmatch(r"[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?", s):
+                try:
+                    return Decimal(s)
+                except InvalidOperation:
+                    return v
+            return v
+        return v
+
+    def __getitem__(self, k):
+        if k not in self._d:
+            raise KeyError(k)
+        return self._coerce(self._d[k])
+
+    def get(self, k, default=None):
+        if k not in self._d:
+            return default
+        return self._coerce(self._d[k])
+
+    def __iter__(self):
+        return iter(self._d)
+
+    def __len__(self):
+        return len(self._d)
+
+    def __contains__(self, k):
+        return k in self._d
+
+
+def resolve_threshold(cls, resolved: Dict[str, Any]):
+    """
+    Call the checker's real get_threshold() with a shimmed config.
+
+    -> (status, threshold, detail)
+       status: "ok"      threshold is a Decimal or None, authoritative
+               "failed"  could not call it; threshold meaningless
+    """
+    cfg = ResolvedConfig(resolved)
+    try:
+        Shim = type("Shim_%s" % cls.__name__, (cls,), {"config": cfg})
+    except Exception as e:  # noqa: BLE001
+        return ("failed", None, "cannot subclass: %s" % e)
+
+    try:
+        inst = object.__new__(Shim)
+    except Exception as e:  # noqa: BLE001
+        return ("failed", None, "cannot allocate: %s" % e)
+
+    try:
+        t = Shim.get_threshold(inst)
+    except KeyError as e:
+        return ("failed", None, "get_threshold needs config key %s (absent)" % e)
+    except Exception as e:  # noqa: BLE001
+        return ("failed", None, "get_threshold raised %s: %s" % (type(e).__name__, e))
+
+    if t is None:
+        return ("ok", None, "get_threshold() returned None -> check skipped")
+    d = to_decimal(t)
+    if d is None:
+        return ("failed", None, "get_threshold returned non-numeric %r" % (t,))
+    return ("ok", d, "get_threshold() via config shim")
 
 
 # --------------------------------------------------------------------------- #
@@ -233,7 +392,6 @@ def load_resolved(run_dir: str) -> Dict[str, Any]:
 
 
 def step_dirs(run_dir: str) -> List[Tuple[int, str, str]]:
-    """[(index, slug, abspath)] sorted by index."""
     out = []
     try:
         entries = os.listdir(run_dir)
@@ -252,7 +410,6 @@ def step_dirs(run_dir: str) -> List[Tuple[int, str, str]]:
 
 
 def merged_metrics(run_dir: str) -> Dict[str, Any]:
-    """Union of metrics from every state_out.json, applied in step order."""
     merged: Dict[str, Any] = {}
     for _idx, _slug, full in step_dirs(run_dir):
         so = read_json(os.path.join(full, "state_out.json"))
@@ -268,142 +425,245 @@ def merged_metrics(run_dir: str) -> Dict[str, Any]:
 
 
 def execution_state(run_dir: str) -> Dict[str, Dict[str, Any]]:
-    """slug -> {index, dir, started, completed}"""
     res: Dict[str, Dict[str, Any]] = {}
     for idx, slug, full in step_dirs(run_dir):
         res[slug] = {
             "index": idx,
             "dir": os.path.basename(full),
-            "started": True,
             "completed": os.path.exists(os.path.join(full, "state_out.json")),
         }
     return res
 
 
 def metric_lookup(metrics: Dict[str, Any], name: str):
-    """Exact hit, else worst across __corner: / __iter: suffixed variants."""
+    """The bare metric, which is what MetricChecker.check() reads (line 113)."""
     if name in metrics:
         return metrics[name], name
-    variants = [(k, v) for k, v in metrics.items() if k.startswith(name + "__")]
-    if not variants:
-        return MISSING, ""
-    best_k, best_v, best_d = "", MISSING, None
-    for k, v in variants:
-        d = to_decimal(v)
-        if d is None:
-            continue
-        if best_d is None or d > best_d:
-            best_k, best_v, best_d = k, v, d
-    if best_v is MISSING:
-        return variants[0][1], variants[0][0]
-    return best_v, best_k
+    return MISSING, ""
+
+
+def corner_variants(metrics: Dict[str, Any], name: str) -> List[Tuple[str, Optional[Decimal]]]:
+    """[(corner_name, value)] for every __corner: variant of this metric."""
+    out = []
+    pre = name + CORNER_SEP
+    for k, v in metrics.items():
+        if k.startswith(pre):
+            out.append((k[len(pre):], to_decimal(v)))
+    out.sort(key=lambda t: t[0])
+    return out
+
+
+def glob_split(variants: List[Tuple[str, Optional[Decimal]]], globs: List[str]):
+    """
+    Split per-corner values by glob match.
+    -> (inside, outside) as lists of (corner, value)
+    """
+    inside, outside = [], []
+    for corner, val in variants:
+        hit = any(fnmatch.fnmatchcase(corner, g) for g in globs) if globs else True
+        (inside if hit else outside).append((corner, val))
+    return inside, outside
+
+
+def worst_of(pairs: List[Tuple[str, Optional[Decimal]]]):
+    """
+    Worst = maximum. Every MetricChecker compares `metric_value > threshold`
+    (checker.py line 115), so larger is always worse regardless of metric.
+    """
+    numeric = [(c, v) for c, v in pairs if v is not None]
+    if not numeric:
+        return ("", None)
+    c, v = max(numeric, key=lambda t: t[1])
+    return (c, v)
 
 
 # --------------------------------------------------------------------------- #
-# verdict
+# row construction
 # --------------------------------------------------------------------------- #
 
-def compute_verdict(cls, var, in_flow: bool, resolved: Dict[str, Any]):
-    """-> (verdict, threshold_or_None, var_name, resolved_repr, value_source, note)"""
+def compute_row(sid, cls, in_flow, resolved, metrics, exec_state) -> Dict[str, Any]:
+    roles = classify_vars(cls)
+    mname = getattr(cls, "metric_name", "")
+
+    arming = roles["arming"]
+    scope = roles["scope"]
+
+    arming_name = str(getattr(arming, "name", "")) if arming else ""
+    scope_name = str(getattr(scope, "name", "")) if scope else ""
+
+    def resolved_repr(vname, var):
+        if not vname:
+            return "-", ""
+        if vname in resolved:
+            return repr(resolved[vname]), "resolved.json"
+        return (repr(getattr(var, "default", None)),
+                "variable default (ABSENT from resolved.json)")
+
+    arming_val, arming_src = resolved_repr(arming_name, arming)
+    scope_val, scope_src = resolved_repr(scope_name, scope)
+
+    globs: List[str] = []
+    if scope_name:
+        raw = resolved.get(scope_name, getattr(scope, "default", None))
+        if isinstance(raw, str):
+            globs = [raw]
+        elif isinstance(raw, (list, tuple)):
+            globs = [str(x) for x in raw]
+
+    tstat, threshold, tdetail = resolve_threshold(cls, resolved)
+
+    observed, key_used = metric_lookup(metrics, mname)
+    variants = corner_variants(metrics, mname)
+    inside, outside = glob_split(variants, globs)
+    c_in, v_in = worst_of(inside)
+    c_out, v_out = worst_of(outside)
+
+    # A bool ERROR_ON_* var resolved False disarms the checker regardless of
+    # what get_threshold() returns. checker.py's base get_threshold() yields 0
+    # for these, so consulting the threshold alone reports GATES on a disarmed
+    # checker. v1 had the mirror-image bug: it defaulted unrecognised types to
+    # REPORTS-ONLY. Both are the tool asserting what it did not measure.
+    arming_off = False
+    if arming is not None:
+        raw_arm = resolved.get(arming_name, getattr(arming, "default", None))
+        arming_off = (raw_arm is None) or (raw_arm is False)
+
     if not in_flow:
-        return ("NO-CHECKER", None,
-                getattr(var, "name", "") if var else "",
-                "", "n/a", "step not in flow Steps list")
-
-    if var is None:
-        return ("GATES", Decimal(0), "", "", "hardcoded",
-                "no config_vars; unconditional")
-
-    vname = str(getattr(var, "name", ""))
-    vtype = getattr(var, "type", None)
-    kind = classify_type(vtype)
-
-    raw = resolved.get(vname, MISSING)
-    if raw is MISSING:
-        raw = getattr(var, "default", None)
-        source = "variable default (ABSENT from resolved.json)"
+        verdict, note = "NO-CHECKER", "step not in flow Steps list"
+    elif tstat == "failed":
+        verdict, note = "UNKNOWN", tdetail
+    elif arming_off:
+        verdict, note = ("REPORTS-ONLY",
+                         "%s resolved %r -> checker disarmed" % (arming_name, raw_arm))
+    elif threshold is None:
+        verdict, note = "REPORTS-ONLY", tdetail
+    elif globs and variants:
+        verdict = "GATES-CORNER-SCOPED"
+        note = "counts only corners matching %s (%d of %d)" % (
+            globs, len(inside), len(variants))
+    elif threshold <= 0:
+        verdict, note = "GATES", "threshold %s, strict > (checker.py:115)" % threshold
     else:
-        source = "resolved.json"
-    rep = "null" if raw is None else repr(raw)
+        verdict, note = "GATES-NARROWLY", "fires only above %s" % threshold
 
-    if kind == "bool":
-        truthy = bool(raw) if raw is not None else False
-        if truthy:
-            return ("GATES", Decimal(0), vname, rep, source, "bool arming var")
-        return ("REPORTS-ONLY", None, vname, rep, source, "bool arming var false/null")
+    # would_fire: scoped value when a glob applies, else the bare metric
+    if verdict in ("NO-CHECKER", "REPORTS-ONLY"):
+        would = "n/a" if verdict == "NO-CHECKER" else "no (threshold None)"
+    elif verdict == "UNKNOWN":
+        would = "unknown"
+    else:
+        cand = v_in if (globs and inside) else to_decimal(observed)
+        if cand is None:
+            would = "unknown (metric absent)"
+        else:
+            would = "YES" if cand > threshold else "no"
 
-    if kind == "numeric":
-        if raw is None:
-            return ("REPORTS-ONLY", None, vname, rep, source,
-                    "threshold null -> check skipped")
-        d = to_decimal(raw)
-        if d is None:
-            return ("REPORTS-ONLY", None, vname, rep, source,
-                    "threshold unparseable")
-        if d <= 0:
-            return ("GATES", d, vname, rep, source, "threshold <= 0")
-        return ("GATES-NARROWLY", d, vname, rep, source,
-                "fires only above %s" % d)
+    masked = "-"
+    if verdict == "GATES-CORNER-SCOPED" and threshold is not None:
+        if v_out is not None and v_out > threshold and (v_in is None or v_in <= threshold):
+            masked = "YES"
+        elif v_out is not None:
+            masked = "no"
 
-    return ("REPORTS-ONLY", None, vname, rep, source,
-            "unrecognised arming var type %r" % (vtype,))
+    slug = ol_slugify(sid)
+    st = exec_state.get(slug)
+    if st is None:
+        reached = "no"
+    elif st["completed"]:
+        reached = "yes"
+    else:
+        reached = "started-no-output"
+
+    return {
+        "step_id": sid,
+        "verdict": verdict,
+        "would_fire": would,
+        "masked": masked,
+        "reached": reached,
+        "deferred": str(bool(getattr(cls, "deferred", False))).lower(),
+        "arming_var": arming_name or "-",
+        "arming_value": arming_val,
+        "arming_src": arming_src or "-",
+        "scope_var": scope_name or "-",
+        "scope_globs": ";".join(globs) if globs else "-",
+        "scope_src": scope_src or "-",
+        "threshold": "-" if threshold is None else str(threshold),
+        "threshold_src": tdetail,
+        "metric_name": mname,
+        "observed_bare": "-" if observed is MISSING else str(observed),
+        "n_corners": str(len(variants)),
+        "worst_in_scope": "-" if v_in is None else str(v_in),
+        "corner_in": c_in or "-",
+        "worst_out_scope": "-" if v_out is None else str(v_out),
+        "corner_out": c_out or "-",
+        "config_keys_read": ";".join(source_config_keys(cls)) or "-",
+        "note": note,
+    }
 
 
-def compute_would_fire(verdict, threshold, observed):
-    if verdict == "NO-CHECKER":
-        return "n/a"
-    if verdict == "REPORTS-ONLY":
-        return "no (disarmed)"
-    if observed is MISSING:
-        return "unknown (metric absent)"
-    d = to_decimal(observed)
-    if d is None:
-        return "unknown (unparseable)"
-    if threshold is None:
-        threshold = Decimal(0)
-    return "YES" if d > threshold else "no"
+CSV_COLUMNS = [
+    "step_id", "verdict", "would_fire", "masked", "reached", "deferred",
+    "arming_var", "arming_value", "arming_src",
+    "scope_var", "scope_globs", "scope_src",
+    "threshold", "threshold_src",
+    "metric_name", "observed_bare", "n_corners",
+    "worst_in_scope", "corner_in", "worst_out_scope", "corner_out",
+    "config_keys_read", "note",
+]
 
-
-# --------------------------------------------------------------------------- #
-# output
-# --------------------------------------------------------------------------- #
-
-COLUMNS = [
-    "step_id", "verdict", "would_fire", "reached", "deferred",
-    "arming_var", "resolved_value", "threshold", "value_source",
-    "metric_name", "metric_key_used", "observed", "note",
+NARROW_COLUMNS = [
+    "step_id", "verdict", "would_fire", "masked", "reached",
+    "arming_var", "arming_value", "scope_globs", "threshold",
+    "observed_bare", "worst_in_scope", "worst_out_scope", "corner_out", "note",
 ]
 
 
-def print_table(rows: List[Dict[str, Any]]) -> None:
-    widths = {c: len(c) for c in COLUMNS}
+def print_table(rows: List[Dict[str, Any]], columns: List[str]) -> None:
+    widths = {c: len(c) for c in columns}
     for r in rows:
-        for c in COLUMNS:
+        for c in columns:
             widths[c] = max(widths[c], len(str(r.get(c, ""))))
-    line = "  ".join(c.ljust(widths[c]) for c in COLUMNS)
-    print(line)
-    print("  ".join("-" * widths[c] for c in COLUMNS))
+    print("  ".join(c.ljust(widths[c]) for c in columns))
+    print("  ".join("-" * widths[c] for c in columns))
     for r in rows:
-        print("  ".join(str(r.get(c, "")).ljust(widths[c]) for c in COLUMNS))
+        print("  ".join(str(r.get(c, "")).ljust(widths[c]) for c in columns))
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Audit OpenLane 2 metric checkers against a run.")
+    ap = argparse.ArgumentParser(
+        description="Audit OpenLane 2 metric checkers against a run.")
     ap.add_argument("run_dir")
     ap.add_argument("--flow", default=None,
                     help="Flow name. Default: meta.flow from resolved.json, else Classic.")
     ap.add_argument("--all-registered", action="store_true",
                     help="Include checkers not in the flow (they report NO-CHECKER).")
     ap.add_argument("--csv", default=None)
+    ap.add_argument("--wide", action="store_true", help="Print every column.")
     ap.add_argument("--only-gaps", action="store_true",
-                    help="Show only rows that are not GATES.")
+                    help="Hide plain GATES rows.")
+    ap.add_argument("--source", default=None, metavar="STEP_ID",
+                    help="Dump the source of one checker class and exit.")
     args = ap.parse_args()
+
+    Step, Flow, MetricChecker = load_openlane()
+
+    if args.source:
+        try:
+            cls = Step.factory.get(args.source)
+        except Exception as e:  # noqa: BLE001
+            sys.exit("FATAL: %s" % e)
+        if cls is None:
+            sys.exit("FATAL: no step %r" % args.source)
+        try:
+            print(inspect.getsource(cls))
+        except Exception as e:  # noqa: BLE001
+            sys.exit("FATAL: cannot read source: %s" % e)
+        return 0
 
     run_dir = os.path.abspath(args.run_dir)
     if not os.path.isdir(run_dir):
         sys.exit("FATAL: %s is not a directory" % run_dir)
 
-    Step, Flow, MetricChecker = load_openlane()
     resolved = load_resolved(run_dir)
     meta = resolved.get("meta") or {}
     flow_name = args.flow or meta.get("flow") or "Classic"
@@ -412,8 +672,7 @@ def main() -> int:
     if fsteps is None:
         print("WARNING: flow %r has no static Steps list; treating every "
               "registered checker as in-flow." % flow_name, file=sys.stderr)
-        fsteps = []
-        in_flow_known = False
+        fsteps, in_flow_known = [], False
     else:
         in_flow_known = True
     flow_set = set(fsteps)
@@ -430,72 +689,53 @@ def main() -> int:
         in_flow = (sid in flow_set) if in_flow_known else True
         if not in_flow and not args.all_registered:
             continue
+        rows.append(compute_row(sid, cls, in_flow, resolved, metrics, exec_state))
 
-        var = arming_variable(cls)
-        verdict, threshold, vname, rep, source, note = compute_verdict(
-            cls, var, in_flow, resolved
-        )
-
-        mname = getattr(cls, "metric_name", "")
-        observed, key_used = metric_lookup(metrics, mname)
-
-        slug = ol_slugify(sid)
-        st = exec_state.get(slug)
-        if st is None:
-            reached = "no"
-        elif st["completed"]:
-            reached = "yes"
-        else:
-            reached = "started-no-output"
-
-        rows.append({
-            "step_id": sid,
-            "verdict": verdict,
-            "would_fire": compute_would_fire(verdict, threshold, observed),
-            "reached": reached,
-            "deferred": str(bool(getattr(cls, "deferred", False))).lower(),
-            "arming_var": vname or "-",
-            "resolved_value": rep or "-",
-            "threshold": "-" if threshold is None else str(threshold),
-            "value_source": source,
-            "metric_name": mname,
-            "metric_key_used": key_used or "-",
-            "observed": "-" if observed is MISSING else str(observed),
-            "note": note,
-        })
-
-    order = {"GATES": 0, "GATES-NARROWLY": 1, "REPORTS-ONLY": 2, "NO-CHECKER": 3}
+    order = {"GATES": 0, "GATES-NARROWLY": 1, "GATES-CORNER-SCOPED": 2,
+             "REPORTS-ONLY": 3, "UNKNOWN": 4, "NO-CHECKER": 5}
     rows.sort(key=lambda r: (order.get(r["verdict"], 9), r["step_id"]))
-    if args.only_gaps:
-        rows = [r for r in rows if r["verdict"] != "GATES"]
+    shown = [r for r in rows if r["verdict"] != "GATES"] if args.only_gaps else rows
 
     print("run        : %s" % run_dir)
     print("config     : %s" % resolved.get("__source_file__", "?"))
     print("flow       : %s%s" % (flow_name, "" if in_flow_known else "  (no static Steps list)"))
     print("openlane   : %s" % (meta.get("openlane_version") or "unknown"))
     print("design     : %s" % (resolved.get("DESIGN_NAME") or "?"))
-    print("checkers   : %d registered, %d shown" % (len(checkers), len(rows)))
+    print("checkers   : %d registered, %d shown" % (len(checkers), len(shown)))
     print("metrics    : %d keys merged from state_out.json chain" % len(metrics))
     print()
-    print_table(rows)
+    print_table(shown, CSV_COLUMNS if args.wide else NARROW_COLUMNS)
 
     counts: Dict[str, int] = {}
     for r in rows:
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
     print()
     print("verdict counts: " + ", ".join("%s=%d" % (k, counts[k]) for k in sorted(counts)))
+
     fired = [r["step_id"] for r in rows if r["would_fire"] == "YES"]
     if fired:
-        print("would_fire=YES: " + ", ".join(fired))
+        print("would_fire=YES        : " + ", ".join(fired))
+
+    maskd = [r["step_id"] for r in rows if r["masked"] == "YES"]
+    if maskd:
+        print("MASKED BY CORNER GLOB : " + ", ".join(maskd))
+        print("  -> a corner outside the glob exceeds the threshold; the run")
+        print("     passed on corner selection, not on the design.")
+
+    unk = [r["step_id"] for r in rows if r["verdict"] == "UNKNOWN"]
+    if unk:
+        print("UNKNOWN (not a pass)  : " + ", ".join(unk))
+
     silent = [r["step_id"] for r in rows
-              if r["verdict"] in ("REPORTS-ONLY", "NO-CHECKER") and r["observed"] not in ("-", "0", "0.0")]
+              if r["verdict"] == "REPORTS-ONLY"
+              and r["observed_bare"] not in ("-", "0", "0.0")]
     if silent:
-        print("NONZERO METRIC BEHIND A DISARMED/ABSENT GATE: " + ", ".join(silent))
+        print("NONZERO BEHIND A REAL DISARM: " + ", ".join(silent))
 
     if args.csv:
         os.makedirs(os.path.dirname(os.path.abspath(args.csv)) or ".", exist_ok=True)
         with open(args.csv, "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=COLUMNS)
+            w = csv.DictWriter(fh, fieldnames=CSV_COLUMNS)
             w.writeheader()
             w.writerows(rows)
         print("\nwrote %s" % args.csv)
