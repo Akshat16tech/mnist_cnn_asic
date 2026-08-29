@@ -1819,3 +1819,75 @@ corrupted data. Unrelated to the sentinel.
 2. Fused conv-pool: only 2 rows of 26x8 = 416 bytes need be live. Significant FSM
    restructure to a datapath verified at 497/500.
 3. Accept 9 macros and attack demand rather than capacity.
+
+### D-027 — 2026-08-29 — CLOSED — perimeter macro arrangement takes GRT overflow from 301,158 to zero
+
+**Result.** `RUN_2026-08-29_00-51-54`, step 38:
+
+| layer | 3x3 usage | perimeter usage | 3x3 overflow | perimeter overflow |
+|---|---|---|---|---|
+| met1 | 80.34% | **28.52%** | 101,478 | **0** |
+| met2 | 70.78% | **31.15%** | 69,758 | **0** |
+| met3 | 46.57% | 24.82% | 35,078 | **0** |
+| met4 | 41.55% | 23.72% | 16,768 | **0** |
+| met5 | 39.36% | 21.01% | 5,678 | **0** |
+| total | 68.60% | **28.00%** | **301,158** | **0** |
+
+Max H and Max V are 0 on every layer -- no GCell anywhere exceeds capacity.
+Estimated wirelength 12,234,824 -> **6,102,953 um**. `li1` demand, which was an
+unexplained 72,398 against zero capacity in the 3x3 run, is now 0.
+
+**Capacity did not change; demand did.** met1 derated capacity moved 925,718 ->
+914,381, under 2% -- same die, same 9 macros, same 63,928 tap cells, same
+`GRT_ADJUSTMENT` 0.05. met1 demand moved 533,313 -> 260,736. The entire
+difference is where the macros sit.
+
+**Mechanism.** The SRAM LEF blocks met1 and met2 as full-area rectangles
+(`RECT 0.62 0.62 454.68 445.84`) and met3 densely. A 3x3 grid therefore
+partitions the die into four cell regions joined only by two vertical and two
+horizontal corridors, and every net whose endpoints straddle a macro column must
+funnel through one. Moving the macros to the die edges -- 3 bottom, 3 top, 2
+left, 1 right -- leaves a single contiguous 1188 x 1203 um interior with no
+macro inside it and no forced crossings.
+
+**How it was found.** By parsing `after_grt.guide` from the failing run into
+per-200um-bucket met1/met2 segment density. All fifteen densest buckets fell in
+the four channels; the top three were channel intersections at (600,1400),
+(600,1200) and (1400,1200). Nothing in the cell field away from channels. GRT
+reports totals and the GUI shows a heatmap you cannot diff -- the guide file is
+routed geometry and parses in seconds.
+
+**Nine hypotheses were refuted before this one.** WSL memory ceiling (peak RSS
+937 MiB against 5.79 GiB); channel width 30 -> 245 um (met3/met4/met5 were the
+least loaded layers); met5 saturation (39.36%, least loaded of all); hold-repair
+netlist bloat (3,900 buffers, essentially no dlygate); feature_buffer broadcast
+nets (~112,000 um of 12.2M); cell dispersion and the die shrink to 1700 um
+(capacity falls faster than demand -- D-025); macro-count reduction via D-F7
+(feature_buffer is already at minimum instance count -- D-026); and post-GRT
+design repair (the run died at stage 38, two steps before the stage 40 repair it
+was meant to test).
+
+**Detailed routing is a separate, unsolved problem.** DRT reports 270,834
+violations at iteration 4 of a possible 64, converging at ~3% per iteration with
+iteration 2 regressing -- against `canonical_v4_restore`'s 32,882 -> 0 in eight.
+89% of violations are **shorts**: 155,663 on met1, 74,085 on met2, 12,298 on
+met3. Not spacing, not min-area.
+
+The pin access report names the cause:
+
+    #macroGenAp            = 389
+    #macroValidPlanarAp    = 389
+    #macroValidViaAp       = 0
+    #stdCellValidPlanarAp  = 181   (of 27,597 generated)
+
+**Zero valid via access points on all 389 macro pins.** The router cannot drop a
+via onto any SRAM pin; every one must be reached planar, in-layer, on met3 (left
+edge) or met4 (top and bottom). This is consistent with the LEF shipping neither
+`CAPACITANCE` nor `ANTENNAGATEAREA` -- `grep -c` returns 0 for both on
+`sky130_sram_1kbyte_1rw1r_8x1024_8.lef`. It is a property of a PDK part, not of
+this design.
+
+**Status.** Global routing: CLOSED, zero overflow. Detailed routing: OPEN,
+bounded to macro pin access, not congestion. Evidence:
+`docs/evidence/grt_zero_overflow_perimeter.txt`,
+`docs/evidence/macro_placement_perimeter_PASSING.cfg`.
