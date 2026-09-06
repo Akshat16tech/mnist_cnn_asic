@@ -1713,13 +1713,13 @@ containing the async reset distribution.
 byte-identical to `docs/evidence/regression_500_postfix_2026-08-12.log:1021` and,
 per D-016, identical to the golden model image for image. The three failures are
 quantisation losses the fixed-point reference reproduces exactly, not RTL defects.
-`docs/evidence/regression_497of500_2026-08-27.xml`.
+`docs/evidence/regression_500_postfix_2026-08-12.log` (corrected 2026-09-06: the previously cited `regression_497of500_2026-08-27.xml` contains four failures and no result; renamed to `regression_TERMINATED_2026-08-27.xml`).
 
 **Open measurement discrepancy.** `results.xml` reports `sim_time_ns` 1,675,800,090
 for 500 images = 3,351,600 ns each. The testbench clocks at **10 ns**
 (`Clock(dut.clk, 10, units="ns")`) while the SDC and config specify 30 ns, so that
-is 335,160 cycles per image — a **fifth** figure alongside D-G1's 328,650 /
-354,951 / 361,280 / 444,023, and near but not equal to the first. The
+is 335,160 cycles per image — a **fifth** figure alongside 328,650 (`sim/top_results.json`, 2026-08-11, pre-SRAM) /
+354,951 (`docs/PROVENANCE.md`, no surviving run) / 361,280 / 444,023 (`sim_top/test_top.py:10`, RETIRED harness, 30 ns clock), and near but not equal to the first. The
 `ctrl_start`->`done` count is 65,773, identical on every image. Neither number has
 a documented measurement boundary. Unresolved.
 

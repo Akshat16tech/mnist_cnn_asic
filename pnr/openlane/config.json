@@ -138,6 +138,18 @@
         "sky130_fd_sc_hd__conb_1"
     ],
     "STA_MACRO_PRIORITIZE_NL": true,
-    "RSZ_DONT_TOUCH_LIST": null,
-    "RUN_POST_GRT_DESIGN_REPAIR": true
+    "RSZ_DONT_TOUCH_LIST": [
+        "u_rstbuf_axi",
+        "u_rstbuf_fsm",
+        "u_rstbuf_bload",
+        "u_rstbuf_conv",
+        "u_rstbuf_pooltot",
+        "u_rstbuf_maxpool",
+        "u_rstbuf_fc",
+        "u_cbsbuf_a",
+        "u_cbsbuf_b",
+        "u_cbsbuf_c"
+    ],
+    "RUN_POST_GRT_DESIGN_REPAIR": true,
+    "RUN_EQY": true
 }

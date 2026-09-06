@@ -217,6 +217,17 @@ set_timing_derate -cell_delay -data -early 0.95
 # and aborted gpl.tcl (sram_v4 step 27). set_dont_touch is a tool directive, not
 # a timing constraint, and an SDC sourced by every step is the wrong place for it.
 #
+# RESOLVED 2026-08-26 -- CORRECTED 2026-09-06: this was recorded as done and
+# was NOT applied. RSZ_DONT_TOUCH_LIST was `null` in pnr/openlane/config.json
+# and in all 28 runs on disk until 2026-09-06, so the ten instances were
+# unprotected in every run, including canonical_v6_rszcorners where 10 of 12
+# hand-instantiated buffers were resized. Populated 2026-09-06 with the ten
+# cells that survive into the netlist (verified by grep against
+# RUN_2026-08-29_00-51-54/06-yosys-synthesis/mnist_cnn_top.nl.v; u_rstbuf_imgbuf
+# is present in RTL but optimised away, u_rstbuf_featbuf deleted 2026-08-26).
+# No run has yet been made with the key populated.
+#
+# Original entry follows.
 # RESOLVED 2026-08-26: the ten surviving instances are now listed in
 # RSZ_DONT_TOUCH_LIST in pnr/openlane/config.json, which OpenLane applies to
 # resizer steps ONLY. That key was present and null in every run on disk, which
