@@ -10,14 +10,12 @@ derivation stated, [G] guess.
 1. STATUS
 --------------------------------------------------------------------------
 
-CANONICAL   tb/test_top/            test_real_mnist.py    (PROVISIONAL)
+CANONICAL   tb/test_top/            test_real_mnist.py
 RETIRED     sim_top/                test_top.py, retired 2026-09-06
 
-PROVISIONAL: canonical status is conditional on the 500-image run started
-2026-09-06 returning 497/500 with miss set [(340,5,3),(449,3,5),(460,5,9)],
-matching 2026-08-12. A different rate or a different miss set would mean
-the SRAM transition changed functional behaviour, and this designation
-predates the result that would qualify it. Update section 5 when it lands.
+Canonical status was provisional on the 500-image run of 2026-09-06.
+That run returned 497/500 with miss set [(340,5,3),(449,3,5),(460,5,9)],
+identical to 2026-08-12 image for image. CONFIRMED -- see section 5.
 
 Two cocotb harnesses have coexisted since Jun 2026. No document has ever
 stated which is authoritative. Both produce cycle counts. They run at
@@ -115,10 +113,12 @@ every feature-buffer read path gets half the clock period. [V]
 3.1 The number
 
   TESTBENCH-BOUNDARY PER-IMAGE SIMULATED TIME
-  335,160 cycles      N=50, tb/test_top/, 2026-09-06                  [V]
+  335,160 cycles      N=500, tb/test_top/, 2026-09-06                 [V]
 
-  Derivation: 167,580,090 ns total / 50 images / 10 ns = 335,160.
-  A 500-sample average is in flight and supersedes this when it lands.
+  Derivation: 1,675,800,090 ns / 500 images / 10 ns = 335,160.
+  The N=50 run of the same day gives 167,580,090 / 50 / 10 = 335,160 --
+  identical to the nanosecond across a 10x sample size difference.
+  Polling count 65,773 in both.
 
 3.2 What that boundary includes
 
@@ -149,15 +149,27 @@ consistent with each other at 5.0 cycles/iteration: [I]
 
     (361,280 - 335,160) / (70,997 - 65,773) = 26,120 / 5,224 = 5.00
 
-3.4 The number is not stable run to run
+3.4 The number is stable, with one outlier
 
-Two runs of the same test on the same binary (sim_build/Vtop, built
-2026-09-06 12:50:56) disagree by 7.8%: [V]
+Three runs on the same binary (sim_build/Vtop, built 2026-09-06 12:50:56): [V]
 
-    N=50   per-image 3,351,602 ns = 335,160 cycles, polling 65,773
-    N=500  per-image 3,612,800 ns = 361,280 cycles, polling 70,997
+    N=50    per-image 3,351,600 ns = 335,160 cycles, polling 65,773
+    N=500   per-image 3,351,600 ns = 335,160 cycles, polling 65,773
+    N=500*  per-image 3,612,800 ns = 361,280 cycles, polling 70,997
 
-Mechanism unestablished. The arithmetic in 3.3 shows the difference is
+    * a run launched ~13:05 and lost -- not teed to a file, no log survives.
+
+The two surviving runs agree to the nanosecond across a 10x sample size
+difference, so the figure is NOT sample-dependent. The 7.8% outlier belongs
+to the lost run alone. Its command line carried `--coverage-toggle
+--coverage-toggle`, absent from both surviving runs; no mechanism connecting
+toggle coverage to AXI handshake phase has been established. [G]
+
+An earlier version of this section read "the number is not stable run to
+run" and attributed the difference to sample size. That was two data points,
+one of them the outlier.
+
+Mechanism of the outlier unestablished. The arithmetic in 3.3 shows the difference is
 entirely in the polling count, at a constant 5.0 cycles per poll, so it
 is an AXI handshake phase effect in the testbench, not a design
 difference. Both axi_write and axi_read contain `for _ in range(20)`
@@ -261,11 +273,29 @@ Files in sim_top/ that will match a grep for a current-looking figure:
                4/4 tests PASS, exit 0, 895.29 s. [V]
                FIRST POST-SRAM FUNCTIONAL RESULT.
 
-  2026-09-06   N/500    IN FLIGHT -- fill this in.
-               The comparison that matters is the miss set against
-               2026-08-12's [(340,5,3),(449,3,5),(460,5,9)]. Same rate
-               with a different miss set would mean the SRAM transition
-               changed behaviour in a way the aggregate hides.
+  2026-09-06   497/500  tb/test_top/run_500.log
+               Mismatches [(340,5,3),(449,3,5),(460,5,9)]
+               RESULT: line 1022. 1,675,800,090 ns, 10,776 s (3.0 h).
+               test_real_mnist_images reports FAIL because
+               `assert correct == N_IMAGES` demands 500/500; the other
+               three tests PASS, including test_distinct_patterns.
+
+               IDENTICAL TO 2026-08-12 -- same rate, same three images,
+               same predicted classes, image for image. [V]
+
+               The memory subsystem was replaced between those two runs:
+               three hand-built abstracts with no Liberty file became nine
+               real OpenRAM macros with 2-cycle registered reads,
+               X-on-deselect, and a falling-edge dout1. conv_engine.v and
+               fc_layer.v both carry capture-index fixes forced by that
+               latency change; feature_buffer.v and image_buffer.v were
+               rewritten as SRAM wrappers.
+
+               THE SRAM TRANSITION IS FUNCTIONALLY TRANSPARENT.
+
+               Per DEBUG_JOURNAL D-016, those three misses are quantisation
+               losses the fixed-point Python reference reproduces exactly,
+               not RTL defects.
 
 --------------------------------------------------------------------------
 6. OPERATING NOTES

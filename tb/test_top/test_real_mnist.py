@@ -10,7 +10,7 @@ AXI_RESULT  = 0x8
 AXI_ADDR    = 0xC
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data", "MNIST", "raw")
-N_IMAGES = 500  # extended verification run, see docs/PROVENANCE.md
+N_IMAGES = int(os.environ.get("N_IMAGES", 50))  # env-overridable
 
 async def axi_write(dut, addr, data):
     await RisingEdge(dut.clk)

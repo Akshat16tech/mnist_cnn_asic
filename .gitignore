@@ -106,3 +106,10 @@ tb/**/__pycache__/
 *.pre_A3
 *.bak_A3
 *.bak
+forensics/all_runs/
+forensics/*.csv
+forensics/audit_*.txt
+
+# working backups -- keep locally, never commit
+*.bak_*
+*.pre_a

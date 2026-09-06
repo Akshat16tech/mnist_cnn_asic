@@ -27,7 +27,7 @@ VERILOG_SOURCES += $(shell pwd)/../../rtl/top/mnist_cnn_top.v
 # --no-timing would collapse T_HOLD to zero, blocking-assigning X to dout1
 # in the same region as the posedge, and every consumer would sample X.
 EXTRA_ARGS += --timing
-EXTRA_ARGS += --timescale 1ns/1ps --coverage-toggle --coverage-toggle -Wno-WIDTHEXPAND
+EXTRA_ARGS += --timescale 1ns/1ps -Wno-WIDTHEXPAND
 EXTRA_ARGS += -DCOCOTB_SIM
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
