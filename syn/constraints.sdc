@@ -66,6 +66,58 @@
 # were not protecting them (see the warning counts). The port-based reset
 # exception below is what covers that tree.
 
+# ---------------------------------------------------------------------------
+# CLOCK PERIOD DERIVATION -- added 2026-09-06.
+#
+# The 30 ns period was inherited, not derived. Its only justification on record
+# was canonical_v2's +4.909 ns worst slack at max_ss_100C_1v60 -- a run whose
+# three macros had EXTRA_LIBS: None, so ~23 KB of memory contributed no timing
+# arcs at all. That number cannot support a period.
+#
+# Derived here from the current design's own worst path.
+# Source: RUN_2026-08-29_00-51-54/44-openroad-stamidpnr-3/max.rpt, nom_tt.
+#
+# BINDING PATH -- 144 of 1000 reported paths are SRAM-launched half-cycle, and
+# all 7 worst paths (slack 7.258 to 7.306 ns) start at
+# u_feat_buf.g_sram[3].u_sram. The 8th path jumps to 8.327 ns. The OpenRAM read
+# port launches on the FALLING edge -- confirmed in the Liberty and in
+# rtl/sram_models/, where the array is accessed on negedge -- so every feature
+# buffer read gets HALF the clock period, not the full period.
+#
+#   launch    15.000  falling edge
+#           +  1.607  clock insertion to g_sram[3]/clk1       -> 16.607
+#           +  0.577  SRAM clk1 -> dout1[1]                   -> 17.183
+#           +  1.693  11 repair buffers on u_feat_buf.dout1_bus[25]
+#           +  0.723  mux4_2 _37509_ (the 8:1 bank output mux)
+#           +  4.561  ~22 logic stages to _57194_/D           -> 24.161
+#   capture   30.000  rising edge
+#           +  2.028  clock insertion                         -> 32.028
+#           -  0.500  clock uncertainty                       -> 31.528
+#           -  0.110  library setup                           -> 31.418
+#   slack = +7.258 ns
+#
+#   data path, SRAM output to endpoint D:  7.554 ns
+#   usable half-cycle window:              15.000 - 1.607 + 2.028 = 15.421 ns
+#   occupancy:                             49.0 %
+#
+# MINIMUM SUPPORTED PERIOD at nom_tt:
+#   T/2 - 1.607 + 2.028 - 0.500 - 0.110 >= 7.554
+#   T >= 15.49 ns
+#
+# The design runs at 30 ns, 1.94x that. The margin is NOT spare capacity:
+#   - Only nom_tt / min_tt / max_tt can be evaluated. sky130_sram_macros ships
+#     one Liberty file, TT_1p8V_25C, so ss and ff do not exist for the macros.
+#   - On the retired canonical line, which had 9 corners, the tt-to-ss setup
+#     spread consumed 14.8 ns of the 30 ns budget (baseline_v3b: +14.30 at
+#     max_tt, -0.53 at max_ss). Applying that spread to 15.49 ns gives a
+#     negative result.
+#   - 30 ns is therefore retained, and is defensible as headroom against an
+#     UNMEASURABLE corner rather than as a characterised operating point.
+#
+# What would make it a characterised point: an ss Liberty for the SRAM, or a
+# frequency sweep. Neither exists. 27 of 28 runs are at 30 ns; sweep_32ns is
+# the only other point and it never finished.
+# ---------------------------------------------------------------------------
 create_clock -name clk -period 30.0 [get_ports clk]
 
 set_clock_uncertainty -setup 0.5  [get_clocks clk]
