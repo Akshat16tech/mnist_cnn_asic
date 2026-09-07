@@ -456,6 +456,23 @@ Six runs are duplicate pairs with bit-identical setup and hold slack:
 (`antenna_fix_attempt`, `canonical_v2`), (`canonical_v3_postfix`, `canonical_v3_zerofix`),
 (`sram_v6`, `sram_v8`). Twelve directories, six distinct results.
 
+Two commit messages describe the same macro views in contradictory terms:
+
+    a2b9443  baseline_v3b: first signoff with honest macro views
+    9e03001  D-020: replace empty macro abstracts with real OpenRAM SRAM
+
+The GDS settles it. `pnr/openlane/macro_gds_v2/feature_buffer.gds` is 3,454
+bytes: **1 cell, 52 polygons, 0 references, 0 labels, layer 68/20 (met1)
+only**, bounding box 0,0 - 5800,5800 um. The PDK
+`sky130_sram_1kbyte_1rw1r_8x1024_8.gds` is 9,277,682 bytes: 157 cells, 17,461
+top-cell polygons, 5,847 references, 58 labels, layers 64/68/69/70/71,
+bounding box 0,0 - 455.3,446.46 um.
+
+The abstracts had a LEF and a GDS and therefore looked like macros. They had
+no Liberty file, so they contributed no timing arcs, and no SPICE model, so
+LVS had nothing to compare. `a2b9443`'s "honest" was relative to what
+preceded it; it is not a claim that survives contact with the file.
+
 `archive/killed_area0_run` and `archive/killed_delay3_run` both stop at `yosys-synthesis`.
 Manual termination and a tool failure leave the identical filesystem signature; these two
 cannot be distinguished from disk and should not be read as failures.

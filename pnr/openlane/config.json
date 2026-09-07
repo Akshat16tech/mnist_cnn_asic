@@ -26,8 +26,12 @@
     "CLOCK_UNCERTAINTY_CONSTRAINT": 0.5,
     "SYNTH_STRATEGY": "DELAY 3",
     "MAX_FANOUT_CONSTRAINT": 16,
+    "_COMMENT_OUTPUT_CAP_LOAD": "17.65 is what ABC assumes on each mapped output during technology mapping (see 06-yosys-synthesis/synthesis.abc.sdc, which contains only set_driving_cell and set_load 17.65). syn/constraints.sdc separately sets set_load 0.05 on all_outputs for OpenSTA. Different tools, different quantities, never both consulted by one tool. Not a conflict.",
+    "_COMMENT_OUTPUT_CAP_LOAD": "17.65 is what ABC assumes on each mapped output during technology mapping (see 06-yosys-synthesis/synthesis.abc.sdc, which contains only set_driving_cell and set_load 17.65). syn/constraints.sdc separately sets set_load 0.05 on all_outputs for OpenSTA. Different tools, different quantities, never both consulted by one tool. Not a conflict.",
     "OUTPUT_CAP_LOAD": 17.65,
     "SYNTH_HIERARCHY_MODE": "flatten",
+    "_COMMENT_FP_SIZING": "absolute -- DIE_AREA and CORE_AREA govern. FP_CORE_UTIL is INERT: 13-openroad-floorplan logs 'Using the set CORE_AREA; ignoring core margin parameters'. Do not quote FP_CORE_UTIL as this design's utilization; use design__instance__utilization__stdcell.",
+    "_COMMENT_FP_SIZING": "absolute -- DIE_AREA and CORE_AREA govern. FP_CORE_UTIL is INERT: 13-openroad-floorplan logs 'Using the set CORE_AREA; ignoring core margin parameters'. Do not quote FP_CORE_UTIL as this design's utilization; use design__instance__utilization__stdcell.",
     "FP_SIZING": "absolute",
     "DIE_AREA": [
         0,
@@ -58,6 +62,8 @@
         "min_tt_025C_1v80",
         "max_tt_025C_1v80"
     ],
+    "_COMMENT_RSZ_CORNERS": "Hold is repaired at max_tt only. Hold is worst at FF, where data arrives earliest -- that corner cannot be evaluated because sky130_sram_macros ships exactly one Liberty file, TT_1p8V_25C. This is a PDK constraint, not a choice. The 102 hold buffers inserted at 36-openroad-resizertimingpostcts are sized against tt behaviour alone. PL_RESIZER_HOLD_SLACK_MARGIN 0.1 is the only margin against post-extraction RC.",
+    "_COMMENT_RSZ_CORNERS": "Hold is repaired at max_tt only. Hold is worst at FF, where data arrives earliest -- that corner cannot be evaluated because sky130_sram_macros ships exactly one Liberty file, TT_1p8V_25C. This is a PDK constraint, not a choice. The 102 hold buffers inserted at 36-openroad-resizertimingpostcts are sized against tt behaviour alone. PL_RESIZER_HOLD_SLACK_MARGIN 0.1 is the only margin against post-extraction RC.",
     "RSZ_CORNERS": [
         "max_tt_025C_1v80"
     ],

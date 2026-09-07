@@ -138,7 +138,20 @@ mac_array u_mac_array (
     .act_0(a_r), .act_1(a_r), .act_2(a_r), .act_3(a_r),
     .bias_0(bias_0), .bias_1(bias_1), .bias_2(bias_2), .bias_3(bias_3),
     .acc_0(acc_0), .acc_1(acc_1), .acc_2(acc_2), .acc_3(acc_3),
+    /* verilator lint_off PINCONNECTEMPTY */
+    // mac_array's per-lane valid_out is intentionally unused: this engine
+    // derives completion from its own mac_cnt/drain_cnt state machine, not
+    // from the MAC pipeline's valid. These are 4 of the 6 design-originated
+    // lint warnings (the other 442 of 448 are TIMESCALEMOD from the
+    // generated .bb.v cell stubs).
+    /* verilator lint_off PINCONNECTEMPTY */
+    // mac_array's per-lane valid_out is intentionally unused: this engine
+    // derives completion from its own mac_cnt/drain_cnt state machine, not
+    // from the MAC pipeline's valid. These are 4 of the 6 design-originated
+    // lint warnings (the other 442 of 448 are TIMESCALEMOD from the
+    // generated .bb.v cell stubs).
     .valid_0(), .valid_1(), .valid_2(), .valid_3()
+    /* verilator lint_on PINCONNECTEMPTY */
 );
 
 integer i;

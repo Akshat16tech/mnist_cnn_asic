@@ -179,6 +179,15 @@ assert_nonempty [get_ports rst] "false_path rst port"
 assert_nonempty [all_inputs]    "all_inputs (driving cell)"
 assert_nonempty [all_outputs]   "all_outputs (output delay + load)"
 
+# NOTE 2026-09-06: [all_inputs] is a port collection with no clock exclusion,
+# so this applies an inv_2 driver to the clk port as well as the 46 data
+# inputs -- every OpenROAD log reports "all_inputs (driving cell) matched 47
+# objects", and 47 = 46 data + clk. Combined with "No information on clock
+# propagation in input SDC file -- propagating all clocks", the clock root
+# arrival is modelled by a standard-cell drive with no explicit source
+# latency. Not changed: doing so alters every timing number in the project
+# and no run exists with it excluded. To exclude:
+#   set_driving_cell ... [remove_from_collection [all_inputs] [get_ports clk]]
 set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin Y [all_inputs]
 set_load 0.05 [all_outputs]
 

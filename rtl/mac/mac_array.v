@@ -1,7 +1,11 @@
 `timescale 1ns/1ps
 // ============================================================
 // mac_array.v — 4 parallel pipelined INT8 MACs
-// Fixed: valid_in per lane, bias per lane, all ports connected
+// Fixed: valid_in per lane, bias per lane
+// CORRECTED 2026-09-06: "all ports connected" was wrong. valid_0..valid_3 are
+// left unconnected at the only instantiation site, conv_engine.v:141 --
+// conv_engine derives completion from its own counters. The outputs are
+// driven here and have no reader.
 // ============================================================
 module mac_array (
     input  wire        clk,

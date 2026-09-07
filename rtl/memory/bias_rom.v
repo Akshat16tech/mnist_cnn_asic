@@ -7,15 +7,21 @@ module bias_rom (
 
 reg signed [31:0] mem [0:65];
 
+// 2026-09-06: the four $readmemh calls below hardcoded
+// /home/ak_4682/mnist_cnn_asic/weights/hex/ and ignored this macro. They now
+// use it. Default is absolute so the file resolves regardless of the tool's
+// working directory -- weight_rom.v's relative fallback does NOT, which is a
+// live hazard for any tool that reads VERILOG_FILES without VERILOG_DEFINES
+// (the cocotb Makefile and OpenLane's EQY step both do).
 `ifndef BIAS_HEX_DIR
-    `define BIAS_HEX_DIR "weights/hex"
+    `define BIAS_HEX_DIR "/home/ak_4682/mnist_cnn_asic/weights/hex"
 `endif
 
 initial begin
-    $readmemh("/home/ak_4682/mnist_cnn_asic/weights/hex/conv1_bias.hex", mem,   0,   7);
-    $readmemh("/home/ak_4682/mnist_cnn_asic/weights/hex/conv2_bias.hex", mem,   8,  23);
-    $readmemh("/home/ak_4682/mnist_cnn_asic/weights/hex/fc1_bias.hex",   mem,  24, 55);
-    $readmemh("/home/ak_4682/mnist_cnn_asic/weights/hex/fc2_bias.hex",   mem,  56, 65);
+    $readmemh({`BIAS_HEX_DIR, "/conv1_bias.hex"}, mem,   0,   7);
+    $readmemh({`BIAS_HEX_DIR, "/conv2_bias.hex"}, mem,   8,  23);
+    $readmemh({`BIAS_HEX_DIR, "/fc1_bias.hex"},   mem,  24, 55);
+    $readmemh({`BIAS_HEX_DIR, "/fc2_bias.hex"},   mem,  56, 65);
 end
 
 always @(*) begin
