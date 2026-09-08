@@ -1,0 +1,11 @@
+plugin -i /usr/local/bin/../share/yosys/plugins/eqy_combine.so
+read_rtlil scratch/gold.il
+uniquify
+hierarchy
+design -stash gold
+read_rtlil scratch/gate_recoded.il
+uniquify
+hierarchy
+design -stash gate
+eqy_combine -gold_ids scratch/gold.ids -gate_ids scratch/gate_recoded.ids
+write_rtlil scratch/combined.il

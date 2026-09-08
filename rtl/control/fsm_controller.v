@@ -136,6 +136,31 @@ wire [15:0] fc2_nb = 16'd14024 + ({12'd0,neuron_cnt[3:0]}<<5);
 // change functional timing: conv_start (ST_CONV2/SUB_START) still fires
 // on the same unregistered `state` compare, so conv_engine.v's IDLE-state
 // sampling of these signals is unaffected.
+// VERIFIED 2026-09-07 AGAINST THE NETLIST -- THE MECHANISM ABOVE DID NOT OCCUR.
+// Source: RUN_2026-08-29_00-51-54/43-openroad-resizertimingpostgrt/mnist_cnn_top.nl.v,
+// found via Yosys EQY reporting "partitions not equivalent" on is_conv2_state_bank.
+//
+//   is_conv2_state_addr  is a FLIP-FLOP output (dfxtp_2 _58342_, line 165620), not
+//                        the combinational comparator this RTL declares. Note
+//                        u_fsm.state[2] has ZERO occurrences in the netlist; the
+//                        two facts are likely related but the merge is INFERRED,
+//                        not traced.
+//   is_conv2_state_bank  is DANGLING. Driven by buf_2 _59663_ (line 169499), read
+//                        by nothing. Two occurrences in the whole netlist: its
+//                        declaration and its driver.
+//   the three u_cbsbuf_* take their input from net3053 / net3058, both fed by
+//   repair buffers fanout3053/3054/3055/3059, every one of which takes
+//   .A(u_fsm.is_conv2_state_addr).
+//
+// (* keep = "true" *) preserved the WIRE NAME, not the redundant logic cone.
+// Synthesis merged the duplicate. The fanout WAS split -- by the resizer's
+// repair_design pass, which put four buffers and two antenna diodes on
+// is_conv2_state_addr -- not by this RTL duplication.
+//
+// The design is functionally correct: every consumer traces to one source. But
+// the claim that this RTL change split the fanout is NOT supported by the
+// netlist, and the 3 setup violations it is credited with fixing were fixed by
+// something else, or not at all.
 (* keep = "true" *) wire is_conv2_state_addr = (state == ST_CONV2);
 (* keep = "true" *) wire is_conv2_state_bank = (state == ST_CONV2);
 

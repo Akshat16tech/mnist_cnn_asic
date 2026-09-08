@@ -1,0 +1,21 @@
+verilog_defines -DPDK_sky130A
+verilog_defines -DSCL_sky130_fd_sc_hd
+verilog_defines -D__openlane__
+verilog_defines -D__pnr__
+verilog_defines -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex"
+read_liberty -lib -ignore_miss_dir -setattr blackbox /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib
+read_verilog -sv -lib  /home/ak_4682/mnist_cnn_asic/rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v
+blackbox
+read_verilog -formal -sv /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/RUN_2026-08-29_00-51-54/46-yosys-eqy/formal_pdk.v
+read_verilog -formal -sv /home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v /home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v /home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v /home/ak_4682/mnist_cnn_asic/rtl/mac/mac_array.v /home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v /home/ak_4682/mnist_cnn_asic/rtl/memory/weight_rom.v /home/ak_4682/mnist_cnn_asic/rtl/memory/bias_rom.v /home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v /home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer.v /home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v /home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v /home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v
+hierarchy -top mnist_cnn_top
+proc
+prep -top mnist_cnn_top -flatten
+memory_map
+opt -full
+async2sync
+write_verilog /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/RUN_2026-08-29_00-51-54/46-yosys-eqy/gold.v
+opt_clean
+check -initdrv
+setundef -undriven -undef
+write_rtlil scratch/gold.il
