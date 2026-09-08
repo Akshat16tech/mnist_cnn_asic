@@ -161,6 +161,35 @@ set_false_path -from [get_ports rst]
 source /home/ak_4682/mnist_cnn_asic/scripts/sdc_assert.tcl
 
 # ---------------------------------------------------------------------------
+# CORRECTED 2026-09-08 -- THE BLOCK BELOW IS BASED ON A FALSE PREMISE AND THE
+# set_max_delay IT PROPOSES IS DROPPED, NOT DEFERRED.
+#
+# It claims set_false_path -from [get_ports rst] "silently untimed the
+# synchronous DEASSERT path through the buffers." It did not.
+#   rst_synced / rst_conv / rst_axi appear on 887 lines of the 1,000 reported
+#   setup paths in 44-openroad-stamidpnr-3/max.rpt. The tree is timed.
+#   Worst path traversing rst_conv: slack +23.325 ns (MET).
+#   rst_synced is never a Startpoint -- the false path correctly kills only the
+#   asynchronous arc from the rst PORT through u_rst_sync's async set. Paths
+#   sourced at sync_ff[1]'s Q launch from a clocked flop like any other.
+#
+# It also assumes a reset-removal check exists to bound. None does.
+#   sky130_fd_sc_hd has no reset flop. Synthesis mapped 2,510 dfxtp_2 and
+#   2 dfstp_2 (06-yosys-synthesis/reports/stat.rpt). dfxtp_2 has NO reset pin.
+#   Every synchronous reset became a mux on the data path -- rst_conv appears
+#   at 123 sites as .A/.B/.B1 inputs to and2/nor2/a21o cells. Recovery and
+#   removal apply to async set/reset pins; there are none.
+#
+# And the proposed constraint would measure nothing. All seven surviving
+# u_rstbuf_* take .A(rst_synced) -- the same net. set_max_delay from that net
+# to its own loads bounds one wire segment already inside a timed path. It
+# would bind, report a number, and the number would not be reset skew.
+#
+# What IS still unverified is the buffer SIZING (buf_16 on rst_conv vs buf_4
+# elsewhere), chosen by fanout inspection. docs/RESET_TREE.md section
+# "Sizing evidence" names the three measurements that would settle it.
+#
+# Original entry follows, retained for the record.
 # RESET TREE TIMING (defect 10). RESET_TREE.md documents a nine-domain manual
 # buffer split whose skew "was never constrained or measured." This is why it
 # could not be: set_false_path -from [get_ports rst] above removes recovery and
