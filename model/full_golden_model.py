@@ -56,12 +56,63 @@ def load_bias_hex(path, is_32bit=True):
     return np.array(vals, dtype=np.int64)
 
 
+# ---------------------------------------------------------------------------
+# INPUT DOMAIN CONTRACT
+#
+# The input transform lives in the RTL testbenches, not here: Normalize(0.1307,
+# 0.3081) then round(x / 0.02221643), clipped to [-128, 127]. Two copies exist:
+#   tb/test_top/test_single_image_trace.py:22-25  torchvision-normalized float32 in
+#   tb/test_top/test_real_mnist.py:64-69          raw byte in, normalized in float64
+# Verified 2026-09-14 to produce identical output for all 256 possible byte
+# values, driving torchvision's own ToTensor+Normalize rather than a model of it.
+# This model consumes files that have ALREADY had that transform applied and
+# deliberately does not add a third copy.
+#
+# 2026-09-14: a raw 0-255 MNIST file (tb/golden_outputs_real500.txt) was passed
+# here for image 460 and produced silently wrong output at every stage; see
+# docs/MISMATCH_DIAG.md. Nothing caught it because the only check was a print.
+#
+# Discriminator: after the transform the MNIST background maps to a negative
+# value, so a correctly quantized image has min < 0 and max <= 127. A raw file
+# has min >= 0 and max up to 255.
+# ---------------------------------------------------------------------------
+INPUT_DOMAIN_MIN = -128
+INPUT_DOMAIN_MAX = 127
+
+
+def assert_quantized_domain(pixels, path, image_index):
+    lo, hi = int(pixels.min()), int(pixels.max())
+    if hi > INPUT_DOMAIN_MAX or lo < INPUT_DOMAIN_MIN:
+        raise ValueError(
+            f"{path} line {image_index}: pixel range [{lo},{hi}] is outside INT8 "
+            f"[{INPUT_DOMAIN_MIN},{INPUT_DOMAIN_MAX}]. This file is not quantized."
+        )
+    if lo >= 0:
+        raise ValueError(
+            f"{path} line {image_index}: pixel range [{lo},{hi}] contains no "
+            f"negative values. After Normalize(0.1307,0.3081) the MNIST "
+            f"background maps to a negative value, so min must be < 0. This "
+            f"looks like RAW 0-255 pixel data, which this model must not be fed."
+        )
+
+
 def load_golden_image(path, image_index):
     with open(path) as f:
         lines = [l.strip() for l in f if l.strip()]
+    if image_index >= len(lines):
+        raise IndexError(
+            f"{path} has {len(lines)} lines; --image_index {image_index} is out "
+            f"of range"
+        )
     parts = lines[image_index].split()
+    if len(parts) != 785:
+        raise ValueError(
+            f"{path} line {image_index}: expected 785 fields (label + 784 "
+            f"pixels), got {len(parts)}"
+        )
     label = int(parts[0])
     pixels = np.array([int(p) for p in parts[1:785]], dtype=np.int64).reshape(28, 28)
+    assert_quantized_domain(pixels, path, image_index)
     return label, pixels
 
 
@@ -109,7 +160,7 @@ def main():
 
     label, pixels = load_golden_image(args.golden_path, args.image_index)
     print(f"=== Image {args.image_index}  true label={label} ===")
-    print(f"Input pixel range: min={pixels.min()} max={pixels.max()}")
+    # Input domain is enforced in load_golden_image() via assert_quantized_domain().
 
     # ---- Load weights ----
     w_dir = os.path.join(BASE, "weights")
