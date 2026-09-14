@@ -1891,3 +1891,66 @@ this design.
 bounded to macro pin access, not congestion. Evidence:
 `docs/evidence/grt_zero_overflow_perimeter.txt`,
 `docs/evidence/macro_placement_perimeter_PASSING.cfg`.
+
+## D-028 — nine-macro DRT run to deliberate stop, 2026-09-14/15
+
+Resumed OpenROAD.DetailedRouting from
+pnr/openlane/runs/sram_v8/42-openroad-resizertimingpostgrt/mnist_cnn_top.odb
+(9 macros; GRT 0 overflow, 28.38% usage, 6,167,247 um, at GRT_ADJUSTMENT 0.05).
+Run tag drt_resume_2026-09-14_1224. Detached via setsid, no controlling terminal.
+
+Started           2026-09-14 12:24
+Stopped           2026-09-15T00:32:52+05:30, SIGTERM to the OpenLane parent, rc=143
+Elapsed           10 h 13 m 47 s
+Iterations        6 started (0th through 5th); iteration 4 completed
+DRT_OPT_ITERS     64 configured, 5 consumed
+
+Highest observed  301,045   (60% of an early iteration)
+Iter 4 entry      272,855
+Iter 4 complete   264,654   [INFO DRT-0199] Number of violations = 264654.
+Iter 5 progress   264,654 -> 263,536 -> 262,705 -> 261,808 (80%)
+Terminal          261,808
+Total reduction   39,237 from peak (13.0%)
+Per-iteration     iter 4: -8,201 (-3.0%)
+                  iter 5: -2,846 across 80% of the pass
+Final log line    "Completing 80% with 261808 violations."
+                  "elapsed time = 01:58:02, memory = 3559.44 (MB)."
+
+Memory            3.55-3.76 GB RSS throughout; swap 0 at every 30 s sample;
+                  RSS released at each iteration boundary
+Termination       deliberate. No error, no exception, no OOM in kern.log.
+
+state_out.json        not written
+or_metrics_out.json   not written
+Run directory and log preserved.
+
+Prior nine-macro DRT attempts, all truncated, none completing an iteration:
+  sram_v9_drt       296,362 (DRT-0199 printed, died in 3rd iteration)
+  sram_v10_nodiode  203,057 at 60%
+  sram_v6, sram_v8  0 at 10% of 0th iteration
+  drt2_final        stopped at DRT-0187, no count
+  RUN_2026-08-29_00-51-54  no log written
+
+## D-029 — tap cell density is a metric-honesty problem, not a routability one
+
+FP_TAPCELL_DIST in pnr/openlane/config.json is 7. The sky130A default is 13
+(sky130A/libs.tech/openlane/config.tcl:79). 7 is 1.86x tighter: 14 um effective
+tap period against 26 um.
+
+sky130_fd_sc_hd__tapvpwrvgnd_1: CLASS CORE WELLTAP, SIZE 0.460 BY 2.720
+= 1.2512 um^2. Its only pins are VPWR and VGND.
+
+63,928 tap cells against 34,902 non-tap standard cells: 64.7% of the instance
+count, 79,986 um^2, 1.75% of core area.
+
+Because the cell has no signal pins, it contributes zero demand to the signal
+routing graph. Tap density is therefore refuted as a cause of the routing
+congestion. It is kept in the floorplan sweep as configuration 2 for two
+reasons: it is a cheap control, and 64.7% of the instance count being tap cells
+distorts every per-instance metric reported by this project. No routability
+benefit is expected from changing it.
+
+Latch-up spacing requirement: UNKNOWN. Not asserted. The KLayout sign-off deck
+contains 248 rules and none of them is a tap-spacing rule:
+  grep -rin "latchup\|latch_up\|tap.*spacing" $PDK_ROOT/sky130A/libs.tech/klayout/
+No spacing number is claimed anywhere in this project on the basis of 7 vs 13.
