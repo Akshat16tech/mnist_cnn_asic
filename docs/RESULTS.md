@@ -249,6 +249,37 @@ DESIGN, IN BRIEF
                harness)
 
 ==========================================================================
+PROVENANCE OF THE 2026-08-29 FIGURES
+==========================================================================
+
+RUN_2026-08-29_00-51-54 WAS DESTROYED on 2026-09-08 by an `openlane
+--overwrite` invocation. See FINDINGS 7A.6. All 45 step directories are
+gone, including synthesis, the post-GRT database and the EQY step.
+
+Every figure in this document sourced to that run is preserved as an
+EXTRACT in git and is NOT re-derivable from the run itself:
+
+  497/500 and the miss set        tb/test_top/run_500.log            intact
+  EQY verdicts, 73 proved         docs/evidence/eqy_2026-09-07/      intact
+  partition.list, the .eqy files  docs/evidence/eqy_2026-09-07/      intact
+  the is_conv2_state_bank trace   docs/evidence/eqy_2026-09-07/      intact
+  clock derivation from max.rpt   quoted in syn/constraints.sdc      SOURCE GONE
+  reset-tree figures from max.rpt quoted in docs/RESET_TREE.md       SOURCE GONE
+  violation tables, cell reports  quoted in FINDINGS 1.1, 1.2, 3.2   SOURCE GONE
+  utilization, instance counts    quoted here and in FINDINGS 3.3    SOURCE GONE
+
+The numbers are not in doubt -- they were read from the files and
+transcribed with the file named. But anyone re-checking them against
+RUN_2026-08-29_00-51-54 will find an empty directory. Do not treat those
+citations as live pointers.
+
+Regenerating the database requires re-running the flow from synthesis. It
+should be deterministic; that has not been demonstrated.
+
+sram_v8 and sram_v6 both reached step 44 on the same nine-macro design and
+may serve as equivalent databases; the resolved.json diff decides it.
+
+==========================================================================
 STATUS OF THE PROJECT'S OWN RECORDS
 ==========================================================================
 

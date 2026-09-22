@@ -1,0 +1,108 @@
+########## canonical_v2
+# guide pnr/openlane/runs/canonical_v2/38-openroad-globalrouting/after_grt.guide: 25593 nets
+# def   pnr/openlane/runs/canonical_v2/38-openroad-globalrouting/mnist_cnn_top.def: 25615 nets
+
+## SELF-TEST: per-layer GCell totals must match GRT-0096 Demand
+  met1        153,619
+  met2         86,108
+  li1          75,611
+  met3          1,967
+  met4            503
+  TOTAL       317,808
+
+## demand distribution over 25593 nets, total 317,808
+  mean      12.4  median         6  p90        26  p99       100  max       295
+  worst 1% (255 nets) = 33,418 = 10.52% of demand
+  nets spanning > 665 um: 40 = 6,690 (2.11% of demand)
+
+## top 30 nets by routed demand
+   demand  fanout    spanx    spany  net
+      295      11    641.7    476.1  net1288
+                                      layers {'met1': 124, 'li1': 12, 'met2': 159}
+                                      insts  _20631_,_20642_,_20650_,_20668_,_20679_,_20681_
+      283       1   1304.1    593.4  net901
+                                      layers {'li1': 2, 'met1': 194, 'met2': 87}
+                                      insts  output33,wire901
+      280      13    607.2    524.4  net1172
+                                      layers {'met1': 135, 'met2': 116, 'li1': 14, 'met3': 15}
+                                      insts  _28009_,_30983_,_30998_,fanout1079,fanout1083,fanout1085
+      259       2   1090.2    607.2  net15
+                                      layers {'met1': 166, 'met2': 90, 'li1': 3}
+                                      insts  _20643_,_20661_,input15
+      256       3    828.0    862.5  net9
+                                      layers {'li1': 3, 'met1': 126, 'met2': 127}
+                                      insts  _20634_,_20656_,_20657_,input9
+      243      11    496.8    386.4  net1234
+                                      layers {'met1': 113, 'li1': 12, 'met2': 118}
+                                      insts  _20024_,_36336_,_36444_,_36532_,_36534_,fanout1226
+      238       2    627.9    931.5  net20
+                                      layers {'met1': 98, 'met2': 137, 'li1': 3}
+                                      insts  _20653_,_20671_,input20
+      231       6    793.5    710.7  net25
+                                      layers {'li1': 6, 'met1': 121, 'met2': 104}
+                                      insts  _20679_,_20682_,_38988_,_38989_,_38991_,_39516_
+      229       3    710.7    648.6  rst_synced
+                                      layers {'met1': 128, 'li1': 4, 'met2': 97}
+                                      insts  _39477_,fanout1275,fanout1279,fanout1288
+      219       2    517.5    924.6  net13
+                                      layers {'li1': 3, 'met1': 80, 'met2': 136}
+                                      insts  _20682_,_38991_,input13
+      218       2    476.1    938.4  net21
+                                      layers {'met1': 77, 'met2': 138, 'li1': 3}
+                                      insts  _20655_,_20673_,input21
+      214      12    310.5    427.8  net434
+                                      layers {'met1': 84, 'met2': 70, 'li1': 12, 'met3': 22, 'met4': 26}
+                                      insts  _24840_,_24849_,_24963_,_25871_,_27450_,fanout404
+      208       2    462.3    917.7  net29
+                                      layers {'li1': 2, 'met1': 72, 'met2': 134}
+                                      insts  _38995_,_41769_,output29
+      205      16    317.4    372.6  net182
+                                      layers {'li1': 16, 'met1': 110, 'met2': 66, 'met3': 2, 'met4': 11}
+                                      insts  _19944_,_20024_,_20025_,_36101_,_36135_,_36520_
+      201       3    483.0    828.0  net8
+                                      layers {'li1': 3, 'met1': 76, 'met2': 122}
+                                      insts  _20634_,_20656_,_20657_,input8
+      197       3    324.3    931.5  net4
+                                      layers {'li1': 4, 'met1': 56, 'met2': 137}
+                                      insts  _38989_,_38992_,_38995_,input4
+      194       2    310.5    945.3  net18
+                                      layers {'met1': 52, 'met2': 139, 'li1': 3}
+                                      insts  _20649_,_20667_,input18
+      190       9    483.0    386.4  net394
+                                      layers {'met1': 102, 'li1': 10, 'met2': 78}
+                                      insts  _19944_,_36136_,_36533_,_36535_,_36888_,fanout384
+      189       5    517.5    669.3  net2
+                                      layers {'li1': 5, 'met1': 83, 'met2': 101}
+                                      insts  _38987_,_38990_,_38994_,_38998_,_39001_,input2
+      183      11    303.6    289.8  net1033
+                                      layers {'li1': 11, 'met1': 85, 'met2': 87}
+                                      insts  _33420_,_33508_,_33513_,_34113_,_34115_,fanout1026
+      182       0   1159.2     27.6  img_wr_data_w\[1\]
+                                      layers {'met1': 3, 'met2': 8, 'met3': 169, 'li1': 2}
+      180      10    255.3    365.7  net172
+                                      layers {'met1': 71, 'met2': 98, 'li1': 11}
+                                      insts  _36305_,_36349_,_36353_,_36355_,_36393_,fanout165
+      175       9    489.9    331.2  net1275
+                                      layers {'met1': 88, 'li1': 8, 'met2': 79}
+                                      insts  _21248_,_21250_,_21254_,_21256_,_21258_,fanout1264
+      172       0    634.8    282.9  u_conv.rom_data\[0\]
+                                      layers {'met1': 117, 'met2': 48, 'li1': 7}
+      171       0    407.1    241.5  u_fsm.wr4_cnt\[0\]
+                                      layers {'met1': 84, 'li1': 11, 'met2': 76}
+      169       0   1083.3     20.7  img_wr_data_w\[5\]
+                                      layers {'met1': 163, 'met2': 4, 'li1': 2}
+      169       0    662.4    303.6  u_conv.rom_data\[6\]
+                                      layers {'met1': 111, 'met2': 51, 'li1': 7}
+      168      16    372.6    262.2  net1085
+                                      layers {'li1': 16, 'met1': 94, 'met2': 41, 'met3': 5, 'met4': 12}
+                                      insts  _19774_,_19775_,_19784_,_19785_,_19788_,_19849_
+      167      14    296.7    407.1  net173
+                                      layers {'met1': 73, 'li1': 13, 'met2': 81}
+                                      insts  _36102_,_36136_,_36295_,_36297_,_36519_,_36521_
+      166       3    738.3    296.7  net14
+                                      layers {'li1': 4, 'met1': 117, 'met2': 45}
+                                      insts  _20641_,_20659_,_20678_,input14
+
+## nets with fanout > 100: 0, demand 0 (0.00% of total)
+
+[json: experiments/rca/canonical_demand.json]

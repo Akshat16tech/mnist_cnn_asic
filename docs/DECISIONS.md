@@ -1,0 +1,420 @@
+# Design decisions and findings
+
+Every decision that shaped this design, every claim I had to retract, and the
+artifact that proves each one. Source files point here by ID instead of carrying
+the reasoning inline.
+
+Three prefixes:
+
+- `DEC-nn` a decision, with the alternative that was rejected and why
+- `REF-nn` a claim of mine that turned out to be wrong, and the evidence that killed it
+- `LIM-nn` a limitation I could not remove, stated rather than hidden
+
+`D-nnn` references point at `docs/DEBUG_JOURNAL.md`, which keeps its own numbering.
+
+---
+
+## ID map
+
+Earlier work used several parallel naming schemes. They are retired. This table
+maps them so old commit messages and journal entries still resolve.
+
+| Retired ID | Now |
+|---|---|
+| FIX T-01 | REF-01 |
+| STEP 7 DECISION (manual buffers) | REF-03 |
+| D-019, D-020 (macro abstracts) | REF-04 |
+| Roadmap 0E (canonical SDC) | REF-02 |
+| D-012 (split I/O delays) | DEC-03 |
+| Option B1 (conv_engine address width) | DEC-04 |
+| Option A1 (fc_layer owns activation addressing) | DEC-05 |
+| D-008, FIX R-08 (fc_layer capture alignment) | DEC-06 |
+| Option A (pooling output source) | DEC-07 |
+| STEP 9 RESOLUTION (shared requant) | DEC-08 |
+| FIX A-03 (per-layer shift requant) | superseded by DEC-08 |
+| D-013 (RSZ_CORNERS) | LIM-01 |
+| defect 10 (reset tree skew) | LIM-03 |
+| D-021 (GRT_ADJUSTMENT) | LIM-04 |
+
+---
+
+## REF-01  The RTL fanout split never happened
+
+**What I claimed.** Duplicating `is_conv2_state` into two `(* keep = "true" *)`
+wires split a five-way fanout tree into two low-fanout nets, and that this
+cleared three setup violations at `max_ss_100C_1v60`, worst `-0.572 ns`.
+
+**What the netlist says.** Source:
+`43-openroad-resizertimingpostgrt/mnist_cnn_top.nl.v`.
+
+- `is_conv2_state_addr` is a flip-flop output, `dfxtp_2 _58342_` at line 165620.
+  Not the combinational comparator the RTL declares.
+- `u_fsm.state[2]` has zero occurrences anywhere in the netlist.
+- `is_conv2_state_bank` is dangling. Driven by `buf_2 _59663_` at line 169499,
+  read by nothing. Two occurrences in the whole file: its declaration and its
+  driver.
+- All three `u_cbsbuf_*` take their input from `net3053` and `net3058`, both fed
+  by repair buffers `fanout3053`, `fanout3054`, `fanout3055`, `fanout3059`, and
+  every one of those takes `.A(u_fsm.is_conv2_state_addr)`.
+
+**Conclusion.** `(* keep *)` preserved the wire name, not the redundant logic
+cone. Synthesis merged the duplicate. The fanout was split, but by the resizer's
+`repair_design` pass, which placed four buffers and two antenna diodes on the
+surviving net. Not by my RTL. The three setup violations were fixed by something
+else, or were never fixed.
+
+**Independent confirmation.** Yosys EQY, run 2026-09-07, reports both
+`mnist_cnn_top.conv_bank_sel_a` and `mnist_cnn_top.u_fsm.is_conv2_state_bank` as
+`partitions not equivalent`. Two tools, same finding, found separately.
+
+**Caveat I am keeping.** That `u_fsm.state[2]` disappeared and that
+`is_conv2_state_addr` became a flop are almost certainly related, but I traced
+neither to the transform that caused it. That link is inferred, not proven.
+
+**What changed.** Duplicate comparator and all three manual buffers removed.
+Fanout is constrained with `set_max_fanout` and the resulting tree is reported
+as evidence that it worked.
+
+Referenced from: `rtl/control/fsm_controller.v`
+
+---
+
+## REF-02  Three of four SDC exceptions matched nothing for an entire run
+
+**What I assumed.** The v1 SDC's four timing exceptions were constraining the
+design.
+
+**What the logs say.** `canonical_v2/warning.log`, one full 75-step run:
+```
+[STA-0361] net 'u_rst_sync/sync_ff[0]' not found. x78
+[STA-0471] no valid objects specified for -from. x156
+[STA-0473] no valid objects specified for -to. x156
+[STA-0472] no valid objects specified for -through x78
+```
+
+Three of the four bound to zero objects, warned at every OpenROAD invocation
+across all 75 steps, and nothing failed.
+
+**Why.** `set_false_path -through u_rst_sync/sync_ff[0]` used a hierarchical
+name destroyed by `SYNTH_HIERARCHY_MODE=flatten`. The two
+`set_multicycle_path` exceptions described a path from `s1_weight` to `s3_acc`
+that does not exist: `rtl/mac/mac_unit.v` has two register stages between them,
+so no path both starts at one and ends at the other.
+
+**Consequence.** `canonical_v2`'s `+4.909 ns` worst setup slack was measured
+with those exceptions present and contributing nothing. Removing them cannot
+move timing, which is how I know the number was not propped up by them.
+
+**What changed.** Exceptions removed. `scripts/sdc_assert.tcl` added, defining
+`assert_nonempty`, which raises a Tcl error when a collection resolves to zero
+objects. Every constraint that must bind is now gated.
+
+Referenced from: `syn/constraints.sdc`
+
+---
+
+## REF-03  The resizer undid my manual buffer sizing
+
+**What I assumed.** `DESIGN_REPAIR_REMOVE_BUFFERS: false` protected the eleven
+hand-instantiated reset and bank-select buffers.
+
+**What the DEF says.** `canonical_v6_rszcorners`,
+`53-odb-cellfrequencytables`. Ten of twelve were re-sized:
+
+| Instance | Intended | After P&R |
+|---|---|---|
+| `u_rstbuf_conv` | `buf_16` | `buf_8` |
+| `u_cbsbuf_a` | `buf_16` | `buf_1` |
+| `u_rstbuf_featbuf` | `buf_4` | `buf_1` |
+| `u_rstbuf_imgbuf` | `buf_4` | `buf_1` |
+| `u_rstbuf_pooltot` | `buf_4` | `buf_1` |
+
+`clkbuf_*` cells also appeared on the reset nets for axi, bload and maxpool.
+`u_rstbuf_conv` was the one deliberately sized up for the heaviest fanout and
+ended weaker than `u_rstbuf_axi`, which became `clkbuf_16`.
+
+**Why.** The flag prevented deletion, not resizing. `RSZ_DONT_TOUCH_LIST` was
+`null` in all 28 runs on disk until 2026-09-06, so the instances were
+unprotected in every run that exists.
+
+**Conclusion.** The domain split survived. The sizing did not. A documented
+intent with no constraint behind it is not an instruction to the tool.
+
+**What changed.** The buffers are gone (see REF-01). Fanout is handled by
+constraint, which is where it belonged.
+
+Referenced from: `rtl/top/mnist_cnn_top.v`
+
+---
+
+## REF-04  The canonical run line's numbers described nothing
+
+**What I assumed.** Timing and area from the canonical run line applied to this
+design.
+
+**What was wrong.** Its three macros were hand-generated LEF and GDS abstracts.
+Measured against the real sky130 SRAM they understated macro area by 7.25x.
+`canonical_v2` additionally ran with `EXTRA_LIBS: None`, so roughly 23 KB of
+memory contributed no timing arcs at all.
+
+**Consequence.** `canonical_v2`'s `+4.909 ns` worst setup slack was measured on
+a design where the memories were invisible to STA. That number cannot support a
+clock period, an area figure, or a utilization claim.
+
+**What changed.** The entire run line is retired. No number from it is quoted
+anywhere. `baseline_v3b` was the first run on honest macro views, and it reports
+setup WNS `-0.535` and hold WNS `-0.160` at `max_ss`, which is what the design
+actually did.
+
+---
+
+## DEC-01  Clock period, 30 ns
+
+**Derived from the design's own worst path**, not inherited. Source:
+`44-openroad-stamidpnr-3/max.rpt`, corner `nom_tt`.
+
+144 of 1000 reported paths are SRAM-launched half-cycle. All seven worst paths,
+slack `7.258` to `7.306 ns`, start at `u_feat_buf.g_sram[3].u_sram`. The eighth
+jumps to `8.327 ns`. The OpenRAM read port launches on the falling edge, so
+every feature buffer read gets half the clock period.
+```
+launch 15.000 falling edge
++ 1.607 clock insertion to g_sram[3]/clk1 -> 16.607
++ 0.577 SRAM clk1 -> dout1[1] -> 17.183
++ 1.693 11 repair buffers on dout1_bus[25]
++ 0.723 mux4_2 37509, the 8:1 bank output mux
++ 4.561 ~22 logic stages to 57194/D -> 24.161
+capture 30.000 rising edge
++ 2.028 clock insertion -> 32.028
+- 0.500 clock uncertainty -> 31.528
+- 0.110 library setup -> 31.418
+slack = +7.258
+```
+
+Data path SRAM output to endpoint D is `7.554 ns`. Usable half-cycle window is
+`15.000 - 1.607 + 2.028 = 15.421 ns`. Occupancy 49.0 percent.
+
+Minimum supported period at `nom_tt`:
+`T/2 - 1.607 + 2.028 - 0.500 - 0.110 >= 7.554`, so `T >= 15.49 ns`.
+
+**The design runs at 30 ns, 1.94x that, and the margin is not spare capacity.**
+Only `nom_tt`, `min_tt` and `max_tt` can be evaluated (see LIM-01). On the
+retired line, which had nine corners, the tt to ss setup spread consumed 14.8 ns
+of the 30 ns budget. Applying that spread to 15.49 ns gives a negative result.
+
+**Rejected alternative.** 32 ns, tested as `sweep_32ns`. Not adopted because the
+run never finished: no `final/metrics.json`, and the log stops mid detailed-route
+at 70 percent with 9,060 violations.
+
+**What would make this a characterised operating point** rather than headroom
+against an unmeasurable corner: an ss Liberty for the SRAM, or a frequency sweep
+that completes. Neither exists yet.
+
+Referenced from: `syn/constraints.sdc`
+
+---
+
+## DEC-02  Weight storage
+
+*Status: in progress.*
+
+**The arithmetic.** `sky130_sram_1kbyte_1rw1r_8x1024_8` is `SIZE 455.3 BY
+446.46`, so `0.20325 mm^2` per kilobyte.
+
+| Option | Macros | Macro area | Verdict |
+|---|---|---|---|
+| Resident in SRAM | 9 + 15 = 24 | 4.878 mm^2 | Impossible. Core is 4.580 mm^2, die is 4.840 mm^2. The macros do not fit before a single standard cell is placed. |
+| Standard-cell ROM | 9 | 1.829 mm^2 | What the design had. 272,625 um^2 combinational, about 40,000 nand2 equivalents of ROM, and detailed routing that never completed. |
+| Ping-pong cache | 9 + 2 = 11 | 2.236 mm^2 | Chosen. |
+
+**Why the cache works.** Conv1 needs 4 filters x 1 channel x 9 taps = 36 bytes.
+Conv2 needs 4 x 8 x 9 = 288. FC1 reads exactly 400 weights per neuron,
+sequentially. FC2 reads 32. The largest working set anywhere in the network is
+400 bytes. The old design paid 14 KB of storage to hold a 400-byte window.
+
+**Second-order effect.** A 1 KB SRAM has the same read latency as
+`feature_buffer`. Once weights and activations match, `conv_engine`'s 38-cycle
+PRELOAD has no purpose and is deleted rather than ported. Weights and
+activations stream in lockstep straight into the MAC.
+
+---
+
+## DEC-03  I/O delays, split min and max
+
+A single `set_input_delay 2.0` served both setup and hold, which
+over-constrained one and under-constrained the other.
+
+- `-max 6.0` is 20 percent of the 30 ns period, a conventional budget for an
+  off-chip or cross-block master. The old flat 2.0 implicitly claimed the master
+  consumed 6.7 percent of the cycle, which nothing justified.
+- `-min 0.3` is the minimum clock-to-Q of a synchronous master in this PDK. The
+  old 2.0 was about 1.7 ns more generous to hold than any real master and was
+  masking a genuine I/O hold problem.
+
+This was expected to make reported hold worse, and did. The 55 violations in
+`canonical_v4_restore` had been measured against an input delay no master would
+honour.
+
+Referenced from: `syn/constraints.sdc`
+
+---
+
+## DEC-04  One conv engine serves both conv layers
+
+`img_base_addr`, `chan_stride`, `img_rd_addr` widened from 10 to 13 bits so the
+same engine can read `feature_buffer` for conv2, not just `image_buffer` for
+conv1. `plane_width` became a runtime input, replacing a compile-time
+`IMG_WIDTH` parameter that was hardcoded to 28 and therefore wrong for conv2's
+13x13 feature map. `bank_sel` added so one read interface can target either
+buffer.
+
+**Rejected alternative.** Two conv engine instances. Rejected on area: the MAC
+array and its control dominate the block, and conv1 and conv2 never run
+concurrently.
+
+Referenced from: `rtl/conv/conv_engine.v`
+
+---
+
+## DEC-05  fc_layer owns its activation addressing
+
+`fc_layer` previously had no way to step through the input vector. It relied on
+the FSM holding a single static `act_rd_addr` for the whole computation, so
+every MAC cycle read the same activation value. Confirmed by trace.
+
+`fc_layer` now generates `act_rd_en` and `act_rd_addr` from `req_cnt`, the same
+counter that drives `rom_addr`, so there is one source of truth. This matches
+the pattern `conv_engine` already used for `image_buffer`. The FSM keeps
+`act_rd_bank`, which is a static per-call value rather than a per-cycle address.
+
+Referenced from: `rtl/fc/fc_layer.v`
+
+---
+
+## DEC-06  Latency alignment in fc_layer
+
+`weight_rom` is registered, giving 2 cycles from address to data on top of the
+registered `rom_addr`. `feature_buffer` gives 1. `rom_data_d1` and `act_in_d1`
+pad both to a matched 2 cycles so weight and activation land on the same capture
+cycle.
+
+Two off-by-one errors were fixed together because they interact. The capture
+condition was `req_cnt >= 1`, one cycle before index 0's weight reached
+`rom_data_d1`, so the first `mac_valid` multiplied stale bus data. The loop end
+was `req_cnt == input_len`, one cycle early, so the final tap was never
+captured. Fixing only one drops a different tap.
+
+Referenced from: `rtl/fc/fc_layer.v`
+
+---
+
+## DEC-07  Pooling output source
+
+`pool_out_0_w` was driven by a `max_pool` module whose `acc_in_1` through
+`acc_in_3` were hardwired to zero. It never reduced four samples. It
+relu-clipped whichever single sample happened to be on the bus when the valid
+pulse fired.
+
+The inline 4-way max accumulator `mp_acc_r` was computing the correct running
+max and nothing consumed it. `pool_out_0_w` now comes from `mp_acc_r`, and the
+`max_pool` instance is deleted.
+
+The read-address restructure that feeds it was a separate fix: the old
+sequential `pool_rd_cnt` scheme fed four different channels at the same pixel
+into the max, so it was maxing across channels rather than across space.
+
+Referenced from: `rtl/top/mnist_cnn_top.v`
+
+---
+
+## DEC-08  One shared requantization scheme
+
+All of conv1, conv2 and fc1 use `requant_relu_clip(acc, MULT)`: sign-extend to
+64 bits, multiply by an 18-bit constant, arithmetic shift right 23, clamp to
+`[0, 127]`. FC2 is not requantized; argmax runs on the raw INT32 accumulator.
+
+Constants derive from `round(2**23 * w_scale * in_scale / act_scale)`:
+
+| Layer | MULT | weight_scale | bias_scale |
+|---|---|---|---|
+| conv1 | 27743 | 0.00613928 | 0.00013639 |
+| conv2 | 25890 | 0.00663118 | 0.00027348 |
+| fc1 | 11882 | 0.00430882 | 0.00038180 |
+| fc2 | none | 0.00388438 | 0.00104701 |
+
+`bias_scale / weight_scale` recovers the input activation scale per layer.
+conv1 gives 0.022216, matching `FIXED_INPUT_SCALE = 0.02221643`.
+
+**Superseded.** An earlier per-layer shift-based scheme (`requant_relu()`,
+driven by a `requant_shift` port and an `out_relu` output) computed a value
+every cycle that nothing downstream read. Confirmed by a full `rtl/` grep and a
+clean iverilog elaboration after removal.
+
+Referenced from: `rtl/control/fsm_controller.v`
+
+---
+
+## LIM-01  Hold cannot be signed off at the fast corner
+
+`sky130_sram_macros` ships exactly one Liberty file, `TT_1p8V_25C`. Hold is
+worst at ff, where data arrives earliest, and that corner does not exist for the
+macro arcs. This is a PDK constraint, not a choice.
+
+Consequence: `RSZ_CORNERS` is `max_tt` only, and the hold buffers inserted at
+`36-openroad-resizertimingpostcts` are sized against tt behaviour alone.
+`PL_RESIZER_HOLD_SLACK_MARGIN` is the only margin against post-extraction RC.
+
+I do not claim hold closure. I claim hold closure at tt, and I state the gap.
+
+**Being worked.** Characterizing ff and ss for the macro from
+`sky130_sram_1kbyte_1rw1r_8x1024_8.spice`, which the flow already references in
+`EXTRA_SPICE_MODELS`.
+
+---
+
+## LIM-02  The router does not check some enclosure rules
+
+Every detailed-routing run reports:
+```
+[DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported.
+Skipping for layer mcon / via / via2 / via3 / via4
+```
+
+This is not a PDK version mismatch. Standard cells, IO and macros all resolve to
+volare `0fe599b2`. The sky130 tech LEF carries LEF58 enclosure rules that this
+OpenROAD build's parser does not implement.
+
+Consequence: enclosure violations on those five layers are caught by magic and
+klayout DRC, not by the router. Sign-off DRC covers it. In-route DRC does not.
+
+---
+
+## LIM-03  Reset tree skew is bounded by inspection, not by constraint
+
+An earlier entry claimed `set_false_path -from [get_ports rst]` left the
+synchronous deassert path untimed. That was wrong, and the netlist says so:
+`rst_synced`, `rst_conv` and `rst_axi` appear on 887 of the 1000 reported setup
+paths, worst path through `rst_conv` has `+23.325 ns` slack, and `rst_synced` is
+never a start point. The false path correctly kills only the asynchronous arc
+from the `rst` port through the synchronizer.
+
+A recovery and removal check also does not apply here. `sky130_fd_sc_hd` has no
+reset flop. Synthesis mapped 2,510 `dfxtp_2` and 2 `dfstp_2`, and `dfxtp_2` has
+no reset pin, so every synchronous reset became a mux on the data path.
+`rst_conv` appears at 123 sites as `.A` / `.B` / `.B1` into and2, nor2 and a21o
+cells. Recovery and removal apply to asynchronous set and reset pins, and there
+are none.
+
+What remains genuinely unconstrained is buffer sizing, which was chosen by
+fanout inspection. See REF-03 for how that turned out.
+
+---
+
+## LIM-04  Global routing was configured optimistically
+
+`GRT_ADJUSTMENT` at 0.05 tells the global router to assume almost no capacity
+derating. The result is a clean GRT handing unroutable guides to detailed
+routing. 0.3 was tested (`grt_probe_03`, `sram_v11_grt03_nodiode`) and not
+adopted at the time. That was the wrong call and it is being reversed.
+
+A congested GRT you can see is worth more than a clean GRT you cannot route.
