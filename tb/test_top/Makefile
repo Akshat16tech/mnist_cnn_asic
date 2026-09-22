@@ -30,4 +30,6 @@ EXTRA_ARGS += --timing
 EXTRA_ARGS += --timescale 1ns/1ps -Wno-WIDTHEXPAND
 EXTRA_ARGS += -DCOCOTB_SIM
 
+include $(shell pwd)/../hex_paths.mk
+EXTRA_ARGS += $(HEX_DEFINES)
 include $(shell cocotb-config --makefiles)/Makefile.sim

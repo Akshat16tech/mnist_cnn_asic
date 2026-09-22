@@ -7,14 +7,12 @@ module bias_rom (
 
 reg signed [31:0] mem [0:65];
 
-// 2026-09-06: the four $readmemh calls below hardcoded
-// /home/ak_4682/mnist_cnn_asic/weights/hex/ and ignored this macro. They now
-// use it. Default is absolute so the file resolves regardless of the tool's
-// working directory -- weight_rom.v's relative fallback does NOT, which is a
-// live hazard for any tool that reads VERILOG_FILES without VERILOG_DEFINES
-// (the cocotb Makefile and OpenLane's EQY step both do).
+// BIAS_HEX_DIR must be passed by the tool (-D / VERILOG_DEFINES), as the
+// absolute path of weights/hex. There is deliberately no fallback: an
+// unresolved $readmemh only warns and leaves the ROM empty, so a missing
+// define is made a compile error instead (undeclared identifier below).
 `ifndef BIAS_HEX_DIR
-    `define BIAS_HEX_DIR "/home/ak_4682/mnist_cnn_asic/weights/hex"
+    `define BIAS_HEX_DIR BIAS_HEX_DIR_must_be_defined_by_the_tool
 `endif
 
 initial begin

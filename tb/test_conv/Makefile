@@ -10,4 +10,6 @@ MODULE   = test_conv
 SIM      = icarus
 COMPILE_ARGS += -g2012
 COMPILE_ARGS += -DSIM_HEX_PATH='"/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex"'
+include $(shell pwd)/../hex_paths.mk
+EXTRA_ARGS += $(HEX_DEFINES)
 include $(shell cocotb-config --makefiles)/Makefile.sim

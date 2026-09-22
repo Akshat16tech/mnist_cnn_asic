@@ -41,6 +41,7 @@ VERILOG_SOURCES += $(RTL)/top/mnist_cnn_top.v
 
 EXTRA_ARGS += --timescale 1ns/1ps -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC
 EXTRA_ARGS += -DCOCOTB_SIM
-EXTRA_ARGS += -DWEIGHT_HEX_PATH=\"$(shell pwd)/../../weights/hex/weights_all.hex\"
 
+include $(shell pwd)/../hex_paths.mk
+EXTRA_ARGS += $(HEX_DEFINES)
 include $(shell cocotb-config --makefiles)/Makefile.sim

@@ -6,4 +6,6 @@ VERILOG_SOURCES = $(HOME)/mnist_cnn_asic/rtl/pdk_stubs/sky130_stubs.v \
 TOPLEVEL        = fc_layer
 MODULE          = test_fc
 SIM             = icarus
+include $(shell pwd)/../hex_paths.mk
+EXTRA_ARGS += $(HEX_DEFINES)
 include $(shell cocotb-config --makefiles)/Makefile.sim
