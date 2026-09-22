@@ -3,18 +3,18 @@
     "PNR_SDC_FILE": "dir::../../syn/constraints.sdc",
     "SIGNOFF_SDC_FILE": "dir::../../syn/constraints.sdc",
     "VERILOG_FILES": [
-        "/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_array.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/memory/weight_rom.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/memory/bias_rom.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v",
-        "/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v"
+        "dir::../../rtl/top/mnist_cnn_top.v",
+        "dir::../../rtl/conv/conv_engine.v",
+        "dir::../../rtl/fc/fc_layer.v",
+        "dir::../../rtl/mac/mac_array.v",
+        "dir::../../rtl/mac/mac_unit.v",
+        "dir::../../rtl/memory/weight_rom.v",
+        "dir::../../rtl/memory/bias_rom.v",
+        "dir::../../rtl/memory/feature_buffer.v",
+        "dir::../../rtl/memory/image_buffer.v",
+        "dir::../../rtl/control/fsm_controller.v",
+        "dir::../../rtl/control/rst_sync.v",
+        "dir::../../rtl/axi/axi_lite_slave.v"
     ],
     "VERILOG_DEFINES": [
         "WEIGHT_HEX_PATH=\"/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex\""
@@ -108,23 +108,23 @@
     "DESIGN_REPAIR_REMOVE_BUFFERS": false,
     "DESIGN_REPAIR_MAX_SLEW_PCT": 5,
     "EXTRA_LEFS": [
-        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef"
+        "pdk_dir::libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef"
     ],
     "EXTRA_GDS_FILES": [
-        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_8x1024_8.gds"
+        "pdk_dir::libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_8x1024_8.gds"
     ],
     "EXTRA_LIBS": [
-        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib"
+        "pdk_dir::libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib"
     ],
     "EXTRA_SPICE_MODELS": [
-        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/spice/sky130_sram_1kbyte_1rw1r_8x1024_8.spice"
+        "pdk_dir::libs.ref/sky130_sram_macros/spice/sky130_sram_1kbyte_1rw1r_8x1024_8.spice"
     ],
     "EXTRA_VERILOG_MODELS": [
-        "/home/ak_4682/mnist_cnn_asic/rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v"
+        "dir::../../rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v"
     ],
-    "MACRO_PLACEMENT_CFG": "/home/ak_4682/mnist_cnn_asic/pnr/openlane/macro_placement_v2.cfg",
+    "MACRO_PLACEMENT_CFG": "dir::macro_placement_v2.cfg",
     "FP_PPL_MODE": "random_equidistant",
-    "FP_PDN_CFG": "/home/ak_4682/mnist_cnn_asic/pnr/openlane/custom_pdn_cfg.tcl",
+    "FP_PDN_CFG": "dir::custom_pdn_cfg.tcl",
     "PDN_MACRO_CONNECTIONS": [
         ".*u_sram$ vccd1 vssd1 VDD VSS"
     ],
