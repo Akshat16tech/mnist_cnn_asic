@@ -25,8 +25,7 @@ MODULE        = test_pool
 
 RTL = $(shell pwd)/../../rtl
 
-VERILOG_SOURCES  = $(RTL)/pdk_stubs/sky130_stubs.v
-VERILOG_SOURCES += $(RTL)/mac/mac_unit.v
+VERILOG_SOURCES  = $(RTL)/mac/mac_unit.v
 VERILOG_SOURCES += $(RTL)/mac/mac_array.v
 VERILOG_SOURCES += $(RTL)/control/rst_sync.v
 VERILOG_SOURCES += $(RTL)/conv/conv_engine.v

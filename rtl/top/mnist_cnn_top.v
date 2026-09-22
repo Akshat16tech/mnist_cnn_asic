@@ -42,30 +42,16 @@ rst_sync u_rst_sync (
 /* verilator lint_on SYNCASYNCNET */
 
 // ============================================================
-// RESET FANOUT BUFFER TREE (fixes BUG-003: single rst_synced net
-// was fanning out to ~1370 flip-flops across the whole die)
+// RESET DISTRIBUTION
+// rst_synced drives every block directly. The reset net fans out to
+// ~1370 flip-flops, so the tree is built by the flow: set_max_fanout 16
+// in syn/constraints.sdc plus repair_design. The 11 hand-instantiated
+// sky130 buffers that used to sit here were removed in phase 1 because
+// they froze one sizing choice into the RTL and had to be carried in
+// RSZ_DONT_TOUCH_LIST, where one of the 11 was never actually listed.
 // ============================================================
-wire rst_axi, rst_fsm, rst_bload, rst_imgbuf;
-wire rst_conv, rst_pooltot, rst_maxpool, rst_fc;
-
-// STEP 7 DECISION: reset fanout is deliberately, manually buffered here
-// rather than left to OpenROAD's automatic resizer. Reset trees need
-// controlled, predictable skew across clock/functional domains; a resizer
-// optimizing purely for area/timing on a normal net does not carry the
-// same reset-safety priority. rst_conv uses buf_16 (vs buf_4 elsewhere)
-// because the conv engine's reset fanout load is heavier -- a deliberate
-// drive-strength sizing decision, not an accident. Kept as-is; not routed
-// through automatic fanout repair.
 /* verilator lint_off PINMISSING */
 /* verilator lint_off UNUSEDSIGNAL */
-sky130_fd_sc_hd__buf_4 u_rstbuf_axi     (.A(rst_synced), .X(rst_axi));
-sky130_fd_sc_hd__buf_4 u_rstbuf_fsm     (.A(rst_synced), .X(rst_fsm));
-sky130_fd_sc_hd__buf_4 u_rstbuf_bload   (.A(rst_synced), .X(rst_bload));
-sky130_fd_sc_hd__buf_4 u_rstbuf_imgbuf  (.A(rst_synced), .X(rst_imgbuf));
-sky130_fd_sc_hd__buf_16 u_rstbuf_conv   (.A(rst_synced), .X(rst_conv));
-sky130_fd_sc_hd__buf_4 u_rstbuf_pooltot (.A(rst_synced), .X(rst_pooltot));
-sky130_fd_sc_hd__buf_4 u_rstbuf_maxpool (.A(rst_synced), .X(rst_maxpool));
-sky130_fd_sc_hd__buf_4 u_rstbuf_fc      (.A(rst_synced), .X(rst_fc));
 /* verilator lint_on PINMISSING */
 /* verilator lint_on UNUSEDSIGNAL */
 /* verilator lint_on PINMISSING */
@@ -81,7 +67,7 @@ wire [9:0]  img_wr_addr_w;
 wire [7:0]  img_wr_data_w;
 
 axi_lite_slave u_axi (
-    .clk(clk),.rst(rst_axi),
+    .clk(clk),.rst(rst_synced),
     .s_awaddr(s_awaddr),.s_awvalid(s_awvalid),.s_awready(s_awready),
     .s_wdata(s_wdata),.s_wvalid(s_wvalid),.s_wready(s_wready),
     .s_bresp(s_bresp),.s_bvalid(s_bvalid),.s_bready(s_bready),
@@ -125,7 +111,6 @@ wire [3:0]  conv_num_channels_w;
 wire [12:0] conv_chan_stride_w;
 wire [12:0] conv_plane_width_w;
 wire        conv_bank_sel_w;
-wire        conv_bank_sel_a, conv_bank_sel_b, conv_bank_sel_c;
 // STEP 7 DECISION: conv_bank_sel is manually split into 3 buffered copies
 // (a/b/c) rather than left as one heavily-loaded net for the automatic
 // resizer to fan out. This gives the resizer three independently-sized,
@@ -135,13 +120,10 @@ wire        conv_bank_sel_a, conv_bank_sel_b, conv_bank_sel_c;
 // u_conv.state[8] -- see docs/canonical_run.md).
 /* verilator lint_off PINMISSING */
 /* verilator lint_off UNUSEDSIGNAL */
-sky130_fd_sc_hd__buf_16 u_cbsbuf_a (.A(conv_bank_sel_w), .X(conv_bank_sel_a));
-sky130_fd_sc_hd__buf_16 u_cbsbuf_b (.A(conv_bank_sel_w), .X(conv_bank_sel_b));
-sky130_fd_sc_hd__buf_16 u_cbsbuf_c (.A(conv_bank_sel_w), .X(conv_bank_sel_c));
 /* verilator lint_on PINMISSING */
 
 fsm_controller u_fsm (
-    .clk(clk),.rst(rst_fsm),.start(ctrl_start),
+    .clk(clk),.rst(rst_synced),.start(ctrl_start),
     .conv_start(conv_start_w),.conv_done(conv_done_w),
     .conv_filter_base_0(conv_filter_base_0_w),
     .conv_filter_base_1(conv_filter_base_1_w),
@@ -204,7 +186,7 @@ bias_rom u_bias_rom (
 );
 
 always @(posedge clk) begin
-    if (rst_bload) begin
+    if (rst_synced) begin
         bload_state      <= 3'd0;
         bias_reg_0       <= 32'd0;
         bias_reg_1       <= 32'd0;
@@ -239,11 +221,11 @@ image_buffer u_img_buf (
     .VDD(VDD),
     .VSS(VSS),
 `endif
-    .clk(clk),.rst(rst_imgbuf),
+    .clk(clk),.rst(rst_synced),
     .wr_en(img_wr_en_w),
     .wr_addr(img_wr_addr_w),
     .wr_data(img_wr_data_w),
-    .rd_en(conv_img_rd_en_w & ~conv_bank_sel_a),
+    .rd_en(conv_img_rd_en_w & ~conv_bank_sel_w),
     .rd_addr(conv_img_rd_addr_w[9:0]),
     .rd_data(img_rd_data_w)
 );
@@ -304,25 +286,25 @@ feature_buffer u_feat_buf (
     .clk(clk),.rst(rst_synced),
     .wr_en(fb_wr_en),.wr_bank_sel(fb_wr_bank),
     .wr_addr(fb_wr_addr),.wr_data(fb_wr_data),
-    .rd_en(conv_bank_sel_b ? conv_img_rd_en_w :
+    .rd_en(conv_bank_sel_w ? conv_img_rd_en_w :
            (in_fc          ? fc_act_rd_en_w   : act_rd_en_w)),
-    .rd_bank_sel(conv_bank_sel_b ? conv_img_rd_bank_w : act_rd_bank_w),
-    .rd_addr(conv_bank_sel_b ? conv_img_rd_addr_w :
+    .rd_bank_sel(conv_bank_sel_w ? conv_img_rd_bank_w : act_rd_bank_w),
+    .rd_addr(conv_bank_sel_w ? conv_img_rd_addr_w :
              (in_fc          ? fc_act_rd_addr_w   : act_rd_addr_w)),
     .rd_data(act_rd_data_w)
 );
 
 // ---- Conv Engine ----
-wire signed [7:0] conv_img_rd_data_w = conv_bank_sel_c ? act_rd_data_w : img_rd_data_w;
+wire signed [7:0] conv_img_rd_data_w = conv_bank_sel_w ? act_rd_data_w : img_rd_data_w;
 
 conv_engine #(.KERNEL(3)) u_conv (
-    .clk(clk),.rst(rst_conv),
+    .clk(clk),.rst(rst_synced),
     .start(conv_start_gated),
     .img_base_addr(img_base_addr_w),
     .chan_stride(conv_chan_stride_w),
     .num_channels(conv_num_channels_w),
     .plane_width(conv_plane_width_w),
-    .bank_sel(conv_bank_sel_a),
+    .bank_sel(conv_bank_sel_w),
     .img_rd_en(conv_img_rd_en_w),
     .img_rd_addr(conv_img_rd_addr_w),
     .img_rd_bank(conv_img_rd_bank_w),
@@ -361,7 +343,7 @@ reg [10:0] pool_out_cnt;
 reg [10:0] pool_total;
 
 always @(posedge clk) begin
-    if (rst_pooltot) begin
+    if (rst_synced) begin
         pool_total <= 11'd1352;
     end else begin
         if (fsm_state == 4'd3) pool_total <= 11'd1352;
@@ -370,7 +352,7 @@ always @(posedge clk) begin
 end
 
 always @(posedge clk) begin
-    if (rst_maxpool) begin
+    if (rst_synced) begin
         mp_feed_cnt      <= 0;
         mp_valid_r       <= 0;
         mp_acc_r         <= 0;
@@ -423,7 +405,7 @@ end
 // ---- FC Layer ----
 
 fc_layer u_fc (
-    .clk(clk),.rst(rst_fc),
+    .clk(clk),.rst(rst_synced),
     .start(fc_start_w),
     .input_len(fc_input_len_w),
     .neuron_base_addr(fc_neuron_base_w),

@@ -1,9 +1,9 @@
+RTL ?= $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../../rtl)
 # Makefile — test_mac
 # Tests mac_unit: pipeline latency, clear, accumulation, sign correctness
 
 TOPLEVEL_LANG = verilog
-VERILOG_SOURCES = $(HOME)/mnist_cnn_asic/rtl/pdk_stubs/sky130_stubs.v \
-                  $(HOME)/mnist_cnn_asic/rtl/mac/mac_unit.v
+VERILOG_SOURCES = $(RTL)/mac/mac_unit.v
 TOPLEVEL = mac_unit
 MODULE   = test_mac
 SIM      = icarus

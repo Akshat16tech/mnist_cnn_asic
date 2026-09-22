@@ -1,6 +1,5 @@
 TOPLEVEL_LANG = verilog
 VERILOG_SOURCES = \
-    $(PWD)/../../rtl/pdk_stubs/sky130_stubs.v \
     $(PWD)/../../rtl/mac/mac_unit.v \
     $(PWD)/../../rtl/mac/mac_array.v \
     $(PWD)/../../rtl/memory/weight_rom.v \

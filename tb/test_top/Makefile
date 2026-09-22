@@ -9,7 +9,6 @@ TESTCASE      =
 # search path configured. Local copy under rtl/sram_models/ differs from the
 # PDK original ONLY by a prepended `timescale 1ns/1ps.
 VERILOG_SOURCES  = $(shell pwd)/../../rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v
-VERILOG_SOURCES += $(shell pwd)/../../rtl/pdk_stubs/sky130_stubs.v
 VERILOG_SOURCES += $(shell pwd)/../../rtl/mac/mac_unit.v
 VERILOG_SOURCES += $(shell pwd)/../../rtl/mac/mac_array.v
 VERILOG_SOURCES += $(shell pwd)/../../rtl/control/rst_sync.v
