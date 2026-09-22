@@ -44,6 +44,10 @@ module fsm_controller (
     output wire [12:0] conv_chan_stride,
     output wire [12:0] conv_plane_width,
     output wire        conv_bank_sel,
+    output wire        in_conv,
+    output wire        in_fc,
+    output wire        in_pool1,
+    output wire        in_pool2,
     // Bias ROM — single port, muxed by top for FC; conv uses conv_bias_addr_0..3
     output reg  [7:0]  bias_addr,
     // FC result capture
@@ -161,17 +165,24 @@ wire [15:0] fc2_nb = 16'd14024 + ({12'd0,neuron_cnt[3:0]}<<5);
 // the claim that this RTL change split the fanout is NOT supported by the
 // netlist, and the 3 setup violations it is credited with fixing were fixed by
 // something else, or not at all.
-(* keep = "true" *) wire is_conv2_state_addr = (state == ST_CONV2);
-(* keep = "true" *) wire is_conv2_state_bank = (state == ST_CONV2);
+// P1.3, 2026-09-23: the duplicate pair described above is gone. One wire feeds
+// every consumer. The top no longer decodes state at all: in_conv, in_fc,
+// in_pool1 and in_pool2 are decoded here and exported.
+wire is_conv2_state = (state == ST_CONV2);
+
+assign in_conv  = (state == ST_CONV1) || (state == ST_CONV2);
+assign in_fc    = (state == ST_FC1)   || (state == ST_FC2);
+assign in_pool1 = (state == ST_POOL1);
+assign in_pool2 = (state == ST_POOL2);
 
 /* verilator lint_off WIDTHEXPAND */
 wire [12:0] c1_base = (pixel_cnt / 10'd26) * 10'd28 + (pixel_cnt % 10'd26);
 wire [12:0] c2_base = (pixel_cnt / 10'd11) * 10'd13 + (pixel_cnt % 10'd11);
 /* verilator lint_on WIDTHEXPAND */
 
-assign img_base_addr     = is_conv2_state_addr ? c2_base : c1_base;
-assign conv_num_channels = is_conv2_state_addr ? 4'd8 : 4'd1;
-assign conv_plane_width  = is_conv2_state_addr ? 13'd13 : 13'd28;
+assign img_base_addr     = is_conv2_state ? c2_base : c1_base;
+assign conv_num_channels = is_conv2_state ? 4'd8 : 4'd1;
+assign conv_plane_width  = is_conv2_state ? 13'd13 : 13'd28;
 // Conv2 reads its input from feature_buffer bank 1 -- matches the bank
 // convention already used elsewhere in this FSM: ST_CONV1's SUB_WRITE4
 // writes pooled/requantized Conv1 output to act_wr_bank=0, and ST_POOL1
@@ -185,7 +196,7 @@ assign conv_plane_width  = is_conv2_state_addr ? 13'd13 : 13'd28;
 // sweep (0/5408 CONV1 mismatches, 0/1936 CONV2 mismatches) executed this exact
 // FSM sequence, meaning every bank transition above was exercised and verified
 // against golden, not just a single static bank state.
-assign conv_bank_sel     = is_conv2_state_bank;
+assign conv_bank_sel     = is_conv2_state;
 
 // CONFIRMED: stride between channel planes in feature_buffer.
 // 169 assumes PLANAR layout (each channel = contiguous 13x13 block).
@@ -195,7 +206,7 @@ assign conv_bank_sel     = is_conv2_state_bank;
 // golden: full CONV2 sweep (121 output pixels x 16 filters, 1936 addrs) shows
 // 0 mismatches, confirming correct addressing across every channel/stride
 // combination actually used by this design.
-assign conv_chan_stride = is_conv2_state_addr ? 13'd169 : 13'd0;
+assign conv_chan_stride = is_conv2_state ? 13'd169 : 13'd0;
 
 // FIX A-03: requantize with calibrated right-shift before clamp
 // conv1 shift=5, conv2 shift=4, fc1 shift=2, fc2 shift=0

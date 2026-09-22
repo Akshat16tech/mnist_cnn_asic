@@ -83,6 +83,7 @@ axi_lite_slave u_axi (
 
 // ---- FSM wires ----
 wire [3:0]  fsm_state;
+wire        in_conv, in_fc, in_pool1, in_pool2;
 wire        fsm_inference_done;
 wire        fsm_busy;
 wire [3:0]  fsm_result_class;
@@ -148,6 +149,7 @@ fsm_controller u_fsm (
     .fc_out_acc(fc_out_acc_w),
     .conv_out_0(conv_out_0_w),.conv_out_1(conv_out_1_w),
     .conv_out_2(conv_out_2_w),.conv_out_3(conv_out_3_w),
+    .in_conv(in_conv),.in_fc(in_fc),.in_pool1(in_pool1),.in_pool2(in_pool2),
     .state(fsm_state),.inference_done(fsm_inference_done),
     .busy(fsm_busy),.result_class(fsm_result_class)
 );
@@ -160,7 +162,6 @@ assign result_class_wire = fsm_result_class;
 wire [15:0] conv_rom_addr_w;
 wire [15:0] fc_rom_addr_w;
 wire signed [7:0] weight_data_w;
-wire in_fc = (fsm_state == 4'd6 || fsm_state == 4'd7);
 wire [15:0] weight_rom_addr_w = in_fc ? fc_rom_addr_w : conv_rom_addr_w;
 
 weight_rom u_weight_rom (
@@ -169,7 +170,6 @@ weight_rom u_weight_rom (
     .data_out(weight_data_w)
 );
 // ---- Bias ROM + BUG-003 pre-loader ----
-wire in_conv = (fsm_state == 4'd2 || fsm_state == 4'd4);
 
 reg signed [31:0] bias_reg_0, bias_reg_1, bias_reg_2, bias_reg_3;
 reg [2:0]  bload_state;
@@ -346,8 +346,8 @@ always @(posedge clk) begin
     if (rst_synced) begin
         pool_total <= 11'd1352;
     end else begin
-        if (fsm_state == 4'd3) pool_total <= 11'd1352;
-        else if (fsm_state == 4'd5) pool_total <= 11'd400;
+        if (in_pool1) pool_total <= 11'd1352;
+        else if (in_pool2) pool_total <= 11'd400;
     end
 end
 
