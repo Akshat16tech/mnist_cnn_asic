@@ -17,12 +17,16 @@
 #   z3                 /usr/bin/z3                 (smtbmc solver backend)
 # eqy is a SEPARATE YosysHQ repository. It is not built by the Yosys makefile.
 set -euo pipefail
+YOSYS_SHA=9d0cdb855   # Yosys 0.65+57: the only Yosys EQY_REV was built and run against
+yosys -V | grep -q "$YOSYS_SHA" || { echo "need Yosys sha1 $YOSYS_SHA, found: $(yosys -V)" >&2; exit 1; }
 
 SRC="${1:-$HOME/eqy}"
 
 if [ ! -d "$SRC" ]; then
     git clone https://github.com/YosysHQ/eqy.git "$SRC"
 fi
+EQY_REV=4a72eb94fc253062464afee4d0018359017bb846   # v0.68-2, the build behind the Sep 2026 EQY results
+git -C "$SRC" checkout -q "$EQY_REV"
 cd "$SRC"
 make -j"$(nproc)"
 sudo make install          # installs /usr/local/bin/eqy + share/yosys plugins
