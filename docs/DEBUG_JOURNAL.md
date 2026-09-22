@@ -1,3 +1,4 @@
+> Historical debug log. Numbers here predate docs/RESULTS.md; where they disagree, RESULTS.md wins.
 
 ---
 
