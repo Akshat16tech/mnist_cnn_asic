@@ -75,6 +75,13 @@ neither to the transform that caused it. That link is inferred, not proven.
 Fanout is constrained with `set_max_fanout` and the resulting tree is reported
 as evidence that it worked.
 
+**Closed 2026-09-23.** Commit `6049f54` removed the three `u_cbsbuf_*` instances
+together with the eight reset buffers. `conv_bank_sel_w` now drives its three
+consumers directly and the fanout is left to `set_max_fanout 16`
+(`syn/constraints.sdc:284`) plus `repair_design`. The duplicate-comparator half of
+this entry is not closed here: whether `is_conv2_state` still has a redundant cone
+is settled in P1.3, which exports decoded FSM outputs instead.
+
 Referenced from: `rtl/control/fsm_controller.v`
 
 ---
@@ -142,6 +149,14 @@ intent with no constraint behind it is not an instruction to the tool.
 
 **What changed.** The buffers are gone (see REF-01). Fanout is handled by
 constraint, which is where it belonged.
+
+**Closed 2026-09-23.** Commit `6049f54` deleted every hand-instantiated buffer
+from `rtl/top/mnist_cnn_top.v`. Three counts in this entry did not agree, so for
+the record: the DEF above came from a run whose RTL held twelve buffers, including
+`u_rstbuf_featbuf`, which no longer exists; HEAD held eleven at the time of
+removal; and `RSZ_DONT_TOUCH_LIST` listed ten of those eleven, with
+`u_rstbuf_imgbuf` never protected at all. The list is now empty and the RTL
+instantiates no standard cells.
 
 Referenced from: `rtl/top/mnist_cnn_top.v`
 
