@@ -2,7 +2,7 @@
 # PPA sweep: find the closing frequency with honest macro views.
 # Baseline v3b = 30ns @ 1500um: setup -0.535ns, hold -0.160ns @ max_ss.
 set -e
-cd /home/ak_4682/mnist_cnn_asic
+cd "$(dirname "$0")/.."
 
 run () {  # $1=tag  $2=period  $3=die  $4=density
     echo "=== $1 : ${2}ns, ${3}um, ${4}% ==="

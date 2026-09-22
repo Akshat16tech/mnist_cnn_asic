@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # install_formal_tools.sh -- install the tools required by OpenLane's Yosys.EQY
 # step. Written 2026-09-07 after finding that equivalence checking had never run
-# on this project because eqy was never installed: /home/ak_4682/tools/eqy was a
+# on this project because eqy was never installed: ~/tools/eqy was a
 # 0-byte file dated 2026-05-18.
 #
 # openlane/steps/yosys.py calls TWO binaries:

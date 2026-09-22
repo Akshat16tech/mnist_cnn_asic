@@ -158,7 +158,15 @@ set_false_path -from [get_ports rst]
 #   invalid command name "assert_nonempty"
 # -- the same failure class as the set_dont_touch line that halted
 # cts16_ablation at step 12 of 75.
-source /home/ak_4682/mnist_cnn_asic/scripts/sdc_assert.tcl
+# assert_nonempty: fail the run if a constraint's collection binds to zero
+# objects (REF-02: three exceptions once matched nothing for a whole run).
+# Defined inline so the SDC has no file dependency: OpenSTA's read_sdc leaves
+# [info script] empty, so a path relative to this file cannot be resolved.
+proc assert_nonempty {coll name} {
+    set n [llength $coll]
+    if {$n == 0} { error "SDC FAIL: '$name' matched 0 objects - constraint has no effect" }
+    puts "SDC OK: '$name' matched $n objects"
+}
 
 # ---------------------------------------------------------------------------
 # CORRECTED 2026-09-08 -- THE BLOCK BELOW IS BASED ON A FALSE PREMISE AND THE
