@@ -130,3 +130,7 @@ intake_*.txt
 # debug traces from the testbench (keep run_500.log, it is cited evidence)
 tb/test_top/*.log
 !tb/test_top/run_500.log
+logs/
+*.log
+!docs/evidence/*.log
+!tb/test_top/run_500.log
