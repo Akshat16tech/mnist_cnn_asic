@@ -116,3 +116,13 @@ forensics/audit_*.txt
 .code-review-graph/
 __pycache__/
 *.pyc
+
+# --- phase 0 cleanup 2026-09-22 ---
+!forensics/ledger.csv
+/*_golden_full_img*.json
+logs/*.mem
+logs/*.pid
+logs/*.out
+experiments/**/*.log
+experiments/**/*.nohup
+intake_*.txt
