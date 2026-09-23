@@ -286,15 +286,19 @@ if (pre_cnt >= 6'd2 && pre_cnt <= 6'd10)
                 //                `ifdef COCOTB_SIM
                 //if (act_cnt < 4'd12) $display("TRACE_ACT_CAP t=%0t act_cnt=%0d img_rd_addr=%0d img_rd_data=%0d chan_base=%0d", $time, act_cnt, img_rd_addr, img_rd_data, chan_base_addr);
                 //`endif
-                if (act_cnt >= 4'd2 && act_cnt <= 4'd10)
-                    act_bank[act_cnt - 4'd2] <= img_rd_data;
+                // P1.4: image_buffer now registers rd_data, so the path is
+                // 3 cycles (addr reg + SRAM + capture flop). Window and index
+                // shift by one: issue win_offset(act_cnt) for act_cnt=0..8,
+                // capture act_bank[act_cnt-3] for act_cnt=3..11.
+                if (act_cnt >= 4'd3 && act_cnt <= 4'd11)
+                    act_bank[act_cnt - 4'd3] <= img_rd_data;
 `ifdef COCOTB_SIM
                 if (pre_cnt < 6'd40)
                     //$display("TRACE_ACT t=%0t pre_cnt=%0d act_cnt=%0d img_rd_addr=%0d img_rd_data=%0d chan_base=%0d",
                              //$time, pre_cnt, act_cnt, img_rd_addr, img_rd_data, chan_base_addr);
 `endif
 
-                if (act_cnt < 4'd11)
+                if (act_cnt < 4'd12)
                     act_cnt <= act_cnt + 1;
 
                 if (pre_cnt == 6'd37) begin  // was 6'd36

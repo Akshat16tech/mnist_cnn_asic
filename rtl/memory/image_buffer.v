@@ -23,7 +23,7 @@ module image_buffer (
     input  wire signed [7:0] wr_data,
     input  wire              rd_en,
     input  wire [9:0]        rd_addr,
-    output wire signed [7:0] rd_data
+    output reg  signed [7:0] rd_data
 );
     /* verilator lint_off UNUSEDSIGNAL */
     wire rst_unused = rst;
@@ -56,8 +56,8 @@ module image_buffer (
     // in VERILOG_DEFINES for a flow run.
     reg [7:0] xmask_hold;
     always @(*) if ((^raw_data) !== 1'bx) xmask_hold = raw_data;
-    assign rd_data = ((^raw_data) === 1'bx) ? xmask_hold : raw_data;
+    always @(posedge clk) rd_data <= ((^raw_data) === 1'bx) ? xmask_hold : raw_data;  // P1.4 capture flop
 `else
-    assign rd_data = raw_data;
+    always @(posedge clk) rd_data <= raw_data;  // P1.4 capture flop
 `endif
 endmodule

@@ -351,6 +351,14 @@ always @(posedge clk) begin
     end
 end
 
+// P1.4: feature_buffer.rd_data now has a capture flop, so pooling read data
+// lands one cycle later. Delay the sample strobe by the same cycle.
+reg pool_valid_in_d1;
+always @(posedge clk) begin
+    if (rst_synced) pool_valid_in_d1 <= 1'b0;
+    else            pool_valid_in_d1 <= pool_valid_in_w;
+end
+
 always @(posedge clk) begin
     if (rst_synced) begin
         mp_feed_cnt      <= 0;
@@ -370,7 +378,7 @@ always @(posedge clk) begin
             pool_wr_addr_reg <= 0;
             pool_out_cnt     <= 0;
         end
-        if (pool_valid_in_w) begin
+        if (pool_valid_in_d1) begin
             case (mp_feed_cnt)
                 2'd0: mp_acc_r <= {{24{act_rd_data_w[7]}}, act_rd_data_w};
                 2'd1: mp_acc_r <= ($signed({{24{act_rd_data_w[7]}},act_rd_data_w}) > $signed(mp_acc_r)) ? {{24{act_rd_data_w[7]}},act_rd_data_w} : mp_acc_r;

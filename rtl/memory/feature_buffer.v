@@ -23,7 +23,7 @@ module feature_buffer (
     input  wire              rd_en,
     input  wire              rd_bank_sel,
     input  wire [12:0]       rd_addr,
-    output wire signed [7:0] rd_data
+    output reg  signed [7:0] rd_data
 );
     localparam N = 8;
 
@@ -76,8 +76,8 @@ module feature_buffer (
 `ifdef SRAM_XMASK
     reg [7:0] xmask_hold;
     always @(*) if ((^raw_data) !== 1'bx) xmask_hold = raw_data;
-    assign rd_data = ((^raw_data) === 1'bx) ? xmask_hold : raw_data;
+    always @(posedge clk) rd_data <= ((^raw_data) === 1'bx) ? xmask_hold : raw_data;  // P1.4 capture flop
 `else
-    assign rd_data = raw_data;
+    always @(posedge clk) rd_data <= raw_data;  // P1.4 capture flop
 `endif
 endmodule

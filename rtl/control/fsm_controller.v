@@ -93,6 +93,7 @@ reg [4:0]  pool_ch;
 reg [5:0]  pool_row_out;
 reg [5:0]  pool_col_out;
 reg [1:0]  pool_quad;
+reg        pool_rd_done;    // P1.4: last pool read issued, stop feeding samples
 reg        pool_rd_pending; // delays pool_valid_in by 1 cycle vs act_rd_addr issue,
                              // to match feature_buffer's registered read latency
 reg [3:0]  argmax_cnt;
@@ -265,7 +266,7 @@ always @(posedge clk) begin
         state<=ST_IDLE; sub<=SUB_START;
         conv_start<=0; pool_start<=0; pool_valid_in<=0; fc_start<=0;
         pixel_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
-        pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0; pool_rd_pending<=0; argmax_cnt<=0; wr4_cnt<=0;
+        pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0; pool_rd_pending<=0; pool_rd_done<=1'b0; argmax_cnt<=0; wr4_cnt<=0;
         act_wr_en<=0; act_wr_bank<=0; act_wr_addr<=0; act_wr_data<=0;
         act_rd_en<=0; act_rd_bank<=0; act_rd_addr<=0;
         bias_addr<=0;
@@ -363,7 +364,7 @@ always @(posedge clk) begin
                 case (sub)
                     SUB_START: begin
                         pool_start<=1;
-                        pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0;
+                        pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0; pool_rd_done<=1'b0;
                         act_rd_bank<=0; act_wr_addr<=0;
                         act_wr_bank<=1; act_rd_en<=1;
                         act_rd_addr<=pool_read_addr;
@@ -373,7 +374,7 @@ always @(posedge clk) begin
                         if (!pool_done) begin
                             act_rd_en       <= 1;
                             act_rd_addr     <= pool_read_addr;
-                            pool_rd_pending <= 1;
+                            pool_rd_pending <= ~pool_rd_done;
                             if (pool_quad == 2'd3) begin
                                 pool_quad <= 2'd0;
                                 if (pool_last_col) begin
@@ -381,6 +382,7 @@ always @(posedge clk) begin
                                     if (pool_last_row) begin
                                         pool_row_out <= 0;
                                         pool_ch <= pool_ch + 5'd1;
+                                        if (pool_ch == pool_C - 5'd1) pool_rd_done <= 1'b1;
                                     end else pool_row_out <= pool_row_out + 6'd1;
                                 end else pool_col_out <= pool_col_out + 6'd1;
                             end else pool_quad <= pool_quad + 2'd1;
@@ -446,7 +448,7 @@ always @(posedge clk) begin
                 case (sub)
                     SUB_START: begin
                         pool_start<=1;
-                        pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0;
+                        pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0; pool_rd_done<=1'b0;
                         act_rd_bank<=0; act_wr_addr<=0;
                         act_wr_bank<=1; act_rd_en<=1;
                         act_rd_addr<=pool_read_addr;
@@ -456,7 +458,7 @@ always @(posedge clk) begin
                         if (!pool_done) begin
                             act_rd_en<=1;
                             act_rd_addr<=pool_read_addr;
-                            pool_rd_pending<=1;
+                            pool_rd_pending<=~pool_rd_done;
                             if (pool_quad == 2'd3) begin
                                 pool_quad <= 2'd0;
                                 if (pool_last_col) begin
@@ -464,6 +466,7 @@ always @(posedge clk) begin
                                     if (pool_last_row) begin
                                         pool_row_out <= 0;
                                         pool_ch <= pool_ch + 5'd1;
+                                        if (pool_ch == pool_C - 5'd1) pool_rd_done <= 1'b1;
                                     end else pool_row_out <= pool_row_out + 6'd1;
                                 end else pool_col_out <= pool_col_out + 6'd1;
                             end else pool_quad <= pool_quad + 2'd1;
