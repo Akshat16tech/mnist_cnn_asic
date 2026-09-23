@@ -54,14 +54,14 @@ localparam DRAIN     = 4'd6;
 localparam CH_ADV    = 4'd7;
 localparam DONE_OUT  = 4'd8;
 
-reg [3:0]  state;
+(* fsm_encoding = "none" *) reg [3:0]  state;
 reg [5:0]  pre_cnt;
 reg [3:0]  act_cnt;
 reg [3:0]  mac_cnt;
 reg [3:0]  drain_cnt;
 reg [1:0]  clear_cnt;
 reg [3:0]  chan_cnt;
-reg [3:0]  num_channels_r;
+(* fsm_encoding = "none" *) reg [3:0]  num_channels_r;
 
 // BUG-FIX (coordinated with weight_rom.v becoming synchronous): weight_rom
 // now has 1 cycle of registered read latency on top of the already-registered
