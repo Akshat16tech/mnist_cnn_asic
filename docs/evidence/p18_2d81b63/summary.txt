@@ -1,0 +1,24 @@
+P1.8: run p18_synth_2d81b63, commit 2d81b63, OpenLane 2.3.10 --to OpenROAD.STAPrePNR, runtime 00:07:21.552
+netlist sha256 cb9a875a957821eaf6e20bd872c1741ec2332077a6074f45b39cf679459ef69a (bit-identical to p18ab_2361f43)
+synthesis log sha256 580dbb3fc74d2a9dbebb4f463147920c84a7c96b938e0439b1e51877f6d3f1e4
+   Number of cells:              30056
+   Chip area for module '\mnist_cnn_top': 320835.206400
+-- FSMs recoded:
+Recoding FSM `$fsm$\pool_total$6071' from module `\mnist_cnn_top' using `auto' encoding:
+Recoding FSM `$fsm$\u_conv.num_channels_r$6073' from module `\mnist_cnn_top' using `auto' encoding:
+Recoding FSM `$fsm$\u_conv.state$6075' from module `\mnist_cnn_top' using `auto' encoding:
+Recoding FSM `$fsm$\u_fc.state$6086' from module `\mnist_cnn_top' using `auto' encoding:
+Recoding FSM `$fsm$\u_fsm.state$6093' from module `\mnist_cnn_top' using `auto' encoding:
+Recoding FSM `$fsm$\u_fsm.sub$6105' from module `\mnist_cnn_top' using `auto' encoding:
+-- memories mapped to logic:
+Mapping memory \u_bias_rom.mem in module \mnist_cnn_top:
+Mapping memory \u_conv.act_bank in module \mnist_cnn_top:
+Mapping memory \u_conv.wbank_0 in module \mnist_cnn_top:
+Mapping memory \u_conv.wbank_1 in module \mnist_cnn_top:
+Mapping memory \u_conv.wbank_2 in module \mnist_cnn_top:
+Mapping memory \u_conv.wbank_3 in module \mnist_cnn_top:
+Mapping memory \u_fsm.fc2_buf in module \mnist_cnn_top:
+Mapping memory \u_weight_rom.rom in module \mnist_cnn_top:
+-- ABC error lines (flow continued): 1
+-- STAPrePNR nom_tt pre-place: setup ws -14.569 tns -1171.102 hold ws 0.096
+-- post-repair_design TT (unplaced, no wire RC): see ../p18_fsm_ab_2026-09-23.txt
