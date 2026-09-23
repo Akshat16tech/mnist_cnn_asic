@@ -25,7 +25,9 @@ MODULE        = test_pool
 
 RTL = $(shell pwd)/../../rtl
 
-VERILOG_SOURCES  = $(RTL)/mac/mac_unit.v
+# OpenRAM behavioral model first, as in tb/test_top/Makefile
+VERILOG_SOURCES  = $(RTL)/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v
+VERILOG_SOURCES += $(RTL)/mac/mac_unit.v
 VERILOG_SOURCES += $(RTL)/mac/mac_array.v
 VERILOG_SOURCES += $(RTL)/control/rst_sync.v
 VERILOG_SOURCES += $(RTL)/conv/conv_engine.v
@@ -38,6 +40,8 @@ VERILOG_SOURCES += $(RTL)/control/fsm_controller.v
 VERILOG_SOURCES += $(RTL)/axi/axi_lite_slave.v
 VERILOG_SOURCES += $(RTL)/top/mnist_cnn_top.v
 
+# --timing: required by the OpenRAM model's #T_HOLD, as in tb/test_top
+EXTRA_ARGS += --timing
 EXTRA_ARGS += --timescale 1ns/1ps -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC
 EXTRA_ARGS += -DCOCOTB_SIM
 

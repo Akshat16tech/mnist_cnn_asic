@@ -1,0 +1,13 @@
+P1.5 harness evidence 2026-09-23, base dd450b8
+self_test, 256 byte values:
+self_test differing bytes: 0 []
+loaded (3, 784) labels [np.uint8(7), np.uint8(2), np.uint8(1)]
+10,000 images, torchvision float64 path vs common/:
+  differing images 0 [] label mismatches 0
+trace dumps, old torchvision file vs converted file, same RTL:
+  same conv1_rtl_full_img0.json
+  same fc1_rtl_full_img0.json
+  same fc2_rtl_full_img0.json
+  same pool1_rtl_full_img0.json
+  same pool2_rtl_full_img0.json
+tb/*.py importing torch or torchvision:

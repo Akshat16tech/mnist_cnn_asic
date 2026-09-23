@@ -3,13 +3,15 @@ from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge
 import numpy as np
 import os
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
+from common.mnist_input import quantize_pixel, load_mnist
 
 AXI_CTRL    = 0x0
 AXI_STATUS  = 0x4
 AXI_RESULT  = 0x8
 AXI_ADDR    = 0xC
 
-DATA_DIR = os.path.join(os.path.dirname(__file__), "data", "MNIST", "raw")
 N_IMAGES = int(os.environ.get("N_IMAGES", 50))  # env-overridable
 
 async def axi_write(dut, addr, data):
@@ -57,27 +59,7 @@ async def reset_dut(dut):
     for _ in range(2):
         await RisingEdge(dut.clk)
 
-MEAN = 0.1307
-STD  = 0.3081
-FIXED_INPUT_SCALE = 0.02221643  # from fix_input_quantization.py, confirmed fresh this session
-
-def quantize_pixel(raw_byte):
-    x = raw_byte / 255.0
-    x = (x - MEAN) / STD
-    q = round(x / FIXED_INPUT_SCALE)
-    q = max(-128, min(127, q))
-    return q & 0xFF
-
-def load_mnist(n):
-    img_path = os.path.join(DATA_DIR, "t10k-images-idx3-ubyte")
-    lbl_path = os.path.join(DATA_DIR, "t10k-labels-idx1-ubyte")
-    with open(img_path, "rb") as f:
-        f.read(16)
-        imgs = np.frombuffer(f.read(n * 28 * 28), dtype=np.uint8).reshape(n, 784)
-    with open(lbl_path, "rb") as f:
-        f.read(8)
-        labels = np.frombuffer(f.read(n), dtype=np.uint8)
-    return imgs, labels
+# quantizer and loader: common/mnist_input.py (P1.5)
 
 async def run_real_inference(dut, pixels, image_id):
     # Correct protocol: for each pixel, set address (0xC) then write data (0x8)

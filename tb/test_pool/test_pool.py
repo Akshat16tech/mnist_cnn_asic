@@ -44,6 +44,9 @@ avoided here deliberately:
 """
 
 import os
+import sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
+from common.mnist_input import quantize_pixel, load_mnist
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, ReadOnly
@@ -59,23 +62,13 @@ POOL1_W, POOL1_N = 13, 1352    # 13x13x8
 CONV2_W, CONV2_CH = 11, 16     # 11x11x16 = 1936
 POOL2_W, POOL2_N = 5, 400      # 5x5x16
 
-DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data", "MNIST", "raw")
 IMAGE_INDEX = 0                # same image the D-008 trace used, for comparability
 
-MEAN, STD = 0.1307, 0.3081
-FIXED_INPUT_SCALE = 0.02221643
-
-
-def quantize_pixel(raw_byte):
-    x = ((raw_byte / 255.0) - MEAN) / STD
-    return max(-128, min(127, round(x / FIXED_INPUT_SCALE))) & 0xFF
+# quantizer and loader: common/mnist_input.py (P1.5)
 
 
 def load_image(index):
-    path = os.path.join(DATA_DIR, "t10k-images-idx3-ubyte")
-    with open(path, "rb") as f:
-        f.read(16 + index * 784)
-        return np.frombuffer(f.read(784), dtype=np.uint8)
+    return load_mnist(1, offset=index)[0][0]
 
 
 async def axi_write(dut, addr, data):

@@ -2,37 +2,24 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge
 import numpy as np
-import torch
-import torchvision
-import torchvision.transforms as transforms
+import os, sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
+from common.mnist_input import quantize_pixel, load_mnist
 
 AXI_CTRL    = 0x0
 AXI_STATUS  = 0x4
 AXI_RESULT  = 0x8
 AXI_ADDR    = 0xC
 
-MEAN, STD = 0.1307, 0.3081
-FIXED_INPUT_SCALE = 0.02221643
 import os as _os_env
 IMG_INDEX = int(_os_env.environ.get("TEST_IMG_INDEX", "0"))
 
 ST_CONV1, ST_POOL1, ST_CONV2, ST_POOL2, ST_FC1, ST_FC2 = 2,3,4,5,6,7
 ST_ARGMAX = 8
 
-def quantize_pixel(raw_norm_val):
-    q = round(raw_norm_val / FIXED_INPUT_SCALE)
-    q = max(-128, min(127, q))
-    return q & 0xFF
-
 def load_pinned_image():
-    transform = transforms.Compose([
-        transforms.ToTensor(),
-        transforms.Normalize((MEAN,), (STD,))
-    ])
-    test_set = torchvision.datasets.MNIST(root='data', train=False, download=True, transform=transform)
-    img_t, label = test_set[IMG_INDEX]
-    img = img_t.numpy()[0]
-    return int(label), img.flatten()
+    imgs, labels = load_mnist(1, offset=IMG_INDEX)
+    return int(labels[0]), imgs[0]
 
 async def axi_write(dut, addr, data):
     await RisingEdge(dut.clk)
@@ -363,7 +350,7 @@ async def test_single_image_trace(dut):
 
     for i, px_norm in enumerate(img_norm):
         await axi_write(dut, AXI_ADDR, i)
-        await axi_write(dut, AXI_RESULT, quantize_pixel(float(px_norm)))
+        await axi_write(dut, AXI_RESULT, quantize_pixel(int(px_norm)))
 
     await axi_write(dut, AXI_CTRL, 1)
 
@@ -513,7 +500,7 @@ async def test_single_image_trace(dut):
     PLANE_W = 28
     base_addr = 5 * PLANE_W + 5  # = 145, matches observed img_base_addr trace
     tap_offsets = [0, 1, 2, PLANE_W, PLANE_W + 1, PLANE_W + 2, 2 * PLANE_W, 2 * PLANE_W + 1, 2 * PLANE_W + 2]
-    golden_taps = [quantize_pixel(float(img_norm[base_addr + off])) for off in tap_offsets]
+    golden_taps = [quantize_pixel(int(img_norm[base_addr + off])) for off in tap_offsets]
     # quantize_pixel returns an unsigned 0-255 field (& 0xFF); reinterpret as signed 8-bit
     # to match img_rd_data / act_bank, which are declared `signed [7:0]`.
     golden_taps_signed = [v - 256 if v >= 128 else v for v in golden_taps]
@@ -532,7 +519,7 @@ async def test_single_image_trace(dut):
 
     cocotb.log.info("=== TARGETED CHECK: CONV1 pixel 136 (row 5, col 6, channel 0) tap-by-tap ===")
     base_addr_136 = 5 * PLANE_W + 6  # = 146
-    golden_taps_136 = [quantize_pixel(float(img_norm[base_addr_136 + off])) for off in tap_offsets]
+    golden_taps_136 = [quantize_pixel(int(img_norm[base_addr_136 + off])) for off in tap_offsets]
     golden_taps_136_signed = [v - 256 if v >= 128 else v for v in golden_taps_136]
     rtl_taps_136 = act_bank_136_final[0]
     cocotb.log.info(f"Golden addrs (base+offset): {[base_addr_136+off for off in tap_offsets]}")
@@ -549,7 +536,7 @@ async def test_single_image_trace(dut):
 
     cocotb.log.info("=== TARGETED CHECK: CONV1 pixel 187 (row 7, col 5, filter 2) tap-by-tap ===")
     base_addr_187 = 7 * PLANE_W + 5  # = 201
-    golden_taps_187 = [quantize_pixel(float(img_norm[base_addr_187 + off])) for off in tap_offsets]
+    golden_taps_187 = [quantize_pixel(int(img_norm[base_addr_187 + off])) for off in tap_offsets]
     golden_taps_187_signed = [v - 256 if v >= 128 else v for v in golden_taps_187]
     rtl_taps_187 = act_bank_187_final[0]
     cocotb.log.info(f"Golden addrs (base+offset): {[base_addr_187+off for off in tap_offsets]}")
@@ -583,7 +570,7 @@ async def test_single_image_trace(dut):
     cocotb.log.info("=== MAC ARITHMETIC CHECK: filter 2, pixels 0 (known-good) and 187 (mismatch) ===")
     for check_pix, check_row, check_col in [(0, 0, 0), (187, 7, 5)]:
         wb = check_row * PLANE_W + check_col
-        tg = [quantize_pixel(float(img_norm[wb + off])) for off in tap_offsets]
+        tg = [quantize_pixel(int(img_norm[wb + off])) for off in tap_offsets]
         tgs = [v - 256 if v >= 128 else v for v in tg]
         dotp = sum(weights[2][t] * tgs[t] for t in range(9))
         addr_chk = check_pix * 8 + 2
@@ -611,7 +598,7 @@ async def test_single_image_trace(dut):
         for out_col in range(OUT_W):
             pix = out_row * OUT_W + out_col
             win_base = out_row * PLANE_W + out_col
-            taps_g = [quantize_pixel(float(img_norm[win_base + off])) for off in tap_offsets]
+            taps_g = [quantize_pixel(int(img_norm[win_base + off])) for off in tap_offsets]
             taps_g_signed = [v - 256 if v >= 128 else v for v in taps_g]
             for f in range(8):
                 raw_acc = biases[f] + sum(weights[f][t] * taps_g_signed[t] for t in range(9))
