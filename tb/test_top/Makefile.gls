@@ -1,0 +1,8 @@
+# Gate-level sim: make -f Makefile.gls NETLIST=<nl.v> CELLS="<cell model .v files>" [N_IMAGES=n]
+SIM      ?= icarus
+TOPLEVEL  = mnist_cnn_top
+MODULE    = test_real_mnist
+SIM_BUILD = sim_build_gls
+VERILOG_SOURCES = $(CELLS) $(shell pwd)/../../rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v $(NETLIST)
+COMPILE_ARGS += -DFUNCTIONAL -DUNIT_DELAY=\#1
+include $(shell cocotb-config --makefiles)/Makefile.sim
