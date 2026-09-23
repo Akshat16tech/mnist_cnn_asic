@@ -1,0 +1,29 @@
+P0 close-out 2026-09-23, base d1415cf
+P0.2 PLAN.txt block hits: 0
+P0.4 tracked clutter:
+forensics/checker_audit_v1.py.bak
+P0.5 largest blobs:
+949992 archive/stale_syn_2026-08/synth_area_fresh.log
+956097 logs/cleanup_log_20260804_235546.txt
+1026079 archive/stale_syn_2026-08/qor_speed.log
+P0.7 kept: docs/accuracy_report.txt = Python model 99.02% INT8 / 10,000, cited RESULTS.md:78, written by model/quantize.py
+  b939795 2026-08-01 report
+  0ae198d 2026-08-05 quantize.py/weights
+P0.8 DESIGN_SUMMARY.md history:
+d3a4b88 Phase 0: remove files that no longer describe the design
+d2ceb1f docs: retire canonical line, regenerate antenna analysis, add congestion record; prune stale runs
+P0.9 abs-path files outside archive:
+docs/evidence/eqy_2026-09-07/final.eqy
+docs/evidence/eqy_2026-09-07/gate.ys
+docs/evidence/eqy_2026-09-07/gold.ys
+docs/evidence/eqy_2026-09-07/partition.list
+docs/evidence/eqy_2026-09-07/v0_openlane_generated.eqy
+docs/evidence/eqy_2026-09-07/v3_head.log
+docs/evidence/eqy_v4_20260907.log
+docs/evidence/regression_500_postfix_2026-08-12.log
+docs/runs/baseline_v3b/config.json
+forensics/ledger.csv
+tb/test_top/run_500.log
+P0.10 run_flow.sh guards:
+8:RUN_DIR=$ROOT/pnr/openlane/runs/$TAG
+11:  case $a in --overwrite|--last-run|--run-tag|--run-tag=*) die "refusing $a (reuses or overwrites a run dir)";; esac
