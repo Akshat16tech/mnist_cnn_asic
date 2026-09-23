@@ -6,6 +6,8 @@ import os
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 from common.mnist_input import quantize_pixel, load_mnist
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'model'))
+import full_golden_model as golden  # bit-exact INT8 reference (P1.6)
 
 AXI_CTRL    = 0x0
 AXI_STATUS  = 0x4
@@ -88,11 +90,18 @@ async def test_real_mnist_images(dut):
     imgs, labels = load_mnist(N_IMAGES)
     correct = 0
     mismatches = []
+    diverged = []
+    params = golden.load_params()
 
     for idx in range(N_IMAGES):
         pixels = imgs[idx]
         true_label = int(labels[idx])
         rtl_digit = await run_real_inference(dut, pixels, idx)
+        sp = [q - 256 if q > 127 else q for q in (quantize_pixel(int(b)) for b in pixels)]
+        py_digit, _ = golden.predict(np.array(sp, dtype=np.int64), params)
+        if rtl_digit != py_digit:
+            diverged.append((idx, true_label, py_digit, rtl_digit))
+            cocotb.log.error(f"Image {idx}: RTL {rtl_digit} != Python INT8 {py_digit}")
 
         if rtl_digit == true_label:
             correct += 1
@@ -107,7 +116,8 @@ async def test_real_mnist_images(dut):
     if mismatches:
         cocotb.log.error(f"Mismatches: {mismatches}")
 
-    assert correct == N_IMAGES, f"Only {correct}/{N_IMAGES} matched true labels. Mismatches: {mismatches}"
+    cocotb.log.info(f"RTL vs Python INT8: {N_IMAGES - len(diverged)}/{N_IMAGES} agree; accuracy vs labels {correct}/{N_IMAGES}")
+    assert not diverged, f"RTL disagrees with the Python INT8 model on {len(diverged)} image(s) (idx, label, py, rtl): {diverged}"
 
 @cocotb.test()
 async def test_distinct_patterns(dut):

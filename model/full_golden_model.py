@@ -152,6 +152,29 @@ def fc_layer(acts_flat, weights, biases, out_n, in_n):
     return out
 
 
+def load_params(base=None):
+    """Weights and biases loaded exactly as main() loads them (P1.6)."""
+    base = base or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    w, h = os.path.join(base, "weights"), os.path.join(base, "weights", "hex")
+    ld = lambda n, shape: np.load(os.path.join(w, n + "_weights_int8.npy")).astype(np.int64).reshape(shape)
+    return {"conv1_w": ld("conv1", (8, 1, 3, 3)), "conv2_w": ld("conv2", (16, 8, 3, 3)),
+            "fc1_w": ld("fc1", (32, 400)), "fc2_w": ld("fc2", (10, 32)),
+            **{k + "_b": load_bias_hex(os.path.join(h, k + "_bias.hex")) for k in ("conv1", "conv2", "fc1", "fc2")}}
+
+
+def predict(pixels, p):
+    """Same layer sequence as main(). pixels: 784 or 28x28 signed int8 values.
+    Returns (digit, layers); digit is argmax of the raw INT32 FC2 accumulator (P1.6)."""
+    x0 = np.asarray(pixels).reshape(28, 28)[np.newaxis, :, :]
+    conv1_q = requant_relu_clip(conv2d_multi_in(x0, p["conv1_w"], p["conv1_b"], in_ch=1, out_ch=8, out_h=26, out_w=26), MULT_CONV1)
+    pool1 = maxpool2x2(conv1_q)
+    conv2_q = requant_relu_clip(conv2d_multi_in(pool1, p["conv2_w"], p["conv2_b"], in_ch=8, out_ch=16, out_h=11, out_w=11), MULT_CONV2)
+    pool2 = maxpool2x2(conv2_q)
+    fc1_q = requant_relu_clip(fc_layer(pool2.flatten().astype(np.int64), p["fc1_w"], p["fc1_b"], out_n=32, in_n=400), MULT_FC1)
+    fc2_raw = fc_layer(fc1_q, p["fc2_w"], p["fc2_b"], out_n=10, in_n=32)
+    return int(np.argmax(fc2_raw)), {"conv1": conv1_q, "pool1": pool1, "pool2": pool2, "fc1": fc1_q, "fc2": fc2_raw}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--image_index", type=int, default=0)

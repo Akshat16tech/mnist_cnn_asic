@@ -1,0 +1,9 @@
+P1.6 reference evidence 2026-09-23, base 3a9fa9b
+golden model alone, images 0-499:
+   497 / 500, misses [(340, 5, 3), (449, 3, 5), (460, 5, 9)]
+golden vs P1.4 RTL dumps, image 0:
+   conv1: equal True (5408 values)
+   pool1: equal True (1352 values)
+   pool2: equal True (400 values)
+   fc1: equal True (32 values)
+   fc2: equal True (10 values)
