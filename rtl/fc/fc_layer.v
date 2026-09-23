@@ -62,7 +62,7 @@ localparam FLUSH   = 3'd2;
 localparam DONE_S  = 3'd3;
 localparam CLEAR   = 3'd4;
 
-(* fsm_encoding = "none" *) reg [2:0] state;
+reg [2:0] state;
 reg mac_en;
 reg mac_clear;
 reg mac_valid;

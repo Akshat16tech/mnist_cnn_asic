@@ -340,7 +340,7 @@ reg        mp_valid_r;
 reg signed [31:0] mp_acc_r;
 reg signed [7:0]  pool_out_captured_r;
 reg [10:0] pool_out_cnt;
-(* fsm_encoding = "none" *) reg [10:0] pool_total;
+reg [10:0] pool_total;
 
 always @(posedge clk) begin
     if (rst_synced) begin

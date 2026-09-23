@@ -58,7 +58,7 @@ module fsm_controller (
     input  wire signed [31:0] conv_out_2,
     input  wire signed [31:0] conv_out_3,
     // Status
-    (* fsm_encoding = "none" *) output reg  [3:0]  state,
+    output reg  [3:0]  state,
     output reg         inference_done,
     output reg         busy,
     output reg  [3:0]  result_class
@@ -84,7 +84,7 @@ localparam MULT_CONV1 = 18'd27743;
 localparam MULT_CONV2 = 18'd25890;
 localparam MULT_FC1   = 18'd11882;
 
-(* fsm_encoding = "none" *) reg [1:0]  sub;
+reg [1:0]  sub;
 reg [1:0]  done_hold;
 reg [9:0]  pixel_cnt;
 reg [4:0]  filter_cnt;

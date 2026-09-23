@@ -1,0 +1,21 @@
+P1.8 FSM-attribute A/B, TT, standalone repair_design (unplaced, no wire RC)
+== p18_synth_54363b1 recode=0
+   Number of cells:              30657
+   Chip area for module '\mnist_cnn_top': 329163.193600
+f85be3ba4982bca19d5e01bf47e01a56d0bda4378fba542dc5096c794e0af72c
+== p18ab_2361f43 recode=6
+   Number of cells:              30056
+   Chip area for module '\mnist_cnn_top': 320835.206400
+cb9a875a957821eaf6e20bd872c1741ec2332077a6074f45b39cf679459ef69a
+== p18_repair.log
+BEFORE
+worst slack -37.73
+[INFO RSZ-0038] Inserted 1764 buffers in 665 nets.
+AFTER
+worst slack 11.12
+== p18ab_repair.log
+BEFORE
+worst slack -14.57
+[INFO RSZ-0038] Inserted 1722 buffers in 700 nets.
+AFTER
+worst slack 13.27
