@@ -456,6 +456,40 @@ deterministic.
 
 ---
 
+## DEC-12  Floorplan: macros placed by hand, perimeter layout as the control
+
+The die is 2,200 x 2,200 um with the core from 30 to 2,170 um. The nine SRAM macros
+(455.3 x 446.46 um each) are placed at fixed coordinates, not by the automatic macro
+placer, so every run starts from the same macro layout and any change to it is a
+deliberate, measured factor. From the baseline on, the coordinates move from
+macro_placement_v2.cfg into the MACROS variable, unchanged.
+
+The control layout is a perimeter: three feature banks along the bottom, three along
+the top, two stacked on the left, and the image buffer on the right edge. Standard
+cells fill x 486 to 1,714 and y 479 to 1,722. Channels between row macros are 150 um.
+The two left-column gaps are 62 um, which leaves 22 um for cells after two 20 um
+halos; that slot is a known congestion risk. The macros sit 0.4 to 2.6 um from the
+core edge, the image buffer 0.7 um.
+
+Each macro writes through port 0, whose pins (din0, dout0, wmask0, part of addr0) sit
+on its bottom and left edges, and reads through port 1, whose pins (dout1, part of
+addr1, csb1, clk1) sit on its top and right edges. With every macro in N, the three
+top-row banks and the image buffer put their read ports on the side away from the
+core logic.
+
+Sweep factors for this nine-macro design: macro arrangement (perimeter as control,
+against banks clustered by dataflow near the pooling logic, coordinates fixed before
+that run), placement density (62 as control, against 55 and 40), and orientation (all
+N as control, against top row FS and image buffer FN so every read port faces the
+logic, at the cost of turning their write ports outward). The plan's "weight banks by
+the MACs" level is dropped: those macros do not exist while DEC-02 is deferred.
+
+Rejected: letting the macro placer choose positions for the control run. It would
+tie macro positions to the netlist and hide the one variable the sweep is built to
+measure.
+
+---
+
 ## LIM-01  Hold cannot be signed off at the fast corner
 
 `sky130_sram_macros` ships exactly one Liberty file, `TT_1p8V_25C`. Hold is
@@ -548,3 +582,16 @@ What would remove it: more memory for sby, or a netlist writer that keeps buses.
 Until then the unproven logic is exercised only by simulation; gate-level
 simulation of the same netlist on 10 images agrees with RTL.
 Evidence: docs/evidence/eqy_2d81b63/summary.txt.
+
+---
+
+## LIM-06  Floorplan results are measured on the nine-macro, ROM-in-logic design
+
+The floorplan sweep runs while the weights are still a synthesized ROM. If DEC-02
+later moves them into SRAM, about 9,510 cells leave the logic (standalone estimate)
+and two more 455.3 x 446.46 um macros enter, raising macro coverage of the die from
+37.8% to 46.2%. Density, congestion and the winning arrangement would not carry over.
+Budget reserved for that case: three runs, repeating the control, the winning
+arrangement and one density setting. Expected to carry over unchanged: the
+GRT_LAYER_ADJUSTMENTS setting, the antenna strategy, the tap distance, the PDN fix,
+and the rule that read ports face the logic.
