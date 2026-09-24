@@ -3,6 +3,7 @@
 **Design:** `mnist_cnn_top` | **PDK:** sky130A (volare `0fe599b2`) | **Flow:** OpenLane 2.3.10, Classic
 **Scope:** 28 run directories, forensic analysis only — no runs launched for this investigation.
 **Date:** 2026-08-30 | **Revised:** 2026-09-06 (§3.2–§3.4, §7 item 1, Summary)
+**Applies to:** the design and runs up to 2026-08-29, before the RTL changes of 2026-09-23; current results are in docs/RESULTS.md.
 
 ---
 
@@ -461,7 +462,8 @@ Two commit messages describe the same macro views in contradictory terms:
     a2b9443  baseline_v3b: first signoff with honest macro views
     9e03001  D-020: replace empty macro abstracts with real OpenRAM SRAM
 
-The GDS settles it. `pnr/openlane/macro_gds_v2/feature_buffer.gds` is 3,454
+The GDS settles it. `pnr/openlane/macro_gds_v2/feature_buffer.gds` (removed in the cleanup; kept in tag
+`archive-2026-09`) is 3,454
 bytes: **1 cell, 52 polygons, 0 references, 0 labels, layer 68/20 (met1)
 only**, bounding box 0,0 - 5800,5800 um. The PDK
 `sky130_sram_1kbyte_1rw1r_8x1024_8.gds` is 9,277,682 bytes: 157 cells, 17,461
