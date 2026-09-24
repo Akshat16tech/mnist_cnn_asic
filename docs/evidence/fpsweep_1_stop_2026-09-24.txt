@@ -1,0 +1,30 @@
+Why fpsweep_1_die2200_grid700 stopped at OpenROAD.STAMidPNR (step 18) with no error, 2026-09-15. Windows System log, local time (wevtutil prints a Z suffix but the times match local file times).
+Step 18 folder, last writes:
+  2026-09-15_01:08:32 checks.rpt
+  2026-09-15_01:08:32 openroad-stamidpnr.log
+  2026-09-15_01:08:32 power.rpt
+Power events 2026-09-14 to 16 (42 sleep, 1 resume, 109 kernel shutdown/restart, 41 unexpected shutdown):
+  2026-09-14T01:55:20.2360000Z event 42, Sleep Reason: Application API
+  2026-09-14T10:10:14.2430000Z event 1
+  2026-09-14T10:43:30.4480000Z event 42, Sleep Reason: Button or Lid
+  2026-09-14T12:07:25.7540000Z event 1
+  2026-09-14T14:45:59.7490000Z event 42, Sleep Reason: Battery
+  2026-09-14T16:19:43.8610000Z event 1
+  2026-09-15T01:08:37.4930000Z event 42, Sleep Reason: Application API
+  2026-09-15T09:41:22.3540000Z event 1
+  2026-09-15T11:09:42.6990000Z event 109
+  2026-09-15T11:11:47.0640000Z event 109
+  2026-09-15T11:12:53.7800000Z event 109
+  2026-09-15T16:56:03.3040000Z event 42, Sleep Reason: Button or Lid
+  2026-09-15T19:37:07.5180000Z event 1
+  2026-09-15T21:16:22.6290000Z event 42, Sleep Reason: Button or Lid
+  2026-09-15T22:07:07.9920000Z event 1
+  2026-09-16T00:59:34.5940000Z event 42, Sleep Reason: Application API
+  2026-09-16T09:53:32.9450000Z event 1
+  2026-09-16T13:24:17.9040000Z event 42, Sleep Reason: Button or Lid
+  2026-09-16T16:13:46.8660000Z event 1
+  2026-09-16T16:47:53.0230000Z event 42, Sleep Reason: Button or Lid
+  2026-09-16T19:59:18.8580000Z event 1
+  2026-09-16T21:10:38.3700000Z event 42, Sleep Reason: Button or Lid
+  2026-09-16T22:18:17.3220000Z event 1
+Conclusion: the machine slept at 01:08:37, the same minute as the last write; the run never wrote again after resume at 09:41 and kernel restarts at 11:09-11:12. Cause: sleep, not memory, not the flow. The same flow later ran past step 18 in fp_base_707e3eb.
