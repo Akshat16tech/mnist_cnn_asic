@@ -1,0 +1,58 @@
+nohup: ignoring input
+OpenROAD ad808fd83c0766ab5e0401381d56d485e92b2845 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING GRT-0300] Timing is not available, setting critical nets percentage to 0.
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0019] Found 0 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 25
+[INFO GRT-0003] Macros: 9
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO GRT-0004] Blockages: 44061
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal    2027886        655342          67.68%
+met2       Vertical      1520676        616806          59.44%
+met3       Horizontal    1013784        426647          57.92%
+met4       Vertical       608970        196017          67.81%
+met5       Horizontal     202566         54821          72.94%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0197] Via related to pin nodes: 258175
+[INFO GRT-0198] Via related Steiner nodes: 13983
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 412534
+[INFO GRT-0112] Final usage 3D: 2128078
+[WARNING GRT-0115] Global routing finished with overflow.
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+li1                  0          1370            0.00%             1 /  2 / 1370
+met1            655342        291845           44.53%             5 /  1 / 5400
+met2            616806        313529           50.83%             1 /  7 / 19265
+met3            426647        179429           42.06%             4 /  1 / 4169
+met4            196017         83750           42.73%             1 /  4 / 4647
+met5             54821         20553           37.49%             2 /  1 / 908
+---------------------------------------------------------------------------------------
+Total          1949633        890476           45.67%            14 / 16 / 35759
+
+[INFO GRT-0018] Total wirelength: 7382254 um
+[INFO GRT-0014] Routed nets: 33832
