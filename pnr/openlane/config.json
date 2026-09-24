@@ -40,7 +40,7 @@
         2170,
         2170
     ],
-    "FP_TAPCELL_DIST": 7,
+    "FP_TAPCELL_DIST": 13,
     "FP_IO_HLENGTH": 2,
     "FP_IO_VLENGTH": 2,
     "FP_PDN_VPITCH": 40,
@@ -78,9 +78,9 @@
     "GRT_ANTENNA_MARGIN": 10,
     "GRT_MACRO_EXTENSION": 0,
     "DRT_OPT_ITERS": 64,
-    "RUN_HEURISTIC_DIODE_INSERTION": true,
+    "RUN_HEURISTIC_DIODE_INSERTION": false,
     "DIODE_ON_PORTS": "in",
-    "RUN_ANTENNA_REPAIR": false,
+    "RUN_ANTENNA_REPAIR": true,
     "RUN_POST_GRT_RESIZER_TIMING": true,
     "VDD_NETS": [
         "VDD"
@@ -104,22 +104,9 @@
     ],
     "DESIGN_REPAIR_REMOVE_BUFFERS": false,
     "DESIGN_REPAIR_MAX_SLEW_PCT": 5,
-    "EXTRA_LEFS": [
-        "pdk_dir::libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef"
-    ],
-    "EXTRA_GDS_FILES": [
-        "pdk_dir::libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_8x1024_8.gds"
-    ],
-    "EXTRA_LIBS": [
-        "pdk_dir::libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib"
-    ],
-    "EXTRA_SPICE_MODELS": [
-        "pdk_dir::libs.ref/sky130_sram_macros/spice/sky130_sram_1kbyte_1rw1r_8x1024_8.spice"
-    ],
     "EXTRA_VERILOG_MODELS": [
         "dir::../../rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v"
     ],
-    "MACRO_PLACEMENT_CFG": "dir::macro_placement_v2.cfg",
     "FP_PPL_MODE": "random_equidistant",
     "FP_PDN_CFG": "dir::custom_pdn_cfg.tcl",
     "PDN_MACRO_CONNECTIONS": [
@@ -140,5 +127,97 @@
     "STA_MACRO_PRIORITIZE_NL": true,
     "RSZ_DONT_TOUCH_LIST": [],
     "RUN_POST_GRT_DESIGN_REPAIR": true,
-    "RUN_EQY": false
+    "RUN_EQY": false,
+    "MACROS": {
+        "sky130_sram_1kbyte_1rw1r_8x1024_8": {
+            "gds": [
+                "pdk_dir::libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_8x1024_8.gds"
+            ],
+            "lef": [
+                "pdk_dir::libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef"
+            ],
+            "lib": {
+                "*": [
+                    "pdk_dir::libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib"
+                ]
+            },
+            "spice": [
+                "pdk_dir::libs.ref/sky130_sram_macros/spice/sky130_sram_1kbyte_1rw1r_8x1024_8.spice"
+            ],
+            "nl": [],
+            "instances": {
+                "u_feat_buf.g_sram[0].u_sram": {
+                    "location": [
+                        30.36,
+                        32.64
+                    ],
+                    "orientation": "N"
+                },
+                "u_feat_buf.g_sram[1].u_sram": {
+                    "location": [
+                        635.72,
+                        32.64
+                    ],
+                    "orientation": "N"
+                },
+                "u_feat_buf.g_sram[2].u_sram": {
+                    "location": [
+                        1241.08,
+                        32.64
+                    ],
+                    "orientation": "N"
+                },
+                "u_feat_buf.g_sram[3].u_sram": {
+                    "location": [
+                        30.36,
+                        1721.76
+                    ],
+                    "orientation": "N"
+                },
+                "u_feat_buf.g_sram[4].u_sram": {
+                    "location": [
+                        635.72,
+                        1721.76
+                    ],
+                    "orientation": "N"
+                },
+                "u_feat_buf.g_sram[5].u_sram": {
+                    "location": [
+                        1241.08,
+                        1721.76
+                    ],
+                    "orientation": "N"
+                },
+                "u_feat_buf.g_sram[6].u_sram": {
+                    "location": [
+                        30.36,
+                        541.28
+                    ],
+                    "orientation": "N"
+                },
+                "u_feat_buf.g_sram[7].u_sram": {
+                    "location": [
+                        30.36,
+                        1049.92
+                    ],
+                    "orientation": "N"
+                },
+                "u_img_buf.u_sram": {
+                    "location": [
+                        1713.96,
+                        875.84
+                    ],
+                    "orientation": "N"
+                }
+            }
+        }
+    },
+    "GRT_LAYER_ADJUSTMENTS": [
+        0.99,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+    ]
 }
