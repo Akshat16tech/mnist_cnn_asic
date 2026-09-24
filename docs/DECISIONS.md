@@ -276,7 +276,7 @@ activations stream in lockstep straight into the MAC.
 **Status 2026-09-24: deferred.** Floorplan and routing experiments now run first,
 on the current nine-macro design, and this decision waits for their evidence. Two
 measurements changed the case. Synthesized alone, the weight ROM is 9,510 cells and
-56,803 um2 (docs/RESULTS.md). Each sky130_sram_1kbyte_1rw1r_8x1024_8 macro is
+56,803 um2 (docs/evidence/rom_standalone_2026-09-24/summary.txt). Each sky130_sram_1kbyte_1rw1r_8x1024_8 macro is
 455.3 x 446.46 um, 203,273 um2 (its LEF), so two more macros add about 350,000 um2
 of macro area and raise bare macro coverage of the 2,200 x 2,200 um die from 37.8%
 to 46.2%, which is the confound FINDINGS.md could not separate from macro count.
