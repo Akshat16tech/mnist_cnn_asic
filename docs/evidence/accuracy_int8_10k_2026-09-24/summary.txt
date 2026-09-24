@@ -1,0 +1,6 @@
+INT8 accuracy on the 10,000-image MNIST test set, golden model (bit-exact with RTL), current weights
+first 500: 497 /500 misses [340, 449, 460]
+INT8 golden, current weights: 9903 /10000 = 99.03 % | misses 97 | s 1491
+weights_all.hex sha256 6ea31994e312178c38e4bfd02c63081be6563d76b8ce0241c0bdd850706d1c77 | tracked hex files: 14 | last weights commit: 0ae198d 2026-08-05
+predictions.csv.gz: index,label,prediction for all 10,000 images; raw sha256 9e5a91e03e93c89a944e4831750f74ffb198a23efe4e36137cb2c2df7c20a634
+FP32 accuracy not re-measured: the only script that computes it (model/quantize.py) also rewrites the weight and hex files.
