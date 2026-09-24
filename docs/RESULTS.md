@@ -14,10 +14,10 @@ OpenLane 2.3.10, sky130A, open_pdks 0fe599b2.
 
 | Check | Result | Evidence |
 |---|---|---|
-| RTL vs labels, first 500 test images | 497/500, misses 340, 449, 460 | docs/evidence/regression_500_p14_2026-09-23.log |
+| RTL vs labels, first 500 test images | 497/500, misses 340, 449, 460 | docs/evidence/regression_500_2026-09-23.log |
 | RTL vs the Python INT8 model, same 500 | 500/500 agree | same file |
 | INT8 model, all 10,000 test images, current weights | 9,903/10,000 (99.03%) | docs/evidence/accuracy_int8_10k_2026-09-24/summary.txt |
-| Gate-level sim of the synthesized netlist, first 10 images | 10/10, same prediction and same simulation time as RTL (image 0 ends at 3,351,590 ns) | docs/evidence/p19_gls_2d81b63/gls_10img_results.txt |
+| Gate-level sim of the synthesized netlist, first 10 images | 10/10, same prediction and same simulation time as RTL (image 0 ends at 3,351,590 ns) | docs/evidence/gls_2d81b63/gls_10img_results.txt |
 
 The three RTL misses are misclassifications by the quantized model itself; the RTL
 matches the model image for image.
@@ -30,7 +30,7 @@ script that computes it, model/quantize.py, also rewrites the weight files.
 ## Synthesis
 
 Run p18_synth_2d81b63, netlist sha256 cb9a875a..., 30,056 cells, 320,835 um2.
-Evidence: docs/evidence/p18_2d81b63/summary.txt.
+Evidence: docs/evidence/synth_2d81b63/summary.txt.
 
 Eight memories are built from logic. Six are small register files that are meant to
 be flops (conv act_bank, conv wbank_0 to wbank_3, fsm fc2_buf). Two are ROMs: the
@@ -47,7 +47,7 @@ repair_design on the unplaced netlist; hold WNS +0.096 ns.
 
 Yosys re-encodes six FSMs to one-hot. Pinning them to binary cost 601 cells (+2.0%)
 and 2.15 ns of post-repair slack in an A/B, so the pin was reverted.
-Evidence: docs/evidence/p18_fsm_ab_2026-09-23.txt.
+Evidence: docs/evidence/fsm_encoding_ab_2026-09-23.txt.
 
 ## Equivalence, RTL vs netlist
 
@@ -55,7 +55,7 @@ Evidence: docs/evidence/p18_fsm_ab_2026-09-23.txt.
 memory limit, 0 not equivalent. The 54 unproven partitions remain unproven: only 78
 names match between RTL and netlist, because the netlist writes each register bit as
 its own wire, and sby with z3 needs more than this machine's 5.9 GB on them.
-Evidence: docs/evidence/p19_eqy_2d81b63/summary.txt.
+Evidence: docs/evidence/eqy_2d81b63/summary.txt.
 
 ## Not done yet
 

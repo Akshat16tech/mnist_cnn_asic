@@ -22,7 +22,7 @@ takes the first N_IMAGES images of the MNIST test set (default set in the test)
 and asserts that each RTL prediction equals the prediction of the bit-exact Python
 INT8 model in model/full_golden_model.py, image by image. Run 500 images with
 `N_IMAGES=500 make`; on Verilator that takes about 20 s per image
-(docs/evidence/regression_500_p14_2026-09-23.log).
+(docs/evidence/regression_500_2026-09-23.log).
 
 ## Shared pieces
 
@@ -41,7 +41,7 @@ with the sky130 cell models (-DFUNCTIONAL) and the SRAM model:
          COCOTB_TEST_FILTER=test_real_mnist_images
 
 It is zero-delay, with no SDF, and takes about 29 minutes per image
-(docs/evidence/p19_gls_2d81b63/gls_10img_results.txt).
+(docs/evidence/gls_2d81b63/gls_10img_results.txt).
 
 ## Rules
 

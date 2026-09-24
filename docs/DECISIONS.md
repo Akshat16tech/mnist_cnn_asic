@@ -420,7 +420,7 @@ and 8,328 um2 (+2.6%), and post-repair setup WNS at TT fell from +13.27 ns to
 reverted in 2d81b63. The rejected alternative was keeping it for formal
 convenience; LIM-05 describes how equivalence checking is handled without it.
 
-Evidence: docs/evidence/p18_fsm_ab_2026-09-23.txt.
+Evidence: docs/evidence/fsm_encoding_ab_2026-09-23.txt.
 
 Branch onehot_fsm (0c717aa, 2026-08-11) hand-coded one-hot states in fsm_controller.v and mnist_cnn_top.v to shorten the state-decode chain that fanned out to 1,226 loads. Yosys already re-encodes these states to one-hot and repair_design buffers that fanout, so the branch was deleted; it is kept as tag archive/onehot_fsm.
 
@@ -539,4 +539,4 @@ clear it.
 What would remove it: more memory for sby, or a netlist writer that keeps buses.
 Until then the unproven logic is exercised only by simulation; gate-level
 simulation of the same netlist on 10 images agrees with RTL.
-Evidence: docs/evidence/p19_eqy_2d81b63/summary.txt.
+Evidence: docs/evidence/eqy_2d81b63/summary.txt.
