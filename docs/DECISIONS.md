@@ -114,7 +114,10 @@ move timing, which is how I know the number was not propped up by them.
 
 **What changed.** Exceptions removed. `scripts/sdc_assert.tcl` added, defining
 `assert_nonempty`, which raises a Tcl error when a collection resolves to zero
-objects. Every constraint that must bind is now gated.
+objects. Every constraint that must bind is now gated. (Later, a0fe418 moved
+`assert_nonempty` into syn/constraints.sdc and deleted `scripts/sdc_assert.tcl`,
+because OpenSTA's `read_sdc` leaves `[info script]` empty, so the SDC could not
+find a sourced file by relative path.)
 
 Referenced from: `syn/constraints.sdc`
 
@@ -180,6 +183,23 @@ clock period, an area figure, or a utilization claim.
 anywhere. `baseline_v3b` was the first run on honest macro views, and it reports
 setup WNS `-0.535` and hold WNS `-0.160` at `max_ss`, which is what the design
 actually did.
+
+---
+
+## REF-05  The 99.02% INT8 accuracy described weights that no longer exist
+
+**What I claimed.** The INT8 model scores 99.02% on the 10,000-image MNIST test
+set (the accuracy report generated 2026-07-27).
+
+**What killed it.** Commit 0ae198d changed the weights on 2026-08-05 and the
+report was never regenerated. Re-measured on 2026-09-24 with the golden model,
+which matches the RTL bit for bit, on the current weights: 9,903/10,000, 99.03%,
+97 misses. The first 500 images reproduce the RTL regression exactly (497, misses
+340, 449, 460). The FP32 figure from the same report was not re-measured, because
+model/quantize.py rewrites the weight files when it runs.
+
+Evidence: docs/evidence/accuracy_int8_10k_2026-09-24/summary.txt. The old report
+is docs/history/accuracy_report_2026-07-27.txt.
 
 ---
 
@@ -369,6 +389,53 @@ Referenced from: `rtl/control/fsm_controller.v`
 
 ---
 
+## DEC-09  FSM state encoding stays with Yosys (one-hot)
+
+Yosys re-encodes six state registers to one-hot: u_fsm.state, u_fsm.sub,
+u_conv.state, u_conv.num_channels_r, u_fc.state and pool_total. I pinned them to
+their RTL encoding with `(* fsm_encoding = "none" *)` in 04a8c57, hoping
+equivalence checking could then pair the state registers by name. The kill rule,
+written before the run: more than 1% more cells, or any loss of worst slack, and
+the pin comes out.
+
+An A/B against 2361f43, synthesized the same way: the pin cost 601 cells (+2.0%)
+and 8,328 um2 (+2.6%), and post-repair setup WNS at TT fell from +13.27 ns to
++11.12 ns (unplaced, no wire RC). Both halves of the rule fired, so the pin was
+reverted in 2d81b63. The rejected alternative was keeping it for formal
+convenience; LIM-05 describes how equivalence checking is handled without it.
+
+Evidence: docs/evidence/p18_fsm_ab_2026-09-23.txt.
+
+---
+
+## DEC-10  Two engine unit tests retired until the phase 2 interfaces settle
+
+test_conv drives conv_engine.act_in, a port gone since a499c2e (2026-07-08).
+test_fc drives fc_layer.requant_shift, gone since b939795 (2026-08-01). Both
+failed in reset_dut before checking anything, and broken Makefiles hid that for
+weeks. They moved to archive/stale_tb_2026-09/ in 5442cf5.
+
+Rejected: rewriting them now. The weights move from the ROM port into SRAM next,
+and conv's preload state goes with it, so tests written today would target ports
+that are about to disappear. The engines stay covered by the 500-image regression,
+the per-layer match against the golden model and gate-level simulation. New
+engine unit tests are part of the testbench update for the SRAM-weights change.
+Every tb/* now runs after any RTL or testbench change, and a testbench that prints
+no result counts as a failure.
+
+---
+
+## DEC-11  Netlist identity lives beside the ledger, not in it
+
+The ledger has no column for the netlist sha256, and its rows are never edited,
+so adding one would rewrite every row. Each synthesis run instead adds one row to
+forensics/netlist_sha256.csv (run, netlist path, sha256, RTL commit), keyed by
+the ledger's run names (2b19476). Its first rows show the A/B baseline and the
+current netlist are bit-identical (cb9a875a...), so synthesis of this design is
+deterministic.
+
+---
+
 ## LIM-01  Hold cannot be signed off at the fast corner
 
 `sky130_sram_macros` ships exactly one Liberty file, `TT_1p8V_25C`. Hold is
@@ -433,3 +500,23 @@ routing. 0.3 was tested (`grt_probe_03`, `sram_v11_grt03_nodiode`) and not
 adopted at the time. That was the wrong call and it is being reversed.
 
 A congested GRT you can see is worth more than a clean GRT you cannot route.
+
+---
+
+## LIM-05  RTL-to-netlist equivalence is partial
+
+EQY splits the design into 129 partitions. With sat at depth 10, 75 are proved,
+53 are unknown, 1 stopped at the memory limit, and none is not equivalent. The
+cause is naming: the synthesized netlist writes every register bit as its own
+one-bit wire while the RTL keeps buses, so only 78 names pair up, most partitions
+are large, and sby with z3 needs more than the 5.9 GB this machine has (5,177 MB
+on the smallest FSM partition before it was stopped). Splitting the gold buses
+with Yosys splitnets raised the matched names to 2,164, but partitioning then
+failed on a conflict (gold fb_wr_addr[0] matched both fb_wr_addr[0] and
+_27847_.mux_2to10_out_X), and a gate-nomatch rule on cell-internal names did not
+clear it.
+
+What would remove it: more memory for sby, or a netlist writer that keeps buses.
+Until then the unproven logic is exercised only by simulation; gate-level
+simulation of the same netlist on 10 images agrees with RTL.
+Evidence: docs/evidence/p19_eqy_2d81b63/summary.txt.
