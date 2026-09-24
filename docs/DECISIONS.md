@@ -272,6 +272,21 @@ sequentially. FC2 reads 32. The largest working set anywhere in the network is
 PRELOAD has no purpose and is deleted rather than ported. Weights and
 activations stream in lockstep straight into the MAC.
 
+
+**Status 2026-09-24: deferred.** Floorplan and routing experiments now run first,
+on the current nine-macro design, and this decision waits for their evidence. Two
+measurements changed the case. Synthesized alone, the weight ROM is 9,510 cells and
+56,803 um2 (docs/RESULTS.md). Each sky130_sram_1kbyte_1rw1r_8x1024_8 macro is
+455.3 x 446.46 um, 203,273 um2 (its LEF), so two more macros add about 350,000 um2
+of macro area and raise bare macro coverage of the 2,200 x 2,200 um die from 37.8%
+to 46.2%, which is the confound FINDINGS.md could not separate from macro count.
+FC1's 12,800 weight bytes are also 13 refills of a 1 KB bank, so a two-bank
+ping-pong has to refill mid-layer. Still to measure before deciding: cycles per
+AXI-Lite write, whether each weight is read exactly once per image, the loader's
+own cell cost, and an FC1-only variant (FC1's 12,800 of the 14,344 bytes moved out
+of the ROM, the conv weights left in it), which on its own decides most of the
+tradeoff.
+
 ---
 
 ## DEC-03  I/O delays, split min and max
