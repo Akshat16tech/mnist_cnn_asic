@@ -413,7 +413,7 @@ Evidence: docs/evidence/p18_fsm_ab_2026-09-23.txt.
 test_conv drives conv_engine.act_in, a port gone since a499c2e (2026-07-08).
 test_fc drives fc_layer.requant_shift, gone since b939795 (2026-08-01). Both
 failed in reset_dut before checking anything, and broken Makefiles hid that for
-weeks. They moved to archive/stale_tb_2026-09/ in 5442cf5.
+weeks. They moved to docs/history/stale_tb_2026-09/ in 5442cf5.
 
 Rejected: rewriting them now. The weights move from the ROM port into SRAM next,
 and conv's preload state goes with it, so tests written today would target ports

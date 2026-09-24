@@ -53,7 +53,7 @@ gate-level runs once wrote into one log.
 ## Retired
 
 test_conv and test_fc drove ports the RTL no longer has; they are kept in
-archive/stale_tb_2026-09/ until the SRAM-weights change settles those interfaces
+docs/history/stale_tb_2026-09/ until the SRAM-weights change settles those interfaces
 (DECISIONS.md, DEC-10). The older sim_top/ harness was retired on 2026-09-06 and
 removed from the repo; it remains in tag archive-2026-09.
 
