@@ -406,6 +406,8 @@ convenience; LIM-05 describes how equivalence checking is handled without it.
 
 Evidence: docs/evidence/p18_fsm_ab_2026-09-23.txt.
 
+Branch onehot_fsm (0c717aa, 2026-08-11) hand-coded one-hot states in fsm_controller.v and mnist_cnn_top.v to shorten the state-decode chain that fanned out to 1,226 loads. Yosys already re-encodes these states to one-hot and repair_design buffers that fanout, so the branch was deleted; it is kept as tag archive/onehot_fsm.
+
 ---
 
 ## DEC-10  Two engine unit tests retired until the phase 2 interfaces settle
