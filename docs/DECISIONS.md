@@ -286,6 +286,7 @@ AXI-Lite write, whether each weight is read exactly once per image, the loader's
 own cell cost, and an FC1-only variant (FC1's 12,800 of the 14,344 bytes moved out
 of the ROM, the conv weights left in it), which on its own decides most of the
 tradeoff.
+The 272,625 um2 in the table above is labelled combinational; the current netlist's combinational area is 267,224 um2 against 56,803 um2 for the ROM alone, so that figure most likely counted all combinational logic in the design, not the ROM.
 
 ---
 
