@@ -401,7 +401,7 @@ def main():
     report = '\n'.join(lines)
     print("\n" + report)
 
-    for path in ['../accuracy_report.txt', '../docs/accuracy_report.txt']:
+    for path in ['../accuracy_report.txt']:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w') as f:
             f.write(report + '\n')
@@ -423,7 +423,6 @@ def main():
 
     print("\nFiles written:")
     print("  ../accuracy_report.txt")
-    print("  ../docs/accuracy_report.txt")
     print("  ../accuracy_report.json")
     print("  ../weights/hex/  (all layers)")
     print("  ../weights/scale_factors.txt")
