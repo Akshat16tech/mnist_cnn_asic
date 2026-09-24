@@ -1,0 +1,16 @@
+Gate-level sim, netlist cb9a875a (p18_synth_2d81b63), Icarus + sky130 cell models (-DFUNCTIONAL) + SRAM model, N_IMAGES=10
+Image 0: MATCH true=7 rtl=7
+Image 1: MATCH true=2 rtl=2
+Image 2: MATCH true=1 rtl=1
+Image 3: MATCH true=0 rtl=0
+Image 4: MATCH true=4 rtl=4
+Image 5: MATCH true=1 rtl=1
+Image 6: MATCH true=4 rtl=4
+Image 7: MATCH true=9 rtl=9
+Image 8: MATCH true=5 rtl=5
+Image 9: MATCH true=9 rtl=9
+distinct images MATCH: 10 | MISMATCH lines: 0 | completed runs (TESTS=1 PASS=1 lines): 2
+Two identical runs ran concurrently into one log; the second launch truncated the file's start, so one run's start line is gone.
+real	270m49.540s
+real	266m36.181s
+raw log sha256 7b18de094f07aadb1a87f90978565381e397f0d6ad12130523c0bcefefa6b813, archived ~/mnist_cnn_archive/scratch_2026-09-23/gls10.log
