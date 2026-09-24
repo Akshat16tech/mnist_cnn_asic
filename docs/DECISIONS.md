@@ -521,6 +521,14 @@ adopted at the time. That was the wrong call and it is being reversed.
 
 A congested GRT you can see is worth more than a clean GRT you cannot route.
 
+**Correction 2026-09-24.** GRT_ADJUSTMENT never reached the metal layers. OpenLane's
+set_layer_adjustments.tcl applies it to every layer, then overwrites each routing
+layer, in order from li1, with the matching entry of GRT_LAYER_ADJUSTMENTS, with no
+skip for zeros. The PDK list is 0.99, 0, 0, 0, 0, 0, so li1 got 0.99 and met1 to met5
+got 0 in every run so far, including the 0.3 probe and fpsweep_1. Global routing
+assumed full track capacity on all five metals. The setting that matters is
+GRT_LAYER_ADJUSTMENTS. Evidence: docs/evidence/grt_layer_adjustments_2026-09-24.txt.
+
 ---
 
 ## LIM-05  RTL-to-netlist equivalence is partial

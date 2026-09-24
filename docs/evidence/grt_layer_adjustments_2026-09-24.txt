@@ -1,0 +1,21 @@
+OpenLane 2.3.10, scripts/openroad/common/set_layer_adjustments.tcl lines 14-30:
+set_global_routing_layer_adjustment * $::env(GRT_ADJUSTMENT)
+
+set array [split $::env(GRT_LAYER_ADJUSTMENTS) " "]
+
+set layer_names [list]
+set layers [$::tech getLayers]
+foreach layer $layers {
+    if { [$layer getRoutingLevel] >= 1 } {
+        lappend layer_names [$layer getName]
+    }
+}
+
+set i 0
+foreach adjustment $array {
+    set layer_name [lindex $layer_names $i]
+    set_global_routing_layer_adjustment $layer_name $adjustment
+    incr i
+
+fpsweep_1_die2200_grid700 resolved GRT_LAYER_ADJUSTMENTS: [0.99, 0, 0, 0, 0, 0], GRT_ADJUSTMENT: 0.3
+tech LEF routing layers in order: li1 met1 met2 met3 met4 met5 
