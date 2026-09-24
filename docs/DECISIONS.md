@@ -80,7 +80,7 @@ together with the eight reset buffers. `conv_bank_sel_w` now drives its three
 consumers directly and the fanout is left to `set_max_fanout 16`
 (`syn/constraints.sdc:284`) plus `repair_design`. The duplicate-comparator half of
 this entry is not closed here: whether `is_conv2_state` still has a redundant cone
-is settled in P1.3, which exports decoded FSM outputs instead.
+is settled by commit 6a61a3e, which exports decoded FSM outputs instead.
 
 Referenced from: `rtl/control/fsm_controller.v`
 

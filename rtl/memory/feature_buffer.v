@@ -76,8 +76,8 @@ module feature_buffer (
 `ifdef SRAM_XMASK
     reg [7:0] xmask_hold;
     always @(*) if ((^raw_data) !== 1'bx) xmask_hold = raw_data;
-    always @(posedge clk) rd_data <= ((^raw_data) === 1'bx) ? xmask_hold : raw_data;  // P1.4 capture flop
+    always @(posedge clk) rd_data <= ((^raw_data) === 1'bx) ? xmask_hold : raw_data;  // capture flop
 `else
-    always @(posedge clk) rd_data <= raw_data;  // P1.4 capture flop
+    always @(posedge clk) rd_data <= raw_data;  // capture flop
 `endif
 endmodule

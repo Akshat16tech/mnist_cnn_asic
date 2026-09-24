@@ -93,7 +93,7 @@ reg [4:0]  pool_ch;
 reg [5:0]  pool_row_out;
 reg [5:0]  pool_col_out;
 reg [1:0]  pool_quad;
-reg        pool_rd_done;    // P1.4: last pool read issued, stop feeding samples
+reg        pool_rd_done;    // last pool read issued, stop feeding samples
 reg        pool_rd_pending; // delays pool_valid_in by 1 cycle vs act_rd_addr issue,
                              // to match feature_buffer's registered read latency
 reg [3:0]  argmax_cnt;
@@ -166,7 +166,7 @@ wire [15:0] fc2_nb = 16'd14024 + ({12'd0,neuron_cnt[3:0]}<<5);
 // the claim that this RTL change split the fanout is NOT supported by the
 // netlist, and the 3 setup violations it is credited with fixing were fixed by
 // something else, or not at all.
-// P1.3, 2026-09-23: the duplicate pair described above is gone. One wire feeds
+// 2026-09-23 (commit 6a61a3e): the duplicate pair described above is gone. One wire feeds
 // every consumer. The top no longer decodes state at all: in_conv, in_fc,
 // in_pool1 and in_pool2 are decoded here and exported.
 wire is_conv2_state = (state == ST_CONV2);

@@ -351,7 +351,7 @@ always @(posedge clk) begin
     end
 end
 
-// P1.4: feature_buffer.rd_data now has a capture flop, so pooling read data
+// feature_buffer.rd_data now has a capture flop, so pooling read data
 // lands one cycle later. Delay the sample strobe by the same cycle.
 reg pool_valid_in_d1;
 always @(posedge clk) begin

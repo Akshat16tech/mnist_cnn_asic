@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 from common.mnist_input import quantize_pixel, load_mnist
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'model'))
-import full_golden_model as golden  # bit-exact INT8 reference (P1.6)
+import full_golden_model as golden  # bit-exact INT8 reference
 
 AXI_CTRL    = 0x0
 AXI_STATUS  = 0x4
@@ -61,7 +61,7 @@ async def reset_dut(dut):
     for _ in range(2):
         await RisingEdge(dut.clk)
 
-# quantizer and loader: common/mnist_input.py (P1.5)
+# quantizer and loader: common/mnist_input.py
 
 async def run_real_inference(dut, pixels, image_id):
     # Correct protocol: for each pixel, set address (0xC) then write data (0x8)

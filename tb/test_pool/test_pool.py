@@ -64,7 +64,7 @@ POOL2_W, POOL2_N = 5, 400      # 5x5x16
 
 IMAGE_INDEX = 0                # same image the D-008 trace used, for comparability
 
-# quantizer and loader: common/mnist_input.py (P1.5)
+# quantizer and loader: common/mnist_input.py
 
 
 def load_image(index):

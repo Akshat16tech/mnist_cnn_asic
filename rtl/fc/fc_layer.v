@@ -153,7 +153,7 @@ always @(posedge clk) begin
                 // documented index-(req_cnt-2) mapping above.
                 if (req_cnt >= 11'd2) begin
                     w_r <= rom_data_d1;
-                    a_r <= act_mux;  // P1.4: feature_buffer is 2 cycles now, so the pad stage is gone
+                    a_r <= act_mux;  // feature_buffer is 2 cycles now, so the pad stage is gone
                     mac_valid <= 1'b1;
                 end
 

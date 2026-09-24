@@ -153,7 +153,7 @@ def fc_layer(acts_flat, weights, biases, out_n, in_n):
 
 
 def load_params(base=None):
-    """Weights and biases loaded exactly as main() loads them (P1.6)."""
+    """Weights and biases loaded exactly as main() loads them."""
     base = base or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     w, h = os.path.join(base, "weights"), os.path.join(base, "weights", "hex")
     ld = lambda n, shape: np.load(os.path.join(w, n + "_weights_int8.npy")).astype(np.int64).reshape(shape)
@@ -164,7 +164,7 @@ def load_params(base=None):
 
 def predict(pixels, p):
     """Same layer sequence as main(). pixels: 784 or 28x28 signed int8 values.
-    Returns (digit, layers); digit is argmax of the raw INT32 FC2 accumulator (P1.6)."""
+    Returns (digit, layers); digit is argmax of the raw INT32 FC2 accumulator."""
     x0 = np.asarray(pixels).reshape(28, 28)[np.newaxis, :, :]
     conv1_q = requant_relu_clip(conv2d_multi_in(x0, p["conv1_w"], p["conv1_b"], in_ch=1, out_ch=8, out_h=26, out_w=26), MULT_CONV1)
     pool1 = maxpool2x2(conv1_q)
