@@ -1,4 +1,4 @@
-> Historical debug log. Numbers here predate docs/RESULTS.md; where they disagree, RESULTS.md wins.
+> Historical debug log, kept because other files cite its numbered entries (D-nnn). Each entry describes the design at the time it was written. Current results are in docs/RESULTS.md and the test setup in docs/HARNESS.md; where they disagree, those files win.
 
 ---
 

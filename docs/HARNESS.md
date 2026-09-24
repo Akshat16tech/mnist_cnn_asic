@@ -11,10 +11,10 @@ All are cocotb 2.0.1. Run `make` inside the folder.
 | Folder | Top | Tests | What it checks |
 |---|---|---|---|
 | tb/test_top | mnist_cnn_top | 4 | Full design on real MNIST images over AXI4-Lite |
-| tb/test_pool | pooling path | 5 | Max pooling against a Python model |
-| tb/test_axi | axi_lite_slave | 4 | Register reads and writes |
-| tb/test_mac | mac_unit | 7 | MAC arithmetic |
-| tb/test_mac_unit | mac_unit | 1 | MAC trace |
+| tb/test_pool | mnist_cnn_top | 5 | Pooling inside the full design: write counts and addresses, pool1 and pool2 reduce the conv outputs, all four window positions, outputs within the ReLU clip range |
+| tb/test_axi | axi_lite_slave | 4 | Start write, status and result reads, write-response backpressure |
+| tb/test_mac | mac_unit | 7 | Pipeline latency, single MAC, accumulation, clear, negative operands, random stress |
+| tb/test_mac_unit | mac_unit | 1 of 2 defined runs | 2-tap and 9-tap MAC traces |
 
 The four tests in tb/test_top are test_real_mnist_images, test_distinct_patterns,
 test_check_buffer_contents and test_trace_conv1_timing. test_real_mnist_images
