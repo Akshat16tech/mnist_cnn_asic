@@ -63,6 +63,7 @@ ap.add_argument("--gcell", type=int, default=6900)
 ap.add_argument("--units", type=float, default=1000.0)
 ap.add_argument("--die", type=float, required=True, help="die width in um, for the half-die test")
 ap.add_argument("--top", type=int, default=30)
+ap.add_argument("--long-um", type=float, help="long-net span threshold in um (default: half the die width)")
 ap.add_argument("--json-out")
 a = ap.parse_args()
 
@@ -113,7 +114,7 @@ print(f"\n## demand distribution over {n} nets, total {tot:,}")
 print(f"  mean {tot/n:9.1f}  median {p(50):9d}  p90 {p(90):9d}  p99 {p(99):9d}  max {srt[-1]:9d}")
 w1 = sum(r["demand"] for r in rows[:max(1,n//100)])
 print(f"  worst 1% ({max(1,n//100)} nets) = {w1:,} = {100*w1/tot:.2f}% of demand")
-half = a.die/2
+half = a.long_um if a.long_um else a.die / 2
 cross = [r for r in rows if r["spanx"] > half or r["spany"] > half]
 print(f"  nets spanning > {half:.0f} um: {len(cross)} = "
       f"{sum(r['demand'] for r in cross):,} ({100*sum(r['demand'] for r in cross)/tot:.2f}% of demand)")
