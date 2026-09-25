@@ -39,6 +39,11 @@ module weight_buffer (
       for (i = 0; i < 2; i = i + 1) begin : g_sram
         localparam [0:0] IDX = i;
         wire sel_wr = wr_en & (wr_addr[10] == IDX);
+        // Port 1 is deselected in the one cycle this bank writes the word being
+        // read, so the SRAM never sees a same-cycle write and read of one address.
+        // A live read never hits that word: the controller only lets engines read
+        // loaded bytes, and the loader stays inside the 2,048-byte window.
+        wire rd_clash = sel_wr & (wr_addr[9:0] == rd_addr[9:0]);
         sky130_sram_1kbyte_1rw1r_8x1024_8 u_sram (
 `ifdef USE_POWER_PINS
             .vccd1  (VDD),
@@ -54,7 +59,7 @@ module weight_buffer (
             .dout0  (),   // port 0 is write-only
             /* verilator lint_on PINCONNECTEMPTY */
             .clk1   (clk),
-            .csb1   (1'b0),  // read every cycle, like the weight_rom it replaces
+            .csb1   (rd_clash),  // read every cycle except a same-word write in this bank
             .addr1  (rd_addr[9:0]),
             .dout1  (dout1_bus[i*8 +: 8])
         );
