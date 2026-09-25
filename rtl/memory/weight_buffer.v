@@ -1,0 +1,73 @@
+`timescale 1ns/1ps
+// ============================================================
+// Weight buffer: two OpenRAM 1 KB banks used as one 2,048-byte circular
+// window over the absolute weight address (0..14343).
+//   bank = addr[10], offset = addr[9:0]
+// Conv weights (0..1223) fill bank 0 and bank 1 offsets 0..199; fc weights
+// stream through the same window after conv, one neuron ahead at most.
+// The loader writes on port 0; conv_engine and fc_layer read on port 1.
+// Read data is captured on the rising edge, so rd_data arrives one cycle
+// later than it did from weight_rom. Evidence for the scheme:
+// docs/evidence/weight_reads_2026-09-25/summary.txt
+// ============================================================
+module weight_buffer (
+`ifdef USE_POWER_PINS
+    inout  wire              VDD,
+    inout  wire              VSS,
+`endif
+    input  wire              clk,
+    input  wire              wr_en,
+    input  wire [10:0]       wr_addr,
+    input  wire [7:0]        wr_data,
+    input  wire [15:0]       rd_addr,
+    output reg  signed [7:0] rd_data
+);
+    // Only addr[10:0] selects a byte in the 2 KB window.
+    /* verilator lint_off UNUSEDSIGNAL */
+    wire [4:0] rd_addr_hi_unused = rd_addr[15:11];
+    /* verilator lint_on UNUSEDSIGNAL */
+
+    // Read data arrives one cycle after the address, so the output mux
+    // selects on the delayed bank bit.
+    reg rd_sel_q;
+    always @(posedge clk) rd_sel_q <= rd_addr[10];
+
+    wire [15:0] dout1_bus;
+
+    genvar i;
+    generate
+      for (i = 0; i < 2; i = i + 1) begin : g_sram
+        localparam [0:0] IDX = i;
+        wire sel_wr = wr_en & (wr_addr[10] == IDX);
+        sky130_sram_1kbyte_1rw1r_8x1024_8 u_sram (
+`ifdef USE_POWER_PINS
+            .vccd1  (VDD),
+            .vssd1  (VSS),
+`endif
+            .clk0   (clk),
+            .csb0   (~sel_wr),
+            .web0   (~sel_wr),
+            .wmask0 (1'b1),
+            .addr0  (wr_addr[9:0]),
+            .din0   (wr_data),
+            /* verilator lint_off PINCONNECTEMPTY */
+            .dout0  (),   // port 0 is write-only
+            /* verilator lint_on PINCONNECTEMPTY */
+            .clk1   (clk),
+            .csb1   (1'b0),  // read every cycle, like the weight_rom it replaces
+            .addr1  (rd_addr[9:0]),
+            .dout1  (dout1_bus[i*8 +: 8])
+        );
+      end
+    endgenerate
+
+    wire [7:0] raw_data = dout1_bus[rd_sel_q*8 +: 8];
+
+`ifdef SRAM_XMASK
+    reg [7:0] xmask_hold;
+    always @(*) if ((^raw_data) !== 1'bx) xmask_hold = raw_data;
+    always @(posedge clk) rd_data <= ((^raw_data) === 1'bx) ? xmask_hold : raw_data;  // capture flop
+`else
+    always @(posedge clk) rd_data <= raw_data;  // capture flop
+`endif
+endmodule
