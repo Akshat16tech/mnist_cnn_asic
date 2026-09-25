@@ -467,9 +467,11 @@ macro_placement_v2.cfg into the MACROS variable, unchanged.
 The control layout is a perimeter: three feature banks along the bottom, three along
 the top, two stacked on the left, and the image buffer on the right edge. Standard
 cells fill x 486 to 1,714 and y 479 to 1,722. Channels between row macros are 150 um.
-The two left-column gaps are 62 um, which leaves 22 um for cells after two 20 um
-halos; that slot is a known congestion risk. The macros sit 0.4 to 2.6 um from the
-core edge, the image buffer 0.7 um.
+The left column has three gaps: 62.18 um from bank 0 to bank 6, 62.18 um from bank 6
+to bank 7, and 225.38 um from bank 7 to bank 3. Each 62.18 um gap leaves about 22 um
+for cells after two 20 um halos, so those two slots are a known congestion risk. The
+macros sit 0.4 to 2.6 um from the core edge, the image buffer 0.7 um. Coordinates:
+docs/evidence/floorplan_analysis_2026-09-25/pin_map.txt.
 
 Each macro writes through port 0, whose pins (din0, dout0, wmask0, part of addr0) sit
 on its bottom and left edges, and reads through port 1, whose pins (dout1, part of
@@ -477,12 +479,27 @@ addr1, csb1, clk1) sit on its top and right edges. With every macro in N, the th
 top-row banks and the image buffer put their read ports on the side away from the
 core logic.
 
-Sweep factors for this nine-macro design: macro arrangement (perimeter as control,
-against banks clustered by dataflow near the pooling logic, coordinates fixed before
-that run), placement density (62 as control, against 55 and 40), and orientation (all
-N as control, against top row FS and image buffer FN so every read port faces the
-logic, at the cost of turning their write ports outward). The plan's "weight banks by
-the MACs" level is dropped: those macros do not exist while DEC-02 is deferred.
+Measured on the LEF, port 0 has 20 signal pins on the bottom edge and 10 on the left,
+and port 1 has 11 on the top and 9 on the right. All nine macros connect 42 of their
+50 signal pins; only dout0 is left open. Both ports are live, so each macro has
+connected pins on all four sides and no orientation turns them all toward the core
+logic (pin_map.txt).
+
+Sweep factors, revised 2026-09-25 to ten runs on netlist cb9a875a: a control rerun
+of the perimeter layout at HEAD; placement density 55 and 40 against 62; even
+spacing of the left column; a 2,600 um die with the macros inset 100 um; an IO pin
+order file that keeps each AXI bus together; and the remaining arrangement points,
+with banks clustered by dataflow near the pooling logic. Orientation is no longer a
+factor: flipping a top-row bank to FS turns its 11 read pins toward the logic and
+its 20 write pins toward the die edge, so it trades one port for the other. Each
+point runs to OpenROAD.ResizerTimingPostCTS, then the 5-iteration GRT probe and
+scripts/congestion_split.py. The points come from the baseline split: 11,555 of the
+35,759 overflow sits over macros, 10,660 of it over the image buffer and banks 6
+and 7 (overflow_bands.txt), and 49 of the 90 IO pins sit behind a macro, with
+s_wdata and s_rdata each spread over all four edges (pin_map.txt). Kill signal: if
+density 40 still leaves more than 10,000 core overflow, the next suspect is the
+high-fanout nets. The plan's "weight banks by the MACs" level is dropped: those
+macros do not exist while DEC-02 is deferred.
 
 Rejected: letting the macro placer choose positions for the control run. It would
 tie macro positions to the netlist and hide the one variable the sweep is built to
@@ -495,6 +512,9 @@ measure.
 `sky130_sram_macros` ships exactly one Liberty file, `TT_1p8V_25C`. Hold is
 worst at ff, where data arrives earliest, and that corner does not exist for the
 macro arcs. This is a PDK constraint, not a choice.
+The config maps that one file to every corner: the MACROS entry keys it `*` in
+pnr/openlane/config.json, so any corner the flow times uses tt delays for the macro
+arcs, and setup at ss is not measured on them either.
 
 Consequence: `RSZ_CORNERS` is `max_tt` only, and the hold buffers inserted at
 `36-openroad-resizertimingpostcts` are sized against tt behaviour alone.
@@ -593,5 +613,20 @@ and two more 455.3 x 446.46 um macros enter, raising macro coverage of the die f
 37.8% to 46.2%. Density, congestion and the winning arrangement would not carry over.
 Budget reserved for that case: three runs, repeating the control, the winning
 arrangement and one density setting. Expected to carry over unchanged: the
-GRT_LAYER_ADJUSTMENTS setting, the antenna strategy, the tap distance, the PDN fix,
-and the rule that read ports face the logic.
+GRT_LAYER_ADJUSTMENTS setting, the antenna strategy, the tap distance and the PDN fix.
+
+---
+
+## LIM-07  The netlist is pinned by an unused wire
+
+rtl/top/mnist_cnn_top.v keeps `wire pool_done_sig;`, which is undriven and unused.
+Deleting it moves synthesis from netlist cb9a875a (30,056 cells, 320,835.21 um2) to
+3667bf22 (30,382 cells, 324,656.37 um2): 326 more cells and 1.19% more area from an
+edit with no logical effect. The wire stays so the EQY result, the 10-image
+gate-level simulation and the fp_base_707e3eb baseline, all measured on cb9a875a,
+stay valid through the floorplan sweep.
+
+What it shows: one edit with no logical effect moved area by 1.19%, so an area delta
+of that size between two RTL versions is not evidence that the RTL got better. The
+pin ends at the next RTL change, which re-synthesizes and re-runs EQY and GLS.
+Evidence: docs/evidence/netlist_pin_pool_done_sig_2026-09-25.txt.
