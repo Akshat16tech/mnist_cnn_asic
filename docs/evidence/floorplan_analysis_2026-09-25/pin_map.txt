@@ -1,0 +1,44 @@
+lef $PDK_ROOT/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef sha256 21335003e08e9bde67b8a9f43ac192361a62b10ac0aa46d0d62cba1815a35843
+def pnr/openlane/runs/fp_base_707e3eb/36-openroad-resizertimingpostcts/mnist_cnn_top.def sha256 b34174fdc111e244a6548e47245f3f84dc22d9114c16a7759e95915208b8f2c1
+lef sky130_sram_1kbyte_1rw1r_8x1024_8 size 455.3 446.46 signal pins 50
+sram pin addr0 10 {'bottom': 3, 'left': 7}
+sram pin addr1 10 {'top': 3, 'right': 7}
+sram pin clk0 1 {'left': 1}
+sram pin clk1 1 {'right': 1}
+sram pin csb0 1 {'left': 1}
+sram pin csb1 1 {'right': 1}
+sram pin din0 8 {'bottom': 8}
+sram pin dout0 8 {'bottom': 8}
+sram pin dout1 8 {'top': 8}
+sram pin web0 1 {'left': 1}
+sram pin wmask0 1 {'bottom': 1}
+port 0 {'bottom': 20, 'left': 10}
+port 1 {'top': 11, 'right': 9}
+die 2200.0 2200.0 sram instances 9
+macro u_feat_buf.g_sram\[0\].u_sram N 30.36 32.64 485.66 479.1
+macro u_feat_buf.g_sram\[6\].u_sram N 30.36 541.28 485.66 987.74
+macro u_feat_buf.g_sram\[7\].u_sram N 30.36 1049.92 485.66 1496.38
+macro u_feat_buf.g_sram\[3\].u_sram N 30.36 1721.76 485.66 2168.22
+macro u_feat_buf.g_sram\[1\].u_sram N 635.72 32.64 1091.02 479.1
+macro u_feat_buf.g_sram\[4\].u_sram N 635.72 1721.76 1091.02 2168.22
+macro u_feat_buf.g_sram\[2\].u_sram N 1241.08 32.64 1696.38 479.1
+macro u_feat_buf.g_sram\[5\].u_sram N 1241.08 1721.76 1696.38 2168.22
+macro u_img_buf.u_sram N 1713.96 875.84 2169.26 1322.3
+left column gaps [62.18, 62.18, 225.38]
+connected u_feat_buf.g_sram\[0\].u_sram 42 of 50 unconnected buses ['dout0']
+connected u_feat_buf.g_sram\[1\].u_sram 42 of 50 unconnected buses ['dout0']
+connected u_feat_buf.g_sram\[2\].u_sram 42 of 50 unconnected buses ['dout0']
+connected u_feat_buf.g_sram\[3\].u_sram 42 of 50 unconnected buses ['dout0']
+connected u_feat_buf.g_sram\[4\].u_sram 42 of 50 unconnected buses ['dout0']
+connected u_feat_buf.g_sram\[5\].u_sram 42 of 50 unconnected buses ['dout0']
+connected u_feat_buf.g_sram\[6\].u_sram 42 of 50 unconnected buses ['dout0']
+connected u_feat_buf.g_sram\[7\].u_sram 42 of 50 unconnected buses ['dout0']
+connected u_img_buf.u_sram 42 of 50 unconnected buses ['dout0']
+io pins 90 {'top': 24, 'bottom': 22, 'left': 22, 'right': 22}
+io behind a macro (along-edge position inside a macro within 50 um of that edge): 49
+io bus s_araddr 4 {'left': 1, 'top': 2, 'right': 1}
+io bus s_awaddr 4 {'bottom': 2, 'right': 1, 'left': 1}
+io bus s_bresp 2 {'left': 1, 'top': 1}
+io bus s_rdata 32 {'top': 9, 'bottom': 9, 'right': 6, 'left': 8}
+io bus s_rresp 2 {'bottom': 1, 'top': 1}
+io bus s_wdata 32 {'right': 6, 'bottom': 9, 'left': 8, 'top': 9}
