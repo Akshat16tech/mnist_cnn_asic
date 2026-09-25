@@ -183,6 +183,10 @@ always @(posedge clk) begin
 end
 
 weight_buffer u_weight_buf (
+`ifdef USE_POWER_PINS
+    .VDD(VDD),
+    .VSS(VSS),
+`endif
     .clk(clk),
     .wr_en(|ld_left),
     .wr_addr(w_loaded[10:0]),
