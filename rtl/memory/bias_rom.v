@@ -1,7 +1,10 @@
 `timescale 1ns/1ps
 module bias_rom (
+    // Combinational read (always @*), so clk is unused; 66 entries (mem [0:65]) use 7 of the 8 addr bits.
+    /* verilator lint_off UNUSEDSIGNAL */
     input  wire       clk,
     input  wire [7:0] addr,
+    /* verilator lint_on UNUSEDSIGNAL */
     output reg  signed [31:0] data_out
 );
 

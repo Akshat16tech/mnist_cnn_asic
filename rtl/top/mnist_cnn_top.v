@@ -82,7 +82,10 @@ axi_lite_slave u_axi (
 );
 
 // ---- FSM wires ----
+// No RTL reader: tb/test_pool and tb/test_top probe dut.fsm_state to bucket buffer writes by FSM state.
+/* verilator lint_off UNUSEDSIGNAL */
 wire [3:0]  fsm_state;
+/* verilator lint_on UNUSEDSIGNAL */
 wire        in_conv, in_fc, in_pool1, in_pool2;
 wire        fsm_inference_done;
 wire        fsm_busy;
