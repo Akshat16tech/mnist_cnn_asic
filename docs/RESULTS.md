@@ -60,11 +60,19 @@ its own wire, and sby with z3 needs more than this machine's 5.9 GB on them (doc
 ## Not done yet
 
 The nine-macro design has never finished detailed routing; FINDINGS.md has the
-measurements from the last attempt. No placement or routing run has used the current
-RTL; the last one placed a netlist from 2026-08-27 (forensics/ledger.csv, run
-fpsweep_1_die2200_grid700). There is no DRC, LVS, SPEF,
-signoff STA, IR drop or GDS. All timing is TT only, because the SRAM macro ships a
-single TT Liberty file (the one lib entry under MACROS in pnr/openlane/config.json).
+measurements from the last attempt. The current RTL synthesizes to netlist cb9a875a
+(docs/evidence/netlist_pin_pool_done_sig_2026-09-25.txt), and that netlist has been
+placed once: run fp_base_707e3eb went through clock tree synthesis and stopped in
+global routing with GRT-0118 (forensics/ledger.csv, stop_step OpenROAD.GlobalRouting).
+After post-CTS repair, at nom_tt_025C_1v80 with estimated wire RC, setup worst slack
+is 11.32 ns and hold worst slack 0.062 ns; std-cell utilization is 14.3% of the core
+outside the macros, or 48.6% of the core counting the nine macros (same ledger row).
+A 5-iteration global-route probe of that placement leaves 35,759 overflow, 19,265 of
+it on met2 (docs/evidence/grt_probe_fp_base_2026-09-25). Because that run stopped
+before detailed routing, the current RTL has no routed design and so no DRC, LVS,
+SPEF, signoff STA, IR drop or GDS. All timing is TT only: the SRAM macro ships a single
+TT Liberty file (the one lib entry under MACROS in pnr/openlane/config.json), and
+STA_CORNERS lists only tt_025C_1v80 corners (same ledger row).
 
 DECISIONS.md records decisions and retractions, FINDINGS.md the routing-failure
 analysis, and HARNESS.md how the tests run.

@@ -468,10 +468,12 @@ The control layout is a perimeter: three feature banks along the bottom, three a
 the top, two stacked on the left, and the image buffer on the right edge. Standard
 cells fill x 486 to 1,714 and y 479 to 1,722. Channels between row macros are 150 um.
 The left column has three gaps: 62.18 um from bank 0 to bank 6, 62.18 um from bank 6
-to bank 7, and 225.38 um from bank 7 to bank 3. Each 62.18 um gap leaves about 22 um
-for cells after two 20 um halos, so those two slots are a known congestion risk. The
-macros sit 0.4 to 2.6 um from the core edge, the image buffer 0.7 um. Coordinates:
-docs/evidence/floorplan_analysis_2026-09-25/pin_map.txt.
+to bank 7, and 225.38 um from bank 7 to bank 3 (floorplan_analysis_2026-09-25/pin_map.txt).
+Each 62.18 um gap leaves about 22 um for cells after two 20 um halos; the even-spacing
+sweep point measures whether those two slots add congestion. With CORE_AREA 30.36
+32.64 2169.82 2170.56 (d63dda5), the macros sit 0 to 2.34 um inside the core edges they
+face and the image buffer 0.56 um from the right edge, all on the 2.72 um row grid
+(docs/evidence/core_top_row_2026-09-25.txt).
 
 Each macro writes through port 0, whose pins (din0, dout0, wmask0, part of addr0) sit
 on its bottom and left edges, and reads through port 1, whose pins (dout1, part of
@@ -491,15 +493,16 @@ spacing of the left column; a 2,600 um die with the macros inset 100 um; an IO p
 order file that keeps each AXI bus together; and the remaining arrangement points,
 with banks clustered by dataflow near the pooling logic. Orientation is no longer a
 factor: flipping a top-row bank to FS turns its 11 read pins toward the logic and
-its 20 write pins toward the die edge, so it trades one port for the other. Each
+its 20 write pins toward the die edge, so it trades one port for the other (pin_map.txt). Each
 point runs to OpenROAD.ResizerTimingPostCTS, then the 5-iteration GRT probe and
 scripts/congestion_split.py. The points come from the baseline split: 11,555 of the
 35,759 overflow sits over macros, 10,660 of it over the image buffer and banks 6
 and 7 (overflow_bands.txt), and 49 of the 90 IO pins sit behind a macro, with
 s_wdata and s_rdata each spread over all four edges (pin_map.txt). Kill signal: if
-density 40 still leaves more than 10,000 core overflow, the next suspect is the
+density 40 still leaves more than 10,000 overflow outside the macro footprints (24,204
+at the baseline), the next suspect is the
 high-fanout nets. The plan's "weight banks by the MACs" level is dropped: those
-macros do not exist while DEC-02 is deferred.
+macros do not exist while DEC-02 is deferred (552ef5e).
 
 Rejected: letting the macro placer choose positions for the control run. It would
 tie macro positions to the netlist and hide the one variable the sweep is built to
@@ -624,7 +627,8 @@ Deleting it moves synthesis from netlist cb9a875a (30,056 cells, 320,835.21 um2)
 3667bf22 (30,382 cells, 324,656.37 um2): 326 more cells and 1.19% more area from an
 edit with no logical effect. The wire stays so the EQY result, the 10-image
 gate-level simulation and the fp_base_707e3eb baseline, all measured on cb9a875a,
-stay valid through the floorplan sweep.
+stay valid through the floorplan sweep (docs/evidence/eqy_2d81b63/summary.txt,
+docs/evidence/gls_2d81b63/gls_10img_results.txt, forensics/ledger.csv).
 
 What it shows: one edit with no logical effect moved area by 1.19%, so an area delta
 of that size between two RTL versions is not evidence that the RTL got better. The
