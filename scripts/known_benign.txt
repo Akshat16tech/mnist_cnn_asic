@@ -1,0 +1,10 @@
+# Messages verified harmless for this design (log_digest.py --allow). One regex per line.
+# Verified 2026-09-25 on run fp_base_707e3eb. Anything not listed here stays in the digest.
+# OpenLane launches OpenROAD with -python, which skips .openroad (steps 14,15,16,28).
+\.openroad ignored with -python
+# Old LEF syntax inside the SRAM macro LEF; no effect on the layout (step 13).
+NOWIREEXTENSIONATPIN statement is obsolete
+# OpenLane reads the SRAM liberty as a corner library and again as a macro library; resolved.json names it once (MACROS). Upstream.
+STA-1140.*sky130_sram_1kbyte_1rw1r_8x1024_8.*already exists
+# Flow-generated blackbox stubs (tmp/<hash>.bb.v) have no timescale while the RTL uses 1ns/1ps; OpenLane's _deps.vlt does not waive TIMESCALEMOD. Upstream.
+TIMESCALEMOD.*/tmp/[0-9a-f]{32}\.bb\.v
