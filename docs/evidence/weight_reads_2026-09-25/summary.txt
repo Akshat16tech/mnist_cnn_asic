@@ -1,0 +1,12 @@
+Weight reads for one image, RTL at a7b488a, measured 2026-09-25. logging.patch applied to a copy of the repo; the repo RTL was not changed.
+Run: tb/test_top, N_IMAGES=1, COCOTB_TEST_FILTER=test_real_mnist_images, patch define LOG_WEIGHT_ADDR. Result: TESTS=1 PASS=1 FAIL=0 SKIP=0
+Logs kept outside the repo in ~/mnist_cnn_archive/weight_reads_2026-09-25/:
+   waddr_conv.txt 86667f74c353c51eda1de07239da8e7946239579f693940396d518a91416514a
+   waddr_fc.txt 569a743042d32cd555f486cfbe1059fdf349f01740c62e8e8d90d9f89ba60b2c
+   waddr_start.txt b6fb11967710ab02a1c9321d3a15c5ddfbdd419ee5425ce47bbd9b5358b762c9
+   fc_order_img0.txt cbdbf26423331ab404c1b20b16cf650d86148b8f86a1257e22b2fbfafb615514
+   sim.log ed1a22afd882b6ba8fb894f1b291ef5fc0a2ee0dc461cabc90af81d237ec0590
+ctrl_start pulses 1
+conv reads 188064 ; distinct 1224 ; range 0 1223 ; reads per address [(121, 1152), (676, 72)]
+fc reads 13120 ; distinct 13120 ; range 1224 14343 ; reads per address [(1, 13120)] ; missing from 1224..14343 0 ; strictly increasing True
+Meaning: conv_engine re-reads every conv weight once per output position (conv1 676, conv2 121); fc_layer reads each fc weight once, in address order.

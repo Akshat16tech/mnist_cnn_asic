@@ -1,0 +1,65 @@
+--- a/rtl/conv/conv_engine.v
++++ b/rtl/conv/conv_engine.v
+@@ -53,6 +53,9 @@
+ localparam DRAIN     = 4'd6;
+ localparam CH_ADV    = 4'd7;
+ localparam DONE_OUT  = 4'd8;
++`ifdef LOG_WEIGHT_ADDR
++integer wlog_cfd; initial wlog_cfd = $fopen("waddr_conv.txt", "w");
++`endif
+ 
+ reg [3:0]  state;
+ reg [5:0]  pre_cnt;
+@@ -215,6 +218,9 @@
+             // tap 8's slot. Fixed by extending the issue range to
+             // `pre_cnt < 6'd36` (9 addresses, offsets 0-8, pre_cnt 27..35).
+             PRELOAD: begin
++`ifdef LOG_WEIGHT_ADDR
++                if (pre_cnt >= 6'd1 && pre_cnt <= 6'd36) begin $fwrite(wlog_cfd, "%0t %0d\n", $time, rom_addr); $fflush(wlog_cfd); end
++`endif
+                 if (pre_cnt <= 6'd37)
+                     `ifdef COCOTB_SIM
+                     //                    $display("TRACE t=%0t chan=%0d pre_cnt=%0d rom_addr=%0d rom_data=%0d", $time, chan_cnt, pre_cnt, rom_addr, rom_data);
+--- a/rtl/fc/fc_layer.v
++++ b/rtl/fc/fc_layer.v
+@@ -42,6 +42,9 @@
+     output reg         done
+ );
+ 
++`ifdef LOG_WEIGHT_ADDR
++integer wlog_ffd; initial wlog_ffd = $fopen("waddr_fc.txt", "w");
++`endif
+ reg [10:0] req_cnt;          // was mac_cnt — now drives BOTH weight and
+                               // activation address issue, and capture
+                               // indexing (issue index N, capture index N-2)
+@@ -154,6 +157,9 @@
+                 // documented index-(req_cnt-2) mapping above.
+                 if (req_cnt >= 11'd2) begin
+                     w_r <= rom_data_d1;
++`ifdef LOG_WEIGHT_ADDR
++                    begin $fwrite(wlog_ffd, "%0t %0d\n", $time, neuron_base_addr + {5'd0, req_cnt} - 16'd2); $fflush(wlog_ffd); end
++`endif
+                     a_r <= act_mux;  // feature_buffer is 2 cycles now, so the pad stage is gone
+                     mac_valid <= 1'b1;
+                 end
+--- a/rtl/axi/axi_lite_slave.v
++++ b/rtl/axi/axi_lite_slave.v
+@@ -29,6 +29,10 @@
+ );
+ 
+ reg done_latch;
++`ifdef LOG_WEIGHT_ADDR
++integer wlog_sfd; initial wlog_sfd = $fopen("waddr_start.txt", "w");
++always @(posedge clk) if (ctrl_start) begin $fwrite(wlog_sfd, "%0t\n", $time); $fflush(wlog_sfd); end
++`endif
+ 
+ // D-011: s_wdata[31:10] were unconnected -- the 22 disconnected pins the flow
+ // reports (0 critical). Only [9:0] (pixel address, 0x0C) and [7:0] (pixel data,
+--- a/tb/test_top/Makefile
++++ b/tb/test_top/Makefile
+@@ -31,4 +31,5 @@
+ 
+ include $(shell pwd)/../hex_paths.mk
+ EXTRA_ARGS += $(HEX_DEFINES)
++EXTRA_ARGS += -DLOG_WEIGHT_ADDR
+ include $(shell cocotb-config --makefiles)/Makefile.sim
