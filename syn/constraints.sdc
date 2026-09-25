@@ -150,6 +150,10 @@ set_output_delay -min 0.0 -clock clk [all_outputs]
 
 # Reset: asynchronous input, synchronized by the 2-FF rst_sync before use.
 # Port-based so it survives hierarchy flattening.
+# rst: same input budget as the AXI inputs. Assertion is asynchronous (u_rst_sync SET_B), release is synchronized,
+# so the false path below stays; the delay only makes check_timing see every input constrained.
+set_input_delay -max 6.0 -clock clk [get_ports rst]
+set_input_delay -min 0.3 -clock clk [get_ports rst]
 set_false_path -from [get_ports rst]
 
 # sdc_assert.tcl MUST be sourced before the first assert_nonempty call.

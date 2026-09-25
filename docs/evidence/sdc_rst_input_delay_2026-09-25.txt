@@ -1,0 +1,9 @@
+Change: syn/constraints.sdc adds set_input_delay -max 6.0 / -min 0.3 -clock clk on rst; the false path from rst stays (assertion is asynchronous through u_rst_sync, release is synchronized).
+Check (2026-09-25): openroad -no_init; read_liberty sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib; read_db pnr/openlane/runs/fp_base_707e3eb/36-openroad-resizertimingpostcts/mnist_cnn_top.odb; read_sdc syn/constraints.sdc; check_setup -verbose.
+Missing set_input_delay: 0 (the flow's 37-openroad-stamidpnr-2/checks.rpt reported 1: rst).
+Unconstrained endpoints: 42, identical set to 37-openroad-stamidpnr-2/checks.rpt (42).
+Breakdown: 32 output ports tied low by conb_1 (s_bresp[1:0], s_rresp[1:0], s_rdata[31:4]; rtl/axi/axi_lite_slave.v drives only s_rdata[3:0]), 9 SRAM wmask0[0] pins tied by conb_1, 1 other (u_rst_sync.sync_ff[0] D, tied low: first stage of the reset synchronizer). None is a constraint hole.
+Note: the SRAM liberty is keyed '*' in resolved.json, a single TT file, so every corner times the SRAM with TT data.
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
