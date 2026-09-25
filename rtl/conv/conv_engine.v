@@ -63,11 +63,9 @@ reg [1:0]  clear_cnt;
 reg [3:0]  chan_cnt;
 reg [3:0]  num_channels_r;
 
-// BUG-FIX (coordinated with weight_rom.v becoming synchronous): weight_rom
-// now has 1 cycle of registered read latency on top of the already-registered
-// rom_addr, so total addr->data latency is 2 cycles, not 1. This extra
-// pipeline stage delays rom_data by one more cycle so PRELOAD's capture
-// logic (below) can be re-indexed to the correct 2-cycle turnaround.
+// Weight path latency: rom_addr is registered here, and weight_buffer adds the
+// SRAM read and its capture flop, so the word addressed at pre_cnt = k is on
+// rom_data at pre_cnt = k + 3 (the capture windows in PRELOAD below).
 
 reg mac_en, mac_clear, mac_valid;
 reg signed [7:0] a_r;
@@ -144,12 +142,6 @@ mac_array u_mac_array (
     // from the MAC pipeline's valid. These are 4 of the 6 design-originated
     // lint warnings (the other 442 of 448 are TIMESCALEMOD from the
     // generated .bb.v cell stubs).
-    /* verilator lint_off PINCONNECTEMPTY */
-    // mac_array's per-lane valid_out is intentionally unused: this engine
-    // derives completion from its own mac_cnt/drain_cnt state machine, not
-    // from the MAC pipeline's valid. These are 4 of the 6 design-originated
-    // lint warnings (the other 442 of 448 are TIMESCALEMOD from the
-    // generated .bb.v cell stubs).
     .valid_0(), .valid_1(), .valid_2(), .valid_3()
     /* verilator lint_on PINCONNECTEMPTY */
 );
@@ -190,21 +182,15 @@ always @(posedge clk) begin
                     img_rd_en   <= 1;
                     img_rd_addr <= img_base_addr + win_offset(4'd0, plane_width);
                     state <= PRELOAD;
-                    `ifdef COCOTB_SIM
-                    //$display("TRACE_C2_ADDR t=%0t base=%0d rd_addr=%0d chan=%0d filter_base_0=%0d", $time, img_base_addr, img_rd_addr, chan_cnt, filter_base_0);
-                    `endif
                 end
             end
 
             // Loads 9 weights per filter (4 filters) for the CURRENT channel,
             // plus 9 activation taps for the CURRENT channel's plane.
             //
-            // BUG-FIX #1 (coordinated w/ weight_rom.v sync change): capture
-            // logic now reads rom_data indexed by (pre_cnt - 2), instead of
-            // (pre_cnt - 1) — weight_rom became synchronous, adding a cycle
-            // on top of the already-registered rom_addr.
-            // PRELOAD now runs pre_cnt 0..37 (38 cycles) instead of 0..36,
-            // to give the extra pipeline stage time to drain.
+            // Weight capture: the word addressed at pre_cnt = k is captured at
+            // pre_cnt = k + 3 (registered rom_addr, SRAM read, weight_buffer capture
+            // flop), so PRELOAD runs pre_cnt 0..38.
             //
             // BUG-FIX #2 (pre-existing, found while re-deriving this block —
             // unrelated to ROM latency): the wbank_3 address-issue range was
@@ -215,10 +201,9 @@ always @(posedge clk) begin
             // tap 8's slot. Fixed by extending the issue range to
             // `pre_cnt < 6'd36` (9 addresses, offsets 0-8, pre_cnt 27..35).
             PRELOAD: begin
+                // The outer guard is redundant with the inner ranges (addresses issue only
+                // for pre_cnt < 36); it stays so the synthesized netlist stays bit-identical.
                 if (pre_cnt <= 6'd37)
-                    `ifdef COCOTB_SIM
-                    //                    $display("TRACE t=%0t chan=%0d pre_cnt=%0d rom_addr=%0d rom_data=%0d", $time, chan_cnt, pre_cnt, rom_addr, rom_data);
-                    `endif
                 // ---- Address issue: same cadence as before, wbank_3 range fixed ----
                 if (pre_cnt < 6'd9)
 /* verilator lint_off WIDTHEXPAND */
@@ -231,20 +216,9 @@ always @(posedge clk) begin
                     rom_addr <= base_3 + chan_wrom_off + (pre_cnt - 27);
 /* verilator lint_on WIDTHEXPAND */
 
-                // ---- Data capture: rom_data, indexed by (pre_cnt - 2).
-                //      rom_addr is a REGISTERED output and weight_rom is
-                //      synchronous, so the path from the pre_cnt value that
-                //      computed an address to that word appearing on rom_data
-                //      is exactly 2 cycles. Capturing rom_data at pre_cnt=k
-                //      therefore stores the word addressed at pre_cnt=k-2 —
-                //      which is what wbank_*_idx = pre_cnt-N encodes.
-                //      NOTE: there is no rom_data_d1 in this module. An
-                //      earlier comment claimed one; that stage exists only in
-                //      fc_layer.v, where it aligns the 2-cycle weight_rom
-                //      against the 1-cycle feature_buffer. Here weights and
-                //      activations have independent counters (pre_cnt/act_cnt)
-                //      each carrying their own -2 offset, so no extra stage is
-                //      needed. Adding rom_data_d1 here would capture tap-1. ----
+                // ---- Data capture: the word addressed at pre_cnt = k is on rom_data at
+                //      pre_cnt = k + 3, which wbank_*_idx = pre_cnt - N encodes
+                //      (N = 3, 12, 21, 30). ----
 if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
                     wbank_0[wbank_0_idx] <= rom_data;
                 else if (pre_cnt >= 6'd12 && pre_cnt <= 6'd20)
@@ -259,44 +233,18 @@ if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
                     pre_cnt <= pre_cnt + 1;
                 end
 
-                // BUG-FIX: image_buffer has a REAL 2-cycle registered read
-                // latency (address register + output register), not the
-                // 1-cycle this capture logic previously assumed. Address
-                // issued while act_cnt==k (win_offset(k)) produces valid
-                // img_rd_data 2 cycles later, at act_cnt==k+2 — confirmed
-                // via trace (data at act_cnt==9 is tap7's value, data at
-                // act_cnt==10 is tap8's value, not tap9/tap10). The old
-                // formula captured act_bank[act_cnt-1] one cycle too early,
-                // silently loading act_bank[k] with tap(k-1) instead of
-                // tap(k) for k=0..7 (invisible whenever adjacent taps share
-                // a value, which is why it only surfaced near real edges;
-                // the old act_cnt==10 special case only patched tap8,
-                // leaving taps 0-7 still shifted by one). Replaced with one
-                // uniform rule: issue win_offset(act_cnt) for act_cnt=0..8,
-                // capture act_bank[act_cnt-2] for act_cnt=2..10 — verified
-                // by hand for all 9 tap positions, not just tap8.
+                // Activation path: img_rd_addr is registered here, and image_buffer and
+                // feature_buffer add the SRAM read and a capture flop, so the tap addressed
+                // at act_cnt = k is on img_rd_data at act_cnt = k + 3. Issue
+                // win_offset(act_cnt) for act_cnt = 0..8 and capture act_bank[act_cnt - 3]
+                // for act_cnt = 3..11.
                 if (act_cnt < 4'd9)
                     img_rd_addr <= chan_base_addr + win_offset(act_cnt, plane_width);
                 else if (act_cnt == 4'd9)
                     img_rd_en <= 0;
 
-                //                `ifdef COCOTB_SIM
-                //if (act_cnt < 4'd12) $display("TRACE_ACT_CAP t=%0t act_cnt=%0d img_rd_addr=%0d img_rd_data=%0d chan_base=%0d", $time, act_cnt, img_rd_addr, img_rd_data, chan_base_addr);
-                //`endif
-                //                `ifdef COCOTB_SIM
-                //if (act_cnt < 4'd12) $display("TRACE_ACT_CAP t=%0t act_cnt=%0d img_rd_addr=%0d img_rd_data=%0d chan_base=%0d", $time, act_cnt, img_rd_addr, img_rd_data, chan_base_addr);
-                //`endif
-                // image_buffer now registers rd_data, so the path is
-                // 3 cycles (addr reg + SRAM + capture flop). Window and index
-                // shift by one: issue win_offset(act_cnt) for act_cnt=0..8,
-                // capture act_bank[act_cnt-3] for act_cnt=3..11.
                 if (act_cnt >= 4'd3 && act_cnt <= 4'd11)
                     act_bank[act_cnt - 4'd3] <= img_rd_data;
-`ifdef COCOTB_SIM
-                if (pre_cnt < 6'd40)
-                    //$display("TRACE_ACT t=%0t pre_cnt=%0d act_cnt=%0d img_rd_addr=%0d img_rd_data=%0d chan_base=%0d",
-                             //$time, pre_cnt, act_cnt, img_rd_addr, img_rd_data, chan_base_addr);
-`endif
 
                 if (act_cnt < 4'd12)
                     act_cnt <= act_cnt + 1;
@@ -346,9 +294,6 @@ if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
             end
 
             RUN: begin
-                `ifdef COCOTB_SIM
-                //$display("TRACE_RUN t=%0t base0=%0d chan=%0d mac_cnt=%0d w0=%0d w1=%0d w2=%0d w3=%0d a_r=%0d", $time, base_0, chan_cnt, mac_cnt, wbank_0[mac_cnt], wbank_1[mac_cnt], wbank_2[mac_cnt], wbank_3[mac_cnt], act_bank[mac_cnt]);
-                `endif
                 mac_en <= 1; mac_valid <= 1;
                 w0 <= wbank_0[mac_cnt]; w1 <= wbank_1[mac_cnt];
                 w2 <= wbank_2[mac_cnt]; w3 <= wbank_3[mac_cnt];
