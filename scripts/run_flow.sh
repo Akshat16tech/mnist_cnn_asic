@@ -15,5 +15,7 @@ case $ROOT in *[,\ ]*) die "repo path has a comma or space: $ROOT";; esac
 W=$ROOT/weights/hex/weights_all.hex; B=$ROOT/weights/hex
 [ -f "$W" ] || die "missing $W"
 [ -d "$B" ] || die "missing $B"
-exec openlane "$ROOT/pnr/openlane/config.json" --run-tag "$TAG" \
+CFG=${RUN_FLOW_CONFIG:-$ROOT/pnr/openlane/config.json}
+[ -f "$CFG" ] || die "missing $CFG"
+exec openlane "$CFG" --run-tag "$TAG" \
   -c "VERILOG_DEFINES=WEIGHT_HEX_PATH=\"$W\",BIAS_HEX_DIR=\"$B\"" "$@"
