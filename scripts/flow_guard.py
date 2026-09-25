@@ -6,8 +6,9 @@ CHECK 1 (--check-modules): the RIGHT member of each duplicate module pair is in
     the flow, and there are no other duplicates.
 
     Original behaviour (2026-08-12: replaced) was "no two files in rtl/ may
-    define the same module", which this repo can never satisfy. weight_rom,
-    feature_buffer and image_buffer each intentionally have TWO sources -- a
+    define the same module", which this repo can never satisfy. feature_buffer
+    and image_buffer (and weight_rom, until it moved to docs/history on
+    2026-09-26) each intentionally have TWO sources -- a
     real behavioural .v for simulation and a same-named _bb.v blackbox for
     OpenLane macro hookup -- and both files exist on disk permanently. The
     check therefore failed on every invocation regardless of the design's
@@ -78,11 +79,10 @@ MIGRATIONS = {
 # belong to the RETIRED canonical line, where the three memories were hand-drawn
 # abstracts with no contents. On the sram line the behavioural wrappers are the
 # correct pnr source: feature_buffer.v and image_buffer.v instantiate real
-# sky130_sram_1kbyte_1rw1r_8x1024_8 macros, and weight_rom.v synthesises to
-# logic, which is what puts the trained weights in the GDS. The *_bb.v files
+# sky130_sram_1kbyte_1rw1r_8x1024_8 macros, and weight_buffer.v
+# (since 2026-09-26) adds two more that the host fills with weights over AXI. The *_bb.v files
 # remain on disk as history; this check now fails if one enters the flow.
 DUAL_SOURCE = {
-    "weight_rom":     {"pnr": ".v", "sim": ".v"},
     "feature_buffer": {"pnr": ".v", "sim": ".v"},
     "image_buffer":   {"pnr": ".v", "sim": ".v"},
 }

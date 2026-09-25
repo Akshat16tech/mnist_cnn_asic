@@ -154,7 +154,7 @@ assign result_class_wire = fsm_result_class;
 wire [15:0] conv_rom_addr_w;
 wire [15:0] fc_rom_addr_w;
 wire signed [7:0] weight_data_w;
-wire [15:0] weight_rom_addr_w = in_fc ? fc_rom_addr_w : conv_rom_addr_w;
+wire [15:0] weight_rd_addr_w = in_fc ? fc_rom_addr_w : conv_rom_addr_w;
 
 // Weight loader: each 32-bit host word written at AXI 0x4 becomes 4 bytes,
 // least significant first, at consecutive absolute weight addresses in the
@@ -191,7 +191,7 @@ weight_buffer u_weight_buf (
     .wr_en(|ld_left),
     .wr_addr(w_loaded[10:0]),
     .wr_data(ld_word[7:0]),
-    .rd_addr(weight_rom_addr_w),
+    .rd_addr(weight_rd_addr_w),
     .rd_data(weight_data_w)
 );
 // ---- Bias ROM + BUG-003 pre-loader ----

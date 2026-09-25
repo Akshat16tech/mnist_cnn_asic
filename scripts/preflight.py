@@ -18,9 +18,9 @@ THE SRAM-LINE INVARIANT, which this file now gates:
   2. NO *_bb.v appears in VERILOG_FILES. The blackbox stubs belong to the dead
      line; with them, feature_buffer/image_buffer synthesise to nothing.
   3. The behavioural memory wrappers ARE in VERILOG_FILES, so feature_buffer and
-     image_buffer instantiate real sky130_sram_1kbyte_1rw1r_8x1024_8 macros and
-     weight_rom synthesises to logic -- which is what puts the trained weights
-     in the GDS, the single thing the canonical line never did.
+     image_buffer instantiate real sky130_sram_1kbyte_1rw1r_8x1024_8 macros, and
+     weight_buffer adds two more that hold the weights the host streams in over
+     AXI (weight_rom, which synthesised the weights to logic, is history).
   4. EXTRA_LIBS is non-empty. Without Liberty the macros are STA blackboxes and
      every timing number is fabric-only, which is defect D1 of the dead line.
   5. EXTRA_VERILOG_MODELS points at rtl/sram_models/, the LOCAL copy. The PDK
@@ -38,7 +38,7 @@ CFG = sys.argv[1] if len(sys.argv) > 1 else "pnr/openlane/config.json"
 
 SRAM_LEF_NAME = "sky130_sram_1kbyte_1rw1r_8x1024_8.lef"
 LOCAL_MODEL   = "rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v"
-WRAPPERS      = ("feature_buffer.v", "image_buffer.v", "weight_rom.v")
+WRAPPERS      = ("feature_buffer.v", "image_buffer.v", "weight_buffer.v")
 
 
 def main():
