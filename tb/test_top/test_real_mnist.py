@@ -34,7 +34,7 @@ async def axi_write(dut, addr, data):
 WEIGHT_HEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "weights", "hex", "weights_all.hex")
 
 
-async def write_weights(dut):
+async def write_weights(dut, gaps=None, stalls=None):
     """Host weight stream: all 14,344 weight bytes as 3,586 little-endian words
     at AXI 0x4. Each write is held until the slave accepts it (the loader stalls
     wready while its 2 KB window is full)."""
@@ -42,6 +42,12 @@ async def write_weights(dut):
         b = [int(l, 16) for l in f if l.strip()]
     assert len(b) == 14344, len(b)
     for i in range(0, len(b), 4):
+        if gaps is not None:
+            for _ in range(gaps()):
+                await RisingEdge(dut.clk)
+        if stalls and (i // 4) in stalls:
+            for _ in range(stalls[i // 4]):
+                await RisingEdge(dut.clk)
         w = b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24)
         await RisingEdge(dut.clk)
         dut.s_awaddr.value = 0x4
@@ -92,13 +98,31 @@ async def reset_dut(dut):
 
 # quantizer and loader: common/mnist_input.py
 
-async def run_real_inference(dut, pixels, image_id):
+WAITS = {}
+
+
+async def count_waits(dut):
+    """Clocks the controller spends in LOAD (CONV1 waiting for 1,224 weight bytes)
+    and in FC1/FC2 SUB_START (a neuron waiting for its last weight byte)."""
+    while WAITS.get("run"):
+        await RisingEdge(dut.clk)
+        s = int(dut.u_fsm.state.value)
+        if s == 1:
+            WAITS["load"] += 1
+        elif s in (6, 7) and int(dut.u_fsm.sub.value) == 0:
+            WAITS["fc_start"] += 1
+
+
+async def run_real_inference(dut, pixels, image_id, host=None, count=False):
     # Correct protocol: for each pixel, set address (0xC) then write data (0x8)
     for i, px in enumerate(pixels):
         await axi_write(dut, AXI_ADDR, i)
         await axi_write(dut, AXI_RESULT, quantize_pixel(int(px)))
 
-    await axi_write(dut, AXI_CTRL, 1); cocotb.start_soon(write_weights(dut))  # assert start
+    await axi_write(dut, AXI_CTRL, 1); cocotb.start_soon(write_weights(dut, **(host or {})))  # assert start
+    WAITS.clear(); WAITS.update(load=0, fc_start=0, run=count)
+    if count:
+        cocotb.start_soon(count_waits(dut))
 
     for cycle in range(500000):
         await RisingEdge(dut.clk)
@@ -108,6 +132,9 @@ async def run_real_inference(dut, pixels, image_id):
             result = await axi_read(dut, AXI_RESULT)
             digit = result & 0xF
             cocotb.log.info(f"Image {image_id}: RTL_output={digit} at cycle={cycle}")
+            WAITS["run"] = False
+            if count:
+                cocotb.log.info(f"Image {image_id}: controller wait clocks: LOAD {WAITS['load']}, FC SUB_START {WAITS['fc_start']} (no-wait floor: 1 LOAD, 42 neurons x 1)")
             return digit
     assert False, f"Image {image_id}: TIMEOUT — status_done never asserted"
 
@@ -216,3 +243,42 @@ async def test_trace_conv1_timing(dut):
         img_addr = int(dut.img_wr_addr_w.value)
         img_data = int(dut.img_rd_data_w.value.signed_integer)
         cocotb.log.info(f"cyc={cycle} state={state} img_addr={img_addr} img_data={img_data} w0={w0} a_r={a_r} mac_cnt={mac_cnt} mac_valid={mac_valid}")
+
+
+def _image0():
+    imgs, labels = load_mnist(1)
+    return imgs[0], int(labels[0])
+
+
+@cocotb.test()
+async def test_weight_stream_waits(dut):
+    """Image 0, back-to-back host: log the clocks the controller waits on weights."""
+    cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    await reset_dut(dut)
+    px, label = _image0()
+    d = await run_real_inference(dut, px, 0, count=True)
+    assert d == label == 7, (d, label)
+
+
+@cocotb.test()
+async def test_slow_host(dut):
+    """Image 0 with 0 to 40 idle clocks before every weight word (seed 1)."""
+    import random
+    r = random.Random(1)
+    cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    await reset_dut(dut)
+    px, label = _image0()
+    d = await run_real_inference(dut, px, 0, host={"gaps": lambda: r.randint(0, 40)}, count=True)
+    assert d == label == 7, (d, label)
+
+
+@cocotb.test()
+async def test_stalled_host(dut):
+    """Image 0 with 50,000-clock host pauses at word 200 (conv weights not all loaded)
+    and word 1,000 (during fc): the controller must hold, then finish correctly."""
+    cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    await reset_dut(dut)
+    px, label = _image0()
+    d = await run_real_inference(dut, px, 0, host={"stalls": {200: 50000, 1000: 50000}}, count=True)
+    assert d == label == 7, (d, label)
+    assert WAITS["load"] >= 50000 and WAITS["fc_start"] >= 40000, WAITS
