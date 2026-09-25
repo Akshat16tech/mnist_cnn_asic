@@ -120,10 +120,10 @@ assign img_rd_bank = bank_sel;
 wire [15:0] chan_wrom_off = {12'd0, chan_cnt} * 16'd9;
 
 /* verilator lint_off UNUSEDSIGNAL */
-wire [5:0] wbank_0_idx_full = pre_cnt - 6'd2;
-wire [5:0] wbank_1_idx_full = pre_cnt - 6'd11;
-wire [5:0] wbank_2_idx_full = pre_cnt - 6'd20;
-wire [5:0] wbank_3_idx_full = pre_cnt - 6'd29;
+wire [5:0] wbank_0_idx_full = pre_cnt - 6'd3;
+wire [5:0] wbank_1_idx_full = pre_cnt - 6'd12;
+wire [5:0] wbank_2_idx_full = pre_cnt - 6'd21;
+wire [5:0] wbank_3_idx_full = pre_cnt - 6'd30;
 /* verilator lint_on UNUSEDSIGNAL */
 wire [3:0] wbank_0_idx = wbank_0_idx_full[3:0];
 wire [3:0] wbank_1_idx = wbank_1_idx_full[3:0];
@@ -245,15 +245,15 @@ always @(posedge clk) begin
                 //      activations have independent counters (pre_cnt/act_cnt)
                 //      each carrying their own -2 offset, so no extra stage is
                 //      needed. Adding rom_data_d1 here would capture tap-1. ----
-if (pre_cnt >= 6'd2 && pre_cnt <= 6'd10)
+if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
                     wbank_0[wbank_0_idx] <= rom_data;
-                else if (pre_cnt >= 6'd11 && pre_cnt <= 6'd19)
+                else if (pre_cnt >= 6'd12 && pre_cnt <= 6'd20)
                     wbank_1[wbank_1_idx] <= rom_data;
-                else if (pre_cnt >= 6'd20 && pre_cnt <= 6'd28)
+                else if (pre_cnt >= 6'd21 && pre_cnt <= 6'd29)
                     wbank_2[wbank_2_idx] <= rom_data;
-                else if (pre_cnt >= 6'd29 && pre_cnt <= 6'd37)
+                else if (pre_cnt >= 6'd30 && pre_cnt <= 6'd38)
                     wbank_3[wbank_3_idx] <= rom_data;
-                if (pre_cnt == 6'd37) begin  // was 6'd36 — extra drain cycle
+                if (pre_cnt == 6'd38) begin  // 37 before the weight_buffer capture flop; was 6'd36 — extra drain cycle
                     pre_cnt <= 0;
                 end else begin
                     pre_cnt <= pre_cnt + 1;
@@ -301,7 +301,7 @@ if (pre_cnt >= 6'd2 && pre_cnt <= 6'd10)
                 if (act_cnt < 4'd12)
                     act_cnt <= act_cnt + 1;
 
-                if (pre_cnt == 6'd37) begin  // was 6'd36
+                if (pre_cnt == 6'd38) begin  // 37 before the weight_buffer capture flop; was 6'd36
                     // Only clear the accumulator before the FIRST channel —
                     // subsequent channels accumulate on top of the running sum.
                     state <= (chan_cnt == 4'd0) ? CLEAR : ADDR0;

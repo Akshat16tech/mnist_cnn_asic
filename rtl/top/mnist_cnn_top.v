@@ -58,6 +58,11 @@ wire [3:0]  result_class_wire;
 wire        img_wr_en_w;
 wire [9:0]  img_wr_addr_w;
 wire [7:0]  img_wr_data_w;
+// Weight loader handshake: host words at AXI 0x4 into weight_buffer
+wire        wword_valid_w;
+wire [31:0] wword_w;
+wire        w_block_w;
+reg  [13:0] w_loaded;
 
 axi_lite_slave u_axi (
     .clk(clk),.rst(rst_synced),
@@ -71,7 +76,8 @@ axi_lite_slave u_axi (
     .result_class(result_class_wire),
     .img_wr_en(img_wr_en_w),
     .img_wr_addr(img_wr_addr_w),
-    .img_wr_data(img_wr_data_w)
+    .img_wr_data(img_wr_data_w),
+    .w_block(w_block_w),.wword_valid(wword_valid_w),.wword(wword_w)
 );
 
 // ---- FSM wires ----
@@ -122,7 +128,7 @@ fsm_controller u_fsm (
     .conv_bias_addr_3(conv_bias_addr_3_w),
     .pool_start(pool_start_w),.pool_valid_in(pool_valid_in_w),.pool_done(pool_done_w),
     .fc_start(fc_start_w),.fc_done(fc_done_w),
-    .fc_neuron_base(fc_neuron_base_w),.fc_input_len(fc_input_len_w),
+    .fc_neuron_base(fc_neuron_base_w),.w_loaded(w_loaded),.fc_input_len(fc_input_len_w),
     .act_wr_en(act_wr_en_w),.act_wr_bank(act_wr_bank_w),
     .act_wr_addr(act_wr_addr_w),.act_wr_data(act_wr_data_w),
     .act_rd_en(act_rd_en_w),.act_rd_bank(act_rd_bank_w),.act_rd_addr(act_rd_addr_w),
@@ -150,10 +156,39 @@ wire [15:0] fc_rom_addr_w;
 wire signed [7:0] weight_data_w;
 wire [15:0] weight_rom_addr_w = in_fc ? fc_rom_addr_w : conv_rom_addr_w;
 
-weight_rom u_weight_rom (
+// Weight loader: each 32-bit host word written at AXI 0x4 becomes 4 bytes,
+// least significant first, at consecutive absolute weight addresses in the
+// 2 KB circular window of weight_buffer. A word is accepted only when its last
+// byte a satisfies a < w_low + 2048, where w_low is the lowest weight address
+// still to be read (0 during conv, the current fc neuron base during fc), so a
+// write never lands on a byte that is still needed. Reset at ctrl_start.
+reg  [31:0] ld_word;
+reg  [2:0]  ld_left;
+wire [15:0] w_low = in_fc ? fc_neuron_base_w : 16'd0;
+assign w_block_w = wword_valid_w || (|ld_left) || (w_loaded >= 14'd14344) ||
+                   ({2'b00, w_loaded} + 16'd4 > w_low + 16'd2048);
+always @(posedge clk) begin
+    if (rst_synced || ctrl_start) begin
+        ld_left  <= 3'd0;
+        w_loaded <= 14'd0;
+        ld_word  <= 32'd0;
+    end else if (wword_valid_w) begin
+        ld_word <= wword_w;
+        ld_left <= 3'd4;
+    end else if (|ld_left) begin
+        ld_word  <= {8'd0, ld_word[31:8]};
+        ld_left  <= ld_left - 3'd1;
+        w_loaded <= w_loaded + 14'd1;
+    end
+end
+
+weight_buffer u_weight_buf (
     .clk(clk),
-    .addr(weight_rom_addr_w),
-    .data_out(weight_data_w)
+    .wr_en(|ld_left),
+    .wr_addr(w_loaded[10:0]),
+    .wr_data(ld_word[7:0]),
+    .rd_addr(weight_rom_addr_w),
+    .rd_data(weight_data_w)
 );
 // ---- Bias ROM + BUG-003 pre-loader ----
 

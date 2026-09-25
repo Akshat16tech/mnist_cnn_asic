@@ -55,7 +55,6 @@ reg signed [7:0] a_r;
 // issued (weight_rom: 1 registered addr + 1 registered ROM = 2 cycles
 // natively; feature_buffer: 1 registered addr + 1 registered read = 1
 // cycle natively, padded to 2 here to match).
-reg signed [7:0] rom_data_d1;
 
 localparam IDLE    = 3'd0;
 localparam RUN     = 3'd1;   // unified issue+capture loop (was PRELOAD/RUN/LASTMAC)
@@ -96,10 +95,8 @@ always @(posedge clk) begin
         act_rd_en<=0; act_rd_addr<=0;
         w_r<=0; a_r<=0; out_acc<=0;
         out_valid<=0; done<=0;
-        rom_data_d1<=0;
     end else begin
         mac_clear<=0; mac_valid<=0; out_valid<=0; done<=0;
-        rom_data_d1 <= rom_data;
 
         case (state)
             IDLE: begin
@@ -153,7 +150,7 @@ always @(posedge clk) begin
                 // the first mac_valid multiplied stale bus data. Now matches the
                 // documented index-(req_cnt-2) mapping above.
                 if (req_cnt >= 11'd2) begin
-                    w_r <= rom_data_d1;
+                    w_r <= rom_data;  // weight_buffer capture flop replaces rom_data_d1
                     a_r <= act_mux;  // feature_buffer is 2 cycles now, so the pad stage is gone
                     mac_valid <= 1'b1;
                 end
