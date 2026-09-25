@@ -1,0 +1,70 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/home/ak_4682/mnist_weights/tb/test_conv'
+mkdir -p sim_build
+/usr/local/bin/verilator -cc --exe -Mdir sim_build --top-module conv_tb_top --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -L/home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -lcocotbvpi_verilator" --timing --timescale 1ns/1ps -Wno-WIDTHEXPAND -Wno-fatal -DCOCOTB_SIM /home/ak_4682/mnist_weights/tb/test_conv/../../rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v /home/ak_4682/mnist_weights/tb/test_conv/../../rtl/mac/mac_unit.v /home/ak_4682/mnist_weights/tb/test_conv/../../rtl/mac/mac_array.v /home/ak_4682/mnist_weights/tb/test_conv/../../rtl/memory/weight_buffer.v /home/ak_4682/mnist_weights/tb/test_conv/../../rtl/memory/image_buffer.v /home/ak_4682/mnist_weights/tb/test_conv/../../rtl/memory/feature_buffer.v /home/ak_4682/mnist_weights/tb/test_conv/../../rtl/conv/conv_engine.v /home/ak_4682/mnist_weights/tb/test_conv/conv_tb_top.v /home/ak_4682/.local/lib/python3.10/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.048 2026-04-26 rev v5.048-56-gc233a3905
+- Verilator: Built from 0.226 MB sources in 9 modules, into 0.811 MB in 6 C++ files needing 0.001 MB
+- Verilator: Walltime 0.340 s (elab=0.021, cvt=0.261, bld=0.000); cpu 0.260 s on 1 threads; allocated 25.902 MB
+make -C sim_build  -f Vtop.mk
+make[2]: Entering directory '/home/ak_4682/mnist_weights/tb/test_conv/sim_build'
+ccache g++  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -Os  -c -o verilator.o /home/ak_4682/.local/lib/python3.10/site-packages/cocotb/share/lib/verilator/verilator.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated.o /usr/local/share/verilator/include/verilated.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated_dpi.o /usr/local/share/verilator/include/verilated_dpi.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated_vpi.o /usr/local/share/verilator/include/verilated_vpi.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated_timing.o /usr/local/share/verilator/include/verilated_timing.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated_threads.o /usr/local/share/verilator/include/verilated_threads.cpp
+python3 /usr/local/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__Dpi.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o Vtop__ALL.o Vtop__ALL.cpp
+g++    verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_timing.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -L/home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic   -o Vtop
+rm Vtop__ALL.verilator_deplist.tmp
+make[2]: Leaving directory '/home/ak_4682/mnist_weights/tb/test_conv/sim_build'
+/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:69: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f results.xml
+COCOTB_TEST_MODULES=test_conv COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=conv_tb_top TOPLEVEL_LANG=verilog \
+         sim_build/Vtop  --timing --timescale 1ns/1ps -Wno-WIDTHEXPAND -Wno-fatal -DCOCOTB_SIM   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.10.14 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.048 2026-04-26
+     0.00ns INFO     cocotb                             Seeding Python random module with 1790363438
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ak_4682/.local/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_conv.test_conv1_first (1/5)
+ 34340.00ns INFO     cocotb.conv_tb_top                 CASE conv1_first base=0 fb=[0, 9, 18, 27] got=[18821, 11594, -28828, 29911] exp=[18821, 11594, -28828, 29911] clocks=60
+ 34340.00ns INFO     cocotb.regression                  test_conv.test_conv1_first passed
+ 34340.00ns INFO     cocotb.regression                  running test_conv.test_conv1_last (2/5)
+ 68690.00ns INFO     cocotb.conv_tb_top                 CASE conv1_last base=725 fb=[36, 45, 54, 63] got=[10119, 5963, -45575, 41037] exp=[10119, 5963, -45575, 41037] clocks=60
+ 68690.00ns INFO     cocotb.regression                  test_conv.test_conv1_last passed
+ 68690.00ns INFO     cocotb.regression                  running test_conv.test_conv2_first (3/5)
+106820.00ns INFO     cocotb.conv_tb_top                 CASE conv2_first base=0 fb=[72, 144, 216, 288] got=[-1017, 39762, -69311, 35978] exp=[-1017, 39762, -69311, 35978] clocks=438
+106820.00ns INFO     cocotb.regression                  test_conv.test_conv2_first passed
+106820.00ns INFO     cocotb.regression                  running test_conv.test_conv2_last_bank_cross (4/5)
+144950.00ns INFO     cocotb.conv_tb_top                 CASE conv2_last base=140 fb=[936, 1008, 1080, 1152] got=[9738, -29900, -74670, 29024] exp=[9738, -29900, -74670, 29024] clocks=438
+144950.00ns INFO     cocotb.regression                  test_conv.test_conv2_last_bank_cross passed
+144950.00ns INFO     cocotb.regression                  running test_conv.test_back_to_back (5/5)
+183080.00ns INFO     cocotb.conv_tb_top                 CASE b2b_conv2 base=72 fb=[360, 432, 504, 576] got=[-5929, 5812, -40574, -18055] exp=[-5929, 5812, -40574, -18055] clocks=438
+183680.00ns INFO     cocotb.conv_tb_top                 CASE b2b_conv1 base=406 fb=[0, 9, 18, 27] got=[-27508, -5622, -29963, 7543] exp=[-27508, -5622, -29963, 7543] clocks=60
+183680.00ns INFO     cocotb.regression                  test_conv.test_back_to_back passed
+183680.00ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_conv.test_conv1_first             PASS       34340.00           0.77      44352.73  **
+                                                        ** test_conv.test_conv1_last              PASS       34350.00           0.65      52895.54  **
+                                                        ** test_conv.test_conv2_first             PASS       38130.00           0.67      56641.30  **
+                                                        ** test_conv.test_conv2_last_bank_cross   PASS       38130.00           0.64      59359.68  **
+                                                        ** test_conv.test_back_to_back            PASS       38730.00           0.46      83700.22  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                     183680.00           3.23      56937.37  **
+                                                        **********************************************************************************************
+                  60 WARNING: Writing and reading addr0=0000000000 and addr1=0000000000 simultaneously!
+               10300 WARNING: Writing and reading addr0=0000000000 and addr1=0000000000 simultaneously!
+               34410 WARNING: Writing and reading addr0=0000000000 and addr1=0000000000 simultaneously!
+               44650 WARNING: Writing and reading addr0=0000000000 and addr1=0000000000 simultaneously!
+               68760 WARNING: Writing and reading addr0=0000000000 and addr1=0000000000 simultaneously!
+               79000 WARNING: Writing and reading addr0=0000000000 and addr1=0000000000 simultaneously!
+              106890 WARNING: Writing and reading addr0=0000000000 and addr1=0000000000 simultaneously!
+              117130 WARNING: Writing and reading addr0=0000000000 and addr1=0000000000 simultaneously!
+              145020 WARNING: Writing and reading addr0=0000000000 and addr1=0000000000 simultaneously!
+              155260 WARNING: Writing and reading addr0=0000000000 and addr1=0000000000 simultaneously!
+- :0: Verilog $finish
+make[1]: Leaving directory '/home/ak_4682/mnist_weights/tb/test_conv'
