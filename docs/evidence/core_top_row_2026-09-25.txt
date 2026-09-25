@@ -1,0 +1,14 @@
+CORE_AREA [30.36, 32.64, 2169.82, 2170.56] rows 786.0 ; SRAM 455.3 x 446.46 ; source pnr/openlane/macro_placement_v2.cfg
+u_feat_buf.g_sram[0].u_sram margins l/b/r/t [0.0, 0.0, 1684.16, 1691.46] row 0.0  
+u_feat_buf.g_sram[1].u_sram margins l/b/r/t [605.36, 0.0, 1078.8, 1691.46] row 0.0  
+u_feat_buf.g_sram[2].u_sram margins l/b/r/t [1210.72, 0.0, 473.44, 1691.46] row 0.0  
+u_feat_buf.g_sram[3].u_sram margins l/b/r/t [0.0, 1689.12, 1684.16, 2.34] row 621.0  
+u_feat_buf.g_sram[4].u_sram margins l/b/r/t [605.36, 1689.12, 1078.8, 2.34] row 621.0  
+u_feat_buf.g_sram[5].u_sram margins l/b/r/t [1210.72, 1689.12, 473.44, 2.34] row 621.0  
+u_feat_buf.g_sram[6].u_sram margins l/b/r/t [0.0, 508.64, 1684.16, 1182.82] row 187.0  
+u_feat_buf.g_sram[7].u_sram margins l/b/r/t [0.0, 1017.28, 1684.16, 674.18] row 374.0  
+u_img_buf.u_sram margins l/b/r/t [1683.6, 843.2, 0.56, 848.26] row 310.0  
+macros checked 9, outside 0, off row grid 0
+
+Run core_1fbf568 (--to Odb.ManualMacroPlacement): flow exit 0; pnr/openlane/runs/core_1fbf568/16-odb-manualmacroplacement/placement.cfg matches pnr/openlane/macro_placement_v2.cfg on 9 of 9 (name, x, y, orientation); 10 step logs, 0 error or outside-core lines.
+Before: CORE_AREA top 2167.84 (2f62814) left banks 3, 4 and 5 0.38 um above the core. Decision 2026-09-25: raise the core top one 2.72 um row, macros unchanged.
