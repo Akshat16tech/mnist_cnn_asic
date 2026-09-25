@@ -1,0 +1,11 @@
+Netlist pin: wire pool_done_sig in rtl/top/mnist_cnn_top.v (2026-09-25)
+
+Synthesis-only runs, OpenLane 2.3.10, same config; netlist = 06-yosys-synthesis/mnist_cnn_top.nl.v:
+fp_base_707e3eb (RTL 707e3eb): sha cb9a875a9578, 30056 cells, 320835.2064 um2
+bisect_9dfec95 (RTL 9dfec95): sha cb9a875a9578, 30056 cells, 320835.2064 um2
+fp_core_c36bdf1 and fp_core_2f62814 (RTL c36bdf1, pool_done_sig deleted): sha 3667bf22d6dc, 30382 cells, 324656.3712 um2
+bisect_c36bdf1_poolsig (c36bdf1 + the wire restored): sha cb9a875a9578, 30056 cells, 320835.2064 um2
+pin_2f62814 (this commit): sha cb9a875a9578, 30056 320835.2064; lint warnings besides flow-stub TIMESCALEMOD: 0; testbenches 5/5 pass
+
+Cause: deleting one undriven, unused wire declaration changed ABC's mapping (+326 cells, +1.19% area). Comments, pragmas and line shifts did not (9dfec95 and the c36bdf1 test).
+Decision 2026-09-25: keep the wire so the floorplan phase stays on cb9a875a, the netlist EQY, the 10-image GLS and fp_base_707e3eb were measured on. The next RTL change re-synthesizes anyway.
