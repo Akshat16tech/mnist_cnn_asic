@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 /* verilator lint_off UNUSEDSIGNAL */
 // ============================================================
 // fc_layer.v — Fully connected layer
