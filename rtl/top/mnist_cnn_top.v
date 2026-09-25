@@ -1,5 +1,3 @@
-/* verilator lint_off PINCONNECTEMPTY */
-/* verilator lint_off UNUSEDSIGNAL */
 `timescale 1ns/1ps
 module mnist_cnn_top (
 `ifdef USE_POWER_PINS
@@ -50,11 +48,6 @@ rst_sync u_rst_sync (
 // they froze one sizing choice into the RTL and had to be carried in
 // RSZ_DONT_TOUCH_LIST, where one of the 11 was never actually listed.
 // ============================================================
-/* verilator lint_off PINMISSING */
-/* verilator lint_off UNUSEDSIGNAL */
-/* verilator lint_on PINMISSING */
-/* verilator lint_on UNUSEDSIGNAL */
-/* verilator lint_on PINMISSING */
 // ============================================================
 
 // ---- AXI slave ----
@@ -115,16 +108,6 @@ wire [3:0]  conv_num_channels_w;
 wire [12:0] conv_chan_stride_w;
 wire [12:0] conv_plane_width_w;
 wire        conv_bank_sel_w;
-// STEP 7 DECISION: conv_bank_sel is manually split into 3 buffered copies
-// (a/b/c) rather than left as one heavily-loaded net for the automatic
-// resizer to fan out. This gives the resizer three independently-sized,
-// lighter loads instead of one large one. Verified via Step 2 timing
-// analysis that this net is NOT part of the current setup-violating path
-// (that path traces to auto-inserted fanoutNNNN cells on a different net,
-// u_conv.state[8] -- see docs/canonical_run.md).
-/* verilator lint_off PINMISSING */
-/* verilator lint_off UNUSEDSIGNAL */
-/* verilator lint_on PINMISSING */
 
 fsm_controller u_fsm (
     .clk(clk),.rst(rst_synced),.start(ctrl_start),
@@ -324,14 +307,16 @@ conv_engine #(.KERNEL(3)) u_conv (
     .bias_3(bias_reg_3),
     .out_acc_0(conv_out_0_w),.out_acc_1(conv_out_1_w),
     .out_acc_2(conv_out_2_w),.out_acc_3(conv_out_3_w),
+    // conv_engine sets out_valid with done (conv_engine.v:393); the top uses done.
+    /* verilator lint_off PINCONNECTEMPTY */
     .out_valid(),.done(conv_done_w)
+    /* verilator lint_on PINCONNECTEMPTY */
 );
 
 // ---- Max Pool (registered interface) ----
 reg        pool_done_r;
 reg        pool_wr_en_reg;
 reg [12:0] pool_wr_addr_reg;
-wire       pool_done_sig;
 
 assign pool_wr_en_r   = pool_wr_en_reg;
 assign pool_wr_addr_r = pool_wr_addr_reg;
@@ -427,7 +412,10 @@ fc_layer u_fc (
     .rom_data(weight_data_w),
     .bias_in(bias_data_w),
     .out_acc(fc_out_acc_w),
+    // fc_layer raises out_valid one cycle before done (fc_layer.v:179,183); the FSM takes fc_out_acc on done, bit-exact in the 500-image regression.
+    /* verilator lint_off PINCONNECTEMPTY */
     .out_valid(),.done(fc_done_w)
+    /* verilator lint_on PINCONNECTEMPTY */
 );
 
 endmodule
