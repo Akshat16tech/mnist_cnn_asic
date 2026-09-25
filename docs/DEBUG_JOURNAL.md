@@ -1722,7 +1722,7 @@ for 500 images = 3,351,600 ns each. The testbench clocks at **10 ns**
 is 335,160 cycles per image — a **fifth** figure alongside 328,650 (`sim/top_results.json`, 2026-08-11, pre-SRAM) /
 354,951 (`docs/PROVENANCE.md`, no surviving run) / 361,280 / 444,023 (`sim_top/test_top.py:10`, RETIRED harness, 30 ns clock), and near but not equal to the first. The
 `ctrl_start`->`done` count is 65,773, identical on every image. Neither number has
-a documented measurement boundary. Unresolved.
+a documented measurement boundary. Resolved 2026-09-25 in D-028.
 
 ### D-024 — 2026-08-27 — three PDK parameters overridden with no recorded justification
 
@@ -1955,3 +1955,13 @@ Latch-up spacing requirement: UNKNOWN. Not asserted. The KLayout sign-off deck
 contains 248 rules and none of them is a tap-spacing rule:
   grep -rin "latchup\|latch_up\|tap.*spacing" $PDK_ROOT/sky130A/libs.tech/klayout/
 No spacing number is claimed anywhere in this project on the basis of 7 vs 13.
+
+### D-028 - 2026-09-25 - "cycle=65773" is a poll count; one image is 335,160 clocks
+
+The 500-image regression prints `cycle=65773` for every image. It counts iterations of the status-poll loop in `tb/test_top/test_real_mnist.py` (lines 74 to 82), not clocks. Each iteration waits one edge and then calls `axi_read`, which takes 4 more edges because `s_arready` is registered and toggles (`rtl/axi/axi_lite_slave.v:90`). One poll is 5 clocks; one `axi_write` is 4.
+
+Per image: reset 10, pixel load 6,272 (784 pixels, 2 writes each), start write 4, polls 328,870 (65,774 x 5), result read 4. The total, 335,160 clocks, equals the 3,351,600 ns image spacing at the 10 ns testbench clock with nothing left over. ctrl_start to done is 328,870 clocks, to within one 5-clock poll.
+
+Weight reads per image, from a scratch sim that logged every weight_rom address: each conv1 weight is read 676 times, each conv2 weight 121 times, fc1 and fc2 weights once; 201,184 reads, 61% of the compute clocks. conv_engine reloads its 36 weights at every output position: 5,224 preloads x 38 clocks = 198,512 clocks, 60%. The older figures in the discrepancy note (328,650, 354,951, 361,280, 444,023) come from earlier RTL or retired harnesses and are not reconciled here.
+
+Evidence: docs/evidence/cycle_budget_weight_reads_2026-09-25.txt

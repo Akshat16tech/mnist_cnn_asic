@@ -1,0 +1,24 @@
+Per-image clock budget and weight reads (2026-09-25)
+
+Clock budget sources: docs/evidence/regression_500_2026-09-23.log (image spacing 3351600 ns, cycle=65773 on every image); tb/test_top/test_real_mnist.py (poll loop lines 74-82, axi_write line 19, axi_read line 34); rtl/axi/axi_lite_slave.v:90 (s_arready <= s_arvalid && !s_arready); testbench clock 10 ns.
+One poll = 1 loop edge + axi_read (1 + 2 waiting for arready + 1) = 5 clocks. One axi_write = 1 + 2 + 1 = 4 clocks.
+Per image, clocks: reset 10 + pixel load 6272 (784 x 2 writes x 4) + start 4 + polls 328870 ((65773+1) x 5) + result read 4 = 335160 = 3351600 ns / 10 ns.
+
+Weight reads: /tmp/wlog, a scratch copy whose RTL differs from this commit only by $display loggers in:
+Files /tmp/wlog/rtl/conv/conv_engine.v and rtl/conv/conv_engine.v differ
+Files /tmp/wlog/rtl/fc/fc_layer.v and rtl/fc/fc_layer.v differ
+Tests in that sim: test_real_mnist_images (1 image), test_distinct_patterns (3 images), test_check_buffer_contents, test_trace_conv1_timing (one extra conv1 preload, addresses 0-35). 4 fc reads at 14072-14137 were lost to stdout interleaving.
+Raw log: /home/ak_4682/mnist_cnn_archive/wlog_2026-09-25/wlog_sim.log.gz, sha256 prefix 1366e1c0e7a644be
+
+Counts (awk over lines matching ^WADDR [CF] [0-9]+$):
+hist C x2704 36
+hist C x2705 36
+hist C x484 1152
+hist F x3 4
+hist F x4 13116
+reads C 752292
+reads F 52476
+unique C 1224
+unique F 13120
+
+Per image: conv1 676 reads per weight, conv2 121, fc1 and fc2 1; 188064 + 13120 = 201184 weight reads, 61% of 328870 compute clocks. PRELOAD: 188064 / 36 = 5224 per image x 38 clocks = 198512, 60%.
