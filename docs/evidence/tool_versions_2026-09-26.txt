@@ -1,0 +1,25 @@
+Tool versions that produced the committed results (runs drt_a068e00, so_6cb33c4), recorded 2026-09-26 20:38:15.
+Flow is not dockerized: scripts/run_flow.sh calls the pip openlane, which calls the tools below from PATH.
+python: Python 3.10.12
+cocotb: 2.0.1
+openlane (pip): 2.3.10 at ~/.local/bin/openlane
+pdk: sky130A ~/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af
+verilator (/usr/local/bin/verilator): Verilator 5.048 2026-04-26 rev v5.048-56-gc233a3905
+iverilog (/usr/bin/iverilog): Icarus Verilog version 11.0 (stable) ()
+yosys (/usr/local/bin/yosys): Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+openroad (/usr/bin/openroad): 
+magic (~/.local/bin/magic): 8.3.621
+klayout (/usr/bin/klayout): KLayout 0.29.8
+netgen (/usr/local/bin/netgen): Netgen 1.5.322 compiled on Tue Jun 30 04:50:23 PM IST 2026
+local OpenLane container images (repository:tag digest):
+ghcr.io/the-openroad-project/openlane:ff5509f65b17bfa4068d5336495ab1718987ff69 sha256:832662c878405772fdb759a11daf21c32fd50072be6b6f4305ca377b4650779a
+ghcr.io/the-openroad-project/openlane:ff5509f65b17bfa4068d5336495ab1718987ff69 sha256:d7e2bdd21e757e3f0b15d6ea08c36d9a96653c31b4fb2fafd4de88c9b6a3f3fa
+ghcr.io/the-openroad-project/openlane:ff5509f65b17bfa4068d5336495ab1718987ff69-amd64 sha256:832662c878405772fdb759a11daf21c32fd50072be6b6f4305ca377b4650779a
+ghcr.io/the-openroad-project/openlane:ff5509f65b17bfa4068d5336495ab1718987ff69-amd64 sha256:d7e2bdd21e757e3f0b15d6ea08c36d9a96653c31b4fb2fafd4de88c9b6a3f3fa
+ghcr.io/the-openroad-project/openlane:latest sha256:832662c878405772fdb759a11daf21c32fd50072be6b6f4305ca377b4650779a
+ghcr.io/the-openroad-project/openlane:latest sha256:d7e2bdd21e757e3f0b15d6ea08c36d9a96653c31b4fb2fafd4de88c9b6a3f3fa
+efabless/openlane:2023.07.19-1 sha256:735dcc4c1fe41a44d81b1477f79e480914ada7c201e42716f181e9fa26c5292b
+efabless/openlane:2023.07.19 sha256:01d84cbbab0b0aac0a3afc2c72ba42463005a0a18943a3a73efb8353ec5f0f8e
+efabless/openlane:2023.04.18 sha256:88726d62a8487ccf16338fb0cbd80abb1461e7e4d80649c5f4695c9137a222cf
+efabless/openlane:2023.02.14 sha256:7fa9e31604bdc0859ab05bfeea2f868617330414a0e5359ac4792805f75502b9
+efabless/openlane:2022.11.19 sha256:658754c4b314437f770c0920ec354267317a86bebbf628b7a4b6b8cac95d3cac
