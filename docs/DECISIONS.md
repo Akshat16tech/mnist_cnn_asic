@@ -747,3 +747,11 @@ ERROR_ON_LINTER_WARNINGS is off. In run drt_a068e00 the linter reports 442 TIMES
 and 0 others, all on files outside rtl/: the blackbox stubs OpenLane generates for the SRAM macro.
 OpenLane's own waiver file does not cover that code, so turning the switch on would stop every run
 on files this design does not own.
+
+---
+
+## LIM-11  Magic's reader messages on the vendor SRAM GDS are checked by an allowlist, not treated as fatal
+
+MAGIC_CAPTURE_ERRORS is off. Every Magic step that reads the full chip GDS (LEF writing, DRC, SPICE extraction) prints messages about the vendor SRAM layout that OpenLane would otherwise treat as fatal. Read in full (get_bbox.log of so_013c252, 310 lines), the SRAM GDS gives exactly two kinds. In 292 lines, contact cells contact_7, contact_14 and contact_19 are placed twice at the same position inside 9 SRAM cells, as identical copies that change no geometry. In 18 lines, shapes in 4 bitcells sit on 5 layers that Magic's tech file does not map; the PDK's KLayout layer file (sky130A.lyp) names them cfom.maskAdd 22/21, cfom.maskDrop 22/22, cp1m.maskAdd 33/43, cp1m.maskDrop 33/42 and boundary 235/0. These are mask-adjustment and boundary layers, not the drawing layers Magic's DRC and extraction use; stream-out copies them byte for byte from the vendor GDS, and KLayout reads them.
+
+scripts/magic_log_check.py holds those exact pairs and fails a run on any other Magic error line. Magic stops printing after 100 errors in some steps, so messages past that point are not seen there; the DRC counts, LVS and XOR stay the gates. Evidence: docs/evidence/magic_streamout_fix_2026-09-26/.
