@@ -695,6 +695,10 @@ Budget reserved for that case: three runs, repeating the control, the winning
 arrangement and one density setting. Expected to carry over unchanged: the
 GRT_LAYER_ADJUSTMENTS setting, the antenna strategy, the tap distance and the PDN fix.
 
+Closed 2026-09-26: the winning floorplan and the routed run drt_a068e00 use the
+eleven-macro design with the weights in two SRAM banks (weight_buffer.v, no weight_rom.v in
+VERILOG_FILES), so these floorplan results no longer rest on the ROM-in-logic netlist.
+
 ---
 
 ## LIM-07  The netlist is pinned by an unused wire
@@ -711,3 +715,35 @@ What it shows: one edit with no logical effect moved area by 1.19%, so an area d
 of that size between two RTL versions is not evidence that the RTL got better. The
 pin ends at the next RTL change, which re-synthesizes and re-runs EQY and GLS.
 Evidence: docs/evidence/netlist_pin_pool_done_sig_2026-09-25.txt.
+
+Closed 2026-09-26: the RTL now synthesizes to netlist 027c3a48d312 (22,929 cells, run
+p3_die2200_rsz_8e8feb4), so the pin has ended. EQY and gate-level simulation must be rerun on
+the new netlist in post-route verification.
+
+---
+
+## LIM-08  Antenna violations are fixed by repair, not by heuristic diodes
+
+RUN_HEURISTIC_DIODE_INSERTION is off and antenna repair is on. The earlier flow's heuristic
+insertion placed 55,095 diodes and still left 1,761 violating nets (execution plan, floorplan
+phase). After detailed routing of drt_a068e00, the antenna checker reports 26 violating nets and
+27 pins (docs/evidence/detailed_route_drt_a068e00/summary.txt). Signoff needs 0; the signoff
+run's antenna count is the number that counts.
+
+---
+
+## LIM-09  RTL-to-netlist equivalence is not checked inside the flow
+
+RUN_EQY is off. The flow's EQY step would repeat the check LIM-05 already describes as partial on
+this netlist style: register bits written as separate wires, and a memory limit near 5.9 GB. EQY
+runs as its own step in post-route verification, on the synthesis and final netlists, and the
+result is reported there.
+
+---
+
+## LIM-10  Linter warnings do not stop the flow
+
+ERROR_ON_LINTER_WARNINGS is off. In run drt_a068e00 the linter reports 442 TIMESCALEMOD warnings
+and 0 others, all on files outside rtl/: the blackbox stubs OpenLane generates for the SRAM macro.
+OpenLane's own waiver file does not cover that code, so turning the switch on would stop every run
+on files this design does not own.
