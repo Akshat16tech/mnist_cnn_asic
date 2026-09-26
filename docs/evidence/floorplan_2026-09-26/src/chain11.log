@@ -1,0 +1,23 @@
+=== chain 11 start 2026-09-26 15:13:28: die 2,200 ring FN RSZ_CORNERS max_tt_025C_1v80+nom_tt_025C_1v80 (8e8feb4), to OpenROAD.STAMidPNR-3
+p3_die2200_rsz_8e8feb4 flow exit 0 at 2026-09-26 15:26:37
+netlist 027c3a48d312 (expect 027c3a48d312), cells 22929
+PDN-0110 warnings: 0
+GRT Total          1711107        188251           11.00%             0 /  0 /  0
+GRT [INFO GRT-0018] Total wirelength: 1799589 um
+checkantennas:       Required ratio: 3134.60 (Side area) (VIOLATED)
+checkantennas:       Required ratio:  400.00 (Side area) (VIOLATED)
+checkantennas: [INFO ANT-0002] Found 175 net violations.
+checkantennas: [INFO ANT-0001] Found 209 pin violations.
+metric antenna__violating__nets = 7
+metric antenna__violating__pins = 7
+metric antenna_diodes_count = 475
+metric design__instance__count__stdcell = 53811
+metric design__instance__utilization = 0.551237
+metric timing__hold__tns = 0
+metric timing__hold__ws = 0.133685
+metric timing__setup__tns = 0
+metric timing__setup__ws = 11.6466
+checks: max slew violation count 228;max fanout violation count 20;max cap violation count 0
+probe exit 0: Total          1711107        188239           11.00%             0 /  0 /  0
+long nets: nets spanning > 1100 um: 40 = 12,721 (6.75% of demand)
+=== chain 11 done 2026-09-26 15:26:49
