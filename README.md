@@ -1,0 +1,67 @@
+# MNIST CNN inference ASIC, sky130, RTL to GDS with open-source tools
+
+An INT8 convolutional network that classifies MNIST digits, taken from RTL through placement, routing and signoff with OpenLane 2.3.10 on sky130A (open_pdks 0fe599b2). Every number below comes from a tracked file; the path is given next to it.
+
+## Quality of results
+
+The full table, one row per run, is `docs/qor.csv`, generated from `forensics/ledger.csv` by `scripts/qor_table.py`. The rows that matter:
+
+| Run | What changed | Result | Source |
+|---|---|---|---|
+| fp_base_707e3eb | 9 SRAM macros, weights as a ROM in logic, density 62 | Global route failed: 35,759 overflow after 5 iterations | docs/evidence/grt_probe_fp_base_2026-09-25/ |
+| p3_die2200_rsz_8e8feb4 | 11 SRAM macros (weights in SRAM), die 2,200 ring, density 40 | Global route overflow 0, total utilization 55.1% | docs/evidence/floorplan_2026-09-26/decision_die2200.md |
+| drt_a068e00 | Winning floorplan, synthesis through detailed routing in one run | 0 routing violations at iteration 5, 21.8 min | docs/evidence/detailed_route_drt_a068e00/summary.txt |
+| so_6cb33c4 | Same design, full flow to final/ with every checker armed | Pending: signoff results | |
+
+Clock: 30 ns, TT corner only (see Limitations).
+
+## Function
+
+- Python INT8 model on 10,000 test images: 9,903 correct, 99.03% (docs/evidence/accuracy_int8_10k_2026-09-24/summary.txt).
+- RTL on the first 500 images at commit d4b43f6: 497/500, all 7 testbench tests passing (docs/evidence/weights_sram_exit_2026-09-26/src/regression_500_d4b43f6.log).
+- Gate-level simulation of the routed netlist: pending.
+
+## Block diagram (data path, simplified)
+AXI4-Lite host --> axi_lite_slave --> image_buffer (1 SRAM) --> conv_engine <--> feature_buffer (8 SRAMs)
+| ^ |
++-- weight words --> weight_buffer (2 SRAMs, 2 KB window) ---+--> fc_layer <----+--> pooling
+|
+argmax --> result register
+
+Weights (14,344 bytes) no longer sit in logic. The host streams them over AXI into a 2 KB window of two SRAM banks: conv weights are read by address, 676 times each for conv1 and 121 times each for conv2, and fc weights stream once each in address order (docs/evidence/weight_reads_2026-09-25/summary.txt).
+
+## What was decided and why
+
+- Weights moved from a ROM in logic into SRAM (DEC-02). The ROM logic was the reason routing failed: density changed global-route overflow by 9.4% at best, while removing the ROM cut routing demand by 79.1% on the same die and overflow went to 0 (docs/DEBUG_JOURNAL.md, D-030).
+- Die 2,200 x 2,200 um, ring layout, density 40, chosen over two 2,100 um layouts that broke the power grid (docs/evidence/floorplan_2026-09-26/decision_die2200.md).
+- Every decision, with its evidence and the options rejected, is in docs/DECISIONS.md.
+
+## Limitations
+
+Stated in full in docs/DECISIONS.md:
+
+- LIM-01: the SRAM ships one TT Liberty file, so hold is not signed off at the fast corner and every corner times the macro with TT data.
+- LIM-02: the router does not check some enclosure rules.
+- LIM-03: reset tree skew is bounded by inspection, not by constraint.
+- LIM-04: global routing was configured optimistically.
+- LIM-05: RTL-to-netlist equivalence is partial.
+- LIM-08: antenna violations are fixed by repair, not by heuristic diodes.
+- LIM-09: equivalence is not checked inside the flow.
+- LIM-10: linter warnings do not stop the flow (all 442 are on OpenLane's SRAM stubs).
+- No signal-integrity-aware STA; limited electromigration checking.
+
+## Reproduce
+
+Tools: OpenLane 2.3.10, open_pdks 0fe599b2, formal tools from `scripts/install_formal_tools.sh`. Every flow run goes through `scripts/run_flow.sh RUN_TAG`, which refuses an existing run directory.
+
+## Open-source flow and the industry equivalent
+
+| Stage | This flow | Industry tool |
+|---|---|---|
+| Synthesis | Yosys | Genus, Design Compiler |
+| Floorplan, placement, CTS, routing | OpenROAD | Innovus, ICC2 |
+| Static timing | OpenSTA | Tempus, PrimeTime |
+| Physical verification | Magic, KLayout, Netgen | Calibre |
+| Power grid and IR drop | PDNSim | Voltus, RedHawk |
+| Equivalence | EQY | Conformal, Formality |
+| Simulation | Verilator with cocotb | Xcelium, VCS |
