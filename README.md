@@ -10,7 +10,7 @@ The full table, one row per run, is `docs/qor.csv`, generated from `forensics/le
 |---|---|---|---|
 | fp_base_707e3eb | 9 SRAM macros, weights as a ROM in logic, density 62 | Global route failed: 35,759 overflow after 5 iterations | docs/evidence/grt_probe_fp_base_2026-09-25/ |
 | p3_die2200_rsz_8e8feb4 | 11 SRAM macros (weights in SRAM), die 2,200 ring, density 40 | Global route overflow 0, total utilization 55.1% | docs/evidence/floorplan_2026-09-26/decision_die2200.md |
-| drt_a068e00 | Winning floorplan, synthesis through detailed routing in one run | 0 routing violations at iteration 5, 21.8 min | docs/evidence/detailed_route_drt_a068e00/summary.txt |
+| drt_a068e00 | Winning floorplan, synthesis through detailed routing in one run | 0 routing violations at iteration 5, 21.8 min <!-- derived: 21.8 = runtime.txt 00:21:49.780 --> | docs/evidence/detailed_route_drt_a068e00/summary.txt |
 | so_6cb33c4 | Same design, full flow to final/ with every checker armed | Pending: signoff results | |
 
 Clock: 30 ns, TT corner only (see Limitations).
@@ -28,7 +28,7 @@ AXI4-Lite host --> axi_lite_slave --> image_buffer (1 SRAM) --> conv_engine <-->
 |
 argmax --> result register
 
-Weights (14,344 bytes) no longer sit in logic. The host streams them over AXI into a 2 KB window of two SRAM banks: conv weights are read by address, 676 times each for conv1 and 121 times each for conv2, and fc weights stream once each in address order (docs/evidence/weight_reads_2026-09-25/summary.txt).
+Weights (14,344 bytes: 1,224 conv plus 13,120 fc) <!-- derived: 14,344 = 1,224 + 13,120 --> no longer sit in logic. The host streams them over AXI into a 2 KB window of two SRAM banks: conv weights are read by address, 676 times each for conv1 and 121 times each for conv2, and fc weights stream once each in address order (docs/evidence/weight_reads_2026-09-25/summary.txt).
 
 ## What was decided and why
 

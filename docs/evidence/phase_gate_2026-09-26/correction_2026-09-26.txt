@@ -1,0 +1,5 @@
+Correction to gate_p3_output.txt (2026-09-26). That file is kept as it was written.
+
+Its line "PASS winner config unchanged since 7178e6d" passed while pnr/openlane/config.json did not hold the winning floorplan's settings. The winning runs (chain 10 p3_die2200_7178e6d, chain 11 p3_die2200_rsz_8e8feb4) used 4 command-line overrides: CORE_AREA, the 11 MACROS instances, PL_TARGET_DENSITY_PCT 40, and RSZ_CORNERS max_tt plus nom_tt. A routing launch from the committed config at 163eea9 differed from the winner on those 4 settings and was stopped before synthesis finished.
+
+Fix: commit a068e00 wrote the 4 settings into config.json. Run cfgchk_163eea9 resolved that config equal to the winner's resolved.json on all 331 settings, and drt_a068e00 routed from it (docs/evidence/detailed_route_drt_a068e00/summary.txt).

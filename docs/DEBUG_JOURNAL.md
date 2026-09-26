@@ -1722,7 +1722,7 @@ for 500 images = 3,351,600 ns each. The testbench clocks at **10 ns**
 is 335,160 cycles per image — a **fifth** figure alongside 328,650 (`sim/top_results.json`, 2026-08-11, pre-SRAM) /
 354,951 (`docs/PROVENANCE.md`, no surviving run) / 361,280 / 444,023 (`sim_top/test_top.py:10`, RETIRED harness, 30 ns clock), and near but not equal to the first. The
 `ctrl_start`->`done` count is 65,773, identical on every image. Neither number has
-a documented measurement boundary. Resolved 2026-09-25 in D-028.
+a documented measurement boundary. Resolved 2026-09-25 in D-031.
 
 ### D-024 — 2026-08-27 — three PDK parameters overridden with no recorded justification
 
@@ -1956,7 +1956,7 @@ contains 248 rules and none of them is a tap-spacing rule:
   grep -rin "latchup\|latch_up\|tap.*spacing" $PDK_ROOT/sky130A/libs.tech/klayout/
 No spacing number is claimed anywhere in this project on the basis of 7 vs 13.
 
-### D-028 - 2026-09-25 - "cycle=65773" is a poll count; one image is 335,160 clocks
+## D-031: 2026-09-25, "cycle=65773" is a poll count; one image is 335,160 clocks (renumbered 2026-09-26 from a second D-028)
 
 The 500-image regression prints `cycle=65773` for every image. It counts iterations of the status-poll loop in `tb/test_top/test_real_mnist.py` (lines 74 to 82), not clocks. Each iteration waits one edge and then calls `axi_read`, which takes 4 more edges because `s_arready` is registered and toggles (`rtl/axi/axi_lite_slave.v:90`). One poll is 5 clocks; one `axi_write` is 4.
 
@@ -1981,4 +1981,4 @@ Root cause. The ROM logic, not the placement. Density moved overflow by 9.4% at 
 
 Fix and measured result. Weights in SRAM (DEC-02) and the 2,200 ring floorplan (docs/evidence/floorplan_2026-09-26/decision_die2200.md). Detailed routing of drt_a068e00: 14,684 violations at iteration 0, 0 at iteration 5, 21.8 min, 0 errors (docs/evidence/detailed_route_drt_a068e00/summary.txt).
 
-Still open. Nets over 1,100 um are 6.74% of demand, under the 15% exit. The routed antenna count is 26 nets, and max slew on the SRAM address pins is a signoff item (docs/evidence/floorplan_2026-09-26/sram_slew_open_issue.md).
+Still open. Nets over 1,100 um are 6.75% of demand on the winner's placement, under the 15% exit (docs/evidence/phase_gate_2026-09-26/gate_p3_output.txt). The routed antenna count is 26 nets, and max slew on the SRAM address pins is a signoff item (docs/evidence/floorplan_2026-09-26/sram_slew_open_issue.md).
