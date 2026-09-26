@@ -1,0 +1,22 @@
+=== chain 8 start 2026-09-26 10:19:18: die 2,200 ring FN on the merged RTL, to OpenROAD.STAMidPNR-3
+p3_die2200_877d835 flow exit 0 at 2026-09-26 10:35:11
+netlist 027c3a48d312 (expect 027c3a48d312), cells 22929
+PDN-0110 warnings: 1
+GRT Total          1711911        188574           11.02%             0 /  0 /  0
+GRT [INFO GRT-0018] Total wirelength: 1801362 um
+checkantennas:       Required ratio: 2771.60 (Side area) (VIOLATED)
+checkantennas:       Required ratio: 2771.60 (Side area) (VIOLATED)
+checkantennas: [INFO ANT-0002] Found 189 net violations.
+checkantennas: [INFO ANT-0001] Found 214 pin violations.
+metric antenna__violating__nets = 9
+metric antenna__violating__pins = 12
+metric antenna_diodes_count = 517
+metric design__instance__count__stdcell = 53836
+metric design__instance__utilization = 0.551204
+metric timing__hold__tns = 0
+metric timing__hold__ws = 0.112493
+metric timing__setup__tns = 0
+metric timing__setup__ws = 11.4613
+probe exit 0: Total          1711911        188569           11.02%             0 /  0 /  0
+long nets: nets spanning > 1100 um: 40 = 12,719 (6.74% of demand)
+=== chain 8 done 2026-09-26 10:35:18

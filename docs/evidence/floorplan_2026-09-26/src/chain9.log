@@ -1,0 +1,38 @@
+=== chain 9 start 2026-09-26 10:21:25 (7fb0814): waiting for chain 8
+=== p3_die2100_ring_fn_7fb0814 start 2026-09-26 10:35:18
+p3_die2100_ring_fn_7fb0814 flow exit 0 at 2026-09-26 10:46:16
+p3_die2100_ring_fn_7fb0814 netlist 027c3a48d312
+p3_die2100_ring_fn_7fb0814 PDN-0110 warnings: 22
+p3_die2100_ring_fn_7fb0814 GRT Total          1437464        190649           13.26%             0 /  0 /  0
+p3_die2100_ring_fn_7fb0814 GRT [INFO GRT-0018] Total wirelength: 1815541 um
+p3_die2100_ring_fn_7fb0814 checkantennas:       Required ratio:  400.00 (Side area) (VIOLATED)
+p3_die2100_ring_fn_7fb0814 checkantennas: [INFO ANT-0002] Found 211 net violations.
+p3_die2100_ring_fn_7fb0814 checkantennas: [INFO ANT-0001] Found 243 pin violations.
+p3_die2100_ring_fn_7fb0814 metric antenna__violating__nets = 22
+p3_die2100_ring_fn_7fb0814 metric antenna__violating__pins = 27
+p3_die2100_ring_fn_7fb0814 metric design__instance__utilization = 0.604439
+p3_die2100_ring_fn_7fb0814 metric timing__hold__tns = 0
+p3_die2100_ring_fn_7fb0814 metric timing__hold__ws = 0.117176
+p3_die2100_ring_fn_7fb0814 metric timing__setup__tns = 0
+p3_die2100_ring_fn_7fb0814 metric timing__setup__ws = 11.404
+p3_die2100_ring_fn_7fb0814 probe: Total          1437464        190666           13.26%             0 /  0 /  0
+p3_die2100_ring_fn_7fb0814 long nets: nets spanning > 1100 um: 40 = 12,143 (6.36% of demand)
+=== p3_die2100_grid_n_7fb0814 start 2026-09-26 10:46:22
+p3_die2100_grid_n_7fb0814 flow exit 0 at 2026-09-26 10:57:16
+p3_die2100_grid_n_7fb0814 netlist 027c3a48d312
+p3_die2100_grid_n_7fb0814 PDN-0110 warnings: 20
+p3_die2100_grid_n_7fb0814 GRT Total          1449930        190502           13.14%             0 /  0 /  0
+p3_die2100_grid_n_7fb0814 GRT [INFO GRT-0018] Total wirelength: 1814099 um
+p3_die2100_grid_n_7fb0814 checkantennas:       Required ratio: 3134.60 (Side area) (VIOLATED)
+p3_die2100_grid_n_7fb0814 checkantennas: [INFO ANT-0002] Found 219 net violations.
+p3_die2100_grid_n_7fb0814 checkantennas: [INFO ANT-0001] Found 265 pin violations.
+p3_die2100_grid_n_7fb0814 metric antenna__violating__nets = 28
+p3_die2100_grid_n_7fb0814 metric antenna__violating__pins = 38
+p3_die2100_grid_n_7fb0814 metric design__instance__utilization = 0.60402
+p3_die2100_grid_n_7fb0814 metric timing__hold__tns = 0
+p3_die2100_grid_n_7fb0814 metric timing__hold__ws = 0.0780904
+p3_die2100_grid_n_7fb0814 metric timing__setup__tns = 0
+p3_die2100_grid_n_7fb0814 metric timing__setup__ws = 12.1045
+p3_die2100_grid_n_7fb0814 probe: Total          1449930        190465           13.14%             0 /  0 /  0
+p3_die2100_grid_n_7fb0814 long nets: nets spanning > 1100 um: 35 = 10,237 (5.37% of demand)
+=== chain 9 done 2026-09-26 10:57:23
