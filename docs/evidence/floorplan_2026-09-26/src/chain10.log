@@ -1,0 +1,22 @@
+=== chain 10 start 2026-09-26 12:41:21: die 2,200 ring FN bank 7 at y 1136.96 (7178e6d), to OpenROAD.STAMidPNR-3
+p3_die2200_7178e6d flow exit 0 at 2026-09-26 12:54:32
+netlist 027c3a48d312 (expect 027c3a48d312), cells 22929
+PDN-0110 warnings: 0
+GRT Total          1711107        188251           11.00%             0 /  0 /  0
+GRT [INFO GRT-0018] Total wirelength: 1799589 um
+checkantennas:       Required ratio: 3134.60 (Side area) (VIOLATED)
+checkantennas:       Required ratio:  400.00 (Side area) (VIOLATED)
+checkantennas: [INFO ANT-0002] Found 175 net violations.
+checkantennas: [INFO ANT-0001] Found 209 pin violations.
+metric antenna__violating__nets = 7
+metric antenna__violating__pins = 7
+metric antenna_diodes_count = 475
+metric design__instance__count__stdcell = 53811
+metric design__instance__utilization = 0.551237
+metric timing__hold__tns = 0
+metric timing__hold__ws = 0.133685
+metric timing__setup__tns = 0
+metric timing__setup__ws = 11.6466
+probe exit 0: Total          1711107        188239           11.00%             0 /  0 /  0
+long nets: nets spanning > 1100 um: 40 = 12,721 (6.75% of demand)
+=== chain 10 done 2026-09-26 12:54:39
