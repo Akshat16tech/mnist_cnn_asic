@@ -1,0 +1,17 @@
+PASS P0 git status clean
+PASS P0.9 no /home/ak_4682 in rtl pnr syn scripts
+PASS P0 RESULTS.md describes current design
+PASS P0.7 no 99.02 stated as fact
+PASS P2 weight_rom only in history/evidence  | docs/evidence/rom_standalone_2026-09-24/weight_rom.log.gz docs/history/model/gen_weight_rom.py docs/history/rtl/weight_rom.v
+PASS P2 no weight_rom.v under rtl/
+PASS P2 11 SRAM macros in final netlist  | 11
+PASS P1 final netlist sha in netlist_sha256.csv
+PASS P1/P2 497/500 with misses 340 449 460 (exit summary)
+PASS P2.7 DEC-02 has result, no "pending"
+PASS R3 ledger has weight_reads_2026-09-25/summary.txt
+PASS R3 ledger has weights_sram_2026-09-26/src/waits_c1d66dd.log
+PASS R3 ledger has weights_sram_2026-09-26/src/test_fc_run.log
+PASS R3 ledger has weights_sram_exit_2026-09-26/src/regression_500_d4b43f6.log
+PASS R3 ledger has weights_sram_2026-09-26/summary.txt
+PASS R3 P2.7 DECISIONS.md closure commit ef17b8c exists
+HEAD a66076b | 16 of 16 PASS
