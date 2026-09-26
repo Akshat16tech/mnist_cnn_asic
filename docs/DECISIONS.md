@@ -251,7 +251,7 @@ Referenced from: `syn/constraints.sdc`
 
 ## DEC-02  Weight storage
 
-*Status: closed 2026-09-26; the 500-image regression is pending.*
+*Status: closed 2026-09-26.*
 
 **The arithmetic.** `sky130_sram_1kbyte_1rw1r_8x1024_8` is `SIZE 455.3 BY
 446.46`, so `0.20325 mm^2` per kilobyte.
@@ -335,8 +335,23 @@ above.
 Both engines have unit tests on the new interfaces against the real buffers: tb/test_fc 4/4
 (ec4b952) and tb/test_conv 5/5 (c1d66dd). See DEC-10.
 
-Still open. The exit is 497/500 on the branch with the same misses (340, 449 and 460); the
-regression is running, and this entry records its result when it finishes. Standard cells fill
+**Result 2026-09-26.** On the final RTL (d4b43f6) the 500-image regression scores 497/500 with the
+same misses (340, 449 and 460) and agrees with the Python INT8 model on all 500 images
+(docs/evidence/weights_sram_exit_2026-09-26/summary.txt). The first 500-image run, on add1528, gave the
+same result but logged 1,501 SRAM warnings for a same-cycle write and read of one word:
+weight_buffer read both banks every cycle, and the loader's writes at offset 0 met the idle read
+address. Master's 500-image run logged none. Each bank now deselects its read port in the one cycle
+it writes the word being read. The buffer test shows 2 warnings before that change and 0 after, and
+the two 500-image runs match image for image in digit and cycle count, so the fix costs no clocks. A
+loader stall on the same condition was rejected because it deadlocks at reset, when the idle read
+address and the first byte are both 0.
+
+Resynthesis reproduces every netlist bit for bit, but removing comments and simulation-only code
+(b70025a) moved the netlist from 22,164 to 22,661 cells, so cell counts cannot attribute an RTL change
+smaller than that. The final netlist (027c3a48, 22,929 cells, 11 SRAM) replaces a44935c1; the floorplan
+numbers above were measured on a44935c1.
+
+Still open. Standard cells fill
 7.3% of the core outside the macros at die 2,600. The die was sized for a design that no longer
 exists, so the 11-macro floorplan gets its own sweep, and LIM-06 stays open until it has one. At
 global routing 218 nets violate antenna rules, with no repair step run yet.
