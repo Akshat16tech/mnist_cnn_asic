@@ -34,7 +34,7 @@
         2200,
         2200
     ],
-    "CORE_AREA": [30.36, 32.64, 2169.82, 2170.56],
+    "CORE_AREA": [30.36, 32.64, 2169.36, 2167.84],
     "FP_TAPCELL_DIST": 13,
     "FP_IO_HLENGTH": 2,
     "FP_IO_VLENGTH": 2,
@@ -43,7 +43,7 @@
     "FP_PDN_VWIDTH": 3.0,
     "FP_PDN_HWIDTH": 3.0,
     "FP_PDN_ENABLE_RAILS": true,
-    "PL_TARGET_DENSITY_PCT": 62,
+    "PL_TARGET_DENSITY_PCT": 40,
     "PL_TIME_DRIVEN": true,
     "PL_ROUTABILITY_DRIVEN": true,
     "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
@@ -54,7 +54,8 @@
     ],
     "_COMMENT_RSZ_CORNERS": "Hold is repaired at max_tt only. Hold is worst at FF, where data arrives earliest -- that corner cannot be evaluated because sky130_sram_macros ships exactly one Liberty file, TT_1p8V_25C. This is a PDK constraint, not a choice. The 102 hold buffers inserted at 36-openroad-resizertimingpostcts are sized against tt behaviour alone. PL_RESIZER_HOLD_SLACK_MARGIN 0.1 is the only margin against post-extraction RC.",
     "RSZ_CORNERS": [
-        "max_tt_025C_1v80"
+        "max_tt_025C_1v80",
+        "nom_tt_025C_1v80"
     ],
     "TIMING_VIOLATION_CORNERS": [
         "*tt*"
@@ -142,66 +143,80 @@
             "instances": {
                 "u_feat_buf.g_sram[0].u_sram": {
                     "location": [
-                        30.36,
-                        32.64
+                        80.5,
+                        84.32
                     ],
                     "orientation": "N"
                 },
                 "u_feat_buf.g_sram[1].u_sram": {
                     "location": [
-                        635.72,
-                        32.64
+                        608.12,
+                        84.32
                     ],
                     "orientation": "N"
                 },
                 "u_feat_buf.g_sram[2].u_sram": {
                     "location": [
-                        1241.08,
-                        32.64
+                        1135.74,
+                        84.32
                     ],
                     "orientation": "N"
                 },
                 "u_feat_buf.g_sram[3].u_sram": {
                     "location": [
-                        30.36,
-                        1721.76
+                        80.5,
+                        1670.08
                     ],
                     "orientation": "N"
                 },
                 "u_feat_buf.g_sram[4].u_sram": {
                     "location": [
-                        635.72,
-                        1721.76
+                        608.12,
+                        1670.08
                     ],
                     "orientation": "N"
                 },
                 "u_feat_buf.g_sram[5].u_sram": {
                     "location": [
-                        1241.08,
-                        1721.76
+                        1135.74,
+                        1670.08
                     ],
                     "orientation": "N"
                 },
                 "u_feat_buf.g_sram[6].u_sram": {
                     "location": [
-                        30.36,
-                        541.28
+                        80.5,
+                        612
                     ],
                     "orientation": "N"
                 },
                 "u_feat_buf.g_sram[7].u_sram": {
                     "location": [
-                        30.36,
-                        1049.92
+                        80.5,
+                        1136.96
                     ],
                     "orientation": "N"
                 },
                 "u_img_buf.u_sram": {
                     "location": [
-                        1713.96,
+                        1663.82,
                         875.84
                     ],
                     "orientation": "N"
+                },
+                "u_weight_buf.g_sram[0].u_sram": {
+                    "location": [
+                        1663.82,
+                        307.36
+                    ],
+                    "orientation": "FN"
+                },
+                "u_weight_buf.g_sram[1].u_sram": {
+                    "location": [
+                        1663.82,
+                        1444.32
+                    ],
+                    "orientation": "FN"
                 }
             }
         }
