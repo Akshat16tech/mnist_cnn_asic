@@ -1,0 +1,25 @@
+=== chain 4 (0a94311) waiting for the chain 3 pick 2026-09-25 23:33:25
+chain 3 pick die2600 (2800: 786262, 2600: 7955)
+chain 3 (pgid 6973) stopped at 2026-09-26 00:03:22; processes left: 0
+=== w11_die2600_fn_0a94311 start 2026-09-26 00:03:22
+w11_die2600_fn_0a94311 flow exit 0 at 2026-09-26 00:18:55
+w11_die2600_fn_0a94311 netlist a44935c1dffe
+w11_die2600_fn_0a94311 probe exit 0 at 2026-09-26 00:19:05
+w11_die2600_fn_0a94311 Total          2949641        198214            6.72%             0 /  0 /  0
+w11_die2600_fn_0a94311 macros in DEF: 11
+=== w11_die2600_n_0a94311 start 2026-09-26 00:19:05
+w11_die2600_n_0a94311 flow exit 0 at 2026-09-26 00:34:31
+w11_die2600_n_0a94311 netlist a44935c1dffe
+w11_die2600_n_0a94311 probe exit 0 at 2026-09-26 00:34:41
+w11_die2600_n_0a94311 Total          2949673        197899            6.71%             0 /  0 /  0
+w11_die2600_n_0a94311 macros in DEF: 11
+pick fn (fn: 0, n: 0)
+=== w11gr_die2600_fn_0a94311 start 2026-09-26 00:34:41
+w11gr_die2600_fn_0a94311 flow exit 0 at 2026-09-26 00:52:49
+w11gr_die2600_fn_0a94311 grt dir pnr/openlane/runs/w11gr_die2600_fn_0a94311/38-openroad-globalrouting
+w11gr_die2600_fn_0a94311 [INFO GRT-0101] Running extra iterations to remove overflow.
+w11gr_die2600_fn_0a94311 Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+w11gr_die2600_fn_0a94311 Total          2949641        198213            6.72%             0 /  0 /  0
+w11gr_die2600_fn_0a94311 [INFO GRT-0018] Total wirelength: 1868257 um
+w11gr_die2600_fn_0a94311   Total                                 85139 2565859.47
+=== chain done 2026-09-26 00:52:49

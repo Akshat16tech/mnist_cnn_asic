@@ -251,7 +251,7 @@ Referenced from: `syn/constraints.sdc`
 
 ## DEC-02  Weight storage
 
-*Status: in progress.*
+*Status: closed 2026-09-26.*
 
 **The arithmetic.** `sky130_sram_1kbyte_1rw1r_8x1024_8` is `SIZE 455.3 BY
 446.46`, so `0.20325 mm^2` per kilobyte.
@@ -287,6 +287,74 @@ own cell cost, and an FC1-only variant (FC1's 12,800 of the 14,344 bytes moved o
 of the ROM, the conv weights left in it), which on its own decides most of the
 tradeoff.
 The 272,625 um2 in the table above is labelled combinational; the current netlist's combinational area is 267,224 um2 against 56,803 um2 for the ROM alone, so that figure most likely counted all combinational logic in the design, not the ROM.
+
+**Closed 2026-09-26.** Weights moved out of logic into two `sky130_sram_1kbyte_1rw1r_8x1024_8`
+macros on branch `weights-sram` (add1528 onward), so the design has 11 macros. The host streams
+all 14,344 weight bytes over AXI-Lite for every image, four bytes per 32-bit write at address
+0x4, into a 2,048-byte circular window over the absolute weight address, with bank = address
+bit 10. The loader writes a byte only when it lies within 2,048 of the lowest address still
+needed, and the controller holds conv until the 1,224 conv bytes are in and each FC neuron until
+its last weight is in. Measured at die 2,600 and density 40
+(docs/evidence/weights_sram_2026-09-26/summary.txt, generated from the run files by
+make_summary.py):
+
+| | 9 macros, ROM in logic | 11 macros, weights in SRAM | Change |
+|---|---|---|---|
+| Synthesis instances | 30,056 | 22,164 | -26.3% |
+| Synthesis area | 320,835.21 um2 | 241,849.45 um2 | -24.6% |
+| Post-CTS standard cells | 95,483 | 79,302 | -16.9% |
+| Post-CTS standard-cell area | 431,071 um2 | 307,985 um2 | -28.6% |
+| GRT demand, 5-iteration probe | 946,802 | 198,214 | -79.1% |
+| GRT overflow | 7,955 | 0 | |
+| GRT wirelength | 7,794,833 um | 1,868,244 um | -76.0% |
+| Nets over 1,300 um | 81, 4.63% of demand | 52, 7.44% of demand | -35.8% |
+
+The long-net share rose because total demand fell by four fifths while 52 long nets remained,
+so the count is the measure, not the share. The full global route on the 11-macro floorplan has
+0 overflow, setup worst slack 11.5509 ns and hold worst slack 0.104368 ns after the post-CTS
+resizer, at tt only.
+
+I measured the weight-bank orientation instead of assuming it. FN, with the read-port pins
+toward the core, and N synthesize the same netlist and differ by 315 demand units (0.16%) and
+tens of picoseconds of slack. The worst weight SRAM dout1 path on FN has 13.3812 ns of slack
+against a 15 ns half cycle. FN stays.
+
+The cost is time. Per image the controller waits 10,237 clocks above its no-wait floor for
+weights (LOAD 2,144, FC 8,136), and the capture flop after the SRAM adds one clock to each of
+the 5,224 channel preloads. That is 15,461 clocks; image 0 takes 68,866 polls against 65,773 on
+master, which is 15,465 clocks at 5 per poll.
+
+Two statements earlier in this entry were wrong, and they stay above for the record. PRELOAD
+was not deleted: conv reads each conv1 weight 676 times and each conv2 weight 121 times per
+image through one 8-bit port (docs/evidence/weight_reads_2026-09-25/summary.txt), so the engine
+still buffers 36 weights per channel, and its capture windows moved one clock later for the
+SRAM capture flop. The scheme is also not a two-bank ping-pong refilled per layer. FC1's 12,800
+bytes would be 13 refills of a 1 KB bank, so the two banks form the 2,048-byte window described
+above.
+
+Both engines have unit tests on the new interfaces against the real buffers: tb/test_fc 4/4
+(ec4b952) and tb/test_conv 5/5 (c1d66dd). See DEC-10.
+
+**Result 2026-09-26.** On the final RTL (d4b43f6) the 500-image regression scores 497/500 with the
+same misses (340, 449 and 460) and agrees with the Python INT8 model on all 500 images
+(docs/evidence/weights_sram_exit_2026-09-26/summary.txt). The first 500-image run, on add1528, gave the
+same result but logged 1,501 SRAM warnings for a same-cycle write and read of one word:
+weight_buffer read both banks every cycle, and the loader's writes at offset 0 met the idle read
+address. Master's 500-image run logged none. Each bank now deselects its read port in the one cycle
+it writes the word being read. The buffer test shows 2 warnings before that change and 0 after, and
+the two 500-image runs match image for image in digit and cycle count, so the fix costs no clocks. A
+loader stall on the same condition was rejected because it deadlocks at reset, when the idle read
+address and the first byte are both 0.
+
+Resynthesis reproduces every netlist bit for bit, but removing comments and simulation-only code
+(b70025a) moved the netlist from 22,164 to 22,661 cells, so cell counts cannot attribute an RTL change
+smaller than that. The final netlist (027c3a48, 22,929 cells, 11 SRAM) replaces a44935c1; the floorplan
+numbers above were measured on a44935c1.
+
+Still open. Standard cells fill
+7.3% of the core outside the macros at die 2,600. The die was sized for a design that no longer
+exists, so the 11-macro floorplan gets its own sweep, and LIM-06 stays open until it has one. At
+global routing 218 nets violate antenna rules, with no repair step run yet.
 
 ---
 
@@ -442,6 +510,15 @@ the per-layer match against the golden model and gate-level simulation. New
 engine unit tests are part of the testbench update for the SRAM-weights change.
 Every tb/* now runs after any RTL or testbench change, and a testbench that prints
 no result counts as a failure.
+
+**Closed 2026-09-26.** Both engines have unit tests again, on the phase 2 interfaces and
+against the real SRAM buffers rather than behavioral models. tb/test_fc (ec4b952) checks FC1 at
+base 1224 with 400 taps, FC2 at base 14024 with 32, a neuron that crosses absolute address 2048,
+and two neurons back to back: 4/4, 413 clocks for 400 taps. tb/test_conv (c1d66dd) checks conv1
+at the first and last positions, conv2 over 8 channels at the first position and with filter
+bases 936 to 1152 that cross into weight bank 1, and conv2 then conv1 back to back: 5/5, 60
+clocks per conv1 start and 438 per conv2 start. Every accumulator matches bias plus the signed
+dot product computed in Python.
 
 ---
 

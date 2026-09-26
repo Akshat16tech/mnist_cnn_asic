@@ -1,0 +1,16 @@
+=== chain 7 start 2026-09-26 01:38:04: waiting for chain 5
+chain 5 state: === chain done 2026-09-26 02:04:31
+free memory 5145 MB at 2026-09-26 02:04:35
+syn_rtl-cleanup_b70025a flow exit 0 at 2026-09-26 02:06:23
+syn_rtl-cleanup_b70025a netlist d8bc0b4c9b551c5790676a5c4f5acf9756729f59c18086baad504b050ca3295e DIFFERS from a44935c1
+syn_clash-fix_d4b43f6 flow exit 0 at 2026-09-26 02:08:07
+syn_clash-fix_d4b43f6 netlist 027c3a48d3120f8fa2d6bbb331ca1cdc3a9c5017b78a80b716acbaec3da788f4 DIFFERS from a44935c1
+test_top 3-image gate make exit 0 at 2026-09-26 02:13:57
+gate:                                                           ** TESTS=7 PASS=7 FAIL=0 SKIP=0                         33267380.01         330.54     100645.10  **; collision warnings 0
+=== regression_500_d4b43f6 start 2026-09-26 02:13:57
+regression_500_d4b43f6 make exit 0 at 2026-09-26 06:03:34
+1753125090.00ns INFO     test                               RESULT: 497/500 correct
+1753125090.00ns INFO     test                               RTL vs Python INT8: 500/500 agree; accuracy vs labels 497/500
+                                                            ** TESTS=7 PASS=7 FAIL=0 SKIP=0                        1775873630.01       13774.11     128928.37  **
+collision warnings 0
+=== chain 7 done 2026-09-26 06:03:34

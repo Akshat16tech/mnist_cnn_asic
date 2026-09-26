@@ -28,6 +28,7 @@ module fsm_controller (
     output reg         fc_start,
     input  wire        fc_done,
     output reg  [15:0] fc_neuron_base,
+    input  wire [13:0] w_loaded,
     output reg  [10:0] fc_input_len,
     // Activation buffer
     output reg         act_wr_en,
@@ -271,7 +272,7 @@ always @(posedge clk) begin
             ST_IDLE: begin
                 busy<=0; sub<=SUB_START;
                 if (start) begin
-                    state<=ST_LOAD; busy<=1;
+                    state<=ST_LOAD; busy<=1; fc_neuron_base<=16'd0;
                     pixel_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
                     act_wr_addr<=0; act_rd_addr<=0;
                     act_wr_bank<=0; act_rd_bank<=0;
@@ -279,7 +280,7 @@ always @(posedge clk) begin
             end
 
             ST_LOAD: begin
-                state<=ST_CONV1; sub<=SUB_START;
+                if (w_loaded >= 14'd1224) begin state<=ST_CONV1; sub<=SUB_START; end
                 pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h1FFF;
                 act_wr_bank<=0; act_rd_bank<=0;
             end
@@ -456,7 +457,7 @@ always @(posedge clk) begin
                         // computation). act_rd_bank stays FSM-owned: it's a static
                         // per-call value (which buffer bank), not a per-cycle address.
                         act_rd_bank<=1;
-                        fc_start<=1; sub<=SUB_WAIT;
+                        if ({2'b00, w_loaded} >= fc1_nb + 16'd400) begin fc_start<=1; sub<=SUB_WAIT; end
                     end
                     SUB_WAIT: begin
                         if (fc_done) begin
@@ -487,7 +488,7 @@ always @(posedge clk) begin
                         bias_addr      <= 8'd56 + {4'd0, neuron_cnt[3:0]};
                         // BUG-FIX: act_rd_en/act_rd_addr removed here — see ST_FC1.
                         act_rd_bank<=0;
-                        fc_start<=1; sub<=SUB_WAIT;
+                        if ({2'b00, w_loaded} >= fc2_nb + 16'd32) begin fc_start<=1; sub<=SUB_WAIT; end
                     end
                     SUB_WAIT: begin
                         if (fc_done) begin

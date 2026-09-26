@@ -88,6 +88,35 @@ async def axi_write(dut, addr, data):
     dut.s_wvalid.value = 0
 
 
+WEIGHT_HEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "weights", "hex", "weights_all.hex")
+
+
+async def write_weights(dut):
+    """Host weight stream: all 14,344 weight bytes as 3,586 little-endian words
+    at AXI 0x4. Each write is held until the slave accepts it (the loader stalls
+    wready while its 2 KB window is full)."""
+    with open(WEIGHT_HEX) as f:
+        b = [int(l, 16) for l in f if l.strip()]
+    assert len(b) == 14344, len(b)
+    for i in range(0, len(b), 4):
+        w = b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24)
+        await RisingEdge(dut.clk)
+        dut.s_awaddr.value = 0x4
+        dut.s_awvalid.value = 1
+        dut.s_wdata.value = w
+        dut.s_wvalid.value = 1
+        dut.s_bready.value = 1
+        for _ in range(2000000):
+            await RisingEdge(dut.clk)
+            if dut.s_awready.value == 1 and dut.s_wready.value == 1:
+                break
+        else:
+            assert False, f"weight word {i // 4} never accepted"
+        await RisingEdge(dut.clk)
+        dut.s_awvalid.value = 0
+        dut.s_wvalid.value = 0
+
+
 async def axi_read(dut, addr):
     await RisingEdge(dut.clk)
     dut.s_araddr.value, dut.s_arvalid.value = addr, 1
@@ -159,7 +188,7 @@ async def ensure_run(dut):
     for i, px in enumerate(pixels):
         await axi_write(dut, AXI_ADDR, i)
         await axi_write(dut, AXI_RESULT, quantize_pixel(int(px)))
-    await axi_write(dut, AXI_CTRL, 1)
+    await axi_write(dut, AXI_CTRL, 1); cocotb.start_soon(write_weights(dut))
 
     for _ in range(500000):
         await RisingEdge(dut.clk)

@@ -18,12 +18,10 @@
 //     already used by conv_engine.v for image_buffer. Input vectors for
 //     both FC1 and FC2 start at address 0 of whichever bank fsm_controller
 //     selects via act_rd_bank (a static per-call value, still FSM-owned).
-//  2. ROM latency: weight_rom.v is now synchronous (1 cycle read latency
-//     on top of the registered rom_addr = 2 cycles total, addr->data).
-//     feature_buffer.v is unchanged (1 cycle). Added act_in_d1 as a
-//     matching extra pipeline stage so weight and activation data land
-//     on the SAME capture cycle despite arriving via different-latency
-//     paths. See rom_data_d1/act_in_d1 below.
+//  2. Latency: weight_buffer and feature_buffer each register the address,
+//     read the SRAM and capture the output, so the weight and activation for
+//     index i arrive together and are captured two req_cnt steps after index
+//     i is issued. No alignment stage is needed.
 // ============================================================
 module fc_layer (
     input  wire        clk,
@@ -50,12 +48,6 @@ reg [1:0]  clear_cnt;        // FIX R-08: pipeline drain counter
 reg signed [7:0] w_r;
 reg signed [7:0] a_r;
 
-// Extra pipeline stage: delays rom_data/act_in by 1 more cycle each, so
-// both land on the same capture cycle 2 cycles after their address was
-// issued (weight_rom: 1 registered addr + 1 registered ROM = 2 cycles
-// natively; feature_buffer: 1 registered addr + 1 registered read = 1
-// cycle natively, padded to 2 here to match).
-reg signed [7:0] rom_data_d1;
 
 localparam IDLE    = 3'd0;
 localparam RUN     = 3'd1;   // unified issue+capture loop (was PRELOAD/RUN/LASTMAC)
@@ -96,10 +88,8 @@ always @(posedge clk) begin
         act_rd_en<=0; act_rd_addr<=0;
         w_r<=0; a_r<=0; out_acc<=0;
         out_valid<=0; done<=0;
-        rom_data_d1<=0;
     end else begin
         mac_clear<=0; mac_valid<=0; out_valid<=0; done<=0;
-        rom_data_d1 <= rom_data;
 
         case (state)
             IDLE: begin
@@ -132,10 +122,9 @@ always @(posedge clk) begin
             // Unified issue+capture loop. Issues weight/activation addresses
             // for index (req_cnt+1) each cycle while more remain, and
             // captures the data for index (req_cnt-2) into w_r/a_r once
-            // req_cnt>=2 — both weight_rom and the activation source now
-            // have a matched 2-cycle address->data latency (see
-            // rom_data_d1/act_in_d1 above). mac_valid pulses only once
-            // real captured data is ready, once per input element.
+            // req_cnt>=2; weight_buffer and feature_buffer have the same latency, so
+            // both halves of each pair arrive together. mac_valid pulses once per
+            // input element.
             RUN: begin
                 mac_en <= 1;
 
@@ -147,13 +136,11 @@ always @(posedge clk) begin
                     act_rd_en <= 1'b0;  // no more addresses to issue
                 end
 
-                // D-008 FIX: was `req_cnt >= 11'd1`, which captured one cycle
-                // before index 0's weight reached rom_data_d1 (weight_rom is
-                // registered + rom_data_d1 adds a second stage = 2 cycles), so
-                // the first mac_valid multiplied stale bus data. Now matches the
-                // documented index-(req_cnt-2) mapping above.
+                // D-008 FIX: was `req_cnt >= 11'd1`, which captured one cycle before
+                // index 0's weight arrived, so the first mac_valid multiplied stale bus
+                // data. Now matches the documented index-(req_cnt-2) mapping above.
                 if (req_cnt >= 11'd2) begin
-                    w_r <= rom_data_d1;
+                    w_r <= rom_data;  // weight_buffer capture flop replaces rom_data_d1
                     a_r <= act_mux;  // feature_buffer is 2 cycles now, so the pad stage is gone
                     mac_valid <= 1'b1;
                 end
