@@ -1965,3 +1965,20 @@ Per image: reset 10, pixel load 6,272 (784 pixels, 2 writes each), start write 4
 Weight reads per image, from a scratch sim that logged every weight_rom address: each conv1 weight is read 676 times, each conv2 weight 121 times, fc1 and fc2 weights once; 201,184 reads, 61% of the compute clocks. conv_engine reloads its 36 weights at every output position: 5,224 preloads x 38 clocks = 198,512 clocks, 60%. The older figures in the discrepancy note (328,650, 354,951, 361,280, 444,023) come from earlier RTL or retired harnesses and are not reconciled here.
 
 Evidence: docs/evidence/cycle_budget_weight_reads_2026-09-25.txt
+
+## D-030: detailed routing failed because the weight ROM was in logic, 2026-09-26
+
+Symptom. The nine-macro design never finished detailed routing (D-028). Its global route already failed: the 5-iteration probe of fp_base_707e3eb left 35,759 overflow, 19,265 of it on met2 (docs/evidence/grt_probe_fp_base_2026-09-25/).
+
+Hypothesis. The 14,344-byte weight ROM, synthesized into logic, spread wires across the die, and no floorplan or density setting could absorb them.
+
+Experiments.
+1. Density on the nine-macro netlist cb9a875a at die 2,200 (docs/evidence/sweep_9macro_density_2026-09-25/sweep1_d63dda5.log): overflow 35,567 at density 62, 48,352 at 55, 32,216 at 40. The best point cut overflow by 9.4%, and routing demand stayed between 878,271 and 904,489.
+2. Nine against eleven macros on the same 2,600 um die (docs/evidence/floorplan_2026-09-26/guide_density_9_vs_11_macros_die2600.json): moving the weights from ROM logic into two SRAM banks cut the mean routing demand per 50 um bin from 70.6 to 22.8, a 67.7% drop, and the routed nets from 34,025 to 24,797.
+3. The eleven-macro netlist 027c3a48 (22,929 cells, against 30,056) at die 2,200, 2,300 and 2,400 (docs/evidence/floorplan_2026-09-26/src/sweep5_chain.log): overflow 0 at every size, and demand 183,820 at 2,200, 79.1% below the nine-macro control's 878,271 on the same die.
+
+Root cause. The ROM logic, not the placement. Density moved overflow by 9.4% at best; removing the ROM removed four fifths of the demand and all of the overflow.
+
+Fix and measured result. Weights in SRAM (DEC-02) and the 2,200 ring floorplan (docs/evidence/floorplan_2026-09-26/decision_die2200.md). Detailed routing of drt_a068e00: 14,684 violations at iteration 0, 0 at iteration 5, 21.8 min, 0 errors (docs/evidence/detailed_route_drt_a068e00/summary.txt).
+
+Still open. Nets over 1,100 um are 6.74% of demand, under the 15% exit. The routed antenna count is 26 nets, and max slew on the SRAM address pins is a signoff item (docs/evidence/floorplan_2026-09-26/sram_slew_open_issue.md).
