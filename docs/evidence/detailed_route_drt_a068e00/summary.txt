@@ -1,0 +1,29 @@
+Detailed routing, run drt_a068e00, from commit a068e00 (floorplan winner config, chain 11 p3_die2200_rsz_8e8feb4; resolved config equal on all settings except DRT_THREADS 4).
+Flow: synthesis to Checker.TrDRC in one run, no resume. Started 2026-09-26 16:52:36, checker done 2026-09-26 17:34:40. Netlist sha256 027c3a48d3120f8fa2d6bbb331ca1cdc3a9c5017b78a80b716acbaec3da788f4.
+Detailed routing runtime.txt 00:21:49.780 ; DRT_OPT_ITERS 64
+Violations by iteration (metric index 1 = iteration 0): [14684, 7169, 6641, 616, 28, 0]
+Wirelength by iteration um: [1348039, 1342014, 1340054, 1339582, 1339427, 1339406]
+Final: route__drc_errors 0 ; route__wirelength 1339406 um (estimated 1146640 ); vias 212757 single-cut 212757 multi-cut 0
+Antenna: after detailed routing (step 45) 7 nets 7 pins; antenna checker (step 47) 26 nets 27 pins
+Iteration 0 violation types:
+Viol/Layer         li1   mcon   met1    via   met2   met3   met4
+Cut Spacing          0      5      0      5      0      0      0
+Metal Spacing      353      0   2378      0    828     10     13
+Min Hole             0      0      9      0      0      0      0
+NS Metal             3      0      1      0      0      0      0
+Recheck              2      0   1462      0    544     17     48
+Short                0      1   7925      1   1079      0      0
+Per-iteration time and memory (DRT-0267 lines):
+   [INFO DRT-0267] cpu time = 00:07:49, elapsed time = 00:01:57, memory = 393.43 (MB), peak = 411.64 (MB)
+   [INFO DRT-0267] cpu time = 00:00:29, elapsed time = 00:00:13, memory = 877.61 (MB), peak = 886.02 (MB)
+   [INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 877.61 (MB), peak = 886.02 (MB)
+   [INFO DRT-0267] cpu time = 00:21:00, elapsed time = 00:05:21, memory = 1711.61 (MB), peak = 1719.34 (MB)
+   [INFO DRT-0267] cpu time = 00:19:13, elapsed time = 00:04:57, memory = 1742.05 (MB), peak = 1824.41 (MB)
+   [INFO DRT-0267] cpu time = 00:17:58, elapsed time = 00:04:41, memory = 1794.35 (MB), peak = 1826.17 (MB)
+   [INFO DRT-0267] cpu time = 00:13:09, elapsed time = 00:03:41, memory = 1840.82 (MB), peak = 1867.66 (MB)
+   [INFO DRT-0267] cpu time = 00:01:39, elapsed time = 00:00:34, memory = 1834.52 (MB), peak = 1873.46 (MB)
+   [INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:03, memory = 1835.80 (MB), peak = 1873.46 (MB)
+   [INFO DRT-0267] cpu time = 01:13:08, elapsed time = 00:19:19, memory = 1835.80 (MB), peak = 1873.46 (MB)
+Flow output: error or traceback lines 0 ; warning codes {'STA-1140': 21, 'DRT-0349': 11, 'GRT-0097': 4}
+Step logs archived outside the repo in ~/mnist_cnn_archive/drt_a068e00/:
+   openroad-detailedrouting.log 4d558898e24176c75ffdc76bd5140e8979684f9663a1cc075b5b80f576571e3c
