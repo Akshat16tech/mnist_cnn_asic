@@ -6,7 +6,7 @@
 Final regression: `/tmp/pool_fix_check.log`, cocotb's own assertion output.
 3 mismatches: image 340 (true 5, pred 3), 449 (true 3, pred 5), 460 (true 5, pred 9).
 All visually-adjacent digit confusions, consistent with expected quantization
-noise at 99.02% INT8 baseline, not a functional defect.
+noise at 99.02% INT8 baseline [re-measured: 99.03% on the current weights, see DECISIONS.md REF-05], not a functional defect.
 
 ### D-005 — CLOSED — 98/98 deleted, 497/500 is now real and sourced
 `docs/PROVENANCE.md` updated. Number traces to the log above, reproducible
@@ -324,7 +324,7 @@ closure claim without naming the run.
 Identical to the pre-fix figure in D-003 — same count, same three images, same
 wrong digit on each: 340 (true 5, pred 3), 449 (true 3, pred 5), 460 (true 5, pred 9).
 D-003 called these "visually-adjacent digit confusions, consistent with expected
-quantization noise at the 99.02% INT8 baseline, not a functional defect." That reading
+quantization noise at the 99.02% INT8 baseline [re-measured: 99.03% on the current weights, see DECISIONS.md REF-05], not a functional defect." That reading
 now has stronger support: the FC datapath was *also* wrong when D-003 was measured, and
 correcting it moved none of the three. They are quantization noise, not fallout from the
 capture bug.
