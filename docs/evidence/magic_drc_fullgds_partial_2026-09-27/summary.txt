@@ -1,0 +1,11 @@
+Magic DRC on the full GDS of run so_2064a48 (run mdrc_gds_run5_2026-09-27: --only Magic.DRC, MAGIC_DRC_USE_GDS=true), started 21:27:28.
+Magic finished checking and was writing drc_violations.magic.rpt when read at 23:40:47 (388 MB, partial); stopped by decision at ~23:45 because writing had no visible end.
+Partial content: 9,672,195 violation boxes in 6 rules; location against the 11 SRAM boxes of docs/evidence/orientation_N_run5_2026-09-27/gds_sram_boxes.txt:
+inside SRAM 9,672,195; within 2 um of an SRAM edge 0; standard-cell area 0.
+  3,377,167  N-Diffusion spacing to N-well < 0.34um (diff/tap.9)
+  2,559,692  Local interconnect width < 0.17um (li.1)
+  2,045,032  Diffusion width < 0.15um (diff/tap.1)
+  1,035,364  Local interconnect spacing < 0.17um (li.3)
+    371,800  P-Transistor in SRAM core width < 0.14um (diff/tap.2)
+    283,140  P-tap minimum area < 0.07011um^2 (psd.10b)
+Reading: Magic's generic sky130 deck flags the vendor bitcell arrays, which are drawn to the foundry SRAM rules. The rest of the design is checked by the hybrid run (full standard-cell views, SRAM LEF abstracts).
