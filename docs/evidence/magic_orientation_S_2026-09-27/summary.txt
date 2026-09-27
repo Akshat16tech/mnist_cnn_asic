@@ -1,0 +1,12 @@
+Magic stream-out, macro mode (MAGIC_MACRO_STD_CELL_SOURCE=macro), weight banks changed FN -> S on a scratch DEF copy
+of so_6345dd7 step 58; run orientS_test_2026-09-27, --only Magic.StreamOut. Boxes read with KLayout from met3/met4.
+def_components_S.txt: all 11 SRAM placements in the test DEF. gds_sram_boxes_S.txt: all 11 SRAM boxes in the GDS.
+
+Weight bank 0: DEF x 1663.82-2119.12 y 307.36-753.82;   GDS x 2119.12-2574.42 y 753.82-1200.28   (+455.30, +446.46)
+Weight bank 1: DEF x 1663.82-2119.12 y 1444.32-1890.78; GDS x 2119.12-2574.42 y 1890.78-2337.24  (+455.30, +446.46)
+Control, img buffer N at x 1663.82: GDS matches DEF. All 9 N instances match DEF.
+
+Finding: in macro mode Magic offsets an instance by one macro dimension along every axis its orientation flips
+(FN: +width, see magic_macro_mode_2026-09-27; S: +width and +height, this test). N is exact.
+Decision: S fails; weight banks go to N (agreed fallback). Rejected: patching instance transforms in the GDS after stream-out.
+Tools: OpenLane 2.3.10, Magic 8.3.621, KLayout 0.29.8.
