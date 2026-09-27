@@ -773,3 +773,7 @@ LIM-13 correction (2026-09-27): 16,146,282 above, and in the message of commit 5
 ## LIM-14  The 44 unconstrained endpoints are tie-cell driven; no SDC change
 
 checks.rpt of run so_6345dd7 (max_tt_025C_1v80) lists 44 unconstrained endpoints: 28 s_rdata bits, 2 s_rresp, 2 s_bresp, wmask0 on all 11 SRAMs, and the D pin of one set flop. Every one is driven by a sky130_fd_sc_hd__conb_1 tie cell (33 LO, 11 HI), so no timing path ends there (docs/evidence/unconstrained_endpoints_2026-09-27/drivers.txt). The AXI responses are fixed at OKAY, only the 4 result bits of s_rdata carry data (those 4 are timed through buf_4 drivers), and the SRAMs write whole bytes. The SDC already sets output delays on all outputs.
+
+## LIM-15  Wire-length repair on at 1000 um; SRAM timing arcs are extrapolated
+
+Run so_6345dd7 ended with 580/501/408 max-slew violations (max/nom/min corner) against the SDC limit of 0.75 ns, worst 2.027 ns on u_feat_buf.g_sram[0].u_sram/din0[6] (docs/evidence/max_slew_run4_2026-09-27). DESIGN_REPAIR_MAX_WIRE_LENGTH and GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH were 0, which disables wire-length buffering; the worst net has a buf_12 driver and 5 loads, so its slew is set by wire RC across the die, not by drive strength. Both are set to 1000 um from run 6; exit: 0 max-slew violations at all three corners. Separately, the vendor SRAM Liberty tables are characterized for input slews up to 0.04 ns (index 0.00125, 0.005, 0.04), below what sky130 standard cells can drive onto these pins, so STA extrapolates every SRAM input arc. This stays a stated limitation.

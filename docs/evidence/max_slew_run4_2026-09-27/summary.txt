@@ -1,0 +1,21 @@
+Run so_6345dd7 (config 6345dd7). Post-route STA: 56-openroad-stapostpnr. SDC: 287:set_max_transition 0.75 [current_design]
+max_tt_025C_1v80: 580 max slew violations; worst: u_feat_buf.g_sram[0].u_sram/din0[6] 0.750000 2.027338 -1.277338 (VIOLATED)
+min_tt_025C_1v80: 408 max slew violations; worst: u_feat_buf.g_sram[0].u_sram/din0[5] 0.750000 1.357209 -0.607209 (VIOLATED)
+nom_tt_025C_1v80: 501 max slew violations; worst: u_feat_buf.g_sram[0].u_sram/din0[5] 0.750000 1.691071 -0.941071 (VIOLATED)
+
+Resizer reports:
+31-openroad-repairdesignpostgpl:
+[INFO RSZ-0034] Found 801 slew violations.
+[INFO RSZ-0035] Found 404 fanout violations.
+[INFO RSZ-0036] Found 74 capacitance violations.
+[INFO RSZ-0038] Inserted 1794 buffers in 1252 nets.
+[INFO RSZ-0039] Resized 22031 instances.
+40-openroad-repairdesignpostgrt:
+[INFO RSZ-0034] Found 458 slew violations.
+[INFO RSZ-0036] Found 6 capacitance violations.
+[INFO RSZ-0038] Inserted 65 buffers in 232 nets.
+[INFO RSZ-0039] Resized 112 instances.
+
+Repair settings: DESIGN_REPAIR_MAX_WIRE_LENGTH=0, GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH=0, DESIGN_REPAIR_MAX_SLEW_PCT=5, GRT_DESIGN_REPAIR_MAX_SLEW_PCT=10, MAX_TRANSITION_CONSTRAINT=0.75, RSZ_CORNERS=['max_tt_025C_1v80', 'nom_tt_025C_1v80']
+Worst max_tt pin u_feat_buf.g_sram[0].u_sram/din0[6]: net net390, driver sky130_fd_sc_hd__buf_12 (wire390), fanout 5 SRAM din0 pins (from 53-openroad-fillinsertion/mnist_cnn_top.nl.v).
+SRAM lib sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib:  3 max_transition : 0.04; 1 max_transition : 0.5; slew index index_1("0.00125, 0.005, 0.04"
