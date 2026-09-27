@@ -1,0 +1,10 @@
+Clocks per image, weights streamed from SRAM (RTL d4b43f6), from docs/evidence/weights_sram_exit_2026-09-26/src/regression_500_d4b43f6.log
+Method as docs/evidence/cycle_budget_weight_reads_2026-09-25.txt: 10 ns clock; one poll = 5 clocks; one AXI write = 4 clocks.
+  test_real_mnist_images: images 500; poll counts {68866: 500}; spacing ns {3506250.0: 499}
+  test_weight_stream_waits: images 1; poll counts {68866: 1}; spacing ns {}
+  test_slow_host: images 1; poll counts {80561: 1}; spacing ns {}
+  test_stalled_host: images 1; poll counts {88864: 1}; spacing ns {}
+Main run: reset 10 + pixel load 6272 + start 4 + polls (68866+1) x 5 = 344335 + result read 4 = 350625 clocks; spacing 3506250.0 ns / 10 = 350625 clocks.
+Weight traffic, listed separately: 3,586 AXI writes (14,344 bytes) per image, started with cocotb.start_soon(write_weights) at the start write
+(tb/test_top/test_real_mnist.py line 122), so they overlap compute. Net cost against weights in logic (65,773 polls, 335,160 clocks, 2481a71):
++3093 polls = +15465 clocks = +4.61% per image.
