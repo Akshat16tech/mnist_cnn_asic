@@ -89,7 +89,8 @@
     ],
     "MAGIC_ZEROIZE_ORIGIN": false,
     "MAGIC_WRITE_FULL_LEF": false,
-    "MAGIC_MACRO_STD_CELL_SOURCE": "PDK",
+    "MAGIC_MACRO_STD_CELL_SOURCE": "macro",
+    "KLAYOUT_XOR_THREADS": 1,
     "RUN_KLAYOUT_XOR": true,
     "KLAYOUT_XOR_IGNORE_LAYERS": [
         "235/4",
@@ -213,14 +214,14 @@
                         1663.82,
                         307.36
                     ],
-                    "orientation": "FN"
+                    "orientation": "N"
                 },
                 "u_weight_buf.g_sram[1].u_sram": {
                     "location": [
                         1663.82,
                         1444.32
                     ],
-                    "orientation": "FN"
+                    "orientation": "N"
                 }
             }
         }
