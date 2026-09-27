@@ -1,0 +1,11 @@
+Hybrid Magic DRC of run so_2064a48 (routed DEF 54-odb-cellfrequencytables), 2026-09-27 23:47:58 to 2026-09-28 00:00:36.
+Script: OpenLane 2.3.10 scripts/magic/drc.tcl with read_pdk_lef removed (drc_hybrid.diff); environment from run 5's 64-magic-drc/_env.tcl with MAGIC_DRC_USE_GDS 0,
+launched through OpenLane's wrapper.tcl with MAGTYPE=mag and the project magicrc, so standard cells load from full .mag views and SRAMs are built from their LEF.
+Control lines from magic.log (view each cell came from):
+/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/mag
+HYBRID tap view: 
+default
+HYBRID sram view: 
+Result lines:
+No errors found.
+[INFO] COUNT: 0
