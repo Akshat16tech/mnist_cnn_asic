@@ -777,3 +777,16 @@ checks.rpt of run so_6345dd7 (max_tt_025C_1v80) lists 44 unconstrained endpoints
 ## LIM-15  Wire-length repair on at 1000 um; SRAM timing arcs are extrapolated
 
 Run so_6345dd7 ended with 580/501/408 max-slew violations (max/nom/min corner) against the SDC limit of 0.75 ns, worst 2.027 ns on u_feat_buf.g_sram[0].u_sram/din0[6] (docs/evidence/max_slew_run4_2026-09-27). DESIGN_REPAIR_MAX_WIRE_LENGTH and GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH were 0, which disables wire-length buffering; the worst net has a buf_12 driver and 5 loads, so its slew is set by wire RC across the die, not by drive strength. Both are set to 1000 um from run 6; exit: 0 max-slew violations at all three corners. Separately, the vendor SRAM Liberty tables are characterized for input slews up to 0.04 ns (index 0.00125, 0.005, 0.04), below what sky130 standard cells can drive onto these pins, so STA extrapolates every SRAM input arc. This stays a stated limitation.
+
+## DEC-02 closure (2026-09-27): weights moved from ROM logic into two SRAM banks
+
+Decision taken: option A. The host streams all 14,344 weight bytes (3,586 AXI writes) per image into a 2 KB window over two sky130_sram_1kbyte_1rw1r_8x1024_8 banks (weight_buffer.v); weight_rom.v is out of rtl/ and the flow file list (kept only as history under docs/history/). Macro count 9 to 11. Measured before (9 macros, netlist cb9a875a, run p18_synth_2d81b63) and after (11 macros, netlist 027c3a48, run p3_die2200_877d835):
+
+- Cell instances 30,056 to 22,929 (-7,127, -23.71%); cell area 320,835.21 to 249,424.22 um2 (-71,410.99 um2, -22.26%), Yosys synthesis metrics.
+- Total GRT demand on the 2,200 um die 878,271 to 183,820 (-79.1%), and overflow to 0 at die 2,200, 2,300 and 2,400 (D-030 experiment 3, docs/evidence/floorplan_2026-09-26/src/sweep5_chain.log).
+- Mean demand per 50 um bin on the 2,600 um die 70.6 to 22.8 (-67.7%), routed nets 34,025 to 24,797 (docs/evidence/floorplan_2026-09-26/guide_density_9_vs_11_macros_die2600.json).
+- Long nets on the 2,600 um die: spanning > 1300 um, 81 nets = 4.63% of demand before, 52 nets = 7.44% after (docs/evidence/dec02_closure_2026-09-27/). On the routed 2,200 um winner, nets over 1,100 um are 6.75% (docs/evidence/phase_gate_2026-09-26/gate_p3_output.txt).
+- Regression 497/500 with the same misses (340, 449, 460) and 500/500 agreement with the reference (docs/evidence/weights_sram_exit_2026-09-26/summary.txt).
+- Cost: 350,625 clocks per image against 335,160 with weights in logic (+15,465, +4.61%); the weight writes overlap compute (docs/evidence/cycles_per_image_2026-09-27/summary.txt).
+
+The 38-cycle PRELOAD state stays: the plan's reason to delete it (weights and activations arriving with the same latency) was measured false, since conv reads 36 weights per channel per output position through one 8-bit port (docs/evidence/weight_reads_2026-09-25/summary.txt). This is the RTL change driven by PD data: the ROM logic, not the placement, was the routing root cause (D-030).

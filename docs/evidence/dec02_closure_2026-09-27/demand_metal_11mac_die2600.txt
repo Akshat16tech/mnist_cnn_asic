@@ -1,0 +1,108 @@
+########## 11mac_die2600_fn_metal
+# guide /home/ak_4682/mnist_cnn_archive/demand_2026-09-25/11mac_die2600_fn/after_grt_metal.guide: 24797 nets
+# def   /home/ak_4682/mnist_cnn_archive/demand_2026-09-25/11mac_die2600_fn/post_grt.def: 24797 nets
+
+## SELF-TEST: per-layer GCell totals must match GRT-0096 Demand
+  met2         89,780
+  met1         84,393
+  met3         13,677
+  met4         10,178
+  met5            319
+  TOTAL       198,347
+
+## demand distribution over 24797 nets, total 198,347
+  mean       8.0  median         2  p90        17  p99       134  max       484
+  worst 1% (247 nets) = 54,185 = 27.32% of demand
+  nets spanning > 1300 um: 52 = 14,762 (7.44% of demand)
+
+## top 30 nets by routed demand
+   demand  fanout    spanx    spany  net
+      484      16    814.2   1897.5  net1741
+                                      layers {'met1': 201, 'met2': 275, 'met3': 8}
+                                      insts  _19650_,_19651_,_19653_,_19655_,_19657_,_19659_
+      463       4   1097.1   1152.3  net392
+                                      layers {'met3': 158, 'met4': 2, 'met5': 98, 'met1': 39, 'met2': 166}
+                                      insts  u_feat_buf.g_sram[0].u_sram,u_feat_buf.g_sram[1].u_sram,u_feat_buf.g_sram[6].u_sram,u_feat_buf.g_sram[7].u_sram,wire392
+      461       4   1090.2   1152.3  net396
+                                      layers {'met3': 256, 'met4': 2, 'met1': 37, 'met2': 166}
+                                      insts  u_feat_buf.g_sram[0].u_sram,u_feat_buf.g_sram[1].u_sram,u_feat_buf.g_sram[6].u_sram,u_feat_buf.g_sram[7].u_sram,wire396
+      458       3   1945.8   1228.2  net9
+                                      layers {'met1': 141, 'met2': 91, 'met3': 140, 'met4': 86}
+                                      insts  _20968_,_21092_,hold90,input9
+      456       4   1076.4   1152.3  net400
+                                      layers {'met3': 116, 'met4': 2, 'met1': 172, 'met2': 166}
+                                      insts  u_feat_buf.g_sram[0].u_sram,u_feat_buf.g_sram[1].u_sram,u_feat_buf.g_sram[6].u_sram,u_feat_buf.g_sram[7].u_sram,wire400
+      455       4   1069.5   1152.3  net398
+                                      layers {'met3': 116, 'met4': 2, 'met1': 171, 'met2': 166}
+                                      insts  u_feat_buf.g_sram[0].u_sram,u_feat_buf.g_sram[1].u_sram,u_feat_buf.g_sram[6].u_sram,u_feat_buf.g_sram[7].u_sram,wire398
+      454       4    917.7   1276.5  net394
+                                      layers {'met3': 136, 'met4': 2, 'met2': 184, 'met1': 132}
+                                      insts  u_feat_buf.g_sram[0].u_sram,u_feat_buf.g_sram[1].u_sram,u_feat_buf.g_sram[6].u_sram,u_feat_buf.g_sram[7].u_sram,wire394
+      447       4   1055.7   1152.3  net404
+                                      layers {'met3': 127, 'met4': 2, 'met2': 166, 'met1': 152}
+                                      insts  u_feat_buf.g_sram[0].u_sram,u_feat_buf.g_sram[1].u_sram,u_feat_buf.g_sram[6].u_sram,u_feat_buf.g_sram[7].u_sram,wire404
+      442       4   1476.6   1331.7  net403
+                                      layers {'met2': 192, 'met3': 132, 'met4': 4, 'met1': 114}
+                                      insts  u_feat_buf.g_sram[3].u_sram,u_feat_buf.g_sram[4].u_sram,u_feat_buf.g_sram[6].u_sram,u_feat_buf.g_sram[7].u_sram,wire403
+      437       4   1469.7   1331.7  net407
+                                      layers {'met2': 194, 'met3': 129, 'met4': 2, 'met1': 112}
+                                      insts  u_feat_buf.g_sram[3].u_sram,u_feat_buf.g_sram[4].u_sram,u_feat_buf.g_sram[6].u_sram,u_feat_buf.g_sram[7].u_sram,wire407
+      406       8   1317.9   1262.7  clknet_5_0_0_clk
+                                      layers {'met3': 2, 'met2': 196, 'met1': 208}
+                                      insts  clkbuf_5_0_0_clk,clkbuf_leaf_17_clk,clkbuf_leaf_18_clk,clkbuf_leaf_277_clk,clkbuf_leaf_278_clk,clkbuf_leaf_3_clk
+      395       1   2001.0    738.3  net1391
+                                      layers {'met1': 289, 'met2': 106}
+                                      insts  output55,wire1391
+      381       3   1373.1   1110.9  net406
+                                      layers {'met2': 2, 'met3': 120, 'met4': 161, 'met1': 98}
+                                      insts  u_feat_buf.g_sram[0].u_sram,u_feat_buf.g_sram[1].u_sram,u_feat_buf.g_sram[2].u_sram,wire406
+      377       3   1366.2   1104.0  net402
+                                      layers {'met2': 161, 'met3': 18, 'met4': 1, 'met1': 197}
+                                      insts  u_feat_buf.g_sram[0].u_sram,u_feat_buf.g_sram[1].u_sram,u_feat_buf.g_sram[2].u_sram,wire402
+      373      10   1421.4    779.7  clknet_5_16_0_clk
+                                      layers {'met1': 180, 'met2': 152, 'met3': 41}
+                                      insts  clkbuf_5_16_0_clk,clkbuf_leaf_352_clk,clkbuf_leaf_353_clk,clkbuf_leaf_354_clk,clkbuf_leaf_355_clk,clkbuf_leaf_356_clk
+      321       2    710.7   1352.4  net473
+                                      layers {'met1': 4, 'met2': 42, 'met3': 98, 'met4': 177}
+                                      insts  load_slew467,load_slew473,wire466
+      321       2    710.7   1359.3  net483
+                                      layers {'met1': 3, 'met2': 44, 'met3': 99, 'met4': 175}
+                                      insts  load_slew478,load_slew483,wire477
+      320       2    717.6   1311.0  net429
+                                      layers {'met1': 104, 'met2': 216}
+                                      insts  load_slew423,load_slew429,wire422
+      320       2    710.7   1345.5  net462
+                                      layers {'met1': 2, 'met2': 25, 'met3': 100, 'met4': 193}
+                                      insts  load_slew456,load_slew462,wire455
+      319       2    710.7   1331.7  net451
+                                      layers {'met1': 98, 'met2': 54, 'met3': 4, 'met4': 163}
+                                      insts  load_slew445,load_slew451,wire444
+      318       2    710.7   1311.0  net418
+                                      layers {'met1': 98, 'met2': 140, 'met3': 4, 'met4': 76}
+                                      insts  load_slew417,load_slew418,wire416
+      318       2    710.7   1324.8  net440
+                                      layers {'met1': 98, 'met2': 59, 'met3': 4, 'met4': 157}
+                                      insts  load_slew434,load_slew440,wire433
+      313       5    876.3    759.0  clknet_5_10_0_clk
+                                      layers {'met1': 96, 'met2': 123, 'met3': 94}
+                                      insts  clkbuf_5_10_0_clk,clkload5,u_feat_buf.g_sram[3].u_sram,u_feat_buf.g_sram[4].u_sram,u_feat_buf.g_sram[7].u_sram
+      306       0    579.6   1338.6  fb_wr_data\[6\]
+                                      layers {'met1': 63, 'met2': 9, 'met3': 40, 'met4': 194}
+      304      16   1186.8    648.6  net1817
+                                      layers {'met1': 175, 'met2': 129}
+                                      insts  _21022_,_21095_,_21136_,_21137_,_21140_,_21172_
+      299       1    772.8   1304.1  clk
+                                      layers {'met2': 188, 'met1': 111}
+                                      insts  clkbuf_0_clk
+      299       0    510.6   1145.4  ld_word\[2\]
+                                      layers {'met2': 127, 'met3': 86, 'met4': 67, 'met1': 19}
+      296       0    503.7   1145.4  ld_word\[0\]
+                                      layers {'met4': 52, 'met3': 14, 'met2': 144, 'met1': 86}
+      294       0    503.7   1152.3  ld_word\[7\]
+                                      layers {'met4': 17, 'met3': 91, 'met2': 185, 'met1': 1}
+      290       0    503.7   1145.4  ld_word\[3\]
+                                      layers {'met4': 16, 'met3': 69, 'met2': 186, 'met1': 19}
+
+## nets with fanout > 100: 0, demand 0 (0.00% of total)
+
+[json: /home/ak_4682/mnist_cnn_archive/demand_2026-09-25/11mac_die2600_fn/demand_metal.json]
