@@ -1,0 +1,12 @@
+Run so_2064a48 post-route antenna check (47-openroad-checkantennas-1): 78 violated checks on 73 pins of 59 nets.
+By layer and check: {('met3', 'Side area'): 33, ('met1', 'Side area'): 31, ('met2', 'Side area'): 14}
+By cell type: {'sky130_fd_sc_hd__buf': 14, 'sky130_fd_sc_hd__clkbuf': 12, 'sky130_fd_sc_hd__dlygate4sd3': 8, 'sky130_fd_sc_hd__mux2': 6, 'sky130_fd_sc_hd__and3': 5, 'sky130_fd_sc_hd__o211a': 5, 'sky130_fd_sc_hd__or3': 4, 'sky130_fd_sc_hd__dfxtp': 3}
+Actual/required: worst 10.96, median 1.51, min 1.01
+Worst 5 (net | pin | cell | layer | check | actual | required):
+  u_feat_buf.rd_addr\[8\] | wire182/A | sky130_fd_sc_hd__clkbuf_1 | met3 | Side area | 4382.41 | 400.0
+  net6714 | wire1805/A | sky130_fd_sc_hd__clkbuf_1 | met3 | Side area | 2041.45 | 400.0
+  net472 | load_slew471/A | sky130_fd_sc_hd__clkbuf_1 | met1 | Side area | 1902.77 | 400.0
+  net6051 | wire1818/A | sky130_fd_sc_hd__clkbuf_2 | met3 | Side area | 1824.56 | 400.0
+  net212 | wire210/A | sky130_fd_sc_hd__clkbuf_1 | met2 | Side area | 1774.03 | 400.0
+Repair before detailed routing (42-openroad-repairantennas): Found 185 antenna violations; Inserted 447 diodes; Found 28 antenna violations; Inserted 42 diodes; Found 2 antenna violations; Inserted 2 diodes
+Settings: GRT_ANTENNA_ITERS=3, GRT_ANTENNA_MARGIN=10, RUN_ANTENNA_REPAIR=True, RUN_HEURISTIC_DIODE_INSERTION=False, DIODE_ON_PORTS=in

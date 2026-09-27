@@ -794,3 +794,7 @@ The 38-cycle PRELOAD state stays: the plan's reason to delete it (weights and ac
 DEC-02 closure note (2026-09-27): the long-net share rises from 4.63% to 7.44% because total demand fell faster than long-net demand. In absolute terms, demand on nets spanning > 1300 um fell from 43,921 to 14,762 (-66.39%) and those nets from 81 to 52 (docs/evidence/dec02_closure_2026-09-27/).
 
 LIM-13 closed (2026-09-27): run so_2064a48 with the weight banks at N in macro mode has KLayout XOR 0 and all 11 SRAMs at their DEF positions in the GDS (docs/evidence/orientation_N_run5_2026-09-27).
+
+## LIM-16  Antenna repair margin 25% and 5 iterations, with wire-length repair
+
+Run so_2064a48 ends with 59 nets (73 pins, 78 side-area checks: met3 33, met1 31, met2 14) over the antenna limit after detailed routing, worst 10.96x on u_feat_buf.rd_addr[8] into a resizer wire buffer, smallest 1.01x (docs/evidence/antenna_run5_2026-09-27). The repair step, which runs on the global route before detailed routing, reported itself done (28 violations, 42 diodes, then 2 and 2), so the gap is between the global-route estimate and the real route. OpenLane 2.3.10 has no antenna repair after detailed routing. From run 6: GRT_ANTENNA_MARGIN 10 to 25 and GRT_ANTENNA_ITERS 3 to 5, together with the 1000 um wire-length repair of LIM-15 that shortens the worst long nets. Heuristic diodes stay off (restored default). Exit: 0 antenna nets; any residual is fixed after detailed routing with repair_antennas and an incremental re-route.
