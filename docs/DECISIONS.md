@@ -792,3 +792,5 @@ Decision taken: option A. The host streams all 14,344 weight bytes (3,586 AXI wr
 The 38-cycle PRELOAD state stays: the plan's reason to delete it (weights and activations arriving with the same latency) was measured false, since conv reads 36 weights per channel per output position through one 8-bit port (docs/evidence/weight_reads_2026-09-25/summary.txt). This is the RTL change driven by PD data: the ROM logic, not the placement, was the routing root cause (D-030).
 
 DEC-02 closure note (2026-09-27): the long-net share rises from 4.63% to 7.44% because total demand fell faster than long-net demand. In absolute terms, demand on nets spanning > 1300 um fell from 43,921 to 14,762 (-66.39%) and those nets from 81 to 52 (docs/evidence/dec02_closure_2026-09-27/).
+
+LIM-13 closed (2026-09-27): run so_2064a48 with the weight banks at N in macro mode has KLayout XOR 0 and all 11 SRAMs at their DEF positions in the GDS (docs/evidence/orientation_N_run5_2026-09-27).
