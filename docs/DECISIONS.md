@@ -755,3 +755,11 @@ on files this design does not own.
 MAGIC_CAPTURE_ERRORS is off. Every Magic step that reads the full chip GDS (LEF writing, DRC, SPICE extraction) prints messages about the vendor SRAM layout that OpenLane would otherwise treat as fatal. Read in full (get_bbox.log of so_013c252, 310 lines), the SRAM GDS gives exactly two kinds. In 292 lines, contact cells contact_7, contact_14 and contact_19 are placed twice at the same position inside 9 SRAM cells, as identical copies that change no geometry. In 18 lines, shapes in 4 bitcells sit on 5 layers that Magic's tech file does not map; the PDK's KLayout layer file (sky130A.lyp) names them cfom.maskAdd 22/21, cfom.maskDrop 22/22, cp1m.maskAdd 33/43, cp1m.maskDrop 33/42 and boundary 235/0. These are mask-adjustment and boundary layers, not the drawing layers Magic's DRC and extraction use; stream-out copies them byte for byte from the vendor GDS, and KLayout reads them.
 
 scripts/magic_log_check.py holds those exact pairs and fails a run on any other Magic error line. Magic stops printing after 100 errors in some steps, so messages past that point are not seen there; the DRC counts, LVS and XOR stay the gates. Evidence: docs/evidence/magic_streamout_fix_2026-09-26/.
+
+---
+
+## LIM-12  Magic DRC checks the SRAM macros as abstracts; KLayout DRC checks their full layout
+
+MAGIC_DRC_USE_GDS is false, so Magic's DRC builds the layout from the routed DEF with each SRAM macro as its abstract view (outline, pins and obstructions). With the full GDS, Magic flattened 11 SRAMs, grew to 5.2 GB with 7.1 GB of swap on this 5.9 GB machine, and was stopped (so_7176486b, step 64). KLayout DRC still reads the full GDS, SRAM interiors included, so every shape is DRC-checked once.
+
+MAGIC_MACRO_STD_CELL_SOURCE changes from macro to PDK. In macro mode Magic placed the two FN weight banks 455.3 um right of their DEF position, past the die edge, while KLayout matched the DEF, which gave 9,294,475 XOR differences; in PDK mode Magic places them at the DEF position. Evidence: docs/evidence/magic_macro_mode_2026-09-27/summary.txt.

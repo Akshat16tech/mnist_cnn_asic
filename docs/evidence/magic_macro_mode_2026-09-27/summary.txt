@@ -1,0 +1,15 @@
+Magic macro mode and the mirrored weight-bank SRAMs, measured 2026-09-27 with KLayout on both Magic GDS files.
+DEF placements (so_7176486b step 53):
+   - u_img_buf.u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 + FIXED ( 1663820 875840 ) N ;
+   - u_weight_buf.g_sram\[0\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 + FIXED ( 1663820 307360 ) FN ;
+   - u_weight_buf.g_sram\[1\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 + FIXED ( 1663820 1444320 ) FN ;
+macro mode (so_7176486b step 58):
+   SRAM bbox (1663.82,875.84)-(2119.12,1322.30) mirror=False
+   SRAM bbox (2119.12,1444.32)-(2574.42,1890.78) mirror=True
+   SRAM bbox (2119.12,307.36)-(2574.42,753.82) mirror=True
+PDK mode (st_pdksrc_7176486):
+   SRAM bbox (1663.82,875.84)-(2119.12,1322.30) mirror=False
+   SRAM bbox (1663.82,1444.32)-(2119.12,1890.78) mirror=True
+   SRAM bbox (1663.82,307.36)-(2119.12,753.82) mirror=True
+XOR of so_7176486b (macro mode): Total XOR differences: 9294475
+Magic DRC with MAGIC_DRC_USE_GDS true (so_7176486b step 64): stopped at 5.2 GB RSS and 7.1 GB swap on a 5.9 GB machine.
