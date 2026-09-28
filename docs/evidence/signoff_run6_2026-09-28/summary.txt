@@ -1,0 +1,25 @@
+Run so_4187da2 (config 4187da2: RC calibrated per LIM-19, OpenLane Magic DRC off per LIM-18, weight banks N, macro mode). final/ present.
+klayout__drc_error__count = 0
+design__lvs_error__count = 0
+design__lvs_device_difference__count = 0
+design__lvs_net_difference__count = 0
+design__xor_difference__count = 0
+route__drc_errors = 0
+timing__setup_vio__count = 0
+timing__hold_vio__count = 0
+design__max_slew_violation__count = 225
+design__max_cap_violation__count = 1
+design__max_fanout_violation__count = 22
+antenna__violating__nets = 52
+antenna__violating__pins = 58
+ir__drop__worst = 0.000162
+power__total = 0.022637106478214264
+design__instance__count = 58866
+route__wirelength = 1383628
+setup ws per corner: {'nom_tt_025C_1v80': 10.316, 'min_tt_025C_1v80': 10.399, 'max_tt_025C_1v80': 10.237}
+hold ws per corner: {'nom_tt_025C_1v80': 0.68, 'min_tt_025C_1v80': 0.666, 'max_tt_025C_1v80': 0.69}
+slew max_tt_025C_1v80: at 0.75 ns 5, at 0.04 ns (SRAM address, vendor table limit) 220
+slew min_tt_025C_1v80: at 0.75 ns 3, at 0.04 ns (SRAM address, vendor table limit) 220
+slew nom_tt_025C_1v80: at 0.75 ns 3, at 0.04 ns (SRAM address, vendor table limit) 220
+Magic DRC (scripts/magic_drc_hybrid.sh, full standard-cell views, SRAMs from LEF): COUNT: 0; control line: control: tap cell from full mag view
+Against run so_2064a48: post-route slew at 0.75 ns 333/141/246 -> above (max/min/nom); cap 7 -> 1; hold worst +0.157 -> above.
