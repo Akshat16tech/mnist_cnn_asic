@@ -1,0 +1,64 @@
+Post-route antenna ECO on run so_9cb842f (routed DB of step 43 copy, sha ea9aa079d89945c9). Signoff chain: so_9cb842f_eco2 (--from Odb.RemoveRoutingObstructions, state from loop2_pg.odb).
+
+== ECO log (eco_antenna.tcl):
+EXP: diodes at start 423
+EXP: drt1 secs 1370
+EXP: saved drt1.odb
+[INFO ANT-0002] Found 47 net violations.
+[INFO ANT-0001] Found 59 pin violations.
+EXP: antenna after drt1: return value '47'
+EXP: loop 1 diodes 535
+EXP: loop 1 check_placement OK
+EXP: drt_loop1 secs 443
+EXP: saved loop1.odb
+[INFO ANT-0002] Found 1 net violations.
+[INFO ANT-0001] Found 1 pin violations.
+EXP: antenna after loop 1: return value '1'
+EXP: loop 2 diodes 537
+EXP: loop 2 check_placement OK
+EXP: drt_loop2 secs 306
+EXP: saved loop2.odb
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+EXP: antenna after loop 2: return value '0'
+EXP: clean after loop 2
+EXP: done
+
+== route DRC files: drt1.drc 0 lines; drt_loop1.drc 0 lines; drt_loop2.drc 0 lines; 
+
+== power pins: repair_antennas left the 114 new diodes with 4 floating power pins each (456 pins; chain so_9cb842f_eco showed 544 disconnected vs 88). eco_global_connect.tcl: 456 -> 0 (loop2_pg.odb).
+
+== fanout split attempt (eco_fanout_split_attempt.tcl), stopped at DRT:
+EXP: fanout over 16 before: fanout369:18 fanout456:18 fanout2261:17
+EXP: incremental GRT started
+EXP: fanout369: moved 7 of 14 logic loads to fanout369_split at 1473182 1519702; driver net now 13 pins
+EXP: fanout456: moved 7 of 14 logic loads to fanout456_split at 1494145 1484342; driver net now 13 pins
+EXP: fanout2261: moved 7 of 14 logic loads to fanout2261_split at 1367908 1106262; driver net now 12 pins
+EXP: placement legal
+EXP: incremental GRT done
+EXP: saved split.odb
+[ERROR DRT-0218] Guide is not connected to design.
+
+== final metrics so_9cb842f_eco2 vs so_9cb842f:
+design__lvs_error__count                   run7 0  eco2 0
+design__lvs_device_difference__count       run7 0  eco2 0
+design__lvs_net_difference__count          run7 0  eco2 0
+design__xor_difference__count              run7 0  eco2 0
+klayout__drc_error__count                  run7 0  eco2 0
+route__drc_errors                          run7 0  eco2 0
+timing__setup_vio__count                   run7 0  eco2 0
+timing__hold_vio__count                    run7 0  eco2 0
+design__max_slew_violation__count          run7 220  eco2 220
+design__max_cap_violation__count           run7 0  eco2 0
+design__max_fanout_violation__count        run7 2  eco2 3
+antenna__violating__nets                   run7 47  eco2 0
+antenna__violating__pins                   run7 59  eco2 0
+design__disconnected_pin__count            run7 88  eco2 88
+design__critical_disconnected_pin__count   run7 0  eco2 0
+ir__drop__worst                            run7 0.000162  eco2 0.000162
+power__total                               run7 0.021519090980291367  eco2 0.02152230404317379
+design__instance__count                    run7 58693  eco2 58807
+timing__setup__ws__corner run7 {'nom_tt_025C_1v80': 10.266, 'min_tt_025C_1v80': 10.338, 'max_tt_025C_1v80': 10.194} eco2 {'nom_tt_025C_1v80': 10.271, 'min_tt_025C_1v80': 10.343, 'max_tt_025C_1v80': 10.198}
+timing__hold__ws__corner run7 {'nom_tt_025C_1v80': 0.616, 'min_tt_025C_1v80': 0.646, 'max_tt_025C_1v80': 0.575} eco2 {'nom_tt_025C_1v80': 0.615, 'min_tt_025C_1v80': 0.644, 'max_tt_025C_1v80': 0.575}
+fanout (max_tt): fanout369/X 18;fanout456/X 18;fanout2261/X 17;
+Magic: not-allowed Magic error lines: 0
