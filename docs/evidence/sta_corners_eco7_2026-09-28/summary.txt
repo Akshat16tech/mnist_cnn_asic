@@ -1,0 +1,15 @@
+Standalone OpenSTA on so_9cb842f_eco2 final netlist; SRAM TT Liberty at every corner (the only one shipped); signoff SDC, propagated clocks.
+SS 100C 1.60V + max SPEF: WNS_SETUP 1.6672778713200387e-9 TNS_SETUP 0.0 
+FF n40C 1.95V + min SPEF: WHS_HOLD 3.1154534507749077e-10 THS_HOLD 0.0 WNS_SETUP_FF 1.166280227948846e-8 
+SS max slew violators (limit 0.75 ns): 949; worst: _38384_/A2 0.75 1.13 -0.38 (VIOLATED)
+SS setup by path type (fraction of period, worst slack, zero-slack period):
+  reg->reg   1.000    1.667 Tmin  28.333  _42632_ (rising edge-triggered flip-flop -> _42816_ (rising edge-triggered flip-flop
+  sram->reg  0.500    6.605 Tmin  16.790  u_feat_buf.g_sram[3].u_sram -> _41441_ (rising edge-triggered flip-flop
+  in->reg    1.000   14.078 Tmin  15.922  s_awaddr[2] (input port clocked by clk) -> _40857_ (rising edge-triggered flip-flop
+  reg->out   1.000   17.771 Tmin  12.229  _42666_ (rising edge-triggered flip-flop -> s_wready (output port clocked by clk)
+  reg->sram  1.000   19.593 Tmin  10.407  _41919_ (rising edge-triggered flip-flop -> u_weight_buf.g_sram[0].u_sram
+FF hold by path type (worst slack):
+  reg->reg      0.312  _42242_ (rising edge-triggered flip-flop -> _42243_ (rising edge-triggered flip-flop
+  reg->sram     0.398  _41152_ (rising edge-triggered flip-flop -> u_feat_buf.g_sram[2].u_sram
+  in->reg       0.464  s_wdata[15] (input port clocked by clk) -> _40862_ (rising edge-triggered flip-flop
+TT (flow, max_tt): reg->reg Tmin 15.087 ns; sram->reg half-cycle (SRAM Liberty dout timing_type falling_edge) Tmin 9.603 ns.

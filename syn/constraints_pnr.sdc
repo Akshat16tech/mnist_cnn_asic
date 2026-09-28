@@ -288,7 +288,7 @@ set_input_transition 0.15 [get_ports clk]
 set_load 0.05 [all_outputs]
 
 set_max_transition 0.75 [current_design]
-set_max_fanout     14   [current_design]   ;# PnR only (LIM-20): room for antenna diodes added after repair; signoff SDC keeps 16
+set_max_fanout     12   [current_design]   ;# PnR only (LIM-20, LIM-22): room for up to 4 antenna diodes added after repair; signoff SDC keeps 16
 
 set_timing_derate -cell_delay -data -late  1.05
 set_timing_derate -cell_delay -data -early 0.95
