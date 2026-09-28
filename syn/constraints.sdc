@@ -281,7 +281,10 @@ assert_nonempty [all_outputs]   "all_outputs (output delay + load)"
 # latency. Not changed: doing so alters every timing number in the project
 # and no run exists with it excluded. To exclude:
 #   set_driving_cell ... [remove_from_collection [all_inputs] [get_ports clk]]
-set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin Y [all_inputs]
+# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+# driving 1,726 um to the clock root at 1.05 ns slew. clk now gets the same 0.15 ns edge as set_clock_transition.
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin Y [all_inputs -no_clocks]
+set_input_transition 0.15 [get_ports clk]
 set_load 0.05 [all_outputs]
 
 set_max_transition 0.75 [current_design]

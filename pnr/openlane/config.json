@@ -1,6 +1,6 @@
 {
     "DESIGN_NAME": "mnist_cnn_top",
-    "PNR_SDC_FILE": "dir::../../syn/constraints.sdc",
+    "PNR_SDC_FILE": "dir::../../syn/constraints_pnr.sdc",
     "SIGNOFF_SDC_FILE": "dir::../../syn/constraints.sdc",
     "VERILOG_FILES": [
         "dir::../../rtl/top/mnist_cnn_top.v",
@@ -101,6 +101,7 @@
     ],
     "RUN_KLAYOUT_DRC": true,
     "RUN_MAGIC_DRC": false,
+    "CTS_MAX_SLEW": 0.5,
     "RUN_IRDROP_REPORT": true,
     "LVS_FLATTEN_CELLS": [
         "mnist_cnn_top"
