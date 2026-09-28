@@ -1,0 +1,30 @@
+Run so_9cb842f (config 9cb842f: LIM-19 RC calibration, LIM-20 clock source + CTS_MAX_SLEW 0.5 + PnR SDC fanout 14, LIM-21 clustering 13 / 100 um). Launched 12:55:31, watcher end 15:08:38.
+design__lvs_error__count = 0
+design__lvs_device_difference__count = 0
+design__lvs_net_difference__count = 0
+design__xor_difference__count = 0
+klayout__drc_error__count = 0
+route__drc_errors = 0
+timing__setup_vio__count = 0
+timing__hold_vio__count = 0
+design__max_slew_violation__count = 220
+design__max_cap_violation__count = 0
+design__max_fanout_violation__count = 2
+antenna__violating__nets = 47
+antenna__violating__pins = 59
+ir__drop__worst = 0.000162
+power__total = 0.021519090980291367
+design__instance__count = 58693
+route__wirelength = 1391589
+timing__setup__ws {'nom_tt_025C_1v80': 10.266, 'min_tt_025C_1v80': 10.338, 'max_tt_025C_1v80': 10.194}
+timing__hold__ws {'nom_tt_025C_1v80': 0.616, 'min_tt_025C_1v80': 0.646, 'max_tt_025C_1v80': 0.575}
+clock__skew__worst_setup {'nom_tt_025C_1v80': 0.806, 'min_tt_025C_1v80': 0.785, 'max_tt_025C_1v80': 0.827}
+max_tt_025C_1v80 slew by limit:  220 0.040000;
+max_tt_025C_1v80 fanout: fanout369/X 18;fanout456/X 18;
+min_tt_025C_1v80 slew by limit:  220 0.040000;
+min_tt_025C_1v80 fanout: fanout369/X 18;fanout456/X 18;
+nom_tt_025C_1v80 slew by limit:  220 0.040000;
+nom_tt_025C_1v80 fanout: fanout369/X 18;fanout456/X 18;
+fanout nets load mix (measured 14:47): fanout369 net369 18 = 12 and3/B + 2 or4b/D_N + 4 diode; fanout456 net456 18 = 12 and3/C + 2 or4b/D_N + 4 diode
+antenna (47-openroad-checkantennas-1): {'antenna__violating__nets': 47, 'antenna__violating__pins': 59, 'route__antenna_violation__count': 47, 'design__instance__count__class:antenna_cell': 423, 'antenna_diodes_count': 376}
+Magic messages: console ERROR lines 36; not-allowed Magic error lines: 0
