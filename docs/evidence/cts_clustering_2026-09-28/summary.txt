@@ -1,0 +1,43 @@
+CTS clustering test, 2026-09-28, CTS-stage STA (step OpenROAD.STAMidPNR-1, nom corner), max_tt not run at this step.
+All runs: RC calibration loaded (LIM-19). Runs after 4d0708f: PnR SDC max_fanout 14, clk input transition 0.15, CTS_MAX_SLEW 0.5 (LIM-20). Config before LIM-21: size 16 (project), diameter 50 (default).
+
+== so_4187da2: size 16 diameter 50 max_slew None sdc constraints.sdc
+   CTS log: 404 clock buffers;number of sinks after clustering: 388;
+   fanout violators: 6 (limit 16); branch 6 [18:1 19:3 22:1 23:1 ]; leaf 0 []; other 0
+   slew at 0.75: 5 [clkbuf_0_clk/A 1.302869;clk 1.281057;u_feat_buf.g_sram[0].u_sram/clk0 0.787104;u_feat_buf.g_sram[1].u_sram/clk0 0.779129;]; at 0.04 (SRAM, LIM-15): 220; cap: 0
+   setup ws [10.225] hold ws (before hold repair) [-2.485] skew [0.942]
+
+== stgcts16_4d0708f: size 16 diameter 50 max_slew 0.5 sdc constraints_pnr.sdc
+   CTS log: 413 clock buffers;number of sinks after clustering: 384;
+   fanout violators: 11 (limit 14); branch 11 [15:4 16:2 17:1 20:3 23:1 ]; leaf 0 []; other 0
+   slew at 0.75: 0 []; at 0.04 (SRAM, LIM-15): 220; cap: 0
+   setup ws [9.863] hold ws (before hold repair) [-1.51] skew [1.021]
+
+== stgcts12_4d0708f: size 12 diameter 50 max_slew 0.5 sdc constraints_pnr.sdc
+   CTS log: 415 clock buffers;number of sinks after clustering: 385;
+   fanout violators: 10 (limit 14); branch 10 [15:3 16:2 17:1 20:2 21:1 23:1 ]; leaf 0 []; other 0
+   slew at 0.75: 0 []; at 0.04 (SRAM, LIM-15): 220; cap: 0
+   setup ws [9.824] hold ws (before hold repair) [-1.51] skew [0.884]
+
+== stgdia2x_4d0708f: size 14 diameter 100 max_slew 0.5 sdc constraints_pnr.sdc
+   CTS log: 276 clock buffers;number of sinks after clustering: 234;
+   fanout violators: 57 (limit 14); branch 0 []; leaf 57 [15:57 ]; other 0
+   slew at 0.75: 0 []; at 0.04 (SRAM, LIM-15): 220; cap: 0
+   setup ws [10.157] hold ws (before hold repair) [-1.335] skew [0.805]
+
+== stgdia3x_4d0708f: size 14 diameter 150 max_slew 0.5 sdc constraints_pnr.sdc
+   CTS log: 227 clock buffers;number of sinks after clustering: 215;
+   fanout violators: 87 (limit 14); branch 5 [16:1 17:1 19:1 23:1 24:1 ]; leaf 82 [15:82 ]; other 0
+   slew at 0.75: 16 [u_feat_buf.g_sram[0].u_sram/clk0 1.179634;u_feat_buf.g_sram[1].u_sram/clk0 1.175673;u_feat_buf.g_sram[0].u_sram/clk1 1.164106;u_feat_buf.g_sram[6].u_sram/clk0 1.160918;]; at 0.04 (SRAM, LIM-15): 220; cap: 0
+   setup ws [10.203] hold ws (before hold repair) [-1.42] skew [1.042]
+
+== stgd100s13_4d0708f: size 13 diameter 100 max_slew 0.5 sdc constraints_pnr.sdc
+   CTS log: 285 clock buffers;number of sinks after clustering: 244;
+   fanout violators: 0 (limit ); branch 0 []; leaf 0 []; other 0
+   slew at 0.75: 0 []; at 0.04 (SRAM, LIM-15): 220; cap: 0
+   setup ws [10.182] hold ws (before hold repair) [-1.341] skew [0.769]
+
+== stgdia2x_4d0708f: loads on the violating leaf nets (why size 13, not 14):
+   56 nets: {'sky130_fd_sc_hd__clkbuf/A': 1, 'sky130_fd_sc_hd__dfxtp/CLK': 14}
+   1 nets: {'sky130_fd_sc_hd__clkbuf/A': 1, 'sky130_fd_sc_hd__dfstp/CLK': 2, 'sky130_fd_sc_hd__dfxtp/CLK': 12}
+   clkbuf load instance names (first 3): ['clkload27', 'clkload58', 'clkload77']
