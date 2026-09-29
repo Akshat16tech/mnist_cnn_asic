@@ -1,0 +1,68 @@
+# N1 reset recovery/removal: structural proof, 2026-09-29 09:37:18
+# repo HEAD ece31ee; netlist pnr/openlane/runs/so_3660582/final/nl/mnist_cnn_top.nl.v sha256 aae0300a54d35276
+== rtl/control/rst_sync.v (sha256 3037860d7b5a09af)
+/* verilator lint_off MULTITOP */
+`timescale 1ns/1ps
+module rst_sync (
+    input  wire clk,
+    input  wire rst_async,
+    output wire rst_sync_out
+);
+reg [1:0] sync_ff;
+always @(posedge clk or posedge rst_async) begin
+    if (rst_async)
+        sync_ff <= 2'b11;
+    else
+        sync_ff <= {sync_ff[0], 1'b0};
+end
+assign rst_sync_out = sync_ff[1];
+endmodule
+/* verilator lint_on MULTITOP */
+== async-reset style per RTL file
+docs/history/rtl/weight_rom.v async=0
+rtl/axi/axi_lite_slave.v async=0
+rtl/control/fsm_controller.v async=0
+rtl/control/rst_sync.v async=1
+rtl/conv/conv_engine.v async=0
+rtl/fc/fc_layer.v async=0
+rtl/mac/mac_array.v async=0
+rtl/mac/mac_unit.v async=0
+rtl/memory/bias_rom.v async=0
+rtl/memory/feature_buffer.v async=0
+rtl/memory/image_buffer.v async=0
+rtl/memory/weight_buffer.v async=0
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v async=0
+rtl/top/mnist_cnn_top.v async=0
+== flop types in routed netlist
+      2 sky130_fd_sc_hd__dfstp_1
+   2191 sky130_fd_sc_hd__dfxtp_1
+    238 sky130_fd_sc_hd__dfxtp_2
+    152 sky130_fd_sc_hd__dfxtp_4
+== pin-net traces for the 2 async flops
+== net3011
+net3011  <- sky130_fd_sc_hd__conb_1 _40826__3011 .LO  inputs {}
+== net9375
+net9375  <- sky130_fd_sc_hd__dlygate4sd3_1 hold6152 .X  inputs {'A': 'net3310'}
+   net3310  <- sky130_fd_sc_hd__dlygate4sd3_1 hold256 .X  inputs {'A': 'net9374'}
+      net9374  <- sky130_fd_sc_hd__dlygate4sd3_1 hold6151 .X  inputs {'A': '\\u_rst_sync.sync_ff[0]'}
+         \u_rst_sync.sync_ff[0]  <- sky130_fd_sc_hd__dfstp_1 _40826_ .Q  inputs {'CLK': 'clknet_leaf_19_clk', 'D': 'net3011', 'SET_B': '_00062_'}
+== _00062_
+_00062_  <- sky130_fd_sc_hd__inv_2 _20417_ .Y  inputs {'A': 'net1'}
+   net1  <- sky130_fd_sc_hd__buf_12 input1 .X  inputs {'A': 'rst'}
+      rst  <- no cell driver (port or constant)
+== _00063_
+_00063_  <- sky130_fd_sc_hd__inv_2 _40296_ .Y  inputs {'A': 'net1'}
+   net1  <- sky130_fd_sc_hd__buf_12 input1 .X  inputs {'A': 'rst'}
+      rst  <- no cell driver (port or constant)
+== dfstp_1 timing arcs (TT lib)
+      1 timing_type : "hold_rising
+      2 timing_type : "min_pulse_width
+      1 timing_type : "preset
+      1 timing_type : "recovery_rising
+      1 timing_type : "removal_rising
+      1 timing_type : "rising_edge
+      1 timing_type : "setup_rising
+== rst constraints in PnR SDC
+155:set_input_delay -max 6.0 -clock clk [get_ports rst]
+156:set_input_delay -min 0.3 -clock clk [get_ports rst]
+157:set_false_path -from [get_ports rst]
