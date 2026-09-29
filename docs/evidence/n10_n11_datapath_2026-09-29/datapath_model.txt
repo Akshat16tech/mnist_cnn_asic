@@ -1,0 +1,15 @@
+N10 analytical cycles (MACs / parallel MACs), no overheads
+  conv1  outputs   5408 terms    9 MACs   48,672 parallel 4 ideal cycles   12,168
+  conv2  outputs   1936 terms   72 MACs  139,392 parallel 4 ideal cycles   34,848
+  fc1    outputs     32 terms  400 MACs   12,800 parallel 1 ideal cycles   12,800
+  fc2    outputs     10 terms   32 MACs      320 parallel 1 ideal cycles      320
+  total MACs 201,184; ideal cycles 60,136; measured compute 344,335 (docs/evidence/cycles_per_image_2026-09-27: (68866+1) polls x 5)
+  ideal / measured = 17.5%  (overhead x5.73); per-state breakdown not measured (V17)
+
+N11 worst-case widths (int8 x int8, |product| <= 128*128)
+  conv1  terms    9 worst |acc+bias|    148,641 needs 19 bits signed (acc is 32); requant 64-bit product x27743 >>> 23 = 491 (10 bits, truncated to 32)
+  conv2  terms   72 worst |acc+bias|  1,180,260 needs 22 bits signed (acc is 32); requant 64-bit product x25890 >>> 23 = 3,642 (13 bits, truncated to 32)
+  fc1    terms  400 worst |acc+bias|  6,553,871 needs 24 bits signed (acc is 32); requant 64-bit product x11882 >>> 23 = 9,283 (15 bits, truncated to 32)
+  fc2    terms   32 worst |acc+bias|    524,557 needs 21 bits signed (acc is 32)
+  largest |bias| per layer: {'conv1': 1185, 'conv2': 612, 'fc1': 271, 'fc2': 269}
+Note for V5: RTL requant truncates (arithmetic shift); model/quantize.py uses np.round. Golden model must match the RTL.
