@@ -1,0 +1,64 @@
+# Hold over-fix root cause, run 8
+== resolved hold config
+GRT_RESIZER_FIX_HOLD_FIRST False
+GRT_RESIZER_HOLD_MAX_BUFFER_PCT 50
+GRT_RESIZER_HOLD_SLACK_MARGIN 0.8
+HEURISTIC_ANTENNA_THRESHOLD 90
+HOLD_VIOLATION_CORNERS ['*']
+PL_RESIZER_FIX_HOLD_FIRST False
+PL_RESIZER_HOLD_MAX_BUFFER_PCT 50
+PL_RESIZER_HOLD_SLACK_MARGIN 0.1
+PL_ROUTABILITY_OVERFLOW_THRESHOLD None
+RSZ_CORNERS ['max_ss_100C_1v60', 'max_tt_025C_1v80', 'nom_tt_025C_1v80', 'min_ff_n40C_1v95']
+WIRE_LENGTH_THRESHOLD None
+== OpenLane defaults
+2256:            "PL_RESIZER_HOLD_SLACK_MARGIN",
+2259-            default=0.1,
+2325:            "GRT_RESIZER_HOLD_SLACK_MARGIN",
+2328-            default=0.05,
+== commit that set 0.8
+013c252 2026-09-26 Signoff fixes: project magicrc for SRAM stream-out, post-GRT hold margin 0.8 ns
+
+Magic stream-out failed on 10 SRAM leaf cells because the PDK magicrc puts the SRAM .mag views on the search path. A stream-out-only A/B from so_6cb33c4's saved state: PDK magicrc 20 Calma errors, exit 2; project magicrc without those 2 lines 0 errors, exit 0. GRT_RESIZER_HOLD_SLACK_MARGIN 0.8 ns targets the 27 input-port hold violations (worst -0.466 ns). Resolved config differs from the floorplan winner only in these 2 settings. Evidence docs/evidence/magic_streamout_fix_2026-09-26/summary.txt.
+
+== hold buffers after steps
+36-openroad-resizertimingpostcts 2066
+43-openroad-resizertimingpostgrt 8543
+== repair buffers by name prefix (final)
+   8543 hold
+   1888 fanout
+    925 wire
+    153 load_slew
+     88 max_length
+     70 max_cap
+     46 input
+      9 output
+== hold buffer masters (final)
+   8260 sky130_fd_sc_hd__dlygate4sd3_1
+     87 sky130_fd_sc_hd__buf_4
+     69 sky130_fd_sc_hd__clkbuf_4
+     55 sky130_fd_sc_hd__clkbuf_8
+     41 sky130_fd_sc_hd__buf_6
+     25 sky130_fd_sc_hd__buf_8
+      2 sky130_fd_sc_hd__buf_12
+      1 sky130_fd_sc_hd__clkdlybuf4s25_1
+      1 sky130_fd_sc_hd__clkbuf_16
+      1 sky130_fd_sc_hd__buf_2
+      1 sky130_fd_sc_hd__buf_1
+== input-port hold at min_ff (flow min.rpt, 1000 worst paths)
+0.820739 s_araddr[2]
+0.854830 s_wdata[31]
+== highest-fanout nets in the synthesis netlist
+2605 clk
+1404 _16382_
+1110 \u_fsm.state[3]
+455 _16380_
+372 \u_conv.mac_en
+296 _16328_
+292 rst_synced
+183 \u_fc.mac_en
+== worst setup path start at steps 12 and 30
+Startpoint: _41913_ (rising edge-triggered flip-flop clocked by clk)
+                                            -12.756168   slack (VIOLATED)
+Startpoint: _41913_ (rising edge-triggered flip-flop clocked by clk)
+                                            -53.714607   slack (VIOLATED)

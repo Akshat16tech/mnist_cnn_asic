@@ -1,0 +1,11 @@
+max_delay/setup group clk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+u_weight_buf.g_sram[0].u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)   30.402    4.643   25.758 (MET)
+u_weight_buf.g_sram[1].u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)   30.349    4.393   25.957 (MET)
+u_feat_buf.g_sram[1].u_sram/addr1[3] (sky130_sram_1kbyte_1rw1r_8x1024_8)   30.334    4.082   26.252 (MET)
+u_feat_buf.g_sram[2].u_sram/addr1[3] (sky130_sram_1kbyte_1rw1r_8x1024_8)   30.414    4.134   26.281 (MET)
+u_feat_buf.g_sram[1].u_sram/addr1[5] (sky130_sram_1kbyte_1rw1r_8x1024_8)   30.334    4.043   26.291 (MET)
+

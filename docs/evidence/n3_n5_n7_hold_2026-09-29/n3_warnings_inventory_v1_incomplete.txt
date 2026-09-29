@@ -1,0 +1,14 @@
+# run pnr/openlane/runs/so_3660582: 13 unique warning/error keys, 73 lines
+WARNING STA-1140          28  steps 23 [13-floorplan, 17-cutrows, 18-tapendcapinser ...]  e.g. /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte
+WARNING DRT-0349          10  steps 1 [45-detailedroutin]  e.g. LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+WARNING ORD-0039           8  steps 8 [14-checkmacroante, 15-setpowerconnec, 16-manualmacropla ...]  e.g. .openroad ignored with -python
+WARNING ODB-0220           5  steps 2 [13-floorplan, 61-checkdesignant]  e.g. WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+WARNING YOSYS/other        4  steps 4 [30-stamidpnr, 35-1, 37-2 ...]  e.g. There are 44 unconstrained endpoints.
+WARNING YOSYS/other        4  steps 2 [58-streamout, 60-writelef]  e.g. Calma reading is not undoable!  I hope that's OK.
+WARNING GRT-0097           3  steps 3 [30-stamidpnr, 35-1, 37-2]  e.g. No global routing found for nets.
+WARNING OPENLANE           2  steps 2 [14-checkmacroante, 61-checkdesignant]  e.g. Cell 'sky130_sram_1kbyte_1rw1r_8x1024_8' has (16) output pin(s) without antenna diffusion information. They might not be driven.
+WARNING RSZ-0065           2  steps 2 [31-repairdesignpo, 40-repairdesignpo]  e.g. max wire length less than 4100u increases wire delays.
+WARNING YOSYS/other        2  steps 1 [62-xor]  e.g. --- Skipping 235/4… ---
+WARNING YOSYS/other        2  steps 1 [68-lvs]  e.g. netgen command 'format' use fully-qualified name '::netgen::format'
+WARNING YOSYS/other        2  steps 1 [68-lvs]  e.g. A case-insensitive file has been read and so the	verilog file must be treated case-insensitive to match.
+WARNING OPENLANE           1  steps 1 [14-checkmacroante]  e.g. Cell 'sky130_sram_1kbyte_1rw1r_8x1024_8' has (34) input pin(s) without antenna gate information. They might not be connected to a gate.

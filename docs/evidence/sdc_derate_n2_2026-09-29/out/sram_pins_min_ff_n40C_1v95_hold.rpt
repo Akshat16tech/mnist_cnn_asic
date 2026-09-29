@@ -1,0 +1,11 @@
+min_delay/hold group clk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+u_feat_buf.g_sram[2].u_sram/din0[1] (sky130_sram_1kbyte_1rw1r_8x1024_8)    1.301    1.940    0.639 (MET)
+u_feat_buf.g_sram[2].u_sram/din0[7] (sky130_sram_1kbyte_1rw1r_8x1024_8)    1.301    1.954    0.653 (MET)
+u_feat_buf.g_sram[5].u_sram/din0[4] (sky130_sram_1kbyte_1rw1r_8x1024_8)    1.260    1.917    0.657 (MET)
+u_feat_buf.g_sram[4].u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)    1.147    1.809    0.662 (MET)
+u_feat_buf.g_sram[5].u_sram/din0[0] (sky130_sram_1kbyte_1rw1r_8x1024_8)    1.260    1.928    0.668 (MET)
+
