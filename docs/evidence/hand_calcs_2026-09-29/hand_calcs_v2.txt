@@ -1,0 +1,14 @@
+1. Clock switching power, nom_tt: sinks 3034, wire C 8.896 pF (SPEF), pin C 6.956 pF (Liberty)
+   hand (wire + pin) x 1.8^2 x 33.33 MHz = 1.712 mW; report Clock switching 1.726 mW; difference -0.8%
+2. Elmore, net _00007_: _41446_/Q -> fanout2727/A (sky130_fd_sc_hd__buf_8, pin C 7.007 fF); wire C 18.013 fF over 4 resistors, 133.98 ohm
+   hand Elmore 1.618 ps; SDF: (INTERCONNECT _41446_.Q fanout2727.A (0.002:0.002:0.002) (0.002:0.002:0.002))  (SDF resolution 1 ps)
+3. Total power per corner (power.rpt Total, mW):
+   max_ff_n40C_1v95   23.061
+   max_ss_100C_1v60   20.302
+   max_tt_025C_1v80   21.783
+   min_ff_n40C_1v95   22.733
+   min_ss_100C_1v60   20.083
+   min_tt_025C_1v80   21.503
+   nom_ff_n40C_1v95   22.905
+   nom_ss_100C_1v60   20.198
+   nom_tt_025C_1v80   21.649
