@@ -1,0 +1,24 @@
+Run so_3660582 (config 3660582: LIM-23 9 corners, RSZ max_ss/max_tt/nom_tt/min_ff, PnR fanout 12). Launched 00:10:04, paused 00:27-00:29 for a corner check, watcher end 02:28:53.
+post-PnR STA per corner: setup ws, hold ws, slew, cap, fanout
+  max_ff_n40C_1v95       11.286   0.703 204 0 0
+  max_ss_100C_1v60        1.134   2.446 230 0 0
+  max_tt_025C_1v80        9.826   1.152 220 0 0
+  min_ff_n40C_1v95       11.414   0.657 199 0 0
+  min_ss_100C_1v60        2.039   2.367 222 0 0
+  min_tt_025C_1v80        9.968   1.123 220 0 0
+  nom_ff_n40C_1v95       11.356   0.679 201 0 0
+  nom_ss_100C_1v60        1.618   2.445 222 0 0
+  nom_tt_025C_1v80        9.903   1.153 220 0 0
+max_ss_100C_1v60 slew at 0.75 ns: u_feat_buf.g_sram[1].u_sram/csb1 0.869229;u_feat_buf.g_sram[4].u_sram/csb1 0.805241;wire1206/A 0.784908;wire1207/X 0.782459;fanout165/A 0.780339;fanout166/A 0.780300;fanout164/A 0.780269;_33584_/A2 0.780246;_33583_/A2 0.780226;_33551_/Y 0.780197;
+nom_ss_100C_1v60 slew at 0.75 ns: u_feat_buf.g_sram[1].u_sram/csb1 0.837311;u_feat_buf.g_sram[4].u_sram/csb1 0.788781;
+min_ss_100C_1v60 slew at 0.75 ns: u_feat_buf.g_sram[1].u_sram/csb1 0.793978;u_feat_buf.g_sram[4].u_sram/csb1 0.754014;
+design__lvs_error__count = 0
+design__xor_difference__count = 0
+klayout__drc_error__count = 0
+route__drc_errors = 0
+antenna__violating__nets = 64
+design__disconnected_pin__count = 88
+design__critical_disconnected_pin__count = 0
+design__instance__count = 63071
+power__total = 0.02306126430630684
+Root cause of the SS slews: DESIGN_REPAIR_MAX_SLEW_PCT 5 (project, from bulk config snapshot 58a9425, no rationale; OpenLane default 20), GRT_DESIGN_REPAIR_MAX_SLEW_PCT 10 (default); worst post-route overshoot 16% (u_feat_buf.g_sram[1].u_sram/csb1, 0.869 ns, net _00050_ from or3b_4, 1 load).

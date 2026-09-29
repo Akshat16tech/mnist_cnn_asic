@@ -116,7 +116,8 @@
         "mnist_cnn_top"
     ],
     "DESIGN_REPAIR_REMOVE_BUFFERS": false,
-    "DESIGN_REPAIR_MAX_SLEW_PCT": 5,
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 20,
+    "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 20,
     "EXTRA_VERILOG_MODELS": [
         "dir::../../rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v"
     ],
