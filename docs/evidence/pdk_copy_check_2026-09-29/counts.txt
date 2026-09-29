@@ -1,0 +1,42 @@
+flow sky130A path mentions in pnr/openlane/runs/so_ef854d9/resolved.json:
+    929 /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/
+hd libs in pnr/openlane/runs/so_ef854d9/resolved.json:
+      1 sky130_fd_sc_hd__ff_n40C_1v95.lib
+      1 sky130_fd_sc_hd__ss_100C_1v60.lib
+      1 sky130_fd_sc_hd__tt_025C_1v80.lib
+ff_n40C_1v95: removed 6, added 459501, removed non-ground 0, added ccsn lines 55490
+tt_025C_1v80: removed 6, added 12, removed non-ground 0, added ccsn lines 0
+ss_100C_1v60: removed 6, added 12, removed non-ground 0, added ccsn lines 0
+repo files mentioning PDK_ROOT or OpenLane/pdks: 32; columns: 0fe599b2 hits, 78b7bc32 hits, pdks/sky130A hits, PDK_ROOT hits, path
+    0     0     0     2 scripts/magic_drc_hybrid.sh
+    0     0     0     1 docs/evidence/floorplan_analysis_2026-09-25/README.txt
+    1     0     0     1 docs/evidence/floorplan_analysis_2026-09-25/pin_map.txt
+    1     0     0     0 docs/evidence/hand_calcs_2026-09-29/hand_calcs_v2.py
+    1     0     0     0 docs/evidence/hand_calcs_2026-09-29/hand_calcs.py
+    4     0     0     0 docs/evidence/weights_sram_2026-09-26/src/full_grt_globalrouting.log
+    2     0     0     0 docs/evidence/sta_corners_eco7_2026-09-28/sta_ff.tcl
+    2     0     0     0 docs/evidence/sta_corners_eco7_2026-09-28/sta_ss.tcl
+    1     0     0     0 docs/evidence/eqy_2d81b63/mnist.eqy
+    0     0     0     2 docs/evidence/magic_streamout_fix_2026-09-26/summary.txt
+    1     0     0     0 docs/evidence/magic_drc_hybrid_run5_2026-09-28/summary.txt
+    1     0     0     0 docs/evidence/n3_n5_n7_hold_2026-09-29/n3_warnings_inventory_v1_incomplete.txt
+    1     0     0     0 docs/evidence/n3_n5_n7_hold_2026-09-29/n3_warnings_inventory_v2.txt
+    2     0     0     0 docs/evidence/sdc_derate_n2_2026-09-29/src/sta_max_ss_100C_1v60.tcl
+    2     0     0     0 docs/evidence/sdc_derate_n2_2026-09-29/src/sta_max_tt_025C_1v80.tcl
+    2     0     0     0 docs/evidence/sdc_derate_n2_2026-09-29/src/sta_nom_ss_100C_1v60.tcl
+    2     0     0     0 docs/evidence/sdc_derate_n2_2026-09-29/src/sram_pins_max_ss_100C_1v60.tcl
+    2     0     0     0 docs/evidence/sdc_derate_n2_2026-09-29/src/sram_pins_min_ff_n40C_1v95.tcl
+    2     0     0     0 docs/evidence/sdc_derate_n2_2026-09-29/src/sta_min_ff_n40C_1v95.tcl
+    2     0     0     0 docs/evidence/sdc_derate_n2_2026-09-29/src/sta_nom_ff_n40C_1v95.tcl
+    2     0     0     0 docs/evidence/sdc_derate_n2_2026-09-29/src/sta_max_ff_n40C_1v95.tcl
+    2     0     0     0 docs/evidence/sdc_derate_n2_2026-09-29/src/sta_min_ss_100C_1v60.tcl
+    2     0     0     0 docs/evidence/sdc_derate_n2_2026-09-29/src/sta_nom_tt_025C_1v80.tcl
+    2     0     0     0 docs/evidence/sdc_derate_n2_2026-09-29/src/sta_min_tt_025C_1v80.tcl
+    1     0     0     0 docs/evidence/tool_versions_2026-09-26.txt
+    2     0     0     0 docs/evidence/eqy_2026-09-07/v0_openlane_generated.eqy
+    1     0     0     0 docs/evidence/eqy_2026-09-07/final.eqy
+    1     0     0     0 docs/evidence/eqy_2026-09-07/gold.ys
+    1     0     0     0 docs/evidence/eqy_2026-09-07/gate.ys
+    1     0     0     0 docs/evidence/sram_antenna_2026-09-29/sram_gate_area.txt
+    4     0     0     0 docs/evidence/n14_n15_synthesis_2026-09-29/n15_hier.ys
+    3     0     0     0 docs/evidence/n14_n15_synthesis_2026-09-29/n14_synthesis_triage.txt
