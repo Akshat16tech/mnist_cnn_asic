@@ -12,7 +12,7 @@ Two files, one design: `syn/constraints.sdc` (signoff STA) and `syn/constraints_
 | set_clock_transition | 0.15 ns | Ideal-clock edge rate before CTS; ignored once the clock is propagated | OpenROAD propagates after CTS (cts.tcl, rcx.tcl) |
 | set_input_transition on clk | 0.15 ns | The clk pin is driven by a clock source, not a logic cell; the old inv_2 model gave 1.05 ns at the clock root | LIM-20 |
 
-Known gap: before CTS the same 0.5 ns uncertainty stands in for skew, but the measured skew after CTS is 0.827 ns (LIM-21). Pre-CTS optimization therefore sees about 0.33 ns less pessimism than reality. This only affects the placement-stage slack, which is not a signoff number.
+Known gap: before CTS the same 0.5 ns uncertainty stands in for skew, but the measured skew at CTS-stage STA is 0.769 ns (LIM-21). Pre-CTS optimization therefore sees about 0.27 ns less pessimism than reality. This only affects the placement-stage slack, which is not a signoff number.
 
 ## Inputs and outputs
 
