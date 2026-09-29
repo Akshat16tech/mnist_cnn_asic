@@ -1,0 +1,39 @@
+# N14 synthesis log triage, run 8 (pnr/openlane/runs/so_3660582/06-yosys-synthesis/yosys-synthesis.log)
+== every line matching latch
+312:     4/9: $0\done_latch[0:0]
+716:28. Executing PROC_DLATCH pass (convert process syncs to latches).
+717:No latch inferred for signal `\bias_rom.\data_out' from process `\bias_rom.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/bias_rom.v:28$485'.
+816:Creating register for signal `\axi_lite_slave.\done_latch' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:58$926'.
+3140:Adding SRST signal on $flatten\u_axi.$procdff$5832 ($dff) from module mnist_cnn_top (D = $flatten\u_axi.$procmux$1286_Y, Q = \u_axi.done_latch, rval = 1'0).
+3141:Adding EN signal on $auto$ff.cc:266:slice$7622 ($sdff) from module mnist_cnn_top (D = 1'1, Q = \u_axi.done_latch).
+6245:[INFO] Applying latch mapping from '/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v'…
+6249:190.1. Executing Verilog-2005 frontend: /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v
+6250:Parsing Verilog input from `/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v' to AST representati
+6251:Generating RTLIL representation for module `\$_DLATCH_P_'.
+6252:Generating RTLIL representation for module `\$_DLATCH_N_'.
+== multiple drivers / undriven: 0
+== Warning lines: 0
+== opt_clean removals
+Removed 12 unused modules.
+Removed 0 unused modules.
+Removed 703 unused cells and 2488 unused wires.
+Removed 0 unused cells and 727 unused wires.
+Removed 0 unused cells and 13 unused wires.
+Removed 89 unused cells and 90 unused wires.
+Removed 323 unused cells and 435 unused wires.
+Removed 0 unused cells and 147 unused wires.
+Removed 0 unused cells and 106 unused wires.
+Removed 14 unused cells and 75 unused wires.
+Removed 49 unused cells and 318 unused wires.
+Removed 0 unused cells and 2 unused wires.
+Removed 2 unused cells and 725 unused wires.
+Removed 44 unused cells and 73 unused wires.
+Removed 58 unused cells and 121 unused wires.
+Removed 2801 unused cells and 15856 unused wires.
+Removed 4 unused cells and 51 unused wires.
+Removed 0 unused cells and 1 unused wires.
+Removed 18 unused cells and 7574 unused wires.
+Removed 0 unused cells and 24 unused wires.
+Removed 0 unused modules.
+Removed 15 unused cells and 267 unused wires.
+Removed 90 unused cells and 30326 unused wires.
