@@ -188,6 +188,8 @@ proc assert_nonempty {coll name} {
 # It also assumes a reset-removal check exists to bound. None does.
 #   sky130_fd_sc_hd has no reset flop. Synthesis mapped 2,510 dfxtp_2 and
 #   2 dfstp_2 (06-yosys-synthesis/reports/stat.rpt). dfxtp_2 has NO reset pin.
+#   CORRECTION 2026-09-29 (N1): sky130_fd_sc_hd does have reset flops (dfrtp_1/2/4, dfstp_1/2/4); this design
+#   uses none outside u_rst_sync. Post-PnR the 2 synchronizer flops are dfstp_1. Evidence docs/evidence/reset_sync_n1_2026-09-29.
 #   Every synchronous reset became a mux on the data path -- rst_conv appears
 #   at 123 sites as .A/.B/.B1 inputs to and2/nor2/a21o cells. Recovery and
 #   removal apply to async set/reset pins; there are none.
@@ -287,11 +289,17 @@ set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin Y [all_inputs -no_clocks]
 set_input_transition 0.15 [get_ports clk]
 set_load 0.05 [all_outputs]
 
-set_max_transition 0.75 [current_design]
-set_max_fanout     12   [current_design]   ;# PnR only (LIM-20, LIM-22): room for up to 4 antenna diodes added after repair; signoff SDC keeps 16
+# 2026-09-29 (R1, run 9 so_ece31ee): PnR-only limits below signoff. Run 9 ended with 2 ss slew nets (nor4_1 0.822 ns, a2111oi_1 0.750 ns
+# vs 0.75) that met the pre-route target and crossed it after detailed routing, and 1 fanout net at 17 (12 logic loads + 5 antenna diodes).
+# PnR 0.6 ns and fanout 10 leave room for routed wire and post-repair diodes; the signoff SDC keeps 0.75 ns and 16.
+set_max_transition 0.6 [current_design]
+set_max_fanout     10   [current_design]   ;# PnR only (LIM-20, LIM-22, R1): room for up to 6 antenna diodes added after repair; signoff SDC keeps 16
 
-set_timing_derate -cell_delay -data -late  1.05
-set_timing_derate -cell_delay -data -early 0.95
+# 2026-09-29 (N2): full OCV derate, the same form as OpenLane base.sdc: clock and data paths, cell and net delays.
+# The previous "-cell_delay -data" form left clock-tree and wire OCV unmodelled. Measured on run 8 at all 9 corners
+# (docs/evidence/sdc_derate_n2_2026-09-29): worst setup 1.134 -> 0.970 ns, worst hold 0.657 -> 0.562 ns, TNS 0. CRPR on (same_pin).
+set_timing_derate -early 0.95
+set_timing_derate -late  1.05
 
 # ---------------------------------------------------------------------------
 # Manual buffer trees: protect sizing, not just existence.
