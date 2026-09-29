@@ -1,0 +1,12 @@
+# N2 derate check on run 8 final (so_3660582). base = syn/constraints.sdc (derate -cell_delay -data only); full = OpenLane base.sdc derate (-early 0.95 -late 1.05, all arcs), CRPR on
+corner             flow_setup base_setup full_setup flow_hold base_hold full_hold  match
+max_ff_n40C_1v95      11.2857     11.286     11.207    0.7026     0.703     0.597  OK
+max_ss_100C_1v60       1.1342      1.134      0.970    2.4458     2.446     2.259  OK
+max_tt_025C_1v80       9.8258      9.826      9.716    1.1517     1.152     1.023  OK
+min_ff_n40C_1v95      11.4140     11.414     11.344    0.6566     0.657     0.562  OK
+min_ss_100C_1v60       2.0393      2.039      1.851    2.3668     2.367     2.158  OK
+min_tt_025C_1v80       9.9685      9.968      9.869    1.1225     1.123     0.985  OK
+nom_ff_n40C_1v95      11.3561     11.356     11.282    0.6789     0.679     0.579  OK
+nom_ss_100C_1v60       1.6176      1.618      1.420    2.4447     2.445     2.226  OK
+nom_tt_025C_1v80       9.9029      9.903      9.799    1.1530     1.153     1.009  OK
+corners 9; base mismatches 0; full-derate worst setup 0.970 ns, worst hold 0.562 ns, TNS setup 0.000, TNS hold 0.000

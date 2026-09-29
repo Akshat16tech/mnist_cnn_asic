@@ -1,0 +1,47 @@
+Startpoint: _41152_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[2].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock source latency
+   0.000    0.000 ^ clk (in)
+   0.420    0.420 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.434    0.854 ^ clkbuf_1_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.386    1.240 ^ clkbuf_2_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.424    1.664 ^ clkbuf_3_1_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.397    2.061 ^ clkbuf_4_2_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.318    2.378 ^ clkbuf_5_4__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.303    2.681 ^ clkbuf_leaf_57_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.003    2.684 ^ _41152_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.616    3.300 ^ _41152_/Q (sky130_fd_sc_hd__dfxtp_1)
+   1.077    4.378 ^ hold3542/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.510    4.888 ^ _20870_/X (sky130_fd_sc_hd__mux2_8)
+   0.455    5.343 ^ wire661/X (sky130_fd_sc_hd__buf_12)
+   0.089    5.431 ^ u_feat_buf.g_sram[2].u_sram/din0[1] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            5.431   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock source latency
+   0.000    0.000 ^ clk (in)
+   0.464    0.464 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.512    0.976 ^ clkbuf_1_1_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.506    1.482 ^ clkbuf_2_2_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.479    1.961 ^ clkbuf_3_4_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.431    2.392 ^ clkbuf_4_8_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.551    2.943 ^ clkbuf_5_16__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.080    3.022 ^ u_feat_buf.g_sram[2].u_sram/clk0 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.250    3.272   clock uncertainty
+  -0.044    3.228   clock reconvergence pessimism
+  -0.056    3.172   library hold time
+            3.172   data required time
+-----------------------------------------------------------
+            3.172   data required time
+           -5.431   data arrival time
+-----------------------------------------------------------
+            2.259   slack (MET)
+
+

@@ -1,0 +1,48 @@
+Startpoint: _41439_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _43035_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock source latency
+   0.000    0.000 ^ clk (in)
+   0.178    0.178 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.157    0.335 ^ clkbuf_1_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.132    0.467 ^ clkbuf_2_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.145    0.613 ^ clkbuf_3_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.130    0.743 ^ clkbuf_4_1_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.168    0.911 ^ clkbuf_5_2__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.130    1.041 ^ clkbuf_leaf_5_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.000    1.042 ^ _41439_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.283    1.324 v _41439_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.173    1.497 ^ _20279_/Y (sky130_fd_sc_hd__inv_2)
+   0.038    1.535 v _40033_/Y (sky130_fd_sc_hd__nand2_1)
+   0.075    1.610 v _40034_/X (sky130_fd_sc_hd__o211a_1)
+   0.337    1.947 v hold7973/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.000    1.947 v _43035_/D (sky130_fd_sc_hd__dfxtp_1)
+            1.947   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock source latency
+   0.000    0.000 ^ clk (in)
+   0.197    0.197 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.186    0.383 ^ clkbuf_1_1_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.174    0.557 ^ clkbuf_2_2_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.167    0.724 ^ clkbuf_3_4_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.156    0.880 ^ clkbuf_4_9_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.171    1.052 ^ clkbuf_5_18__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.140    1.192 ^ clkbuf_leaf_66_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.000    1.192 ^ _43035_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.250    1.442   clock uncertainty
+  -0.019    1.423   clock reconvergence pessimism
+  -0.039    1.385   library hold time
+            1.385   data required time
+-----------------------------------------------------------
+            1.385   data required time
+           -1.947   data arrival time
+-----------------------------------------------------------
+            0.562   slack (MET)
+
+
