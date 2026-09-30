@@ -11,15 +11,17 @@ The full table, one row per run, is `docs/qor.csv`, generated from `forensics/le
 | fp_base_707e3eb | 9 SRAM macros, weights as a ROM in logic, density 62 | Global route failed: 35,759 overflow after 5 iterations | docs/evidence/grt_probe_fp_base_2026-09-25/ |
 | p3_die2200_rsz_8e8feb4 | 11 SRAM macros (weights in SRAM), die 2,200 ring, density 40 | Global route overflow 0, total utilization 55.1% | docs/evidence/floorplan_2026-09-26/decision_die2200.md |
 | drt_a068e00 | Winning floorplan, synthesis through detailed routing in one run | 0 routing violations at iteration 5, 21.8 min <!-- derived: 21.8 = runtime.txt 00:21:49.780 --> | docs/evidence/detailed_route_drt_a068e00/summary.txt |
-| so_6cb33c4 | Same design, full flow to final/ with every checker armed | Pending: signoff results | |
+| so_ef854d9_eco2 | Run 10 (full OCV derate, repair at 4 corners) plus two post-route antenna and slew ECOs | Signoff: route DRC 0, KLayout DRC 0, hybrid Magic DRC 0, LVS 0, XOR 0, antenna 0 nets; worst setup +1.446 ns (max_ss), worst hold +0.089 ns (max_ff), 9 corners | docs/evidence/signoff_run10_eco_2026-09-30/README.txt; docs/evidence/signoff_checks_eco2_2026-09-30/packB/paths_summary.txt |
 
-Clock: 30 ns, TT corner only (see Limitations).
+Clock: 30 ns, timed at all 9 PDK corners (ss, tt, ff at min, nom, max RC). The smallest passing period is 28.55 ns at max_ss (docs/evidence/clock_period_eco2_2026-09-30/min_period_table.txt). The SRAM is timed with TT data at every corner (LIM-01).
+
+Power grid: worst static IR drop 0.773 mV against a 90 mV budget (5% of 1.8 V); worst wire EM usage 2.57%, vias at most 15.85% assuming a single cut (docs/evidence/ir_em_eco2_2026-09-30/README.txt). Metal density: 6 of 6 layers pass (docs/evidence/density_eco2_2026-09-30/density_table.txt).
 
 ## Function
 
 - Python INT8 model on 10,000 test images: 9,903 correct, 99.03% (docs/evidence/accuracy_int8_10k_2026-09-24/summary.txt).
 - RTL on the first 500 images at commit d4b43f6: 497/500, all 7 testbench tests passing (docs/evidence/weights_sram_exit_2026-09-26/src/regression_500_d4b43f6.log).
-- Gate-level simulation of the routed netlist: pending.
+- Gate-level simulation of the signoff netlist on 500 images: in progress, result pending.
 
 ## Block diagram (data path, simplified)
 AXI4-Lite host --> axi_lite_slave --> image_buffer (1 SRAM) --> conv_engine <--> feature_buffer (8 SRAMs)
@@ -43,12 +45,12 @@ Stated in full in docs/DECISIONS.md:
 - LIM-01: the SRAM ships one TT Liberty file, so every corner times the macro with TT data. A sweep bounds the risk: setup fails only if the SRAM clock-to-output delay reaches 16.48x TT at max_ss, and hold into the SRAM only if its hold requirement grows by 0.186 ns. SS and FF models for the macro are not characterized yet.
 - LIM-02: the router does not check some enclosure rules.
 - LIM-03: reset tree skew is bounded by inspection, not by constraint.
-- LIM-04: global routing was configured optimistically.
+- LIM-04: global routing was configured optimistically until run 9 (GRT_ADJUSTMENT 0.05 to 0.3); resolved.
 - LIM-05: RTL-to-netlist equivalence is partial.
 - LIM-08: antenna violations are fixed by repair, not by heuristic diodes.
 - LIM-09: equivalence is not checked inside the flow.
 - LIM-10: linter warnings do not stop the flow (all 442 are on OpenLane's SRAM stubs).
-- No signal-integrity-aware STA; limited electromigration checking.
+- No signal-integrity-aware STA. Electromigration is checked on the power grid only, not on signal nets.
 
 ## Reproduce
 
