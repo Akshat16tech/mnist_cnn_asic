@@ -1,0 +1,11 @@
+PASS unconstrained_endpoints  44 endpoints, 44 driven by conb tie cells, 0 unresolved names
+PASS drv_std_cells            9 corners read, 0 standard-cell violations, 11 SRAM instances (SRAM rows in drv_summary.txt)
+PASS erc_yosys_check          problems 0, yosys errors 0
+PASS pdn_connectivity         check_power_grid VDD=1 VSS=1, PSM warnings/errors 0
+INFO floating_nets            0 ORD floating-net warning lines (listed in pdn_check.txt)
+PASS gds_hygiene              deliverable final/klayout_gds: top 1 mnist_cnn_top, dbu 0.001000, bbox 0.000 0.000 2200.000 2200.000 um, cells 420, empty cells 0, layers 52
+PASS netlist_consistency      LVS design inputs 2, identical to a final/ file 2; nl.v 214730 instances all in pnl.v; pnl-only types []
+PASS manifest_sha256          36 files hashed under final/ (36 expected: def gds json_h klayout_gds lef 9 lib mag mag_gds 2 metrics nl odb pnl sdc 9 sdf 3 spef spice vh)
+PASS physical_cell_counts     DEF header 214730, counted 214730, SRAM 11, classes antenna_diode=547 buffer_inverter=2625 clock_buffer_inverter=2624 decap=41805 fill=31801 flop_latch=2583 hold_delay=2908 logic=102251 sram_macro=11 tap=27531 tie=44
+PASS signal_pins_on_edge      90 pins, 88 signal; signal off edge 0 ; power/ground off edge 2 VDD VSS
+PASS power_total_corner       9 power reports read, matching metrics.json power__total: max_ff_n40C_1v95/power.rpt

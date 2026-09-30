@@ -1,0 +1,20 @@
+Clock clk
+rise -> rise
+    min     max
+ 0.0000  0.0000 source latency
+ 2.1842         network latency u_feat_buf.g_sram[5].u_sram/clk1
+         3.0965 network latency _42124_/CLK
+---------------
+ 2.1842  3.0965 latency
+         0.9124 skew
+
+fall -> fall
+    min     max
+ 0.0000  0.0000 source latency
+ 2.0986         network latency u_feat_buf.g_sram[5].u_sram/clk1
+         2.8879 network latency _42124_/CLK
+---------------
+ 2.0986  2.8879 latency
+         0.7893 skew
+
+

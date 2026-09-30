@@ -1,0 +1,11 @@
+corner             flow_setup  sta_setup     diff |  flow_hold   sta_hold     diff | flow tns setup/hold
+min_ss_100C_1v60       2.4865     2.4865  -0.0000 |     0.6242     0.6242  +0.0000 | 0 / 0
+nom_ss_100C_1v60       1.9825     1.9825  +0.0000 |     0.5650     0.5650  -0.0000 | 0 / 0
+max_ss_100C_1v60       1.4465     1.4465  +0.0000 |     0.4891     0.4891  +0.0000 | 0 / 0
+min_tt_025C_1v80      10.2034    10.2034  -0.0000 |     0.2411     0.2411  -0.0000 | 0 / 0
+nom_tt_025C_1v80      10.1343    10.1343  +0.0000 |     0.2042     0.2042  -0.0000 | 0 / 0
+max_tt_025C_1v80      10.0534    10.0534  -0.0000 |     0.1536     0.1536  +0.0000 | 0 / 0
+min_ff_n40C_1v95      11.5479    11.5479  +0.0000 |     0.1204     0.1204  +0.0000 | 0 / 0
+nom_ff_n40C_1v95      11.4852    11.4852  -0.0000 |     0.1254     0.1254  -0.0000 | 0 / 0
+max_ff_n40C_1v95      11.4087    11.4087  -0.0000 |     0.0893     0.0893  -0.0000 | 0 / 0
+TNS: worst slack is non-negative at every corner, so standalone TNS is 0 by definition; flow TNS keys shown per corner.

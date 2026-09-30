@@ -1,0 +1,126 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+
+-- Running command `read_liberty -lib /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib; read_liberty -lib /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib; read_verilog pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v; hierarchy -top mnist_cnn_top; check' --
+
+1. Executing Liberty frontend: /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+
+2. Executing Liberty frontend: /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib
+Imported 1 cell types from liberty file.
+
+3. Executing Verilog-2005 frontend: pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v
+Parsing Verilog input from `pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v' to AST representation.
+Generating RTLIL representation for module `\mnist_cnn_top'.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122437: Warning: Identifier `\_NC8' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122436: Warning: Identifier `\_NC7' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122435: Warning: Identifier `\_NC6' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122434: Warning: Identifier `\_NC5' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122433: Warning: Identifier `\_NC4' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122432: Warning: Identifier `\_NC3' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122431: Warning: Identifier `\_NC2' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122430: Warning: Identifier `\_NC1' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122487: Warning: Identifier `\_NC16' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122486: Warning: Identifier `\_NC15' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122485: Warning: Identifier `\_NC14' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122484: Warning: Identifier `\_NC13' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122483: Warning: Identifier `\_NC12' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122482: Warning: Identifier `\_NC11' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122481: Warning: Identifier `\_NC10' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122480: Warning: Identifier `\_NC9' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122537: Warning: Identifier `\_NC24' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122536: Warning: Identifier `\_NC23' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122535: Warning: Identifier `\_NC22' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122534: Warning: Identifier `\_NC21' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122533: Warning: Identifier `\_NC20' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122532: Warning: Identifier `\_NC19' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122531: Warning: Identifier `\_NC18' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122530: Warning: Identifier `\_NC17' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122587: Warning: Identifier `\_NC32' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122586: Warning: Identifier `\_NC31' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122585: Warning: Identifier `\_NC30' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122584: Warning: Identifier `\_NC29' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122583: Warning: Identifier `\_NC28' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122582: Warning: Identifier `\_NC27' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122581: Warning: Identifier `\_NC26' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122580: Warning: Identifier `\_NC25' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122637: Warning: Identifier `\_NC40' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122636: Warning: Identifier `\_NC39' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122635: Warning: Identifier `\_NC38' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122634: Warning: Identifier `\_NC37' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122633: Warning: Identifier `\_NC36' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122632: Warning: Identifier `\_NC35' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122631: Warning: Identifier `\_NC34' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122630: Warning: Identifier `\_NC33' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122687: Warning: Identifier `\_NC48' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122686: Warning: Identifier `\_NC47' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122685: Warning: Identifier `\_NC46' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122684: Warning: Identifier `\_NC45' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122683: Warning: Identifier `\_NC44' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122682: Warning: Identifier `\_NC43' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122681: Warning: Identifier `\_NC42' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122680: Warning: Identifier `\_NC41' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122737: Warning: Identifier `\_NC56' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122736: Warning: Identifier `\_NC55' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122735: Warning: Identifier `\_NC54' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122734: Warning: Identifier `\_NC53' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122733: Warning: Identifier `\_NC52' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122732: Warning: Identifier `\_NC51' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122731: Warning: Identifier `\_NC50' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122730: Warning: Identifier `\_NC49' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122787: Warning: Identifier `\_NC64' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122786: Warning: Identifier `\_NC63' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122785: Warning: Identifier `\_NC62' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122784: Warning: Identifier `\_NC61' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122783: Warning: Identifier `\_NC60' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122782: Warning: Identifier `\_NC59' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122781: Warning: Identifier `\_NC58' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122780: Warning: Identifier `\_NC57' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122837: Warning: Identifier `\_NC72' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122836: Warning: Identifier `\_NC71' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122835: Warning: Identifier `\_NC70' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122834: Warning: Identifier `\_NC69' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122833: Warning: Identifier `\_NC68' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122832: Warning: Identifier `\_NC67' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122831: Warning: Identifier `\_NC66' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122830: Warning: Identifier `\_NC65' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122887: Warning: Identifier `\_NC80' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122886: Warning: Identifier `\_NC79' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122885: Warning: Identifier `\_NC78' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122884: Warning: Identifier `\_NC77' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122883: Warning: Identifier `\_NC76' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122882: Warning: Identifier `\_NC75' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122881: Warning: Identifier `\_NC74' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122880: Warning: Identifier `\_NC73' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122937: Warning: Identifier `\_NC88' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122936: Warning: Identifier `\_NC87' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122935: Warning: Identifier `\_NC86' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122934: Warning: Identifier `\_NC85' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122933: Warning: Identifier `\_NC84' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122932: Warning: Identifier `\_NC83' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122931: Warning: Identifier `\_NC82' is implicitly declared.
+pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v:122930: Warning: Identifier `\_NC81' is implicitly declared.
+Successfully finished Verilog frontend.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1. Analyzing design hierarchy..
+Top module:  \mnist_cnn_top
+
+4.2. Analyzing design hierarchy..
+Top module:  \mnist_cnn_top
+Removed 0 unused modules.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module mnist_cnn_top...
+Found and reported 0 problems.
+
+Warnings: 88 unique messages, 88 total
+End of script. Logfile hash: 3b0422d795, time: 8.52s, user: 7.96s, system: 0.82s, MEM: 665.91 MB peak
+Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+Time spent: 93% 2x read_verilog (8 sec), 2% 1x hierarchy (0 sec), ...

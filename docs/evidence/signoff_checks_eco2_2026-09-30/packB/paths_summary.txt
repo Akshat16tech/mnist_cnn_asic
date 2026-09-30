@@ -1,0 +1,6 @@
+worst_setup_max_ss_100C_1v60   slack 1.446 | _42633_ (rising edge-triggered flip-flop clocked by clk) -> _42816_ (rising edge-triggered flip-flop clocked by clk)
+sync_setup_max_ss_100C_1v60    slack 20.911 | _40827_ (rising edge-triggered flip-flop clocked by clk) -> _41553_ (rising edge-triggered flip-flop clocked by clk)
+worst_hold_max_ff_n40C_1v95    slack 0.089 | s_wdata[20] (input port clocked by clk) -> _40867_ (rising edge-triggered flip-flop clocked by clk)
+worst_hold_min_ff_n40C_1v95    slack 0.12 | _41438_ (rising edge-triggered flip-flop clocked by clk) -> _43034_ (rising edge-triggered flip-flop clocked by clk)
+sync_hold_max_ff_n40C_1v95     slack 0.207 | _40827_ (rising edge-triggered flip-flop clocked by clk) -> _41049_ (rising edge-triggered flip-flop clocked by clk)
+sync_hold_min_ff_n40C_1v95     slack 0.193 | _40827_ (rising edge-triggered flip-flop clocked by clk) -> _41049_ (rising edge-triggered flip-flop clocked by clk)

@@ -1,0 +1,7 @@
+PASS sta_standalone_vs_flow 9 corners, 0 rows outside 0.001 ns or with negative slack or nonzero flow TNS (sta_table.txt)
+PASS clock_skew_vs_flow     9 corners, 0 outside 0.005 ns (cts_table.txt; raw reports skew_*.rpt, latency_*.rpt)
+PASS clock_tree_cells       394 CTS-named instances (bufinv_16=3 clkbuf_16=33 clkbuf_4=51 clkbuf_8=258 clkinv_1=5 clkinv_2=5 clkinv_4=7 clkinv_8=1 clkinvlp_2=4 clkinvlp_4=10 inv_2=1 inv_4=2 inv_6=8 inv_8=6); 2250 other clkbuf/clkinv cells
+PASS worst_paths            6 reports; worst_setup_max_ss_100C_1v60  slack 1.446; sync_setup_max_ss_100C_1v60  slack 20.911; worst_hold_max_ff_n40C_1v95  slack 0.089; worst_hold_min_ff_n40C_1v95  slack 0.12; sync_hold_max_ff_n40C_1v95   slack 0.207; sync_hold_min_ff_n40C_1v95   slack 0.193
+INFO clock_period_inputs    SDC period 30.0 ns; smallest passing period by worst setup slack 28.554 ns at max_ss_100C_1v60 (clock_period.txt)
+PASS rst_constraints        input delays on rst 2, false_path from rst 1, stale 'REMOVED' comments 1 (rst_sdc.txt)
+PASS stage_runtimes         103 steps parsed; totals so_ef854d9 139.3 min, so_ef854d9_eco2 40.0 min; longest 45-openroad-detailedrouting 2420 s; 60-magic-writelef 1846 s; 64-klayout-drc 1235 s

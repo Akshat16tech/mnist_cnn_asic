@@ -1,0 +1,6 @@
+input delays on rst: 2
+set_input_delay -max 6.0 -clock clk [get_ports rst]
+set_input_delay -min 0.3 -clock clk [get_ports rst]
+false path from rst: 1
+comments saying the rst input delay was removed: 1
+#   - REMOVED  rst from set_input_delay: rst is asynchronous and already carries

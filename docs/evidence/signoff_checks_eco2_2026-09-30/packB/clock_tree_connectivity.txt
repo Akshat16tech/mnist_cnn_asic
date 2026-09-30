@@ -1,0 +1,25 @@
+method: walk from the clk port net through buffer and inverter cells (OpenDB connectivity, no names); clock nets visited 287
+tree cells (buffer/inverter with a driven output):
+  sky130_fd_sc_hd__clkbuf_16 33
+  sky130_fd_sc_hd__clkbuf_8 253
+load-only buffer/inverter cells (no output net, e.g. CTS dummy loads):
+  sky130_fd_sc_hd__inv_2 1
+  sky130_fd_sc_hd__clkinvlp_4 10
+  sky130_fd_sc_hd__clkinv_2 5
+  sky130_fd_sc_hd__bufinv_16 3
+  sky130_fd_sc_hd__inv_6 8
+  sky130_fd_sc_hd__clkbuf_8 5
+  sky130_fd_sc_hd__clkinvlp_2 4
+  sky130_fd_sc_hd__clkbuf_4 51
+  sky130_fd_sc_hd__clkinv_1 5
+  sky130_fd_sc_hd__clkinv_4 7
+  sky130_fd_sc_hd__inv_8 6
+  sky130_fd_sc_hd__inv_4 2
+  sky130_fd_sc_hd__clkinv_8 1
+sinks by master:
+  sky130_fd_sc_hd__diode_2 10
+  sky130_sram_1kbyte_1rw1r_8x1024_8 22
+  sky130_fd_sc_hd__dfxtp_4 119
+  sky130_fd_sc_hd__dfxtp_2 228
+  sky130_fd_sc_hd__dfxtp_1 2234
+  sky130_fd_sc_hd__dfstp_1 2
