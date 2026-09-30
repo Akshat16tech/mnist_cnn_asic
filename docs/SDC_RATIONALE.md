@@ -6,7 +6,7 @@ Two files, one design: `syn/constraints.sdc` (signoff STA) and `syn/constraints_
 
 | Line | Value | Reason | Evidence |
 |---|---|---|---|
-| create_clock clk | 30.0 ns | Measured register-to-register limit is 15.087 ns at nom_tt and 28.333 ns at max_ss. 30 ns keeps the slow corner closed with margin; the SRAM has no slow Liberty (LIM-01), so the margin also covers that unknown | DECISIONS.md DEC-01 addendum; run 8 worst setup +1.134 ns at max_ss |
+| create_clock clk | 30.0 ns | Measured minimum period on so_ef854d9_eco2, half-cycle aware: 28.55 ns at max_ss, 14.45 to 15.08 ns at tt, 9.18 to 9.58 ns at ff. 30 ns keeps the slow corner closed with margin; the SRAM has no slow Liberty, so the margin also covers that unknown, bounded in LIM-01 | DECISIONS.md DEC-01; eco2 worst setup +1.446 ns at max_ss |
 | set_clock_uncertainty -setup | 0.5 ns | After CTS the clock is propagated, so skew is real and the uncertainty covers only source jitter and unmodelled effects. No clock source is characterised (no PLL on chip; the clock comes from a pin), so 0.5 ns is an allowance, not a measurement | This file |
 | set_clock_uncertainty -hold | 0.25 ns | Same, for hold | This file |
 | set_clock_transition | 0.15 ns | Ideal-clock edge rate before CTS; ignored once the clock is propagated | OpenROAD propagates after CTS (cts.tcl, rcx.tcl) |

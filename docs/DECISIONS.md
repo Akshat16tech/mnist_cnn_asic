@@ -612,24 +612,43 @@ measure.
 
 ---
 
-## LIM-01  Hold cannot be signed off at the fast corner
+## LIM-01  The SRAM is timed with TT data at every corner
 
-`sky130_sram_macros` ships exactly one Liberty file, `TT_1p8V_25C`. Hold is
-worst at ff, where data arrives earliest, and that corner does not exist for the
-macro arcs. This is a PDK constraint, not a choice.
-The config maps that one file to every corner: the MACROS entry keys it `*` in
-pnr/openlane/config.json, so any corner the flow times uses tt delays for the macro
-arcs, and setup at ss is not measured on them either.
+`sky130_sram_macros` ships exactly one Liberty file for the macro,
+`sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib`. The MACROS entry in
+pnr/openlane/config.json keys it `*`, so all 9 corners time the 11 macros with TT
+arcs: clk1 to dout1 0.363 to 0.508 ns, addr0 setup 0.103 ns, addr0 hold -0.056 ns,
+each flat across input slew (lib lines 190-217 and 395-419). This is a PDK
+constraint, not a choice. The standard cells around the macros use their own ss,
+tt and ff libraries, and the resizer repairs at max_ss, max_tt, nom_tt and min_ff
+(LIM-23).
 
-Consequence: `RSZ_CORNERS` is `max_tt` only, and the hold buffers inserted at
-`36-openroad-resizertimingpostcts` are sized against tt behaviour alone.
-`PL_RESIZER_HOLD_SLACK_MARGIN` is the only margin against post-extraction RC.
+I do not claim SRAM timing at ss or ff. I claim how far the SRAM would have to move
+from TT before a path fails, measured on so_ef854d9_eco2 with the flow's SPEF and
+SDC:
 
-I do not claim hold closure. I claim hold closure at tt, and I state the gap.
+| Check (corner) | Slack with TT SRAM | Fails only if |
+|---|---|---|
+| Setup from SRAM (max_ss) | +6.473 ns at 30 ns; +5.748 ns at the 28.55 ns limit (DEC-01) | SRAM clk-to-dout delay reaches 16.48x TT at 30 ns (swept); 14.75x at 28.55 ns (linear from the sweep: slack falls 0.41962 ns per unit of derate at every probe) |
+| Setup into SRAM (max_ss) | +16.302 ns | the SRAM setup requirement grows by 16.302 ns (from 0.103 ns) |
+| Hold from SRAM (min_ff, max_ff) | +15.013 / +15.010 ns | never: slack stays +14.650 / +14.644 ns at zero SRAM delay |
+| Hold into SRAM (min_ff) | +0.186 ns (max_ff +0.191 ns) | the SRAM hold requirement grows by 0.186 ns, from -0.056 to +0.130 ns |
 
-**Being worked.** Characterizing ff and ss for the macro from
-`sky130_sram_1kbyte_1rw1r_8x1024_8.spice`, which the flow already references in
-`EXTRA_SPICE_MODELS`.
+For scale, the PDK's own standard-cell libraries, interpolated at one common table
+point per arc, give delay ss/tt of 1.32 to 1.93 over 8 arcs, and move the
+`dfxtp_1` hold requirement by +0.023 ns from tt to ff. The setup factor is 8.5x
+the worst standard-cell ss/tt ratio; the hold shift is 8.0x the flop's tt-to-ff
+shift. The flop is a scale reference, not a bound: the macro's sense amplifiers and
+latches are not a flop.
+
+Not modelled: the SRAM output slew at ss (TT 0.002 to 0.016 ns) driving the next
+cells, and pin capacitance changes. Method: `set_timing_derate -cell_delay` on the
+11 SRAM instances only; it replaces the SDC's 5 percent derate on them, so k = 1.05
+late and 0.95 early reproduce the flow slacks. Evidence: `docs/evidence/sram_sensitivity_eco2_2026-09-30`.
+
+Closure path: SS and FF Liberty for the macro, characterized from
+`sky130_sram_1kbyte_1rw1r_8x1024_8.spice` and calibrated against the TT file, then
+9-corner STA with those libraries. Until then this entry stays open.
 
 ---
 

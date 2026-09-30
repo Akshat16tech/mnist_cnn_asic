@@ -1,0 +1,88 @@
+file   /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib
+sha256 7cd70c91074a336d3ca9182237be49e1f3339fba293381fd8153f7e2e95b2a89
+lines  538
+
+== pin addr0/addr0[9:0]  related_pin clk0  timing_type setup_rising  (lines 190-203)
+    190:         timing(){ 
+    191:             timing_type : setup_rising; 
+    192:             related_pin  : "clk0"; 
+    193:             rise_constraint(CONSTRAINT_TABLE) {
+    194:             values("0.103, 0.103, 0.103",\
+    195:                    "0.103, 0.103, 0.103",\
+    196:                    "0.103, 0.103, 0.103");
+    197:             }
+    198:             fall_constraint(CONSTRAINT_TABLE) {
+    199:             values("0.103, 0.103, 0.103",\
+    200:                    "0.103, 0.103, 0.103",\
+    201:                    "0.103, 0.103, 0.103");
+    202:             }
+    203:         }
+   table rise_constraint: values min 0.103  max 0.103  (9 entries)
+   table fall_constraint: values min 0.103  max 0.103  (9 entries)
+
+== pin addr0/addr0[9:0]  related_pin clk0  timing_type hold_rising  (lines 204-217)
+    204:         timing(){ 
+    205:             timing_type : hold_rising; 
+    206:             related_pin  : "clk0"; 
+    207:             rise_constraint(CONSTRAINT_TABLE) {
+    208:             values("-0.056, -0.056, -0.056",\
+    209:                    "-0.056, -0.056, -0.056",\
+    210:                    "-0.056, -0.056, -0.056");
+    211:               }
+    212:             fall_constraint(CONSTRAINT_TABLE) {
+    213:             values("-0.056, -0.056, -0.056",\
+    214:                    "-0.056, -0.056, -0.056",\
+    215:                    "-0.056, -0.056, -0.056");
+    216:             }
+    217:         }
+   table rise_constraint: values min -0.056  max -0.056  (9 entries)
+   table fall_constraint: values min -0.056  max -0.056  (9 entries)
+
+== pin dout1/dout1[7:0]  related_pin clk1  timing_type falling_edge  (lines 395-419)
+    395:         timing(){ 
+    396:             timing_sense : non_unate; 
+    397:             related_pin : "clk1"; 
+    398:             timing_type : falling_edge; 
+    399:             cell_rise(CELL_TABLE) {
+    400:             values("0.363, 0.392, 0.508",\
+    401:                    "0.363, 0.392, 0.508",\
+    402:                    "0.363, 0.392, 0.508");
+    403:             }
+    404:             cell_fall(CELL_TABLE) {
+    405:             values("0.363, 0.392, 0.508",\
+    406:                    "0.363, 0.392, 0.508",\
+    407:                    "0.363, 0.392, 0.508");
+    408:             }
+    409:             rise_transition(CELL_TABLE) {
+    410:             values("0.002, 0.005, 0.016",\
+    411:                    "0.002, 0.005, 0.016",\
+    412:                    "0.002, 0.005, 0.016");
+    413:             }
+    414:             fall_transition(CELL_TABLE) {
+    415:             values("0.002, 0.005, 0.016",\
+    416:                    "0.002, 0.005, 0.016",\
+    417:                    "0.002, 0.005, 0.016");
+    418:             }
+    419:         }
+   table cell_rise: values min 0.363  max 0.508  (9 entries)
+   table cell_fall: values min 0.363  max 0.508  (9 entries)
+   table rise_transition: values min 0.002  max 0.016  (9 entries)
+   table fall_transition: values min 0.002  max 0.016  (9 entries)
+
+== lu_table_template CELL_TABLE
+     41:     lu_table_template(CELL_TABLE){
+     42:         variable_1 : input_net_transition;
+     43:         variable_2 : total_output_net_capacitance;
+     44:         index_1("0.00125, 0.005, 0.04");
+     45:         index_2("0.0017224999999999999, 0.006889999999999999, 0.027559999999999998");
+     46:     }
+
+== lu_table_template CONSTRAINT_TABLE
+     48:     lu_table_template(CONSTRAINT_TABLE){
+     49:         variable_1 : related_pin_transition;
+     50:         variable_2 : constrained_pin_transition;
+     51:         index_1("0.00125, 0.005, 0.04");
+     52:         index_2("0.00125, 0.005, 0.04");
+     53:     }
+
+matched timing groups: 3

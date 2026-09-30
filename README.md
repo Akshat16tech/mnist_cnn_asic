@@ -40,7 +40,7 @@ Weights (14,344 bytes: 1,224 conv plus 13,120 fc) <!-- derived: 14,344 = 1,224 +
 
 Stated in full in docs/DECISIONS.md:
 
-- LIM-01: the SRAM ships one TT Liberty file, so hold is not signed off at the fast corner and every corner times the macro with TT data.
+- LIM-01: the SRAM ships one TT Liberty file, so every corner times the macro with TT data. A sweep bounds the risk: setup fails only if the SRAM clock-to-output delay reaches 16.48x TT at max_ss, and hold into the SRAM only if its hold requirement grows by 0.186 ns. SS and FF models for the macro are not characterized yet.
 - LIM-02: the router does not check some enclosure rules.
 - LIM-03: reset tree skew is bounded by inspection, not by constraint.
 - LIM-04: global routing was configured optimistically.

@@ -1,0 +1,39 @@
+== max_ss_100C_1v60_setup
+RESULT sram_count 11
+RESULT base_setup_from_sram 6.472654 {u_feat_buf.g_sram[3].u_sram/dout1[4]} _41441_/D
+RESULT base_setup_to_sram   16.302156 _41914_/Q {u_weight_buf.g_sram[0].u_sram/csb1}
+RESULT base_hold_from_sram  14.728579 {u_img_buf.u_sram/dout1[7]} _41436_/D
+RESULT base_hold_to_sram    1.048253 _41161_/Q {u_feat_buf.g_sram[5].u_sram/addr0[2]}
+RESULT base_setup_all       1.446459 _42633_/Q _42816_/D
+RESULT base_hold_all        0.489085 {s_wdata[20]} _40867_/D
+RESULT check_at_baseline k=1.05 slack=6.472654
+RESULT probe k=2.1 slack=6.032053
+RESULT probe k=4.2 slack=5.150854
+RESULT probe k=8.4 slack=3.388452
+RESULT probe k=16.8 slack=-0.136353
+RESULT crossing k=16.4751 (slack at k: 0.000000; at 16.4751: -0.000004)
+RESULT restored k=1.05 all_worst 1.446459 _42633_/Q _42816_/D
+== min_ff_n40C_1v95_hold
+RESULT sram_count 11
+RESULT base_setup_from_sram 11.547890 {u_feat_buf.g_sram[3].u_sram/dout1[4]} _41441_/D
+RESULT base_setup_to_sram   25.144718 _41914_/Q {u_weight_buf.g_sram[0].u_sram/csb1}
+RESULT base_hold_from_sram  15.013408 {u_img_buf.u_sram/dout1[7]} _41436_/D
+RESULT base_hold_to_sram    0.186119 _41161_/Q {u_feat_buf.g_sram[5].u_sram/addr0[2]}
+RESULT base_setup_all       11.547890 {u_feat_buf.g_sram[3].u_sram/dout1[4]} _41441_/D
+RESULT base_hold_all        0.120390 _41438_/Q _43034_/D
+RESULT check_at_baseline k=0.95 slack=15.013408
+RESULT probe k=0 slack=14.649928
+RESULT crossing none_even_at_zero_delay
+RESULT restored k=0.95 all_worst 0.120390 _41438_/Q _43034_/D
+== max_ff_n40C_1v95_hold
+RESULT sram_count 11
+RESULT base_setup_from_sram 11.408704 {u_feat_buf.g_sram[3].u_sram/dout1[4]} _41441_/D
+RESULT base_setup_to_sram   24.992579 _41914_/Q {u_weight_buf.g_sram[0].u_sram/csb1}
+RESULT base_hold_from_sram  15.010276 {u_img_buf.u_sram/dout1[7]} _41436_/D
+RESULT base_hold_to_sram    0.191495 _41161_/Q {u_feat_buf.g_sram[5].u_sram/addr0[2]}
+RESULT base_setup_all       11.408704 {u_feat_buf.g_sram[3].u_sram/dout1[4]} _41441_/D
+RESULT base_hold_all        0.089349 {s_wdata[20]} _40867_/D
+RESULT check_at_baseline k=0.95 slack=15.010276
+RESULT probe k=0 slack=14.643844
+RESULT crossing none_even_at_zero_delay
+RESULT restored k=0.95 all_worst 0.089349 {s_wdata[20]} _40867_/D

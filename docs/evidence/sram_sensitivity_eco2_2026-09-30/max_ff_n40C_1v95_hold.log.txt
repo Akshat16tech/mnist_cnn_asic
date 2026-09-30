@@ -1,0 +1,18 @@
+OpenROAD ad808fd83c0766ab5e0401381d56d485e92b2845 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+RESULT sram_count 11
+RESULT base_setup_from_sram 11.408704 {u_feat_buf.g_sram[3].u_sram/dout1[4]} _41441_/D
+RESULT base_setup_to_sram   24.992579 _41914_/Q {u_weight_buf.g_sram[0].u_sram/csb1}
+RESULT base_hold_from_sram  15.010276 {u_img_buf.u_sram/dout1[7]} _41436_/D
+RESULT base_hold_to_sram    0.191495 _41161_/Q {u_feat_buf.g_sram[5].u_sram/addr0[2]}
+RESULT base_setup_all       11.408704 {u_feat_buf.g_sram[3].u_sram/dout1[4]} _41441_/D
+RESULT base_hold_all        0.089349 {s_wdata[20]} _40867_/D
+RESULT check_at_baseline k=0.95 slack=15.010276
+RESULT probe k=0 slack=14.643844
+RESULT crossing none_even_at_zero_delay
+RESULT restored k=0.95 all_worst 0.089349 {s_wdata[20]} _40867_/D

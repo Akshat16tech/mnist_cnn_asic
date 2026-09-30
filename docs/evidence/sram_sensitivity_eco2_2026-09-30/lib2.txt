@@ -1,0 +1,15 @@
+== values interpolated at one common point per table: the median of the tt table's index_1 and index_2
+   sky130_fd_sc_hd__inv_1   combinational cell_rise       at (0.1225, 0.009521): ss 0.1593 tt 0.1211 ff 0.0993 | ss/tt 1.32 ff/tt 0.82
+   sky130_fd_sc_hd__inv_1   combinational cell_fall       at (0.1225, 0.009521): ss 0.1347 tt 0.0873 ff 0.0555 | ss/tt 1.54 ff/tt 0.64
+   sky130_fd_sc_hd__nand2_1 combinational cell_rise       at (0.1225, 0.009128): ss 0.1776 tt 0.1280 ff 0.1043 | ss/tt 1.39 ff/tt 0.82
+   sky130_fd_sc_hd__nand2_1 combinational cell_fall       at (0.1225, 0.009128): ss 0.1932 tt 0.1039 ff 0.0640 | ss/tt 1.86 ff/tt 0.62
+   sky130_fd_sc_hd__buf_4   combinational cell_rise       at (0.1225, 0.01675): ss 0.2491 tt 0.1512 ff 0.1027 | ss/tt 1.65 ff/tt 0.68
+   sky130_fd_sc_hd__buf_4   combinational cell_fall       at (0.1225, 0.01675): ss 0.2935 tt 0.1837 ff 0.1360 | ss/tt 1.60 ff/tt 0.74
+   sky130_fd_sc_hd__dfxtp_1 rising_edge   cell_rise       at (0.1225, 0.009002): ss 0.7153 tt 0.3697 ff 0.2391 | ss/tt 1.93 ff/tt 0.65
+   sky130_fd_sc_hd__dfxtp_1 rising_edge   cell_fall       at (0.1225, 0.009002): ss 0.6436 tt 0.3455 ff 0.2263 | ss/tt 1.86 ff/tt 0.65
+   sky130_fd_sc_hd__dfxtp_1 setup_rising  rise_constraint at (0.5, 0.5): ss +0.1654 tt +0.0838 ff +0.0496 | shift tt->ff -0.0342 ns, tt->ss +0.0816 ns
+   sky130_fd_sc_hd__dfxtp_1 setup_rising  fall_constraint at (0.5, 0.5): ss +0.3307 tt +0.1998 ff +0.1888 | shift tt->ff -0.0110 ns, tt->ss +0.1309 ns
+   sky130_fd_sc_hd__dfxtp_1 hold_rising   rise_constraint at (0.5, 0.5): ss -0.1029 tt -0.0603 ff -0.0371 | shift tt->ff +0.0232 ns, tt->ss -0.0427 ns
+   sky130_fd_sc_hd__dfxtp_1 hold_rising   fall_constraint at (0.5, 0.5): ss -0.1648 tt -0.1408 ff -0.1518 | shift tt->ff -0.0110 ns, tt->ss -0.0239 ns
+   delay ss/tt over 8 arcs: min 1.32 max 1.93 mean 1.64
+   delay ff/tt over 8 arcs: min 0.62 max 0.82 mean 0.70
