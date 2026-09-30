@@ -1,0 +1,32 @@
+  key                                                run 10          eco         eco2
+  route__drc_errors                                       0            0            0
+  klayout__drc_error__count                               0            0            0
+  design__lvs_error__count                                0            0            0
+  design__xor_difference__count                           0            0            0
+  antenna__violating__nets                               41            0            0
+  antenna__violating__pins                               50            0            0
+  design__disconnected_pin__count                        88           88           88
+  design__critical_disconnected_pin__count                0            0            0
+  timing__setup__ws                            1.6714772261 1.4528076930 1.4464589935
+  timing__hold__ws                             0.0954314432 0.0876825303 0.0893493082
+  timing__setup__tns                                      0            0            0
+  timing__hold__tns                                       0            0            0
+  timing__setup_vio__count                                0            0            0
+  timing__hold_vio__count                                 0            0            0
+  design__max_slew_violation__count                     230          222          220
+  design__max_cap_violation__count                        0            0            0
+  design__max_fanout_violation__count                     0            0            0
+  design__instance__count                             58522        58623        58624
+  power__total                                 0.0227676909 0.0228228494 0.0228132084
+  eco2 worst setup 1.4464589935228476 (timing__setup__ws__corner:max_ss_100C_1v60) vs eco 1.453; worst hold 0.0893493082588716 (timing__hold__ws__corner:max_ff_n40C_1v95) vs eco 0.088; corners read 9/9
+  slew max_ff_n40C_1v95   rows 206, non-SRAM 0 
+  slew max_ss_100C_1v60   rows 220, non-SRAM 0 
+  slew max_tt_025C_1v80   rows 220, non-SRAM 0 
+  slew min_ff_n40C_1v95   rows 199, non-SRAM 0 
+  slew min_ss_100C_1v60   rows 220, non-SRAM 0 
+  slew min_tt_025C_1v80   rows 220, non-SRAM 0 
+  slew nom_ff_n40C_1v95   rows 202, non-SRAM 0 
+  slew nom_ss_100C_1v60   rows 220, non-SRAM 0 
+  slew nom_tt_025C_1v80   rows 220, non-SRAM 0 
+  diodes in eco2 netlist 547; last route-log wire length line: Total wire length = 1430219 um.
+VERDICT: CLEAN: no non-SRAM slew above 0.75 ns, setup and hold positive at 9 corners (slew corners read 9, non-SRAM slew rows 0, worst setup 1.4464589935228476, worst hold 0.0893493082588716)
