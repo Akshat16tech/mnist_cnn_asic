@@ -175,6 +175,7 @@ assign conv_chan_stride = is_conv2_state ? 13'd169 : 13'd0;
 
 // FIX A-03: requantize with calibrated right-shift before clamp
 // conv1 shift=5, conv2 shift=4, fc1 shift=2, fc2 shift=0
+`ifdef ADDR_SHADOW
 function [7:0] requant_relu_clip;
     input signed [31:0] x;
     input [17:0] mult;
@@ -196,6 +197,49 @@ function [7:0] requant_relu_clip;
         else                        requant_relu_clip = scaled[7:0];
     end
 endfunction
+`endif
+
+// One shared requantizer. The four conv lanes (written one per cycle in
+// SUB_WRITE4) and fc1 never requantize in the same cycle, so the operand and
+// constant are selected first and one 32 x 19 signed multiply serves all five
+// writes. |product| < 2^49, so 55 signed bits hold it and bits [54:23] equal
+// the old 64-bit (product >>> 23) truncated to 32 bits.
+wire signed [31:0] rq_x = (state == ST_FC1)  ? fc_out_acc :
+                          (wr4_cnt == 2'd0)  ? conv_out_0 :
+                          (wr4_cnt == 2'd1)  ? conv_out_1 :
+                          (wr4_cnt == 2'd2)  ? conv_out_2 : conv_out_3;
+wire [17:0] rq_m = (state == ST_FC1)   ? MULT_FC1 :
+                   (state == ST_CONV1) ? MULT_CONV1 : MULT_CONV2;
+wire signed [18:0] rq_ms     = {1'b0, rq_m};
+wire signed [54:0] rq_prod   = rq_x * rq_ms;
+wire signed [31:0] rq_scaled = rq_prod[54:23];
+wire [7:0] rq_out = (rq_scaled <= 32'sd0)  ? 8'd0 :
+                    (rq_scaled > 32'sd127) ? 8'd127 : rq_scaled[7:0];
+
+`ifdef ADDR_SHADOW
+// Simulation only. Every cycle: the shared path equals the old 64-bit function
+// on the same operands. On every requant write: it equals the per-lane
+// expression that used to be written there.
+always @(posedge clk) begin
+    if (rst == 1'b0) begin
+        if (rq_out !== requant_relu_clip(rq_x, rq_m)) begin
+            $display("SHADOW MISMATCH requant x=%0d m=%0d new=%0d old=%0d", rq_x, rq_m, rq_out, requant_relu_clip(rq_x, rq_m));
+            $finish;
+        end
+        if (sub == SUB_WRITE4 && (state == ST_CONV1 || state == ST_CONV2) &&
+            rq_out !== requant_relu_clip((wr4_cnt == 2'd0) ? conv_out_0 : (wr4_cnt == 2'd1) ? conv_out_1 :
+                                         (wr4_cnt == 2'd2) ? conv_out_2 : conv_out_3,
+                                         (state == ST_CONV1) ? MULT_CONV1 : MULT_CONV2)) begin
+            $display("SHADOW MISMATCH requant conv lane %0d", wr4_cnt);
+            $finish;
+        end
+        if (state == ST_FC1 && sub == SUB_WAIT && fc_done && rq_out !== requant_relu_clip(fc_out_acc, MULT_FC1)) begin
+            $display("SHADOW MISMATCH requant fc1");
+            $finish;
+        end
+    end
+end
+`endif
 
 integer i;
 
@@ -256,10 +300,10 @@ always @(posedge clk) begin
         act_wr_en   <= 1;
         act_wr_bank <= 0;
         case (wr4_cnt)
-            2'd0: act_wr_data <= requant_relu_clip(conv_out_0, (state==ST_CONV1) ? MULT_CONV1 : MULT_CONV2);
-            2'd1: act_wr_data <= requant_relu_clip(conv_out_1, (state==ST_CONV1) ? MULT_CONV1 : MULT_CONV2);
-            2'd2: act_wr_data <= requant_relu_clip(conv_out_2, (state==ST_CONV1) ? MULT_CONV1 : MULT_CONV2);
-            2'd3: act_wr_data <= requant_relu_clip(conv_out_3, (state==ST_CONV1) ? MULT_CONV1 : MULT_CONV2);
+            2'd0: act_wr_data <= rq_out;
+            2'd1: act_wr_data <= rq_out;
+            2'd2: act_wr_data <= rq_out;
+            2'd3: act_wr_data <= rq_out;
         endcase
         act_wr_addr <= act_wr_addr + 1;
         if (wr4_cnt == 2'd3) begin
@@ -463,7 +507,7 @@ always @(posedge clk) begin
                         if (fc_done) begin
                             act_wr_en<=1; act_wr_bank<=0;
                             act_wr_addr<={5'd0, neuron_cnt};
-                            act_wr_data<=requant_relu_clip(fc_out_acc, MULT_FC1);
+                            act_wr_data<=rq_out;
                             sub<=SUB_NEXT;
                         end
                     end
