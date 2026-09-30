@@ -78,7 +78,7 @@ as evidence that it worked.
 **Closed 2026-09-23.** Commit `6049f54` removed the three `u_cbsbuf_*` instances
 together with the eight reset buffers. `conv_bank_sel_w` now drives its three
 consumers directly and the fanout is left to `set_max_fanout 16`
-(`syn/constraints.sdc:284`) plus `repair_design`. The duplicate-comparator half of
+(the `set_max_fanout` line of `syn/constraints.sdc`) plus `repair_design`. The duplicate-comparator half of
 this entry is not closed here: whether `is_conv2_state` still has a redundant cone
 is settled by commit 6a61a3e, which exports decoded FSM outputs instead.
 
