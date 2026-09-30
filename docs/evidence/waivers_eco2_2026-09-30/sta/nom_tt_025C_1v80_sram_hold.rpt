@@ -1,0 +1,31 @@
+Startpoint: _41161_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[5].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   1.512    1.512   clock network delay (propagated)
+   0.000    1.512 ^ _41161_/CLK (sky130_fd_sc_hd__dfxtp_2)
+   0.382    1.894 ^ _41161_/Q (sky130_fd_sc_hd__dfxtp_2)
+   0.229    2.123 ^ _20861_/X (sky130_fd_sc_hd__mux2_4)
+   0.168    2.290 ^ max_length1295/X (sky130_fd_sc_hd__buf_12)
+   0.006    2.296 ^ u_feat_buf.g_sram[5].u_sram/addr0[2] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            2.296   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   1.744    1.744   clock network delay (propagated)
+   0.250    1.994   clock uncertainty
+  -0.053    1.941   clock reconvergence pessimism
+            1.941 ^ u_feat_buf.g_sram[5].u_sram/clk0 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.056    1.885   library hold time
+            1.885   data required time
+-----------------------------------------------------------
+            1.885   data required time
+           -2.296   data arrival time
+-----------------------------------------------------------
+            0.411   slack (MET)
+
+

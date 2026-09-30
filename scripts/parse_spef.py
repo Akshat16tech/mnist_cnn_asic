@@ -38,7 +38,7 @@ def analyze_crosstalk(spef_file):
 
 if __name__ == "__main__":
     # Path to the nominal corner SPEF file
-    spef_path = "../pnr/openlane/runs/golden_v1/54-openroad-rcx/nom/mnist_cnn_top.nom.spef"
+    spef_path = "../pnr/openlane/runs/so_ef854d9_eco2/final/spef/nom/mnist_cnn_top.nom.spef"
     try:
         analyze_crosstalk(spef_path)
     except FileNotFoundError:
