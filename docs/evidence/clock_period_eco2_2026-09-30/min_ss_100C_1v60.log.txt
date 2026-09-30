@@ -1,0 +1,24 @@
+OpenROAD ad808fd83c0766ab5e0401381d56d485e92b2845 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+RESULT period 30.000000
+NPE all 1
+RESULT all 2.486516 _42633_/Q _42816_/D
+NPE rr 1
+RESULT rr 2.486516 _42633_/Q _42816_/D
+RESULT ff none
+NPE fr 1
+RESULT fr 6.660971 u_feat_buf.g_sram[3].u_sram/dout1[4] _41441_/D
+RESULT rf none
+NPE in 1
+RESULT in 14.929749 s_awaddr[3] _40863_/D
+NPE out 1
+RESULT out 17.950094 _42666_/Q s_wready
+MINP reg
+clk period_min = 27.51 fmax = 36.35
+MINP ports
+clk period_min = 27.51 fmax = 36.35

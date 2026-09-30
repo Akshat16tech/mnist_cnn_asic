@@ -205,45 +205,70 @@ is docs/history/accuracy_report_2026-07-27.txt.
 
 ## DEC-01  Clock period, 30 ns
 
-**Derived from the design's own worst path**, not inherited. Source:
-`44-openroad-stamidpnr-3/max.rpt`, corner `nom_tt`.
+**Derived from the final database's own paths at all nine corners**, not inherited.
+Database: `so_ef854d9_eco2/final`, standalone OpenSTA with the min, nom and max SPEF.
+Evidence: `docs/evidence/clock_period_eco2_2026-09-30/min_period_table.txt`; the
+`report_clock_min_period` column of
+`docs/evidence/signoff_checks_eco2_2026-09-30/packB/clock_period.txt` gives the
+same nine values.
 
-144 of 1000 reported paths are SRAM-launched half-cycle. All seven worst paths,
-slack `7.258` to `7.306 ns`, start at `u_feat_buf.g_sram[3].u_sram`. The eighth
-jumps to `8.327 ns`. The OpenRAM read port launches on the falling edge, so
-every feature buffer read gets half the clock period.
-```
-launch 15.000 falling edge
-+ 1.607 clock insertion to g_sram[3]/clk1 -> 16.607
-+ 0.577 SRAM clk1 -> dout1[1] -> 17.183
-+ 1.693 11 repair buffers on dout1_bus[25]
-+ 0.723 mux4_2 37509, the 8:1 bank output mux
-+ 4.561 ~22 logic stages to 57194/D -> 24.161
-capture 30.000 rising edge
-+ 2.028 clock insertion -> 32.028
-- 0.500 clock uncertainty -> 31.528
-- 0.110 library setup -> 31.418
-slack = +7.258
-```
+**Method (half-cycle aware).** A same-edge path meets down to T minus its setup
+slack. The SRAM read port launches on the falling edge, so an SRAM-to-register
+path gets half a cycle and meets down to T minus twice its slack. At each corner
+the minimum period is the larger of the two. OpenSTA's `report_clock_min_period`
+covers the same-edge register paths; at all nine corners it agrees with 30 ns
+minus the worst rise-to-rise slack within 0.007 ns.
 
-Data path SRAM output to endpoint D is `7.554 ns`. Usable half-cycle window is
-`15.000 - 1.607 + 2.028 = 15.421 ns`. Occupancy 49.0 percent.
+Smallest period at which every register and macro path meets setup, clock
+uncertainty and OCV derate included (ns):
 
-Minimum supported period at `nom_tt`:
-`T/2 - 1.607 + 2.028 - 0.500 - 0.110 >= 7.554`, so `T >= 15.49 ns`.
+| RC corner | ss_100C_1v60 | tt_025C_1v80 | ff_n40C_1v95 |
+|---|---|---|---|
+| min | 27.51 | 14.45 | 9.18 |
+| nom | 28.02 | 14.76 | 9.37 |
+| max | 28.55 | 15.08 | 9.58 |
 
-**The design runs at 30 ns, 1.94x that, and the margin is not spare capacity.**
-Only `nom_tt`, `min_tt` and `max_tt` can be evaluated (see LIM-01). On the
-retired line, which had nine corners, the tt to ss setup spread consumed 14.8 ns
-of the 30 ns budget. Applying that spread to 15.49 ns gives a negative result.
+The limit is max_ss at 28.55 ns (35.03 MHz). At 30 ns the worst setup slack
+there is `1.446 ns`, 4.8 percent of the period.
+
+**Limiting path** (max_ss, `paths_max_ss.log.txt`): `u_conv.chan_cnt[2]`
+(`_42633_`) to `conv_img_rd_addr_w[10]` (`_42816_`), the image read address,
+from `rtl/conv/conv_engine.v` line 330:
+img_rd_addr <= img_base_addr + (chan_cnt + 4'd1) * chan_stride + win_offset(4'd0, plane_width);
+A multiply of the channel counter by `chan_stride` and a three-term add in one
+cycle: 66 cells, `27.698 ns` from clock pin to D. Buffers account for 28 of the
+cells and `11.196 ns` (40.4 percent); the rest is 38 logic cells, `15.770 ns`.
+The two flops are 91 um apart, so the buffers come from fanout and load, not
+wire length.
+
+**SRAM read paths do not limit.** Worst half-cycle path at max_ss:
+`u_feat_buf.g_sram[3]` `dout1[4]` to `u_feat_buf.raw_data[4]` (`_41441_`),
+`7.946 ns` of a `14.419 ns` window, slack `6.473 ns`. Of that, `4.897 ns` is a
+chain of 20 wire buffers: the macro's origin is at (80.50, 1670.08) um and the
+first bank mux cell `_20439_` (mux4_2) at (830.30, 554.88) um. Half-cycle paths
+would set the limit only below 17.06 ns at max_ss and 9.59 to 9.89 ns at tt.
+Paths to and from ports, with the SDC's fixed IO delays, limit at 15.03 ns at
+max_ss and set the minimum only at min_ff (9.187 against 9.180 ns).
+
+**SRAM model.** The SRAM Liberty exists only at TT (LIM-01), so every corner
+times the macro with TT data. At the 28.55 ns limit the max_ss half-cycle path
+still has `5.748 ns` of slack. Sensitivity bounds are in LIM-01.
+
+**Earlier derivations.** 15.49 ns at nom_tt from the half-cycle SRAM path on an
+older run (`44-openroad-stamidpnr-3/max.rpt`), recorded in f66c1d5; 15.09 ns at
+max_tt and 28.33 ns at max_ss (standalone OpenSTA, WNS +1.667 ns) on
+`so_9cb842f_eco2`, recorded in 3660582. They differ from the final numbers
+because ef854d9 widened the OCV derate from data-path cell delays to all delays
+(clock and data, cell and net, 5 percent each way) and the eco2 ECO re-routed
+nets; the two effects were not measured separately.
 
 **Rejected alternative.** 32 ns, tested as `sweep_32ns`. Not adopted because the
 run never finished: no `final/metrics.json`, and the log stops mid detailed-route
 at 70 percent with 9,060 violations.
 
-**What would make this a characterised operating point** rather than headroom
-against an unmeasurable corner: an ss Liberty for the SRAM, or a frequency sweep
-that completes. Neither exists yet.
+**Not measured.** A period below 30 ns. Removing the multiply from line 330, for
+example by adding `chan_stride` once per channel, is the candidate change for a
+shorter period; its effect has not been synthesised or timed.
 
 Referenced from: `syn/constraints.sdc`
 
@@ -823,13 +848,9 @@ After LIM-20, clock-net fanout was the only fanout violation left (11 branch net
 
 Run so_9cb842f ended with 47 antenna nets after the flow's global-route-stage repair (margin 25, 5 iterations): detailed routing changes the wires after that repair. OpenLane 2.3.10 has no post-route antenna step, so a post-route ECO was run in OpenROAD on a copy of run 7's detailed-routing input: detailed_route with -save_guide_updates, then repair_antennas -iterations 1 -ratio_margin 25 and detailed_route again, twice. Antenna nets 47 -> 1 -> 0, route DRC 0 after each pass, diodes 423 -> 537, reroutes 443 s and 306 s against 1370 s for the full route. Two conditions found by measurement: without -save_guide_updates the second route fails (DRT-0218, stale global-route guides), and repair_antennas leaves each new diode's 4 power pins unconnected, so global_connect must follow every repair (456 floating pins -> 0). Signoff chain so_9cb842f_eco2: LVS, XOR, KLayout DRC and route DRC 0, antenna 0, setup/hold +10.198 / +0.575 ns (run 7: +10.194 / +0.575), power +0.003 mW, disconnected pins 88 as in run 7. Remaining: 3 nets at fanout 17-18, each 14 logic loads (the PnR limit) plus 3-4 antenna diodes added after the resizer; a post-route buffer split was tried and stopped at DRT-0218 because this OpenROAD build cannot reroute after a manual netlist change. Decision (user): record here; root fix in run 8 is set_max_fanout 12 in the PnR SDC so diodes fit under the signoff limit of 16. Evidence: docs/evidence/antenna_eco_run7_2026-09-28/.
 
-## DEC-01 addendum (2026-09-28, P5.3): clock period re-derived from so_9cb842f_eco2
-
-The period stays 30 ns. Limiting path type is reg->reg (_42632_ -> _42816_): zero-slack period 15.09 ns at tt (flow STA, max_tt) and 28.33 ns at ss_100C_1v60 with max SPEF (standalone OpenSTA, WNS +1.667 ns). SRAM reads are half-cycle paths: the SRAM Liberty times dout from the falling clock edge (timing_type falling_edge), so sram->reg paths get half the period (zero-slack period 9.60 ns at tt, 16.79 ns at ss with the SRAM still on its TT model). IO paths do not limit (in->reg 15.92 ns, reg->out 12.23 ns at ss with the fixed 6 ns IO delays). 30 ns keeps 5.6% setup margin at the slow corner, which also has to cover the SRAM's missing slow-corner model (LIM-01). Evidence: docs/evidence/sta_corners_eco7_2026-09-28/.
-
 ## LIM-01 addendum (2026-09-28): fast-corner hold measured
 
-The fast corner can be evaluated: the flow maps the SRAM's single TT Liberty to every corner, and the std-cell ff_n40C_1v95 Liberty is loaded. On so_9cb842f_eco2 with min SPEF: worst hold +0.312 ns (reg->reg), THS 0. What remains unmeasurable is the SRAM's own arcs at ss and ff; they are typical at every corner until P5.4.
+The fast corner can be evaluated: the flow maps the SRAM's single TT Liberty to every corner, and the std-cell ff_n40C_1v95 Liberty is loaded. On so_9cb842f_eco2 with min SPEF: worst hold +0.312 ns (reg->reg), THS 0. What remains unmeasurable is the SRAM's own arcs at ss and ff; they are typical at every corner until the SRAM is characterized at those corners.
 
 ## LIM-23  All 9 PDK corners analysed and repaired from run 8
 
