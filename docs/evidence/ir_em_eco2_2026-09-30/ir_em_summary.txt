@@ -1,0 +1,49 @@
+mode    net  supply_V  worst_drop_mV  avg_drop_mV  budget_used_%  em_max_current_A  sources
+straps  VDD     1.950         0.1500       0.0011           0.17         2.220e-04  STRAPS, strap_track_pitch 12
+straps  VSS     0.000         0.1500       0.0010           0.17         2.440e-04  STRAPS, strap_track_pitch 12
+edge    VDD     1.950         0.7730       0.3960           0.86         4.450e-04  vsrc file (106 points)
+edge    VSS     0.000         0.7670       0.3980           0.85         5.250e-04  vsrc file (106 points)
+
+worst node (from the per-instance voltage files)
+straps  VDD  214730 nodes; worst 1.949850 V at (1891.4700, 1667.5500) um, u_weight_buf.g_sram\[1\].u_sram/vccd1 on li1
+straps  VSS  214730 nodes; worst 0.000150 V at (308.1500, 835.2300) um, u_feat_buf.g_sram\[6\].u_sram/vssd1 on li1
+edge    VDD  214730 nodes; worst 1.949227 V at (1305.9400, 1270.2400) um, clkbuf_5_18__f_clk/VPWR on li1
+edge    VSS  214730 nodes; worst 0.000767 V at (1305.4800, 1267.5200) um, hold2147/VGND on li1
+
+EM: worst segment current per layer vs tech LEF DCCURRENTDENSITY AVERAGE (mA/um for wires, mA per cut for cut layers)
+tech LEF sky130_fd_sc_hd__nom.tlef; PDN wire widths from the DEF SPECIALNETS: {'met1': [0.48], 'met2': [0.37], 'met3': [0.33], 'met4': [3.0], 'met5': [3.0]}
+straps VDD: csv max 0.0002223, log max 0.000222 A -> csv unit A
+   met1       max 0.0151 mA; limit 2.800 mA/um x 0.48 um (narrowest PDN wire) = 1.344 mA; usage 1.13 %
+   met1-met2  max 0.0137 mA; via segment (limit is per cut; cut count not in the EM file)
+   met2-met3  max 0.0137 mA; via segment (limit is per cut; cut count not in the EM file)
+   met3-met4  max 0.0137 mA; via segment (limit is per cut; cut count not in the EM file)
+   met4       max 0.2223 mA; limit 6.800 mA/um x 3.00 um (narrowest PDN wire) = 20.400 mA; usage 1.09 %
+   met4-met5  max 0.2180 mA; via segment (limit is per cut; cut count not in the EM file)
+   met5       max 0.0000 mA; limit 10.170 mA/um x 3.00 um (narrowest PDN wire) = 30.510 mA; usage 0.00 %
+straps VSS: csv max 0.0002443, log max 0.000244 A -> csv unit A
+   met1       max 0.0192 mA; limit 2.800 mA/um x 0.48 um (narrowest PDN wire) = 1.344 mA; usage 1.43 %
+   met1-met2  max 0.0173 mA; via segment (limit is per cut; cut count not in the EM file)
+   met2-met3  max 0.0173 mA; via segment (limit is per cut; cut count not in the EM file)
+   met3-met4  max 0.0173 mA; via segment (limit is per cut; cut count not in the EM file)
+   met4       max 0.2443 mA; limit 6.800 mA/um x 3.00 um (narrowest PDN wire) = 20.400 mA; usage 1.20 %
+   met4-met5  max 0.2180 mA; via segment (limit is per cut; cut count not in the EM file)
+   met5       max 0.0000 mA; limit 10.170 mA/um x 3.00 um (narrowest PDN wire) = 30.510 mA; usage 0.00 %
+edge VDD: csv max 0.0004447, log max 0.000445 A -> csv unit A
+   met1       max 0.0150 mA; limit 2.800 mA/um x 0.48 um (narrowest PDN wire) = 1.344 mA; usage 1.12 %
+   met1-met2  max 0.0143 mA; via segment (limit is per cut; cut count not in the EM file)
+   met2-met3  max 0.0143 mA; via segment (limit is per cut; cut count not in the EM file)
+   met3-met4  max 0.0143 mA; via segment (limit is per cut; cut count not in the EM file)
+   met4       max 0.4447 mA; limit 6.800 mA/um x 3.00 um (narrowest PDN wire) = 20.400 mA; usage 2.18 %
+   met4-met5  max 0.3827 mA; via segment (limit is per cut; cut count not in the EM file)
+   met5       max 0.4207 mA; limit 10.170 mA/um x 3.00 um (narrowest PDN wire) = 30.510 mA; usage 1.38 %
+edge VSS: csv max 0.0005251, log max 0.000525 A -> csv unit A
+   met1       max 0.0182 mA; limit 2.800 mA/um x 0.48 um (narrowest PDN wire) = 1.344 mA; usage 1.35 %
+   met1-met2  max 0.0160 mA; via segment (limit is per cut; cut count not in the EM file)
+   met2-met3  max 0.0160 mA; via segment (limit is per cut; cut count not in the EM file)
+   met3-met4  max 0.0160 mA; via segment (limit is per cut; cut count not in the EM file)
+   met4       max 0.5251 mA; limit 6.800 mA/um x 3.00 um (narrowest PDN wire) = 20.400 mA; usage 2.57 %
+   met4-met5  max 0.3947 mA; via segment (limit is per cut; cut count not in the EM file)
+   met5       max 0.4337 mA; limit 10.170 mA/um x 3.00 um (narrowest PDN wire) = 30.510 mA; usage 1.42 %
+
+LEF DC current density entries: mcon 0.36; met1 2.8; met2 2.8; met3 6.8; met4 6.8; met5 10.17; via 0.29; via2 0.48; via3 0.48; via4 2.49
+worst wire EM usage 2.57 % of the LEF limit
