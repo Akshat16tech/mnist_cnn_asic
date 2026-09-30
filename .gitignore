@@ -138,3 +138,9 @@ tb/test_top/sim_build_gls/
 /accuracy_report.txt
 /accuracy_report.json
 !forensics/netlist_sha256.csv
+
+# Tracked forensics CSVs (exact names; forensics/*.csv above ignores the rest)
+!forensics/evidence_ledger.csv
+!forensics/plan_status.csv
+!forensics/qor_changes.csv
+!forensics/ultimate_status.csv

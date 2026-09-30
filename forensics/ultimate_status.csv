@@ -1,0 +1,49 @@
+id,status,evidence,date,note
+A1,done,docs/evidence/signoff_checks_eco2_2026-09-30/packA/unconstrained.txt,2026-09-30,"evidence_ledger rows 36 (unconstrained.txt) and 37 (packB/cts_table.txt), commit d63f0d6. The 286 clock-buffer count is in packB/clock_tree_connectivity.txt, which no ledger row cites yet [old P5.2, P5.5]"
+A2,done,forensics/plan_status.csv,2026-09-30,"bookkeeping, no measured result: committed e4b6498 (clock period done with evidence_ledger row 35; SRAM corners parked with bounds; tt/ff method note corrected); LF pinned by 10fc438 [old P5.3]"
+A3,in_progress,,2026-09-30,LIM-01 rewrite with SRAM sensitivity bounds: setup fails only at 16.48x TT SRAM delay (8.5x beyond std-cell ss/tt); hold fails only if the SRAM hold requirement grows 0.186 ns (8.0x a flop tt-to-ff shift); state next to the 5.748 ns margin; show diff before commit; commit sensitivity evidence (scratch sram_sens_744) with a ledger row [old P5.4 bounds]
+A4,in_progress,,2026-09-30,"OpenRAM feasibility: ngspice /usr/bin/ngspice, macro SPICE in PDK, OpenRAM at ~/OpenRAM and ~/vsdsram_sky130/OpenRAM; import openram fails in default python. Open: make importable, time one arc. CPU: after the 4-shard GLS [feeds Phase 3; old P5.4]"
+A5,open,,2026-09-30,"Standalone STA table: add TNS column (hold WNS present), README wording (same OpenSTA engine, same OpenROAD SPEF and SDC, own script; reproducibility, not a second-tool signoff), ledger row citing packB/sta_table.txt. CPU: after the shards [old P5.6, Q16]"
+A6,open,,2026-09-30,"Reconcile SRAM hold: +0.639 ns (run 8, notes) vs +0.186 ns (eco2 min_ff); one number per run and corner in the docs"
+A7,in_progress,forensics/plan_status.csv,2026-09-30,"part 1 done: tracker committed e4b6498 (was stale since 16b3116), .gitattributes LF 10fc438; part 2: this file committed. plan_status.csv frozen after Stage A (D2)"
+0.0,in_progress,,2026-09-30,"done in fact (Step 763): tag signoff-run10-eco2 -> 69c97c1 annotated; final/ (36 files, 889 MB) archived to /mnt/d/mnist_cnn_backup/signoff-run10-eco2_final_2026-09-30.tar sha256 d6699e31a7a72d10..., per-file manifest, restore test 36/36 match. R3 pending: commit the manifest under docs/evidence and a ledger row"
+0.1,open,,2026-09-30,"Freshness: RTL, SDC, config at HEAD vs ef854d9. Exit: 0 diffs or each explained"
+0.2,open,,2026-09-30,DRC canary: planted violation caught by KLayout and hybrid Magic at its coordinates. Outside the 4-shard GLS window
+0.3,open,,2026-09-30,LVS canary: broken net named by Netgen. Outside the GLS window
+0.4,open,,2026-09-30,STA canary: tightened clock fails the known path by the expected amount. Outside the GLS window
+0.5,open,,2026-09-30,Magic 2x prBoundary root cause (30-min timebox); LVS-to-shipped-GDS equivalence documented (LVS on Magic extraction + XOR 0 on drawn layers)
+0.6,open,,2026-09-30,"Truth pass: README headline (run 10, 9 corners, LIM-01), WAIVERS (W-IR, LIM-23), stale SDC comments incl. rst REMOVED, stale sim/tb_gls.v note, which ledger the docs mean by forensics/ledger.csv (run ledger) vs evidence_ledger.csv [old tracker: SDC comments, warnings triage, stage table]"
+0.7,open,,2026-09-30,"Iteration-0 DRC marker map if CPU is free, else Phase 6 [old P4.4]"
+1.0,in_progress,,2026-09-30,"done in fact (Step 762): no hang; image 0 MATCH at 3,506,240 ns, 971 s wall, 771 MB; SRAM traffic equals RTL as a multiset; start-up X identical. R3 pending: evidence in scratch, commit with 1.1"
+1.1,in_progress,,2026-09-30,"Zero-delay GLS 500 images, Icarus, 4 shards (D4), launched 2026-09-30. Exit: 497/500, misses 340, 449, 460; evidence + ledger row; commit the shard harness [old P6.1]"
+1.2,open,,2026-09-30,"SDF GLS at max_ss and min_ff, N images from measured runtime. Exit: 0 X, 0 timing-check violations [old P6.2]"
+1.3,open,,2026-09-30,Equivalence post-route vs synthesis netlist. Exit: 0 non-equivalent
+1.4,open,,2026-09-30,"EQY RTL vs final netlist. Exit: 0 non-equivalent, unknowns listed with reasons [old P6.3]"
+1.5,open,,2026-09-30,Accuracy-testbench canary and EQY canary. Exit: both caught
+1.6,open,,2026-09-30,"Throughput in cycles, start to done, separate from AXI writes [old P6.5]"
+1.7,open,,2026-09-30,"Coverage: line, toggle, FSM, gaps explained [old P6.4]"
+2.1,open,,2026-09-30,"Baseline table: per-module area, worst path per corner, repair buffer count"
+2.2,open,,2026-09-30,"conv_engine running pointers, precomputed row offsets"
+2.3,open,,2026-09-30,Controller row/column counters replace /26 %26 /11 %11; running pool pointers
+2.4,open,,2026-09-30,One shared 32x18 requantizer
+2.5,open,,2026-09-30,"500-image RTL regression, synthesis, area. Exit: 497/500 identical, controller -40% or more, max_ss data path under 15 ns. Kill: 15 h debugging, revert"
+3.1,open,,2026-09-30,ngspice or OpenRAM harness on PDK macro SPICE; time one arc [old P5.4]
+3.2,open,,2026-09-30,Calibrate TT vs vendor lib. Exit: within 10% on clk-to-dout and addr/din setup/hold. Verdict due 2026-10-21
+3.3,open,,2026-09-30,"SS_100C_1v60 and FF_n40C_1v95 libs, slew index to 0.5 ns or more. Exit: parse in OpenSTA"
+3.4,open,,2026-09-30,9-corner STA with corner libs. Exit: real SRAM slack table. Kill: calibration over 20% after 25 h -> SPICE-measured critical arcs with bounded scaling
+4.1,open,,2026-09-30,"Per-macro net length and slack on the new RTL, ring floorplan"
+4.2,open,,2026-09-30,Macros by access pattern; AXI pins on one edge. Exit: macro-net length and worst macro-path slack improve
+4.3,open,,2026-09-30,SRAM clock-pin latency as a budget for the half-cycle read. Exit: half-cycle slack before/after
+5.1,open,,2026-09-30,"fmax sweep, 4-5 periods with Phase 3 libs. Exit: WNS, area, power, hold-buffer plot; limiter per point"
+5.2,open,,2026-09-30,"SRAM half-cycle: pipeline stage vs latency-only, decision with numbers"
+5.3,open,,2026-09-30,"Activity-based power from a 1-image VCD, per block and phase, energy per inference; includes the edge-fed IR rerun with GLS VCD activity [old P6.6]"
+5.4,open,,2026-09-30,PDN strap pitch vs IR at the new power against a 5% budget. Kill: two-strike rule per period point
+6.1,open,,2026-09-30,"Full flow at the chosen period incl. scripted ECOs. Exit: DRC, LVS, XOR, antenna 0; 9 corners with SRAM libs; DRV 0 with no waived rows"
+6.2,open,,2026-09-30,Rerun the Phase 1 harness and all canaries
+6.3,open,,2026-09-30,"One command from a clean clone reproduces QoR; CI diffs the ledger [old P7.1, P7.2]"
+6.4,open,,2026-09-30,Remove the LIM-07 undriven wire; deterministic netlist hash
+6.5,open,,2026-09-30,Accuracy table float / INT8 / RTL / GLS [old P6.7]
+7.1,open,,2026-09-30,"README: headline, 4 loops as before/after tables, limitations [old P7.4, P7.5]"
+7.2,open,,2026-09-30,"DECISIONS and WAIVERS in first person; session machinery out of the tree (copy kept first). Exit: 0 hits for council, ""user"", Step N"
+7.3,open,,2026-09-30,"Upstream issues with minimal repros: swapMaster crash, post-DRT antenna repair, prBoundary"
+7.4,open,,2026-09-30,"qor.csv run history, debug log 5 entries, figures, tool table, rubric re-score [old P7.3, P7.6, P7.7, P7.8, P7.9]"
