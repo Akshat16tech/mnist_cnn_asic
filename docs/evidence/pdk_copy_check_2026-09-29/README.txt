@@ -10,6 +10,6 @@ Answer: no.
 4. 78b7bc32 has no SRAM mag views (147 files), 1 fewer SRAM maglef file and no rram tlef files.
 5. 32 repo files mention PDK_ROOT or OpenLane/pdks (counts.txt). 28 name the 0fe599b2 path; none names 78b7bc32 or the pdks/sky130A link. scripts/magic_drc_hybrid.sh reads PDK_ROOT from the run's resolved.json (line 19), and the run 5 hybrid DRC summary records the 0fe599b2 path. The floorplan pin map read the SRAM LEF through the 0fe599b2 path (pin_map.txt line 1). The Magic stream-out fix summary quotes magicrc lines that Magic resolves with the PDK_ROOT the flow sets.
 
-Correction: the 2026-09-29 notes said the floorplan pin map read 78b7bc32. pin_map.txt line 1 shows it read 0fe599b2.
+Correction: a status note of 2026-09-29 said the floorplan pin map read 78b7bc32. pin_map.txt line 1 shows it read 0fe599b2.
 
 Still open: PDK_ROOT in ~/.bashrc points at 78b7bc32. A new hand run that relies on it gets CCSN-extended ff data and no SRAM mag views. Repoint it before the next hand run.
