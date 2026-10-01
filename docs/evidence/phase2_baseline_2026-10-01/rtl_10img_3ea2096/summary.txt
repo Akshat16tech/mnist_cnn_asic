@@ -1,0 +1,21 @@
+RTL baseline of branch phase2-addr at 3ea2096 (shared requantizer in, conv address rewrite not yet), 2026-10-01.
+Verilator via tb/test_top/Makefile, MODULE=test_real_mnist, N_IMAGES=10, COMPILE_ARGS=-DADDR_SHADOW (define confirmed on the verilator -cc command line).
+Full log: 20532 bytes, sha256 47394e081ac905bf1eff4e470dfbb365b807c3157b4c736040c62bc6ff56c0e3.
+
+Result: TESTS=7 PASS=7 FAIL=0 SKIP=0
+SHADOW MISMATCH lines: 0 (the checker calls $finish on the first mismatch; it compares the shared requantizer with the old 64-bit function every cycle and with the per-lane value at every conv and fc1 write).
+Real images:
+  3506240.00ns  Image 0: MATCH  true=7 rtl=7
+  7012490.00ns  Image 1: MATCH  true=2 rtl=2
+  10518740.00ns  Image 2: MATCH  true=1 rtl=1
+  14024990.00ns  Image 3: MATCH  true=0 rtl=0
+  17531240.00ns  Image 4: MATCH  true=4 rtl=4
+  21037490.00ns  Image 5: MATCH  true=1 rtl=1
+  24543740.00ns  Image 6: MATCH  true=4 rtl=4
+  28049990.00ns  Image 7: MATCH  true=9 rtl=9
+  31556240.00ns  Image 8: MATCH  true=5 rtl=5
+  35062490.00ns  Image 9: MATCH  true=9 rtl=9
+Cycles between consecutive real-image results (10 ns clock):
+  350625 350625 350625 350625 350625 350625 350625 350625 350625 
+
+Note: the worktree reads the MNIST files through tb/test_top/data/MNIST, a symlink (git-ignored) to the main checkout's dataset.
