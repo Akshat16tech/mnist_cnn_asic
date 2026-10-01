@@ -20,3 +20,7 @@ ECO script notes (scripts/eco, ac0d10c): in OpenROAD ad808fd, swapMaster crashes
 Metrics not to quote from the ECO chains: route__wirelength and antenna_diodes_count are carried over from run 10's state and ir__drop__worst is an ideal-source figure. Diodes come from the netlist and wire length from the ECO route log.
 
 Not covered here: IR drop with real pad sources, electromigration, gate-level simulation of the final netlist, the corner behind power__total.
+
+ECO script sha256 at ac0d10c, the only commit that touches scripts/eco (unchanged since):
+8ae3b5a7a288666a2ef125dae66098f6ef4adc1789b2dd27285a9f22b6389dfa  scripts/eco/antenna_post_route.sh
+9c589eec6b09e643e1f7c4c4a2cb4b87fef839d8f0b9aa84b4d34f316e4426ec  scripts/eco/antenna_post_route.tcl
