@@ -1,0 +1,7 @@
+# lines containing 3506211 in each raw simulation log (grep -an)
+## netlist log gls1_762/gls1.log
+797888:             3506211 Reading mnist_cnn_top.u_weight_buf.g_sram[1].u_sram addr1=0011000111 dout1=00000101
+797889:             3506211 Reading mnist_cnn3506240.00ns INFO     test                               Image 0: RTL_output=7 at cycle=68866
+## RTL log rtl1_icarus_761/rtl1.log
+797889:             3506211 Reading mnist_cnn_top.u_weight_buf.g_sram[0].u_sram addr1=0011000111 dout1=11111011
+797890:             3506211 Reading mnist_cnn3506240.00ns INFO     test                               Image 0: RTL_output=7 at cycle=68866
