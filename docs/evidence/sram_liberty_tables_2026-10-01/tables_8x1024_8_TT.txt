@@ -1,0 +1,21 @@
+template CELL_TABLE [('index_1', '0.00125, 0.005, 0.04'), ('index_2', '0.0017224999999999999, 0.006889999999999999, 0.027559999999999998')]
+template CONSTRAINT_TABLE [('index_1', '0.00125, 0.005, 0.04'), ('index_2', '0.00125, 0.005, 0.04')]
+group, timing_type, entries/table, tables, distinct values
+  cell_fall          -                 9   2  [0.363, 0.392, 0.508]
+  cell_rise          -                 9   2  [0.363, 0.392, 0.508]
+  fall_constraint    hold_rising       9   7  [-0.056]
+  fall_constraint    min_pulse_width   1   2  [0.9405]
+  fall_constraint    minimum_period    1   2  [1.881]
+  fall_constraint    setup_rising      9   7  [0.103]
+  fall_power         -                 2   6  [0.0, 9.389093]
+  fall_transition    -                 9   2  [0.002, 0.005, 0.016]
+  rise_constraint    hold_rising       9   7  [-0.056]
+  rise_constraint    min_pulse_width   1   2  [0.9405]
+  rise_constraint    minimum_period    1   2  [1.881]
+  rise_constraint    setup_rising      9   7  [0.103]
+  rise_power         -                 2   6  [0.0, 9.389093]
+  rise_transition    -                 9   2  [0.002, 0.005, 0.016]
+max_transition bus addr0 0.04
+max_transition bus wmask0 0.04
+max_transition bus addr1 0.04
+default_max_transition 0.5
