@@ -1,0 +1,4 @@
+121c121
+< create_clock -name clk -period 30.0 [get_ports clk]
+---
+> create_clock -name clk -period 27.0 [get_ports clk]
