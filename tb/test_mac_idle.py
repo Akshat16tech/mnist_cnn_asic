@@ -1,5 +1,5 @@
 """
-Step 12 — mac_unit idle behavior test.
+mac_unit idle behavior test.
 Runs a partial MAC accumulation, forces en=0 for an extended idle period
 mid-sequence, re-enables, completes the accumulation, and confirms the
 final result matches a golden Python calculation -- proving no stale

@@ -18,7 +18,7 @@ Deliverable GDS and the Magic prBoundary finding:
 - final/gds, the Magic stream-out (sha256 d085c598d74fafb15f910b5ee2ed0d00767ab6a7aea5c1c6d4f4b59b65c44d06), draws its prBoundary box (layer 235/4) at 0 to 4400 um, twice the die. The .mag file has magscale 1 2.
 - final/klayout_gds (sha256 4fee39b8537e47f606bc2fbc560672629b46d2f3256b44ac1550be7f1662f375) draws it at 0 to 2200 um.
 - In both files every instance and drawn layer is inside the die, and the KLayout XOR between them is 0. The XOR ignores only 235/4 (prBoundary) and 81/14 (areaid.lowTapDensity), both markers.
-- Decision (user, 2026-09-30): final/klayout_gds is the deliverable. KLayout DRC with the signoff deck (sky130A_mr.drc; feol, beol, offgrid and seal on; floating_metal off) on it: 0 violations in 15 min 21 s (drc_klayout_gds/). The flow's DRC on the Magic GDS also has 0 (13 min 33 s). LVS ran on the Magic extraction of final/gds.
+- Decision (2026-09-30): final/klayout_gds is the deliverable. KLayout DRC with the signoff deck (sky130A_mr.drc; feol, beol, offgrid and seal on; floating_metal off) on it: 0 violations in 15 min 21 s (drc_klayout_gds/). The flow's DRC on the Magic GDS also has 0 (13 min 33 s). LVS ran on the Magic extraction of final/gds.
 - The cause of the 2x box inside Magic stream-out is not investigated yet; a 30-minute timebox is planned for packaging.
 
 Pack B, timing tables (packB/results.txt): 6 PASS, 1 INFO.

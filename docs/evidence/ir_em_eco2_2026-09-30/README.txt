@@ -2,7 +2,7 @@ IR drop and EM on the signoff database so_ef854d9_eco2 (2026-09-30)
 
 Setup: PDNSim (analyze_power_grid) in OpenROAD ad808fd on final/odb with the max SPEF, the sky130_fd_sc_hd ff_n40C_1v95 Liberty plus the SRAM TT Liberty, syn/constraints.sdc and propagated clocks. VDD at 1.95 V, VSS at 0 V. Static analysis with the default (vectorless) activity. Total power 22.813 mW, the same as power__total in metrics.json; the macros draw 13.980 mW (61.3 %) and each of the 11 SRAMs 1.271 mW (power_max_ff.rpt, power_sram_max_ff.rpt). Scripts: scripts/signoff/pack_c.
 
-Decision (user, 2026-09-30): bound the IR drop with two source models and run EM in both.
+Decision (2026-09-30): bound the IR drop with two source models and run EM in both.
 - STRAPS: -source_type STRAPS with set_pdnsim_source_settings -strap_track_pitch 12. The block's met5 power straps are 40 um apart and the met5 track pitch is 3.4 um, so the real pitch is 11.76 tracks; 12 tracks (40.8 um) is the nearest whole value.
 - Edge-fed: -vsrc files with 106 sources per net, one at each end of the 53 met5 power straps (3 um), written from the DEF power pins by vsrc_edge.py. The straps are 2,139.5 um long and stop about 30 um inside the die, so the sources sit at the strap ends. PDNSim read both files (PSM-0015).
 - Budget: 90 mV, 5 % of 1.8 V.
