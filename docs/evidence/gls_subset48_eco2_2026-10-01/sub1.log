@@ -1,0 +1,52 @@
+rm -f /home/ak_4682/scratch/gls_shards/gls500/sub_results1.xml
+"make" -f Makefile.gls /home/ak_4682/scratch/gls_shards/gls500/sub_results1.xml
+make[1]: Entering directory '/home/ak_4682/mnist_cnn_asic/tb/test_top'
+/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f /home/ak_4682/scratch/gls_shards/gls500/sub_results1.xml
+COCOTB_TEST_MODULES=test_gls_list COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=mnist_cnn_top TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -m libcocotbvpi_icarus   /home/ak_4682/scratch/gls_shards/gls500/build1/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.10.14 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb                             Seeding Python random module with 1790844460
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ak_4682/.local/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_gls_list.test_gls_list (1/1)
+     0.00ns WARNING  py.warnings                        /home/ak_4682/scratch/gls_shards/test_gls_list.py:28: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    90.00ns WARNING  py.warnings                        /home/ak_4682/scratch/gls_shards/test_gls_list.py:19: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ak_4682/scratch/gls_shards/gls500/sub1.csv' mode='r' encoding='UTF-8'>
+                                                          for line in open(OUT):
+    90.00ns INFO     test                               LIST n=16 already_done=5 todo=11 first=[172, 205, 239]
+3506240.00ns INFO     test                               Image 172: RTL_output=2 at cycle=68866
+3506240.00ns INFO     test                               SHARD_RESULT 172,2,2,2,3506150,1242.5
+7012490.00ns INFO     test                               Image 205: RTL_output=3 at cycle=68866
+7012490.00ns INFO     test                               SHARD_RESULT 205,3,3,3,3506150,1242.1
+10518740.00ns INFO     test                               Image 239: RTL_output=1 at cycle=68866
+10518740.00ns INFO     test                               SHARD_RESULT 239,1,1,1,3506150,1412.0
+14024990.00ns INFO     test                               Image 283: RTL_output=5 at cycle=68866
+14024990.00ns INFO     test                               SHARD_RESULT 283,5,5,5,3506150,1405.9
+17531240.00ns INFO     test                               Image 317: RTL_output=5 at cycle=68866
+17531240.00ns INFO     test                               SHARD_RESULT 317,5,5,5,3506150,1370.8
+21037490.00ns INFO     test                               Image 340: RTL_output=3 at cycle=68866
+21037490.00ns INFO     test                               SHARD_RESULT 340,3,5,3,3506150,1345.8
+24543740.00ns INFO     test                               Image 372: RTL_output=0 at cycle=68866
+24543740.00ns INFO     test                               SHARD_RESULT 372,0,0,0,3506150,1550.8
+28049990.00ns INFO     test                               Image 406: RTL_output=5 at cycle=68866
+28049990.00ns INFO     test                               SHARD_RESULT 406,5,5,5,3506150,1544.1
+31556240.00ns INFO     test                               Image 439: RTL_output=6 at cycle=68866
+31556240.00ns INFO     test                               SHARD_RESULT 439,6,6,6,3506150,1517.4
+35062490.00ns INFO     test                               Image 460: RTL_output=9 at cycle=68866
+35062490.00ns INFO     test                               SHARD_RESULT 460,9,5,9,3506150,1531.6
+38568740.00ns INFO     test                               Image 484: RTL_output=4 at cycle=68866
+38568740.00ns INFO     test                               SHARD_RESULT 484,4,4,4,3506150,1567.4
+38568840.00ns INFO     test                               LIST_DONE n=16 lines_in_file=16
+38568840.00ns INFO     cocotb.regression                  test_gls_list.test_gls_list passed
+38568840.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                          ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                          **************************************************************************************
+                                                          ** test_gls_list.test_gls_list    PASS    38568840.00       15731.15       2451.75  **
+                                                          **************************************************************************************
+                                                          ** TESTS=1 PASS=1 FAIL=0 SKIP=0           38568840.00       15731.20       2451.74  **
+                                                          **************************************************************************************
+make[1]: Leaving directory '/home/ak_4682/mnist_cnn_asic/tb/test_top'

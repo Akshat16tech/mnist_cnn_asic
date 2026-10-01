@@ -1,0 +1,30 @@
+rm -f /home/ak_4682/scratch/gls_shards/gls500/sub_results2.xml
+"make" -f Makefile.gls /home/ak_4682/scratch/gls_shards/gls500/sub_results2.xml
+make[1]: Entering directory '/home/ak_4682/mnist_cnn_asic/tb/test_top'
+/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f /home/ak_4682/scratch/gls_shards/gls500/sub_results2.xml
+COCOTB_TEST_MODULES=test_gls_list COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=mnist_cnn_top TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -m libcocotbvpi_icarus   /home/ak_4682/scratch/gls_shards/gls500/build2/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.10.14 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb                             Seeding Python random module with 1790831215
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ak_4682/.local/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_gls_list.test_gls_list (1/1)
+     0.00ns WARNING  py.warnings                        /home/ak_4682/scratch/gls_shards/test_gls_list.py:28: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    90.00ns INFO     test                               LIST n=16 already_done=0 todo=16 first=[16, 38, 72]
+3506240.00ns INFO     test                               Image 16: RTL_output=9 at cycle=68866
+3506240.00ns INFO     test                               SHARD_RESULT 16,9,9,9,3506150,1250.8
+7012490.00ns INFO     test                               Image 38: RTL_output=2 at cycle=68866
+7012490.00ns INFO     test                               SHARD_RESULT 38,2,2,2,3506150,1156.7
+10518740.00ns INFO     test                               Image 72: RTL_output=2 at cycle=68866
+10518740.00ns INFO     test                               SHARD_RESULT 72,2,2,2,3506150,1768.7
+14024990.00ns INFO     test                               Image 105: RTL_output=9 at cycle=68866
+14024990.00ns INFO     test                               SHARD_RESULT 105,9,9,9,3506150,1781.7
+17531240.00ns INFO     test                               Image 150: RTL_output=9 at cycle=68866
+17531240.00ns INFO     test                               SHARD_RESULT 150,9,9,9,3506150,1730.2
+make[1]: *** [/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: /home/ak_4682/scratch/gls_shards/gls500/sub_results2.xml] Terminated
+make: *** [/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Terminated
