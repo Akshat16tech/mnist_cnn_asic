@@ -1,0 +1,8 @@
+# tb/test_top/Makefile.gls (compile defines)
+7:COMPILE_ARGS += -DFUNCTIONAL -DUNIT_DELAY=\#1
+# UNIT_DELAY uses in sky130_fd_sc_hd.v (open_pdks 0fe599b2), by primitive
+     90 udp_dff
+     26 udp_dlatch
+# UNIT_DELAY lines that are not udp_dff or udp_dlatch: 0
+# timescale
+34:`timescale 1ns / 1ps
