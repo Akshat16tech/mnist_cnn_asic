@@ -1,0 +1,23 @@
+line: 12 never-hit points
+  fsm_controller.v:323 [u_fsm] case | default: sub<=SUB_START;
+  fsm_controller.v:359 [u_fsm] case | default: sub<=SUB_START;
+  fsm_controller.v:407 [u_fsm] case | default: sub<=SUB_START;
+  fsm_controller.v:443 [u_fsm] case | default: sub<=SUB_START;
+  fsm_controller.v:479 [u_fsm] case | default: sub<=SUB_START;
+  fsm_controller.v:508 [u_fsm] case | default: sub<=SUB_START;
+  fsm_controller.v:537 [u_fsm] case | default: state<=ST_IDLE;
+  conv_engine.v:342 [u_conv] case | default: state <= IDLE;
+  conv_engine.v:99 [u_conv] case | default: win_offset = 13'd0;
+  fc_layer.v:171 [u_fc] case | default: state<=IDLE;
+  mnist_cnn_top.v:233 [mnist_cnn_top] case | default: bload_state <= 3'd0;
+  mnist_cnn_top.v:280 [mnist_cnn_top] if | else if (v > 127)  mp_relu_clip = 8'sd127;
+branch: 4 never-hit points
+  conv_engine.v:180 [u_conv] cond_then | num_channels_r <= (num_channels == 4'd0) ? 4'd1 : num_channels;
+  sky130_sram_1kbyte_1rw1r_8x1024_8.v:113 [u_sram] else | if (wmask0_reg[0])
+  sky130_sram_1kbyte_1rw1r_8x1024_8.v:122 [u_sram] if | if (!csb0_reg && web0_reg)
+  sky130_sram_1kbyte_1rw1r_8x1024_8.v:97 [u_sram] if | if (!csb0 && !web0 && !csb1 && (addr0 == addr1))
+expr: 4 never-hit points
+  conv_engine.v:180 [u_conv] ((num_channels == 4'h0)==1) => 1 | num_channels_r <= (num_channels == 4'd0) ? 4'd1 : num_channels;
+  conv_engine.v:228 [u_conv] ((pre_cnt <= 6'h26)==0) => 0 | else if (pre_cnt >= 6'd30 && pre_cnt <= 6'd38)
+  sky130_sram_1kbyte_1rw1r_8x1024_8.v:122 [u_sram] (csb0_reg==0 && web0_reg==1) => 1 | if (!csb0_reg && web0_reg)
+  sky130_sram_1kbyte_1rw1r_8x1024_8.v:97 [u_sram] (csb0==0 && web0==0 && csb1==0 && (addr0 == addr1)==1) => 1 | if (!csb0 && !web0 && !csb1 && (addr0 == addr1))

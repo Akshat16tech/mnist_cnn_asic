@@ -1,0 +1,14 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1790937413" />
+    <testcase name="test_real_mnist_images" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="141" time="144.07120442390442" sim_time_ns="17531340.0" ratio_time="121685.24633428542" />
+    <testcase name="test_distinct_patterns" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="178" time="99.03897333145142" sim_time_ns="10518850.0" ratio_time="106209.19872419124" />
+    <testcase name="test_check_buffer_contents" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="199" time="0.49004173278808594" sim_time_ns="62830.0" ratio_time="128213.56998011077" />
+    <testcase name="test_trace_conv1_timing" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="222" time="0.4840867519378662" sim_time_ns="63460.0" ratio_time="131092.2055725773" />
+    <testcase name="test_weight_stream_waits" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="253" time="36.24185824394226" sim_time_ns="3506250.0" ratio_time="96745.86706894537" />
+    <testcase name="test_slow_host" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="263" time="43.412981271743774" sim_time_ns="4091000.0000000037" ratio_time="94234.48655581538" />
+    <testcase name="test_stalled_host" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="275" time="50.625834226608276" sim_time_ns="4506150.0" ratio_time="89008.90363267588" />
+    <testcase name="test_axi_unmapped_and_unaligned" classname="test_coverage_gaps" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_coverage_gaps.py" lineno="35" time="0.003876209259033203" sim_time_ns="390.0" ratio_time="100613.76307048838" />
+    <testcase name="test_saturation_and_digits_8_9" classname="test_coverage_gaps" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_coverage_gaps.py" lineno="54" time="174.7823896408081" sim_time_ns="17531350.0" ratio_time="100303.86949181973" />
+  </testsuite>
+</testsuites>

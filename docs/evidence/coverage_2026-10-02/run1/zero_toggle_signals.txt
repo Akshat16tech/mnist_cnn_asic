@@ -1,0 +1,132 @@
+never-hit / total toggle points per signal (each bit has 0->1 and 1->0); bits listed when 8 or fewer
+   58/64    axi_lite_slave.v                     mnist_cnn_top.u_axi            s_rdata (29 bits)
+   58/64    mnist_cnn_top.v                      mnist_cnn_top                  s_rdata (29 bits)
+   50/64    mnist_cnn_top.v                      mnist_cnn_top                  mp_acc_r (25 bits)
+   28/32    fsm_controller.v                     mnist_cnn_top.u_fsm            pool_col_stride2 (14 bits)
+   26/32    fsm_controller.v                     mnist_cnn_top.u_fsm            pool_row1_stride (14 bits)
+   26/32    fsm_controller.v                     mnist_cnn_top.u_fsm            pool_row_stride2 (14 bits)
+   24/32    fsm_controller.v                     mnist_cnn_top.u_fsm            c1_fb0 (12 bits)
+   22/32    fsm_controller.v                     mnist_cnn_top.u_fsm            c1_fb2 (12 bits)
+   22/32    fsm_controller.v                     mnist_cnn_top.u_fsm            c2_fb1 (12 bits)
+   22/32    fsm_controller.v                     mnist_cnn_top.u_fsm            pool_quad_off (11 bits)
+   21/32    fsm_controller.v                     mnist_cnn_top.u_fsm            c1_fb1 (11 bits)
+   21/32    fsm_controller.v                     mnist_cnn_top.u_fsm            c2_fb0 (11 bits)
+   20/32    conv_engine.v                        mnist_cnn_top.u_conv           chan_wrom_off (10 bits)
+   20/26    conv_engine.v                        mnist_cnn_top.u_conv           plane_width (11 bits)
+   20/32    fsm_controller.v                     mnist_cnn_top.u_fsm            c2_fb3 (10 bits)
+   20/26    fsm_controller.v                     mnist_cnn_top.u_fsm            conv_plane_width (11 bits)
+   20/26    mnist_cnn_top.v                      mnist_cnn_top                  conv_plane_width_w (11 bits)
+   18/32    conv_engine.v                        mnist_cnn_top.u_conv           base_0 (9 bits)
+   18/26    conv_engine.v                        mnist_cnn_top.u_conv           chan_stride (9 bits)
+   18/32    conv_engine.v                        mnist_cnn_top.u_conv           filter_base_0 (9 bits)
+   18/32    fsm_controller.v                     mnist_cnn_top.u_fsm            c1_fb3 (10 bits)
+   18/32    fsm_controller.v                     mnist_cnn_top.u_fsm            c2_fb2 (10 bits)
+   18/26    fsm_controller.v                     mnist_cnn_top.u_fsm            conv_chan_stride (9 bits)
+   18/32    fsm_controller.v                     mnist_cnn_top.u_fsm            conv_filter_base_0 (9 bits)
+   18/26    mnist_cnn_top.v                      mnist_cnn_top                  conv_chan_stride_w (9 bits)
+   18/32    mnist_cnn_top.v                      mnist_cnn_top                  conv_filter_base_0_w (9 bits)
+   16/128   feature_buffer.v                     mnist_cnn_top.u_feat_buf       dout1_bus dout1_bus[15] dout1_bus[23] dout1_bus[31] dout1_bus[39] dout1_bus[47] dout1_bus[55] dout1_bus[63] dout1_bus[7]
+   16/16    sky130_sram_1kbyte_1rw1r_8x1024_8.v  mnist_cnn_top.u_*.u_sram       dout0 dout0[0] dout0[1] dout0[2] dout0[3] dout0[4] dout0[5] dout0[6] dout0[7]
+   15/32    fsm_controller.v                     mnist_cnn_top.u_fsm            fc2_nb (9 bits)
+   14/32    conv_engine.v                        mnist_cnn_top.u_conv           base_1 base_1[10] base_1[11] base_1[12] base_1[13] base_1[14] base_1[15] base_1[1]
+   14/32    conv_engine.v                        mnist_cnn_top.u_conv           filter_base_1 filter_base_1[10] filter_base_1[11] filter_base_1[12] filter_base_1[13] filter_base_1[14] filter_base_1[15] filter_base_1[1]
+   14/22    fc_layer.v                           mnist_cnn_top.u_fc             input_len input_len[0] input_len[10] input_len[1] input_len[2] input_len[3] input_len[6] input_len[9]
+   14/32    fsm_controller.v                     mnist_cnn_top.u_fsm            conv_filter_base_1 conv_filter_base_1[10] conv_filter_base_1[11] conv_filter_base_1[12] conv_filter_base_1[13] conv_filter_base_1[14] conv_filter_base_1[15] conv_filter_base_1[1]
+   14/22    fsm_controller.v                     mnist_cnn_top.u_fsm            fc_input_len fc_input_len[0] fc_input_len[10] fc_input_len[1] fc_input_len[2] fc_input_len[3] fc_input_len[6] fc_input_len[9]
+   14/32    mnist_cnn_top.v                      mnist_cnn_top                  conv_filter_base_1_w conv_filter_base_1_w[10] conv_filter_base_1_w[11] conv_filter_base_1_w[12] conv_filter_base_1_w[13] conv_filter_base_1_w[14] conv_filter_base_1_w[15] conv_filter_base_1_w[1]
+   14/22    mnist_cnn_top.v                      mnist_cnn_top                  fc_input_len_w fc_input_len_w[0] fc_input_len_w[10] fc_input_len_w[1] fc_input_len_w[2] fc_input_len_w[3] fc_input_len_w[6] fc_input_len_w[9]
+   12/32    conv_engine.v                        mnist_cnn_top.u_conv           base_2 base_2[0] base_2[11] base_2[12] base_2[13] base_2[14] base_2[15]
+   12/32    conv_engine.v                        mnist_cnn_top.u_conv           filter_base_2 filter_base_2[0] filter_base_2[11] filter_base_2[12] filter_base_2[13] filter_base_2[14] filter_base_2[15]
+   12/32    fsm_controller.v                     mnist_cnn_top.u_fsm            conv_filter_base_2 conv_filter_base_2[0] conv_filter_base_2[11] conv_filter_base_2[12] conv_filter_base_2[13] conv_filter_base_2[14] conv_filter_base_2[15]
+   12/32    mnist_cnn_top.v                      mnist_cnn_top                  conv_filter_base_2_w conv_filter_base_2_w[0] conv_filter_base_2_w[11] conv_filter_base_2_w[12] conv_filter_base_2_w[13] conv_filter_base_2_w[14] conv_filter_base_2_w[15]
+   11/32    fsm_controller.v                     mnist_cnn_top.u_fsm            fc1_nb fc1_nb[0] fc1_nb[14] fc1_nb[15] fc1_nb[1] fc1_nb[2] fc1_nb[3]
+   11/22    mnist_cnn_top.v                      mnist_cnn_top                  pool_total pool_total[0] pool_total[1] pool_total[2] pool_total[5] pool_total[8] pool_total[9]
+   10/32    conv_engine.v                        mnist_cnn_top.u_conv           base_3 base_3[11] base_3[12] base_3[13] base_3[14] base_3[15]
+   10/32    conv_engine.v                        mnist_cnn_top.u_conv           filter_base_3 filter_base_3[11] filter_base_3[12] filter_base_3[13] filter_base_3[14] filter_base_3[15]
+   10/32    conv_engine.v                        mnist_cnn_top.u_conv           rom_addr rom_addr[11] rom_addr[12] rom_addr[13] rom_addr[14] rom_addr[15]
+   10/32    fc_layer.v                           mnist_cnn_top.u_fc             neuron_base_addr neuron_base_addr[0] neuron_base_addr[14] neuron_base_addr[15] neuron_base_addr[1] neuron_base_addr[2]
+   10/16    fsm_controller.v                     mnist_cnn_top.u_fsm            conv_bias_addr_0 conv_bias_addr_0[0] conv_bias_addr_0[1] conv_bias_addr_0[5] conv_bias_addr_0[6] conv_bias_addr_0[7]
+   10/32    fsm_controller.v                     mnist_cnn_top.u_fsm            conv_filter_base_3 conv_filter_base_3[11] conv_filter_base_3[12] conv_filter_base_3[13] conv_filter_base_3[14] conv_filter_base_3[15]
+   10/32    fsm_controller.v                     mnist_cnn_top.u_fsm            fc_neuron_base fc_neuron_base[0] fc_neuron_base[14] fc_neuron_base[15] fc_neuron_base[1] fc_neuron_base[2]
+   10/16    mnist_cnn_top.v                      mnist_cnn_top                  conv_bias_addr_0_w conv_bias_addr_0_w[0] conv_bias_addr_0_w[1] conv_bias_addr_0_w[5] conv_bias_addr_0_w[6] conv_bias_addr_0_w[7]
+   10/32    mnist_cnn_top.v                      mnist_cnn_top                  conv_filter_base_3_w conv_filter_base_3_w[11] conv_filter_base_3_w[12] conv_filter_base_3_w[13] conv_filter_base_3_w[14] conv_filter_base_3_w[15]
+   10/32    mnist_cnn_top.v                      mnist_cnn_top                  conv_rom_addr_w conv_rom_addr_w[11] conv_rom_addr_w[12] conv_rom_addr_w[13] conv_rom_addr_w[14] conv_rom_addr_w[15]
+   10/32    mnist_cnn_top.v                      mnist_cnn_top                  fc_neuron_base_w fc_neuron_base_w[0] fc_neuron_base_w[14] fc_neuron_base_w[15] fc_neuron_base_w[1] fc_neuron_base_w[2]
+   10/32    mnist_cnn_top.v                      mnist_cnn_top                  w_low w_low[0] w_low[14] w_low[15] w_low[1] w_low[2]
+    8/26    fc_layer.v                           mnist_cnn_top.u_fc             act_rd_addr act_rd_addr[10] act_rd_addr[11] act_rd_addr[12] act_rd_addr[9]
+    8/16    fsm_controller.v                     mnist_cnn_top.u_fsm            conv_bias_addr_1 conv_bias_addr_1[1] conv_bias_addr_1[5] conv_bias_addr_1[6] conv_bias_addr_1[7]
+    8/16    fsm_controller.v                     mnist_cnn_top.u_fsm            conv_bias_addr_2 conv_bias_addr_2[0] conv_bias_addr_2[5] conv_bias_addr_2[6] conv_bias_addr_2[7]
+    8/12    fsm_controller.v                     mnist_cnn_top.u_fsm            pool_N pool_N[0] pool_N[1] pool_N[2] pool_N[4] pool_N[5]
+    8/16    mnist_cnn_top.v                      mnist_cnn_top                  conv_bias_addr_1_w conv_bias_addr_1_w[1] conv_bias_addr_1_w[5] conv_bias_addr_1_w[6] conv_bias_addr_1_w[7]
+    8/16    mnist_cnn_top.v                      mnist_cnn_top                  conv_bias_addr_2_w conv_bias_addr_2_w[0] conv_bias_addr_2_w[5] conv_bias_addr_2_w[6] conv_bias_addr_2_w[7]
+    8/26    mnist_cnn_top.v                      mnist_cnn_top                  fc_act_rd_addr_w fc_act_rd_addr_w[10] fc_act_rd_addr_w[11] fc_act_rd_addr_w[12] fc_act_rd_addr_w[9]
+    6/26    conv_engine.v                        mnist_cnn_top.u_conv           img_base_addr img_base_addr[10] img_base_addr[11] img_base_addr[12]
+    6/26    fsm_controller.v                     mnist_cnn_top.u_fsm            c1_base c1_base[10] c1_base[11] c1_base[12]
+    6/26    fsm_controller.v                     mnist_cnn_top.u_fsm            c2_base c2_base[10] c2_base[11] c2_base[12]
+    6/16    fsm_controller.v                     mnist_cnn_top.u_fsm            conv_bias_addr_3 conv_bias_addr_3[5] conv_bias_addr_3[6] conv_bias_addr_3[7]
+    6/10    fsm_controller.v                     mnist_cnn_top.u_fsm            f0 f0[0] f0[1] f0[4]
+    6/10    fsm_controller.v                     mnist_cnn_top.u_fsm            filter_cnt filter_cnt[0] filter_cnt[1] filter_cnt[4]
+    6/26    fsm_controller.v                     mnist_cnn_top.u_fsm            img_base_addr img_base_addr[10] img_base_addr[11] img_base_addr[12]
+    6/16    fsm_controller.v                     mnist_cnn_top.u_fsm            neuron_cnt neuron_cnt[5] neuron_cnt[6] neuron_cnt[7]
+    6/10    fsm_controller.v                     mnist_cnn_top.u_fsm            pool_C pool_C[0] pool_C[1] pool_C[2]
+    6/12    fsm_controller.v                     mnist_cnn_top.u_fsm            pool_Wp pool_Wp[1] pool_Wp[2] pool_Wp[3] pool_Wp[5]
+    6/32    fsm_controller.v                     mnist_cnn_top.u_fsm            pool_base pool_base[13] pool_base[14] pool_base[15]
+    6/16    mnist_cnn_top.v                      mnist_cnn_top                  bias_mux_addr bias_mux_addr[5] bias_mux_addr[6] bias_mux_addr[7]
+    6/16    mnist_cnn_top.v                      mnist_cnn_top                  conv_bias_addr_3_w conv_bias_addr_3_w[5] conv_bias_addr_3_w[6] conv_bias_addr_3_w[7]
+    6/26    mnist_cnn_top.v                      mnist_cnn_top                  img_base_addr_w img_base_addr_w[10] img_base_addr_w[11] img_base_addr_w[12]
+    5/10    fsm_controller.v                     mnist_cnn_top.u_fsm            f1 f1[0] f1[1] f1[4]
+    5/10    fsm_controller.v                     mnist_cnn_top.u_fsm            f2 f2[0] f2[1] f2[4]
+    4/8     axi_lite_slave.v                     mnist_cnn_top.u_axi            s_araddr s_araddr[0] s_araddr[1]
+    4/8     axi_lite_slave.v                     mnist_cnn_top.u_axi            s_awaddr s_awaddr[0] s_awaddr[1]
+    4/4     axi_lite_slave.v                     mnist_cnn_top.u_axi            s_bresp s_bresp[0] s_bresp[1]
+    4/4     axi_lite_slave.v                     mnist_cnn_top.u_axi            s_rresp s_rresp[0] s_rresp[1]
+    4/26    conv_engine.v                        mnist_cnn_top.u_conv           chan_base_addr chan_base_addr[11] chan_base_addr[12]
+    4/26    conv_engine.v                        mnist_cnn_top.u_conv           img_rd_addr img_rd_addr[11] img_rd_addr[12]
+    4/8     conv_engine.v                        mnist_cnn_top.u_conv           num_channels num_channels[1] num_channels[2]
+    4/8     conv_engine.v                        mnist_cnn_top.u_conv           num_channels_r num_channels_r[1] num_channels_r[2]
+    4/22    fc_layer.v                           mnist_cnn_top.u_fc             req_cnt req_cnt[10] req_cnt[9]
+    4/32    fc_layer.v                           mnist_cnn_top.u_fc             rom_addr rom_addr[14] rom_addr[15]
+    4/8     fsm_controller.v                     mnist_cnn_top.u_fsm            conv_num_channels conv_num_channels[1] conv_num_channels[2]
+    4/10    fsm_controller.v                     mnist_cnn_top.u_fsm            f3 f3[0] f3[1] f3[4]
+    4/12    fsm_controller.v                     mnist_cnn_top.u_fsm            pool_col_out pool_col_out[4] pool_col_out[5]
+    4/12    fsm_controller.v                     mnist_cnn_top.u_fsm            pool_row_out pool_row_out[4] pool_row_out[5]
+    4/26    mnist_cnn_top.v                      mnist_cnn_top                  conv_img_rd_addr_w conv_img_rd_addr_w[11] conv_img_rd_addr_w[12]
+    4/8     mnist_cnn_top.v                      mnist_cnn_top                  conv_num_channels_w conv_num_channels_w[1] conv_num_channels_w[2]
+    4/32    mnist_cnn_top.v                      mnist_cnn_top                  fc_rom_addr_w fc_rom_addr_w[14] fc_rom_addr_w[15]
+    4/26    mnist_cnn_top.v                      mnist_cnn_top                  pool_wr_addr_r pool_wr_addr_r[11] pool_wr_addr_r[12]
+    4/26    mnist_cnn_top.v                      mnist_cnn_top                  pool_wr_addr_reg pool_wr_addr_reg[11] pool_wr_addr_reg[12]
+    4/8     mnist_cnn_top.v                      mnist_cnn_top                  s_araddr s_araddr[0] s_araddr[1]
+    4/8     mnist_cnn_top.v                      mnist_cnn_top                  s_awaddr s_awaddr[0] s_awaddr[1]
+    4/4     mnist_cnn_top.v                      mnist_cnn_top                  s_bresp s_bresp[0] s_bresp[1]
+    4/4     mnist_cnn_top.v                      mnist_cnn_top                  s_rresp s_rresp[0] s_rresp[1]
+    4/32    mnist_cnn_top.v                      mnist_cnn_top                  weight_rd_addr_w weight_rd_addr_w[14] weight_rd_addr_w[15]
+    4/32    weight_buffer.v                      mnist_cnn_top.u_weight_buf     rd_addr rd_addr[14] rd_addr[15]
+    4/10    weight_buffer.v                      mnist_cnn_top.u_weight_buf     rd_addr_hi_unused rd_addr_hi_unused[3] rd_addr_hi_unused[4]
+    2/8     axi_lite_slave.v                     mnist_cnn_top.u_axi            result_class result_class[3]
+    2/16    bias_rom.v                           mnist_cnn_top.u_bias_rom       addr addr[7]
+    2/64    conv_engine.v                        mnist_cnn_top.u_conv           bias_1 bias_1[6]
+    2/8     conv_engine.v                        mnist_cnn_top.u_conv           chan_cnt chan_cnt[3]
+    2/8     conv_engine.v                        mnist_cnn_top.u_conv           drain_cnt drain_cnt[3]
+    2/16    fc_layer.v                           mnist_cnn_top.u_fc             a_r a_r[7]
+    2/16    fc_layer.v                           mnist_cnn_top.u_fc             act_in act_in[7]
+    2/16    fc_layer.v                           mnist_cnn_top.u_fc             act_mux act_mux[7]
+    2/16    feature_buffer.v                     mnist_cnn_top.u_feat_buf       raw_data raw_data[7]
+    2/16    feature_buffer.v                     mnist_cnn_top.u_feat_buf       rd_data rd_data[7]
+    2/16    feature_buffer.v                     mnist_cnn_top.u_feat_buf       wr_data wr_data[7]
+    2/16    fsm_controller.v                     mnist_cnn_top.u_fsm            act_wr_data act_wr_data[7]
+    2/16    fsm_controller.v                     mnist_cnn_top.u_fsm            bias_addr bias_addr[7]
+    2/8     fsm_controller.v                     mnist_cnn_top.u_fsm            result_class result_class[3]
+    2/64    mac_array.v                          ist_cnn_top.u_conv.u_mac_array bias_1 bias_1[6]
+    2/16    mnist_cnn_top.v                      mnist_cnn_top                  act_rd_data_w act_rd_data_w[7]
+    2/16    mnist_cnn_top.v                      mnist_cnn_top                  act_wr_data_w act_wr_data_w[7]
+    2/16    mnist_cnn_top.v                      mnist_cnn_top                  bias_addr_w bias_addr_w[7]
+    2/64    mnist_cnn_top.v                      mnist_cnn_top                  bias_reg_1 bias_reg_1[6]
+    2/16    mnist_cnn_top.v                      mnist_cnn_top                  bias_rom_addr_w bias_rom_addr_w[7]
+    2/16    mnist_cnn_top.v                      mnist_cnn_top                  fb_wr_data fb_wr_data[7]
+    2/8     mnist_cnn_top.v                      mnist_cnn_top                  fsm_result_class fsm_result_class[3]
+    2/2     mnist_cnn_top.v                      mnist_cnn_top                  pool_done_sig pool_done_sig
+    2/16    mnist_cnn_top.v                      mnist_cnn_top                  pool_out_0_w pool_out_0_w[7]
+    2/16    mnist_cnn_top.v                      mnist_cnn_top                  pool_out_captured_r pool_out_captured_r[7]
+    2/8     mnist_cnn_top.v                      mnist_cnn_top                  result_class_wire result_class_wire[3]
+    1/2     sky130_sram_1kbyte_1rw1r_8x1024_8.v  mnist_cnn_top.u_*.u_sram       wmask0 wmask0[0]
+    1/2     sky130_sram_1kbyte_1rw1r_8x1024_8.v  mnist_cnn_top.u_*.u_sram       wmask0_reg wmask0_reg[0]
