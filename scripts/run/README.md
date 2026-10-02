@@ -8,7 +8,7 @@ Refuses to launch (exit 2) unless:
 
 During the run, keepawake.ps1 holds SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED) while a flag file exists in Windows %TEMP%. The command runs in its own process group; the PGID is written to LOGDIR/pgid_NAME. WATCHER is started as "bash WATCHER PGID LOGFILE". When the group ends, or the guard itself exits, the flag is removed and the keep-awake is released.
 
-Stopping a run: kill the recorded process group, kill -- -$(cat LOGDIR/pgid_NAME). Never kill by process name.
+Stopping a run: kill the recorded process group, kill -- -$(cat LOGDIR/pgid_NAME). Never kill by process name. A command started under timeout runs in its own process group inside the same session, so the group kill misses it; also stop every group in the session: for g in $(ps -s PGID -o pgid= | sort -u); do kill -- -$g; done.
 
 Limit: system-required blocks idle sleep only. An explicit sleep (Start > Sleep, or a SetSuspendState call from another program) still suspends the machine.
 

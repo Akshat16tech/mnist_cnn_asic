@@ -38,6 +38,8 @@ One row per problem met while taking this block from RTL to signoff. Each row li
 | IR drop reported as 0.164 mV | The flow placed ideal sources on every top strap | Re-measured with strap and edge-fed sources: worst 0.773 mV against a 90 mV budget | D-040, D-042 |
 | Magic DRC on LEF views gave 2,560 nwell.4 errors | An artifact of the tap cell's LEF view | Hybrid Magic DRC: full standard-cell views, SRAM abstracts | LIM-17, LIM-18 |
 | The Magic GDS drew the placement boundary (235/4) at 0 to 4,400 um, twice the die | The flow sets the boundary property from internal units while Magic reads it in lambda, so it doubles | Reproduced in a two-cell test (4,400 um as set, 2,200 um with the values halved); the shipped GDS is the KLayout stream-out with the correct boundary | D-050 |
+| Where does detailed routing start? | After iteration 0: 16,259 violations, 62.6 % shorts, 78.0 % on met1, 0 shorts within 20 um of an SRAM | Marker maps for iterations 0 and 1 from an exact rerun; the violations sit in the logic core between the macros, which the address rework shrinks | D-051 |
+| Stopping a guarded run left the simulator running | timeout puts its command in its own process group, so killing the recorded group missed it | Stop every process group in the run's session; documented in scripts/run/README.md | D-052 |
 | Could the signoff checks fail at all? | Untested until faults were planted | Planted DRC, LVS and STA faults all caught at the right place | D-048 |
 | TNS 0 was assumed, not measured | The standalone table took it from the flow | Measured: 0 at 9 corners, -4.8226 ns on the planted clock fault | D-049 |
 
