@@ -1,0 +1,11 @@
+1c1
+< * sky130_sram_1kbyte_1rw1r_8x1024_8: clk0 fall -> dout0, TT 1.8 V 25 C, 0.0069 pF loads
+---
+> * sky130_sram_1kbyte_1rw1r_8x1024_8: clk0 fall -> dout0, TT 1.8 V 25 C, 0.0069 pF loads [cost probe r50_06: .tran 50p 6n, no .meas]
+59,62c59
+< .tran 5p 45n
+< .meas tran rd0_b0_rise TRIG v(clk0) VAL=0.9 FALL=3 TARG v(dout0_0) VAL=0.9 RISE=1 TD=29n
+< .meas tran rd1_b0_fall TRIG v(clk0) VAL=0.9 FALL=4 TARG v(dout0_0) VAL=0.9 FALL=1 TD=39n
+< .meas tran rd1_b1_rise TRIG v(clk0) VAL=0.9 FALL=4 TARG v(dout0_1) VAL=0.9 RISE=1 TD=39n
+---
+> .tran 50p 6n
