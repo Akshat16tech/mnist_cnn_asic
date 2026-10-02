@@ -37,6 +37,7 @@ One row per problem met while taking this block from RTL to signoff. Each row li
 | 41 antenna nets on the final run; swapMaster crashes in OpenROAD | Crash unless Liberty is read first, and in the incremental global-route callback | Two ECO passes with a full global route: antenna 0, setup +1.446 ns, hold +0.089 ns at 9 corners | D-041 |
 | IR drop reported as 0.164 mV | The flow placed ideal sources on every top strap | Re-measured with strap and edge-fed sources: worst 0.773 mV against a 90 mV budget | D-040, D-042 |
 | Magic DRC on LEF views gave 2,560 nwell.4 errors | An artifact of the tap cell's LEF view | Hybrid Magic DRC: full standard-cell views, SRAM abstracts | LIM-17, LIM-18 |
+| The Magic GDS drew the placement boundary (235/4) at 0 to 4,400 um, twice the die | The flow sets the boundary property from internal units while Magic reads it in lambda, so it doubles | Reproduced in a two-cell test (4,400 um as set, 2,200 um with the values halved); the shipped GDS is the KLayout stream-out with the correct boundary | D-050 |
 | Could the signoff checks fail at all? | Untested until faults were planted | Planted DRC, LVS and STA faults all caught at the right place | D-048 |
 | TNS 0 was assumed, not measured | The standalone table took it from the flow | Measured: 0 at 9 corners, -4.8226 ns on the planted clock fault | D-049 |
 
