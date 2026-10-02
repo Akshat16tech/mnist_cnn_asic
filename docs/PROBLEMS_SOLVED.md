@@ -1,0 +1,58 @@
+# Problems found and how they were closed
+
+One row per problem met while taking this block from RTL to signoff. Each row links to the entry that holds the measurement, the wrong first guesses and the evidence files. D-nnn entries are in [DEBUG_JOURNAL.md](DEBUG_JOURNAL.md); REF, DEC and LIM entries are in [DECISIONS.md](DECISIONS.md).
+
+## Architecture and routing
+
+| Problem | What it turned out to be | Fix and result | Entry |
+|---|---|---|---|
+| Detailed routing failed | The weights were stored as a ROM in logic. Placement density changed global-route overflow by 9.4 % at best; removing the ROM cut routing demand by 79.1 % on the same die | Weights moved into SRAM macros | D-030, DEC-02 closure |
+| Global-route overflow 301,158 | Macro arrangement | Perimeter macro arrangement: overflow 0 | D-027 |
+| Timing and area quoted from a run line that described nothing | Hand-made macro abstracts understated SRAM area by 7.25x, and the memories had no timing arcs at all (EXTRA_LIBS unset) | Run line retired; the first run on real macro views gave setup -0.535 ns and hold -0.160 ns at max_ss, the real starting point | REF-04 |
+| 64.7 % of all instances were tap cells | Tap distance 7 against the PDK default 13; tap cells add no routing demand | Kept out of routability arguments; flagged as a metric distortion | D-029 |
+| "cycle=65773" read as clocks per image | It counts status polls | One image measured as clocks (335,160 then; 350,625 with weights in SRAM) | D-031 |
+
+## Constraints and timing closure
+
+| Problem | What it turned out to be | Fix and result | Entry |
+|---|---|---|---|
+| Three of four SDC exceptions matched nothing for a whole run, with no failure | A false path through a hierarchical name that flattening destroyed, and two multicycle paths between registers with no path between them | Exceptions removed; every constraint that must bind now raises a Tcl error if it resolves to zero objects | REF-02 |
+| An RTL fanout split credited with fixing three setup violations | (* keep *) kept the wire name, synthesis merged the duplicate logic, and the resizer split the fanout | Manual duplicates and buffers removed; fanout left to set_max_fanout 16 and repair_design | REF-01 |
+| Hand-sized buffers came out of PnR resized (10 of 12) | DESIGN_REPAIR_REMOVE_BUFFERS stops deletion, not resizing, and the don't-touch list was empty in every run | Hand-instantiated buffers deleted; the RTL instantiates no standard cells | REF-03 |
+| The clock input was modelled as a data input driven by inv_2 (1.05 ns at the clock root) | The SDC drove every input, clk included, with the same cell | clk excluded from the drive model and given a 0.15 ns transition; clock-tree slew target 0.5 ns | LIM-20 |
+| Setup -30.872 ns at nom_ss mid-flow | A pre-placement number on the unbuffered netlist, carried unchanged because mid-flow steps load only the default corner | Post-route STA at all corners: +1.618 ns; mid-flow ss and ff metrics are never quoted | D-035 |
+| Only the tt corners were analysed and repaired | The fast corner was assumed impossible without an SRAM ff Liberty; standalone STA found 949 unrepaired max-slew violations at ss | All 9 corners analysed and repaired from run 8: 949 down to 10 / 2 / 2 | LIM-23 |
+| OCV derate covered data cells only | The SDC derated data-path cells, not clock paths or nets | Full derate from run 10; measured first on run 8: worst setup 1.134 to 0.970 ns, hold 0.657 to 0.562 ns, TNS 0 | D-036 |
+| 246 slew violations appeared only after routing | Pre-route wire capacitance from the tech LEF was low by a median 2.01x against extraction; wire resistance by 1.14x | Pre-route RC calibrated to extraction for li1 to met5 | D-032, LIM-19 |
+| 11 clock branch nets over fanout 14 (worst 23) | The 50 um default cluster diameter, not cluster size | Diameter 100 um, size 13: 0 violators, skew 0.769 ns (was 1.021), 285 clock buffers (was 413) | D-033, LIM-21 |
+| 21.9 % of standard-cell area was hold buffers (8,543 cells) | A 0.8 ns global hold margin at global routing (default 0.05 ns), set for input-port violations at a corner hold repair did not cover | Hold repair at 4 corners; margin 0.2 ns, 2.5x the measured 0.076 ns shift from global-route to extracted hold | D-037 |
+| A larger resizer slew margin moved violations instead of removing them | Two weak multi-input drivers (nor4_1, a2111oi_1) met the pre-route target and crossed 0.75 ns after routing, where no repair runs | PnR-only limits 0.6 ns and fanout 10; signoff limits unchanged | D-039, LIM-24 |
+
+## Physical verification and power
+
+| Problem | What it turned out to be | Fix and result | Entry |
+|---|---|---|---|
+| 47 antenna nets after detailed routing | The flow repairs antennas before detailed routing changes the wires; no post-route step exists | Post-route ECO in OpenROAD: 47 to 1 to 0. It needed -save_guide_updates (else DRT-0218) and a global_connect after each repair (456 floating diode power pins) | D-034, LIM-22 |
+| Antenna checker blind to 290 of 328 SRAM-input nets | The SRAM LEF has no antenna gate data, so nets whose only gates are SRAM pins are skipped | Gate area traced through the SRAM SPICE (0.600 and 0.222 um2) and annotated; the longest SRAM-only net goes from unchecked to checked (ratio 177 against 3,872 allowed) | D-038 |
+| 41 antenna nets on the final run; swapMaster crashes in OpenROAD | Crash unless Liberty is read first, and in the incremental global-route callback | Two ECO passes with a full global route: antenna 0, setup +1.446 ns, hold +0.089 ns at 9 corners | D-041 |
+| IR drop reported as 0.164 mV | The flow placed ideal sources on every top strap | Re-measured with strap and edge-fed sources: worst 0.773 mV against a 90 mV budget | D-040, D-042 |
+| Magic DRC on LEF views gave 2,560 nwell.4 errors | An artifact of the tap cell's LEF view | Hybrid Magic DRC: full standard-cell views, SRAM abstracts | LIM-17, LIM-18 |
+| Could the signoff checks fail at all? | Untested until faults were planted | Planted DRC, LVS and STA faults all caught at the right place | D-048 |
+| TNS 0 was assumed, not measured | The standalone table took it from the flow | Measured: 0 at 9 corners, -4.8226 ns on the planted clock fault | D-049 |
+
+## Verification
+
+| Problem | What it turned out to be | Fix and result | Entry |
+|---|---|---|---|
+| A POOL1 mismatch in simulation | Three measurement bugs; no RTL defect | No RTL change | D-008 |
+| The 99.02 % INT8 accuracy described old weights | The weights changed on 2026-08-05 and the report was never regenerated | Re-measured with the bit-exact golden model: 9,903 / 10,000 (99.03 %) | REF-05 |
+| Gate-level runs stopped partway | Not a hang (rerun: exit 0 in 971 s); a later stop was Windows going to sleep (event 187) | Guarded launcher and power watcher | D-043 |
+| One SRAM read differed between netlist and RTL | Two log lines merged with a test message | Traces equal, 797,895 lines each; netlist digit equal to RTL on 48 of 48 images | D-044 |
+| Gate-level runs described as zero delay | Unit-delay flip-flops and latches, no SDF | Wording corrected; SDF simulation still to do | D-045 |
+
+## Measurement method
+
+| Problem | What it turned out to be | Fix and result | Entry |
+|---|---|---|---|
+| One placement run used as a timing number | Placement alone moves worst slack by 0.411 ns at 20 ns | Three-density mean; a gain counts only above 0.411 ns | D-047 |
+| SRAM SS and FF timing by flat SPICE | The whole macro does not fit in memory here (11,887 s, then out of memory) | Cheaper deck and a cost probe first; until then the macro is timed with TT data | D-046, LIM-01 |

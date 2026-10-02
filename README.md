@@ -37,6 +37,7 @@ Weights (14,344 bytes: 1,224 conv plus 13,120 fc) <!-- derived: 14,344 = 1,224 +
 - Weights moved from a ROM in logic into SRAM (DEC-02). The ROM logic was the reason routing failed: density changed global-route overflow by 9.4% at best, while removing the ROM cut routing demand by 79.1% on the same die and overflow went to 0 (docs/DEBUG_JOURNAL.md, D-030).
 - Die 2,200 x 2,200 um, ring layout, density 40, chosen over two 2,100 um layouts that broke the power grid (docs/evidence/floorplan_2026-09-26/decision_die2200.md).
 - Every decision, with its evidence and the options rejected, is in docs/DECISIONS.md.
+- Every problem met on the way, with its root cause, fix and evidence: docs/PROBLEMS_SOLVED.md.
 
 ## Limitations
 
