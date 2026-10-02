@@ -1,0 +1,14 @@
+images [0, 340, 460], digits [7, 3, 9], labels [7, 5, 5]
+identical per-state clocks on all 3 images: True
+start to done: 344327 clocks
+state     clocks   share     MACs MAC/clock  weight wait
+LOAD        2144   0.62%                            2144
+CONV1      95992  27.88%    48672     0.507            0
+POOL1       5414   1.57%                               0
+CONV2     217316  63.11%   139392     0.641            0
+POOL2       1606   0.47%                               0
+FC1        21374   6.21%    12800     0.599         8126
+FC2          470   0.14%      320     0.681           10
+ARGMAX        11   0.00%                               0
+weight-stream wait clocks: 10280 (2.99 %); compute without them: 334047
+all layers: 201184 MACs, 0.584 MAC/clock

@@ -1,0 +1,164 @@
+[
+ {
+  "image": 0,
+  "label": 7,
+  "digit": 7,
+  "start_to_done_clocks": 344327,
+  "clocks_per_state": {
+   "LOAD": 2144,
+   "CONV1": 95992,
+   "POOL1": 5414,
+   "CONV2": 217316,
+   "POOL2": 1606,
+   "FC1": 21374,
+   "FC2": 470,
+   "ARGMAX": 11
+  },
+  "fc_sub_start_wait_clocks": {
+   "FC1": 8126,
+   "FC2": 10
+  },
+  "transitions": [
+   [
+    0,
+    "LOAD"
+   ],
+   [
+    2144,
+    "CONV1"
+   ],
+   [
+    98136,
+    "POOL1"
+   ],
+   [
+    103550,
+    "CONV2"
+   ],
+   [
+    320866,
+    "POOL2"
+   ],
+   [
+    322472,
+    "FC1"
+   ],
+   [
+    343846,
+    "FC2"
+   ],
+   [
+    344316,
+    "ARGMAX"
+   ]
+  ]
+ },
+ {
+  "image": 340,
+  "label": 5,
+  "digit": 3,
+  "start_to_done_clocks": 344327,
+  "clocks_per_state": {
+   "LOAD": 2144,
+   "CONV1": 95992,
+   "POOL1": 5414,
+   "CONV2": 217316,
+   "POOL2": 1606,
+   "FC1": 21374,
+   "FC2": 470,
+   "ARGMAX": 11
+  },
+  "fc_sub_start_wait_clocks": {
+   "FC1": 8126,
+   "FC2": 10
+  },
+  "transitions": [
+   [
+    0,
+    "LOAD"
+   ],
+   [
+    2144,
+    "CONV1"
+   ],
+   [
+    98136,
+    "POOL1"
+   ],
+   [
+    103550,
+    "CONV2"
+   ],
+   [
+    320866,
+    "POOL2"
+   ],
+   [
+    322472,
+    "FC1"
+   ],
+   [
+    343846,
+    "FC2"
+   ],
+   [
+    344316,
+    "ARGMAX"
+   ]
+  ]
+ },
+ {
+  "image": 460,
+  "label": 5,
+  "digit": 9,
+  "start_to_done_clocks": 344327,
+  "clocks_per_state": {
+   "LOAD": 2144,
+   "CONV1": 95992,
+   "POOL1": 5414,
+   "CONV2": 217316,
+   "POOL2": 1606,
+   "FC1": 21374,
+   "FC2": 470,
+   "ARGMAX": 11
+  },
+  "fc_sub_start_wait_clocks": {
+   "FC1": 8126,
+   "FC2": 10
+  },
+  "transitions": [
+   [
+    0,
+    "LOAD"
+   ],
+   [
+    2144,
+    "CONV1"
+   ],
+   [
+    98136,
+    "POOL1"
+   ],
+   [
+    103550,
+    "CONV2"
+   ],
+   [
+    320866,
+    "POOL2"
+   ],
+   [
+    322472,
+    "FC1"
+   ],
+   [
+    343846,
+    "FC2"
+   ],
+   [
+    344316,
+    "ARGMAX"
+   ]
+  ]
+ }
+]

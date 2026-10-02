@@ -26,6 +26,20 @@ Clock counts do not depend on the clock rate; the testbench ran at 10 ns, the si
 | Result read | 4 | | |
 | Total | 350,625 | | 10.52 ms per image at 30 ns, about 95 images per second |
 
+Compute measured exactly, per controller state (docs/evidence/layer_cycles_2026-10-02): 344,327 clocks from start to done,
+the same on every image tested.
+
+| State | Clocks | Share |
+|---|---|---|
+| LOAD (conv1 waits for its weights) | 2,144 | 0.62% |
+| conv1 | 95,992 | 27.88% |
+| pool1 | 5,414 | 1.57% |
+| conv2 | 217,316 | 63.11% |
+| pool2 | 1,606 | 0.47% |
+| fc1 (8,126 of them waiting for weights) | 21,374 | 6.21% |
+| fc2 | 470 | 0.14% |
+| argmax | 11 | |
+
 Weights: all 14,344 weight bytes are streamed again for every image (3,586 writes of 4 bytes to 0x4), because the two weight SRAM banks do not hold the whole network. The stream runs in parallel with compute; 14,344 bus clocks if never stalled, net cost 15,465 clocks (+4.61%) per image against the earlier design with weights in logic. The host must sustain about 1.36 MB/s at the 30 ns clock and honour the write back-pressure; a slow or stalled host lengthens compute (measured 80,561 and 88,864 polls in the slow-host and stalled-host tests, against 68,866).
 
 ## Bring-up sequence

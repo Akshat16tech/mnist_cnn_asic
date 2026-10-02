@@ -22,7 +22,7 @@ writes at address 0x4) into the two weight banks, used as one 2,048-byte circula
 | Gate-level sim, first 10 images | 10/10 on the phase 1 netlist cb9a875a only; not yet run on the current netlist | docs/evidence/gls_2d81b63/gls_10img_results.txt |
 
 The three RTL misses are misclassifications by the quantized model itself; the RTL
-matches the model image for image. Streaming the weights costs 15,461 clocks per image
+matches the model image for image. Streaming the weights costs 15,465 clocks per image
 (DECISIONS.md DEC-02).
 
 The FP32 model scored 99.03% on 2026-07-27, with the weights that commit 0ae198d
