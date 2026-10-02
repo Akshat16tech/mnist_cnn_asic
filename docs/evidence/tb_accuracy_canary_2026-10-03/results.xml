@@ -1,0 +1,26 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1790969850" />
+    <testcase name="test_real_mnist_images" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="141" time="131.67556428909302" sim_time_ns="10518840.0" ratio_time="79884.52570369048">
+      <failure error_type="AssertionError" error_msg="RTL disagrees with the Python INT8 model on 1 image(s) (idx, label, py, rtl): [(1, 2, 2, 6)]&#10;assert not [(1, 2, 2, 6)]" />
+    </testcase>
+    <testcase name="test_distinct_patterns" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="178" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_check_buffer_contents" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="199" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_trace_conv1_timing" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="222" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_weight_stream_waits" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="253" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_slow_host" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="263" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_stalled_host" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="275" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+  </testsuite>
+</testsuites>

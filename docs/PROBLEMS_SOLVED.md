@@ -44,6 +44,8 @@ One row per problem met while taking this block from RTL to signoff. Each row li
 | Verilator FSM coverage reported nothing | Verilator 5.048 only covers an FSM marked with a metacomment, shown on three small FSMs | A cocotb monitor on the five state registers: every state entered and every transition in the RTL taken | D-053 |
 | Did place and route change the logic? | No: the final netlist is equivalent to the synthesis netlist, checked at every flop D and clock pin and every SRAM input; a one-gate canary is found | Cut both netlists at the 2,583 flops and 11 SRAMs matched by instance name, prove the miter with ABC | D-054 |
 | EQY could not compare two netlists of the same design | It pairs nets by name, and place and route splits nets with buffers and renames them | Equivalence by register correspondence instead of net names | D-054 |
+| Can the accuracy test fail? | Yes: one fc2 weight byte changed in the RTL weight stream (75 to -66) turns image 1 from 2 into 6, and the test fails on exactly that image | Corrupt only the RTL weight copy; the golden model keeps its own weights | D-055 |
+| How small a fault does the accuracy test see? | Only one that changes a digit: the smallest single fc2 weight change that flips exactly one of images 0 to 2 is 141 of 255 | The test compares digits, not logits | D-055 |
 | Could the signoff checks fail at all? | Untested until faults were planted | Planted DRC, LVS and STA faults all caught at the right place | D-048 |
 | TNS 0 was assumed, not measured | The standalone table took it from the flow | Measured: 0 at 9 corners, -4.8226 ns on the planted clock fault | D-049 |
 
