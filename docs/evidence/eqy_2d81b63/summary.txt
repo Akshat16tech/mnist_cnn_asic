@@ -2,7 +2,7 @@ P1.9 EQY: gold = RTL at 7915923, gate = p18_synth_2d81b63 netlist sha256 cb9a875
 setup: scripts/run_eqy.sh (b3f4900); strategy run: sat depth 10 only, make -k -j2; wall real 22m40.413s
 partitions 129:  1 ERROR; 75 PASS; 53 UNKNOWN; not-equivalent: 0
 matched names: 78. Gate netlist is bit-blasted (each register bit a 1-bit wire), gold keeps buses, so few registers pair by name and partitions are large (~1 MB RTLIL).
-UNKNOWN: sat depth 10 undecided. sby not run: on conv_start_w (smallest FSM partition) z3 reached 5,177 MB in ~3 min against the 5,926 MB WSL cap (Step 253).
+UNKNOWN: sat depth 10 undecided. sby not run: on conv_start_w (smallest FSM partition) z3 reached 5,177 MB in ~3 min against the 5,926 MB WSL cap.
 ERROR fb_wr_data: sat stopped by hand at 3,847 MB RSS, rising ~240 MB per 30 s.
 Tried: gold-side splitnets raised matched names to 2,164 but partitioning failed: conflicting matches for gold bit fb_wr_addr[0] (fb_wr_addr[0] vs _27847_.mux_2to10_out_X); a gate-nomatch rule on cell-internal names did not clear it.
 Coverage for UNKNOWN and ERROR logic: gate-level simulation of this netlist, next step.
