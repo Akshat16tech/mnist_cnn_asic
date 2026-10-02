@@ -1,0 +1,22 @@
+[script]
+read_verilog -sv -lib /home/ak_4682/mnist_cnn_asic/rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v
+read_verilog -lib /home/ak_4682/scratch/eqy_nl/physical_stubs.v
+blackbox
+[gold]
+read_verilog -formal -sv /home/ak_4682/scratch/eqy_nl/formal_pdk.v
+read_verilog -formal -sv /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/so_ef854d9/06-yosys-synthesis/mnist_cnn_top.nl.v
+[gate]
+read_verilog -formal -sv /home/ak_4682/scratch/eqy_nl/formal_pdk.v
+read_verilog -formal -sv /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v
+[script]
+hierarchy -top mnist_cnn_top
+proc
+prep -top mnist_cnn_top -flatten
+opt -full
+select -count w:*.* a:src=*formal_pdk.v* %i
+rename -hide w:*.* a:src=*formal_pdk.v* %i
+select -count w:*.* a:src=*formal_pdk.v* %i
+async2sync
+[strategy sat]
+use sat
+depth 5

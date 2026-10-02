@@ -42,6 +42,8 @@ One row per problem met while taking this block from RTL to signoff. Each row li
 | Stopping a guarded run left the simulator running | timeout puts its command in its own process group, so killing the recorded group missed it | Stop every process group in the run's session; documented in scripts/run/README.md | D-052 |
 | Did the tests reach every line of the RTL? | No: the clip above 127, result bit 3 and three AXI decoder paths were never reached; the other never-hit points cannot be reached | Real test images that saturate each layer, found with the golden model, plus the missing AXI accesses; line coverage 109 to 113 of 125, and each of the last 12 lines shown unreachable | D-053 |
 | Verilator FSM coverage reported nothing | Verilator 5.048 only covers an FSM marked with a metacomment, shown on three small FSMs | A cocotb monitor on the five state registers: every state entered and every transition in the RTL taken | D-053 |
+| Did place and route change the logic? | No: the final netlist is equivalent to the synthesis netlist, checked at every flop D and clock pin and every SRAM input; a one-gate canary is found | Cut both netlists at the 2,583 flops and 11 SRAMs matched by instance name, prove the miter with ABC | D-054 |
+| EQY could not compare two netlists of the same design | It pairs nets by name, and place and route splits nets with buffers and renames them | Equivalence by register correspondence instead of net names | D-054 |
 | Could the signoff checks fail at all? | Untested until faults were planted | Planted DRC, LVS and STA faults all caught at the right place | D-048 |
 | TNS 0 was assumed, not measured | The standalone table took it from the flow | Measured: 0 at 9 corners, -4.8226 ns on the planted clock fault | D-049 |
 

@@ -1,0 +1,13 @@
+module sky130_fd_sc_hd__buf_1 (X, A); input A; output X; assign X = A; endmodule
+module sky130_fd_sc_hd__buf_12 (X, A); input A; output X; assign X = A; endmodule
+module sky130_fd_sc_hd__buf_2 (X, A); input A; output X; assign X = A; endmodule
+module sky130_fd_sc_hd__buf_4 (X, A); input A; output X; assign X = A; endmodule
+module sky130_fd_sc_hd__buf_6 (X, A); input A; output X; assign X = A; endmodule
+module sky130_fd_sc_hd__buf_8 (X, A); input A; output X; assign X = A; endmodule
+module sky130_fd_sc_hd__clkbuf_1 (X, A); input A; output X; assign X = A; endmodule
+module sky130_fd_sc_hd__clkbuf_16 (X, A); input A; output X; assign X = A; endmodule
+module sky130_fd_sc_hd__clkbuf_2 (X, A); input A; output X; assign X = A; endmodule
+module sky130_fd_sc_hd__clkbuf_4 (X, A); input A; output X; assign X = A; endmodule
+module sky130_fd_sc_hd__clkbuf_8 (X, A); input A; output X; assign X = A; endmodule
+module sky130_fd_sc_hd__dlygate4sd3_1 (X, A); input A; output X; assign X = A; endmodule
+module sky130_fd_sc_hd__dlymetal6s2s_1 (X, A); input A; output X; assign X = A; endmodule
