@@ -1,0 +1,17 @@
+--- docs/evidence/sdf_gls_cvc_2026-10-05/scripts/tb_gls.v	2026-10-05 11:26:33.060935780 +0530
++++ /home/ak_4682/scratch/cvc_gls/run3_sdf_max_ss_100C_1v60_i340/tb_gls.v	2026-10-05 11:27:59.288465592 +0530
+@@ -8,7 +8,13 @@
+ `define TPERIOD 30.0
+ `endif
+   parameter real T = `TPERIOD, TIN = 1.0, TS = 1.0;
+-  parameter integer IMG = 0, EXPECT = 7;
++`ifndef IMGNO
++`define IMGNO 0
++`endif
++`ifndef EXPECTD
++`define EXPECTD 7
++`endif
++  parameter integer IMG = `IMGNO, EXPECT = `EXPECTD;
+   reg clk = 0, rst = 1;
+   reg [3:0] awaddr = 0, araddr = 0; reg [31:0] wdata = 0;
+   reg awvalid = 0, wvalid = 0, bready = 0, arvalid = 0, rready = 0;

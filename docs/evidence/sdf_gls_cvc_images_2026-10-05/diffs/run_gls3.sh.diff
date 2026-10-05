@@ -1,0 +1,11 @@
+--- docs/evidence/sdf_gls_cvc_2026-10-05/scripts/run_gls3.sh	2026-10-05 11:26:33.062669283 +0530
++++ /home/ak_4682/scratch/cvc_gls/run_gls3.sh	2026-10-05 11:27:57.699076482 +0530
+@@ -5,7 +5,7 @@
+ ulimit -v 4000000
+ [ -f result.csv ] || echo "mode,start,end,compile_s,compile_rss_kB,sim_s,sim_rss_kB,timing_violations,result" > result.csv
+ for m in "$@"; do
+-  D=run3_${m//[:@]/_}${RUNTAG:-}; mkdir -p $D; cp tb_gls.v pixels.hex weights_all.hex nettype_wire.v arrmon.vh xcheck.vh $D/; defs=""
++  D=run3_${m//[:@]/_}${RUNTAG:-}; mkdir -p $D; cp tb_gls.v weights_all.hex nettype_wire.v arrmon.vh xcheck.vh $D/; cp ${IMGFILE:-pixels.hex} $D/pixels.hex; defs=""
+   case $m in
+     nosdf) ;;
+     sdf:*) c=${m#sdf:}; per=""; case $c in *@*) per=${c#*@}; c=${c%@*} ;; esac; f=$SDFDIR/$c/mnist_cnn_top__$c.sdf; [ -f $f ] || { echo "$m: no $f"; continue; }
