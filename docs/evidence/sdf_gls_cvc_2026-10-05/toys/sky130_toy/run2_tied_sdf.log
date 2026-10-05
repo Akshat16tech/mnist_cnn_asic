@@ -1,0 +1,37 @@
+OSS_CVC_7.00b-x86_64-rhel6x of 07/07/14 (Linux-elf).
+Copyright (c) 1991-2014 Tachyon Design Automation Corp.
+  All Rights reserved.  Licensed software subject to prohibitions and
+  restrictions.  See OSS CVC artistic license included with release.
+Today is Sat Oct  3 01:29:37 2026.
+Elaborating source file "tb.v"
+Elaborating source file "/home/ak_4682/OpenLane/pdks/volare/sky130/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v"
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50455) WARN** [653] $width timing check min:typ:max limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50456) WARN** [653] $width timing check min:typ:max limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50457) WARN** [653] $setuphold timing check min:typ:max limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50457) WARN** [653] $setuphold timing check min:typ:max 2nd limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50457) WARN** [3153] $setuphold optional time stamp condition expression awake unsupported - ignored
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50457) WARN** [3154] $setuphold optional time check condition expression awake unsupported - ignored
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50457) WARN** [3155] $setuphold optional delayed reference variable CLK_delayed unsupported - ignored
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50457) WARN** [3155] $setuphold optional delayed data variable D_delayed unsupported - ignored
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50458) WARN** [653] $setuphold timing check min:typ:max limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50458) WARN** [653] $setuphold timing check min:typ:max 2nd limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50458) WARN** [3153] $setuphold optional time stamp condition expression awake unsupported - ignored
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50458) WARN** [3154] $setuphold optional time check condition expression awake unsupported - ignored
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50458) WARN** [3155] $setuphold optional delayed reference variable CLK_delayed unsupported - ignored
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50458) WARN** [3155] $setuphold optional delayed data variable D_delayed unsupported - ignored
+Highest level modules:
+tb
+
+5669 q1=1
+5969 n1=1
+**/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v(50458) WARN** now 15000 ps [566] timing violation in tb.f1 (diff. 100 ps)
+ setup(of setuphold)((negedge D):14900 ps, (posedge CLK):15000 ps, 241 ps);
+15612 q1=0
+15669 q1=x
+15669 q2=1
+15969 n1=x
+25612 q1=0
+25612 q2=x
+25912 n1=0
+Halted at location **tb.v(12) time 34900 ps from call to $finish.
+  There were 0 error(s), 15 warning(s), and 76 inform(s).

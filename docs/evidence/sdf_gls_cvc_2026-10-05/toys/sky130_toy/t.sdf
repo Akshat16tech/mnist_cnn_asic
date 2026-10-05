@@ -1,0 +1,22 @@
+(DELAYFILE
+ (SDFVERSION "3.0") (DESIGN "tb") (DIVIDER .) (TIMESCALE 1ns)
+ (CELL (CELLTYPE "tb") (INSTANCE)
+  (DELAY (ABSOLUTE
+   (INTERCONNECT f1.Q b1.A (0.200:0.200:0.200) (0.200:0.200:0.200))
+   (INTERCONNECT b1.X f2.D (0.300:0.300:0.300) (0.300:0.300:0.300)))))
+ (CELL (CELLTYPE "sky130_fd_sc_hd__dfxtp_1") (INSTANCE f1)
+  (DELAY (ABSOLUTE (IOPATH CLK Q (0.669:0.669:0.669) (0.612:0.612:0.612))))
+  (TIMINGCHECK
+    (HOLD (posedge D) (posedge CLK) (-0.060:-0.060:-0.060))
+    (HOLD (negedge D) (posedge CLK) (-0.080:-0.080:-0.080))
+    (SETUP (posedge D) (posedge CLK) (0.115:0.115:0.115))
+    (SETUP (negedge D) (posedge CLK) (0.241:0.241:0.241))
+    (WIDTH (posedge CLK) (0.636:0.636:0.636))))
+ (CELL (CELLTYPE "sky130_fd_sc_hd__buf_1") (INSTANCE b1)
+  (DELAY (ABSOLUTE (IOPATH A X (0.100:0.100:0.100) (0.100:0.100:0.100)))))
+ (CELL (CELLTYPE "sky130_fd_sc_hd__dfxtp_1") (INSTANCE f2)
+  (DELAY (ABSOLUTE (IOPATH CLK Q (0.669:0.669:0.669) (0.612:0.612:0.612))))
+  (TIMINGCHECK
+    (SETUP (posedge D) (posedge CLK) (0.115:0.115:0.115))
+    (SETUP (negedge D) (posedge CLK) (0.241:0.241:0.241))))
+)

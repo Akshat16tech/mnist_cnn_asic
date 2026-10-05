@@ -1,0 +1,4 @@
+(DELAYFILE (SDFVERSION "3.0") (DESIGN "tb") (DIVIDER .) (TIMESCALE 1ns)
+ (CELL (CELLTYPE "ff") (INSTANCE u1)
+  (DELAY (ABSOLUTE (IOPATH clk q (3.0) (3.0))))
+  (TIMINGCHECK (SETUPHOLD d (posedge clk) (2.0) (0.2)))))
