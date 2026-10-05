@@ -68,3 +68,4 @@ One row per problem met while taking this block from RTL to signoff. Each row li
 |---|---|---|---|
 | One placement run used as a timing number | Placement alone moves worst slack by 0.411 ns at 20 ns | Three-density mean; a gain counts only above 0.411 ns | D-047 |
 | SRAM SS and FF timing by flat SPICE | The whole macro does not fit in memory here (11,887 s, then out of memory) | Cheaper deck and a cost probe first; until then the macro is timed with TT data | D-046, LIM-01 |
+| RTL vs synthesis netlist equivalence (whole-design sequential check never finished; earlier EQY partial and on another netlist) | Every failing check of the register cut was an unreachable state or a wrong equal-bit partner, not a synthesis difference | Ties and 18 invariants, each proved by induction and at reset; 5,736 checks UNSAT; port and FSM canaries caught at their sites | D-057, LIM-05 |

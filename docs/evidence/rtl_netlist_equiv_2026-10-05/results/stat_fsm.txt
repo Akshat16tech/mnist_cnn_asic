@@ -1,0 +1,4 @@
+checks 5736: SAT 80, UNSAT 5633, UNDEC 23
+SAT by register: 12 act_wr_addr_w | 12 u_fc.u_mac.s1_bias | 10 u_fsm.pixel_cnt | 8 conv_filter_base_1_w | 7 act_wr_data_w | 6 conv_filter_base_0_w | 6 conv_filter_base_2_w | 4 conv_filter_base_3_w | 4 u_fsm.sub | 3 conv_bias_addr_1_w | 3 conv_bias_addr_0_w | 1 u_fsm.wr4_cnt | 1 act_wr_bank_w | 1 conv_bias_addr_2_w | 1 u_fsm.c1_fb0 | 1 u_fsm.f0
+UNDEC by register: 7 u_conv.u_mac_array.u2.s2_product | 6 u_conv.u_mac_array.u3.s2_product | 6 u_fc.u_mac.s2_product | 2 u_conv.u_mac_array.u1.s2_product | 2 conv_img_rd_addr_w
+VERDICT SAT

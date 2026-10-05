@@ -729,6 +729,11 @@ Evidence: docs/evidence/eqy_2d81b63/summary.txt.
 
 ---
 
+Correction (2026-10-05): the partial EQY result above ran on netlist cb9a875a, not on the signed-off
+synthesis netlist 027c3a48. Equivalence of 027c3a48 to the RTL is now proved by a register cut for every
+input from every state reachable after reset, under stated assumptions (D-057,
+docs/evidence/rtl_netlist_equiv_2026-10-05). The partial result above is kept as history.
+
 ## LIM-06  Floorplan results are measured on the nine-macro, ROM-in-logic design
 
 The floorplan sweep runs while the weights are still a synthesized ROM. If DEC-02
