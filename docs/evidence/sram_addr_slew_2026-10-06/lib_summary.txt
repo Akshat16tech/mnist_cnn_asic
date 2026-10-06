@@ -1,0 +1,4 @@
+library sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C_lib, default_max_transition 0.5
+template index_1: CELL_TABLE [0.00125, 0.005, 0.04]; CONSTRAINT_TABLE [0.00125, 0.005, 0.04]
+max_transition per bus/pin: addr0 0.04, addr1 0.04, clk0 0.5, clk1 0.5, csb0 0.5, csb1 0.5, din0 0.5, dout0 0.5, dout1 0.5, web0 0.5, wmask0 0.04
+timing tables 44, flat 36; setup/hold constraint tables flat on every input: True; values ['hold_rising -0.056', 'setup_rising 0.103']

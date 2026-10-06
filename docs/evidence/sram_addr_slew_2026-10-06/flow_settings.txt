@@ -1,0 +1,17 @@
+MAX_TRANSITION_CONSTRAINT = 0.75
+DESIGN_REPAIR_MAX_SLEW_PCT = 20
+GRT_DESIGN_REPAIR_MAX_SLEW_PCT = 20
+RSZ_CORNERS = ['max_ss_100C_1v60', 'max_tt_025C_1v80', 'nom_tt_025C_1v80', 'min_ff_n40C_1v95']
+DEFAULT_CORNER = nom_tt_025C_1v80
+MAX_SLEW_VIOLATION_CORNERS = ['']
+MAX_CAP_VIOLATION_CORNERS = ['']
+design__max_slew_violation__count = 220
+design__max_slew_violation__count__corner:max_ff_n40C_1v95 = 206
+design__max_slew_violation__count__corner:max_ss_100C_1v60 = 220
+design__max_slew_violation__count__corner:max_tt_025C_1v80 = 220
+design__max_slew_violation__count__corner:min_ff_n40C_1v95 = 199
+design__max_slew_violation__count__corner:min_ss_100C_1v60 = 220
+design__max_slew_violation__count__corner:min_tt_025C_1v80 = 220
+design__max_slew_violation__count__corner:nom_ff_n40C_1v95 = 202
+design__max_slew_violation__count__corner:nom_ss_100C_1v60 = 220
+design__max_slew_violation__count__corner:nom_tt_025C_1v80 = 220

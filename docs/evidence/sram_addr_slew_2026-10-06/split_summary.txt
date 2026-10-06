@@ -1,0 +1,7 @@
+target 0.0772 ns = 0.04 ns x 1.93
+max_ss: 216 of 220 above the target; max_ff: 32 of 206 above
+wire fraction min 0.25 median 0.34 max 0.85
+driver-to-pin distance min 23 median 28 max 439
+smallest buf/clkbuf meeting the target with pin cap only: {'buf_2': 213, 'buf_6': 3}
+driver prefix counts above target: {'load_slew': 110, 'wire': 99, 'max_cap': 4, 'max_length': 3}
+driver prefix x cell: {('load_slew', 'clkbuf_2'): 102, ('wire', 'buf_6'): 68, ('wire', 'clkbuf_2'): 19, ('load_slew', 'buf_1'): 6, ('wire', 'buf_1'): 4, ('max_cap', 'clkbuf_2'): 4, ('max_length', 'buf_12'): 3, ('wire', 'clkbuf_4'): 3, ('wire', 'clkbuf_1'): 2, ('wire', 'buf_4'): 2, ('load_slew', 'dlymetal6s2s_1'): 1, ('load_slew', 'clkbuf_4'): 1, ('wire', 'buf_2'): 1}

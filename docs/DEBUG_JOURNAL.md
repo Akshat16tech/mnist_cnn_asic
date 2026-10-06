@@ -2114,3 +2114,15 @@ What was done: SS and FF copies of the TT file with every delay, transition and 
 Result: worst over the 9 corners: setup from the SRAM +6.060 ns (max_ss_100C_1v60), setup into the SRAM +16.206 ns (max_ss_100C_1v60), hold from the SRAM +14.870 ns (nom_ff_n40C_1v95), hold into the SRAM +0.165 ns (min_ff_n40C_1v95). Setup from the SRAM fails only at 8.53 x the SS estimate (16.47 x TT). No negative slack; no SRAM hold fix needed. The libraries are labelled estimates in their headers; the signoff database still uses TT.
 
 Evidence: docs/evidence/sram_corner_est_sta_2026-10-06.
+
+## D-060: SRAM address-pin slew target and cause, 2026-10-06
+
+Symptom: 220 max-slew violations at max_ss, all on SRAM addr0/addr1 pins (0.04 ns Liberty limit, the top of the characterized range), waived as LIM-15.
+
+What was measured: loads, drivers and wire share of every address net; the smallest standard-cell transition at those loads at ss_100C_1v60; the driver origin.
+
+Result: max_ss: 216 of 220 above the target; max_ff: 32 of 206 above; wire fraction min 0.25 median 0.34 max 0.85; driver prefix counts above target: {'load_slew': 110, 'wire': 99, 'max_cap': 4, 'max_length': 3}.
+
+Decision: Target 0.077 ns at max_ss = 0.04 ns x 1.93 (the SS/TT delay factor used for the SRAM estimate libraries in docs/evidence/sram_corner_est_sta_2026-10-06). Exit for the final re-signoff: DRV 0 except SRAM addr0/addr1 max_transition rows, each at or below 0.077 ns at max_ss after the floorplan loop, each listed with its slew.
+
+Evidence: docs/evidence/sram_addr_slew_2026-10-06.
