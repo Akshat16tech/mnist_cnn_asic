@@ -2,6 +2,7 @@
 # OpenLane 2 Classic run for mnist_cnn_top. Supplies the hex-path defines
 # (same paths as tb/hex_paths.mk) and refuses anything that reuses a run dir.
 # Usage: scripts/run_flow.sh RUN_TAG [extra openlane args, e.g. --to Yosys.Synthesis]
+. "$(dirname "$0")/magic_pin.sh" || exit 1
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 TAG=${1:?usage: scripts/run_flow.sh RUN_TAG [openlane args]}; shift
