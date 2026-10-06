@@ -1,0 +1,16 @@
+Running channel offsets in conv_engine (52b72e3 on phase2-addr, parent 8f0c98d), 2026-10-07
+
+RTL check: Verilator via tb/test_top/Makefile, MODULE=test_real_mnist, N_IMAGES=10, COMPILE_ARGS=-DADDR_SHADOW
+passed as environment variables (a COMPILE_ARGS given on the make command line replaces cocotb's own
+COMPILE_ARGS, which carry --prefix Vtop and --vpi, and the build fails). The build line in
+rtl_10img_exit.log.txt carries both --prefix Vtop and -DADDR_SHADOW.
+Result: TESTS=7 PASS=7 FAIL=0; 10 of 10 real images MATCH (labels 7 2 1 0 4 1 4 9 5 9);
+images end at 3,506,240 ns and every 3,506,250 ns after, i.e. 350,625 cycles per image at 10 ns, unchanged;
+SHADOW MISMATCH lines 0; no Verilator %Warning or %Error.
+
+Checker canary: copy of the worktree with the off_rom step changed to + 9 + 8, N_IMAGES=1:
+"SHADOW MISMATCH conv wrom t=1099000000 chan=1 off_rom=17 new=17 old=9", test stopped (make rc 2).
+conv1 has one input channel, so the first step of off_rom is conv2's channel 1, as expected.
+
+conv_engine.v sha256 (first 16) at 52b72e3: 18d51067d52c659b
+Timing (limiter path at 20 ns, global route, max_ss, against phase2_baseline_2026-10-01): not measured yet.
