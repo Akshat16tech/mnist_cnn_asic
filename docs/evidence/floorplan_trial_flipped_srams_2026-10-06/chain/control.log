@@ -1,0 +1,36 @@
+
+Magic 8.3 revision 621 - Compiled on Mon Mar 16 11:29:21 PM IST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=10240]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "repro.tcl" from command line.
+Cell prbchain couldn't be read
+No such file or directory
+Creating new cell
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   1.000 x 1.000   ( 0.000,  0.000), ( 1.000,  1.000)  1.000     
+lambda:   100.00 x 100.00  (  0.00,  0.00 ), ( 100.00,  100.00)  10000.00  
+internal:    200 x 200     (     0,  0    ), (   200,  200  )  40000     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:  2200.000 x 2200.000  ( 0.000,  0.000), ( 2200.000,  2200.000)  4839999.500
+lambda:   220000.00 x 220000.00  (  0.00,  0.00 ), ( 220000.00,  220000.00)  48399998976.00
+internal: 440000 x 440000  (     0,  0    ), ( 440000,  440000)  193600000000
+PRB set {0 0 440000 440000} readback {0 0 880000 880000}
+   Generating output for cell prbchain

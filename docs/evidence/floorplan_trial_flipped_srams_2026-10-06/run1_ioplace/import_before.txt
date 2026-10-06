@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/ak_4682/.local/lib/python3.10/site-packages/ioplace_parser/__init__.py", line 14, in <module>
+    from .parse import Side, Order, parse
+  File "/home/ak_4682/.local/lib/python3.10/site-packages/ioplace_parser/parse.py", line 21, in <module>
+    from _ioplace_parser_antlr.ioListener import ioListener  # type: ignore
+  File "/home/ak_4682/.local/lib/python3.10/site-packages/_ioplace_parser_antlr/ioListener.py", line 4, in <module>
+    from .ioParser import ioParser
+  File "/home/ak_4682/.local/lib/python3.10/site-packages/_ioplace_parser_antlr/ioParser.py", line 28, in <module>
+    class ioParser ( Parser ):
+  File "/home/ak_4682/.local/lib/python3.10/site-packages/_ioplace_parser_antlr/ioParser.py", line 32, in ioParser
+    atn = ATNDeserializer().deserialize(serializedATN())
+  File "/home/ak_4682/.local/lib/python3.10/site-packages/antlr4/atn/ATNDeserializer.py", line 61, in deserialize
+    self.reset(data)
+  File "/home/ak_4682/.local/lib/python3.10/site-packages/antlr4/atn/ATNDeserializer.py", line 91, in reset
+    temp = [ adjust(c) for c in data ]
+  File "/home/ak_4682/.local/lib/python3.10/site-packages/antlr4/atn/ATNDeserializer.py", line 91, in <listcomp>
+    temp = [ adjust(c) for c in data ]
+  File "/home/ak_4682/.local/lib/python3.10/site-packages/antlr4/atn/ATNDeserializer.py", line 89, in adjust
+    v = ord(c)
+TypeError: ord() expected string of length 1, but int found

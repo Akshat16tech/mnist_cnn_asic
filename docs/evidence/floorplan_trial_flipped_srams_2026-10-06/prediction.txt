@@ -1,0 +1,8 @@
+Floorplan trial (4.2 on the current RTL), written before launch.
+Change: the 8 feature-buffer macros as a 2x4 block in the two right columns, image and weight buffers in column x 608.12, macro orientations chosen so pins face the logic (trial_macros.json), and all 88 IO ports on the west edge (pin_order_p4trial.cfg). Everything else as pnr/openlane/config.json.
+Baseline (docs/evidence/macro_baseline_2026-10-06): distinct macro din routed 49,569 um of 88,777 um; signoff setup +1.4465 ns (max_ss), hold +0.0893 ns (max_ff), DRC 0.
+Model (point logic at the free-area centroid, pin positions; calibration 0.82 on today's floorplan): din -49.2 %, other macro signal pins -4.9 %.
+Prediction: distinct din routed length 25,000 to 37,000 um (-25 % to -50 %); other macro nets within +-10 %; setup and hold slack positive at all 9 corners, max_ss setup at least +0.5 ns; GRT overflow 0 (the flow stops otherwise); DRC 0 after signoff; SRAM address-pin max slew at max_ss not targeted (expected near today's 0.34 ns); runtime 2 to 3 h.
+Not predicted: IO net length (the IO move has no model), logic-internal wiring and congestion in the 560 um strip.
+Kill rule (user): less than 20 % routed din reduction, or any negative WNS at any of the 9 corners -> stop and record as a negative result.
+Labels: the macro move and the IO move run together; their split is estimated by the model only. "The address-generation rewrite (2.2) does not change which cells drive the macros" is UNVERIFIED until the 2.2 design note lists the SRAM ports whose drivers change.

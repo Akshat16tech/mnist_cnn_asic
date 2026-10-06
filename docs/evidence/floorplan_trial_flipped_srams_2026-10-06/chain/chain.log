@@ -1,0 +1,44 @@
+14:33:17 chain start; budget ends 17:33:17
+14:33:17 session 45417 already empty
+14:33:17 left in session 45417: 0; openroad/klayout/magic/netgen anywhere: 0; memory available 5391 MB
+14:33:17 STATUS 0.stop ok session 45417 empty, no tool processes
+14:33:50 STATUS 0.score ok din 49569 -> 33093 um (33.2 % reduction), neg corners none, corners 9
+14:33:50 STATUS 1.magic ok already built at /home/ak_4682/tools/magic-8.3.489 (Step 1184)
+14:33:50 Magic path: magic-8.3.489
+14:33:50 repro control: Magic 8.3 revision 621; PRB set {0 0 440000 440000} readback {0 0 880000 880000}
+14:33:50 repro chosen: Magic 8.3 revision 489; PRB set {0 0 440000 440000} readback {0 0 440000 440000}
+14:33:53 STATUS 2.repro ok readback 0 0 440000 440000, GDS 235/4 (0,0;2200,2200)
+14:33:53 D-050 fix.tcl on this path (information): PRB bug: set with {0 0 440000 440000}, read back {0 0 440000 440000}|PRB fixhalf: set with {0 0 220000 220000}, read back {0 0 220000 220000}
+14:33:53 3.stream: Magic.StreamOut start (cap 1800 s)
+14:34:57 3.stream: Magic.StreamOut rc 0, 64 s
+14:34:57 3.stream: Magic 8.3 revision 489; FIXED_BBOX 0 0 91060 89292
+14:34:57 STATUS 3.stream ok /home/ak_4682/scratch/p4_trial_4p2/chain/t_stream/mnist_cnn_top.magic.gds
+  SRAM placement magic: 11 of 11 at the config placement
+  SRAM placement klayout: 11 of 11 at the config placement
+  235/4 mnist_cnn_top.magic.gds (0,0;2200,2200)
+14:35:09 3.xor: KLayout.XOR start (cap 2700 s)
+14:43:42 3.xor: KLayout.XOR rc 0, 513 s
+14:43:42 STATUS 3.xor ok count 0, layers none
+14:43:42 3.drc: KLayout.DRC start (cap 4500 s)
+14:55:26 3.drc: KLayout.DRC rc 0, 704 s
+14:55:26 STATUS 3.drc ok klayout DRC 0 (baseline so_ef854d9: klayout__drc_error__count=0)
+14:55:26 3.spice: Magic.SpiceExtraction start (cap 2700 s)
+14:59:18 3.spice: Magic.SpiceExtraction rc 0, 232 s
+14:59:19 STATUS 3.spice ok design__core__area=4567190 design__core__bbox=30.36 32.64 2169.36 2167.84 design__critical_disconnected_pin__count=0 design__die__area=4840000 design_
+14:59:19 3.lvs: Netgen.LVS start (cap 1800 s)
+15:00:12 3.lvs: Netgen.LVS rc 0, 53 s
+15:00:12 STATUS 3.lvs ok design__lvs_device_difference__count=0 design__lvs_error__count=0 design__lvs_net_difference__count=0 design__lvs_property_fail__count=0 design__lvs_unmatched_device__count=0 design__lvs_unmatched_net__count=0 design__lvs_unmatched_pin__count=0
+15:00:12 4.stream: Magic.StreamOut start (cap 1800 s)
+15:01:18 4.stream: Magic.StreamOut rc 0, 66 s
+15:01:18 STATUS 4.stream ok /home/ak_4682/scratch/p4_trial_4p2/chain/s_stream/mnist_cnn_top.magic.gds
+  235/4 mnist_cnn_top.magic.gds (0,0;2200,2200)
+  235/4 mnist_cnn_top.gds (0,0;4400,4400)
+  235/4 mnist_cnn_top.klayout.gds (0,0;2200,2200)
+15:01:27 4.xor_old: KLayout.XOR start (cap 2700 s)
+15:10:21 4.xor_old: KLayout.XOR rc 0, 534 s
+15:10:21 STATUS 4.xor_old ok vs signed-off final/gds: count 0, layers none
+15:10:21 4.xor_kl: KLayout.XOR start (cap 2700 s)
+15:19:48 4.xor_kl: KLayout.XOR rc 0, 567 s
+15:19:48 STATUS 4.xor_kl ok vs signed-off final/klayout_gds: count 0, layers none
+  ignore list:     "KLAYOUT_XOR_IGNORE_LAYERS": [
+15:19:48 chain end; 46 min

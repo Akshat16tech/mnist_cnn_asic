@@ -1,0 +1,37 @@
+p4trial_r2 closing chain summary
+Magic path                         magic-8.3.489
+D-050 repro (2,200 um boundary)    ok
+din distinct-net length            49569 -> 33093 um, 33.2 % reduction (needs >= 20 %)
+all macro nets                     -26.6 %; IO nets +338 um; routing DRC 0
+SRAM addr slew max_ss (trial)      pins 220, above 0.077 ns 219, worst 0.4300 ns
+trial antenna (step 56 metrics)    nets 33, pins 42; pre-ECO baseline so_ef854d9 step 56: nets 41, pins 50; max-slew count 229 (baseline step 56: 230)
+baseline so_ef854d9 step 56 WNS    max_ff:11.436/0.0954 max_ss:1.6714/0.4982 max_tt:10.083/0.1612 min_ff:11.562/0.1230 min_ss:2.6562/0.6278 min_tt:10.218/0.2442 nom_ff:11.504/0.1279 nom_ss:2.1665/0.5675 nom_tt:10.155/0.2069
+  WNS max_ff_n40C_1v95             setup 11.550480010489387  hold 0.13848578231701109
+  WNS max_ss_100C_1v60             setup 2.2634694759158758  hold 0.7698839561555152
+  WNS max_tt_025C_1v80             setup 10.32351122696412  hold 0.24816416291013443
+  WNS min_ff_n40C_1v95             setup 11.707630751801975  hold 0.12612766743579218
+  WNS min_ss_100C_1v60             setup 3.1804444422733416  hold 0.9071130769954122
+  WNS min_tt_025C_1v80             setup 10.47710747814054  hold 0.34990877852260177
+  WNS nom_ff_n40C_1v95             setup 11.630575942643212  hold 0.13364887352882954
+  WNS nom_ss_100C_1v60             setup 2.7558613948687043  hold 0.8302907485445808
+  WNS nom_tt_025C_1v80             setup 10.405387068721364  hold 0.29260728002123637
+trial XOR (Magic vs KLayout)       0 (layers none)
+trial KLayout DRC                  0
+trial LVS                          design__lvs_device_difference__count=0 design__lvs_error__count=0 design__lvs_net_difference__count=0 design__lvs_property_fail__count=0 design__lvs_unmatched_device__count=0 design__lvs_unmatched_net__count=0 design__lvs_unmatched_pin__count=0
+signoff re-stream XOR vs final/gds 0 (layers none)
+signoff re-stream XOR vs klayout   0 (layers none)
+kill rule (din >= 20 %, WNS >= 0 x9) PASS
+TRIAL VERDICT                      PASS
+stage status:
+  0.stop         ok       session 45417 empty, no tool processes
+  0.score        ok       din 49569 -> 33093 um (33.2 % reduction), neg corners none, corners 9
+  1.magic        ok       already built at /home/ak_4682/tools/magic-8.3.489 (Step 1184)
+  2.repro        ok       readback 0 0 440000 440000, GDS 235/4 (0,0;2200,2200)
+  3.stream       ok       /home/ak_4682/scratch/p4_trial_4p2/chain/t_stream/mnist_cnn_top.magic.gds
+  3.xor          ok       count 0, layers none
+  3.drc          ok       klayout DRC 0 (baseline so_ef854d9: klayout__drc_error__count=0)
+  3.spice        ok       design__core__area=4567190 design__core__bbox=30.36 32.64 2169.36 2167.84 design__critical_disconnected_pin__count=0 des
+  3.lvs          ok       design__lvs_device_difference__count=0 design__lvs_error__count=0 design__lvs_net_difference__count=0 design__lvs_proper
+  4.stream       ok       /home/ak_4682/scratch/p4_trial_4p2/chain/s_stream/mnist_cnn_top.magic.gds
+  4.xor_old      ok       vs signed-off final/gds: count 0, layers none
+  4.xor_kl       ok       vs signed-off final/klayout_gds: count 0, layers none

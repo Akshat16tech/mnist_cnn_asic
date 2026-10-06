@@ -1,0 +1,1923 @@
+
+Magic 8.3 revision 489 - Compiled on Tue Oct  6 02:01:43 PM IST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "/home/ak_4682/.local/lib/python3.10/site-packages/openlane/scripts/magic/wrapper.tcl" from command line.
+> gds read /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 3.0
+Library name: sky130_fd_sc_hd
+Reading "sky130_fd_sc_hd__or4bb_4".
+Reading "sky130_fd_sc_hd__probe_p_8".
+Reading "sky130_fd_sc_hd__probec_p_8".
+Reading "sky130_fd_sc_hd__sdfbbn_1".
+Reading "sky130_fd_sc_hd__sdfsbp_2".
+Reading "sky130_fd_sc_hd__sdfsbp_1".
+Reading "sky130_fd_sc_hd__sdfrtp_4".
+Reading "sky130_fd_sc_hd__sdfrtp_2".
+Reading "sky130_fd_sc_hd__sdfrtp_1".
+Reading "sky130_fd_sc_hd__sdfrtn_1".
+Reading "sky130_fd_sc_hd__sdfrbp_2".
+Reading "sky130_fd_sc_hd__sdfrbp_1".
+Reading "sky130_fd_sc_hd__sdfbbp_1".
+Reading "sky130_fd_sc_hd__sdfbbn_2".
+Reading "sky130_fd_sc_hd__sdfstp_1".
+Reading "sky130_fd_sc_hd__sdfstp_2".
+Reading "sky130_fd_sc_hd__sdfstp_4".
+Reading "sky130_fd_sc_hd__sdfxbp_1".
+Reading "sky130_fd_sc_hd__sdfxbp_2".
+Reading "sky130_fd_sc_hd__sdfxtp_1".
+Reading "sky130_fd_sc_hd__sdfxtp_2".
+Reading "sky130_fd_sc_hd__sdfxtp_4".
+Reading "sky130_fd_sc_hd__sdlclkp_1".
+Reading "sky130_fd_sc_hd__sdlclkp_2".
+Reading "sky130_fd_sc_hd__sdlclkp_4".
+Reading "sky130_fd_sc_hd__sedfxbp_1".
+Reading "sky130_fd_sc_hd__sedfxbp_2".
+Reading "sky130_fd_sc_hd__sedfxtp_1".
+Reading "sky130_fd_sc_hd__sedfxtp_2".
+Reading "sky130_fd_sc_hd__sedfxtp_4".
+Reading "sky130_fd_sc_hd__tap_1".
+Reading "sky130_fd_sc_hd__tap_2".
+Reading "sky130_fd_sc_hd__xor2_1".
+Reading "sky130_fd_sc_hd__xnor3_4".
+Reading "sky130_fd_sc_hd__xnor3_2".
+Reading "sky130_fd_sc_hd__xnor3_1".
+Reading "sky130_fd_sc_hd__xnor2_4".
+Reading "sky130_fd_sc_hd__xnor2_2".
+Reading "sky130_fd_sc_hd__xnor2_1".
+Reading "sky130_fd_sc_hd__tapvpwrvgnd_1".
+Reading "sky130_fd_sc_hd__tapvgnd_1".
+Reading "sky130_fd_sc_hd__tapvgnd2_1".
+Reading "sky130_fd_sc_hd__xor2_2".
+Reading "sky130_fd_sc_hd__xor2_4".
+Reading "sky130_fd_sc_hd__xor3_1".
+Reading "sky130_fd_sc_hd__xor3_2".
+Reading "sky130_fd_sc_hd__xor3_4".
+Reading "sky130_fd_sc_hd__o41a_4".
+Reading "sky130_fd_sc_hd__o41ai_1".
+Reading "sky130_fd_sc_hd__o41ai_2".
+Reading "sky130_fd_sc_hd__o41ai_4".
+Reading "sky130_fd_sc_hd__o211a_1".
+Reading "sky130_fd_sc_hd__o211a_2".
+Reading "sky130_fd_sc_hd__o211a_4".
+Reading "sky130_fd_sc_hd__o211ai_1".
+Reading "sky130_fd_sc_hd__o211ai_2".
+Reading "sky130_fd_sc_hd__o211ai_4".
+Reading "sky130_fd_sc_hd__o221a_1".
+Reading "sky130_fd_sc_hd__o221a_2".
+Reading "sky130_fd_sc_hd__o221a_4".
+Reading "sky130_fd_sc_hd__o221ai_1".
+Reading "sky130_fd_sc_hd__o221ai_2".
+Reading "sky130_fd_sc_hd__o221ai_4".
+Reading "sky130_fd_sc_hd__o2111a_4".
+Reading "sky130_fd_sc_hd__o2111a_2".
+Reading "sky130_fd_sc_hd__o2111a_1".
+Reading "sky130_fd_sc_hd__o311ai_4".
+Reading "sky130_fd_sc_hd__o311ai_2".
+Reading "sky130_fd_sc_hd__o311ai_1".
+Reading "sky130_fd_sc_hd__o311ai_0".
+Reading "sky130_fd_sc_hd__o311a_4".
+Reading "sky130_fd_sc_hd__o311a_2".
+Reading "sky130_fd_sc_hd__o311a_1".
+Reading "sky130_fd_sc_hd__o2111ai_1".
+Reading "sky130_fd_sc_hd__o2111ai_2".
+Reading "sky130_fd_sc_hd__o2111ai_4".
+Reading "sky130_fd_sc_hd__or2_0".
+Reading "sky130_fd_sc_hd__or2_1".
+Reading "sky130_fd_sc_hd__or2_2".
+Reading "sky130_fd_sc_hd__or2_4".
+Reading "sky130_fd_sc_hd__or2b_1".
+Reading "sky130_fd_sc_hd__or2b_2".
+Reading "sky130_fd_sc_hd__or2b_4".
+Reading "sky130_fd_sc_hd__or3_1".
+Reading "sky130_fd_sc_hd__or3_2".
+Reading "sky130_fd_sc_hd__or3_4".
+Reading "sky130_fd_sc_hd__or3b_1".
+Reading "sky130_fd_sc_hd__or3b_2".
+Reading "sky130_fd_sc_hd__or3b_4".
+Reading "sky130_fd_sc_hd__or4_1".
+Reading "sky130_fd_sc_hd__or4_2".
+Reading "sky130_fd_sc_hd__or4_4".
+Reading "sky130_fd_sc_hd__or4b_1".
+Reading "sky130_fd_sc_hd__or4b_2".
+Reading "sky130_fd_sc_hd__or4b_4".
+Reading "sky130_fd_sc_hd__or4bb_1".
+Reading "sky130_fd_sc_hd__or4bb_2".
+Reading "sky130_fd_sc_hd__nor3b_2".
+Reading "sky130_fd_sc_hd__nor3b_4".
+Reading "sky130_fd_sc_hd__nor4_1".
+Reading "sky130_fd_sc_hd__nor4_2".
+Reading "sky130_fd_sc_hd__nor4_4".
+Reading "sky130_fd_sc_hd__nor4b_1".
+Reading "sky130_fd_sc_hd__nor4b_2".
+Reading "sky130_fd_sc_hd__nor4b_4".
+Reading "sky130_fd_sc_hd__nor4bb_1".
+Reading "sky130_fd_sc_hd__nor4bb_2".
+Reading "sky130_fd_sc_hd__nor4bb_4".
+Moving label "k" from mvpsubdiff to ndiff in cell sky130_fd_sc_hd__nor4bb_4.
+Reading "sky130_fd_sc_hd__o2bb2a_1".
+Reading "sky130_fd_sc_hd__o2bb2a_2".
+Reading "sky130_fd_sc_hd__o2bb2a_4".
+Reading "sky130_fd_sc_hd__o2bb2ai_1".
+Reading "sky130_fd_sc_hd__o2bb2ai_2".
+Reading "sky130_fd_sc_hd__o2bb2ai_4".
+Reading "sky130_fd_sc_hd__o21a_1".
+Reading "sky130_fd_sc_hd__o21a_2".
+Reading "sky130_fd_sc_hd__o21ai_2".
+Reading "sky130_fd_sc_hd__o21ai_1".
+Reading "sky130_fd_sc_hd__o21ai_0".
+Reading "sky130_fd_sc_hd__o21a_4".
+Reading "sky130_fd_sc_hd__o21ba_2".
+Reading "sky130_fd_sc_hd__o21ba_1".
+Reading "sky130_fd_sc_hd__o21ai_4".
+Reading "sky130_fd_sc_hd__o21bai_2".
+Reading "sky130_fd_sc_hd__o21bai_1".
+Reading "sky130_fd_sc_hd__o21ba_4".
+Reading "sky130_fd_sc_hd__o21bai_4".
+Reading "sky130_fd_sc_hd__o22a_1".
+Reading "sky130_fd_sc_hd__o22a_2".
+Reading "sky130_fd_sc_hd__o22a_4".
+Reading "sky130_fd_sc_hd__o22ai_1".
+Reading "sky130_fd_sc_hd__o22ai_2".
+Reading "sky130_fd_sc_hd__o22ai_4".
+Reading "sky130_fd_sc_hd__o31a_1".
+Reading "sky130_fd_sc_hd__o31a_2".
+Reading "sky130_fd_sc_hd__o31a_4".
+Reading "sky130_fd_sc_hd__o31ai_1".
+Reading "sky130_fd_sc_hd__o31ai_2".
+Reading "sky130_fd_sc_hd__o31ai_4".
+Reading "sky130_fd_sc_hd__o32a_1".
+Reading "sky130_fd_sc_hd__o32a_2".
+Reading "sky130_fd_sc_hd__o32a_4".
+Reading "sky130_fd_sc_hd__o32ai_1".
+Reading "sky130_fd_sc_hd__o32ai_2".
+Reading "sky130_fd_sc_hd__o32ai_4".
+Reading "sky130_fd_sc_hd__o41a_1".
+Reading "sky130_fd_sc_hd__o41a_2".
+Reading "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1".
+CIF file read warning: CIF style sky130(): units rescaled by factor of 5 / 1
+Reading "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2".
+Reading "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4".
+Reading "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4".
+Reading "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1".
+Reading "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2".
+Reading "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4".
+Reading "sky130_fd_sc_hd__nor2_2".
+Reading "sky130_fd_sc_hd__nand2_2".
+Reading "sky130_fd_sc_hd__inv_2".
+Reading "sky130_fd_sc_hd__conb_1".
+Reading "sky130_fd_sc_hd__macro_sparecell".
+Reading "sky130_fd_sc_hd__maj3_1".
+Reading "sky130_fd_sc_hd__maj3_2".
+Reading "sky130_fd_sc_hd__maj3_4".
+Reading "sky130_fd_sc_hd__mux2_1".
+Reading "sky130_fd_sc_hd__mux2_2".
+Reading "sky130_fd_sc_hd__mux2_4".
+Reading "sky130_fd_sc_hd__mux2_8".
+Reading "sky130_fd_sc_hd__mux2i_1".
+Reading "sky130_fd_sc_hd__mux2i_2".
+Reading "sky130_fd_sc_hd__nand2_1".
+Reading "sky130_fd_sc_hd__nand2_4".
+Reading "sky130_fd_sc_hd__nand2_8".
+Reading "sky130_fd_sc_hd__nand2b_1".
+Reading "sky130_fd_sc_hd__mux2i_4".
+Reading "sky130_fd_sc_hd__mux4_1".
+Reading "sky130_fd_sc_hd__mux4_2".
+Reading "sky130_fd_sc_hd__mux4_4".
+Reading "sky130_fd_sc_hd__nand2b_2".
+Reading "sky130_fd_sc_hd__nand2b_4".
+Reading "sky130_fd_sc_hd__nand3_1".
+Reading "sky130_fd_sc_hd__nand3_2".
+Reading "sky130_fd_sc_hd__nand3_4".
+Reading "sky130_fd_sc_hd__nand3b_1".
+Reading "sky130_fd_sc_hd__nand3b_2".
+Reading "sky130_fd_sc_hd__nand3b_4".
+Reading "sky130_fd_sc_hd__nand4_1".
+Reading "sky130_fd_sc_hd__nand4_2".
+Reading "sky130_fd_sc_hd__nand4_4".
+Reading "sky130_fd_sc_hd__nand4b_1".
+Reading "sky130_fd_sc_hd__nand4b_2".
+Reading "sky130_fd_sc_hd__nand4b_4".
+Reading "sky130_fd_sc_hd__nand4bb_1".
+Reading "sky130_fd_sc_hd__nand4bb_2".
+Reading "sky130_fd_sc_hd__nand4bb_4".
+Reading "sky130_fd_sc_hd__nor2_1".
+Reading "sky130_fd_sc_hd__nor2_4".
+Reading "sky130_fd_sc_hd__nor2_8".
+Reading "sky130_fd_sc_hd__nor2b_1".
+Reading "sky130_fd_sc_hd__nor2b_2".
+Reading "sky130_fd_sc_hd__nor2b_4".
+Reading "sky130_fd_sc_hd__nor3_1".
+Reading "sky130_fd_sc_hd__nor3_2".
+Reading "sky130_fd_sc_hd__nor3_4".
+Reading "sky130_fd_sc_hd__nor3b_1".
+Reading "sky130_fd_sc_hd__einvp_1".
+Reading "sky130_fd_sc_hd__einvp_2".
+Reading "sky130_fd_sc_hd__einvp_4".
+Reading "sky130_fd_sc_hd__einvp_8".
+Reading "sky130_fd_sc_hd__fa_1".
+Reading "sky130_fd_sc_hd__fa_2".
+Reading "sky130_fd_sc_hd__fa_4".
+Reading "sky130_fd_sc_hd__fah_1".
+Reading "sky130_fd_sc_hd__fahcin_1".
+Reading "sky130_fd_sc_hd__fahcon_1".
+Reading "sky130_fd_sc_hd__fill_1".
+Reading "sky130_fd_sc_hd__fill_2".
+Reading "sky130_fd_sc_hd__fill_4".
+Reading "sky130_fd_sc_hd__fill_8".
+Reading "sky130_fd_sc_hd__ha_1".
+Reading "sky130_fd_sc_hd__ha_2".
+Reading "sky130_fd_sc_hd__ha_4".
+Reading "sky130_fd_sc_hd__inv_1".
+Reading "sky130_fd_sc_hd__inv_16".
+Reading "sky130_fd_sc_hd__inv_12".
+Reading "sky130_fd_sc_hd__inv_8".
+Reading "sky130_fd_sc_hd__inv_6".
+Reading "sky130_fd_sc_hd__inv_4".
+Reading "sky130_fd_sc_hd__lpflow_clkbufkapwr_4".
+Reading "sky130_fd_sc_hd__lpflow_clkbufkapwr_2".
+Reading "sky130_fd_sc_hd__lpflow_clkbufkapwr_1".
+Reading "sky130_fd_sc_hd__lpflow_bleeder_1".
+Reading "sky130_fd_sc_hd__lpflow_clkbufkapwr_8".
+Reading "sky130_fd_sc_hd__lpflow_clkbufkapwr_16".
+Reading "sky130_fd_sc_hd__lpflow_clkinvkapwr_1".
+Reading "sky130_fd_sc_hd__lpflow_clkinvkapwr_2".
+Reading "sky130_fd_sc_hd__lpflow_clkinvkapwr_4".
+Reading "sky130_fd_sc_hd__lpflow_clkinvkapwr_8".
+Reading "sky130_fd_sc_hd__lpflow_clkinvkapwr_16".
+Reading "sky130_fd_sc_hd__lpflow_decapkapwr_3".
+Reading "sky130_fd_sc_hd__lpflow_decapkapwr_4".
+Reading "sky130_fd_sc_hd__lpflow_decapkapwr_6".
+Reading "sky130_fd_sc_hd__lpflow_inputiso0n_1".
+Reading "sky130_fd_sc_hd__lpflow_decapkapwr_12".
+Reading "sky130_fd_sc_hd__lpflow_decapkapwr_8".
+Reading "sky130_fd_sc_hd__lpflow_inputisolatch_1".
+Reading "sky130_fd_sc_hd__lpflow_inputiso1p_1".
+Reading "sky130_fd_sc_hd__lpflow_inputiso1n_1".
+Reading "sky130_fd_sc_hd__lpflow_inputiso0p_1".
+Reading "sky130_fd_sc_hd__lpflow_isobufsrc_4".
+Reading "sky130_fd_sc_hd__lpflow_isobufsrc_2".
+Reading "sky130_fd_sc_hd__lpflow_isobufsrc_1".
+Reading "sky130_fd_sc_hd__lpflow_isobufsrc_8".
+Reading "sky130_fd_sc_hd__lpflow_isobufsrc_16".
+Reading "sky130_fd_sc_hd__lpflow_isobufsrckapwr_16".
+Reading "sky130_fd_sc_hd__dfrtp_2".
+Reading "sky130_fd_sc_hd__dfrtp_4".
+Reading "sky130_fd_sc_hd__dfsbp_1".
+Reading "sky130_fd_sc_hd__dfsbp_2".
+Reading "sky130_fd_sc_hd__dfstp_1".
+Reading "sky130_fd_sc_hd__dfstp_2".
+Reading "sky130_fd_sc_hd__dfstp_4".
+Reading "sky130_fd_sc_hd__dfxbp_1".
+Reading "sky130_fd_sc_hd__dfxbp_2".
+Reading "sky130_fd_sc_hd__dfxtp_1".
+Reading "sky130_fd_sc_hd__dfxtp_2".
+Reading "sky130_fd_sc_hd__dfxtp_4".
+Reading "sky130_fd_sc_hd__diode_2".
+Reading "sky130_fd_sc_hd__dlclkp_1".
+Reading "sky130_fd_sc_hd__dlclkp_2".
+Reading "sky130_fd_sc_hd__dlclkp_4".
+Reading "sky130_fd_sc_hd__dlrbn_1".
+Reading "sky130_fd_sc_hd__dlrbp_1".
+Reading "sky130_fd_sc_hd__dlrtn_1".
+Reading "sky130_fd_sc_hd__dlrtn_2".
+Reading "sky130_fd_sc_hd__dlrbn_2".
+Reading "sky130_fd_sc_hd__dlrbp_2".
+Reading "sky130_fd_sc_hd__dlrtn_4".
+Reading "sky130_fd_sc_hd__dlrtp_1".
+Reading "sky130_fd_sc_hd__dlrtp_2".
+Reading "sky130_fd_sc_hd__dlrtp_4".
+Reading "sky130_fd_sc_hd__dlxbn_1".
+Reading "sky130_fd_sc_hd__dlxbn_2".
+Reading "sky130_fd_sc_hd__dlxbp_1".
+Reading "sky130_fd_sc_hd__dlxtn_1".
+Reading "sky130_fd_sc_hd__dlxtn_2".
+Reading "sky130_fd_sc_hd__dlxtn_4".
+Reading "sky130_fd_sc_hd__dlxtp_1".
+Reading "sky130_fd_sc_hd__dlygate4sd1_1".
+Reading "sky130_fd_sc_hd__dlygate4sd2_1".
+Reading "sky130_fd_sc_hd__dlygate4sd3_1".
+Reading "sky130_fd_sc_hd__dlymetal6s2s_1".
+Reading "sky130_fd_sc_hd__dlymetal6s4s_1".
+Reading "sky130_fd_sc_hd__dlymetal6s6s_1".
+Reading "sky130_fd_sc_hd__ebufn_1".
+Reading "sky130_fd_sc_hd__ebufn_2".
+Reading "sky130_fd_sc_hd__ebufn_4".
+Reading "sky130_fd_sc_hd__einvn_0".
+Reading "sky130_fd_sc_hd__einvn_1".
+Reading "sky130_fd_sc_hd__einvn_2".
+Reading "sky130_fd_sc_hd__einvn_4".
+Reading "sky130_fd_sc_hd__ebufn_8".
+Reading "sky130_fd_sc_hd__edfxbp_1".
+Reading "sky130_fd_sc_hd__edfxtp_1".
+Reading "sky130_fd_sc_hd__einvn_8".
+Reading "sky130_fd_sc_hd__and4_4".
+Reading "sky130_fd_sc_hd__and4b_1".
+Reading "sky130_fd_sc_hd__and4b_2".
+Reading "sky130_fd_sc_hd__and4b_4".
+Reading "sky130_fd_sc_hd__and4bb_1".
+Reading "sky130_fd_sc_hd__and4bb_2".
+Reading "sky130_fd_sc_hd__and4bb_4".
+Reading "sky130_fd_sc_hd__buf_1".
+Reading "sky130_fd_sc_hd__buf_2".
+Reading "sky130_fd_sc_hd__buf_4".
+Reading "sky130_fd_sc_hd__buf_6".
+Reading "sky130_fd_sc_hd__buf_8".
+Reading "sky130_fd_sc_hd__buf_12".
+Reading "sky130_fd_sc_hd__buf_16".
+Reading "sky130_fd_sc_hd__bufbuf_8".
+Reading "sky130_fd_sc_hd__clkdlybuf4s15_2".
+Reading "sky130_fd_sc_hd__clkdlybuf4s15_1".
+Reading "sky130_fd_sc_hd__clkbuf_16".
+Reading "sky130_fd_sc_hd__clkbuf_8".
+Reading "sky130_fd_sc_hd__clkbuf_4".
+Reading "sky130_fd_sc_hd__clkbuf_2".
+Reading "sky130_fd_sc_hd__clkbuf_1".
+Reading "sky130_fd_sc_hd__bufinv_16".
+Reading "sky130_fd_sc_hd__bufinv_8".
+Reading "sky130_fd_sc_hd__bufbuf_16".
+Reading "sky130_fd_sc_hd__clkdlybuf4s18_1".
+Reading "sky130_fd_sc_hd__clkdlybuf4s18_2".
+Reading "sky130_fd_sc_hd__clkdlybuf4s25_1".
+Reading "sky130_fd_sc_hd__clkdlybuf4s25_2".
+Reading "sky130_fd_sc_hd__clkdlybuf4s50_1".
+Reading "sky130_fd_sc_hd__clkdlybuf4s50_2".
+Reading "sky130_fd_sc_hd__clkinv_1".
+Reading "sky130_fd_sc_hd__clkinv_2".
+Reading "sky130_fd_sc_hd__clkinv_4".
+Reading "sky130_fd_sc_hd__dfbbn_1".
+Reading "sky130_fd_sc_hd__decap_12".
+Reading "sky130_fd_sc_hd__decap_8".
+Reading "sky130_fd_sc_hd__decap_6".
+Reading "sky130_fd_sc_hd__decap_4".
+Reading "sky130_fd_sc_hd__decap_3".
+Reading "sky130_fd_sc_hd__clkinvlp_4".
+Reading "sky130_fd_sc_hd__clkinvlp_2".
+Reading "sky130_fd_sc_hd__clkinv_16".
+Reading "sky130_fd_sc_hd__clkinv_8".
+Reading "sky130_fd_sc_hd__dfbbn_2".
+Reading "sky130_fd_sc_hd__dfbbp_1".
+Reading "sky130_fd_sc_hd__dfrbp_1".
+Reading "sky130_fd_sc_hd__dfrbp_2".
+Reading "sky130_fd_sc_hd__dfrtn_1".
+Reading "sky130_fd_sc_hd__dfrtp_1".
+Reading "sky130_fd_sc_hd__a32oi_1".
+Reading "sky130_fd_sc_hd__a32oi_2".
+Reading "sky130_fd_sc_hd__a32oi_4".
+Reading "sky130_fd_sc_hd__a41o_1".
+Reading "sky130_fd_sc_hd__a41o_2".
+Reading "sky130_fd_sc_hd__a41o_4".
+Reading "sky130_fd_sc_hd__a41oi_1".
+Reading "sky130_fd_sc_hd__a41oi_2".
+Reading "sky130_fd_sc_hd__a41oi_4".
+Reading "sky130_fd_sc_hd__a221o_4".
+Reading "sky130_fd_sc_hd__a221o_2".
+Reading "sky130_fd_sc_hd__a221oi_1".
+Reading "sky130_fd_sc_hd__a211oi_2".
+Reading "sky130_fd_sc_hd__a211oi_1".
+Reading "sky130_fd_sc_hd__a211o_4".
+Reading "sky130_fd_sc_hd__a211o_2".
+Reading "sky130_fd_sc_hd__a211o_1".
+Reading "sky130_fd_sc_hd__a221o_1".
+Reading "sky130_fd_sc_hd__a211oi_4".
+Reading "sky130_fd_sc_hd__a221oi_2".
+Reading "sky130_fd_sc_hd__a221oi_4".
+Reading "sky130_fd_sc_hd__a222oi_1".
+Reading "sky130_fd_sc_hd__a311o_1".
+Reading "sky130_fd_sc_hd__a311o_2".
+Reading "sky130_fd_sc_hd__a311o_4".
+Reading "sky130_fd_sc_hd__a311oi_1".
+Reading "sky130_fd_sc_hd__a311oi_2".
+Reading "sky130_fd_sc_hd__a311oi_4".
+Reading "sky130_fd_sc_hd__a2111o_1".
+Reading "sky130_fd_sc_hd__a2111o_2".
+Reading "sky130_fd_sc_hd__a2111o_4".
+Reading "sky130_fd_sc_hd__a2111oi_0".
+Reading "sky130_fd_sc_hd__a2111oi_1".
+CIF file read warning: Input off lambda grid by 2/5; snapped to grid.
+Reading "sky130_fd_sc_hd__a2111oi_2".
+Reading "sky130_fd_sc_hd__a2111oi_4".
+Reading "sky130_fd_sc_hd__and2_0".
+Reading "sky130_fd_sc_hd__and2_1".
+Reading "sky130_fd_sc_hd__and2b_1".
+Reading "sky130_fd_sc_hd__and2_4".
+Reading "sky130_fd_sc_hd__and2_2".
+Reading "sky130_fd_sc_hd__and2b_4".
+Reading "sky130_fd_sc_hd__and2b_2".
+Reading "sky130_fd_sc_hd__and3_4".
+Reading "sky130_fd_sc_hd__and3_2".
+Reading "sky130_fd_sc_hd__and3_1".
+Reading "sky130_fd_sc_hd__and3b_2".
+Reading "sky130_fd_sc_hd__and3b_1".
+Reading "sky130_fd_sc_hd__and3b_4".
+Reading "sky130_fd_sc_hd__and4_1".
+Reading "sky130_fd_sc_hd__and4_2".
+Reading "sky130_ef_sc_hd__decap_12".
+Reading "sky130_ef_sc_hd__fill_4".
+Reading "sky130_ef_sc_hd__fill_8".
+Reading "sky130_ef_sc_hd__fill_12".
+Reading "sky130_fd_sc_hd__a2bb2o_1".
+Reading "sky130_fd_sc_hd__a2bb2o_2".
+Reading "sky130_fd_sc_hd__a2bb2o_4".
+Reading "sky130_fd_sc_hd__a2bb2oi_1".
+Reading "sky130_fd_sc_hd__a2bb2oi_2".
+Reading "sky130_fd_sc_hd__a2bb2oi_4".
+Reading "sky130_fd_sc_hd__a21bo_1".
+Reading "sky130_fd_sc_hd__a21bo_2".
+Reading "sky130_fd_sc_hd__a21bo_4".
+Reading "sky130_fd_sc_hd__a21boi_0".
+Reading "sky130_fd_sc_hd__a21boi_1".
+Reading "sky130_fd_sc_hd__a21boi_2".
+Reading "sky130_fd_sc_hd__a21boi_4".
+Reading "sky130_fd_sc_hd__a21o_1".
+Reading "sky130_fd_sc_hd__a21o_2".
+Reading "sky130_fd_sc_hd__a22o_1".
+Reading "sky130_fd_sc_hd__a21oi_4".
+Reading "sky130_fd_sc_hd__a21oi_2".
+Reading "sky130_fd_sc_hd__a22oi_2".
+Reading "sky130_fd_sc_hd__a22oi_1".
+Reading "sky130_fd_sc_hd__a22o_4".
+Reading "sky130_fd_sc_hd__a22o_2".
+Reading "sky130_fd_sc_hd__a22oi_4".
+Reading "sky130_fd_sc_hd__a21oi_1".
+Reading "sky130_fd_sc_hd__a21o_4".
+Reading "sky130_fd_sc_hd__a31o_1".
+Reading "sky130_fd_sc_hd__a31o_2".
+Reading "sky130_fd_sc_hd__a31o_4".
+Reading "sky130_fd_sc_hd__a31oi_1".
+Reading "sky130_fd_sc_hd__a31oi_2".
+Reading "sky130_fd_sc_hd__a31oi_4".
+Reading "sky130_fd_sc_hd__a32o_1".
+Reading "sky130_fd_sc_hd__a32o_2".
+Reading "sky130_fd_sc_hd__a32o_4".
+Cell sky130_sram_1kbyte_1rw1r_8x1024_8 couldn't be read
+No such file or directory
+Creating new cell
+{FIXED_BBOX 0 0 91060 89292} {GDS_FILE /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_8x1024_8.gds} {GDS_START 0} {LEFview true}
+> set GDS_FILE of sky130_sram_1kbyte_1rw1r_8x1024_8 to /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_8x1024_8.gds
+Cell (NEWCELL) couldn't be read
+No such file or directory
+Creating new cell
+> lef read /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+Reading LEF data from file /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef.
+This action cannot be undone.
+LEF read, Line 82 (Message): Unknown keyword "ANTENNAMODEL" in LEF file; ignoring.
+LEF read, Line 83 (Message): Unknown keyword "ANTENNADIFFSIDEAREARATIO" in LEF file; ignoring.
+LEF read, Line 116 (Message): Unknown keyword "MINENCLOSEDAREA" in LEF file; ignoring.
+LEF read, Line 118 (Message): Unknown keyword "ANTENNAMODEL" in LEF file; ignoring.
+LEF read, Line 119 (Message): Unknown keyword "ANTENNADIFFSIDEAREARATIO" in LEF file; ignoring.
+LEF read, Line 125 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file; ignoring.
+LEF read, Line 126 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; ignoring.
+LEF read, Line 127 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file; ignoring.
+LEF read, Line 160 (Message): Unknown keyword "MINENCLOSEDAREA" in LEF file; ignoring.
+LEF read, Line 168 (Message): Unknown keyword "ANTENNAMODEL" in LEF file; ignoring.
+LEF read, Line 169 (Message): Unknown keyword "ANTENNADIFFSIDEAREARATIO" in LEF file; ignoring.
+LEF read, Line 171 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file; ignoring.
+LEF read, Line 172 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; ignoring.
+LEF read, Line 173 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file; ignoring.
+LEF read, Line 210 (Message): Unknown keyword "ANTENNAMODEL" in LEF file; ignoring.
+LEF read, Line 211 (Message): Unknown keyword "ANTENNADIFFSIDEAREARATIO" in LEF file; ignoring.
+LEF read, Line 213 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file; ignoring.
+LEF read, Line 214 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; ignoring.
+LEF read, Line 215 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file; ignoring.
+LEF read, Line 252 (Message): Unknown keyword "ANTENNAMODEL" in LEF file; ignoring.
+LEF read, Line 253 (Message): Unknown keyword "ANTENNADIFFSIDEAREARATIO" in LEF file; ignoring.
+LEF read, Line 255 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file; ignoring.
+LEF read, Line 256 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; ignoring.
+LEF read, Line 257 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file; ignoring.
+LEF read, Line 294 (Message): Unknown keyword "ANTENNAMODEL" in LEF file; ignoring.
+LEF read, Line 295 (Message): Unknown keyword "ANTENNADIFFSIDEAREARATIO" in LEF file; ignoring.
+LEF read: Processed 801 lines.
+> def read /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/so_ef854d9_eco2/09-odb-cellfrequencytables/mnist_cnn_top.def -noblockage -labels
+Reading DEF data from file /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/so_ef854d9_eco2/09-odb-cellfrequencytables/mnist_cnn_top.def.
+This action cannot be undone.
+  Processed 9 vias total.
+  Processed 214730 subcell instances total.
+  Processed 90 pins total.
+  Processed 4 special nets total.
+  Processed 30562 nets total.
+DEF read: Processed 821501 lines.
+Moving label "_00007_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_00012_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00014_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00023_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00043_" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "_00068_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00071_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00072_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00074_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_00091_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_00100_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00102_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00114_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00128_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00132_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00141_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00154_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00172_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00189_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00194_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00196_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00213_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00215_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00227_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00228_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00229_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00246_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00254_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00261_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00277_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00278_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00288_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00326_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00327_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00333_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00334_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00335_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00341_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00347_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00398_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00432_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00436_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00439_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_00448_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00452_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00454_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00457_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00463_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00465_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00471_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00486_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_00488_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00490_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00492_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00493_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00504_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00511_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00516_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_00580_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00592_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00593_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00612_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00618_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00627_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_00644_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00645_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00647_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00685_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00690_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00696_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00701_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00716_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00720_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00721_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00727_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00730_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00746_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_00783_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00785_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00791_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00804_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00816_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00817_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00819_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_00822_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00851_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00856_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00860_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00871_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00901_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00905_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_00932_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_00935_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00956_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_00957_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_00969_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00974_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_00986_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01000_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01005_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01008_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01021_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01028_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01051_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01060_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01076_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01079_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01105_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01108_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01111_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01119_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01122_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01126_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_01129_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01143_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01166_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01175_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01185_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01188_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01192_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01202_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01209_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01214_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01232_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01233_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01238_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01249_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01282_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01283_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01301_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01322_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01325_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01328_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01329_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01351_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01363_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01398_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01400_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01404_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01417_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01419_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01432_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01434_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01445_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01447_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01452_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01453_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01477_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01482_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01501_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01507_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01521_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01538_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01559_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01568_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01569_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01578_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01580_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_01608_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01609_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_01612_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01613_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_01617_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01631_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01632_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01652_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01658_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01659_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01660_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01665_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_01669_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01679_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01681_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01686_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01689_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01692_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01699_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_01706_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01711_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01713_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_01730_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01734_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01736_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01738_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_01746_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01761_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01778_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01790_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01810_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01817_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01870_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01892_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01904_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01908_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01917_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01918_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01919_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01941_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01948_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01949_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01953_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01956_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01969_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01974_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_01990_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02002_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02003_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02004_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02015_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02016_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_02018_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02020_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02022_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02055_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_02057_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02060_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02070_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_02107_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02116_" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "_02134_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02143_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02147_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02153_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02154_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02157_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02169_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02170_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02178_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02181_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02189_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02197_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02205_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_02226_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_02229_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02240_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02242_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02248_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02249_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02252_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02256_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02286_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02291_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02301_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02303_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02305_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02311_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02339_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02340_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02343_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02354_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02356_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02357_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02363_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02370_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02372_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02385_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02421_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02423_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02426_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_02431_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02438_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02439_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02477_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02483_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02507_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02517_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02527_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02545_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02558_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_02576_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_02582_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02583_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02606_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_02616_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_02637_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02643_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02680_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_02724_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_02735_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02808_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_02849_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02911_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02914_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_02938_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_02976_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_03050_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_03052_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_03065_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_03100_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_03119_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_03139_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_03437_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_03456_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_03514_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_03565_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_03575_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_03675_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_03828_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_03882_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_03893_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_03896_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_03915_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_04069_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_04108_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_04143_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_04199_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_04201_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_04372_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_04394_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_04410_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_04462_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_04480_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_04540_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_04545_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_04556_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_04654_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_04656_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_04666_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_04688_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_04724_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_04729_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_04790_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_04812_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_04830_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_04861_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_04865_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_04871_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_04880_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_04888_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_04919_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_04937_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_04970_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_05028_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_05045_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_05113_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_05158_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_05236_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_05241_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_05292_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_05294_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_05321_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_05367_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_05416_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_05418_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_05436_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_05452_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_05591_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_05593_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_05662_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_05679_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_05891_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_05901_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_05930_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_05941_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_05946_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_05970_" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "_05999_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_06040_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_06165_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_06221_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_06255_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_06363_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_06422_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_06482_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_06487_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_06509_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_06513_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_06518_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_06547_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_06548_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_06638_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_06782_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_06822_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_06825_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_06848_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_06957_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07042_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07046_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07115_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07143_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07160_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07192_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_07264_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_07271_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_07280_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_07320_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07397_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_07424_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_07450_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07505_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_07513_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07563_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_07567_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_07597_" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "_07601_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_07629_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_07656_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_07717_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07800_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_07818_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_07829_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07842_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_07844_" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "_07846_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07850_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_07877_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_07907_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_07911_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_07914_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_07969_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_07999_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_08002_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_08100_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_08137_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_08203_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_08251_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_08286_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_08339_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_08351_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_08384_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_08476_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_08478_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_08500_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_08514_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_08552_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_08553_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_08611_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_08615_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_08616_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_08693_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_08716_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_08774_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_08775_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_08813_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_08854_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_08855_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_08863_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_08864_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_08905_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_08931_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_08936_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_08944_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_09002_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_09034_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_09053_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_09057_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_09063_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_09099_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_09158_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_09225_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_09263_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_09274_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_09328_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_09388_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_09521_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_09605_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_09665_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_09672_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_09705_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_09713_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_09768_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_09771_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_09787_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_09811_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_09872_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_09923_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_09968_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_09983_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_10025_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_10091_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_10093_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_10164_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_10239_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_10243_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_10252_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_10280_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_10289_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_10291_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_10333_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_10436_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_10531_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_10545_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_10550_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_10573_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_10591_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_10682_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_10703_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_10765_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_10803_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_10919_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_10977_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_10990_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_11019_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_11076_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_11086_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_11108_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_11109_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_11111_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_11169_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_11273_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_11303_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_11477_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_11546_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_11557_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_11592_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_11612_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_11634_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_11685_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_11695_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_11698_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_11736_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_11780_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_11790_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_11796_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_11811_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_11820_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_11869_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_11871_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_11879_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_12020_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_12062_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_12093_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_12107_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_12183_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_12224_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_12292_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_12322_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_12348_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_12351_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_12360_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_12376_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_12452_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_12499_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_12522_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_12600_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_12679_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_12690_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_12744_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_12752_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_12827_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_12839_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_12861_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_12960_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_12969_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_13007_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_13032_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_13038_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_13041_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_13043_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_13046_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_13075_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_13081_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_13090_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_13104_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_13155_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_13159_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_13161_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_13179_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_13199_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_13200_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_13322_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_13365_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_13396_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_13584_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_13824_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_13879_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_13905_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_13910_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_14179_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_14291_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_14335_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_14351_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_14359_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_14424_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_14445_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_14450_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_14451_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_14481_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_14499_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_14508_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_14529_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_14716_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_14717_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_14779_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_14823_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_14834_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_14847_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_14930_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_14993_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15055_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15099_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15132_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_15157_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_15236_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15260_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_15347_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_15400_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_15460_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_15490_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15497_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15563_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15564_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15619_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15654_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_15716_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15732_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15751_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_15761_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15809_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_15838_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15859_" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "_15867_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_15869_" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "_15873_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_15885_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_15887_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_16016_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16049_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16051_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_16068_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16077_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_16163_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_16186_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16208_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16270_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_16277_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_16301_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_16348_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16384_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_16422_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_16435_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_16462_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_16486_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_16513_" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "_16531_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16533_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_16556_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16558_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16606_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_16626_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16627_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16643_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16654_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_16658_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_16664_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_16723_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_16732_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_16743_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_16744_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_16807_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_16815_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_16844_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_16944_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_16985_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_17094_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_17123_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_17126_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_17128_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_17135_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_17162_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_17311_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_17361_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_17415_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_17654_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_17657_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_17869_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_17903_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_17949_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_17993_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_17997_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_18010_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_18084_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_18098_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_18121_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_18125_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_18216_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_18281_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_18346_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_18387_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_18389_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_18449_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_18529_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_18545_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_18646_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_18768_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_18811_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_18963_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_19039_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_19061_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_19063_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_19334_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_19367_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_19421_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_19485_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_19544_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_19604_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_19642_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_19727_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_19766_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_19771_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_19803_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_19805_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_19816_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_19825_" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "_19847_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_19898_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_19914_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_19940_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_20048_" from metal1 to viali in cell mnist_cnn_top.
+Moving label "_20155_" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "_20202_" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "_20219_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_20234_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "_20241_" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "act_wr_addr_w\[9\]" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "clknet_1_1_0_clk" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "clknet_4_4_0_clk" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "clknet_4_8_0_clk" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "clknet_leaf_239_clk" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "conv_bias_addr_1_w\[0\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "conv_img_rd_addr_w\[10\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "conv_out_1_w\[0\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "conv_out_1_w\[26\]" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "conv_out_2_w\[31\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "conv_out_3_w\[23\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "fb_wr_addr\[1\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "fb_wr_addr\[2\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "fb_wr_addr\[5\]" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "fb_wr_addr\[8\]" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "fb_wr_addr\[9\]" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "fb_wr_data\[0\]" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "fb_wr_data\[1\]" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "fb_wr_data\[2\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "fc_out_acc_w\[0\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "fsm_busy" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net1052" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net1137" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net1144" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net1175" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net1180" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net1182" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net1196" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net1271" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net1282" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net1294" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net1325" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net1353" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net1363" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net1424" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net1480" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net1483" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net1491" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net1504" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net159" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net1757" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net1800" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net1804" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net2038" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net2255" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net2386" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net2387" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net2409" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net2417" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net2421" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net2436" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net244" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net2445" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net2488" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net2495" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net2526" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net2528" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net253" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net2530" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net2532" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net2539" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net254" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net2548" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net2567" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net2572" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net2629" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net2698" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net2747" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net2832" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net2860" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net2864" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net2866" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net2915" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net2921" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net2989" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net3001" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net3006" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net3010" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net3016" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net3047" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net3094" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3148" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net3163" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net3175" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net3194" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3199" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net3214" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3215" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net3237" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net3241" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net3261" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3305" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net3370" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3390" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3401" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net3421" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net3443" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net3487" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3515" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3516" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3578" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net3618" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3628" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net3634" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net364" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net3648" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3661" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net3670" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3674" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3715" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net378" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net3846" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3890" from metal3 to via2 in cell mnist_cnn_top.
+Moving label "net3896" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3948" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3950" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3968" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3980" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net3996" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net4039" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net4083" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4119" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4154" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4167" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net417" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net4179" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net4184" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net4197" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net4218" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net4220" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4281" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4291" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4321" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4323" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net4324" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4330" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4339" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4672" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net4692" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4759" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net479" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4828" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4837" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net4953" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net4967" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net4970" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net4974" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net500" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net5241" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net5252" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net5253" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net5320" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net5323" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net535" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net5371" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net5455" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net5473" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net5488" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net5493" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net5500" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net5572" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net5584" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net5678" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net5705" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net5721" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net5807" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net5926" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net60" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net6037" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net605" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net609" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net6150" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net6152" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net6167" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net6198" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net6201" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net6213" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net6222" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net6223" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net6224" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net624" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net631" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net6406" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net6456" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net6480" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net652" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net6524" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net6526" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net6540" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net6557" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net6629" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net6638" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net6668" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net6680" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net6743" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net6839" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net6881" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net6912" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net6915" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net6970" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net6971" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net698" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net6982" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net7015" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net7056" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net7083" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net7103" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net7124" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net7125" from metal1 to viali in cell mnist_cnn_top.
+Moving label "net7155" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net7180" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net7220" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net759" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net767" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net778" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "net779" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "net799" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net803" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "net830" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "net934" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "s_wdata[23]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_axi.wword\[5\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.a_r\[7\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_conv.act_bank\[6\]\[1\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.act_cnt\[3\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.base_3\[8\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_conv.rom_data\[2\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_conv.state\[4\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.u_mac_array.u0.s1_act\[1\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_conv.u_mac_array.u0.s1_act\[3\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_conv.u_mac_array.u0.s1_weight\[6\]" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "u_conv.u_mac_array.u0.weight\[0\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_conv.u_mac_array.u1.s1_weight\[0\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_conv.u_mac_array.u1.weight\[0\]" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "u_conv.u_mac_array.u1.weight\[7\]" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "u_conv.u_mac_array.u2.s3_acc\[31\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.u_mac_array.u2.weight\[7\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_conv.u_mac_array.u3.s2_product\[0\]" from metal1 to viali in cell mnist_cnn_top.
+Moving label "u_conv.u_mac_array.u3.weight\[5\]" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_0\[10\]\[6\]" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_0\[14\]\[2\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_1\[10\]\[0\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_1\[10\]\[1\]" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_1\[10\]\[3\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_1\[14\]\[4\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_1\[3\]\[3\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_1\[3\]\[7\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_1\[6\]\[2\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_2\[0\]\[3\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_2\[15\]\[4\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_2\[2\]\[1\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_2\[2\]\[5\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_2\[2\]\[6\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_2\[6\]\[0\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_2\[6\]\[6\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_3\[3\]\[5\]" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_3\[6\]\[0\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_3\[6\]\[3\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_conv.wbank_3\[7\]\[4\]" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "u_fc.mac_en" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "u_feat_buf.dout1_bus\[16\]" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "u_feat_buf.dout1_bus\[19\]" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "u_feat_buf.dout1_bus\[20\]" from metal3 to via3 in cell mnist_cnn_top.
+Moving label "u_feat_buf.dout1_bus\[2\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_feat_buf.dout1_bus\[43\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_feat_buf.dout1_bus\[49\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_feat_buf.dout1_bus\[50\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_feat_buf.dout1_bus\[54\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_feat_buf.dout1_bus\[6\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_fsm.fc2_buf\[10\]\[0\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_fsm.fc2_buf\[10\]\[24\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_fsm.fc2_buf\[11\]\[17\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_fsm.fc2_buf\[11\]\[19\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_fsm.fc2_buf\[13\]\[3\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_fsm.fc2_buf\[13\]\[8\]" from metal2 to via1 in cell mnist_cnn_top.
+Moving label "u_fsm.fc2_buf\[14\]\[0\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_fsm.fc2_buf\[14\]\[23\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_fsm.fc2_buf\[14\]\[3\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_fsm.fc2_buf\[2\]\[21\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_fsm.fc2_buf\[4\]\[3\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_fsm.max_val\[7\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_fsm.state\[4\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_fsm.w_loaded\[13\]" from metal1 to via1 in cell mnist_cnn_top.
+Moving label "u_fsm.wr4_cnt\[0\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_fsm.wr4_cnt\[1\]" from metal2 to via2 in cell mnist_cnn_top.
+Moving label "u_weight_buf.rd_addr\[7\]" from metal2 to via2 in cell mnist_cnn_top.
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:  2200.000 x 2200.000  ( 0.000,  0.000), ( 2200.000,  2200.000)  4839999.500
+lambda:   220000.00 x 220000.00  (  0.00,  0.00 ), ( 220000.00,  220000.00)  48399998976.00
+internal: 440000 x 440000  (     0,  0    ), ( 440000,  440000)  193600000000
+   Copying output for cell sky130_fd_sc_hd__decap_8 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_ef_sc_hd__decap_12 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__decap_3 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__dlygate4sd3_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__buf_12 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__fill_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__tapvpwrvgnd_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__decap_6 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__decap_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__diode_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__fill_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__conb_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__clkbuf_16 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__buf_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__buf_6 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__clkbuf_8 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__clkbuf_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_sram_1kbyte_1rw1r_8x1024_8 from /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_8x1024_8.gds
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_11".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_12".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m1_w0_360_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m1_w1_120_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_15".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_29".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_28".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m2_w0_740_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m2_w1_260_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_16".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_13".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m1_w7_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m1_w7_000_sli_dli_da_p".
+Reading "sky130_fd_bd_sram__openram_dp_nand3_dec".
+Reading "sky130_fd_bd_sram__openram_dp_nand2_dec".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_dec".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m1_w0_740_sactive_dli".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m1_w0_740_sli_dactive".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m1_w1_120_sli_dli".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m5_w1_680_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m5_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m9_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m9_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m7_w1_680_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m7_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m3_w1_680_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m3_w1_680_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m1_w0_740_sactive_dactive".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_dec_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_and2_dec".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_20".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_17".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_and3_dec".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m1_w2_880_sli_dli".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pnand2".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_23".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_22".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_21".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m1_w0_550_sli_dli".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m21_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m21_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m12_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m12_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m4_w1_260_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m4_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_15".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_14".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m24_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m24_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m8_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m3_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m3_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_4".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m22_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m22_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m8_w1_680_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m8_w2_000_sli_dli_da_p".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_3".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_2".
+Reading "sky130_fd_bd_sram__openram_dff".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pnand3".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_wordline_driver".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode2x4".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_column_mux_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_precharge_1".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_27".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_26".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_25".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_24".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_column_mux".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pand2".
+Reading "sky130_fd_bd_sram__openram_write_driver".
+Reading "sky130_fd_bd_sram__openram_sense_amp".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_precharge_0".
+Reading "sky130_fd_bd_sram__openram_dp_cell_cap_row".
+Reading "sky130_fd_bd_sram__openram_dp_cell_dummy".
+Reading "sky130_fd_bd_sram__openram_dp_cell_replica".
+Reading "sky130_fd_bd_sram__openram_dp_cell_cap_col".
+Reading "sky130_fd_bd_sram__openram_dp_cell".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_19".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_17".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_16".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_18".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_5".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_4".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_13".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_12".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_11".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_10".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_1".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pnand2_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_9".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_8".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_7".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_dff_buf_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pand3".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_1".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_and2_dec_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_wordline_driver_array".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_decoder".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_column_mux_array_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_precharge_array_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_column_mux_array".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_write_mask_and_array".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_write_driver_array".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_sense_amp_array".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_precharge_array".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_9".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_8".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_col_cap_array".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_col_cap_array_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_dummy_array".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_replica_column_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_replica_column".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_bitcell_array".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_7".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_dff_buf_array_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_6".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pnand2_1".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pand3_1".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pand3_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_3".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pand2_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_2".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_dff_buf_array".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_port_address_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_port_address".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_port_data_0".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_port_data".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_replica_bitcell_array".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_33".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_32".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_39".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_38".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_cr_5".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_cr_4".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_cr_3".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_data_dff".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_wmask_dff".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_col_addr_dff".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8_bank".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8".
+   Copying output for cell sky130_fd_sc_hd__buf_8 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__clkbuf_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__mux4_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a22oi_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o21ai_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o221ai_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor3_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o211ai_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand2_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand3_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o211ai_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o221a_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a21boi_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand2_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a21o_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand3b_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a22oi_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a21oi_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand3_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a2bb2oi_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a22o_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a32o_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand4_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a31o_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o22ai_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a2bb2oi_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and2_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o22ai_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a21oi_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and3_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__clkbuf_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__buf_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o2111ai_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand3b_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o2bb2ai_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a2bb2oi_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o2bb2ai_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o2111ai_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand4_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or2_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and3_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand4_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o2bb2ai_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o21ai_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand3b_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__inv_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor2_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a21bo_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o22ai_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and2_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__buf_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand3_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a21oi_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand2b_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__inv_6 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o21ai_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__inv_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand2_8 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o21bai_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o31a_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o2111ai_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o2111a_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a211oi_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o31ai_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor4_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o22a_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o211ai_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or3_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and4_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o31ai_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o2111a_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o31a_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and3_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor2_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o21a_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o32a_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o211a_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or3_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand4b_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a211o_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a31oi_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o32ai_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__clkinv_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o311a_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a31oi_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a2bb2o_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand2_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand2b_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a221oi_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a221oi_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or2_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a211o_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a211oi_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a221o_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o2bb2a_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a32oi_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and2_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a221oi_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o311a_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor4_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and3b_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a32oi_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a211oi_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o41a_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a22oi_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o31ai_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a2111oi_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o21bai_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o21bai_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__xor2_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a21o_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o21ba_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and4b_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o211a_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor2_8 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a22o_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor4_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o2111a_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a31o_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a31oi_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a41o_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a2bb2o_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o22a_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a21boi_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o221ai_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a22o_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a21boi_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and4b_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a32oi_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__xnor2_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor2_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o211a_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a2111oi_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o32a_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__clkinv_8 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand4b_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or4bb_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a2111o_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a221o_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and4_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a32o_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a311o_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o221ai_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or3_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or4bb_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand4b_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__xnor2_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__xnor2_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__xor2_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor3_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and2b_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__mux2_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or3b_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and4b_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__xor2_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor3_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a21bo_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or4bb_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__dlymetal6s2s_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and4bb_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o2bb2a_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a221o_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or3b_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or4_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a311oi_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a41oi_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a2111o_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or4b_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o21a_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or4b_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nand2b_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__dfxtp_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a311o_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a311oi_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__dfxtp_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o21ba_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor3b_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__mux2_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__dfxtp_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__inv_8 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and4bb_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__clkinv_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o41a_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o32ai_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o41ai_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o311ai_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__clkinvlp_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor4b_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o41ai_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or4_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o311ai_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o41ai_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a21o_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a311oi_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or2_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o221a_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor4b_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__bufinv_16 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a41oi_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a41o_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a211o_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or4b_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o21a_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o221a_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a311o_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a32o_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o311ai_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o22a_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a31o_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o311a_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or4_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and4_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__or3b_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a41oi_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and3b_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and4bb_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__mux2_8 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor3b_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and3b_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__mux2_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__a2111o_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and2b_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__clkinv_16 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o41a_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__o31a_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__nor4b_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__mux4_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__and2b_4 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__clkinvlp_2 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__clkinv_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Copying output for cell sky130_fd_sc_hd__dfstp_1 from $PDKPATH/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+   Generating output for cell mnist_cnn_top
+[INFO] GDS Write Complete

@@ -2126,3 +2126,23 @@ Result: max_ss: 216 of 220 above the target; max_ff: 32 of 206 above; wire fract
 Decision: Target 0.077 ns at max_ss = 0.04 ns x 1.93 (the SS/TT delay factor used for the SRAM estimate libraries in docs/evidence/sram_corner_est_sta_2026-10-06). Exit for the final re-signoff: DRV 0 except SRAM addr0/addr1 max_transition rows, each at or below 0.077 ns at max_ss after the floorplan loop, each listed with its slew.
 
 Evidence: docs/evidence/sram_addr_slew_2026-10-06.
+
+## D-061: floorplan trial with flipped SRAMs, 2026-10-06
+
+Question: does moving the 11 SRAMs (6 flipped or rotated) and all IO pins to the west edge cut the feature-buffer write-data wiring by at least 20 % without losing timing at any corner?
+
+Result: din distinct-net length 49569 -> 33093 um (33.2 % reduction; kill threshold 20 %; model prediction 49.2 %); all macro signal nets -26.6 %; IO nets +338 um with all 88 ports on the west edge; worst slack at 9 corners after routing: setup 2.263 ns (max_ss 2.263 ns; signoff 1.446 ns), hold 0.126 ns; no corner negative; signoff checks on the Magic 8.3.489 GDS: XOR count 0, layers none, KLayout DRC klayout DRC 0 (baseline so_ef854d9: klayout__drc_error__count=0), LVS clean (design__lvs_device_difference__count=0 design__lvs_error__co); antenna after routing 33 nets (pre-ECO baseline so_ef854d9 at the same step: 41); SRAM address pins above 0.077 ns at max_ss 219 of 220, worst 0.43 ns (signoff 216 of 220, worst 0.34 ns).
+
+Limits: the macro move and the IO move ran together, so their split is estimated by the placement model only. The model predicted 49.2 % for din; the routed result is 33.2 %. Antenna and SRAM address-slew rows remain for the repair passes.
+
+Evidence: docs/evidence/floorplan_trial_flipped_srams_2026-10-06.
+
+## D-062: Magic version, not OpenLane, doubles macro FIXED_BBOX, 2026-10-06
+
+Symptom: the trial's Magic and KLayout GDS differed by 15,035,709 shapes; all 6 flipped or rotated SRAMs sat one macro height or width off in the Magic GDS only.
+
+Cause: OpenLane 2.3.10 scripts (common/read.tcl line 79, def/mag_gds.tcl lines 47 and 54) set FIXED_BBOX from internal-unit values. They are written for Magic 8.3.489, which OpenLane 2.3.10 is built against. Since Magic 8.3.606, FIXED_BBOX is parsed in lambda, so the same values double. The Magic on PATH here is 8.3.621 (~/.local/bin/magic). D-050 (die boundary at 4,400 um) is the same cause.
+
+Fix: Magic 8.3.489 from rev 0c36365 in its own prefix (~/tools/magic-8.3.489), first on PATH for Magic steps. Proof: die boundary 2,200 um; trial Magic GDS 11 of 11 SRAMs at the configured placement, XOR 0; the signed-off database re-streamed with 8.3.489 matches both signed-off GDS files on every compared layer. Upstream note: OpenLane 2.3.10 scripts are incompatible with Magic 8.3.606 and later.
+
+Evidence: docs/evidence/floorplan_trial_flipped_srams_2026-10-06 (README, chain/, magic_8.3.621/).

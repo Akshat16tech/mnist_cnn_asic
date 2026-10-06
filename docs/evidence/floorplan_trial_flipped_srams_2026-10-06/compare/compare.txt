@@ -1,0 +1,39 @@
+1. macro signal nets, distinct nets, routed um (HPWL where a net has no wire): baseline so_ef854d9_eco2 (docs/evidence/macro_baseline_2026-10-06) vs p4trial_r2
+   class    b_nets       b_um t_nets       t_um    delta
+   din          61      49569     40      33093  -33.2 %
+   dout         88       5103     88       2339  -54.2 %
+   addr        220      11357    220      12036   +6.0 %
+   clk          13      11997      9       9458  -21.2 %
+   csb/web      22      10473     22       7944  -24.2 %
+   wmask        11        278     11        278   +0.1 %
+   total       415      88777    390      65148   -26.6 %
+   trial nets without a routed wire: 0 (baseline 0)
+2. IO nets (nets on top-level ports): baseline 88 nets 4792 um routed (0 unrouted), sides {'S': 22, 'W': 22, 'N': 22, 'E': 22}; trial 88 nets 5130 um (0 unrouted), sides {'W': 88}; delta +338 um
+3. worst slack per corner (ns), base signoff final/metrics.json vs trial 56-openroad-stapostpnr metrics: corner, setup base/trial, hold base/trial
+   max_ff_n40C_1v95       setup 11.408703638056625 / 11.550480010489387   hold 0.0893493082588716 / 0.13848578231701109
+   max_ss_100C_1v60       setup 1.4464589935228476 / 2.2634694759158758   hold 0.48908523060276565 / 0.7698839561555152
+   max_tt_025C_1v80       setup 10.053448136318515 / 10.32351122696412   hold 0.15359070006113998 / 0.24816416291013443
+   min_ff_n40C_1v95       setup 11.547890082144294 / 11.707630751801975   hold 0.12039036774917486 / 0.12612766743579218
+   min_ss_100C_1v60       setup 2.486515952406514 / 3.1804444422733416   hold 0.6241796145505389 / 0.9071130769954122
+   min_tt_025C_1v80       setup 10.203401079514286 / 10.47710747814054   hold 0.24114111390233522 / 0.34990877852260177
+   nom_ff_n40C_1v95       setup 11.485243303717393 / 11.630575942643212   hold 0.1254272277097464 / 0.13364887352882954
+   nom_ss_100C_1v60       setup 1.9824995539678874 / 2.7558613948687043   hold 0.5650180483411102 / 0.8302907485445808
+   nom_tt_025C_1v80       setup 10.134274151153983 / 10.405387068721364   hold 0.20423885383236232 / 0.29260728002123637
+   corners 9; negative in trial: none
+4. whole-design worst setup at max_ss (standalone STA, trial): 2.263469 ns, _41420_/Q -> _42816_/D (baseline signoff +1.446459; trial - baseline +0.8170 ns)
+   trial worst hold at min_ff (standalone): 0.126128 ns (baseline Pack B min_ff 0.120390); SRAM paths: setup from SRAM min 6.868239, setup into SRAM min 18.417145, hold from SRAM min 15.014565, hold into SRAM min 0.192350
+5. max-slew at max_ss (same read lines, vendor TT SRAM lib, limit 0.04 ns): baseline listed 220 (count 220), SRAM addr pins 220, above 0.077 ns 216, worst 0.3400 ns, srams 11
+   trial: listed 228 (count 228), SRAM addr pins 220, above 0.077 ns 219, worst 0.4300 ns, srams 11
+6. metrics (base = signoff final / trial = 56-openroad-stapostpnr state; trial DRC and LVS PENDING, Magic GDS invalid until the 8.3.489 re-stream):
+   antenna__violating__nets = 0 / 33
+   antenna__violating__pins = 0 / 42
+   design__instance__count = 58624 / 58225
+   design__max_cap_violation__count = 0 / 0
+   design__max_slew_violation__count = 220 / 229
+   power__total = 0.022813208401203156 / 0.02288956753909588
+   route__drc_errors = 0 / 0
+   route__wirelength = 1391870 / 1387272
+   timing__hold__tns = 0 / 0
+   timing__setup__tns = 0 / 0
+7. runtime and peak RSS: run stopped at step 64 by decision; time file: not written
+8. KILL RULE (din and WNS parts): din reduction 33.2 % (needs >= 20 %; model predicted 49.2 %), negative WNS corners: none, corners checked 9 -> din/WNS PASS; verdict PARTIAL: DRC and LVS pending (Magic 8.3.489 re-stream)

@@ -1,0 +1,275 @@
+{
+    "SCL_POWER_PINS": [
+        "VPWR",
+        "VPB"
+    ],
+    "WIRE_LENGTH_THRESHOLD": 1000,
+    "EXTRA_SPICE_MODELS": null,
+    "FALLBACK_SDC_FILE": "/home/ak_4682/.local/lib/python3.10/site-packages/openlane/scripts/base.sdc",
+    "DESIGN_NAME": "mnist_cnn_top",
+    "CLOCK_NET": "clk",
+    "MAX_TRANSITION_CONSTRAINT": 0.75,
+    "WELLTAP_CELL": "sky130_fd_sc_hd__tapvpwrvgnd_1",
+    "TECH_LEFS": {
+        "nom_*": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef",
+        "min_*": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__min.tlef",
+        "max_*": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__max.tlef"
+    },
+    "CLOCK_TRANSITION_CONSTRAINT": 0.15,
+    "CLOCK_PORT": "clk",
+    "OUTPUT_CAP_LOAD": 17.65,
+    "TRISTATE_CELLS": [
+        "sky130_fd_sc_hd__ebuf*"
+    ],
+    "MACROS": {
+        "sky130_sram_1kbyte_1rw1r_8x1024_8": {
+            "gds": [
+                "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_8x1024_8.gds"
+            ],
+            "lef": [
+                "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef"
+            ],
+            "instances": {
+                "u_feat_buf.g_sram[0].u_sram": {
+                    "location": [
+                        1135.74,
+                        84.32
+                    ],
+                    "orientation": "S"
+                },
+                "u_feat_buf.g_sram[1].u_sram": {
+                    "location": [
+                        1135.74,
+                        612
+                    ],
+                    "orientation": "FS"
+                },
+                "u_feat_buf.g_sram[2].u_sram": {
+                    "location": [
+                        1135.74,
+                        1136.96
+                    ],
+                    "orientation": "N"
+                },
+                "u_feat_buf.g_sram[3].u_sram": {
+                    "location": [
+                        1135.74,
+                        1670.08
+                    ],
+                    "orientation": "FN"
+                },
+                "u_feat_buf.g_sram[4].u_sram": {
+                    "location": [
+                        1663.82,
+                        84.32
+                    ],
+                    "orientation": "FS"
+                },
+                "u_feat_buf.g_sram[5].u_sram": {
+                    "location": [
+                        1663.82,
+                        612
+                    ],
+                    "orientation": "FS"
+                },
+                "u_feat_buf.g_sram[6].u_sram": {
+                    "location": [
+                        1663.82,
+                        1136.96
+                    ],
+                    "orientation": "N"
+                },
+                "u_feat_buf.g_sram[7].u_sram": {
+                    "location": [
+                        1663.82,
+                        1670.08
+                    ],
+                    "orientation": "N"
+                },
+                "u_img_buf.u_sram": {
+                    "location": [
+                        608.12,
+                        612
+                    ],
+                    "orientation": "FS"
+                },
+                "u_weight_buf.g_sram[0].u_sram": {
+                    "location": [
+                        608.12,
+                        1136.96
+                    ],
+                    "orientation": "N"
+                },
+                "u_weight_buf.g_sram[1].u_sram": {
+                    "location": [
+                        608.12,
+                        1670.08
+                    ],
+                    "orientation": "N"
+                }
+            },
+            "vh": [],
+            "nl": [],
+            "pnl": [],
+            "spef": {},
+            "lib": {
+                "*": [
+                    "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib"
+                ]
+            },
+            "spice": [
+                "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/spice/sky130_sram_1kbyte_1rw1r_8x1024_8.spice"
+            ],
+            "sdf": {},
+            "json_h": null
+        }
+    },
+    "CELL_GDS": [
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds"
+    ],
+    "KLAYOUT_DRC_THREADS": null,
+    "SYNTH_TIELO_CELL": "sky130_fd_sc_hd__conb_1/LO",
+    "KLAYOUT_DEF_LAYER_MAP": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/tech/sky130A.map",
+    "DECAP_CELL": [
+        "sky130_ef_sc_hd__decap_12",
+        "sky130_fd_sc_hd__decap_8",
+        "sky130_fd_sc_hd__decap_6",
+        "sky130_fd_sc_hd__decap_4",
+        "sky130_fd_sc_hd__decap_3"
+    ],
+    "MAX_FANOUT_CONSTRAINT": 16,
+    "GPIO_PADS_LEF_CORE_SIDE": [
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/custom_cells/lef/sky130_fd_io_core.lef",
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/custom_cells/lef/sky130_ef_io_core.lef"
+    ],
+    "GND_NETS": [
+        "VSS"
+    ],
+    "TIME_DERATING_CONSTRAINT": 5,
+    "VDD_PIN_VOLTAGE": 1.8,
+    "CELL_LEFS": [
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef",
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef"
+    ],
+    "DEFAULT_CORNER": "nom_tt_025C_1v80",
+    "FP_IO_VLAYER": "met2",
+    "PDK": "sky130A",
+    "EXTRA_EXCLUDED_CELLS": null,
+    "FP_IO_HLAYER": "met3",
+    "MAX_CAPACITANCE_CONSTRAINT": 0.2,
+    "CELL_VERILOG_MODELS": [
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v",
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v"
+    ],
+    "GND_PIN": "VGND",
+    "ENDCAP_CELL": "sky130_fd_sc_hd__decap_3",
+    "GPIO_PAD_CELLS": [
+        "sky130_fd_io*",
+        "sky130_ef_io*"
+    ],
+    "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+    "FP_TRACKS_INFO": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tracks.info",
+    "FILL_CELL": [
+        "sky130_fd_sc_hd__fill*"
+    ],
+    "DESIGN_DIR": "/home/ak_4682/mnist_cnn_asic/pnr/openlane",
+    "DEFAULT_MAX_TRAN": null,
+    "PDK_ROOT": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af",
+    "EXTRA_LEFS": null,
+    "STA_CORNERS": [
+        "nom_tt_025C_1v80",
+        "min_tt_025C_1v80",
+        "max_tt_025C_1v80",
+        "nom_ss_100C_1v60",
+        "min_ss_100C_1v60",
+        "max_ss_100C_1v60",
+        "nom_ff_n40C_1v95",
+        "min_ff_n40C_1v95",
+        "max_ff_n40C_1v95"
+    ],
+    "PLACE_SITE": "unithd",
+    "RT_MIN_LAYER": "met1",
+    "CELL_SPICE_MODELS": [
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_12.spice",
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_12.spice",
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_4.spice",
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_8.spice",
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"
+    ],
+    "PNR_EXCLUDED_CELL_FILE": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/drc_exclude.cells",
+    "CLOCK_WIRE_RC_LAYERS": null,
+    "GPIO_PADS_VERILOG": [
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_io/verilog/sky130_ef_io.v"
+    ],
+    "DIODE_CELL": "sky130_fd_sc_hd__diode_2/DIODE",
+    "SYNTH_CLK_DRIVING_CELL": null,
+    "VDD_NETS": [
+        "VDD"
+    ],
+    "CELL_BB_VERILOG_MODELS": [
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd__blackbox.v",
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd__blackbox_pp.v"
+    ],
+    "RT_MAX_LAYER": "met5",
+    "SYNTH_DRIVING_CELL": "sky130_fd_sc_hd__inv_2/Y",
+    "KLAYOUT_DRC_RUNSET": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/drc/sky130A_mr.drc",
+    "SYNTH_TIEHI_CELL": "sky130_fd_sc_hd__conb_1/HI",
+    "GPIO_PADS_LEF": [
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_io/lef/sky130_fd_io.lef",
+        "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_io/lef/sky130_ef_io.lef"
+    ],
+    "VDD_PIN": "VPWR",
+    "FP_TAPCELL_DIST": 13,
+    "LIB": {
+        "*_tt_025C_1v80": [
+            "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+        ],
+        "*_ss_100C_1v60": [
+            "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib"
+        ],
+        "*_ff_n40C_1v95": [
+            "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib"
+        ]
+    },
+    "KLAYOUT_DRC_OPTIONS": {
+        "beol": true,
+        "feol": true,
+        "floating_metal": false,
+        "seal": true,
+        "offgrid": true
+    },
+    "SCL_GROUND_PINS": [
+        "VGND",
+        "VNB"
+    ],
+    "KLAYOUT_PROPERTIES": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/tech/sky130A.lyp",
+    "IO_DELAY_CONSTRAINT": 20,
+    "SYNTH_EXCLUDED_CELL_FILE": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/no_synth.cells",
+    "CLOCK_UNCERTAINTY_CONSTRAINT": 0.5,
+    "DIE_AREA": [
+        0,
+        0,
+        2200,
+        2200
+    ],
+    "SIGNAL_WIRE_RC_LAYERS": null,
+    "CELL_PAD_EXCLUDE": [
+        "sky130_fd_sc_hd__tap*",
+        "sky130_fd_sc_hd__decap*",
+        "sky130_ef_sc_hd__decap*",
+        "sky130_fd_sc_hd__fill*"
+    ],
+    "CLOCK_PERIOD": 30,
+    "EXTRA_VERILOG_MODELS": [
+        "/home/ak_4682/mnist_cnn_asic/rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v"
+    ],
+    "KLAYOUT_TECH": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/tech/sky130A.lyt",
+    "PRIMARY_GDSII_STREAMOUT_TOOL": "magic",
+    "SYNTH_BUFFER_CELL": "sky130_fd_sc_hd__buf_2/A/X",
+    "EXTRA_GDS_FILES": null,
+    "EXTRA_LIBS": null,
+    "meta": {
+        "openlane_version": "2.3.10",
+        "step": "KLayout.DRC"
+    }
+}

@@ -1,0 +1,12 @@
+0.stop|ok|session 45417 empty, no tool processes
+0.score|ok|din 49569 -> 33093 um (33.2 % reduction), neg corners none, corners 9
+1.magic|ok|already built at /home/ak_4682/tools/magic-8.3.489 (Step 1184)
+2.repro|ok|readback 0 0 440000 440000, GDS 235/4 (0,0;2200,2200)
+3.stream|ok|/home/ak_4682/scratch/p4_trial_4p2/chain/t_stream/mnist_cnn_top.magic.gds
+3.xor|ok|count 0, layers none
+3.drc|ok|klayout DRC 0 (baseline so_ef854d9: klayout__drc_error__count=0)
+3.spice|ok|design__core__area=4567190 design__core__bbox=30.36 32.64 2169.36 2167.84 design__critical_disconnected_pin__count=0 design__die__area=4840000 design_
+3.lvs|ok|design__lvs_device_difference__count=0 design__lvs_error__count=0 design__lvs_net_difference__count=0 design__lvs_property_fail__count=0 design__lvs_unmatched_device__count=0 design__lvs_unmatched_net__count=0 design__lvs_unmatched_pin__count=0
+4.stream|ok|/home/ak_4682/scratch/p4_trial_4p2/chain/s_stream/mnist_cnn_top.magic.gds
+4.xor_old|ok|vs signed-off final/gds: count 0, layers none
+4.xor_kl|ok|vs signed-off final/klayout_gds: count 0, layers none

@@ -1,0 +1,738 @@
+──────────────────────────── KLayout vs. Magic XOR ─────────────────────────────
+[14:35:09] VERBOSE  Running 'KLayout.XOR' at                        step.py:1122
+                    '../scratch/p4_trial_4p2/chain/t_xor'…                      
+[14:35:09] INFO     Running XOR with 1 threads…                   klayout.py:300
+[14:35:09] VERBOSE  Logging subprocess to                           step.py:1318
+                    '../scratch/p4_trial_4p2/chain/t_xor/klayout-xo             
+                    r.log'…                                                     
+Using 1 threads…                                                                
+Using a tile size of (500 µm)²…                                                 
+Reading                                                                         
+/home/ak_4682/scratch/p4_trial_4p2/chain/t_stream/mnist_cnn_top.magic.gds ..    
+Reading                                                                         
+/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p4trial_r2/59-klayout-streamout/m
+nist_cnn_top.klayout.gds ..                                                     
+--- Running XOR for layer 122/16 ---                                            
+"input" in: xor.drc:109                                                         
+Polygons (raw): 189497 (flat)  263 (hierarchical)                               
+Elapsed: 0.010s  Memory: 1014.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 189497 (flat)  263 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1014.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 1.990s  Memory: 1086.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.010s  Memory: 1086.00M                                               
+--- Running XOR for layer 22/21 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 1312740 (flat)  35 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1086.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 1312740 (flat)  35 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1086.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 7.970s  Memory: 1086.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1086.00M                                               
+--- Running XOR for layer 22/22 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 377520 (flat)  12 (hierarchical)                                
+Elapsed: 0.000s  Memory: 1086.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 377520 (flat)  12 (hierarchical)                                
+Elapsed: 0.000s  Memory: 1086.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 2.430s  Memory: 1086.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.010s  Memory: 1086.00M                                               
+--- Running XOR for layer 235/0 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 566280 (flat)  18 (hierarchical)                                
+Elapsed: 0.000s  Memory: 1086.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 566280 (flat)  18 (hierarchical)                                
+Elapsed: 0.000s  Memory: 1086.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 8.330s  Memory: 1086.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.010s  Memory: 1086.00M                                               
+Warning: --- Skipping 235/4… ---                                                
+--- Running XOR for layer 236/0 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 155181 (flat)  251 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1086.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 155181 (flat)  251 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1086.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 1.770s  Memory: 1086.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1086.00M                                               
+--- Running XOR for layer 33/42 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 4561700 (flat)  155 (hierarchical)                              
+Elapsed: 0.000s  Memory: 1086.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 4561700 (flat)  155 (hierarchical)                              
+Elapsed: 0.000s  Memory: 1086.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 51.140s  Memory: 1111.00M                                              
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.100s  Memory: 1111.00M                                               
+--- Running XOR for layer 33/43 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 5611320 (flat)  192 (hierarchical)                              
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 5611320 (flat)  192 (hierarchical)                              
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 53.580s  Memory: 1111.00M                                              
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1111.00M                                               
+--- Running XOR for layer 64/16 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 189468 (flat)  261 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 189468 (flat)  261 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 2.180s  Memory: 1111.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.040s  Memory: 1111.00M                                               
+--- Running XOR for layer 64/18 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 11 (flat)  1 (hierarchical)                                     
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 11 (flat)  1 (hierarchical)                                     
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.160s  Memory: 1111.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+--- Running XOR for layer 64/20 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 387194 (flat)  325 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 387194 (flat)  325 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 6.070s  Memory: 1111.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.030s  Memory: 1111.00M                                               
+--- Running XOR for layer 64/5 ---                                              
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.980s  Memory: 1111.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1111.00M                                               
+--- Running XOR for layer 64/59 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.940s  Memory: 1111.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1111.00M                                               
+--- Running XOR for layer 65/20 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 1195309 (flat)  864 (hierarchical)                              
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 1195309 (flat)  864 (hierarchical)                              
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 10.010s  Memory: 1111.00M                                              
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1111.00M                                               
+--- Running XOR for layer 65/44 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 381418 (flat)  31 (hierarchical)                                
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 381418 (flat)  31 (hierarchical)                                
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 3.180s  Memory: 1111.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1111.00M                                               
+--- Running XOR for layer 65/5 ---                                              
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.140s  Memory: 1111.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+--- Running XOR for layer 66/15 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 88 (flat)  2 (hierarchical)                                     
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 88 (flat)  2 (hierarchical)                                     
+Elapsed: 0.010s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.170s  Memory: 1111.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+--- Running XOR for layer 66/20 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 2117448 (flat)  1984 (hierarchical)                             
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 2117448 (flat)  1984 (hierarchical)                             
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 23.050s  Memory: 1111.00M                                              
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1111.00M                                               
+--- Running XOR for layer 66/44 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 5635125 (flat)  9524 (hierarchical)                             
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 5635125 (flat)  9524 (hierarchical)                             
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 33.950s  Memory: 1111.00M                                              
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1111.00M                                               
+--- Running XOR for layer 66/5 ---                                              
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.450s  Memory: 1111.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1111.00M                                               
+--- Running XOR for layer 66/83 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 1.100s  Memory: 1111.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1111.00M                                               
+--- Running XOR for layer 67/16 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 230700 (flat)  2305 (hierarchical)                              
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 230700 (flat)  2305 (hierarchical)                              
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 1.550s  Memory: 1111.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1111.00M                                               
+--- Running XOR for layer 67/20 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 4635458 (flat)  114074 (hierarchical)                           
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 4635458 (flat)  7077 (hierarchical)                             
+Elapsed: 0.000s  Memory: 1111.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 42.840s  Memory: 1125.00M                                              
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1125.00M                                               
+--- Running XOR for layer 67/44 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 5623380 (flat)  112392 (hierarchical)                           
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 5623380 (flat)  5395 (hierarchical)                             
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 34.850s  Memory: 1125.00M                                              
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1125.00M                                               
+--- Running XOR for layer 67/5 ---                                              
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.990s  Memory: 1125.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.010s  Memory: 1125.00M                                               
+--- Running XOR for layer 68/16 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 1011863 (flat)  545 (hierarchical)                              
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 1011863 (flat)  545 (hierarchical)                              
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 7.770s  Memory: 1125.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.010s  Memory: 1125.00M                                               
+--- Running XOR for layer 68/20 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 4649645 (flat)  481895 (hierarchical)                           
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 4569436 (flat)  157979 (hierarchical)                           
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 91.110s  Memory: 1125.00M                                              
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1125.00M                                               
+--- Running XOR for layer 68/44 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 1462376 (flat)  281416 (hierarchical)                           
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 1462376 (flat)  66 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 9.500s  Memory: 1125.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1125.00M                                               
+--- Running XOR for layer 68/5 ---                                              
+"input" in: xor.drc:109                                                         
+Polygons (raw): 668492 (flat)  11122 (hierarchical)                             
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 668492 (flat)  11122 (hierarchical)                             
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 13.060s  Memory: 1125.00M                                              
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1125.00M                                               
+--- Running XOR for layer 69/16 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 390412 (flat)  17 (hierarchical)                                
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 390412 (flat)  17 (hierarchical)                                
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 2.790s  Memory: 1125.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1125.00M                                               
+--- Running XOR for layer 69/20 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 2968569 (flat)  249900 (hierarchical)                           
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 2999352 (flat)  120218 (hierarchical)                           
+Elapsed: 0.000s  Memory: 1125.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 29.100s  Memory: 1132.00M                                              
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+--- Running XOR for layer 69/44 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 172448 (flat)  132248 (hierarchical)                            
+Elapsed: 0.010s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 172448 (flat)  13 (hierarchical)                                
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 1.400s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.010s  Memory: 1132.00M                                               
+--- Running XOR for layer 69/5 ---                                              
+"input" in: xor.drc:109                                                         
+Polygons (raw): 558459 (flat)  14913 (hierarchical)                             
+Elapsed: 0.010s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 558459 (flat)  14913 (hierarchical)                             
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 4.720s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+--- Running XOR for layer 70/16 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 88 (flat)  88 (hierarchical)                                    
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 88 (flat)  88 (hierarchical)                                    
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.080s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1132.00M                                               
+--- Running XOR for layer 70/20 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 339125 (flat)  56499 (hierarchical)                             
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 369088 (flat)  43219 (hierarchical)                             
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 4.090s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.010s  Memory: 1132.00M                                               
+--- Running XOR for layer 70/44 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 159535 (flat)  127978 (hierarchical)                            
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 159535 (flat)  10 (hierarchical)                                
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 1.190s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+--- Running XOR for layer 70/5 ---                                              
+"input" in: xor.drc:109                                                         
+Polygons (raw): 79453 (flat)  6153 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 79453 (flat)  6153 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.870s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+--- Running XOR for layer 71/16 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 375 (flat)  375 (hierarchical)                                  
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 375 (flat)  375 (hierarchical)                                  
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.300s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1132.00M                                               
+--- Running XOR for layer 71/20 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 66789 (flat)  6352 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 87966 (flat)  4835 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 1.290s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+--- Running XOR for layer 71/44 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 3210 (flat)  3210 (hierarchical)                                
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 3210 (flat)  4 (hierarchical)                                   
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.350s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1132.00M                                               
+--- Running XOR for layer 71/5 ---                                              
+"input" in: xor.drc:109                                                         
+Polygons (raw): 385 (flat)  35 (hierarchical)                                   
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 385 (flat)  35 (hierarchical)                                   
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.260s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+--- Running XOR for layer 72/16 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 106 (flat)  106 (hierarchical)                                  
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 106 (flat)  106 (hierarchical)                                  
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.340s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1132.00M                                               
+--- Running XOR for layer 72/20 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 106 (flat)  106 (hierarchical)                                  
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 3422 (flat)  216 (hierarchical)                                 
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.350s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.010s  Memory: 1132.00M                                               
+--- Running XOR for layer 72/5 ---                                              
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1132.00M                                               
+--- Running XOR for layer 78/44 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 309339 (flat)  260 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 309339 (flat)  260 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 3.530s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+Warning: --- Skipping 81/14… ---                                                
+--- Running XOR for layer 81/2 ---                                              
+"input" in: xor.drc:109                                                         
+Polygons (raw): 97240 (flat)  4 (hierarchical)                                  
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 97240 (flat)  4 (hierarchical)                                  
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 1.440s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+--- Running XOR for layer 81/23 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 423 (flat)  1 (hierarchical)                                    
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 423 (flat)  1 (hierarchical)                                    
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.230s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1132.00M                                               
+--- Running XOR for layer 81/4 ---                                              
+"input" in: xor.drc:109                                                         
+Polygons (raw): 554911 (flat)  443 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 554911 (flat)  443 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 8.890s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+--- Running XOR for layer 83/44 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 2.350s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+--- Running XOR for layer 93/44 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 795681 (flat)  357 (hierarchical)                               
+Elapsed: 0.010s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 795681 (flat)  357 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 8.470s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+--- Running XOR for layer 94/20 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 602609 (flat)  346 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 602609 (flat)  346 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 6.810s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+--- Running XOR for layer 95/20 ---                                             
+"input" in: xor.drc:109                                                         
+Polygons (raw): 675478 (flat)  331 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"input" in: xor.drc:109                                                         
+Polygons (raw): 675478 (flat)  331 (hierarchical)                               
+Elapsed: 0.000s  Memory: 1132.00M                                               
+"^" in: xor.drc:109                                                             
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 5.800s  Memory: 1132.00M                                               
+XOR differences: 0                                                              
+"output" in: xor.drc:86                                                         
+Polygons (raw): 0 (flat)  0 (hierarchical)                                      
+Elapsed: 0.020s  Memory: 1132.00M                                               
+---                                                                             
+Total XOR differences: 0                                                        
+Writing report database: /home/ak_4682/scratch/p4_trial_4p2/chain/t_xor/xor.xml 
+..                                                                              
+Total elapsed: 503.950s  Memory: 1132.00M                                       
+/home/ak_4682/scratch/p4_trial_4p2/chain/t_stream/mnist_cnn_top.magic.gds       
+/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p4trial_r2/59-klayout-streamout/m
+nist_cnn_top.klayout.gds                                                        
