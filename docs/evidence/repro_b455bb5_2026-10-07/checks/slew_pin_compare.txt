@@ -1,0 +1,24 @@
+step 56 max_ss_100C_1v60 checks.rpt; first file: p4trial_r2 (evidence copy), second: repro1
+p4trial_r2 address pins 220, above 0.077 219, median 0.1362, worst 0.4297
+  p4trial_r2 violators fanout other 1
+  p4trial_r2 violators slew other 6
+  p4trial_r2 violators slew sram 222
+  p4trial_r2 non-SRAM slew _33755_/Y 0.750000 0.810882 -0.060882 (VIOLATED)
+  p4trial_r2 non-SRAM slew max_cap1144/A 0.750000 0.810882 -0.060882 (VIOLATED)
+  p4trial_r2 non-SRAM slew max_cap265/A 0.750000 0.810882 -0.060882 (VIOLATED)
+  p4trial_r2 non-SRAM slew _28639_/Y 0.750000 0.802505 -0.052505 (VIOLATED)
+  p4trial_r2 non-SRAM slew _28733_/A2 0.750000 0.802505 -0.052505 (VIOLATED)
+  p4trial_r2 non-SRAM slew wire170/A 0.750000 0.802505 -0.052505 (VIOLATED)
+  p4trial_r2 non-SRAM fanout wire1402/X 16 17 (VIOLATED)
+repro1 address pins 220, above 0.077 219, median 0.1362, worst 0.4297
+  repro1 violators fanout other 1
+  repro1 violators slew other 6
+  repro1 violators slew sram 222
+  repro1 non-SRAM slew _33755_/Y 0.750000 0.810882 -0.060882 (VIOLATED)
+  repro1 non-SRAM slew max_cap1144/A 0.750000 0.810882 -0.060882 (VIOLATED)
+  repro1 non-SRAM slew max_cap265/A 0.750000 0.810882 -0.060882 (VIOLATED)
+  repro1 non-SRAM slew _28639_/Y 0.750000 0.802505 -0.052505 (VIOLATED)
+  repro1 non-SRAM slew _28733_/A2 0.750000 0.802505 -0.052505 (VIOLATED)
+  repro1 non-SRAM slew wire170/A 0.750000 0.802505 -0.052505 (VIOLATED)
+  repro1 non-SRAM fanout wire1402/X 16 17 (VIOLATED)
+address pin and slew sets identical: yes

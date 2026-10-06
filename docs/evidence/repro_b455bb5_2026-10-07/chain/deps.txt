@@ -1,0 +1,22 @@
+repo clone /home/ak_4682/scratch/repro_b455bb5/mnist_cnn_asic HEAD b455bb593b825ff1d6cf903eee7cf61e1d9007ad
+magic pin wrapper /home/ak_4682/tools/magic-8.3.489/bin/magic 05f2b95121d42db1 version 8.3.489
+  magic file /home/ak_4682/tools/magic-8.3.489/lib/magic/tcl/magicdnull 01eb47cac3a4f087
+  magic file /home/ak_4682/tools/magic-8.3.489/lib/magic/tcl/magicexec f73f3153063398ef
+  magic file /home/ak_4682/tools/magic-8.3.489/lib/magic/tcl/tclmagic.so 6150dd0779e44744
+openroad /usr/bin/openroad 970e6bd63d4be864
+yosys /usr/local/bin/yosys a4be6f5448183e0b
+klayout /usr/bin/klayout 4d24e22eb3009e97
+netgen /usr/local/bin/netgen a8e3d885bb8e22ed
+python3 /usr/bin/python3 a2f33a6e00698927
+openroad version: ad808fd83c0766ab5e0401381d56d485e92b2845 
+yosys version: Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+klayout version: KLayout 0.29.8
+openlane 2.3.10 /home/ak_4682/.local/lib/python3.10/site-packages/openlane/__init__.py
+pyfix antlr4 4.13.2 /home/ak_4682/scratch/p4_trial_4p2/pyfix/antlr4/__init__.py
+rc_calibration.env clone 6d8eb7abe64c4fff original 6d8eb7abe64c4fff
+PDK_ROOT /home/ak_4682/OpenLane/pdks; PDK /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A
+  PDK tree libs.ref/sky130_fd_sc_hd/lib: 18 files, tree sha256 421098bdddb5e566
+  PDK tree libs.ref/sky130_fd_sc_hd/lef: 2 files, tree sha256 0d321e5b92d74bbc
+  PDK tree libs.ref/sky130_fd_sc_hd/techlef: 6 files, tree sha256 b49f949d5bb17a31
+  PDK tree libs.ref/sky130_sram_macros: 663 files, tree sha256 84a9e40b5b6b37d0
+  PDK tree libs.tech/openlane: 83 files, tree sha256 26df97183514597e
