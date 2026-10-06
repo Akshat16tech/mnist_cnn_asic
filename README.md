@@ -21,7 +21,7 @@ Power grid: worst static IR drop 0.773 mV against a 90 mV budget (5% of 1.8 V); 
 
 - Python INT8 model on 10,000 test images: 9,903 correct, 99.03% (docs/evidence/accuracy_int8_10k_2026-09-24/summary.txt).
 - RTL on the first 500 images at commit d4b43f6: 497/500, all 7 testbench tests passing (docs/evidence/weights_sram_exit_2026-09-26/src/regression_500_d4b43f6.log).
-- Gate-level simulation of the signoff netlist on 500 images: in progress, result pending.
+- Gate-level simulation of the signoff netlist: a 48-image subset (including the golden-model misses 340, 449 and 460) matches the RTL in unit-delay simulation; with SDF delays at max_ss and min_ff, images 0, 340, 449 and 460 match with 0 X reads and 0 timing-check violations (D-056). The full 500-image gate-level run is planned on the final netlist.
 
 ## Block diagram (data path, simplified)
 AXI4-Lite host --> axi_lite_slave --> image_buffer (1 SRAM) --> conv_engine <--> feature_buffer (8 SRAMs)
@@ -43,11 +43,11 @@ Weights (14,344 bytes: 1,224 conv plus 13,120 fc) <!-- derived: 14,344 = 1,224 +
 
 Stated in full in docs/DECISIONS.md:
 
-- LIM-01: the SRAM ships one TT Liberty file, so every corner times the macro with TT data. A sweep bounds the risk: setup fails only if the SRAM clock-to-output delay reaches 16.48x TT at max_ss, and hold into the SRAM only if its hold requirement grows by 0.186 ns. SS and FF models for the macro are not characterized yet. Estimate check (2026-10-06): with SS and FF estimate copies of the TT SRAM Liberty (delays x1.93 and x0.62 from sky130_fd_sc_hd ratios; not characterized) setup from the SRAM is +6.060 ns at max_ss_100C_1v60 (fails only at 16.47 x the TT delay) and the worst hold into the SRAM +0.165 ns at min_ff_n40C_1v95; signoff slacks still use TT (D-059; docs/evidence/sram_corner_est_sta_2026-10-06).
+- LIM-01: the SRAM ships one TT Liberty file, so every corner times the macro with TT data. A sweep bounds the risk: setup fails only if the SRAM clock-to-output delay reaches 16.48x TT at max_ss, and hold into the SRAM only if its hold requirement grows by 0.186 ns. SS and FF models for the macro are not characterized yet. Estimate check (2026-10-06): with SS and FF estimate copies of the TT SRAM Liberty (delays x1.93 and x0.62 from sky130_fd_sc_hd ratios; not characterized) setup from the SRAM is +6.060 ns at max_ss_100C_1v60 (fails only at 16.47 x the TT delay) and the worst hold into the SRAM +0.165 ns at min_ff_n40C_1v95; signoff slacks still use TT (D-059; docs/evidence/sram_corner_est_sta_2026-10-06). Half-cycle read (2026-10-06, D-065): on the adopted floorplan the SRAM read keeps +0.955 ns at a 19 ns period with the SS estimate (floor 17.09 ns) and +1.368 ns with TT data (floor 16.264 ns) at max_ss_100C_1v60; no deliberate SRAM clock skew is needed at 19 ns (docs/evidence/sram_halfcycle_read_2026-10-06).
 - LIM-02: the router does not check some enclosure rules.
 - LIM-03: reset tree skew is bounded by inspection, not by constraint.
 - LIM-04: global routing was configured optimistically until run 9 (GRT_ADJUSTMENT 0.05 to 0.3); resolved.
-- LIM-05: RTL-to-netlist equivalence is partial.
+- LIM-05: RTL-to-netlist equivalence by EQY alone was partial; the signed-off synthesis netlist 027c3a48 is proved equivalent to the RTL by a register cut for every input from every state reachable after reset, under stated assumptions (D-057; docs/evidence/rtl_netlist_equiv_2026-10-05), and the post-route netlist ee64e1bf is equivalent to 027c3a48 (D-054). Yosys memory_map and the arithmetic passes are trusted, not proven.
 - LIM-08: antenna violations are fixed by repair, not by heuristic diodes.
 - LIM-09: equivalence is not checked inside the flow.
 - LIM-10: linter warnings do not stop the flow (all 442 are on OpenLane's SRAM stubs).

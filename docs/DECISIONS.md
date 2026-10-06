@@ -636,6 +636,8 @@ SDC:
 
 Estimate check (2026-10-06): With SS and FF estimate copies of the TT SRAM Liberty (delays x1.93 and x0.62 from sky130_fd_sc_hd ratios; not characterized) setup from the SRAM is +6.060 ns at max_ss_100C_1v60 (fails only at 16.47 x the TT delay) and the worst hold into the SRAM +0.165 ns at min_ff_n40C_1v95; signoff slacks still use TT (D-059; docs/evidence/sram_corner_est_sta_2026-10-06).
 
+Half-cycle read (2026-10-06, D-065): on the adopted floorplan the SRAM read keeps +0.955 ns at a 19 ns period with the SS estimate (floor 17.09 ns) and +1.368 ns with TT data (floor 16.264 ns) at max_ss_100C_1v60; no deliberate SRAM clock skew is needed at 19 ns (docs/evidence/sram_halfcycle_read_2026-10-06).
+
 For scale, the PDK's own standard-cell libraries, interpolated at one common table
 point per arc, give delay ss/tt of 1.32 to 1.93 over 8 arcs, and move the
 `dfxtp_1` hold requirement by +0.023 ns from tt to ff. The setup factor is 8.5x
@@ -830,6 +832,8 @@ checks.rpt of run so_6345dd7 (max_tt_025C_1v80) lists 44 unconstrained endpoints
 How it was found, and the fix that came with it: run so_6345dd7 (run 4) ended with 580/501/408 max-slew violations (max/nom/min corner) against the SDC limit of 0.75 ns, worst 2.027 ns on u_feat_buf.g_sram[0].u_sram/din0[6] (docs/evidence/max_slew_run4_2026-09-27). DESIGN_REPAIR_MAX_WIRE_LENGTH and GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH were 0, which disables wire-length buffering; the worst net has a buf_12 driver and 5 loads, so its slew is set by wire RC across the die, not by drive strength. Both are set to 1000 um from run 6; exit: 0 max-slew violations at all three corners. The limitation: the vendor SRAM Liberty tables are characterized for input slews up to 0.04 ns (index 0.00125, 0.005, 0.04), below what sky130 standard cells can drive onto these pins, so STA extrapolates every SRAM input arc. This stays a stated limitation; its status on so_ef854d9_eco2 (all 220 address pins, input slew up to 0.340 ns at ss, bounded) is in WAIVERS LIM-15 / W-SLEW.
 
 Update 2026-10-06 (D-060): Target 0.077 ns at max_ss (0.04 ns x 1.93) for the SRAM address pins; 216 of 220 above it at max_ss today; 216 of them driven by resizer repair buffers; median wire fraction 0.34 so the fix is driver sizing; STA unaffected (flat tables); behaviour above 0.04 ns unmeasured (docs/evidence/sram_addr_slew_2026-10-06). The final re-signoff exit lists every SRAM addr0/addr1 max_transition row at or below 0.077 ns at max_ss.
+
+Update 2026-10-06 (D-064): on the adopted floorplan a full run with a repair-only SRAM Liberty (address max_transition 0.077 ns) left 220 of 220 address pins above 0.077 ns at max_ss (worst 0.367 ns) against 219 of 220 (worst 0.430 ns) without it. The resizer repairs toward the limit it is given, so the copy was not adopted; the fix moves to the final run on the next RTL revision. Mid-flow figures are nom_tt and the post-route figure is max_ss; at max_ss the corner and wiring shares are not separated (docs/evidence/sram_addr_slew_repair_lib_2026-10-06).
 
 ## DEC-02 closure (2026-09-27): weights moved from ROM logic into two SRAM banks
 
