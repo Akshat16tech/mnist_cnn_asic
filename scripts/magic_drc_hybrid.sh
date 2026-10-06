@@ -1,6 +1,7 @@
 #!/bin/bash
 # Hybrid Magic DRC (LIM-17): standard cells from full .mag views, SRAMs from LEF.
 # usage: scripts/magic_drc_hybrid.sh RUN_DIR OUT_DIR [--env-only]
+. "$(dirname "$0")/magic_pin.sh" || exit 1
 set -eu
 RUN=$(readlink -f "$1"); OUT=$(readlink -f -m "$2"); ROOT=$(cd "$(dirname "$0")/.." && pwd)
 P=$(python3 -c "import openlane,os;print(os.path.dirname(openlane.__file__))")
