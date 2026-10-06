@@ -2160,3 +2160,11 @@ Tried: the whole flow on the adopted floorplan (run p4slew_r1) with an SRAM Libe
 Decision (user): not adopted; the address-slew fix moves to the full flow on the next RTL revision.
 
 Evidence: docs/evidence/sram_addr_slew_repair_lib_2026-10-06.
+
+## D-065: SRAM half-cycle read needs no deliberate clock skew at 19 ns, 2026-10-06
+
+Measured at 9 corners on the adopted floorplan (p4trial_r2): the SRAM-launched half-cycle read has +6.868 ns at max_ss (floor 16.264 ns) against +6.473 ns (floor 17.055 ns) on the signoff database. At 19 ns it keeps +0.955 ns with the SS SRAM estimate (floor 17.090 ns) and +1.368 ns with the TT SRAM Liberty. The clock tree already gives each SRAM its clock 0.026 to 0.555 ns before the capturing flops.
+
+Decision (user): close the item as measured; the exit reads "half-cycle read slack before/after the adopted floorplan, at 9 corners; deliberate SRAM clock skew not needed at 19 ns". Revisit if any period target is 17.1 ns or less. The new-RTL measurement belongs to its first full run, not to this item.
+
+Evidence: docs/evidence/sram_halfcycle_read_2026-10-06.

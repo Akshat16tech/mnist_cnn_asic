@@ -1,0 +1,37 @@
+SRAM half-cycle read (SRAM clk fall launch, flop rise capture), 30 ns clock, vendor TT SRAM Liberty at every corner
+before: signoff database so_ef854d9_eco2 (min_period_table.txt, fr column and H_half); after: adopted floorplan p4trial_r2 step 56 database
+corner              before slack before floor |  after slack after floor after worst setup  after slack at 19
+min_ss_100C_1v60           6.661       16.678 |        7.051      15.898            3.180             +1.551
+nom_ss_100C_1v60           6.567       16.867 |        6.954      16.092            2.756             +1.454
+max_ss_100C_1v60           6.473       17.055 |        6.868      16.264            2.263             +1.368
+min_tt_025C_1v80          10.203        9.593 |       10.477       9.046           10.477             +4.977
+nom_tt_025C_1v80          10.134        9.731 |       10.405       9.190           10.405             +4.905
+max_tt_025C_1v80          10.053        9.893 |       10.324       9.352           10.324             +4.824
+min_ff_n40C_1v95          11.548        6.904 |       11.708       6.584           11.708             +6.208
+nom_ff_n40C_1v95          11.485        7.030 |       11.631       6.738           11.631             +6.131
+max_ff_n40C_1v95          11.409        7.183 |       11.550       6.900           11.550             +6.050
+SS SRAM estimate at max_ss (D-059 signoff: setup from SRAM +6.060 with the SS estimate against +6.473 with TT, delta 0.413, applied to the adopted value): slack 6.455, floor 17.090, slack at 19 ns +0.955
+
+per macro at max_ss (ns): clk1 latency, capture-flop latency, SRAM clock earlier by, read setup, read hold, setup into SRAM, hold into SRAM
+  u_feat_buf.g_sram[0].u_sram      2.750   3.021   0.271    7.162   17.773   21.185    1.667
+  u_feat_buf.g_sram[1].u_sram      2.788   3.021   0.233    8.793   16.884   21.908    1.634
+  u_feat_buf.g_sram[2].u_sram      2.964   3.021   0.057   11.063   15.223   22.067    1.278
+  u_feat_buf.g_sram[3].u_sram      2.809   3.021   0.212    9.710   16.147   21.756    2.118
+  u_feat_buf.g_sram[4].u_sram      2.859   3.021   0.162    6.868   18.489   19.431    1.610
+  u_feat_buf.g_sram[5].u_sram      2.849   3.021   0.172    8.092   17.466   19.665    1.919
+  u_feat_buf.g_sram[6].u_sram      2.995   3.021   0.026   10.373   15.881   19.093    1.603
+  u_feat_buf.g_sram[7].u_sram      2.935   3.021   0.086    9.095   16.860   18.417    2.340
+  u_img_buf.u_sram                 2.742   3.297   0.555   13.394   14.824   25.256    1.110
+  u_weight_buf.g_sram[0].u_sram    2.830   3.096   0.266   13.671   14.671   19.052    0.935
+  u_weight_buf.g_sram[1].u_sram    2.809   3.096   0.287   12.358   15.516   19.076    1.357
+
+room min_ss_100C_1v60   advance SRAM clock up to 14.746 (setup into SRAM, read hold); delay up to 0.917 (read setup, hold into SRAM)
+room nom_ss_100C_1v60   advance SRAM clock up to 14.697 (setup into SRAM, read hold); delay up to 0.927 (read setup, hold into SRAM)
+room max_ss_100C_1v60   advance SRAM clock up to 14.671 (setup into SRAM, read hold); delay up to 0.935 (read setup, hold into SRAM)
+room min_tt_025C_1v80   advance SRAM clock up to 14.905 (setup into SRAM, read hold); delay up to 0.394 (read setup, hold into SRAM)
+room nom_tt_025C_1v80   advance SRAM clock up to 14.884 (setup into SRAM, read hold); delay up to 0.400 (read setup, hold into SRAM)
+room max_tt_025C_1v80   advance SRAM clock up to 14.888 (setup into SRAM, read hold); delay up to 0.405 (read setup, hold into SRAM)
+room min_ff_n40C_1v95   advance SRAM clock up to 15.015 (setup into SRAM, read hold); delay up to 0.192 (read setup, hold into SRAM)
+room nom_ff_n40C_1v95   advance SRAM clock up to 15.014 (setup into SRAM, read hold); delay up to 0.196 (read setup, hold into SRAM)
+room max_ff_n40C_1v95   advance SRAM clock up to 15.022 (setup into SRAM, read hold); delay up to 0.200 (read setup, hold into SRAM)
+ROOM over 9 corners: advance 14.671 (max_ss_100C_1v60), delay 0.192 (min_ff_n40C_1v95)
