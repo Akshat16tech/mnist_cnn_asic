@@ -1,0 +1,15 @@
+pin-net entries 462 (per macro pin); distinct nets 415; nets touching 2+ macros 32 (max 3 macros); nets touching 2+ pin groups 11
+distinct-net routed length 88777 um (HPWL 81330 um); the per-pin sum in Step 1161 was 133926 um
+group din          distinct nets  61, routed   49569 um (55.8 %), mean    813 um, max terms 4
+group clk          distinct nets  13, routed   11997 um (13.5 %), mean    923 um, max terms 14
+group addr         distinct nets 220, routed   11357 um (12.8 %), mean     52 um, max terms 3
+group csb          distinct nets  11, routed    5312 um ( 6.0 %), mean    483 um, max terms 3
+group csb+web      distinct nets  11, routed    5160 um ( 5.8 %), mean    469 um, max terms 4
+group dout         distinct nets  88, routed    5103 um ( 5.7 %), mean     58 um, max terms 4
+group wmask        distinct nets  11, routed     278 um ( 0.3 %), mean     25 um, max terms 2
+longest distinct nets: clknet_5_0__leaf_clk 1823 um, 5 terms, 3 macros, clk; clknet_5_10__leaf_clk 1510 um, 8 terms, 2 macros, clk; clknet_5_21__leaf_clk 1498 um, 10 terms, 2 macros, clk; clknet_5_20__leaf_clk 1372 um, 14 terms, 1 macros, clk; clknet_5_1__leaf_clk 1256 um, 6 terms, 2 macros, clk; clknet_5_2__leaf_clk 1241 um, 7 terms, 1 macros, clk
+worst setup from SRAM (max_ss) 6.472654 ns at u_feat_buf.g_sram[3].u_sram
+worst setup into SRAM (max_ss) 16.302156 ns at u_weight_buf.g_sram[0].u_sram
+worst hold from SRAM (min_ff) 15.013408 ns at u_img_buf.u_sram
+worst hold into SRAM (min_ff) 0.186119 ns at u_feat_buf.g_sram[5].u_sram
+control: whole-design max_ss setup 1.446459 (Pack B 1.4465: same), min_ff hold 0.120390 (Pack B 0.1204: same)
