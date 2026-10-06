@@ -1,0 +1,857 @@
+
+===========================================================================
+report_checks -unconstrained
+===========================================================================
+======================= nom_ss_100C_1v60 Corner ===================================
+
+Startpoint: _41420_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _42816_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock clk (rise edge)
+                                  0.000000    0.000000   clock source latency
+     2    0.235719    0.150000    0.000000    0.000000 ^ clk (in)
+                                                         clk (net)
+                      0.294607    0.075919    0.075919 ^ clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     2    0.091963    0.168613    0.409837    0.485756 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_0_clk (net)
+                      0.176252    0.029198    0.514954 ^ clkbuf_1_0_0_clk/A (sky130_fd_sc_hd__clkbuf_8)
+     2    0.078668    0.225275    0.407985    0.922939 ^ clkbuf_1_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_1_0_0_clk (net)
+                      0.227906    0.020475    0.943414 ^ clkbuf_2_1_0_clk/A (sky130_fd_sc_hd__clkbuf_8)
+     2    0.075546    0.217688    0.429289    1.372703 ^ clkbuf_2_1_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_2_1_0_clk (net)
+                      0.218150    0.008674    1.381378 ^ clkbuf_3_3_0_clk/A (sky130_fd_sc_hd__clkbuf_8)
+     3    0.096640    0.269812    0.465568    1.846946 ^ clkbuf_3_3_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_3_3_0_clk (net)
+                      0.269847    0.002746    1.849692 ^ clkbuf_4_6_0_clk/A (sky130_fd_sc_hd__clkbuf_8)
+     2    0.056831    0.171035    0.417315    2.267007 ^ clkbuf_4_6_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_4_6_0_clk (net)
+                      0.171113    0.003607    2.270614 ^ clkbuf_5_12__f_clk/A (sky130_fd_sc_hd__clkbuf_16)
+    12    0.127685    0.214953    0.410015    2.680629 ^ clkbuf_5_12__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_5_12__leaf_clk (net)
+                      0.215036    0.004161    2.684790 ^ clkbuf_leaf_128_clk/A (sky130_fd_sc_hd__clkbuf_8)
+    14    0.043711    0.138879    0.368729    3.053519 ^ clkbuf_leaf_128_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_leaf_128_clk (net)
+                      0.138884    0.001082    3.054600 ^ _41420_/CLK (sky130_fd_sc_hd__dfxtp_4)
+     2    0.018517    0.083342    0.751166    3.805766 v _41420_/Q (sky130_fd_sc_hd__dfxtp_4)
+                                                         conv_start_gated (net)
+                      0.083342    0.001313    3.807079 v hold2539/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     2    0.018298    0.240940    1.361061    5.168140 v hold2539/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                                                         net6742 (net)
+                      0.240940    0.000889    5.169028 v fanout3722/A (sky130_fd_sc_hd__clkbuf_8)
+    10    0.072106    0.150693    0.433410    5.602438 v fanout3722/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         net3722 (net)
+                      0.151225    0.008135    5.610573 v _20848_/B (sky130_fd_sc_hd__and3_1)
+     2    0.014976    0.166807    0.497162    6.107735 v _20848_/X (sky130_fd_sc_hd__and3_1)
+                                                         _16736_ (net)
+                      0.166807    0.000739    6.108474 v _38389_/B1 (sky130_fd_sc_hd__a31o_4)
+     5    0.047431    0.153366    0.540161    6.648635 v _38389_/X (sky130_fd_sc_hd__a31o_4)
+                                                         _14628_ (net)
+                      0.153388    0.002038    6.650673 v fanout868/A (sky130_fd_sc_hd__buf_6)
+    10    0.084776    0.143692    0.361487    7.012161 v fanout868/X (sky130_fd_sc_hd__buf_6)
+                                                         net868 (net)
+                      0.143712    0.001815    7.013975 v _38390_/B1 (sky130_fd_sc_hd__a21oi_2)
+     2    0.017484    0.374308    0.393672    7.407647 ^ _38390_/Y (sky130_fd_sc_hd__a21oi_2)
+                                                         _14629_ (net)
+                      0.374311    0.000878    7.408525 ^ fanout356/A (sky130_fd_sc_hd__clkbuf_8)
+    10    0.079954    0.229891    0.504433    7.912959 ^ fanout356/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         net356 (net)
+                      0.229896    0.001877    7.914835 ^ fanout355/A (sky130_fd_sc_hd__buf_2)
+     5    0.036890    0.292239    0.452297    8.367132 ^ fanout355/X (sky130_fd_sc_hd__buf_2)
+                                                         net355 (net)
+                      0.292239    0.000669    8.367801 ^ fanout353/A (sky130_fd_sc_hd__buf_4)
+     8    0.052342    0.240574    0.455363    8.823164 ^ fanout353/X (sky130_fd_sc_hd__buf_4)
+                                                         net353 (net)
+                      0.240574    0.000884    8.824047 ^ fanout352/A (sky130_fd_sc_hd__clkbuf_4)
+     7    0.048458    0.241682    0.474913    9.298960 ^ fanout352/X (sky130_fd_sc_hd__clkbuf_4)
+                                                         net352 (net)
+                      0.241682    0.000706    9.299666 ^ fanout351/A (sky130_fd_sc_hd__clkbuf_4)
+    10    0.048249    0.240730    0.474889    9.774555 ^ fanout351/X (sky130_fd_sc_hd__clkbuf_4)
+                                                         net351 (net)
+                      0.240733    0.001300    9.775856 ^ _38410_/A2 (sky130_fd_sc_hd__o2111ai_4)
+     2    0.014226    0.259302    0.346931   10.122787 v _38410_/Y (sky130_fd_sc_hd__o2111ai_4)
+                                                         _14649_ (net)
+                      0.259302    0.000210   10.122997 v _38416_/B1 (sky130_fd_sc_hd__o21ai_2)
+     3    0.011208    0.271005    0.227718   10.350716 ^ _38416_/Y (sky130_fd_sc_hd__o21ai_2)
+                                                         _14655_ (net)
+                      0.271005    0.000321   10.351036 ^ max_cap258/A (sky130_fd_sc_hd__buf_2)
+     5    0.034173    0.271985    0.454886   10.805922 ^ max_cap258/X (sky130_fd_sc_hd__buf_2)
+                                                         net258 (net)
+                      0.271985    0.000990   10.806912 ^ _38421_/B1 (sky130_fd_sc_hd__a22oi_4)
+     3    0.015616    0.146874    0.201438   11.008350 v _38421_/Y (sky130_fd_sc_hd__a22oi_4)
+                                                         _14660_ (net)
+                      0.146875    0.000521   11.008871 v fanout240/A (sky130_fd_sc_hd__clkbuf_8)
+    10    0.069324    0.144968    0.384100   11.392971 v fanout240/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         net240 (net)
+                      0.145044    0.003223   11.396194 v _38446_/A2 (sky130_fd_sc_hd__o21bai_4)
+     2    0.021426    0.290750    0.338228   11.734423 ^ _38446_/Y (sky130_fd_sc_hd__o21bai_4)
+                                                         _14685_ (net)
+                      0.290750    0.000741   11.735164 ^ _38451_/C1 (sky130_fd_sc_hd__o2111ai_4)
+     3    0.023218    0.330512    0.445866   12.181030 v _38451_/Y (sky130_fd_sc_hd__o2111ai_4)
+                                                         _14690_ (net)
+                      0.330512    0.000628   12.181658 v _38457_/A1 (sky130_fd_sc_hd__o21bai_2)
+     2    0.014401    0.325371    0.478178   12.659836 ^ _38457_/Y (sky130_fd_sc_hd__o21bai_2)
+                                                         _14696_ (net)
+                      0.325371    0.000474   12.660311 ^ fanout207/A (sky130_fd_sc_hd__clkbuf_8)
+    10    0.075738    0.217723    0.478441   13.138752 ^ fanout207/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         net207 (net)
+                      0.217847    0.005044   13.143796 ^ _38471_/C1 (sky130_fd_sc_hd__o221ai_4)
+     2    0.013527    0.194409    0.288622   13.432417 v _38471_/Y (sky130_fd_sc_hd__o221ai_4)
+                                                         _14710_ (net)
+                      0.194410    0.000482   13.432899 v max_cap204/A (sky130_fd_sc_hd__clkbuf_2)
+     4    0.018240    0.136183    0.333682   13.766582 v max_cap204/X (sky130_fd_sc_hd__clkbuf_2)
+                                                         net204 (net)
+                      0.136183    0.000608   13.767189 v _38476_/C1 (sky130_fd_sc_hd__o211ai_4)
+     5    0.024219    0.390782    0.216993   13.984181 ^ _38476_/Y (sky130_fd_sc_hd__o211ai_4)
+                                                         _14715_ (net)
+                      0.390807    0.001138   13.985319 ^ _38478_/B1 (sky130_fd_sc_hd__o21ai_4)
+     7    0.032307    0.197494    0.322301   14.307620 v _38478_/Y (sky130_fd_sc_hd__o21ai_4)
+                                                         _14717_ (net)
+                      0.197496    0.001167   14.308787 v _38493_/A1 (sky130_fd_sc_hd__a31oi_1)
+     1    0.007179    0.335204    0.393046   14.701834 ^ _38493_/Y (sky130_fd_sc_hd__a31oi_1)
+                                                         _14732_ (net)
+                      0.335204    0.000299   14.702133 ^ fanout176/A (sky130_fd_sc_hd__clkbuf_8)
+     9    0.083013    0.235634    0.496293   15.198426 ^ fanout176/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         net176 (net)
+                      0.235676    0.003368   15.201794 ^ fanout175/A (sky130_fd_sc_hd__buf_4)
+    10    0.054126    0.247778    0.436144   15.637938 ^ fanout175/X (sky130_fd_sc_hd__buf_4)
+                                                         net175 (net)
+                      0.247813    0.003142   15.641080 ^ _38510_/B1 (sky130_fd_sc_hd__o221a_4)
+     6    0.041063    0.237245    0.622512   16.263592 ^ _38510_/X (sky130_fd_sc_hd__o221a_4)
+                                                         _14749_ (net)
+                      0.237258    0.002151   16.265743 ^ _38528_/B (sky130_fd_sc_hd__nand4_4)
+     4    0.019497    0.250242    0.338810   16.604553 v _38528_/Y (sky130_fd_sc_hd__nand4_4)
+                                                         _14767_ (net)
+                      0.250242    0.000240   16.604794 v max_cap163/A (sky130_fd_sc_hd__buf_4)
+     5    0.029435    0.093998    0.400327   17.005119 v max_cap163/X (sky130_fd_sc_hd__buf_4)
+                                                         net163 (net)
+                      0.094000    0.000647   17.005766 v _38537_/A (sky130_fd_sc_hd__nand3_2)
+     2    0.014188    0.151118    0.166343   17.172110 ^ _38537_/Y (sky130_fd_sc_hd__nand3_2)
+                                                         _14776_ (net)
+                      0.151118    0.000256   17.172365 ^ fanout159/A (sky130_fd_sc_hd__clkbuf_4)
+     6    0.044646    0.224899    0.419059   17.591423 ^ fanout159/X (sky130_fd_sc_hd__clkbuf_4)
+                                                         net159 (net)
+                      0.224906    0.001672   17.593096 ^ _38565_/C1 (sky130_fd_sc_hd__o311a_4)
+     5    0.028464    0.173464    0.544308   18.137403 ^ _38565_/X (sky130_fd_sc_hd__o311a_4)
+                                                         _14804_ (net)
+                      0.173465    0.000957   18.138361 ^ _38572_/B1 (sky130_fd_sc_hd__o22ai_2)
+     3    0.011401    0.160173    0.239716   18.378077 v _38572_/Y (sky130_fd_sc_hd__o22ai_2)
+                                                         _14811_ (net)
+                      0.160173    0.000323   18.378399 v wire143/A (sky130_fd_sc_hd__buf_2)
+     4    0.029917    0.148911    0.392269   18.770670 v wire143/X (sky130_fd_sc_hd__buf_2)
+                                                         net143 (net)
+                      0.148911    0.000629   18.771297 v _38576_/B1 (sky130_fd_sc_hd__a31oi_4)
+     5    0.028387    0.410927    0.451958   19.223257 ^ _38576_/Y (sky130_fd_sc_hd__a31oi_4)
+                                                         _14815_ (net)
+                      0.410927    0.000668   19.223925 ^ max_cap134/A (sky130_fd_sc_hd__clkbuf_2)
+     3    0.022051    0.197685    0.446956   19.670881 ^ max_cap134/X (sky130_fd_sc_hd__clkbuf_2)
+                                                         net134 (net)
+                      0.197685    0.000528   19.671408 ^ _38594_/A2 (sky130_fd_sc_hd__o21bai_2)
+     3    0.009117    0.139264    0.202059   19.873466 v _38594_/Y (sky130_fd_sc_hd__o21bai_2)
+                                                         _14833_ (net)
+                      0.139264    0.000236   19.873703 v _38596_/C (sky130_fd_sc_hd__nand3_1)
+     1    0.005259    0.132306    0.189724   20.063427 ^ _38596_/Y (sky130_fd_sc_hd__nand3_1)
+                                                         _14835_ (net)
+                      0.132306    0.000123   20.063549 ^ wire6/A (sky130_fd_sc_hd__clkbuf_8)
+    10    0.070192    0.203538    0.378948   20.442497 ^ wire6/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         net6172 (net)
+                      0.203561    0.002350   20.444849 ^ _38602_/A (sky130_fd_sc_hd__nand3_4)
+     9    0.055226    0.399597    0.416511   20.861359 v _38602_/Y (sky130_fd_sc_hd__nand3_4)
+                                                         _14841_ (net)
+                      0.399608    0.001888   20.863247 v _38664_/A2_N (sky130_fd_sc_hd__o2bb2ai_4)
+     4    0.022518    0.146327    0.426683   21.289930 v _38664_/Y (sky130_fd_sc_hd__o2bb2ai_4)
+                                                         _14901_ (net)
+                      0.146327    0.000577   21.290508 v max_cap106/A (sky130_fd_sc_hd__clkbuf_2)
+     4    0.025939    0.186640    0.348498   21.639006 v max_cap106/X (sky130_fd_sc_hd__clkbuf_2)
+                                                         net106 (net)
+                      0.186650    0.001581   21.640587 v _38805_/B2 (sky130_fd_sc_hd__a221o_2)
+     2    0.019434    0.171281    0.869783   22.510370 v _38805_/X (sky130_fd_sc_hd__a221o_2)
+                                                         _15040_ (net)
+                      0.171281    0.000597   22.510965 v _38810_/A1 (sky130_fd_sc_hd__a21oi_4)
+     5    0.025141    0.336434    0.408352   22.919319 ^ _38810_/Y (sky130_fd_sc_hd__a21oi_4)
+                                                         _15045_ (net)
+                      0.336434    0.000794   22.920113 ^ _38873_/B2 (sky130_fd_sc_hd__o22a_1)
+     2    0.013670    0.225863    0.465427   23.385540 ^ _38873_/X (sky130_fd_sc_hd__o22a_1)
+                                                         _15107_ (net)
+                      0.225863    0.000368   23.385908 ^ _38875_/B1 (sky130_fd_sc_hd__o21ai_1)
+     1    0.002337    0.092873    0.186567   23.572474 v _38875_/Y (sky130_fd_sc_hd__o21ai_1)
+                                                         _15109_ (net)
+                      0.092873    0.000048   23.572523 v _38876_/B1 (sky130_fd_sc_hd__o41ai_1)
+     2    0.005713    0.646592    0.137424   23.709948 ^ _38876_/Y (sky130_fd_sc_hd__o41ai_1)
+                                                         _15110_ (net)
+                      0.646592    0.000158   23.710104 ^ max_cap3/A (sky130_fd_sc_hd__buf_1)
+     1    0.009952    0.203156    0.445388   24.155493 ^ max_cap3/X (sky130_fd_sc_hd__buf_1)
+                                                         net6169 (net)
+                      0.203156    0.000346   24.155838 ^ _38917_/B1 (sky130_fd_sc_hd__o32ai_4)
+     2    0.013195    0.154143    0.238826   24.394665 v _38917_/Y (sky130_fd_sc_hd__o32ai_4)
+                                                         _15150_ (net)
+                      0.154144    0.000378   24.395042 v max_cap95/A (sky130_fd_sc_hd__clkbuf_2)
+     2    0.014669    0.115328    0.294156   24.689199 v max_cap95/X (sky130_fd_sc_hd__clkbuf_2)
+                                                         net95 (net)
+                      0.115328    0.000423   24.689621 v _38996_/A1 (sky130_fd_sc_hd__a21oi_2)
+     3    0.019628    0.412899    0.451147   25.140768 ^ _38996_/Y (sky130_fd_sc_hd__a21oi_2)
+                                                         _15228_ (net)
+                      0.412900    0.000496   25.141264 ^ _39051_/A2 (sky130_fd_sc_hd__o21bai_2)
+     2    0.015378    0.186247    0.312070   25.453335 v _39051_/Y (sky130_fd_sc_hd__o21bai_2)
+                                                         _15282_ (net)
+                      0.186247    0.000393   25.453728 v _39056_/A (sky130_fd_sc_hd__nand2_4)
+     5    0.032750    0.175124    0.235925   25.689651 ^ _39056_/Y (sky130_fd_sc_hd__nand2_4)
+                                                         _15287_ (net)
+                      0.175203    0.001375   25.691027 ^ _39057_/A (sky130_fd_sc_hd__nand3_4)
+     6    0.039424    0.304087    0.325537   26.016563 v _39057_/Y (sky130_fd_sc_hd__nand3_4)
+                                                         _15288_ (net)
+                      0.304087    0.001382   26.017946 v _39070_/C1 (sky130_fd_sc_hd__o211ai_4)
+     3    0.023066    0.380010    0.293438   26.311384 ^ _39070_/Y (sky130_fd_sc_hd__o211ai_4)
+                                                         _15301_ (net)
+                      0.380010    0.000350   26.311733 ^ _39075_/C1 (sky130_fd_sc_hd__o2111ai_4)
+     3    0.008847    0.221924    0.374440   26.686174 v _39075_/Y (sky130_fd_sc_hd__o2111ai_4)
+                                                         _15306_ (net)
+                      0.221924    0.000163   26.686337 v _39080_/B (sky130_fd_sc_hd__and3_2)
+     4    0.017347    0.137467    0.590180   27.276518 v _39080_/X (sky130_fd_sc_hd__and3_2)
+                                                         _15311_ (net)
+                      0.137467    0.000446   27.276964 v _39082_/A2 (sky130_fd_sc_hd__o21ai_2)
+     3    0.017412    0.374158    0.402430   27.679394 ^ _39082_/Y (sky130_fd_sc_hd__o21ai_2)
+                                                         _15313_ (net)
+                      0.374158    0.000307   27.679701 ^ _39087_/B1 (sky130_fd_sc_hd__o2111a_1)
+     1    0.004548    0.117660    0.538808   28.218510 ^ _39087_/X (sky130_fd_sc_hd__o2111a_1)
+                                                         _15318_ (net)
+                      0.117660    0.000167   28.218676 ^ _39129_/A (sky130_fd_sc_hd__nand2_1)
+     2    0.006077    0.137227    0.162192   28.380869 v _39129_/Y (sky130_fd_sc_hd__nand2_1)
+                                                         _15359_ (net)
+                      0.137227    0.000103   28.380972 v _39154_/A1 (sky130_fd_sc_hd__a21oi_1)
+     1    0.007441    0.306100    0.356108   28.737080 ^ _39154_/Y (sky130_fd_sc_hd__a21oi_1)
+                                                         _15383_ (net)
+                      0.306100    0.000323   28.737402 ^ _39166_/A1 (sky130_fd_sc_hd__o21ai_1)
+     1    0.003318    0.108063    0.239275   28.976677 v _39166_/Y (sky130_fd_sc_hd__o21ai_1)
+                                                         _15395_ (net)
+                      0.108063    0.000105   28.976782 v _39168_/B1 (sky130_fd_sc_hd__a22oi_1)
+     1    0.004196    0.273514    0.279112   29.255894 ^ _39168_/Y (sky130_fd_sc_hd__a22oi_1)
+                                                         _15397_ (net)
+                      0.273514    0.000151   29.256046 ^ _39169_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.002420    0.072706    0.142890   29.398935 v _39169_/Y (sky130_fd_sc_hd__nor2_1)
+                                                         _02279_ (net)
+                      0.072706    0.000052   29.398987 v _42816_/D (sky130_fd_sc_hd__dfxtp_1)
+                                             29.398987   data arrival time
+
+                                 30.000000   30.000000   clock clk (rise edge)
+                                  0.000000   30.000000   clock source latency
+     2    0.235719    0.150000    0.000000   30.000000 ^ clk (in)
+                                                         clk (net)
+                      0.294607    0.068688   30.068687 ^ clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     2    0.091963    0.168613    0.370804   30.439491 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_0_clk (net)
+                      0.176120    0.026187   30.465679 ^ clkbuf_1_1_0_clk/A (sky130_fd_sc_hd__clkbuf_8)
+     3    0.149926    0.404682    0.472031   30.937710 ^ clkbuf_1_1_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_1_1_0_clk (net)
+                      0.410245    0.036497   30.974207 ^ clkbuf_2_2_0_clk/A (sky130_fd_sc_hd__clkbuf_8)
+     2    0.072595    0.212285    0.457344   31.431551 ^ clkbuf_2_2_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_2_2_0_clk (net)
+                      0.212693    0.007258   31.438810 ^ clkbuf_3_5_0_clk/A (sky130_fd_sc_hd__clkbuf_8)
+     2    0.063558    0.186840    0.365695   31.804504 ^ clkbuf_3_5_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_3_5_0_clk (net)
+                      0.186872    0.002498   31.807003 ^ clkbuf_4_11_0_clk/A (sky130_fd_sc_hd__clkbuf_8)
+     2    0.060789    0.180053    0.350461   32.157463 ^ clkbuf_4_11_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_4_11_0_clk (net)
+                      0.180079    0.002139   32.159603 ^ clkbuf_5_23__f_clk/A (sky130_fd_sc_hd__clkbuf_16)
+    12    0.117225    0.200172    0.364423   32.524025 ^ clkbuf_5_23__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_5_23__leaf_clk (net)
+                      0.200214    0.002743   32.526768 ^ clkbuf_leaf_116_clk/A (sky130_fd_sc_hd__clkbuf_8)
+    14    0.045973    0.144105    0.330893   32.857662 ^ clkbuf_leaf_116_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_leaf_116_clk (net)
+                      0.144111    0.001062   32.858723 ^ _42816_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                 -0.500000   32.358727   clock uncertainty
+                                  0.046262   32.404987   clock reconvergence pessimism
+                                 -0.250140   32.154850   library setup time
+                                             32.154850   data required time
+---------------------------------------------------------------------------------------------
+                                             32.154850   data required time
+                                            -29.398987   data arrival time
+---------------------------------------------------------------------------------------------
+                                              2.755861   slack (MET)
+
+
+
+
+===========================================================================
+report_checks --slack_max -0.01
+============================================================================
+======================= nom_ss_100C_1v60 Corner ===================================
+
+No paths found.
+
+
+===========================================================================
+ report_check_types -max_slew -max_cap -max_fanout -violators
+============================================================================
+======================= nom_ss_100C_1v60 Corner ===================================
+
+max slew
+
+Pin                                        Limit        Slew       Slack
+------------------------------------------------------------------------
+u_weight_buf.g_sram[0].u_sram/addr0[2]    0.040000    0.414266   -0.374266 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[1]    0.040000    0.397884   -0.357884 (VIOLATED)
+u_img_buf.u_sram/addr0[5]               0.040000    0.339052   -0.299052 (VIOLATED)
+u_img_buf.u_sram/addr0[0]               0.040000    0.335954   -0.295954 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[6]    0.040000    0.295135   -0.255135 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[6]    0.040000    0.293859   -0.253859 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[3]    0.040000    0.292598   -0.252598 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[5]    0.040000    0.286743   -0.246743 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[8]    0.040000    0.283244   -0.243244 (VIOLATED)
+u_img_buf.u_sram/addr0[6]               0.040000    0.271141   -0.231141 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[0]    0.040000    0.269723   -0.229723 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[1]    0.040000    0.268711   -0.228711 (VIOLATED)
+u_img_buf.u_sram/addr0[2]               0.040000    0.268163   -0.228163 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[9]    0.040000    0.265235   -0.225235 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[7]    0.040000    0.263152   -0.223152 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[4]    0.040000    0.258930   -0.218930 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[1]    0.040000    0.258843   -0.218843 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[3]    0.040000    0.258574   -0.218574 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[3]    0.040000    0.258370   -0.218370 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[0]    0.040000    0.258248   -0.218248 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[8]    0.040000    0.257664   -0.217664 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[1]    0.040000    0.257092   -0.217092 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[2]    0.040000    0.254783   -0.214783 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[0]    0.040000    0.253561   -0.213561 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[1]    0.040000    0.253424   -0.213424 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[2]    0.040000    0.252734   -0.212734 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[2]    0.040000    0.249794   -0.209794 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[0]    0.040000    0.249616   -0.209616 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[2]    0.040000    0.249009   -0.209009 (VIOLATED)
+u_img_buf.u_sram/addr0[7]               0.040000    0.248942   -0.208942 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[0]    0.040000    0.248871   -0.208871 (VIOLATED)
+u_img_buf.u_sram/addr0[9]               0.040000    0.233628   -0.193628 (VIOLATED)
+u_img_buf.u_sram/addr0[8]               0.040000    0.224405   -0.184405 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[4]    0.040000    0.215178   -0.175178 (VIOLATED)
+u_img_buf.u_sram/addr0[4]               0.040000    0.210507   -0.170507 (VIOLATED)
+u_img_buf.u_sram/addr1[8]               0.040000    0.189899   -0.149899 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[8]    0.040000    0.183405   -0.143405 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[8]    0.040000    0.174673   -0.134673 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[4]    0.040000    0.174587   -0.134587 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[1]    0.040000    0.174072   -0.134072 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[9]    0.040000    0.172642   -0.132642 (VIOLATED)
+u_img_buf.u_sram/addr1[6]               0.040000    0.171290   -0.131290 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[3]    0.040000    0.170785   -0.130785 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[7]    0.040000    0.170625   -0.130625 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[7]    0.040000    0.170002   -0.130002 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[8]    0.040000    0.169970   -0.129970 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[5]    0.040000    0.169889   -0.129889 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[9]    0.040000    0.169841   -0.129841 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[0]    0.040000    0.169568   -0.129568 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[5]    0.040000    0.169459   -0.129459 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[3]    0.040000    0.169250   -0.129250 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[4]    0.040000    0.168992   -0.128992 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[8]    0.040000    0.168399   -0.128399 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[4]    0.040000    0.166934   -0.126934 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[1]    0.040000    0.166745   -0.126745 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[5]    0.040000    0.166428   -0.126428 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[6]    0.040000    0.166254   -0.126254 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[6]    0.040000    0.166198   -0.126198 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[2]    0.040000    0.166173   -0.126173 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[7]    0.040000    0.165805   -0.125805 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[9]    0.040000    0.165394   -0.125394 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[3]    0.040000    0.165229   -0.125229 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[1]    0.040000    0.164496   -0.124496 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[6]    0.040000    0.164440   -0.124440 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[2]    0.040000    0.163745   -0.123745 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[2]    0.040000    0.162795   -0.122795 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[8]    0.040000    0.162216   -0.122216 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[0]    0.040000    0.161544   -0.121544 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[9]    0.040000    0.159734   -0.119734 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[7]    0.040000    0.158960   -0.118960 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[4]    0.040000    0.158790   -0.118790 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[5]    0.040000    0.158356   -0.118356 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[0]    0.040000    0.158130   -0.118130 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[2]    0.040000    0.156064   -0.116064 (VIOLATED)
+u_img_buf.u_sram/addr0[3]               0.040000    0.152379   -0.112379 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[6]    0.040000    0.151524   -0.111524 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[5]    0.040000    0.151034   -0.111034 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[7]    0.040000    0.150402   -0.110402 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[4]    0.040000    0.150064   -0.110064 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[6]    0.040000    0.149979   -0.109979 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[7]    0.040000    0.149338   -0.109338 (VIOLATED)
+u_img_buf.u_sram/addr1[9]               0.040000    0.148684   -0.108684 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[5]    0.040000    0.147868   -0.107868 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[5]    0.040000    0.143431   -0.103431 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[7]    0.040000    0.142009   -0.102009 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[1]    0.040000    0.137912   -0.097912 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[5]    0.040000    0.137869   -0.097869 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[6]    0.040000    0.137653   -0.097653 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[0]    0.040000    0.137028   -0.097028 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[2]    0.040000    0.136801   -0.096801 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[6]    0.040000    0.136562   -0.096562 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[8]    0.040000    0.135565   -0.095565 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[7]    0.040000    0.135400   -0.095400 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[9]    0.040000    0.135295   -0.095295 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[4]    0.040000    0.135134   -0.095134 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[6]    0.040000    0.134963   -0.094963 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[3]    0.040000    0.134833   -0.094833 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[3]    0.040000    0.134355   -0.094355 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[8]    0.040000    0.134331   -0.094331 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[4]    0.040000    0.134315   -0.094315 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[9]    0.040000    0.134253   -0.094253 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[9]    0.040000    0.133788   -0.093788 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[4]    0.040000    0.133697   -0.093697 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[5]    0.040000    0.133648   -0.093648 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[5]    0.040000    0.133622   -0.093622 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[5]    0.040000    0.133549   -0.093549 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[6]    0.040000    0.133360   -0.093360 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[3]    0.040000    0.133295   -0.093295 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[7]    0.040000    0.133276   -0.093276 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[0]    0.040000    0.133161   -0.093161 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[3]    0.040000    0.132594   -0.092594 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[9]    0.040000    0.132470   -0.092470 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[8]    0.040000    0.132458   -0.092458 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[7]    0.040000    0.132160   -0.092160 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[9]    0.040000    0.132092   -0.092092 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[6]    0.040000    0.132011   -0.092011 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[0]    0.040000    0.131772   -0.091772 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[1]    0.040000    0.131576   -0.091576 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[0]    0.040000    0.131478   -0.091478 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[2]    0.040000    0.131441   -0.091441 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[5]    0.040000    0.131325   -0.091325 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[8]    0.040000    0.131124   -0.091124 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[3]    0.040000    0.130918   -0.090918 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[7]    0.040000    0.130564   -0.090564 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[1]    0.040000    0.130489   -0.090489 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[5]    0.040000    0.130383   -0.090383 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[7]    0.040000    0.129941   -0.089941 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[9]    0.040000    0.129940   -0.089940 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[6]    0.040000    0.129902   -0.089902 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[4]    0.040000    0.129812   -0.089812 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[8]    0.040000    0.129740   -0.089740 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[4]    0.040000    0.129736   -0.089736 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[1]    0.040000    0.129082   -0.089082 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[0]    0.040000    0.128829   -0.088829 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[3]    0.040000    0.128546   -0.088546 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[0]    0.040000    0.128501   -0.088501 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[4]    0.040000    0.128412   -0.088412 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[2]    0.040000    0.128053   -0.088053 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[1]    0.040000    0.127919   -0.087919 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[2]    0.040000    0.127453   -0.087453 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[9]    0.040000    0.123915   -0.083915 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[9]    0.040000    0.120901   -0.080901 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[8]    0.040000    0.118952   -0.078952 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[4]    0.040000    0.118210   -0.078210 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[6]    0.040000    0.117342   -0.077342 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[5]    0.040000    0.115113   -0.075113 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[3]    0.040000    0.113488   -0.073488 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[7]    0.040000    0.113166   -0.073166 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[7]    0.040000    0.113063   -0.073063 (VIOLATED)
+u_img_buf.u_sram/addr1[5]               0.040000    0.111628   -0.071628 (VIOLATED)
+u_img_buf.u_sram/addr1[7]               0.040000    0.109751   -0.069751 (VIOLATED)
+u_img_buf.u_sram/addr1[4]               0.040000    0.109136   -0.069136 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[6]    0.040000    0.108352   -0.068352 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[8]    0.040000    0.107568   -0.067568 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[1]    0.040000    0.107395   -0.067395 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[6]    0.040000    0.106973   -0.066973 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[5]    0.040000    0.104778   -0.064778 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[5]    0.040000    0.104580   -0.064580 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[4]    0.040000    0.104534   -0.064534 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[3]    0.040000    0.104509   -0.064509 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[9]    0.040000    0.103692   -0.063692 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[3]    0.040000    0.103170   -0.063170 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[4]    0.040000    0.103168   -0.063168 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[4]    0.040000    0.102726   -0.062726 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[8]    0.040000    0.102632   -0.062632 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[7]    0.040000    0.102614   -0.062614 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[6]    0.040000    0.102374   -0.062374 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[9]    0.040000    0.102303   -0.062303 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[4]    0.040000    0.102286   -0.062286 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[7]    0.040000    0.102087   -0.062087 (VIOLATED)
+u_img_buf.u_sram/addr1[0]               0.040000    0.102082   -0.062082 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[5]    0.040000    0.101849   -0.061849 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[1]    0.040000    0.101826   -0.061826 (VIOLATED)
+u_img_buf.u_sram/addr1[2]               0.040000    0.101401   -0.061401 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[9]    0.040000    0.101044   -0.061044 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[3]    0.040000    0.100434   -0.060434 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[3]    0.040000    0.100322   -0.060322 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[7]    0.040000    0.099239   -0.059239 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[6]    0.040000    0.098432   -0.058432 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[5]    0.040000    0.098360   -0.058360 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[8]    0.040000    0.098227   -0.058227 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[7]    0.040000    0.098224   -0.058224 (VIOLATED)
+u_img_buf.u_sram/addr1[1]               0.040000    0.098163   -0.058163 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[8]    0.040000    0.097979   -0.057979 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[5]    0.040000    0.097831   -0.057831 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[8]    0.040000    0.097605   -0.057605 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[6]    0.040000    0.097565   -0.057565 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[3]    0.040000    0.097020   -0.057020 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[3]    0.040000    0.096777   -0.056777 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[6]    0.040000    0.096755   -0.056755 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[8]    0.040000    0.096251   -0.056251 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[9]    0.040000    0.096221   -0.056221 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[3]    0.040000    0.096057   -0.056057 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[4]    0.040000    0.094553   -0.054553 (VIOLATED)
+_33755_/Y                               0.750000    0.804541   -0.054541 (VIOLATED)
+max_cap1144/A                           0.750000    0.804541   -0.054541 (VIOLATED)
+max_cap265/A                            0.750000    0.804541   -0.054541 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[2]    0.040000    0.094222   -0.054222 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[7]    0.040000    0.091912   -0.051912 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[2]    0.040000    0.091369   -0.051369 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[9]    0.040000    0.091360   -0.051360 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[0]    0.040000    0.090155   -0.050155 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[9]    0.040000    0.089671   -0.049671 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[4]    0.040000    0.089438   -0.049438 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[0]    0.040000    0.089192   -0.049192 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[1]    0.040000    0.088961   -0.048961 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[2]    0.040000    0.088019   -0.048019 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[9]    0.040000    0.086865   -0.046865 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[1]    0.040000    0.085543   -0.045543 (VIOLATED)
+u_img_buf.u_sram/addr1[3]               0.040000    0.083510   -0.043510 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[2]    0.040000    0.083160   -0.043160 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[0]    0.040000    0.083158   -0.043158 (VIOLATED)
+u_img_buf.u_sram/addr0[1]               0.040000    0.081162   -0.041162 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[0]    0.040000    0.081075   -0.041075 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[0]    0.040000    0.080169   -0.040169 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[8]    0.040000    0.079764   -0.039764 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[1]    0.040000    0.078798   -0.038798 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[0]    0.040000    0.078001   -0.038001 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[1]    0.040000    0.077713   -0.037713 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[2]    0.040000    0.077594   -0.037594 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[2]    0.040000    0.076680   -0.036680 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[1]    0.040000    0.076623   -0.036623 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[2]    0.040000    0.072790   -0.032790 (VIOLATED)
+_28639_/Y                               0.750000    0.771399   -0.021399 (VIOLATED)
+_28733_/A2                              0.750000    0.771399   -0.021399 (VIOLATED)
+wire170/A                               0.750000    0.771399   -0.021399 (VIOLATED)
+_28570_/Y                               0.750000    0.752637   -0.002637 (VIOLATED)
+_28638_/A1                              0.750000    0.752637   -0.002637 (VIOLATED)
+max_cap173/A                            0.750000    0.752637   -0.002637 (VIOLATED)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+wire1402/X                               16     17        (VIOLATED)
+
+
+
+===========================================================================
+report_parasitic_annotation -report_unannotated
+============================================================================
+Found 264 unannotated drivers.
+ _40826__3970/HI
+ clkload0/X
+ clkload1/Y
+ clkload10/Y
+ clkload100/X
+ clkload101/Y
+ clkload102/Y
+ clkload103/X
+ clkload104/X
+ clkload105/X
+ clkload106/X
+ clkload107/X
+ clkload108/Y
+ clkload109/Y
+ clkload11/Y
+ clkload110/Y
+ clkload111/Y
+ clkload112/X
+ clkload113/X
+ clkload114/X
+ clkload115/X
+ clkload116/X
+ clkload117/X
+ clkload118/X
+ clkload119/X
+ clkload12/Y
+ clkload120/Y
+ clkload121/X
+ clkload122/X
+ clkload123/Y
+ clkload124/X
+ clkload125/X
+ clkload126/Y
+ clkload127/Y
+ clkload128/Y
+ clkload129/Y
+ clkload13/Y
+ clkload130/Y
+ clkload131/Y
+ clkload14/X
+ clkload15/Y
+ clkload16/X
+ clkload17/Y
+ clkload18/Y
+ clkload19/Y
+ clkload2/Y
+ clkload20/Y
+ clkload21/Y
+ clkload22/Y
+ clkload23/X
+ clkload24/X
+ clkload25/X
+ clkload26/Y
+ clkload27/X
+ clkload28/X
+ clkload29/Y
+ clkload3/Y
+ clkload30/X
+ clkload31/Y
+ clkload32/Y
+ clkload33/X
+ clkload34/X
+ clkload35/X
+ clkload36/Y
+ clkload37/Y
+ clkload38/X
+ clkload39/X
+ clkload4/Y
+ clkload40/X
+ clkload41/X
+ clkload42/Y
+ clkload43/Y
+ clkload44/X
+ clkload45/X
+ clkload46/Y
+ clkload47/Y
+ clkload48/Y
+ clkload49/X
+ clkload5/Y
+ clkload50/X
+ clkload51/X
+ clkload52/X
+ clkload53/X
+ clkload54/X
+ clkload55/X
+ clkload56/Y
+ clkload57/X
+ clkload58/X
+ clkload59/X
+ clkload6/Y
+ clkload60/Y
+ clkload61/X
+ clkload62/Y
+ clkload63/X
+ clkload64/Y
+ clkload65/Y
+ clkload66/X
+ clkload67/X
+ clkload68/X
+ clkload69/X
+ clkload7/Y
+ clkload70/X
+ clkload71/X
+ clkload72/Y
+ clkload73/X
+ clkload74/X
+ clkload75/X
+ clkload76/X
+ clkload77/X
+ clkload78/X
+ clkload79/X
+ clkload8/X
+ clkload80/X
+ clkload81/X
+ clkload82/X
+ clkload83/X
+ clkload84/Y
+ clkload85/Y
+ clkload86/X
+ clkload87/Y
+ clkload88/X
+ clkload89/X
+ clkload9/Y
+ clkload90/Y
+ clkload91/X
+ clkload92/X
+ clkload93/X
+ clkload94/X
+ clkload95/X
+ clkload96/X
+ clkload97/X
+ clkload98/Y
+ clkload99/X
+ mnist_cnn_top_3971/HI
+ mnist_cnn_top_3972/HI
+ mnist_cnn_top_3973/HI
+ mnist_cnn_top_3974/HI
+ mnist_cnn_top_3975/HI
+ mnist_cnn_top_3976/HI
+ mnist_cnn_top_3977/HI
+ mnist_cnn_top_3978/HI
+ mnist_cnn_top_3979/HI
+ mnist_cnn_top_3980/HI
+ mnist_cnn_top_3981/HI
+ mnist_cnn_top_3982/HI
+ mnist_cnn_top_3983/HI
+ mnist_cnn_top_3984/HI
+ mnist_cnn_top_3985/HI
+ mnist_cnn_top_3986/HI
+ mnist_cnn_top_3987/HI
+ mnist_cnn_top_3988/HI
+ mnist_cnn_top_3989/HI
+ mnist_cnn_top_3990/HI
+ mnist_cnn_top_3991/HI
+ mnist_cnn_top_3992/HI
+ mnist_cnn_top_3993/HI
+ mnist_cnn_top_3994/HI
+ mnist_cnn_top_3995/HI
+ mnist_cnn_top_3996/HI
+ mnist_cnn_top_3997/HI
+ mnist_cnn_top_3998/HI
+ mnist_cnn_top_3999/HI
+ mnist_cnn_top_4000/HI
+ mnist_cnn_top_4001/HI
+ mnist_cnn_top_4002/HI
+ u_feat_buf.g_sram\[0\].u_sram/dout0[0]
+ u_feat_buf.g_sram\[0\].u_sram/dout0[1]
+ u_feat_buf.g_sram\[0\].u_sram/dout0[2]
+ u_feat_buf.g_sram\[0\].u_sram/dout0[3]
+ u_feat_buf.g_sram\[0\].u_sram/dout0[4]
+ u_feat_buf.g_sram\[0\].u_sram/dout0[5]
+ u_feat_buf.g_sram\[0\].u_sram/dout0[6]
+ u_feat_buf.g_sram\[0\].u_sram/dout0[7]
+ u_feat_buf.g_sram\[0\].u_sram_4003/LO
+ u_feat_buf.g_sram\[1\].u_sram/dout0[0]
+ u_feat_buf.g_sram\[1\].u_sram/dout0[1]
+ u_feat_buf.g_sram\[1\].u_sram/dout0[2]
+ u_feat_buf.g_sram\[1\].u_sram/dout0[3]
+ u_feat_buf.g_sram\[1\].u_sram/dout0[4]
+ u_feat_buf.g_sram\[1\].u_sram/dout0[5]
+ u_feat_buf.g_sram\[1\].u_sram/dout0[6]
+ u_feat_buf.g_sram\[1\].u_sram/dout0[7]
+ u_feat_buf.g_sram\[1\].u_sram_4004/LO
+ u_feat_buf.g_sram\[2\].u_sram/dout0[0]
+ u_feat_buf.g_sram\[2\].u_sram/dout0[1]
+ u_feat_buf.g_sram\[2\].u_sram/dout0[2]
+ u_feat_buf.g_sram\[2\].u_sram/dout0[3]
+ u_feat_buf.g_sram\[2\].u_sram/dout0[4]
+ u_feat_buf.g_sram\[2\].u_sram/dout0[5]
+ u_feat_buf.g_sram\[2\].u_sram/dout0[6]
+ u_feat_buf.g_sram\[2\].u_sram/dout0[7]
+ u_feat_buf.g_sram\[2\].u_sram_4005/LO
+ u_feat_buf.g_sram\[3\].u_sram/dout0[0]
+ u_feat_buf.g_sram\[3\].u_sram/dout0[1]
+ u_feat_buf.g_sram\[3\].u_sram/dout0[2]
+ u_feat_buf.g_sram\[3\].u_sram/dout0[3]
+ u_feat_buf.g_sram\[3\].u_sram/dout0[4]
+ u_feat_buf.g_sram\[3\].u_sram/dout0[5]
+ u_feat_buf.g_sram\[3\].u_sram/dout0[6]
+ u_feat_buf.g_sram\[3\].u_sram/dout0[7]
+ u_feat_buf.g_sram\[3\].u_sram_4006/LO
+ u_feat_buf.g_sram\[4\].u_sram/dout0[0]
+ u_feat_buf.g_sram\[4\].u_sram/dout0[1]
+ u_feat_buf.g_sram\[4\].u_sram/dout0[2]
+ u_feat_buf.g_sram\[4\].u_sram/dout0[3]
+ u_feat_buf.g_sram\[4\].u_sram/dout0[4]
+ u_feat_buf.g_sram\[4\].u_sram/dout0[5]
+ u_feat_buf.g_sram\[4\].u_sram/dout0[6]
+ u_feat_buf.g_sram\[4\].u_sram/dout0[7]
+ u_feat_buf.g_sram\[4\].u_sram_4007/LO
+ u_feat_buf.g_sram\[5\].u_sram/dout0[0]
+ u_feat_buf.g_sram\[5\].u_sram/dout0[1]
+ u_feat_buf.g_sram\[5\].u_sram/dout0[2]
+ u_feat_buf.g_sram\[5\].u_sram/dout0[3]
+ u_feat_buf.g_sram\[5\].u_sram/dout0[4]
+ u_feat_buf.g_sram\[5\].u_sram/dout0[5]
+ u_feat_buf.g_sram\[5\].u_sram/dout0[6]
+ u_feat_buf.g_sram\[5\].u_sram/dout0[7]
+ u_feat_buf.g_sram\[5\].u_sram_4008/LO
+ u_feat_buf.g_sram\[6\].u_sram/dout0[0]
+ u_feat_buf.g_sram\[6\].u_sram/dout0[1]
+ u_feat_buf.g_sram\[6\].u_sram/dout0[2]
+ u_feat_buf.g_sram\[6\].u_sram/dout0[3]
+ u_feat_buf.g_sram\[6\].u_sram/dout0[4]
+ u_feat_buf.g_sram\[6\].u_sram/dout0[5]
+ u_feat_buf.g_sram\[6\].u_sram/dout0[6]
+ u_feat_buf.g_sram\[6\].u_sram/dout0[7]
+ u_feat_buf.g_sram\[6\].u_sram_4009/LO
+ u_feat_buf.g_sram\[7\].u_sram/dout0[0]
+ u_feat_buf.g_sram\[7\].u_sram/dout0[1]
+ u_feat_buf.g_sram\[7\].u_sram/dout0[2]
+ u_feat_buf.g_sram\[7\].u_sram/dout0[3]
+ u_feat_buf.g_sram\[7\].u_sram/dout0[4]
+ u_feat_buf.g_sram\[7\].u_sram/dout0[5]
+ u_feat_buf.g_sram\[7\].u_sram/dout0[6]
+ u_feat_buf.g_sram\[7\].u_sram/dout0[7]
+ u_feat_buf.g_sram\[7\].u_sram_4010/LO
+ u_img_buf.u_sram/dout0[0]
+ u_img_buf.u_sram/dout0[1]
+ u_img_buf.u_sram/dout0[2]
+ u_img_buf.u_sram/dout0[3]
+ u_img_buf.u_sram/dout0[4]
+ u_img_buf.u_sram/dout0[5]
+ u_img_buf.u_sram/dout0[6]
+ u_img_buf.u_sram/dout0[7]
+ u_img_buf.u_sram_4011/LO
+ u_weight_buf.g_sram\[0\].u_sram/dout0[0]
+ u_weight_buf.g_sram\[0\].u_sram/dout0[1]
+ u_weight_buf.g_sram\[0\].u_sram/dout0[2]
+ u_weight_buf.g_sram\[0\].u_sram/dout0[3]
+ u_weight_buf.g_sram\[0\].u_sram/dout0[4]
+ u_weight_buf.g_sram\[0\].u_sram/dout0[5]
+ u_weight_buf.g_sram\[0\].u_sram/dout0[6]
+ u_weight_buf.g_sram\[0\].u_sram/dout0[7]
+ u_weight_buf.g_sram\[0\].u_sram_4012/LO
+ u_weight_buf.g_sram\[1\].u_sram/dout0[0]
+ u_weight_buf.g_sram\[1\].u_sram/dout0[1]
+ u_weight_buf.g_sram\[1\].u_sram/dout0[2]
+ u_weight_buf.g_sram\[1\].u_sram/dout0[3]
+ u_weight_buf.g_sram\[1\].u_sram/dout0[4]
+ u_weight_buf.g_sram\[1\].u_sram/dout0[5]
+ u_weight_buf.g_sram\[1\].u_sram/dout0[6]
+ u_weight_buf.g_sram\[1\].u_sram/dout0[7]
+ u_weight_buf.g_sram\[1\].u_sram_4013/LO
+Found 0 partially unannotated drivers.
+
+===========================================================================
+max slew violation count 229
+max fanout violation count 1
+max cap violation count 0
+============================================================================
+
+===========================================================================
+check_setup -verbose -unconstrained_endpoints -multiple_clock -no_clock -no_input_delay -loops -generated_clocks
+===========================================================================
+Warning: There are 44 unconstrained endpoints.
+  s_bresp[0]
+  s_bresp[1]
+  s_rdata[10]
+  s_rdata[11]
+  s_rdata[12]
+  s_rdata[13]
+  s_rdata[14]
+  s_rdata[15]
+  s_rdata[16]
+  s_rdata[17]
+  s_rdata[18]
+  s_rdata[19]
+  s_rdata[20]
+  s_rdata[21]
+  s_rdata[22]
+  s_rdata[23]
+  s_rdata[24]
+  s_rdata[25]
+  s_rdata[26]
+  s_rdata[27]
+  s_rdata[28]
+  s_rdata[29]
+  s_rdata[30]
+  s_rdata[31]
+  s_rdata[4]
+  s_rdata[5]
+  s_rdata[6]
+  s_rdata[7]
+  s_rdata[8]
+  s_rdata[9]
+  s_rresp[0]
+  s_rresp[1]
+  _40826_/D
+  u_feat_buf.g_sram[0].u_sram/wmask0[0]
+  u_feat_buf.g_sram[1].u_sram/wmask0[0]
+  u_feat_buf.g_sram[2].u_sram/wmask0[0]
+  u_feat_buf.g_sram[3].u_sram/wmask0[0]
+  u_feat_buf.g_sram[4].u_sram/wmask0[0]
+  u_feat_buf.g_sram[5].u_sram/wmask0[0]
+  u_feat_buf.g_sram[6].u_sram/wmask0[0]
+  u_feat_buf.g_sram[7].u_sram/wmask0[0]
+  u_img_buf.u_sram/wmask0[0]
+  u_weight_buf.g_sram[0].u_sram/wmask0[0]
+  u_weight_buf.g_sram[1].u_sram/wmask0[0]

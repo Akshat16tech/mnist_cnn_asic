@@ -2152,3 +2152,11 @@ Evidence: docs/evidence/floorplan_trial_flipped_srams_2026-10-06 (README, chain/
 Decision (user): config.json takes the MACROS placement and orientations and the west-edge pin file of the trial (D-061). Like for like at the same flow step before ECO: max_ss setup 2.263 ns against 1.671 ns for the previous floorplan; din 33.2 % shorter; antenna 33 nets against 41. Limits: macro and IO moves not separated; carry-over to the next RTL revision unverified; SRAM address slew worse (worst 0.43 ns), repaired next.
 
 Evidence: docs/evidence/floorplan_adopted_2026-10-06.
+
+## D-064: repair-only SRAM Liberty for the address slew rejected, 2026-10-06
+
+Tried: the whole flow on the adopted floorplan (run p4slew_r1) with an SRAM Liberty whose addr0 and addr1 max_transition is 0.077 ns instead of the vendor 0.04 ns, so the resizer aims at the D-060 target. Result: 220 of 220 address pins above 0.077 ns at max_ss (median 0.1547, worst 0.3672) against 219 of 220 (median 0.1362, worst 0.4297) without it; at nom_tt after the first repair 203 pins above 0.077 against 107. The resizer repairs toward the limit it is given, so a looser limit gives less repair. All 9 corners stay positive (max_ss setup 1.986 ns against 2.263). An earlier 1.8x "wiring-estimate gap" compared nom_tt mid-flow numbers with max_ss post-route numbers; at equal corner it is 1.11x. The resizer already repairs at max_ss (RSZ_CORNERS), so why it stops near a 0.136 ns median there is open.
+
+Decision (user): not adopted; the address-slew fix moves to the full flow on the next RTL revision.
+
+Evidence: docs/evidence/sram_addr_slew_repair_lib_2026-10-06.

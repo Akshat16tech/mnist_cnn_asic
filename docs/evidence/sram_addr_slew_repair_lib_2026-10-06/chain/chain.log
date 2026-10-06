@@ -1,0 +1,38 @@
+16:13:06 chain start; budget ends 20:43:06 (4.5 h)
+16:13:06 repair lib pnr/openlane/lib/sram_repair/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C_repair_addr_0p077.lib; vendor /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib; changed lines 4 (expect 4 diff lines = 2 changed), new max_transition 0.077 lines 2
+    188c188
+    <         max_transition       : 0.04;
+    ---
+    >         max_transition : 0.077;
+    427c427
+    <         max_transition       : 0.04;
+    ---
+    >         max_transition : 0.077;
+16:13:06 STATUS 1.lib ok 2 lines changed (addr0, addr1 max_transition 0.04 -> 0.077)
+16:13:06 STATUS 1.cfg ok pnr/openlane/config_slewfix.json = config.json with MACROS lib -> repair copy
+16:13:06 flow start (cap 14400 s)
+17:30:39 flow rc 0, 77 min, steps 74, final/metrics.json present
+  magic pin: /home/ak_4682/tools/magic-8.3.489/bin/magic 8.3.489
+17:30:39 STATUS 2.flow ok rc 0; [17:30:34] WARNING  magic__drc_error__count not reported. Magic.DRC  misc.py:105                     magic__drc_error__count not reported. Magic.DRC            
+17:30:46 vendor STA min_ss_100C_1v60 rc 0 (vendor SRAM lib lines 1): 
+17:30:52 vendor STA min_tt_025C_1v80 rc 0 (vendor SRAM lib lines 1): 
+17:30:57 vendor STA min_ff_n40C_1v95 rc 0 (vendor SRAM lib lines 1): 
+17:31:04 vendor STA nom_ss_100C_1v60 rc 0 (vendor SRAM lib lines 1): 
+17:31:09 vendor STA nom_tt_025C_1v80 rc 0 (vendor SRAM lib lines 1): 
+17:31:15 vendor STA nom_ff_n40C_1v95 rc 0 (vendor SRAM lib lines 1): 
+17:31:20 vendor STA max_ss_100C_1v60 rc 0 (vendor SRAM lib lines 1): 
+17:31:27 vendor STA max_tt_025C_1v80 rc 0 (vendor SRAM lib lines 1): 
+17:31:41 vendor STA max_ff_n40C_1v95 rc 0 (vendor SRAM lib lines 1): 
+ADDR srams 0 listed_violators 0 (count None) addr_above_0.04 0 addr_above_0.077 0 worst 0.0000
+CORNERS 9 negative max_ff_n40C_1v95,max_ss_100C_1v60,max_tt_025C_1v80,min_ff_n40C_1v95,min_ss_100C_1v60,min_tt_025C_1v80,nom_ff_n40C_1v95,nom_ss_100C_1v60,nom_tt_025C_1v80
+WNS max_ff_n40C_1v95 setup None hold None
+WNS max_ss_100C_1v60 setup None hold None
+WNS max_tt_025C_1v80 setup None hold None
+WNS min_ff_n40C_1v95 setup None hold None
+WNS min_ss_100C_1v60 setup None hold None
+WNS min_tt_025C_1v80 setup None hold None
+WNS nom_ff_n40C_1v95 setup None hold None
+WNS nom_ss_100C_1v60 setup None hold None
+WNS nom_tt_025C_1v80 setup None hold None
+17:31:41 STATUS 3.sta ok ADDR srams 0 listed_violators 0 (count None) addr_above_0.04 0 addr_above_0.077 0 worst 0.0000 CORNERS 9 negative max_ff_n40C_1v95,max_ss_100C_1v60,max_tt_025C_1v80,min_ff_n40C_1v95,min_ss_100C_1v60,m
+17:31:41 chain end; 78 min

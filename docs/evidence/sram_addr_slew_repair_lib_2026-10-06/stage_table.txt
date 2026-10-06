@@ -1,0 +1,68 @@
+A. corners (resolved.json, step config.json, step log lines)
+== pnr/openlane/runs/p4trial_r2
+  resolved.json: {'CTS_CORNERS': None, 'DEFAULT_CORNER': 'nom_tt_025C_1v80', 'HOLD_VIOLATION_CORNERS': ['*'], 'MAX_CAP_VIOLATION_CORNERS': [''], 'MAX_SLEW_VIOLATION_CORNERS': [''], 'RSZ_CORNERS': ['max_ss_100C_1v60', 'max_tt_025C_1v80', 'nom_tt_025C_1v80', 'min_ff_n40C_1v95'], 'SETUP_VIOLATION_CORNERS': None, 'STA_CORNERS': ['nom_tt_025C_1v80', 'min_tt_025C_1v80', 'max_tt_025C_1v80', 'nom_ss_100C_1v60', 'min_ss_100C_1v60', 'max_ss_100C_1v60', 'nom_ff_n40C_1v95', 'min_ff_n40C_1v95', 'max_ff_n40C_1v95'], 'TIMING_VIOLATION_CORNERS': ['*']}
+  -- 31-openroad-repairdesignpostgpl config.json: {'DEFAULT_CORNER': 'nom_tt_025C_1v80', 'RSZ_CORNERS': ['max_ss_100C_1v60', 'max_tt_025C_1v80', 'nom_tt_025C_1v80', 'min_ff_n40C_1v95'], 'STA_CORNERS': ['nom_tt_025C_1v80', 'min_tt_025C_1v80', 'max_tt_025C_1v80', 'nom_ss_100C_1v60', 'min_ss_100C_1v60', 'max_ss_100C_1v60', 'nom_ff_n40C_1v95', 'min_ff_n40C_1v95', 'max_ff_n40C_1v95']}
+     openroad-repairdesignpostgpl.log: 9 lines containing corner; first: Reading timing models for corner max_tt_025C_1v80…
+  -- 35-openroad-stamidpnr-1 config.json: {'DEFAULT_CORNER': 'nom_tt_025C_1v80', 'STA_CORNERS': ['nom_tt_025C_1v80', 'min_tt_025C_1v80', 'max_tt_025C_1v80', 'nom_ss_100C_1v60', 'min_ss_100C_1v60', 'max_ss_100C_1v60', 'nom_ff_n40C_1v95', 'min_ff_n40C_1v95', 'max_ff_n40C_1v95']}
+     openroad-stamidpnr-1.log: 25 lines containing corner; first: ======================= nom_tt_025C_1v80 Corner ===================================
+       Writing metric design__max_slew_violation__count__corner:nom_tt_025C_1v80: 235
+  -- 40-openroad-repairdesignpostgrt config.json: {'DEFAULT_CORNER': 'nom_tt_025C_1v80', 'RSZ_CORNERS': ['max_ss_100C_1v60', 'max_tt_025C_1v80', 'nom_tt_025C_1v80', 'min_ff_n40C_1v95'], 'STA_CORNERS': ['nom_tt_025C_1v80', 'min_tt_025C_1v80', 'max_tt_025C_1v80', 'nom_ss_100C_1v60', 'min_ss_100C_1v60', 'max_ss_100C_1v60', 'nom_ff_n40C_1v95', 'min_ff_n40C_1v95', 'max_ff_n40C_1v95']}
+     openroad-repairdesignpostgrt.log: 9 lines containing corner; first: Reading timing models for corner max_tt_025C_1v80…
+  -- 44-openroad-stamidpnr-3 config.json: {'DEFAULT_CORNER': 'nom_tt_025C_1v80', 'STA_CORNERS': ['nom_tt_025C_1v80', 'min_tt_025C_1v80', 'max_tt_025C_1v80', 'nom_ss_100C_1v60', 'min_ss_100C_1v60', 'max_ss_100C_1v60', 'nom_ff_n40C_1v95', 'min_ff_n40C_1v95', 'max_ff_n40C_1v95']}
+     openroad-stamidpnr-3.log: 25 lines containing corner; first: ======================= nom_tt_025C_1v80 Corner ===================================
+       Writing metric design__max_slew_violation__count__corner:nom_tt_025C_1v80: 225
+== pnr/openlane/runs/p4slew_r1
+  resolved.json: {'CTS_CORNERS': None, 'DEFAULT_CORNER': 'nom_tt_025C_1v80', 'HOLD_VIOLATION_CORNERS': ['*'], 'MAX_CAP_VIOLATION_CORNERS': [''], 'MAX_SLEW_VIOLATION_CORNERS': [''], 'RSZ_CORNERS': ['max_ss_100C_1v60', 'max_tt_025C_1v80', 'nom_tt_025C_1v80', 'min_ff_n40C_1v95'], 'SETUP_VIOLATION_CORNERS': None, 'STA_CORNERS': ['nom_tt_025C_1v80', 'min_tt_025C_1v80', 'max_tt_025C_1v80', 'nom_ss_100C_1v60', 'min_ss_100C_1v60', 'max_ss_100C_1v60', 'nom_ff_n40C_1v95', 'min_ff_n40C_1v95', 'max_ff_n40C_1v95'], 'TIMING_VIOLATION_CORNERS': ['*']}
+  -- 31-openroad-repairdesignpostgpl config.json: {'DEFAULT_CORNER': 'nom_tt_025C_1v80', 'RSZ_CORNERS': ['max_ss_100C_1v60', 'max_tt_025C_1v80', 'nom_tt_025C_1v80', 'min_ff_n40C_1v95'], 'STA_CORNERS': ['nom_tt_025C_1v80', 'min_tt_025C_1v80', 'max_tt_025C_1v80', 'nom_ss_100C_1v60', 'min_ss_100C_1v60', 'max_ss_100C_1v60', 'nom_ff_n40C_1v95', 'min_ff_n40C_1v95', 'max_ff_n40C_1v95']}
+     openroad-repairdesignpostgpl.log: 9 lines containing corner; first: Reading timing models for corner max_tt_025C_1v80…
+  -- 35-openroad-stamidpnr-1 config.json: {'DEFAULT_CORNER': 'nom_tt_025C_1v80', 'STA_CORNERS': ['nom_tt_025C_1v80', 'min_tt_025C_1v80', 'max_tt_025C_1v80', 'nom_ss_100C_1v60', 'min_ss_100C_1v60', 'max_ss_100C_1v60', 'nom_ff_n40C_1v95', 'min_ff_n40C_1v95', 'max_ff_n40C_1v95']}
+     openroad-stamidpnr-1.log: 25 lines containing corner; first: ======================= nom_tt_025C_1v80 Corner ===================================
+       Writing metric design__max_slew_violation__count__corner:nom_tt_025C_1v80: 214
+  -- 40-openroad-repairdesignpostgrt config.json: {'DEFAULT_CORNER': 'nom_tt_025C_1v80', 'RSZ_CORNERS': ['max_ss_100C_1v60', 'max_tt_025C_1v80', 'nom_tt_025C_1v80', 'min_ff_n40C_1v95'], 'STA_CORNERS': ['nom_tt_025C_1v80', 'min_tt_025C_1v80', 'max_tt_025C_1v80', 'nom_ss_100C_1v60', 'min_ss_100C_1v60', 'max_ss_100C_1v60', 'nom_ff_n40C_1v95', 'min_ff_n40C_1v95', 'max_ff_n40C_1v95']}
+     openroad-repairdesignpostgrt.log: 9 lines containing corner; first: Reading timing models for corner max_tt_025C_1v80…
+  -- 44-openroad-stamidpnr-3 config.json: {'DEFAULT_CORNER': 'nom_tt_025C_1v80', 'STA_CORNERS': ['nom_tt_025C_1v80', 'min_tt_025C_1v80', 'max_tt_025C_1v80', 'nom_ss_100C_1v60', 'min_ss_100C_1v60', 'max_ss_100C_1v60', 'nom_ff_n40C_1v95', 'min_ff_n40C_1v95', 'max_ff_n40C_1v95']}
+     openroad-stamidpnr-3.log: 25 lines containing corner; first: ======================= nom_tt_025C_1v80 Corner ===================================
+       Writing metric design__max_slew_violation__count__corner:nom_tt_025C_1v80: 214
+B. SRAM address-pin slew (ns). Counts above 0.077 compare across runs; medians cover listed pins only (repair run lists only pins above its 0.077 limit)
+== pnr/openlane/runs/p4trial_r2
+  35-openroad-stamidpnr-1/checks.rpt (nom_tt) listed 220 of 220, >0.077 107, median 0.0757, worst 0.2510
+  44-openroad-stamidpnr-3/checks.rpt (nom_tt) listed 220 of 220, >0.077 154, median 0.1006, worst 0.2234
+  56 max_ff_n40C_1v95                     listed 210 of 220, >0.077  75, median 0.0665, worst 0.2033
+  56 max_ss_100C_1v60                     listed 220 of 220, >0.077 219, median 0.1362, worst 0.4297
+  56 max_tt_025C_1v80                     listed 220 of 220, >0.077 144, median 0.0860, worst 0.2689
+  56 min_ff_n40C_1v95                     listed 204 of 220, >0.077  54, median 0.0630, worst 0.1748
+  56 min_ss_100C_1v60                     listed 220 of 220, >0.077 213, median 0.1303, worst 0.3709
+  56 min_tt_025C_1v80                     listed 220 of 220, >0.077 140, median 0.0819, worst 0.2320
+  56 nom_ff_n40C_1v95                     listed 206 of 220, >0.077  72, median 0.0647, worst 0.1956
+  56 nom_ss_100C_1v60                     listed 220 of 220, >0.077 217, median 0.1332, worst 0.4143
+  56 nom_tt_025C_1v80                     listed 220 of 220, >0.077 140, median 0.0839, worst 0.2588
+  56 per-pin worst over 9 corners         listed 220 of 220, >0.077 219, median 0.1362, worst 0.4297
+== pnr/openlane/runs/p4slew_r1
+  35-openroad-stamidpnr-1/checks.rpt (nom_tt) listed 203 of 220, >0.077 203, median 0.0971, worst 0.2501
+  44-openroad-stamidpnr-3/checks.rpt (nom_tt) listed 210 of 220, >0.077 210, median 0.1091, worst 0.2309
+  56 max_ff_n40C_1v95                     listed  86 of 220, >0.077  86, median 0.1163, worst 0.1777
+  56 max_ss_100C_1v60                     listed 220 of 220, >0.077 220, median 0.1547, worst 0.3672
+  56 max_tt_025C_1v80                     listed 201 of 220, >0.077 201, median 0.0997, worst 0.2319
+  56 min_ff_n40C_1v95                     listed  59 of 220, >0.077  59, median 0.1160, worst 0.1508
+  56 min_ss_100C_1v60                     listed 220 of 220, >0.077 220, median 0.1444, worst 0.3167
+  56 min_tt_025C_1v80                     listed 182 of 220, >0.077 182, median 0.0922, worst 0.1995
+  56 nom_ff_n40C_1v95                     listed  66 of 220, >0.077  66, median 0.1177, worst 0.1635
+  56 nom_ss_100C_1v60                     listed 220 of 220, >0.077 220, median 0.1494, worst 0.3428
+  56 nom_tt_025C_1v80                     listed 193 of 220, >0.077 193, median 0.0949, worst 0.2148
+  56 per-pin worst over 9 corners         listed 220 of 220, >0.077 220, median 0.1547, worst 0.3672
+RATIO adopted median, nom_tt step 56 / nom_tt step 35: 1.11
+RATIO adopted median, max_ss step 56 / nom_tt step 56: 1.62
+RATIO adopted median, max_ss step 56 / nom_tt step 35 (the earlier mixed-corner reading): 1.80
+C. step 56 max_ss flow report vs vendor STA, per pin
+flow pins 220, vendor pins 220, joined 220, equal after rounding flow to 2 decimals 220, max abs diff 0.0050
+D. vendor-Liberty STA (sta2) vs flow STA, worst slack per corner (ns)
+  min_ss_100C_1v60   vendor setup 2.9916 hold 0.8655 | flow setup 2.9916 hold 0.8655
+  min_tt_025C_1v80   vendor setup 10.3636 hold 0.3140 | flow setup 10.3636 hold 0.3140
+  min_ff_n40C_1v95   vendor setup 11.6255 hold 0.1101 | flow setup 11.6255 hold 0.1101
+  nom_ss_100C_1v60   vendor setup 2.5012 hold 0.8805 | flow setup 2.5012 hold 0.8805
+  nom_tt_025C_1v80   vendor setup 10.2674 hold 0.3208 | flow setup 10.2674 hold 0.3208
+  nom_ff_n40C_1v95   vendor setup 11.5356 hold 0.1174 | flow setup 11.5356 hold 0.1174
+  max_ss_100C_1v60   vendor setup 1.9859 hold 0.8308 | flow setup 1.9859 hold 0.8308
+  max_tt_025C_1v80   vendor setup 10.1923 hold 0.3020 | flow setup 10.1923 hold 0.3020
+  max_ff_n40C_1v95   vendor setup 11.4519 hold 0.1258 | flow setup 11.4519 hold 0.1258
+CORNERS 9 bad_or_mismatch none

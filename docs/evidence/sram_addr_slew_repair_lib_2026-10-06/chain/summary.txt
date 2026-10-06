@@ -1,0 +1,57 @@
+SRAM address-slew repair run p4slew_r1 (adopted floorplan, repair-only SRAM Liberty addr max_transition 0.077)
+
+item                                         adopted (p4trial_r2)       repair run
+design__instance__count                      58225                      58167
+design__instance__count__class:antenna_cell  423                        346
+design__instance__count__class:buffer        280                        280
+design__instance__count__class:clock_buffer  364                        368
+design__instance__count__class:clock_inverter 55                         58
+design__instance__count__class:fill_cell     155906                     155977
+design__instance__count__class:inverter      263                        263
+design__instance__count__class:macro         11                         11
+design__instance__count__class:multi_input_combinational_cell 19792                      19792
+design__instance__count__class:sequential_cell 2583                       2583
+design__instance__count__class:tap_cell      27337                      27337
+design__instance__count__class:timing_repair_buffer 7117                       7129
+design__instance__count__hold_buffer         805                        795
+design__instance__count__macros              11                         11
+design__instance__count__setup_buffer        0                          0
+design__instance__count__stdcell             58214                      58156
+power__total (W, step 56)                    0.02288956753909588        0.022867707535624504
+slew violations after global placement       4515 found / 3914 buffers inserted 4503 found / 3851 buffers inserted
+slew violations after global routing         1716 found / 190 buffers inserted 1776 found / 248 buffers inserted
+antenna violating nets (step 56)             33                         37
+addr pins > 0.077 ns, vendor STA max_ss      219 (worst 0.43)           0 (worst 0.0000)
+addr pins > 0.04 ns, vendor STA max_ss       220                        0
+  vendor WNS max_ff_n40C_1v95 setup None hold None
+  vendor WNS max_ss_100C_1v60 setup None hold None
+  vendor WNS max_tt_025C_1v80 setup None hold None
+  vendor WNS min_ff_n40C_1v95 setup None hold None
+  vendor WNS min_ss_100C_1v60 setup None hold None
+  vendor WNS min_tt_025C_1v80 setup None hold None
+  vendor WNS nom_ff_n40C_1v95 setup None hold None
+  vendor WNS nom_ss_100C_1v60 setup None hold None
+  vendor WNS nom_tt_025C_1v80 setup None hold None
+magic__drc_error__count (final)              see closing chain          na
+klayout__drc_error__count (final)            see closing chain          0
+design__lvs_error__count (final)             see closing chain          0
+design__xor_difference__count (final)        see closing chain          0
+antenna__violating__nets (final)             na                         37
+design__max_slew_violation__count (final)    na                         227
+route__drc_errors (final)                    na                         0
+flow runtime / peak RSS                                                 1:17:33 / 4843544 kB
+
+checks:
+  addr pins <= 0.077 (vendor STA)      yes
+  9 corners positive (vendor STA)      NO
+  Magic DRC 0                          NO
+  KLayout DRC 0                        yes
+  LVS 0                                yes
+  XOR 0                                yes
+VERDICT NOT YET: 9 corners positive (vendor STA), Magic DRC 0
+
+stage status:
+  1.lib      ok       2 lines changed (addr0, addr1 max_transition 0.04 -> 0.077)
+  1.cfg      ok       pnr/openlane/config_slewfix.json = config.json with MACROS lib -> repair copy
+  2.flow     ok       rc 0; [17:30:34] WARNING  magic__drc_error__count not reported. Magic.DRC  misc.py:105                     magic__drc_error__count
+  3.sta      ok       ADDR srams 0 listed_violators 0 (count None) addr_above_0.04 0 addr_above_0.077 0 worst 0.0000 CORNERS 9 negative max_ff_n40C_1v95

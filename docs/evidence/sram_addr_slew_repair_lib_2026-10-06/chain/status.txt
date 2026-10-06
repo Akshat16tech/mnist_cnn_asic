@@ -1,0 +1,4 @@
+1.lib|ok|2 lines changed (addr0, addr1 max_transition 0.04 -> 0.077)
+1.cfg|ok|pnr/openlane/config_slewfix.json = config.json with MACROS lib -> repair copy
+2.flow|ok|rc 0; [17:30:34] WARNING  magic__drc_error__count not reported. Magic.DRC  misc.py:105                     magic__drc_error__count not reported. Magic.DRC            
+3.sta|ok|ADDR srams 0 listed_violators 0 (count None) addr_above_0.04 0 addr_above_0.077 0 worst 0.0000 CORNERS 9 negative max_ff_n40C_1v95,max_ss_100C_1v60,max_tt_025C_1v80,min_ff_n40C_1v95,min_ss_100C_1v60,m
