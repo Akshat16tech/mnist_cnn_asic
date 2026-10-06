@@ -2146,3 +2146,9 @@ Cause: OpenLane 2.3.10 scripts (common/read.tcl line 79, def/mag_gds.tcl lines 4
 Fix: Magic 8.3.489 from rev 0c36365 in its own prefix (~/tools/magic-8.3.489), first on PATH for Magic steps. Proof: die boundary 2,200 um; trial Magic GDS 11 of 11 SRAMs at the configured placement, XOR 0; the signed-off database re-streamed with 8.3.489 matches both signed-off GDS files on every compared layer. Upstream note: OpenLane 2.3.10 scripts are incompatible with Magic 8.3.606 and later.
 
 Evidence: docs/evidence/floorplan_trial_flipped_srams_2026-10-06 (README, chain/, magic_8.3.621/).
+
+## D-063: trial floorplan adopted, 2026-10-06
+
+Decision (user): config.json takes the MACROS placement and orientations and the west-edge pin file of the trial (D-061). Like for like at the same flow step before ECO: max_ss setup 2.263 ns against 1.671 ns for the previous floorplan; din 33.2 % shorter; antenna 33 nets against 41. Limits: macro and IO moves not separated; carry-over to the next RTL revision unverified; SRAM address slew worse (worst 0.43 ns), repaired next.
+
+Evidence: docs/evidence/floorplan_adopted_2026-10-06.
