@@ -634,6 +634,8 @@ SDC:
 | Hold from SRAM (min_ff, max_ff) | +15.013 / +15.010 ns | never: slack stays +14.650 / +14.644 ns at zero SRAM delay |
 | Hold into SRAM (min_ff) | +0.186 ns (max_ff +0.191 ns) | the SRAM hold requirement grows by 0.186 ns, from -0.056 to +0.130 ns |
 
+Estimate check (2026-10-06): With SS and FF estimate copies of the TT SRAM Liberty (delays x1.93 and x0.62 from sky130_fd_sc_hd ratios; not characterized) setup from the SRAM is +6.060 ns at max_ss_100C_1v60 (fails only at 16.47 x the TT delay) and the worst hold into the SRAM +0.165 ns at min_ff_n40C_1v95; signoff slacks still use TT (D-059; docs/evidence/sram_corner_est_sta_2026-10-06).
+
 For scale, the PDK's own standard-cell libraries, interpolated at one common table
 point per arc, give delay ss/tt of 1.32 to 1.93 over 8 arcs, and move the
 `dfxtp_1` hold requirement by +0.023 ns from tt to ff. The setup factor is 8.5x

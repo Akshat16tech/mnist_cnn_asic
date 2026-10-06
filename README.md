@@ -43,7 +43,7 @@ Weights (14,344 bytes: 1,224 conv plus 13,120 fc) <!-- derived: 14,344 = 1,224 +
 
 Stated in full in docs/DECISIONS.md:
 
-- LIM-01: the SRAM ships one TT Liberty file, so every corner times the macro with TT data. A sweep bounds the risk: setup fails only if the SRAM clock-to-output delay reaches 16.48x TT at max_ss, and hold into the SRAM only if its hold requirement grows by 0.186 ns. SS and FF models for the macro are not characterized yet.
+- LIM-01: the SRAM ships one TT Liberty file, so every corner times the macro with TT data. A sweep bounds the risk: setup fails only if the SRAM clock-to-output delay reaches 16.48x TT at max_ss, and hold into the SRAM only if its hold requirement grows by 0.186 ns. SS and FF models for the macro are not characterized yet. Estimate check (2026-10-06): with SS and FF estimate copies of the TT SRAM Liberty (delays x1.93 and x0.62 from sky130_fd_sc_hd ratios; not characterized) setup from the SRAM is +6.060 ns at max_ss_100C_1v60 (fails only at 16.47 x the TT delay) and the worst hold into the SRAM +0.165 ns at min_ff_n40C_1v95; signoff slacks still use TT (D-059; docs/evidence/sram_corner_est_sta_2026-10-06).
 - LIM-02: the router does not check some enclosure rules.
 - LIM-03: reset tree skew is bounded by inspection, not by constraint.
 - LIM-04: global routing was configured optimistically until run 9 (GRT_ADJUSTMENT 0.05 to 0.3); resolved.

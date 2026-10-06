@@ -1,0 +1,14 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+RESULT sram_count 11
+RESULT lib sky130_fd_sc_hd__ff_n40C_1v95
+RESULT lib sky130_sram_1kbyte_1rw1r_8x1024_8_FF_1p95V_n40C_EST
+RESULT setup_all 11.577054 {u_feat_buf.g_sram[3].u_sram/dout1[4]} _41441_/D
+RESULT hold_all 0.089349 {s_wdata[20]} _40867_/D
+RESULT setup_from_sram 11.577054 {u_feat_buf.g_sram[3].u_sram/dout1[4]} _41441_/D
+RESULT setup_to_sram 25.031719 _41914_/Q {u_weight_buf.g_sram[0].u_sram/csb1}
+RESULT hold_from_sram 14.871571 {u_img_buf.u_sram/dout1[7]} _41436_/D
+RESULT hold_to_sram 0.170215 _41161_/Q {u_feat_buf.g_sram[5].u_sram/addr0[2]}
+RESULT max_slew_viol 206
+RESULT max_cap_viol 0

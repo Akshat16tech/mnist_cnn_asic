@@ -2104,3 +2104,13 @@ Correction to D-058 (2026-10-05): both SPICE runs of the trimmed netlist ended t
 Second correction to D-058 (2026-10-06): the trimmed run's memory log also holds samples taken after t50_06 ended, because each deck's sampler outlived its deck (run.flag recreated by the next deck) and kept the t50_06 label. Recomputed using only samples inside each run's own window; the claim that its memory stayed flat until the last half minute is withdrawn (docs/evidence/sram_trim_read_correction2_2026-10-06).
 
 Scope note to the second correction of D-058 (2026-10-06): its list of superseded lines came from a text search that also matched unrelated journal lines; only the trimmed-run onset cells of the first correction are superseded, and the plateau statement was rechecked inside each run window (docs/evidence/sram_trim_read_correction2_scope_2026-10-06).
+
+## D-059: SRAM timing at SS and FF from scaled estimate libraries, 2026-10-06
+
+Symptom: the SRAM ships only a TT Liberty (LIM-01) and the SPICE route did not fit on this laptop (D-058).
+
+What was done: SS and FF copies of the TT file with every delay, transition and constraint table scaled by the largest ss/tt (1.93) and smallest ff/tt (0.62) delay ratio of sky130_fd_sc_hd cells at a common slew and load, then STA at all 9 corners with two vendor-TT controls that reproduce the signoff numbers.
+
+Result: worst over the 9 corners: setup from the SRAM +6.060 ns (max_ss_100C_1v60), setup into the SRAM +16.206 ns (max_ss_100C_1v60), hold from the SRAM +14.870 ns (nom_ff_n40C_1v95), hold into the SRAM +0.165 ns (min_ff_n40C_1v95). Setup from the SRAM fails only at 8.53 x the SS estimate (16.47 x TT). No negative slack; no SRAM hold fix needed. The libraries are labelled estimates in their headers; the signoff database still uses TT.
+
+Evidence: docs/evidence/sram_corner_est_sta_2026-10-06.
