@@ -1,0 +1,26 @@
+fsm sha 20c01f7a9d85646f, top sha 0cdbe1d9d82ee46e
+13:11:09 START 10-image run
+13:23:10 10-image: make rc 0, build flags prefix 1 shadow 1, %Error/%Warning 0, SHADOW MISMATCH 0
+3506240.00ns 0: MATCH true=7 rtl=7
+7012490.00ns 1: MATCH true=2 rtl=2
+10518740.00ns 2: MATCH true=1 rtl=1
+14024990.00ns 3: MATCH true=0 rtl=0
+17531240.00ns 4: MATCH true=4 rtl=4
+21037490.00ns 5: MATCH true=1 rtl=1
+24543740.00ns 6: MATCH true=4 rtl=4
+28049990.00ns 7: MATCH true=9 rtl=9
+31556240.00ns 8: MATCH true=5 rtl=5
+35062490.00ns 9: MATCH true=9 rtl=9
+                                                          ** TESTS=7 PASS=7 FAIL=0 SKIP=0                         57811130.01         683.25      84611.52  **
+13:23:10 START canaries
+  canary anchor found 1 time(s)
+  canary A: make rc 2, first mismatch: SHADOW MISMATCH requant pipe t=84980000 en=1/0 addr=8191/8191 bank=0/0 data=0/0
+  canary A CAUGHT
+  canary anchor found 1 time(s)
+  canary B: make rc 2, first mismatch: SHADOW MISMATCH requant pipe t=84990000 en=1/1 addr=0/0 bank=0/0 data=11/10
+  canary B CAUGHT
+  canary anchor found 1 time(s)
+  canary C: make rc 2, first mismatch: SHADOW MISMATCH write collision t=84990000 addr=0
+  canary C CAUGHT
+repo status lines still the two patched files: 2
+13:23:46 DONE

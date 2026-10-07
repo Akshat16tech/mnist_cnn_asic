@@ -1,0 +1,36 @@
+Requantizer pipeline (f0d3e00 on phase2-addr): timing, 15 ns pressure test, 500-image regression, RTL check,
+and the parked multiplier split, 2026-10-07
+
+Change: the shared requantizer (lane mux, 32x19 multiply, clamp) was the worst setup path at 20 ns (18.553 ns
+data path at ss_100C_1v60). The selected operand and constant are registered, the 55-bit product is registered,
+and the write stream (enable, bank, address, data) reaches act_wr_* two cycles after the FSM request.
+Note for 2.4: the constant differs by layer, so sharing turned per-layer constant multipliers into one
+general 32x19 multiplier; that is why the shared path got slower than any single-layer path.
+
+Timing at 20 ns (timing20/): flow to OpenROAD.ResizerTimingPostGRT, sdc20, densities 40 39 41, sta_grt.tcl
+(ss_100C_1v60, SRAM TT). Setup only, end of global-route repair, one corner; not a signoff number.
+  WNS d39 +0.996, d40 +1.117, d41 +3.871 ns; mean +1.995 against the baseline mean -2.650: gain +4.645 ns,
+  noise range 0.411 ns -> test 1 PASS. The requantizer left the worst endpoints; the worst path is now the
+  SRAM half-cycle read (D-065). Test 1: timing20/timing_result_final.txt. d41 was first skipped on battery,
+  then run alone (timing20/s1345.log.txt); summary_before_d41.txt is the earlier summary without it.
+  Per-stage data paths: timing20/stages_final.txt; hold-related metrics: timing20/stages_and_hold.txt.
+  Stage 1 (multiply) at 20 ns: 15.410 / 14.625 / 14.610 ns (d39/40/41) against an estimate of 11.0 ns:
+  the estimate missed by about 4 ns (design problems log H4).
+Pressure test at 15 ns (pressure15/): same configuration, CLOCK_PERIOD 15 and the sdc pair scaled from sdc20.
+  Stage 1 at 15 ns: d39 14.050 (slack +0.023), d40 13.983 (+0.019), d41 14.236 (+0.148) ns. The resizer
+  upsized and removed buffering on that path. Rule set before the run: under 15 ns at all three densities
+  -> exit met. Decision: exit met; the multiplier split is not applied.
+  Whole-design worst slack at 15 ns: d39 -0.037, d40 +0.019, d41 +0.045 ns. At d40 the worst path is the
+  multiply itself, so the SRAM half-cycle read did not set a 16-17 ns floor in this test; checked again in 2.6.
+  d41 was first skipped on battery (progress.csv row x) and rerun on AC.
+500-image regression (regression/): RTL with ADDR_SHADOW, 500 images, compared image by image with the 7aeffbe
+  run: same labels, results and end times on all 500; mislabels at images 340 449 460 in both; 0 shadow
+  mismatches (regression/chain_summary.txt, exit PASS).
+RTL check (rtl_check/): 10 of 10 images, 7 of 7 tests, cycles per image unchanged; canaries (enable one cycle
+  early, operand +256, collision check widened) all stopped the test.
+Parked multiplier split (split_parked/): two registered partial products (x[15:0] unsigned and x[31:16] signed,
+  each times the 19-bit constant), registered shifted add, then the clamp; write stream three cycles after the
+  request; plus a read-before-write check. Not applied. Proof: arithmetic equal to the 32x19 product on 500,060
+  vectors (canary with an unsigned high half fails 250,028); 10 of 10 images, 0 shadow mismatches, 0
+  read-before-write hits, same cycle counts; four canaries caught. First lever for 5.1.
+Not covered here: hold, other corners, post-route timing (2.6 checkpoint).

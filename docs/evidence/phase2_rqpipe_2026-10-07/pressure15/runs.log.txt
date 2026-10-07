@@ -1,0 +1,22 @@
+2026-10-07 15:25:41 tree /home/ak_4682/scratch/p2_rqpipe15/tree at f0d3e00, dirty: 0 lines
+constraints.sdc: 'create_clock -name clk -period 30.0 [get_ports clk]' -> sdc20 'create_clock -name clk -period 20.0 [get_ports clk]' -> sdc15 'create_clock -name clk -period 15 [get_ports clk]'
+constraints.sdc: original syn/constraints.sdc, 1 line(s) scaled
+constraints_pnr.sdc: 'create_clock -name clk -period 30.0 [get_ports clk]' -> sdc20 'create_clock -name clk -period 20.0 [get_ports clk]' -> sdc15 'create_clock -name clk -period 15 [get_ports clk]'
+constraints_pnr.sdc: original syn/constraints_pnr.sdc, 1 line(s) scaled
+SDC15 OK
+2026-10-07 15:25:42 START p2n_rqpipe_15ns_d40 density 40
+2026-10-07 15:45:06 FLOW END p2n_rqpipe_15ns_d40 rc=0
+  p2n_rqpipe_15ns_d40 clock: create_clock -name clk -period 15.0000 [get_ports {clk}]
+2026-10-07 15:45:24 STA END p2n_rqpipe_15ns_d40 worst slack 0.019
+2026-10-07 15:45:26 START p2n_rqpipe_15ns_d39 density 39
+2026-10-07 16:04:35 FLOW END p2n_rqpipe_15ns_d39 rc=0
+  p2n_rqpipe_15ns_d39 clock: create_clock -name clk -period 15.0000 [get_ports {clk}]
+2026-10-07 16:04:51 STA END p2n_rqpipe_15ns_d39 worst slack -0.037
+2026-10-07 16:04:53 SKIP p2n_rqpipe_15ns_d41: on battery
+2026-10-07 16:06:15 ALL DONE
+2026-10-07 16:30:32 s1361: d41 rerun, tree f0d3e00, dirty: 0 lines
+2026-10-07 16:30:32 START p2n_rqpipe_15ns_d41 density 41
+2026-10-07 16:45:30 FLOW END p2n_rqpipe_15ns_d41 rc=0
+  p2n_rqpipe_15ns_d41 clock: create_clock -name clk -period 15.0000 [get_ports {clk}]
+2026-10-07 16:45:43 STA END p2n_rqpipe_15ns_d41 worst slack 0.045
+2026-10-07 16:45:55 S1361 DONE

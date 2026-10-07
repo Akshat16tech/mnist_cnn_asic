@@ -1,0 +1,16 @@
+d39 stage0 at 15 ns: 9.776 ns (slack 4.413); at 20 ns: 8.561 ns
+d39 stage1 at 15 ns: 14.050 ns (slack 0.023); at 20 ns: 15.410 ns
+   stage1 path _28601_ -> _29002_ (15 ns) vs _28760_ -> _29002_ (20 ns)
+   cells 35 vs 40; buffer/delay-cell delay 4.477 vs 6.063 ns
+   mean drive strength 3.17 vs 2.88; cells sized _4 or above 20 vs 14
+d39 stage2 at 15 ns: 6.997 ns (slack 6.860); at 20 ns: 7.064 ns
+d40 stage0 at 15 ns: 10.143 ns (slack 4.072); at 20 ns: 9.023 ns
+d40 stage1 at 15 ns: 13.983 ns (slack 0.019); at 20 ns: 14.625 ns
+   stage1 path _28760_ -> _29002_ (15 ns) vs _28760_ -> _29002_ (20 ns)
+   cells 36 vs 38; buffer/delay-cell delay 4.028 vs 5.253 ns
+   mean drive strength 3.06 vs 3.37; cells sized _4 or above 17 vs 18
+d40 stage2 at 15 ns: 7.678 ns (slack 6.148); at 20 ns: 7.146 ns
+d41 stage0 at 15 ns: MISSING; at 20 ns: 9.378 ns
+d41 stage1 at 15 ns: MISSING; at 20 ns: 14.610 ns
+d41 stage2 at 15 ns: MISSING; at 20 ns: 6.390 ns
+RULE: stage 1 MISSING at some density -> not decided (FAIL)
