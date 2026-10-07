@@ -636,7 +636,7 @@ SDC:
 
 Estimate check (2026-10-06): With SS and FF estimate copies of the TT SRAM Liberty (delays x1.93 and x0.62 from sky130_fd_sc_hd ratios; not characterized) setup from the SRAM is +6.060 ns at max_ss_100C_1v60 (fails only at 16.47 x the TT delay) and the worst hold into the SRAM +0.165 ns at min_ff_n40C_1v95; signoff slacks still use TT (D-059; docs/evidence/sram_corner_est_sta_2026-10-06).
 
-Half-cycle read (2026-10-06, D-065): on the adopted floorplan the SRAM read keeps +0.955 ns at a 19 ns period with the SS estimate (floor 17.09 ns) and +1.368 ns with TT data (floor 16.264 ns) at max_ss_100C_1v60; no deliberate SRAM clock skew is needed at 19 ns (docs/evidence/sram_halfcycle_read_2026-10-06).
+Half-cycle read (2026-10-06, D-065): on the adopted floorplan the SRAM read keeps +0.955 ns at a 19 ns period with the SS estimate (floor 17.09 ns) and +1.368 ns with TT data (floor 16.264 ns) at max_ss_100C_1v60; no deliberate SRAM clock skew is needed at 19 ns (docs/evidence/sram_halfcycle_read_2026-10-06). New RTL (2026-10-07, 2.6 checkpoint at 30 ns): the half-cycle read keeps +9.164 ns at max_ss_100C_1v60 with TT data, period floor 11.672 ns; it is now a register right after the SRAM (act_rd_data_w), so the 17.1 ns revisit trigger of D-065 no longer applies (docs/evidence/macro_halfcycle_2p6_2026-10-07).
 
 For scale, the PDK's own standard-cell libraries, interpolated at one common table
 point per arc, give delay ss/tt of 1.32 to 1.93 over 8 arcs, and move the
@@ -713,7 +713,7 @@ GRT_LAYER_ADJUSTMENTS. Evidence: docs/evidence/grt_layer_adjustments_2026-09-24.
 
 ---
 
-## LIM-05  RTL-to-netlist equivalence is partial
+## LIM-05  RTL-to-netlist equivalence: partial by EQY, proved by a register cut (D-057)
 
 EQY splits the design into 129 partitions. With sat at depth 10, 75 are proved,
 53 are unknown, 1 stopped at the memory limit, and none is not equivalent. The
