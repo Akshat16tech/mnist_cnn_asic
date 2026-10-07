@@ -1,0 +1,1814 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+NSRAM 11
+NPINS u_feat_buf.g_sram[0].u_sram inputs 31
+RPT u_feat_buf.g_sram[0].u_sram p0 read_setup
+No paths found.
+RPT u_feat_buf.g_sram[0].u_sram p0 read_hold
+No paths found.
+RPT u_feat_buf.g_sram[0].u_sram p1 read_setup
+Startpoint: u_feat_buf.g_sram[0].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29069_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.478   17.478   clock network delay (propagated)
+   0.000   17.478 v u_feat_buf.g_sram[0].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.398   17.876 v u_feat_buf.g_sram[0].u_sram/dout1[1] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.174   18.050 v wire1931/X (sky130_fd_sc_hd__clkbuf_2)
+   0.286   18.336 v wire1930/X (sky130_fd_sc_hd__buf_6)
+   0.374   18.710 v wire1929/X (sky130_fd_sc_hd__clkbuf_8)
+   0.257   18.967 v wire1928/X (sky130_fd_sc_hd__buf_6)
+   0.202   19.169 v wire1927/X (sky130_fd_sc_hd__buf_6)
+   0.237   19.406 v wire1926/X (sky130_fd_sc_hd__buf_4)
+   0.367   19.773 v wire1925/X (sky130_fd_sc_hd__buf_4)
+   0.370   20.143 v wire1924/X (sky130_fd_sc_hd__buf_6)
+   0.265   20.408 v wire1923/X (sky130_fd_sc_hd__buf_6)
+   0.196   20.604 v wire1922/X (sky130_fd_sc_hd__buf_6)
+   1.126   21.730 v _14704_/X (sky130_fd_sc_hd__mux4_1)
+   0.703   22.433 v _14705_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   22.433 v _29069_/D (sky130_fd_sc_hd__dfxtp_1)
+           22.433   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.779   32.779   clock network delay (propagated)
+  -0.500   32.279   clock uncertainty
+   0.041   32.320   clock reconvergence pessimism
+           32.320 ^ _29069_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.272   32.048   library setup time
+           32.048   data required time
+-----------------------------------------------------------
+           32.048   data required time
+          -22.433   data arrival time
+-----------------------------------------------------------
+            9.615   slack (MET)
+
+
+RPT u_feat_buf.g_sram[0].u_sram p1 read_hold
+Startpoint: u_feat_buf.g_sram[0].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29072_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.242   17.242   clock network delay (propagated)
+   0.000   17.242 v u_feat_buf.g_sram[0].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.363   17.605 ^ u_feat_buf.g_sram[0].u_sram/dout1[4] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.174   17.779 ^ wire1903/X (sky130_fd_sc_hd__clkbuf_2)
+   0.259   18.038 ^ wire1902/X (sky130_fd_sc_hd__buf_12)
+   0.272   18.310 ^ wire1901/X (sky130_fd_sc_hd__buf_4)
+   0.146   18.456 ^ wire1900/X (sky130_fd_sc_hd__buf_6)
+   0.150   18.606 ^ wire1899/X (sky130_fd_sc_hd__buf_6)
+   0.277   18.883 ^ wire1898/X (sky130_fd_sc_hd__buf_12)
+   0.295   19.179 ^ wire1897/X (sky130_fd_sc_hd__buf_6)
+   0.126   19.305 ^ wire1896/X (sky130_fd_sc_hd__buf_6)
+   0.393   19.698 ^ _14716_/X (sky130_fd_sc_hd__mux4_1)
+   0.224   19.923 ^ _14717_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   19.923 ^ _29072_/D (sky130_fd_sc_hd__dfxtp_4)
+           19.923   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.090    3.090   clock network delay (propagated)
+   0.250    3.340   clock uncertainty
+  -0.041    3.299   clock reconvergence pessimism
+            3.299 ^ _29072_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.061    3.237   library hold time
+            3.237   data required time
+-----------------------------------------------------------
+            3.237   data required time
+          -19.923   data arrival time
+-----------------------------------------------------------
+           16.685   slack (MET)
+
+
+RPT u_feat_buf.g_sram[0].u_sram in into_setup
+Startpoint: _29653_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[0].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.749    2.749   clock network delay (propagated)
+   0.000    2.749 ^ _29653_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.807    3.556 v _29653_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.402    3.959 v fanout2468/X (sky130_fd_sc_hd__clkbuf_4)
+   0.410    4.369 v fanout2467/X (sky130_fd_sc_hd__clkbuf_4)
+   0.299    4.668 ^ _14316_/Y (sky130_fd_sc_hd__nor2_1)
+   0.363    5.031 ^ max_cap159/X (sky130_fd_sc_hd__clkbuf_2)
+   0.434    5.465 ^ fanout1187/X (sky130_fd_sc_hd__buf_4)
+   0.369    5.834 ^ _14744_/X (sky130_fd_sc_hd__a211o_1)
+   0.197    6.031 v _14745_/Y (sky130_fd_sc_hd__o21ai_2)
+   0.413    6.443 v wire495/X (sky130_fd_sc_hd__buf_2)
+   0.351    6.795 v wire494/X (sky130_fd_sc_hd__clkbuf_8)
+   0.255    7.050 v wire493/X (sky130_fd_sc_hd__buf_8)
+   0.281    7.331 v wire492/X (sky130_fd_sc_hd__clkbuf_16)
+   0.253    7.584 v wire491/X (sky130_fd_sc_hd__buf_12)
+   0.293    7.877 v fanout489/X (sky130_fd_sc_hd__buf_8)
+   1.156    9.033 v _14778_/X (sky130_fd_sc_hd__or4_4)
+   0.394    9.427 v wire350/X (sky130_fd_sc_hd__clkbuf_16)
+   0.320    9.747 v wire349/X (sky130_fd_sc_hd__buf_12)
+   0.018    9.765 v u_feat_buf.g_sram[0].u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            9.765   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.361   32.361   clock network delay (propagated)
+  -0.500   31.861   clock uncertainty
+   0.082   31.943   clock reconvergence pessimism
+           31.943 ^ u_feat_buf.g_sram[0].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.103   31.840   library setup time
+           31.840   data required time
+-----------------------------------------------------------
+           31.840   data required time
+           -9.765   data arrival time
+-----------------------------------------------------------
+           22.075   slack (MET)
+
+
+RPT u_feat_buf.g_sram[0].u_sram in into_hold
+Startpoint: _28410_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[0].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.767    2.767   clock network delay (propagated)
+   0.000    2.767 ^ _28410_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.697    3.464 ^ _28410_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.370    3.834 ^ _14676_/X (sky130_fd_sc_hd__mux2_8)
+   0.313    4.147 ^ wire1139/X (sky130_fd_sc_hd__buf_12)
+   0.440    4.587 ^ wire1138/X (sky130_fd_sc_hd__buf_12)
+   0.060    4.647 ^ u_feat_buf.g_sram[0].u_sram/din0[4] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            4.647   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.135    3.135   clock network delay (propagated)
+   0.250    3.385   clock uncertainty
+  -0.041    3.344   clock reconvergence pessimism
+            3.344 ^ u_feat_buf.g_sram[0].u_sram/clk0 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.056    3.288   library hold time
+            3.288   data required time
+-----------------------------------------------------------
+            3.288   data required time
+           -4.647   data arrival time
+-----------------------------------------------------------
+            1.359   slack (MET)
+
+
+NPINS u_feat_buf.g_sram[1].u_sram inputs 31
+RPT u_feat_buf.g_sram[1].u_sram p0 read_setup
+No paths found.
+RPT u_feat_buf.g_sram[1].u_sram p0 read_hold
+No paths found.
+RPT u_feat_buf.g_sram[1].u_sram p1 read_setup
+Startpoint: u_feat_buf.g_sram[1].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29069_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.563   17.563   clock network delay (propagated)
+   0.000   17.563 v u_feat_buf.g_sram[1].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.409   17.972 v u_feat_buf.g_sram[1].u_sram/dout1[1] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.301   18.273 v wire1864/X (sky130_fd_sc_hd__clkbuf_8)
+   0.387   18.660 v wire1863/X (sky130_fd_sc_hd__clkbuf_8)
+   0.285   18.945 v wire1862/X (sky130_fd_sc_hd__buf_4)
+   1.156   20.101 v _14704_/X (sky130_fd_sc_hd__mux4_1)
+   0.703   20.804 v _14705_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   20.804 v _29069_/D (sky130_fd_sc_hd__dfxtp_1)
+           20.804   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.779   32.779   clock network delay (propagated)
+  -0.500   32.279   clock uncertainty
+   0.041   32.320   clock reconvergence pessimism
+           32.320 ^ _29069_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.272   32.048   library setup time
+           32.048   data required time
+-----------------------------------------------------------
+           32.048   data required time
+          -20.804   data arrival time
+-----------------------------------------------------------
+           11.244   slack (MET)
+
+
+RPT u_feat_buf.g_sram[1].u_sram p1 read_hold
+Startpoint: u_feat_buf.g_sram[1].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29072_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.319   17.319   clock network delay (propagated)
+   0.000   17.319 v u_feat_buf.g_sram[1].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.401   17.720 ^ u_feat_buf.g_sram[1].u_sram/dout1[4] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.251   17.971 ^ wire1855/X (sky130_fd_sc_hd__buf_12)
+   0.309   18.280 ^ wire1854/X (sky130_fd_sc_hd__clkbuf_2)
+   0.160   18.440 ^ wire1853/X (sky130_fd_sc_hd__buf_4)
+   0.413   18.854 ^ _14716_/X (sky130_fd_sc_hd__mux4_1)
+   0.224   19.078 ^ _14717_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   19.078 ^ _29072_/D (sky130_fd_sc_hd__dfxtp_4)
+           19.078   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.090    3.090   clock network delay (propagated)
+   0.250    3.340   clock uncertainty
+  -0.041    3.299   clock reconvergence pessimism
+            3.299 ^ _29072_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.061    3.237   library hold time
+            3.237   data required time
+-----------------------------------------------------------
+            3.237   data required time
+          -19.078   data arrival time
+-----------------------------------------------------------
+           15.841   slack (MET)
+
+
+RPT u_feat_buf.g_sram[1].u_sram in into_setup
+Startpoint: _29653_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[1].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.749    2.749   clock network delay (propagated)
+   0.000    2.749 ^ _29653_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.807    3.556 v _29653_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.402    3.959 v fanout2468/X (sky130_fd_sc_hd__clkbuf_4)
+   0.410    4.369 v fanout2467/X (sky130_fd_sc_hd__clkbuf_4)
+   0.299    4.668 ^ _14316_/Y (sky130_fd_sc_hd__nor2_1)
+   0.363    5.031 ^ max_cap159/X (sky130_fd_sc_hd__clkbuf_2)
+   0.434    5.465 ^ fanout1187/X (sky130_fd_sc_hd__buf_4)
+   0.369    5.834 ^ _14744_/X (sky130_fd_sc_hd__a211o_1)
+   0.197    6.031 v _14745_/Y (sky130_fd_sc_hd__o21ai_2)
+   0.413    6.443 v wire495/X (sky130_fd_sc_hd__buf_2)
+   0.351    6.795 v wire494/X (sky130_fd_sc_hd__clkbuf_8)
+   0.255    7.050 v wire493/X (sky130_fd_sc_hd__buf_8)
+   0.281    7.331 v wire492/X (sky130_fd_sc_hd__clkbuf_16)
+   0.253    7.584 v wire491/X (sky130_fd_sc_hd__buf_12)
+   0.293    7.877 v fanout489/X (sky130_fd_sc_hd__buf_8)
+   1.315    9.193 v _14776_/X (sky130_fd_sc_hd__or4b_4)
+   0.012    9.205 v u_feat_buf.g_sram[1].u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            9.205   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.443   32.443   clock network delay (propagated)
+  -0.500   31.943   clock uncertainty
+   0.082   32.025   clock reconvergence pessimism
+           32.025 ^ u_feat_buf.g_sram[1].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.103   31.922   library setup time
+           31.922   data required time
+-----------------------------------------------------------
+           31.922   data required time
+           -9.205   data arrival time
+-----------------------------------------------------------
+           22.717   slack (MET)
+
+
+RPT u_feat_buf.g_sram[1].u_sram in into_hold
+Startpoint: _28362_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[1].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.777    2.777   clock network delay (propagated)
+   0.000    2.777 ^ _28362_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.648    3.425 ^ _28362_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.357    3.783 ^ _14657_/X (sky130_fd_sc_hd__mux2_4)
+   0.252    4.034 ^ load_slew156/X (sky130_fd_sc_hd__clkbuf_2)
+   0.000    4.035 ^ u_feat_buf.g_sram[1].u_sram/addr0[2] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            4.035   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   2.624    2.624   clock network delay (propagated)
+   0.250    2.874   clock uncertainty
+  -0.041    2.833   clock reconvergence pessimism
+            2.833 ^ u_feat_buf.g_sram[1].u_sram/clk0 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.056    2.777   library hold time
+            2.777   data required time
+-----------------------------------------------------------
+            2.777   data required time
+           -4.035   data arrival time
+-----------------------------------------------------------
+            1.258   slack (MET)
+
+
+NPINS u_feat_buf.g_sram[2].u_sram inputs 31
+RPT u_feat_buf.g_sram[2].u_sram p0 read_setup
+No paths found.
+RPT u_feat_buf.g_sram[2].u_sram p0 read_hold
+No paths found.
+RPT u_feat_buf.g_sram[2].u_sram p1 read_setup
+Startpoint: u_feat_buf.g_sram[2].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29068_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.492   17.492   clock network delay (propagated)
+   0.000   17.492 v u_feat_buf.g_sram[2].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.397   17.890 v u_feat_buf.g_sram[2].u_sram/dout1[0] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.339   18.228 v wire1843/X (sky130_fd_sc_hd__clkbuf_2)
+   0.365   18.593 v wire1842/X (sky130_fd_sc_hd__clkbuf_2)
+   0.390   18.983 v wire1841/X (sky130_fd_sc_hd__buf_4)
+   0.299   19.282 v wire1840/X (sky130_fd_sc_hd__buf_4)
+   1.147   20.429 v _14701_/X (sky130_fd_sc_hd__mux4_1)
+   0.711   21.140 v _14702_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   21.140 v _29068_/D (sky130_fd_sc_hd__dfxtp_1)
+           21.140   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.779   32.779   clock network delay (propagated)
+  -0.500   32.279   clock uncertainty
+   0.079   32.358   clock reconvergence pessimism
+           32.358 ^ _29068_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.273   32.085   library setup time
+           32.085   data required time
+-----------------------------------------------------------
+           32.085   data required time
+          -21.140   data arrival time
+-----------------------------------------------------------
+           10.945   slack (MET)
+
+
+RPT u_feat_buf.g_sram[2].u_sram p1 read_hold
+Startpoint: u_feat_buf.g_sram[2].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29070_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.255   17.255   clock network delay (propagated)
+   0.000   17.255 v u_feat_buf.g_sram[2].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.382   17.637 ^ u_feat_buf.g_sram[2].u_sram/dout1[2] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.431   18.067 ^ _14709_/X (sky130_fd_sc_hd__mux2_8)
+   0.448   18.516 ^ _14710_/X (sky130_fd_sc_hd__a221o_1)
+   0.220   18.736 ^ _14711_/X (sky130_fd_sc_hd__o21a_1)
+   0.000   18.736 ^ _29070_/D (sky130_fd_sc_hd__dfxtp_4)
+           18.736   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.071    3.071   clock network delay (propagated)
+   0.250    3.321   clock uncertainty
+  -0.079    3.242   clock reconvergence pessimism
+            3.242 ^ _29070_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.062    3.180   library hold time
+            3.180   data required time
+-----------------------------------------------------------
+            3.180   data required time
+          -18.736   data arrival time
+-----------------------------------------------------------
+           15.556   slack (MET)
+
+
+RPT u_feat_buf.g_sram[2].u_sram in into_setup
+Startpoint: _29653_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[2].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.749    2.749   clock network delay (propagated)
+   0.000    2.749 ^ _29653_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.807    3.556 v _29653_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.402    3.959 v fanout2468/X (sky130_fd_sc_hd__clkbuf_4)
+   0.410    4.369 v fanout2467/X (sky130_fd_sc_hd__clkbuf_4)
+   0.299    4.668 ^ _14316_/Y (sky130_fd_sc_hd__nor2_1)
+   0.363    5.031 ^ max_cap159/X (sky130_fd_sc_hd__clkbuf_2)
+   0.434    5.465 ^ fanout1187/X (sky130_fd_sc_hd__buf_4)
+   0.369    5.834 ^ _14744_/X (sky130_fd_sc_hd__a211o_1)
+   0.197    6.031 v _14745_/Y (sky130_fd_sc_hd__o21ai_2)
+   0.413    6.443 v wire495/X (sky130_fd_sc_hd__buf_2)
+   0.351    6.795 v wire494/X (sky130_fd_sc_hd__clkbuf_8)
+   0.255    7.050 v wire493/X (sky130_fd_sc_hd__buf_8)
+   0.281    7.331 v wire492/X (sky130_fd_sc_hd__clkbuf_16)
+   0.253    7.584 v wire491/X (sky130_fd_sc_hd__buf_12)
+   0.308    7.892 v wire490/X (sky130_fd_sc_hd__buf_4)
+   1.230    9.122 v _14774_/X (sky130_fd_sc_hd__or4_4)
+   0.014    9.136 v u_feat_buf.g_sram[2].u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            9.136   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.363   32.363   clock network delay (propagated)
+  -0.500   31.863   clock uncertainty
+   0.041   31.904   clock reconvergence pessimism
+           31.904 ^ u_feat_buf.g_sram[2].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.103   31.801   library setup time
+           31.801   data required time
+-----------------------------------------------------------
+           31.801   data required time
+           -9.136   data arrival time
+-----------------------------------------------------------
+           22.665   slack (MET)
+
+
+RPT u_feat_buf.g_sram[2].u_sram in into_hold
+Startpoint: _28413_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[2].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.778    2.778   clock network delay (propagated)
+   0.000    2.778 ^ _28413_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.688    3.467 ^ _28413_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.585    4.052 ^ _14679_/X (sky130_fd_sc_hd__mux2_8)
+   0.009    4.061 ^ u_feat_buf.g_sram[2].u_sram/din0[7] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            4.061   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.069    3.069   clock network delay (propagated)
+   0.250    3.319   clock uncertainty
+  -0.250    3.069   clock reconvergence pessimism
+            3.069 ^ u_feat_buf.g_sram[2].u_sram/clk0 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.056    3.013   library hold time
+            3.013   data required time
+-----------------------------------------------------------
+            3.013   data required time
+           -4.061   data arrival time
+-----------------------------------------------------------
+            1.048   slack (MET)
+
+
+NPINS u_feat_buf.g_sram[3].u_sram inputs 31
+RPT u_feat_buf.g_sram[3].u_sram p0 read_setup
+No paths found.
+RPT u_feat_buf.g_sram[3].u_sram p0 read_hold
+No paths found.
+RPT u_feat_buf.g_sram[3].u_sram p1 read_setup
+Startpoint: u_feat_buf.g_sram[3].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29068_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.453   17.453   clock network delay (propagated)
+   0.000   17.453 v u_feat_buf.g_sram[3].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.413   17.866 v u_feat_buf.g_sram[3].u_sram/dout1[0] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.284   18.150 v wire1821/X (sky130_fd_sc_hd__clkbuf_8)
+   0.358   18.509 v wire1820/X (sky130_fd_sc_hd__clkbuf_8)
+   0.298   18.807 v wire1819/X (sky130_fd_sc_hd__buf_4)
+   0.203   19.010 v wire1818/X (sky130_fd_sc_hd__buf_6)
+   0.202   19.212 v wire1817/X (sky130_fd_sc_hd__buf_6)
+   0.242   19.454 v wire1816/X (sky130_fd_sc_hd__buf_4)
+   0.276   19.731 v wire1815/X (sky130_fd_sc_hd__buf_6)
+   0.343   20.073 v wire1814/X (sky130_fd_sc_hd__buf_6)
+   0.271   20.345 v wire1813/X (sky130_fd_sc_hd__buf_6)
+   0.198   20.543 v wire1812/X (sky130_fd_sc_hd__buf_6)
+   1.136   21.679 v _14701_/X (sky130_fd_sc_hd__mux4_1)
+   0.711   22.390 v _14702_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   22.390 v _29068_/D (sky130_fd_sc_hd__dfxtp_1)
+           22.390   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.779   32.779   clock network delay (propagated)
+  -0.500   32.279   clock uncertainty
+   0.079   32.358   clock reconvergence pessimism
+           32.358 ^ _29068_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.273   32.085   library setup time
+           32.085   data required time
+-----------------------------------------------------------
+           32.085   data required time
+          -22.390   data arrival time
+-----------------------------------------------------------
+            9.695   slack (MET)
+
+
+RPT u_feat_buf.g_sram[3].u_sram p1 read_hold
+Startpoint: u_feat_buf.g_sram[3].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29070_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.219   17.219   clock network delay (propagated)
+   0.000   17.219 v u_feat_buf.g_sram[3].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.363   17.582 ^ u_feat_buf.g_sram[3].u_sram/dout1[2] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.186   17.769 ^ wire1801/X (sky130_fd_sc_hd__clkbuf_2)
+   0.274   18.043 ^ wire1800/X (sky130_fd_sc_hd__buf_12)
+   0.299   18.341 ^ wire1799/X (sky130_fd_sc_hd__buf_4)
+   0.145   18.486 ^ wire1798/X (sky130_fd_sc_hd__buf_6)
+   0.147   18.634 ^ wire1797/X (sky130_fd_sc_hd__buf_6)
+   0.452   19.085 ^ _14709_/X (sky130_fd_sc_hd__mux2_8)
+   0.448   19.534 ^ _14710_/X (sky130_fd_sc_hd__a221o_1)
+   0.220   19.754 ^ _14711_/X (sky130_fd_sc_hd__o21a_1)
+   0.000   19.754 ^ _29070_/D (sky130_fd_sc_hd__dfxtp_4)
+           19.754   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.071    3.071   clock network delay (propagated)
+   0.250    3.321   clock uncertainty
+  -0.079    3.242   clock reconvergence pessimism
+            3.242 ^ _29070_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.062    3.180   library hold time
+            3.180   data required time
+-----------------------------------------------------------
+            3.180   data required time
+          -19.754   data arrival time
+-----------------------------------------------------------
+           16.574   slack (MET)
+
+
+RPT u_feat_buf.g_sram[3].u_sram in into_setup
+Startpoint: _29653_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[3].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.749    2.749   clock network delay (propagated)
+   0.000    2.749 ^ _29653_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.807    3.556 v _29653_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.402    3.959 v fanout2468/X (sky130_fd_sc_hd__clkbuf_4)
+   0.410    4.369 v fanout2467/X (sky130_fd_sc_hd__clkbuf_4)
+   0.299    4.668 ^ _14316_/Y (sky130_fd_sc_hd__nor2_1)
+   0.363    5.031 ^ max_cap159/X (sky130_fd_sc_hd__clkbuf_2)
+   0.434    5.465 ^ fanout1187/X (sky130_fd_sc_hd__buf_4)
+   0.369    5.834 ^ _14744_/X (sky130_fd_sc_hd__a211o_1)
+   0.197    6.031 v _14745_/Y (sky130_fd_sc_hd__o21ai_2)
+   0.413    6.443 v wire495/X (sky130_fd_sc_hd__buf_2)
+   0.351    6.795 v wire494/X (sky130_fd_sc_hd__clkbuf_8)
+   0.255    7.050 v wire493/X (sky130_fd_sc_hd__buf_8)
+   0.281    7.331 v wire492/X (sky130_fd_sc_hd__clkbuf_16)
+   0.253    7.584 v wire491/X (sky130_fd_sc_hd__buf_12)
+   0.293    7.877 v fanout489/X (sky130_fd_sc_hd__buf_8)
+   1.279    9.156 v _14771_/X (sky130_fd_sc_hd__or4b_4)
+   0.375    9.531 v wire353/X (sky130_fd_sc_hd__buf_12)
+   0.319    9.850 v wire352/X (sky130_fd_sc_hd__buf_12)
+   0.027    9.876 v u_feat_buf.g_sram[3].u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            9.876   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.326   32.326   clock network delay (propagated)
+  -0.500   31.826   clock uncertainty
+   0.041   31.867   clock reconvergence pessimism
+           31.867 ^ u_feat_buf.g_sram[3].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.103   31.764   library setup time
+           31.764   data required time
+-----------------------------------------------------------
+           31.764   data required time
+           -9.876   data arrival time
+-----------------------------------------------------------
+           21.888   slack (MET)
+
+
+RPT u_feat_buf.g_sram[3].u_sram in into_hold
+Startpoint: _28408_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[3].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.767    2.767   clock network delay (propagated)
+   0.000    2.767 ^ _28408_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.655    3.421 ^ _28408_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.373    3.794 ^ _14674_/X (sky130_fd_sc_hd__mux2_2)
+   0.349    4.143 ^ wire1145/X (sky130_fd_sc_hd__buf_12)
+   0.377    4.520 ^ wire1144/X (sky130_fd_sc_hd__buf_12)
+   0.033    4.552 ^ u_feat_buf.g_sram[3].u_sram/din0[2] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            4.552   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.041    3.041   clock network delay (propagated)
+   0.250    3.291   clock uncertainty
+  -0.079    3.212   clock reconvergence pessimism
+            3.212 ^ u_feat_buf.g_sram[3].u_sram/clk0 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.056    3.156   library hold time
+            3.156   data required time
+-----------------------------------------------------------
+            3.156   data required time
+           -4.552   data arrival time
+-----------------------------------------------------------
+            1.397   slack (MET)
+
+
+NPINS u_feat_buf.g_sram[4].u_sram inputs 31
+RPT u_feat_buf.g_sram[4].u_sram p0 read_setup
+No paths found.
+RPT u_feat_buf.g_sram[4].u_sram p0 read_hold
+No paths found.
+RPT u_feat_buf.g_sram[4].u_sram p1 read_setup
+Startpoint: u_feat_buf.g_sram[4].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29069_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.590   17.590   clock network delay (propagated)
+   0.000   17.590 v u_feat_buf.g_sram[4].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.409   17.999 v u_feat_buf.g_sram[4].u_sram/dout1[1] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.279   18.279 v wire1743/X (sky130_fd_sc_hd__clkbuf_8)
+   0.366   18.644 v wire1742/X (sky130_fd_sc_hd__clkbuf_8)
+   0.300   18.944 v wire1741/X (sky130_fd_sc_hd__buf_4)
+   0.203   19.147 v wire1740/X (sky130_fd_sc_hd__buf_6)
+   0.188   19.335 v wire1739/X (sky130_fd_sc_hd__buf_6)
+   0.370   19.705 v wire1738/X (sky130_fd_sc_hd__buf_4)
+   0.369   20.074 v wire1737/X (sky130_fd_sc_hd__buf_6)
+   0.239   20.314 v wire1736/X (sky130_fd_sc_hd__buf_6)
+   1.337   21.650 v _14703_/X (sky130_fd_sc_hd__mux4_2)
+   0.405   22.055 v wire1127/X (sky130_fd_sc_hd__buf_8)
+   0.657   22.712 v _14705_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   22.712 v _29069_/D (sky130_fd_sc_hd__dfxtp_1)
+           22.712   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.779   32.779   clock network delay (propagated)
+  -0.500   32.279   clock uncertainty
+   0.041   32.320   clock reconvergence pessimism
+           32.320 ^ _29069_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.272   32.048   library setup time
+           32.048   data required time
+-----------------------------------------------------------
+           32.048   data required time
+          -22.712   data arrival time
+-----------------------------------------------------------
+            9.336   slack (MET)
+
+
+RPT u_feat_buf.g_sram[4].u_sram p1 read_hold
+Startpoint: u_feat_buf.g_sram[4].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29073_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.344   17.344   clock network delay (propagated)
+   0.000   17.344 v u_feat_buf.g_sram[4].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.375   17.719 ^ u_feat_buf.g_sram[4].u_sram/dout1[5] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.203   17.922 ^ wire1711/X (sky130_fd_sc_hd__buf_6)
+   0.285   18.207 ^ wire1710/X (sky130_fd_sc_hd__buf_6)
+   0.228   18.435 ^ wire1709/X (sky130_fd_sc_hd__buf_4)
+   0.144   18.579 ^ wire1708/X (sky130_fd_sc_hd__buf_6)
+   0.148   18.728 ^ wire1707/X (sky130_fd_sc_hd__buf_6)
+   0.237   18.964 ^ wire1706/X (sky130_fd_sc_hd__buf_12)
+   0.228   19.192 ^ wire1705/X (sky130_fd_sc_hd__buf_6)
+   0.129   19.321 ^ wire1704/X (sky130_fd_sc_hd__buf_6)
+   0.719   20.040 ^ _14718_/X (sky130_fd_sc_hd__mux4_2)
+   0.335   20.375 ^ wire1123/X (sky130_fd_sc_hd__buf_8)
+   0.234   20.609 ^ _14720_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   20.609 ^ _29073_/D (sky130_fd_sc_hd__dfxtp_2)
+           20.609   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.090    3.090   clock network delay (propagated)
+   0.250    3.340   clock uncertainty
+  -0.041    3.299   clock reconvergence pessimism
+            3.299 ^ _29073_/CLK (sky130_fd_sc_hd__dfxtp_2)
+  -0.063    3.236   library hold time
+            3.236   data required time
+-----------------------------------------------------------
+            3.236   data required time
+          -20.609   data arrival time
+-----------------------------------------------------------
+           17.373   slack (MET)
+
+
+RPT u_feat_buf.g_sram[4].u_sram in into_setup
+Startpoint: _29653_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[4].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.749    2.749   clock network delay (propagated)
+   0.000    2.749 ^ _29653_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.807    3.556 v _29653_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.402    3.959 v fanout2468/X (sky130_fd_sc_hd__clkbuf_4)
+   0.410    4.369 v fanout2467/X (sky130_fd_sc_hd__clkbuf_4)
+   0.299    4.668 ^ _14316_/Y (sky130_fd_sc_hd__nor2_1)
+   0.363    5.031 ^ max_cap159/X (sky130_fd_sc_hd__clkbuf_2)
+   0.434    5.465 ^ fanout1187/X (sky130_fd_sc_hd__buf_4)
+   0.466    5.931 ^ fanout1185/X (sky130_fd_sc_hd__buf_4)
+   0.228    6.159 v _14748_/Y (sky130_fd_sc_hd__a211oi_2)
+   0.303    6.461 v wire96/X (sky130_fd_sc_hd__clkbuf_2)
+   0.308    6.769 v wire824/X (sky130_fd_sc_hd__clkbuf_2)
+   0.322    7.091 v wire823/X (sky130_fd_sc_hd__clkbuf_4)
+   0.301    7.392 v wire822/X (sky130_fd_sc_hd__buf_4)
+   0.267    7.659 v wire821/X (sky130_fd_sc_hd__clkbuf_8)
+   0.246    7.905 v wire820/X (sky130_fd_sc_hd__buf_6)
+   0.218    8.124 v wire819/X (sky130_fd_sc_hd__buf_8)
+   0.224    8.347 v wire818/X (sky130_fd_sc_hd__buf_8)
+   0.258    8.605 v wire817/X (sky130_fd_sc_hd__clkbuf_16)
+   0.258    8.863 v wire816/X (sky130_fd_sc_hd__clkbuf_16)
+   0.225    9.088 v wire815/X (sky130_fd_sc_hd__buf_12)
+   0.221    9.308 v wire814/X (sky130_fd_sc_hd__buf_12)
+   0.222    9.530 v wire813/X (sky130_fd_sc_hd__buf_12)
+   0.220    9.750 v wire812/X (sky130_fd_sc_hd__buf_12)
+   0.220    9.970 v wire811/X (sky130_fd_sc_hd__buf_12)
+   0.222   10.192 v wire810/X (sky130_fd_sc_hd__buf_12)
+   1.133   11.325 v _14769_/X (sky130_fd_sc_hd__or4_4)
+   0.360   11.684 v wire357/X (sky130_fd_sc_hd__buf_12)
+   0.308   11.993 v wire356/X (sky130_fd_sc_hd__buf_12)
+   0.025   12.018 v u_feat_buf.g_sram[4].u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+           12.018   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.467   32.467   clock network delay (propagated)
+  -0.500   31.967   clock uncertainty
+   0.082   32.049   clock reconvergence pessimism
+           32.049 ^ u_feat_buf.g_sram[4].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.103   31.946   library setup time
+           31.946   data required time
+-----------------------------------------------------------
+           31.946   data required time
+          -12.018   data arrival time
+-----------------------------------------------------------
+           19.928   slack (MET)
+
+
+RPT u_feat_buf.g_sram[4].u_sram in into_hold
+Startpoint: _28410_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[4].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.767    2.767   clock network delay (propagated)
+   0.000    2.767 ^ _28410_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.697    3.464 ^ _28410_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.370    3.834 ^ _14676_/X (sky130_fd_sc_hd__mux2_8)
+   0.313    4.147 ^ wire1139/X (sky130_fd_sc_hd__buf_12)
+   0.440    4.587 ^ wire1138/X (sky130_fd_sc_hd__buf_12)
+   0.060    4.646 ^ u_feat_buf.g_sram[4].u_sram/din0[4] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            4.646   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.135    3.135   clock network delay (propagated)
+   0.250    3.385   clock uncertainty
+  -0.041    3.344   clock reconvergence pessimism
+            3.344 ^ u_feat_buf.g_sram[4].u_sram/clk0 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.056    3.288   library hold time
+            3.288   data required time
+-----------------------------------------------------------
+            3.288   data required time
+           -4.646   data arrival time
+-----------------------------------------------------------
+            1.358   slack (MET)
+
+
+NPINS u_feat_buf.g_sram[5].u_sram inputs 31
+RPT u_feat_buf.g_sram[5].u_sram p0 read_setup
+No paths found.
+RPT u_feat_buf.g_sram[5].u_sram p0 read_hold
+No paths found.
+RPT u_feat_buf.g_sram[5].u_sram p1 read_setup
+Startpoint: u_feat_buf.g_sram[5].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29071_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.578   17.578   clock network delay (propagated)
+   0.000   17.578 v u_feat_buf.g_sram[5].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.412   17.989 v u_feat_buf.g_sram[5].u_sram/dout1[3] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.273   18.262 v wire1678/X (sky130_fd_sc_hd__buf_6)
+   0.405   18.667 v wire1677/X (sky130_fd_sc_hd__clkbuf_8)
+   0.303   18.970 v wire1676/X (sky130_fd_sc_hd__buf_4)
+   1.336   20.307 v _14712_/X (sky130_fd_sc_hd__mux4_2)
+   0.420   20.727 v wire1125/X (sky130_fd_sc_hd__buf_8)
+   0.663   21.389 v _14714_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   21.390 v _29071_/D (sky130_fd_sc_hd__dfxtp_4)
+           21.390   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.796   32.796   clock network delay (propagated)
+  -0.500   32.296   clock uncertainty
+   0.041   32.337   clock reconvergence pessimism
+           32.337 ^ _29071_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.273   32.065   library setup time
+           32.065   data required time
+-----------------------------------------------------------
+           32.065   data required time
+          -21.390   data arrival time
+-----------------------------------------------------------
+           10.675   slack (MET)
+
+
+RPT u_feat_buf.g_sram[5].u_sram p1 read_hold
+Startpoint: u_feat_buf.g_sram[5].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29072_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.332   17.332   clock network delay (propagated)
+   0.000   17.332 v u_feat_buf.g_sram[5].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.399   17.731 ^ u_feat_buf.g_sram[5].u_sram/dout1[4] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.242   17.973 ^ wire1675/X (sky130_fd_sc_hd__buf_12)
+   0.293   18.266 ^ wire1674/X (sky130_fd_sc_hd__clkbuf_2)
+   0.158   18.424 ^ wire1673/X (sky130_fd_sc_hd__buf_4)
+   0.723   19.148 ^ _14715_/X (sky130_fd_sc_hd__mux4_2)
+   0.352   19.499 ^ wire1124/X (sky130_fd_sc_hd__buf_8)
+   0.239   19.738 ^ _14717_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   19.738 ^ _29072_/D (sky130_fd_sc_hd__dfxtp_4)
+           19.738   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.090    3.090   clock network delay (propagated)
+   0.250    3.340   clock uncertainty
+  -0.041    3.299   clock reconvergence pessimism
+            3.299 ^ _29072_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.061    3.237   library hold time
+            3.237   data required time
+-----------------------------------------------------------
+            3.237   data required time
+          -19.738   data arrival time
+-----------------------------------------------------------
+           16.500   slack (MET)
+
+
+RPT u_feat_buf.g_sram[5].u_sram in into_setup
+Startpoint: _29653_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[5].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.749    2.749   clock network delay (propagated)
+   0.000    2.749 ^ _29653_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.807    3.556 v _29653_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.402    3.959 v fanout2468/X (sky130_fd_sc_hd__clkbuf_4)
+   0.410    4.369 v fanout2467/X (sky130_fd_sc_hd__clkbuf_4)
+   0.299    4.668 ^ _14316_/Y (sky130_fd_sc_hd__nor2_1)
+   0.363    5.031 ^ max_cap159/X (sky130_fd_sc_hd__clkbuf_2)
+   0.434    5.465 ^ fanout1187/X (sky130_fd_sc_hd__buf_4)
+   0.466    5.931 ^ fanout1185/X (sky130_fd_sc_hd__buf_4)
+   0.909    6.840 v _14696_/X (sky130_fd_sc_hd__mux2_1)
+   0.768    7.607 v _14697_/X (sky130_fd_sc_hd__mux2_8)
+   0.370    7.977 v wire49/X (sky130_fd_sc_hd__buf_12)
+   0.352    8.329 v max_length519/X (sky130_fd_sc_hd__buf_12)
+   0.330    8.659 v max_length518/X (sky130_fd_sc_hd__buf_12)
+   0.324    8.983 v max_length517/X (sky130_fd_sc_hd__buf_8)
+   0.330    9.313 v wire16/X (sky130_fd_sc_hd__buf_12)
+   0.302    9.615 v load_slew513/X (sky130_fd_sc_hd__clkbuf_2)
+   0.000    9.615 v u_feat_buf.g_sram[5].u_sram/addr1[8] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            9.615   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.457   32.457   clock network delay (propagated)
+  -0.500   31.957   clock uncertainty
+   0.082   32.039   clock reconvergence pessimism
+           32.039 ^ u_feat_buf.g_sram[5].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.103   31.936   library setup time
+           31.936   data required time
+-----------------------------------------------------------
+           31.936   data required time
+           -9.615   data arrival time
+-----------------------------------------------------------
+           22.321   slack (MET)
+
+
+RPT u_feat_buf.g_sram[5].u_sram in into_hold
+Startpoint: _28410_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[5].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.767    2.767   clock network delay (propagated)
+   0.000    2.767 ^ _28410_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.697    3.464 ^ _28410_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.370    3.834 ^ _14676_/X (sky130_fd_sc_hd__mux2_8)
+   0.313    4.147 ^ wire1139/X (sky130_fd_sc_hd__buf_12)
+   0.440    4.587 ^ wire1138/X (sky130_fd_sc_hd__buf_12)
+   0.002    4.589 ^ u_feat_buf.g_sram[5].u_sram/din0[4] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            4.589   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   2.712    2.712   clock network delay (propagated)
+   0.250    2.962   clock uncertainty
+  -0.041    2.920   clock reconvergence pessimism
+            2.920 ^ u_feat_buf.g_sram[5].u_sram/clk0 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.056    2.864   library hold time
+            2.864   data required time
+-----------------------------------------------------------
+            2.864   data required time
+           -4.589   data arrival time
+-----------------------------------------------------------
+            1.725   slack (MET)
+
+
+NPINS u_feat_buf.g_sram[6].u_sram inputs 31
+RPT u_feat_buf.g_sram[6].u_sram p0 read_setup
+No paths found.
+RPT u_feat_buf.g_sram[6].u_sram p0 read_hold
+No paths found.
+RPT u_feat_buf.g_sram[6].u_sram p1 read_setup
+Startpoint: u_feat_buf.g_sram[6].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29068_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.531   17.531   clock network delay (propagated)
+   0.000   17.531 v u_feat_buf.g_sram[6].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.400   17.931 v u_feat_buf.g_sram[6].u_sram/dout1[0] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.353   18.285 v wire1663/X (sky130_fd_sc_hd__clkbuf_2)
+   0.373   18.657 v wire1662/X (sky130_fd_sc_hd__clkbuf_2)
+   0.370   19.027 v wire1661/X (sky130_fd_sc_hd__buf_4)
+   0.288   19.314 v wire1660/X (sky130_fd_sc_hd__buf_4)
+   1.325   20.639 v _14700_/X (sky130_fd_sc_hd__mux4_2)
+   0.407   21.046 v wire1128/X (sky130_fd_sc_hd__buf_6)
+   0.672   21.719 v _14702_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   21.719 v _29068_/D (sky130_fd_sc_hd__dfxtp_1)
+           21.719   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.779   32.779   clock network delay (propagated)
+  -0.500   32.279   clock uncertainty
+   0.079   32.358   clock reconvergence pessimism
+           32.358 ^ _29068_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.273   32.085   library setup time
+           32.085   data required time
+-----------------------------------------------------------
+           32.085   data required time
+          -21.719   data arrival time
+-----------------------------------------------------------
+           10.366   slack (MET)
+
+
+RPT u_feat_buf.g_sram[6].u_sram p1 read_hold
+Startpoint: u_feat_buf.g_sram[6].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29075_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.290   17.290   clock network delay (propagated)
+   0.000   17.290 v u_feat_buf.g_sram[6].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.365   17.656 ^ u_feat_buf.g_sram[6].u_sram/dout1[7] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.146   17.802 ^ wire1635/X (sky130_fd_sc_hd__clkbuf_2)
+   0.242   18.043 ^ wire1634/X (sky130_fd_sc_hd__buf_6)
+   0.326   18.369 ^ wire1633/X (sky130_fd_sc_hd__clkbuf_8)
+   0.184   18.553 ^ wire1632/X (sky130_fd_sc_hd__buf_6)
+   0.680   19.233 ^ _14724_/X (sky130_fd_sc_hd__mux4_2)
+   0.326   19.558 ^ wire1121/X (sky130_fd_sc_hd__buf_8)
+   0.238   19.796 ^ _14726_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   19.797 ^ _29075_/D (sky130_fd_sc_hd__dfxtp_4)
+           19.797   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.090    3.090   clock network delay (propagated)
+   0.250    3.340   clock uncertainty
+  -0.079    3.261   clock reconvergence pessimism
+            3.261 ^ _29075_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.061    3.200   library hold time
+            3.200   data required time
+-----------------------------------------------------------
+            3.200   data required time
+          -19.797   data arrival time
+-----------------------------------------------------------
+           16.597   slack (MET)
+
+
+RPT u_feat_buf.g_sram[6].u_sram in into_setup
+Startpoint: _29653_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[6].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.749    2.749   clock network delay (propagated)
+   0.000    2.749 ^ _29653_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.807    3.556 v _29653_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.402    3.959 v fanout2468/X (sky130_fd_sc_hd__clkbuf_4)
+   0.410    4.369 v fanout2467/X (sky130_fd_sc_hd__clkbuf_4)
+   0.299    4.668 ^ _14316_/Y (sky130_fd_sc_hd__nor2_1)
+   0.363    5.031 ^ max_cap159/X (sky130_fd_sc_hd__clkbuf_2)
+   0.434    5.465 ^ fanout1187/X (sky130_fd_sc_hd__buf_4)
+   0.466    5.931 ^ fanout1185/X (sky130_fd_sc_hd__buf_4)
+   0.228    6.159 v _14748_/Y (sky130_fd_sc_hd__a211oi_2)
+   0.303    6.461 v wire96/X (sky130_fd_sc_hd__clkbuf_2)
+   0.308    6.769 v wire824/X (sky130_fd_sc_hd__clkbuf_2)
+   0.322    7.091 v wire823/X (sky130_fd_sc_hd__clkbuf_4)
+   0.301    7.392 v wire822/X (sky130_fd_sc_hd__buf_4)
+   0.267    7.659 v wire821/X (sky130_fd_sc_hd__clkbuf_8)
+   0.246    7.905 v wire820/X (sky130_fd_sc_hd__buf_6)
+   0.218    8.124 v wire819/X (sky130_fd_sc_hd__buf_8)
+   0.224    8.347 v wire818/X (sky130_fd_sc_hd__buf_8)
+   0.258    8.605 v wire817/X (sky130_fd_sc_hd__clkbuf_16)
+   0.258    8.863 v wire816/X (sky130_fd_sc_hd__clkbuf_16)
+   0.225    9.088 v wire815/X (sky130_fd_sc_hd__buf_12)
+   0.221    9.308 v wire814/X (sky130_fd_sc_hd__buf_12)
+   0.222    9.530 v wire813/X (sky130_fd_sc_hd__buf_12)
+   0.220    9.750 v wire812/X (sky130_fd_sc_hd__buf_12)
+   0.220    9.970 v wire811/X (sky130_fd_sc_hd__buf_12)
+   0.222   10.192 v wire810/X (sky130_fd_sc_hd__buf_12)
+   1.248   11.440 v _14765_/X (sky130_fd_sc_hd__or4_4)
+   0.418   11.857 v wire361/X (sky130_fd_sc_hd__buf_12)
+   0.029   11.886 v u_feat_buf.g_sram[6].u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+           11.886   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.400   32.400   clock network delay (propagated)
+  -0.500   31.900   clock uncertainty
+   0.041   31.941   clock reconvergence pessimism
+           31.941 ^ u_feat_buf.g_sram[6].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.103   31.838   library setup time
+           31.838   data required time
+-----------------------------------------------------------
+           31.838   data required time
+          -11.886   data arrival time
+-----------------------------------------------------------
+           19.952   slack (MET)
+
+
+RPT u_feat_buf.g_sram[6].u_sram in into_hold
+Startpoint: _28362_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[6].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.777    2.777   clock network delay (propagated)
+   0.000    2.777 ^ _28362_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.648    3.425 ^ _28362_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.357    3.783 ^ _14657_/X (sky130_fd_sc_hd__mux2_4)
+   0.273    4.056 ^ load_slew904/X (sky130_fd_sc_hd__buf_8)
+   0.219    4.275 ^ wire902/X (sky130_fd_sc_hd__buf_6)
+   0.210    4.485 ^ load_slew99/X (sky130_fd_sc_hd__clkbuf_2)
+   0.000    4.485 ^ u_feat_buf.g_sram[6].u_sram/addr0[2] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            4.485   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   2.678    2.678   clock network delay (propagated)
+   0.250    2.928   clock uncertainty
+  -0.250    2.678   clock reconvergence pessimism
+            2.678 ^ u_feat_buf.g_sram[6].u_sram/clk0 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.056    2.622   library hold time
+            2.622   data required time
+-----------------------------------------------------------
+            2.622   data required time
+           -4.485   data arrival time
+-----------------------------------------------------------
+            1.864   slack (MET)
+
+
+NPINS u_feat_buf.g_sram[7].u_sram inputs 31
+RPT u_feat_buf.g_sram[7].u_sram p0 read_setup
+No paths found.
+RPT u_feat_buf.g_sram[7].u_sram p0 read_hold
+No paths found.
+RPT u_feat_buf.g_sram[7].u_sram p1 read_setup
+Startpoint: u_feat_buf.g_sram[7].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29068_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.542   17.542   clock network delay (propagated)
+   0.000   17.542 v u_feat_buf.g_sram[7].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.406   17.947 v u_feat_buf.g_sram[7].u_sram/dout1[0] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.298   18.245 v wire1631/X (sky130_fd_sc_hd__clkbuf_8)
+   0.372   18.617 v wire1630/X (sky130_fd_sc_hd__clkbuf_8)
+   0.291   18.908 v wire1629/X (sky130_fd_sc_hd__buf_4)
+   0.204   19.112 v wire1628/X (sky130_fd_sc_hd__buf_6)
+   0.255   19.367 v wire1627/X (sky130_fd_sc_hd__buf_6)
+   0.305   19.672 v wire1626/X (sky130_fd_sc_hd__buf_4)
+   0.285   19.956 v wire1625/X (sky130_fd_sc_hd__buf_6)
+   0.237   20.193 v wire1624/X (sky130_fd_sc_hd__buf_6)
+   1.336   21.529 v _14700_/X (sky130_fd_sc_hd__mux4_2)
+   0.407   21.936 v wire1128/X (sky130_fd_sc_hd__buf_6)
+   0.672   22.608 v _14702_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   22.608 v _29068_/D (sky130_fd_sc_hd__dfxtp_1)
+           22.608   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.779   32.779   clock network delay (propagated)
+  -0.500   32.279   clock uncertainty
+   0.079   32.358   clock reconvergence pessimism
+           32.358 ^ _29068_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.273   32.085   library setup time
+           32.085   data required time
+-----------------------------------------------------------
+           32.085   data required time
+          -22.608   data arrival time
+-----------------------------------------------------------
+            9.477   slack (MET)
+
+
+RPT u_feat_buf.g_sram[7].u_sram p1 read_hold
+Startpoint: u_feat_buf.g_sram[7].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29072_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.299   17.299   clock network delay (propagated)
+   0.000   17.299 v u_feat_buf.g_sram[7].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.402   17.702 ^ u_feat_buf.g_sram[7].u_sram/dout1[4] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.241   17.942 ^ wire1599/X (sky130_fd_sc_hd__buf_12)
+   0.281   18.224 ^ wire1598/X (sky130_fd_sc_hd__clkbuf_2)
+   0.165   18.389 ^ wire1597/X (sky130_fd_sc_hd__buf_4)
+   0.146   18.535 ^ wire1596/X (sky130_fd_sc_hd__buf_6)
+   0.150   18.684 ^ wire1595/X (sky130_fd_sc_hd__buf_6)
+   0.276   18.960 ^ wire1594/X (sky130_fd_sc_hd__buf_12)
+   0.290   19.250 ^ wire1593/X (sky130_fd_sc_hd__buf_6)
+   0.136   19.386 ^ wire1592/X (sky130_fd_sc_hd__buf_6)
+   0.713   20.099 ^ _14715_/X (sky130_fd_sc_hd__mux4_2)
+   0.352   20.451 ^ wire1124/X (sky130_fd_sc_hd__buf_8)
+   0.239   20.689 ^ _14717_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   20.689 ^ _29072_/D (sky130_fd_sc_hd__dfxtp_4)
+           20.689   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.090    3.090   clock network delay (propagated)
+   0.250    3.340   clock uncertainty
+  -0.079    3.261   clock reconvergence pessimism
+            3.261 ^ _29072_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.061    3.200   library hold time
+            3.200   data required time
+-----------------------------------------------------------
+            3.200   data required time
+          -20.689   data arrival time
+-----------------------------------------------------------
+           17.490   slack (MET)
+
+
+RPT u_feat_buf.g_sram[7].u_sram in into_setup
+Startpoint: _29653_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[7].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.749    2.749   clock network delay (propagated)
+   0.000    2.749 ^ _29653_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.807    3.556 v _29653_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.402    3.959 v fanout2468/X (sky130_fd_sc_hd__clkbuf_4)
+   0.410    4.369 v fanout2467/X (sky130_fd_sc_hd__clkbuf_4)
+   0.299    4.668 ^ _14316_/Y (sky130_fd_sc_hd__nor2_1)
+   0.363    5.031 ^ max_cap159/X (sky130_fd_sc_hd__clkbuf_2)
+   0.434    5.465 ^ fanout1187/X (sky130_fd_sc_hd__buf_4)
+   0.466    5.931 ^ fanout1185/X (sky130_fd_sc_hd__buf_4)
+   0.909    6.840 v _14696_/X (sky130_fd_sc_hd__mux2_1)
+   0.768    7.607 v _14697_/X (sky130_fd_sc_hd__mux2_8)
+   0.370    7.977 v wire49/X (sky130_fd_sc_hd__buf_12)
+   0.352    8.329 v max_length519/X (sky130_fd_sc_hd__buf_12)
+   0.330    8.659 v max_length518/X (sky130_fd_sc_hd__buf_12)
+   0.324    8.983 v max_length517/X (sky130_fd_sc_hd__buf_8)
+   0.330    9.313 v wire16/X (sky130_fd_sc_hd__buf_12)
+   0.367    9.679 v max_length516/X (sky130_fd_sc_hd__buf_12)
+   0.307    9.986 v wire514/X (sky130_fd_sc_hd__buf_6)
+   0.001    9.987 v u_feat_buf.g_sram[7].u_sram/addr1[8] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            9.987   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.409   32.409   clock network delay (propagated)
+  -0.500   31.909   clock uncertainty
+   0.041   31.950   clock reconvergence pessimism
+           31.950 ^ u_feat_buf.g_sram[7].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.103   31.847   library setup time
+           31.847   data required time
+-----------------------------------------------------------
+           31.847   data required time
+           -9.987   data arrival time
+-----------------------------------------------------------
+           21.861   slack (MET)
+
+
+RPT u_feat_buf.g_sram[7].u_sram in into_hold
+Startpoint: _28408_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_feat_buf.g_sram[7].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.767    2.767   clock network delay (propagated)
+   0.000    2.767 ^ _28408_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.655    3.421 ^ _28408_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.373    3.794 ^ _14674_/X (sky130_fd_sc_hd__mux2_2)
+   0.349    4.143 ^ wire1145/X (sky130_fd_sc_hd__buf_12)
+   0.377    4.520 ^ wire1144/X (sky130_fd_sc_hd__buf_12)
+   0.033    4.552 ^ u_feat_buf.g_sram[7].u_sram/din0[2] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            4.552   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.041    3.041   clock network delay (propagated)
+   0.250    3.291   clock uncertainty
+  -0.079    3.212   clock reconvergence pessimism
+            3.212 ^ u_feat_buf.g_sram[7].u_sram/clk0 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.056    3.156   library hold time
+            3.156   data required time
+-----------------------------------------------------------
+            3.156   data required time
+           -4.552   data arrival time
+-----------------------------------------------------------
+            1.396   slack (MET)
+
+
+NPINS u_img_buf.u_sram inputs 31
+RPT u_img_buf.u_sram p0 read_setup
+No paths found.
+RPT u_img_buf.u_sram p0 read_hold
+No paths found.
+RPT u_img_buf.u_sram p1 read_setup
+Startpoint: u_img_buf.u_sram (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29061_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.497   17.497   clock network delay (propagated)
+   0.000   17.497 v u_img_buf.u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.408   17.904 v u_img_buf.u_sram/dout1[1] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.301   18.205 v wire1564/X (sky130_fd_sc_hd__clkbuf_8)
+   0.391   18.596 v wire1563/X (sky130_fd_sc_hd__clkbuf_8)
+   0.297   18.894 v wire1562/X (sky130_fd_sc_hd__buf_4)
+   0.000   18.894 v _29061_/D (sky130_fd_sc_hd__dfxtp_1)
+           18.894   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.767   32.767   clock network delay (propagated)
+  -0.500   32.267   clock uncertainty
+   0.041   32.308   clock reconvergence pessimism
+           32.308 ^ _29061_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.238   32.070   library setup time
+           32.070   data required time
+-----------------------------------------------------------
+           32.070   data required time
+          -18.894   data arrival time
+-----------------------------------------------------------
+           13.176   slack (MET)
+
+
+RPT u_img_buf.u_sram p1 read_hold
+Startpoint: u_img_buf.u_sram (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29064_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.259   17.259   clock network delay (propagated)
+   0.000   17.259 v u_img_buf.u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.398   17.657 ^ u_img_buf.u_sram/dout1[4] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.230   17.888 ^ wire1555/X (sky130_fd_sc_hd__buf_12)
+   0.277   18.165 ^ wire1554/X (sky130_fd_sc_hd__clkbuf_2)
+   0.150   18.315 ^ wire1553/X (sky130_fd_sc_hd__buf_4)
+   0.000   18.315 ^ _29064_/D (sky130_fd_sc_hd__dfxtp_4)
+           18.315   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   3.071    3.071   clock network delay (propagated)
+   0.250    3.321   clock uncertainty
+  -0.041    3.280   clock reconvergence pessimism
+            3.280 ^ _29064_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.050    3.230   library hold time
+            3.230   data required time
+-----------------------------------------------------------
+            3.230   data required time
+          -18.315   data arrival time
+-----------------------------------------------------------
+           15.085   slack (MET)
+
+
+RPT u_img_buf.u_sram in into_setup
+Startpoint: _29651_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_img_buf.u_sram (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.935    2.935   clock network delay (propagated)
+   0.000    2.935 ^ _29651_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.779    3.714 ^ _29651_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.384    4.098 ^ fanout2483/X (sky130_fd_sc_hd__buf_8)
+   0.418    4.516 ^ fanout2482/X (sky130_fd_sc_hd__buf_8)
+   0.431    4.947 ^ fanout2472/X (sky130_fd_sc_hd__buf_4)
+   0.217    5.164 v _14294_/Y (sky130_fd_sc_hd__inv_4)
+   0.353    5.517 v fanout1413/X (sky130_fd_sc_hd__buf_12)
+   0.369    5.886 ^ _14739_/Y (sky130_fd_sc_hd__nand2_8)
+   0.018    5.904 ^ u_img_buf.u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            5.904   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.381   32.381   clock network delay (propagated)
+  -0.500   31.881   clock uncertainty
+   0.128   32.009   clock reconvergence pessimism
+           32.009 ^ u_img_buf.u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.103   31.906   library setup time
+           31.906   data required time
+-----------------------------------------------------------
+           31.906   data required time
+           -5.904   data arrival time
+-----------------------------------------------------------
+           26.002   slack (MET)
+
+
+RPT u_img_buf.u_sram in into_hold
+Startpoint: _30530_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_img_buf.u_sram (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.528    2.528   clock network delay (propagated)
+   0.000    2.528 ^ _30530_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.756    3.284 v _30530_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.362    3.647 ^ _14739_/Y (sky130_fd_sc_hd__nand2_8)
+   0.016    3.663 ^ u_img_buf.u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            3.663   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   2.632    2.632   clock network delay (propagated)
+   0.250    2.882   clock uncertainty
+  -0.041    2.840   clock reconvergence pessimism
+            2.840 ^ u_img_buf.u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.056    2.784   library hold time
+            2.784   data required time
+-----------------------------------------------------------
+            2.784   data required time
+           -3.663   data arrival time
+-----------------------------------------------------------
+            0.879   slack (MET)
+
+
+NPINS u_weight_buf.g_sram[0].u_sram inputs 31
+RPT u_weight_buf.g_sram[0].u_sram p0 read_setup
+No paths found.
+RPT u_weight_buf.g_sram[0].u_sram p0 read_hold
+No paths found.
+RPT u_weight_buf.g_sram[0].u_sram p1 read_setup
+Startpoint: u_weight_buf.g_sram[0].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29053_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.375   17.375   clock network delay (propagated)
+   0.000   17.375 v u_weight_buf.g_sram[0].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.401   17.776 v u_weight_buf.g_sram[0].u_sram/dout1[1] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.623   18.399 v _14728_/X (sky130_fd_sc_hd__mux2_1)
+   1.180   19.579 v hold276/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.000   19.579 v _29053_/D (sky130_fd_sc_hd__dfxtp_4)
+           19.579   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.503   32.503   clock network delay (propagated)
+  -0.500   32.003   clock uncertainty
+   0.225   32.228   clock reconvergence pessimism
+           32.228 ^ _29053_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.282   31.946   library setup time
+           31.946   data required time
+-----------------------------------------------------------
+           31.946   data required time
+          -19.579   data arrival time
+-----------------------------------------------------------
+           12.367   slack (MET)
+
+
+RPT u_weight_buf.g_sram[0].u_sram p1 read_hold
+Startpoint: u_weight_buf.g_sram[0].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29056_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.149   17.149   clock network delay (propagated)
+   0.000   17.149 v u_weight_buf.g_sram[0].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.356   17.505 ^ u_weight_buf.g_sram[0].u_sram/dout1[4] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.173   17.677 ^ _14731_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   17.677 ^ _29056_/D (sky130_fd_sc_hd__dfxtp_4)
+           17.677   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   2.759    2.759   clock network delay (propagated)
+   0.250    3.009   clock uncertainty
+  -0.225    2.784   clock reconvergence pessimism
+            2.784 ^ _29056_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.068    2.716   library hold time
+            2.716   data required time
+-----------------------------------------------------------
+            2.716   data required time
+          -17.677   data arrival time
+-----------------------------------------------------------
+           14.961   slack (MET)
+
+
+RPT u_weight_buf.g_sram[0].u_sram in into_setup
+Startpoint: _29653_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_weight_buf.g_sram[0].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.749    2.749   clock network delay (propagated)
+   0.000    2.749 ^ _29653_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.892    3.642 ^ _29653_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.458    4.099 ^ fanout2468/X (sky130_fd_sc_hd__clkbuf_4)
+   0.405    4.505 ^ fanout2466/X (sky130_fd_sc_hd__clkbuf_2)
+   0.396    4.901 ^ fanout2465/X (sky130_fd_sc_hd__clkbuf_2)
+   0.443    5.343 ^ fanout2464/X (sky130_fd_sc_hd__clkbuf_4)
+   0.474    5.817 ^ _14628_/X (sky130_fd_sc_hd__o21a_4)
+   0.171    5.988 v _14629_/Y (sky130_fd_sc_hd__a21oi_2)
+   0.501    6.488 ^ _14783_/X (sky130_fd_sc_hd__o2bb2a_1)
+   0.373    6.861 ^ _14785_/X (sky130_fd_sc_hd__o221a_1)
+   0.237    7.098 v _14786_/Y (sky130_fd_sc_hd__o221ai_1)
+   0.555    7.653 v _14787_/X (sky130_fd_sc_hd__a221o_1)
+   0.641    8.294 v _14788_/X (sky130_fd_sc_hd__a2111o_1)
+   0.434    8.729 ^ _14789_/Y (sky130_fd_sc_hd__a221oi_1)
+   0.323    9.051 ^ wire143/X (sky130_fd_sc_hd__clkbuf_1)
+   0.549    9.601 ^ _14790_/X (sky130_fd_sc_hd__o221a_4)
+   0.606   10.207 ^ _14796_/X (sky130_fd_sc_hd__and4b_2)
+   0.295   10.502 ^ wire98/X (sky130_fd_sc_hd__buf_8)
+   0.016   10.517 ^ u_weight_buf.g_sram[0].u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+           10.517   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.219   32.219   clock network delay (propagated)
+  -0.500   31.719   clock uncertainty
+   0.041   31.760   clock reconvergence pessimism
+           31.760 ^ u_weight_buf.g_sram[0].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.103   31.657   library setup time
+           31.657   data required time
+-----------------------------------------------------------
+           31.657   data required time
+          -10.517   data arrival time
+-----------------------------------------------------------
+           21.140   slack (MET)
+
+
+RPT u_weight_buf.g_sram[0].u_sram in into_hold
+Startpoint: _28499_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_weight_buf.g_sram[0].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.476    2.476   clock network delay (propagated)
+   0.000    2.476 ^ _28499_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.614    3.091 v _28499_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.269    3.360 v max_cap3141/X (sky130_fd_sc_hd__buf_8)
+   0.309    3.668 v wire3140/X (sky130_fd_sc_hd__buf_12)
+   0.029    3.698 v u_weight_buf.g_sram[0].u_sram/din0[7] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            3.698   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   2.881    2.881   clock network delay (propagated)
+   0.250    3.131   clock uncertainty
+  -0.079    3.052   clock reconvergence pessimism
+            3.052 ^ u_weight_buf.g_sram[0].u_sram/clk0 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.056    2.996   library hold time
+            2.996   data required time
+-----------------------------------------------------------
+            2.996   data required time
+           -3.698   data arrival time
+-----------------------------------------------------------
+            0.702   slack (MET)
+
+
+NPINS u_weight_buf.g_sram[1].u_sram inputs 31
+RPT u_weight_buf.g_sram[1].u_sram p0 read_setup
+No paths found.
+RPT u_weight_buf.g_sram[1].u_sram p0 read_hold
+No paths found.
+RPT u_weight_buf.g_sram[1].u_sram p1 read_setup
+Startpoint: u_weight_buf.g_sram[1].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29053_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.388   17.388   clock network delay (propagated)
+   0.000   17.388 v u_weight_buf.g_sram[1].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.400   17.788 v u_weight_buf.g_sram[1].u_sram/dout1[1] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.310   18.099 v wire1539/X (sky130_fd_sc_hd__buf_4)
+   0.292   18.391 v wire1538/X (sky130_fd_sc_hd__clkbuf_2)
+   0.330   18.721 v wire1537/X (sky130_fd_sc_hd__clkbuf_8)
+   0.234   18.955 v wire1536/X (sky130_fd_sc_hd__buf_6)
+   0.657   19.612 v _14728_/X (sky130_fd_sc_hd__mux2_1)
+   1.180   20.792 v hold276/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.000   20.792 v _29053_/D (sky130_fd_sc_hd__dfxtp_4)
+           20.792   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.503   32.503   clock network delay (propagated)
+  -0.500   32.003   clock uncertainty
+   0.225   32.228   clock reconvergence pessimism
+           32.228 ^ _29053_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.282   31.946   library setup time
+           31.946   data required time
+-----------------------------------------------------------
+           31.946   data required time
+          -20.792   data arrival time
+-----------------------------------------------------------
+           11.154   slack (MET)
+
+
+RPT u_weight_buf.g_sram[1].u_sram p1 read_hold
+Startpoint: u_weight_buf.g_sram[1].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29054_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.161   17.161   clock network delay (propagated)
+   0.000   17.161 v u_weight_buf.g_sram[1].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.360   17.521 ^ u_weight_buf.g_sram[1].u_sram/dout1[2] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.172   17.692 ^ wire1535/X (sky130_fd_sc_hd__clkbuf_2)
+   0.241   17.934 ^ wire1534/X (sky130_fd_sc_hd__buf_12)
+   0.241   18.175 ^ wire1533/X (sky130_fd_sc_hd__clkbuf_2)
+   0.143   18.318 ^ wire1532/X (sky130_fd_sc_hd__buf_6)
+   0.195   18.513 ^ _14729_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   18.513 ^ _29054_/D (sky130_fd_sc_hd__dfxtp_4)
+           18.513   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   2.766    2.766   clock network delay (propagated)
+   0.250    3.016   clock uncertainty
+  -0.225    2.791   clock reconvergence pessimism
+            2.791 ^ _29054_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.067    2.724   library hold time
+            2.724   data required time
+-----------------------------------------------------------
+            2.724   data required time
+          -18.513   data arrival time
+-----------------------------------------------------------
+           15.789   slack (MET)
+
+
+RPT u_weight_buf.g_sram[1].u_sram in into_setup
+Startpoint: _29653_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_weight_buf.g_sram[1].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.749    2.749   clock network delay (propagated)
+   0.000    2.749 ^ _29653_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.892    3.642 ^ _29653_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.458    4.099 ^ fanout2468/X (sky130_fd_sc_hd__clkbuf_4)
+   0.405    4.505 ^ fanout2466/X (sky130_fd_sc_hd__clkbuf_2)
+   0.396    4.901 ^ fanout2465/X (sky130_fd_sc_hd__clkbuf_2)
+   0.443    5.343 ^ fanout2464/X (sky130_fd_sc_hd__clkbuf_4)
+   0.474    5.817 ^ _14628_/X (sky130_fd_sc_hd__o21a_4)
+   0.171    5.988 v _14629_/Y (sky130_fd_sc_hd__a21oi_2)
+   0.501    6.488 ^ _14783_/X (sky130_fd_sc_hd__o2bb2a_1)
+   0.373    6.861 ^ _14785_/X (sky130_fd_sc_hd__o221a_1)
+   0.237    7.098 v _14786_/Y (sky130_fd_sc_hd__o221ai_1)
+   0.555    7.653 v _14787_/X (sky130_fd_sc_hd__a221o_1)
+   0.641    8.294 v _14788_/X (sky130_fd_sc_hd__a2111o_1)
+   0.434    8.729 ^ _14789_/Y (sky130_fd_sc_hd__a221oi_1)
+   0.323    9.051 ^ wire143/X (sky130_fd_sc_hd__clkbuf_1)
+   0.549    9.601 ^ _14790_/X (sky130_fd_sc_hd__o221a_4)
+   0.756   10.357 ^ _14791_/X (sky130_fd_sc_hd__and4b_4)
+   0.298   10.655 ^ wire100/X (sky130_fd_sc_hd__buf_8)
+   0.295   10.949 ^ wire99/X (sky130_fd_sc_hd__buf_12)
+   0.034   10.984 ^ u_weight_buf.g_sram[1].u_sram/csb1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+           10.984   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.231   32.231   clock network delay (propagated)
+  -0.500   31.731   clock uncertainty
+   0.041   31.772   clock reconvergence pessimism
+           31.772 ^ u_weight_buf.g_sram[1].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.103   31.669   library setup time
+           31.669   data required time
+-----------------------------------------------------------
+           31.669   data required time
+          -10.984   data arrival time
+-----------------------------------------------------------
+           20.686   slack (MET)
+
+
+RPT u_weight_buf.g_sram[1].u_sram in into_hold
+Startpoint: _28478_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_weight_buf.g_sram[1].u_sram
+          (falling edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.423    2.423   clock network delay (propagated)
+   0.000    2.423 ^ _28478_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.701    3.124 v _28478_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.228    3.351 v wire3204/X (sky130_fd_sc_hd__buf_1)
+   0.000    3.351 v u_weight_buf.g_sram[1].u_sram/addr0[0] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+            3.351   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   2.369    2.369   clock network delay (propagated)
+   0.250    2.619   clock uncertainty
+  -0.225    2.394   clock reconvergence pessimism
+            2.394 ^ u_weight_buf.g_sram[1].u_sram/clk0 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+  -0.056    2.338   library hold time
+            2.338   data required time
+-----------------------------------------------------------
+            2.338   data required time
+           -3.351   data arrival time
+-----------------------------------------------------------
+            1.013   slack (MET)
+
+
+RPT worst fr half_cycle
+Startpoint: u_feat_buf.g_sram[4].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29069_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.590   17.590   clock network delay (propagated)
+   0.000   17.590 v u_feat_buf.g_sram[4].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.409   17.999 v u_feat_buf.g_sram[4].u_sram/dout1[1] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.279   18.279 v wire1743/X (sky130_fd_sc_hd__clkbuf_8)
+   0.366   18.644 v wire1742/X (sky130_fd_sc_hd__clkbuf_8)
+   0.300   18.944 v wire1741/X (sky130_fd_sc_hd__buf_4)
+   0.203   19.147 v wire1740/X (sky130_fd_sc_hd__buf_6)
+   0.188   19.335 v wire1739/X (sky130_fd_sc_hd__buf_6)
+   0.370   19.705 v wire1738/X (sky130_fd_sc_hd__buf_4)
+   0.369   20.074 v wire1737/X (sky130_fd_sc_hd__buf_6)
+   0.239   20.314 v wire1736/X (sky130_fd_sc_hd__buf_6)
+   1.337   21.650 v _14703_/X (sky130_fd_sc_hd__mux4_2)
+   0.405   22.055 v wire1127/X (sky130_fd_sc_hd__buf_8)
+   0.657   22.712 v _14705_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   22.712 v _29069_/D (sky130_fd_sc_hd__dfxtp_1)
+           22.712   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.779   32.779   clock network delay (propagated)
+  -0.500   32.279   clock uncertainty
+   0.041   32.320   clock reconvergence pessimism
+           32.320 ^ _29069_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.272   32.048   library setup time
+           32.048   data required time
+-----------------------------------------------------------
+           32.048   data required time
+          -22.712   data arrival time
+-----------------------------------------------------------
+            9.336   slack (MET)
+
+
+RPT worst all setup
+Startpoint: u_feat_buf.g_sram[4].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29069_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+  15.000   15.000   clock clk (fall edge)
+   2.590   17.590   clock network delay (propagated)
+   0.000   17.590 v u_feat_buf.g_sram[4].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.409   17.999 v u_feat_buf.g_sram[4].u_sram/dout1[1] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.279   18.279 v wire1743/X (sky130_fd_sc_hd__clkbuf_8)
+   0.366   18.644 v wire1742/X (sky130_fd_sc_hd__clkbuf_8)
+   0.300   18.944 v wire1741/X (sky130_fd_sc_hd__buf_4)
+   0.203   19.147 v wire1740/X (sky130_fd_sc_hd__buf_6)
+   0.188   19.335 v wire1739/X (sky130_fd_sc_hd__buf_6)
+   0.370   19.705 v wire1738/X (sky130_fd_sc_hd__buf_4)
+   0.369   20.074 v wire1737/X (sky130_fd_sc_hd__buf_6)
+   0.239   20.314 v wire1736/X (sky130_fd_sc_hd__buf_6)
+   1.337   21.650 v _14703_/X (sky130_fd_sc_hd__mux4_2)
+   0.405   22.055 v wire1127/X (sky130_fd_sc_hd__buf_8)
+   0.657   22.712 v _14705_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   22.712 v _29069_/D (sky130_fd_sc_hd__dfxtp_1)
+           22.712   data arrival time
+
+  30.000   30.000   clock clk (rise edge)
+   2.779   32.779   clock network delay (propagated)
+  -0.500   32.279   clock uncertainty
+   0.041   32.320   clock reconvergence pessimism
+           32.320 ^ _29069_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.272   32.048   library setup time
+           32.048   data required time
+-----------------------------------------------------------
+           32.048   data required time
+          -22.712   data arrival time
+-----------------------------------------------------------
+            9.336   slack (MET)
+
+
+DONE

@@ -1,0 +1,41 @@
+== 4.1 macro nets and slack on p26_f0d3e00 (body.tcl of macro_baseline_2026-10-06, same libs and SDC)
+parser control on the committed signoff log: distinct nets 415 (recorded 415), din nets 61 routed 49568 um (recorded 61, 49569 um) -> SAME
+distinct nets 392; nets missing a routed wire 0
+  group din          nets   40 routed     32874 um (49.6 %)
+  group addr         nets  220 routed     10684 um (16.1 %)
+  group clk          nets   11 routed      9701 um (14.6 %)
+  group csb          nets   11 routed      6912 um (10.4 %)
+  group csb+web      nets   11 routed      3546 um ( 5.3 %)
+  group dout         nets   88 routed      2337 um ( 3.5 %)
+  group wmask        nets   11 routed       287 um ( 0.4 %)
+  all macro nets routed 66341 um
+per macro: setup_from_ss setup_to_ss hold_from_ff hold_to_ff
+  u_feat_buf.g_sram[0].u_sram      9.560990 21.642187 15.687585 0.344122
+  u_feat_buf.g_sram[1].u_sram      11.226187 22.359934 15.422943 0.288903
+  u_feat_buf.g_sram[2].u_sram      10.887587 22.307196 15.285329 0.216584
+  u_feat_buf.g_sram[3].u_sram      9.644962 21.453804 15.643880 0.339943
+  u_feat_buf.g_sram[4].u_sram      9.163653 19.539680 15.974888 0.343873
+  u_feat_buf.g_sram[5].u_sram      10.574397 21.910566 15.654072 0.433750
+  u_feat_buf.g_sram[6].u_sram      10.234529 19.542250 15.666361 0.486182
+  u_feat_buf.g_sram[7].u_sram      9.320719 21.398653 16.033215 0.339861
+  u_img_buf.u_sram                 13.177095 25.736614 15.172523 0.182784
+  u_weight_buf.g_sram[0].u_sram    12.399232 20.753656 15.088665 0.124271
+  u_weight_buf.g_sram[1].u_sram    11.119780 20.257137 15.414053 0.227036
+  worst setup from SRAM (max_ss)   2.6: 9.163653 at u_feat_buf.g_sram[4].u_sram | signoff so_ef854d9_eco2: 6.472654
+  worst setup into SRAM (max_ss)   2.6: 19.53968 at u_feat_buf.g_sram[4].u_sram | signoff so_ef854d9_eco2: 16.302156
+  worst hold from SRAM (min_ff)    2.6: 15.088665 at u_weight_buf.g_sram[0].u_sram | signoff so_ef854d9_eco2: 15.013408
+  worst hold into SRAM (min_ff)    2.6: 0.124271 at u_weight_buf.g_sram[0].u_sram | signoff so_ef854d9_eco2: 0.186119
+control: whole-design max_ss setup 9.163653 vs flow 9.163653, min_ff hold 0.124271 vs flow 0.124271 -> SAME
+== 4.2 carry-over: din distinct-net routed length: signoff 49569 um, p4trial_r2 (old RTL) 33093 um, 2.6 (new RTL) 32874 um -> 33.7 % below signoff (trial rule >= 20 %)
+== 4.3 half-cycle read on p26_f0d3e00 (body.tcl of sram_halfcycle_read_2026-10-06; 30 ns; vendor TT SRAM Liberty)
+corner              p4trial_r2 slack floor |  2.6 slack   floor  2.6 worst setup  2.6 slack at 19
+min_ss_100C_1v60      7.051   15.898 |    9.336   11.328        9.336       +3.836
+nom_ss_100C_1v60      6.954   16.092 |    9.249   11.502        9.249       +3.749
+max_ss_100C_1v60      6.868   16.264 |    9.164   11.672        9.164       +3.664
+control: max_ss worst setup 9.164 vs flow 9.163653 -> SAME
+min_tt_025C_1v80     10.477    9.046 |   11.653    6.694       11.653       +6.153
+nom_tt_025C_1v80     10.405    9.190 |   11.586    6.828       11.586       +6.086
+max_tt_025C_1v80     10.324    9.352 |   11.508    6.984       11.508       +6.008
+min_ff_n40C_1v95     11.708    6.584 |   12.471    5.058       12.471       +6.971
+nom_ff_n40C_1v95     11.631    6.738 |   12.404    5.192       12.404       +6.904
+max_ff_n40C_1v95     11.550    6.900 |   12.319    5.362       12.319       +6.819

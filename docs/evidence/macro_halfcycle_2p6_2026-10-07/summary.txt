@@ -1,0 +1,15 @@
+Macro nets, macro-path slack and SRAM half-cycle read on the 2.6 checkpoint database (p26_f0d3e00, new RTL, adopted
+floorplan, 30 ns), 2026-10-07. Same scripts, libraries and SDC as macro_baseline_2026-10-06 and
+sram_halfcycle_read_2026-10-06; only the database and SPEF paths changed (wrappers in macro/ and half/).
+Controls: parser reproduces the signoff log (415 nets, din 61 nets); standalone whole-design max_ss setup +9.163653 and
+min_ff hold +0.124271 equal the flow; half-cycle wrappers give the same max_ss worst setup.
+4.2 carry-over: din distinct-net routed length 32,874 um (signoff 49,569; trial on the old RTL 33,093): 33.7 % below
+signoff. All macro nets 66,341 um (signoff 88,777).
+4.1 macro-path slack (signoff -> 2.6): setup from SRAM max_ss +6.473 -> +9.164 (u_feat_buf.g_sram[4]); setup into SRAM
++16.302 -> +19.540; hold from SRAM min_ff +15.013 -> +15.089; hold into SRAM +0.186 -> +0.124 (u_weight_buf.g_sram[0],
+also the whole-design worst hold).
+4.3 half-cycle read (SRAM clk fall launch, flop rise capture), max_ss with TT SRAM: slack +9.164 (trial +6.868), period
+floor 11.672 ns (trial 16.264); all 9 corners improved (summary_run.txt). It is the whole-design worst setup path at 30 ns:
+u_feat_buf.g_sram[4] to _29069_ (Q net .Q(\act_rd_data_w[1] )). The SRAM clock-skew question (D-065, trigger 17.1 ns) is moot
+on this RTL. Cause of the 4.6 ns floor drop not yet traced path by path.
+Left in 4.1: the ring floorplan.
