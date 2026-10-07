@@ -1,0 +1,35 @@
+2026-10-07 15:35:17 predictions written, sha c13910aefa051864
+2026-10-07 15:35:17 diff lines 111
+2026-10-07 15:35:17 elab orig plain OK
+2026-10-07 15:35:17 elab orig shadow OK
+2026-10-07 15:35:17 elab split plain OK
+2026-10-07 15:35:17 elab split shadow OK
+2026-10-07 15:35:26 SPLIT ARITH vectors=500060 bad=0
+2026-10-07 15:35:36 CANARY (unsigned high half, must be bad>0): SPLIT ARITH vectors=500060 bad=250028
+2026-10-07 15:35:36 rq lines in split:
+163:// writes pooled/requantized Conv1 output to act_wr_bank=0, and ST_POOL1
+230:reg signed [35:0] rq_pl_r;   // low partial product: unsigned x[15:0] times m
+231:reg signed [34:0] rq_ph_r;   // high partial product: signed x[31:16] times m
+233:reg               rq_v2, rq_b2, rq_v3, rq_b3, rq_v4, rq_b4;
+234:reg        [12:0] rq_a2, rq_a3, rq_a4;
+239:wire signed [35:0] rq_pl     = rq_xl * rq_ms;
+240:wire signed [34:0] rq_ph     = rq_xh * rq_ms;
+241:wire signed [54:0] rq_sum    = (rq_ph_r <<< 16) + rq_pl_r;
+247:        rq_x_r <= 32'sd0; rq_m_r <= 18'd0; rq_pl_r <= 36'sd0; rq_ph_r <= 35'sd0; rq_prod_r <= 55'sd0; rq_wd <= 8'd0;
+248:        rq_v2 <= 1'b0; rq_b2 <= 1'b0; rq_a2 <= 13'd0; rq_v3 <= 1'b0; rq_b3 <= 1'b0; rq_a3 <= 13'd0; rq_v4 <= 1'b0; rq_b4 <= 1'b0; rq_a4 <= 13'd0;
+251:        rq_pl_r <= rq_pl; rq_ph_r <= rq_ph;
+252:        rq_prod_r <= rq_sum;
+254:        rq_v3 <= rq_v2; rq_b3 <= rq_b2; rq_a3 <= rq_a2; rq_v4 <= rq_v3; rq_b4 <= rq_b3; rq_a4 <= rq_a3;
+255:        if (rq_v3) rq_wd <= rq_out;
+258:assign act_wr_en   = rq_v4;
+259:assign act_wr_bank = rq_v4 ? rq_b4 : wq_bank;   // outside a requant write the pool path sees wq_bank as before
+260:assign act_wr_addr = rq_v4 ? rq_a4 : wq_addr;
+628:reg sh_v1, sh_v2, sh_v3, sh_b1, sh_b2, sh_b3;
+634:        sh_d0 <= 8'd0; sh_d1 <= 8'd0; sh_d2 <= 8'd0; sh_v3 <= 1'b0; sh_b3 <= 1'b0; sh_a3 <= 13'd0; sh_d3 <= 8'd0;
+639:        sh_v3 <= sh_v2; sh_b3 <= sh_b2; sh_a3 <= sh_a2; sh_d3 <= sh_d2;
+640:        if ((act_wr_en === sh_v3) == 1'b0 ||
+641:            (act_wr_en && ((act_wr_addr === sh_a3) == 1'b0 || (act_wr_bank === sh_b3) == 1'b0 || (act_wr_data === sh_d3) == 1'b0))) begin
+643:                     act_wr_en, sh_v3, act_wr_addr, sh_a3, act_wr_bank, sh_b3, act_wr_data, sh_d3);
+654:            (rq_v4 && rq_b4 == act_rd_bank && rq_a4 == act_rd_addr)) begin
+655:            $display("SHADOW MISMATCH requant read-before-write t=%0t bank=%0d addr=%0d", $time, act_rd_bank, act_rd_addr);
+2026-10-07 15:35:36 S1356 DONE

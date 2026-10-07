@@ -1,0 +1,10 @@
+Multiplier split predictions, written before any simulation or flow (max_ss, 20 ns run, d39/40/41).
+Stage 1a, rq_x_r and rq_m_r to rq_pl_r and rq_ph_r (17x19 and 16x19 multiply): 11.0 ns, band 9.5 to 12.5.
+Reason: the 32x19 measured 14.6 to 15.4. Halving one operand removes about a third of the final adder,
+not half of the depth, because the partial product row count stays 19.
+Stage 1b, rq_pl_r and rq_ph_r to rq_prod_r (shifted add, carry from bit 16 up): 5.0 ns, band 3.5 to 6.5.
+Stage 2, rq_prod_r to rq_wd (clamp): unchanged, 6.4 to 7.1. Stage 0 (operand mux): unchanged, 8.6 to 9.4.
+Cycles per image: 68866, unchanged, because the FSM does not wait on the write pipe.
+Function: bit-identical predictions, 0 shadow mismatches, 0 read-before-write hits.
+Flops: about 40 to 75 more after synthesis trimming of the partial products.
+Previous stage estimate missed by about 4 ns. Any stage outside its band gets an explanation.

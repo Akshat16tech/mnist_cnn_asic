@@ -31,10 +31,10 @@ module fsm_controller (
     input  wire [13:0] w_loaded,
     output reg  [10:0] fc_input_len,
     // Activation buffer
-    output reg         act_wr_en,
-    output reg         act_wr_bank,
-    output reg  [12:0] act_wr_addr,
-    output reg  [7:0]  act_wr_data,
+    output wire         act_wr_en,
+    output wire         act_wr_bank,
+    output wire  [12:0] act_wr_addr,
+    output wire  [7:0]  act_wr_data,
     output reg         act_rd_en,
     output reg         act_rd_bank,
     output reg  [12:0] act_rd_addr,
@@ -88,6 +88,11 @@ localparam MULT_FC1   = 18'd11882;
 reg [1:0]  sub;
 reg [1:0]  done_hold;
 reg [9:0]  pixel_cnt;
+reg [12:0] base_r;   // conv base address row*plane+col, stepped with pixel_cnt; replaces the /26 %26 /11 %11 decode
+reg [4:0]  col_cnt;  // output column in the current row: 0..25 for conv1, 0..10 for conv2
+reg        wq_en;     // write request issued by the FSM (the old act_wr_en); act_wr_* outputs are this, two cycles later
+reg        wq_bank;
+reg [12:0] wq_addr;
 reg [4:0]  filter_cnt;
 reg [7:0]  neuron_cnt;
 reg [4:0]  pool_ch;
@@ -140,12 +145,17 @@ assign in_fc    = (state == ST_FC1)   || (state == ST_FC2);
 assign in_pool1 = (state == ST_POOL1);
 assign in_pool2 = (state == ST_POOL2);
 
+// Conv base address is the register base_r, stepped with pixel_cnt (+1 per column,
+// +3 at the row wrap: 26 of 28 columns in conv1, 11 of 13 in conv2). The old divide
+// and modulo decode stays only as the simulation reference under ADDR_SHADOW.
+`ifdef ADDR_SHADOW
 /* verilator lint_off WIDTHEXPAND */
 wire [12:0] c1_base = (pixel_cnt / 10'd26) * 10'd28 + (pixel_cnt % 10'd26);
 wire [12:0] c2_base = (pixel_cnt / 10'd11) * 10'd13 + (pixel_cnt % 10'd11);
 /* verilator lint_on WIDTHEXPAND */
+`endif
 
-assign img_base_addr     = is_conv2_state ? c2_base : c1_base;
+assign img_base_addr     = base_r;
 assign conv_num_channels = is_conv2_state ? 4'd8 : 4'd1;
 assign conv_plane_width  = is_conv2_state ? 13'd13 : 13'd28;
 // Conv2 reads its input from feature_buffer bank 1 -- matches the bank
@@ -175,6 +185,7 @@ assign conv_chan_stride = is_conv2_state ? 13'd169 : 13'd0;
 
 // FIX A-03: requantize with calibrated right-shift before clamp
 // conv1 shift=5, conv2 shift=4, fc1 shift=2, fc2 shift=0
+`ifdef ADDR_SHADOW
 function [7:0] requant_relu_clip;
     input signed [31:0] x;
     input [17:0] mult;
@@ -196,6 +207,76 @@ function [7:0] requant_relu_clip;
         else                        requant_relu_clip = scaled[7:0];
     end
 endfunction
+`endif
+
+// One shared requantizer. The four conv lanes (written one per cycle in
+// SUB_WRITE4) and fc1 never requantize in the same cycle, so the operand and
+// constant are selected first and one 32 x 19 signed multiply serves all five
+// writes. |product| < 2^49, so 55 signed bits hold it and bits [54:23] equal
+// the old 64-bit (product >>> 23) truncated to 32 bits.
+wire signed [31:0] rq_x = (state == ST_FC1)  ? fc_out_acc :
+                          (wr4_cnt == 2'd0)  ? conv_out_0 :
+                          (wr4_cnt == 2'd1)  ? conv_out_1 :
+                          (wr4_cnt == 2'd2)  ? conv_out_2 : conv_out_3;
+wire [17:0] rq_m = (state == ST_FC1)   ? MULT_FC1 :
+                   (state == ST_CONV1) ? MULT_CONV1 : MULT_CONV2;
+// Pipelined (2.5): stage 0 registers the selected operand and constant, stage 1 the 55-bit
+// product, stage 2 the clamped byte. The write request (wq_*) travels with it, so the
+// act_wr_* outputs carry exactly the old write stream, two cycles later.
+wire rq_req = (sub == SUB_WRITE4 && (state == ST_CONV1 || state == ST_CONV2)) ||
+              (state == ST_FC1 && sub == SUB_WAIT && fc_done);
+reg signed [31:0] rq_x_r;
+reg        [17:0] rq_m_r;
+reg signed [54:0] rq_prod_r;
+reg               rq_v2, rq_b2, rq_v3, rq_b3;
+reg        [12:0] rq_a2, rq_a3;
+reg        [7:0]  rq_wd;
+wire signed [18:0] rq_ms     = {1'b0, rq_m_r};
+wire signed [54:0] rq_prod   = rq_x_r * rq_ms;
+wire signed [31:0] rq_scaled = rq_prod_r[54:23];
+wire [7:0] rq_out = (rq_scaled <= 32'sd0)  ? 8'd0 :
+                    (rq_scaled > 32'sd127) ? 8'd127 : rq_scaled[7:0];
+always @(posedge clk) begin
+    if (rst) begin
+        rq_x_r <= 32'sd0; rq_m_r <= 18'd0; rq_prod_r <= 55'sd0; rq_wd <= 8'd0;
+        rq_v2 <= 1'b0; rq_b2 <= 1'b0; rq_a2 <= 13'd0; rq_v3 <= 1'b0; rq_b3 <= 1'b0; rq_a3 <= 13'd0;
+    end else begin
+        if (rq_req) begin rq_x_r <= rq_x; rq_m_r <= rq_m; end
+        rq_prod_r <= rq_prod;
+        rq_v2 <= wq_en; rq_b2 <= wq_bank; rq_a2 <= wq_addr;
+        rq_v3 <= rq_v2; rq_b3 <= rq_b2; rq_a3 <= rq_a2;
+        if (rq_v2) rq_wd <= rq_out;
+    end
+end
+assign act_wr_en   = rq_v3;
+assign act_wr_bank = rq_v3 ? rq_b3 : wq_bank;   // outside a requant write the pool path sees wq_bank as before
+assign act_wr_addr = rq_v3 ? rq_a3 : wq_addr;
+assign act_wr_data = rq_wd;
+
+`ifdef ADDR_SHADOW
+// Simulation only. Every cycle: the shared path equals the old 64-bit function
+// on the same operands. On every requant write: it equals the per-lane
+// expression that used to be written there.
+always @(posedge clk) begin
+    if (rst == 1'b0) begin
+        if ((base_r === (is_conv2_state ? c2_base : c1_base)) == 1'b0) begin
+            $display("SHADOW MISMATCH ctrl base t=%0t state=%0d pixel=%0d col=%0d new=%0d old=%0d", $time, state, pixel_cnt, col_cnt, base_r, is_conv2_state ? c2_base : c1_base);
+            $finish;
+        end
+        if (sub == SUB_WRITE4 && (state == ST_CONV1 || state == ST_CONV2) &&
+            requant_relu_clip(rq_x, rq_m) !== requant_relu_clip((wr4_cnt == 2'd0) ? conv_out_0 : (wr4_cnt == 2'd1) ? conv_out_1 :
+                                         (wr4_cnt == 2'd2) ? conv_out_2 : conv_out_3,
+                                         (state == ST_CONV1) ? MULT_CONV1 : MULT_CONV2)) begin
+            $display("SHADOW MISMATCH requant conv lane %0d", wr4_cnt);
+            $finish;
+        end
+        if (state == ST_FC1 && sub == SUB_WAIT && fc_done && requant_relu_clip(rq_x, rq_m) !== requant_relu_clip(fc_out_acc, MULT_FC1)) begin
+            $display("SHADOW MISMATCH requant fc1");
+            $finish;
+        end
+    end
+end
+`endif
 
 integer i;
 
@@ -229,10 +310,9 @@ always @(posedge clk) begin
     if (rst) begin
         state<=ST_IDLE; sub<=SUB_START;
         conv_start<=0; pool_start<=0; pool_valid_in<=0; fc_start<=0;
-        pixel_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
+        pixel_cnt<=0; base_r<=0; col_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
         pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0; pool_rd_pending<=0; pool_rd_done<=1'b0; argmax_cnt<=0; wr4_cnt<=0;
-        act_wr_en<=0; act_wr_bank<=0; act_wr_addr<=0; act_wr_data<=0;
-        act_rd_en<=0; act_rd_bank<=0; act_rd_addr<=0;
+        wq_en<=0; wq_bank<=0; wq_addr<=0; act_rd_en<=0; act_rd_bank<=0; act_rd_addr<=0;
         bias_addr<=0;
         conv_filter_base_0<=0; conv_filter_base_1<=0;
         conv_filter_base_2<=0; conv_filter_base_3<=0;
@@ -244,7 +324,7 @@ always @(posedge clk) begin
         for (i=0;i<10;i=i+1) fc2_buf[i]<=0;
     end else begin
         conv_start<=0; pool_start<=0; pool_valid_in<=pool_rd_pending; pool_rd_pending<=0; fc_start<=0;
-        act_wr_en<=0; act_rd_en<=0; inference_done<=0;
+        wq_en<=0; act_rd_en<=0; inference_done<=0;
 
         // FANOUT FIX: SUB_WRITE4 handling merged into one shared instance
     // (previously duplicated identically in ST_CONV1 and ST_CONV2, each
@@ -253,15 +333,9 @@ always @(posedge clk) begin
     // the per-state case -- states themselves keep their SUB_WRITE4 arms
     // as dead/unreachable code for clarity, since this check fires first.
     if (sub == SUB_WRITE4 && (state == ST_CONV1 || state == ST_CONV2)) begin
-        act_wr_en   <= 1;
-        act_wr_bank <= 0;
-        case (wr4_cnt)
-            2'd0: act_wr_data <= requant_relu_clip(conv_out_0, (state==ST_CONV1) ? MULT_CONV1 : MULT_CONV2);
-            2'd1: act_wr_data <= requant_relu_clip(conv_out_1, (state==ST_CONV1) ? MULT_CONV1 : MULT_CONV2);
-            2'd2: act_wr_data <= requant_relu_clip(conv_out_2, (state==ST_CONV1) ? MULT_CONV1 : MULT_CONV2);
-            2'd3: act_wr_data <= requant_relu_clip(conv_out_3, (state==ST_CONV1) ? MULT_CONV1 : MULT_CONV2);
-        endcase
-        act_wr_addr <= act_wr_addr + 1;
+        wq_en   <= 1;
+        wq_bank <= 0;
+        wq_addr <= wq_addr + 1;
         if (wr4_cnt == 2'd3) begin
             sub <= SUB_NEXT;
         end else begin
@@ -273,16 +347,16 @@ always @(posedge clk) begin
                 busy<=0; sub<=SUB_START;
                 if (start) begin
                     state<=ST_LOAD; busy<=1; fc_neuron_base<=16'd0;
-                    pixel_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
-                    act_wr_addr<=0; act_rd_addr<=0;
-                    act_wr_bank<=0; act_rd_bank<=0;
+                    pixel_cnt<=0; base_r<=0; col_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
+                    wq_addr<=0; act_rd_addr<=0;
+                    wq_bank<=0; act_rd_bank<=0;
                 end
             end
 
             ST_LOAD: begin
                 if (w_loaded >= 14'd1224) begin state<=ST_CONV1; sub<=SUB_START; end
-                pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h1FFF;
-                act_wr_bank<=0; act_rd_bank<=0;
+                pixel_cnt<=0; base_r<=0; col_cnt<=0; filter_cnt<=0; wq_addr<=13'h1FFF;
+                wq_bank<=0; act_rd_bank<=0;
             end
 
             ST_CONV1: begin
@@ -311,10 +385,12 @@ always @(posedge clk) begin
                         if (filter_cnt >= 5'd4) begin
                             filter_cnt <= 0;
                             if (pixel_cnt == 10'd675) begin
-                                pixel_cnt<=0; act_wr_addr<=0;
+                                pixel_cnt<=0; base_r<=0; col_cnt<=0; wq_addr<=0;
                                 state<=ST_POOL1; sub<=SUB_START;
                             end else begin
                                 pixel_cnt<=pixel_cnt+1; sub<=SUB_START;
+                                if (col_cnt == 5'd25) begin col_cnt<=0; base_r<=base_r+13'd3; end
+                                else begin col_cnt<=col_cnt+5'd1; base_r<=base_r+13'd1; end
                             end
                         end else begin
                             filter_cnt<=filter_cnt+5'd4; sub<=SUB_START;
@@ -329,8 +405,8 @@ always @(posedge clk) begin
                     SUB_START: begin
                         pool_start<=1;
                         pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0; pool_rd_done<=1'b0;
-                        act_rd_bank<=0; act_wr_addr<=0;
-                        act_wr_bank<=1; act_rd_en<=1;
+                        act_rd_bank<=0; wq_addr<=0;
+                        wq_bank<=1; act_rd_en<=1;
                         act_rd_addr<=pool_read_addr;
                         sub<=SUB_WAIT;
                     end
@@ -352,8 +428,8 @@ always @(posedge clk) begin
                             end else pool_quad <= pool_quad + 2'd1;
                         end else begin
                             state<=ST_CONV2; sub<=SUB_START;
-                            pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h1FFF;
-                            act_wr_bank<=0; act_rd_bank<=1;
+                            pixel_cnt<=0; base_r<=0; col_cnt<=0; filter_cnt<=0; wq_addr<=13'h1FFF;
+                            wq_bank<=0; act_rd_bank<=1;
                         end
                     end
                     default: sub<=SUB_START;
@@ -395,10 +471,12 @@ always @(posedge clk) begin
                         if (filter_cnt >= 5'd12) begin
                             filter_cnt <= 0;
                             if (pixel_cnt == 10'd120) begin
-                                pixel_cnt<=0; act_wr_addr<=0;
+                                pixel_cnt<=0; base_r<=0; col_cnt<=0; wq_addr<=0;
                                 state<=ST_POOL2; sub<=SUB_START;
                             end else begin
                                 pixel_cnt<=pixel_cnt+1; sub<=SUB_START;
+                                if (col_cnt == 5'd10) begin col_cnt<=0; base_r<=base_r+13'd3; end
+                                else begin col_cnt<=col_cnt+5'd1; base_r<=base_r+13'd1; end
                             end
                         end else begin
                             filter_cnt<=filter_cnt+5'd4; sub<=SUB_START;
@@ -413,8 +491,8 @@ always @(posedge clk) begin
                     SUB_START: begin
                         pool_start<=1;
                         pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0; pool_rd_done<=1'b0;
-                        act_rd_bank<=0; act_wr_addr<=0;
-                        act_wr_bank<=1; act_rd_en<=1;
+                        act_rd_bank<=0; wq_addr<=0;
+                        wq_bank<=1; act_rd_en<=1;
                         act_rd_addr<=pool_read_addr;
                         sub<=SUB_WAIT;
                     end
@@ -436,8 +514,8 @@ always @(posedge clk) begin
                             end else pool_quad <= pool_quad + 2'd1;
                         end else begin
                             state<=ST_FC1; sub<=SUB_START;
-                            neuron_cnt<=0; act_wr_addr<=0;
-                            act_wr_bank<=0; act_rd_bank<=1;
+                            neuron_cnt<=0; wq_addr<=0;
+                            wq_bank<=0; act_rd_bank<=1;
                         end
                     end
                     default: sub<=SUB_START;
@@ -461,17 +539,16 @@ always @(posedge clk) begin
                     end
                     SUB_WAIT: begin
                         if (fc_done) begin
-                            act_wr_en<=1; act_wr_bank<=0;
-                            act_wr_addr<={5'd0, neuron_cnt};
-                            act_wr_data<=requant_relu_clip(fc_out_acc, MULT_FC1);
+                            wq_en<=1; wq_bank<=0;
+                            wq_addr<={5'd0, neuron_cnt};
                             sub<=SUB_NEXT;
                         end
                     end
                     SUB_NEXT: begin
                         if (neuron_cnt==8'd31) begin
-                            neuron_cnt<=0; act_wr_addr<=0;
+                            neuron_cnt<=0; wq_addr<=0;
                             state<=ST_FC2; sub<=SUB_START;
-                            act_wr_bank<=1; act_rd_bank<=0;
+                            wq_bank<=1; act_rd_bank<=0;
                         end else begin
                             neuron_cnt<=neuron_cnt+1; sub<=SUB_START;
                         end
@@ -523,7 +600,7 @@ always @(posedge clk) begin
 
             ST_DONE: begin
                 inference_done<=1; busy<=0;
-                pixel_cnt  <= 10'd0;
+                pixel_cnt  <= 10'd0; base_r <= 13'd0; col_cnt <= 5'd0;
                 filter_cnt <= 5'd0;
                 neuron_cnt <= 8'd0;
                 if (done_hold == 2'd3) begin
@@ -538,4 +615,28 @@ always @(posedge clk) begin
         endcase
     end
 end
+`ifdef ADDR_SHADOW
+// Simulation only (2.5 pipeline). sh_* is the old write stream: the FSM request (wq_*) with the byte the
+// old 64-bit function gives on the operands selected at the request cycle, delayed by two cycles.
+reg sh_v1, sh_v2, sh_b1, sh_b2;
+reg [12:0] sh_a1, sh_a2;
+reg [7:0] sh_d0, sh_d1, sh_d2;
+always @(posedge clk) begin
+    if (rst) begin
+        sh_v1 <= 1'b0; sh_v2 <= 1'b0; sh_b1 <= 1'b0; sh_b2 <= 1'b0; sh_a1 <= 13'd0; sh_a2 <= 13'd0;
+        sh_d0 <= 8'd0; sh_d1 <= 8'd0; sh_d2 <= 8'd0;
+    end else begin
+        if (rq_req) sh_d0 <= requant_relu_clip(rq_x, rq_m);
+        sh_v1 <= wq_en; sh_b1 <= wq_bank; sh_a1 <= wq_addr; sh_d1 <= sh_d0;
+        sh_v2 <= sh_v1; sh_b2 <= sh_b1; sh_a2 <= sh_a1; sh_d2 <= sh_d1;
+        if ((act_wr_en === sh_v2) == 1'b0 ||
+            (act_wr_en && ((act_wr_addr === sh_a2) == 1'b0 || (act_wr_bank === sh_b2) == 1'b0 || (act_wr_data === sh_d2) == 1'b0))) begin
+            $display("SHADOW MISMATCH requant pipe t=%0t en=%0d/%0d addr=%0d/%0d bank=%0d/%0d data=%0d/%0d", $time,
+                     act_wr_en, sh_v2, act_wr_addr, sh_a2, act_wr_bank, sh_b2, act_wr_data, sh_d2);
+            $finish;
+        end
+    end
+end
+`endif
+
 endmodule

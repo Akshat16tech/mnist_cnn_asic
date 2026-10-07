@@ -1,0 +1,29 @@
+Timing exit, requantizer pipeline, 20 ns, end of global-route repair, ss_100C_1v60 (same recipe as phase2_noise_20ns_2026-10-01)
+density 40: WNS 1.117 (baseline -2.446) TNS 0.000 flow flow_rc_0
+density 39: WNS 0.996 (baseline -2.857) TNS 0.000 flow flow_rc_0
+test 1 FAIL: missing WNS for at least one density
+--- top5 endpoints density 39
+max_delay/setup group clk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_29075_/D (sky130_fd_sc_hd__dfxtp_4)   22.587   21.590    0.996 (MET)
+_29068_/D (sky130_fd_sc_hd__dfxtp_4)   22.616   21.453    1.163 (MET)
+_29074_/D (sky130_fd_sc_hd__dfxtp_4)   22.585   21.357    1.228 (MET)
+_29073_/D (sky130_fd_sc_hd__dfxtp_4)   22.588   21.350    1.238 (MET)
+_29072_/D (sky130_fd_sc_hd__dfxtp_4)   22.620   21.379    1.240 (MET)
+--- top5 endpoints density 40
+max_delay/setup group clk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_29068_/D (sky130_fd_sc_hd__dfxtp_4)   22.406   21.289    1.117 (MET)
+_29069_/D (sky130_fd_sc_hd__dfxtp_4)   22.412   21.121    1.291 (MET)
+_29072_/D (sky130_fd_sc_hd__dfxtp_4)   22.405   21.108    1.297 (MET)
+_29071_/D (sky130_fd_sc_hd__dfxtp_4)   22.402   21.016    1.387 (MET)
+_29074_/D (sky130_fd_sc_hd__dfxtp_4)   22.557   21.079    1.478 (MET)
+--- top5 endpoints density 41
+MISSING
+test 2 (image-address flops leave the five worst endpoints): judged from the endpoint names above and worst_path.rpt; instance numbers differ between netlists

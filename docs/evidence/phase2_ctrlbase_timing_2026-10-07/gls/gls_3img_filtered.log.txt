@@ -1,0 +1,38 @@
+rm -f /home/ak_4682/scratch/gls_7aeffbe/results.xml
+"make" -f Makefile.gls /home/ak_4682/scratch/gls_7aeffbe/results.xml
+make[1]: Entering directory '/home/ak_4682/mnist_cnn_asic_phase2/tb/test_top'
+mkdir -p /home/ak_4682/scratch/gls_7aeffbe/build
+/usr/bin/iverilog -o /home/ak_4682/scratch/gls_7aeffbe/build/sim.vvp -s mnist_cnn_top -g2012 -DFUNCTIONAL -DUNIT_DELAY=#1 -f /home/ak_4682/scratch/gls_7aeffbe/build/cmds.f  /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v /home/ak_4682/mnist_cnn_asic_phase2/tb/test_top/../../rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v /home/ak_4682/scratch/gls_7aeffbe/netlist.nl.v
+/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f /home/ak_4682/scratch/gls_7aeffbe/results.xml
+COCOTB_TEST_MODULES=test_real_mnist COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_real_mnist_images COCOTB_TOPLEVEL=mnist_cnn_top TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -m libcocotbvpi_icarus   /home/ak_4682/scratch/gls_7aeffbe/build/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.10.14 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb                             Seeding Python random module with 1791350138
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ak_4682/.local/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_real_mnist.test_real_mnist_images (1/1)
+     0.00ns WARNING  py.warnings                        /home/ak_4682/mnist_cnn_asic_phase2/tb/test_top/test_real_mnist.py:143: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+             3506211 Reading mnist_cnn3506240.00ns INFO     test                               Image 0: RTL_output=7 at cycle=68866
+3506240.00ns INFO     test                               Image 0: MATCH  true=7 rtl=7
+_top.u_weight_buf.g_sram[1].u_sram addr1=0011000111 dout1=00000101
+             7012411 Reading mnist_cnn_top.u_weight_buf.g_sram[0].u_sram add7012490.00ns INFO     test                               Image 1: RTL_output=2 at cycle=68866
+7012490.00ns INFO     test                               Image 1: MATCH  true=2 rtl=2
+r1=0011000111 dout1=11111011
+         10518740.00ns INFO     test                               Image 2: RTL_output=1 at cycle=68866
+10518740.00ns INFO     test                               Image 2: MATCH  true=1 rtl=1
+          10518840.00ns INFO     test                               RESULT: 3/3 correct
+10518840.00ns INFO     test                               RTL vs Python INT8: 3/3 agree; accuracy vs labels 3/3
+10518840.00ns INFO     cocotb.regression                  test_real_mnist.test_real_mnist_images passed
+10518840.00ns INFO     cocotb.regression                  ************************************************************************************************
+                                                          ** TEST                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                          ************************************************************************************************
+                                                          ** test_real_mnist.test_real_mnist_images   PASS    10518840.00        1970.03       5339.43  **
+                                                          ************************************************************************************************
+                                                          ** TESTS=1 PASS=1 FAIL=0 SKIP=0                     10518840.00        1970.09       5339.27  **
+                                                          ************************************************************************************************
+make[1]: Leaving directory '/home/ak_4682/mnist_cnn_asic_phase2/tb/test_top'

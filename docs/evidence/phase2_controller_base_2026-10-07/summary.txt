@@ -1,0 +1,19 @@
+Registered conv base address in the controller (7aeffbe on phase2-addr, parent 52fbe1b), 2026-10-07
+
+RTL check: Verilator via tb/test_top/Makefile, MODULE=test_real_mnist, N_IMAGES=10, COMPILE_ARGS=-DADDR_SHADOW
+passed as environment variables, SIM_BUILD in scratch. The build line in rtl_10img_exit.log.txt carries
+both --prefix Vtop and -DADDR_SHADOW.
+Result: TESTS=7 PASS=7 FAIL=0; 10 of 10 real images MATCH (labels 7 2 1 0 4 1 4 9 5 9);
+images end at 3,506,240 ns and every 3,506,250 ns after, i.e. 350,625 cycles per image at 10 ns, unchanged;
+SHADOW MISMATCH lines 0; no Verilator %Warning or %Error. verilator --lint-only on fsm_controller.v:
+0 errors and 0 warnings with and without ADDR_SHADOW.
+
+Checker: every cycle out of reset, base_r is compared with the old decode,
+(pixel_cnt / 26) * 28 + pixel_cnt % 26 in conv1 and (pixel_cnt / 11) * 13 + pixel_cnt % 11 in conv2.
+Checker canary: copy of the tree with the conv1 row-wrap step changed from +3 to +4, N_IMAGES=1:
+"SHADOW MISMATCH ctrl base t=121220000 state=2 pixel=26 col=0 new=29 old=28", test stopped (make rc 2).
+Pixel 26 is the first conv1 row wrap: 25 + 4 = 29 against 1 x 28 + 0 = 28.
+
+fsm_controller.v sha256 (first 16) at 7aeffbe: 931f617cace63ab8
+Timing (limiter path at 20 ns, global route, max_ss, against phase2_baseline_2026-10-01): not measured yet.
+500-image regression at this commit: running when this was written, not part of this record.

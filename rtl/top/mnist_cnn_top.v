@@ -356,12 +356,6 @@ conv_engine #(.KERNEL(3)) u_conv (
 reg        pool_done_r;
 reg        pool_wr_en_reg;
 reg [12:0] pool_wr_addr_reg;
-// Kept on purpose: this wire is undriven and unused, but removing it moves ABC's mapping
-// (+326 cells, netlist 3667bf22). Keeping it reproduces the verified netlist cb9a875a.
-// Evidence: docs/evidence/netlist_pin_pool_done_sig_2026-09-25.txt
-/* verilator lint_off UNUSEDSIGNAL */
-wire       pool_done_sig;
-/* verilator lint_on UNUSEDSIGNAL */
 
 assign pool_wr_en_r   = pool_wr_en_reg;
 assign pool_wr_addr_r = pool_wr_addr_reg;
@@ -462,5 +456,16 @@ fc_layer u_fc (
     .out_valid(),.done(fc_done_w)
     /* verilator lint_on PINCONNECTEMPTY */
 );
+
+`ifdef ADDR_SHADOW
+// Simulation only (2.5 pipeline): the requantizer write, now two cycles later, must never coincide
+// with a pooling write, because fb_wr_* gives the pool write priority and would drop it.
+always @(posedge clk) begin
+    if (act_wr_en_w && pool_wr_en_r) begin
+        $display("SHADOW MISMATCH write collision t=%0t addr=%0d", $time, act_wr_addr_w);
+        $finish;
+    end
+end
+`endif
 
 endmodule

@@ -1,0 +1,111 @@
+--- /home/ak_4682/scratch/s1356/fsm_orig.v	2026-10-07 15:35:17.301810133 +0530
++++ /home/ak_4682/scratch/s1356/fsm_split.v	2026-10-07 15:35:17.351481067 +0530
+@@ -90,7 +90,7 @@
+ reg [9:0]  pixel_cnt;
+ reg [12:0] base_r;   // conv base address row*plane+col, stepped with pixel_cnt; replaces the /26 %26 /11 %11 decode
+ reg [4:0]  col_cnt;  // output column in the current row: 0..25 for conv1, 0..10 for conv2
+-reg        wq_en;     // write request issued by the FSM (the old act_wr_en); act_wr_* outputs are this, two cycles later
++reg        wq_en;     // write request issued by the FSM (the old act_wr_en); act_wr_* outputs are this, three cycles later
+ reg        wq_bank;
+ reg [12:0] wq_addr;
+ reg [4:0]  filter_cnt;
+@@ -222,35 +222,42 @@
+                    (state == ST_CONV1) ? MULT_CONV1 : MULT_CONV2;
+ // Pipelined (2.5): stage 0 registers the selected operand and constant, stage 1 the 55-bit
+ // product, stage 2 the clamped byte. The write request (wq_*) travels with it, so the
+-// act_wr_* outputs carry exactly the old write stream, two cycles later.
++// act_wr_* outputs carry exactly the old write stream, three cycles later.
+ wire rq_req = (sub == SUB_WRITE4 && (state == ST_CONV1 || state == ST_CONV2)) ||
+               (state == ST_FC1 && sub == SUB_WAIT && fc_done);
+ reg signed [31:0] rq_x_r;
+ reg        [17:0] rq_m_r;
+-reg signed [54:0] rq_prod_r;
+-reg               rq_v2, rq_b2, rq_v3, rq_b3;
+-reg        [12:0] rq_a2, rq_a3;
++reg signed [35:0] rq_pl_r;   // low partial product: unsigned x[15:0] times m
++reg signed [34:0] rq_ph_r;   // high partial product: signed x[31:16] times m
++reg signed [54:0] rq_prod_r; // registered sum of the two partial products
++reg               rq_v2, rq_b2, rq_v3, rq_b3, rq_v4, rq_b4;
++reg        [12:0] rq_a2, rq_a3, rq_a4;
+ reg        [7:0]  rq_wd;
+ wire signed [18:0] rq_ms     = {1'b0, rq_m_r};
+-wire signed [54:0] rq_prod   = rq_x_r * rq_ms;
++wire signed [16:0] rq_xl     = {1'b0, rq_x_r[15:0]};
++wire signed [15:0] rq_xh     = rq_x_r[31:16];
++wire signed [35:0] rq_pl     = rq_xl * rq_ms;
++wire signed [34:0] rq_ph     = rq_xh * rq_ms;
++wire signed [54:0] rq_sum    = (rq_ph_r <<< 16) + rq_pl_r;
+ wire signed [31:0] rq_scaled = rq_prod_r[54:23];
+ wire [7:0] rq_out = (rq_scaled <= 32'sd0)  ? 8'd0 :
+                     (rq_scaled > 32'sd127) ? 8'd127 : rq_scaled[7:0];
+ always @(posedge clk) begin
+     if (rst) begin
+-        rq_x_r <= 32'sd0; rq_m_r <= 18'd0; rq_prod_r <= 55'sd0; rq_wd <= 8'd0;
+-        rq_v2 <= 1'b0; rq_b2 <= 1'b0; rq_a2 <= 13'd0; rq_v3 <= 1'b0; rq_b3 <= 1'b0; rq_a3 <= 13'd0;
++        rq_x_r <= 32'sd0; rq_m_r <= 18'd0; rq_pl_r <= 36'sd0; rq_ph_r <= 35'sd0; rq_prod_r <= 55'sd0; rq_wd <= 8'd0;
++        rq_v2 <= 1'b0; rq_b2 <= 1'b0; rq_a2 <= 13'd0; rq_v3 <= 1'b0; rq_b3 <= 1'b0; rq_a3 <= 13'd0; rq_v4 <= 1'b0; rq_b4 <= 1'b0; rq_a4 <= 13'd0;
+     end else begin
+         if (rq_req) begin rq_x_r <= rq_x; rq_m_r <= rq_m; end
+-        rq_prod_r <= rq_prod;
++        rq_pl_r <= rq_pl; rq_ph_r <= rq_ph;
++        rq_prod_r <= rq_sum;
+         rq_v2 <= wq_en; rq_b2 <= wq_bank; rq_a2 <= wq_addr;
+-        rq_v3 <= rq_v2; rq_b3 <= rq_b2; rq_a3 <= rq_a2;
+-        if (rq_v2) rq_wd <= rq_out;
++        rq_v3 <= rq_v2; rq_b3 <= rq_b2; rq_a3 <= rq_a2; rq_v4 <= rq_v3; rq_b4 <= rq_b3; rq_a4 <= rq_a3;
++        if (rq_v3) rq_wd <= rq_out;
+     end
+ end
+-assign act_wr_en   = rq_v3;
+-assign act_wr_bank = rq_v3 ? rq_b3 : wq_bank;   // outside a requant write the pool path sees wq_bank as before
+-assign act_wr_addr = rq_v3 ? rq_a3 : wq_addr;
++assign act_wr_en   = rq_v4;
++assign act_wr_bank = rq_v4 ? rq_b4 : wq_bank;   // outside a requant write the pool path sees wq_bank as before
++assign act_wr_addr = rq_v4 ? rq_a4 : wq_addr;
+ assign act_wr_data = rq_wd;
+ 
+ `ifdef ADDR_SHADOW
+@@ -617,22 +624,35 @@
+ end
+ `ifdef ADDR_SHADOW
+ // Simulation only (2.5 pipeline). sh_* is the old write stream: the FSM request (wq_*) with the byte the
+-// old 64-bit function gives on the operands selected at the request cycle, delayed by two cycles.
+-reg sh_v1, sh_v2, sh_b1, sh_b2;
+-reg [12:0] sh_a1, sh_a2;
+-reg [7:0] sh_d0, sh_d1, sh_d2;
++// old 64-bit function gives on the operands selected at the request cycle, delayed by three cycles.
++reg sh_v1, sh_v2, sh_v3, sh_b1, sh_b2, sh_b3;
++reg [12:0] sh_a1, sh_a2, sh_a3;
++reg [7:0] sh_d0, sh_d1, sh_d2, sh_d3;
+ always @(posedge clk) begin
+     if (rst) begin
+         sh_v1 <= 1'b0; sh_v2 <= 1'b0; sh_b1 <= 1'b0; sh_b2 <= 1'b0; sh_a1 <= 13'd0; sh_a2 <= 13'd0;
+-        sh_d0 <= 8'd0; sh_d1 <= 8'd0; sh_d2 <= 8'd0;
++        sh_d0 <= 8'd0; sh_d1 <= 8'd0; sh_d2 <= 8'd0; sh_v3 <= 1'b0; sh_b3 <= 1'b0; sh_a3 <= 13'd0; sh_d3 <= 8'd0;
+     end else begin
+         if (rq_req) sh_d0 <= requant_relu_clip(rq_x, rq_m);
+         sh_v1 <= wq_en; sh_b1 <= wq_bank; sh_a1 <= wq_addr; sh_d1 <= sh_d0;
+         sh_v2 <= sh_v1; sh_b2 <= sh_b1; sh_a2 <= sh_a1; sh_d2 <= sh_d1;
+-        if ((act_wr_en === sh_v2) == 1'b0 ||
+-            (act_wr_en && ((act_wr_addr === sh_a2) == 1'b0 || (act_wr_bank === sh_b2) == 1'b0 || (act_wr_data === sh_d2) == 1'b0))) begin
++        sh_v3 <= sh_v2; sh_b3 <= sh_b2; sh_a3 <= sh_a2; sh_d3 <= sh_d2;
++        if ((act_wr_en === sh_v3) == 1'b0 ||
++            (act_wr_en && ((act_wr_addr === sh_a3) == 1'b0 || (act_wr_bank === sh_b3) == 1'b0 || (act_wr_data === sh_d3) == 1'b0))) begin
+             $display("SHADOW MISMATCH requant pipe t=%0t en=%0d/%0d addr=%0d/%0d bank=%0d/%0d data=%0d/%0d", $time,
+-                     act_wr_en, sh_v2, act_wr_addr, sh_a2, act_wr_bank, sh_b2, act_wr_data, sh_d2);
++                     act_wr_en, sh_v3, act_wr_addr, sh_a3, act_wr_bank, sh_b3, act_wr_data, sh_d3);
++            $finish;
++        end
++    end
++end
++// Simulation only (2.5 multiplier split). A read must not hit a write still in the requantizer pipe.
++always @(posedge clk) begin
++    if (rst == 1'b0 && act_rd_en) begin
++        if ((wq_en && wq_bank == act_rd_bank && wq_addr == act_rd_addr) ||
++            (rq_v2 && rq_b2 == act_rd_bank && rq_a2 == act_rd_addr) ||
++            (rq_v3 && rq_b3 == act_rd_bank && rq_a3 == act_rd_addr) ||
++            (rq_v4 && rq_b4 == act_rd_bank && rq_a4 == act_rd_addr)) begin
++            $display("SHADOW MISMATCH requant read-before-write t=%0t bank=%0d addr=%0d", $time, act_rd_bank, act_rd_addr);
+             $finish;
+         end
+     end

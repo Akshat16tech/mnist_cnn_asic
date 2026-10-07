@@ -61,6 +61,8 @@ reg [3:0]  mac_cnt;
 reg [3:0]  drain_cnt;
 reg [1:0]  clear_cnt;
 reg [3:0]  chan_cnt;
+reg [11:0] off_img;  // running chan_cnt * chan_stride; 12 bits cover 15 x 169 = 2,535
+reg [7:0]  off_rom;  // running chan_cnt * 9; 8 bits cover 15 x 9 = 135
 reg [3:0]  num_channels_r;
 
 // Weight path latency: rom_addr is registered here, and weight_buffer adds the
@@ -103,7 +105,8 @@ endfunction
 
 // Base image/activation address for current channel:
 // channel 0 sits at img_base_addr; channel N sits chan_stride*N further.
-wire [12:0] chan_base_addr = img_base_addr + chan_cnt * chan_stride;
+// off_img holds chan_cnt * chan_stride as a running sum, so no multiplier sits on the address path.
+wire [12:0] chan_base_addr = img_base_addr + {1'b0, off_img};
 
 // BUG-FIX: img_rd_bank was declared but never driven, leaving it stuck at
 // its reset value (0) forever -- CONV2 was reading feature_buffer bank 0
@@ -115,7 +118,8 @@ assign img_rd_bank = bank_sel;
 
 // Weight ROM offset for current channel — TAPS(=9) entries per channel,
 // channel-major layout: filter_base + chan*9 + local_tap.
-wire [15:0] chan_wrom_off = {12'd0, chan_cnt} * 16'd9;
+// off_rom holds chan_cnt * 9 as a running sum (no multiplier).
+wire [15:0] chan_wrom_off = {8'd0, off_rom};
 
 /* verilator lint_off UNUSEDSIGNAL */
 wire [5:0] wbank_0_idx_full = pre_cnt - 6'd3;
@@ -156,6 +160,7 @@ always @(posedge clk) begin
         pre_cnt <= 0; act_cnt <= 0; rom_addr <= 0;
         img_rd_en <= 0; img_rd_addr <= 0;
         chan_cnt <= 0; num_channels_r <= 0;
+        off_img <= 0; off_rom <= 0;
         base_0 <= 0; base_1 <= 0; base_2 <= 0; base_3 <= 0;
         w0 <= 0; w1 <= 0; w2 <= 0; w3 <= 0; a_r <= 0;
         out_acc_0 <= 0; out_acc_1 <= 0; out_acc_2 <= 0; out_acc_3 <= 0;
@@ -177,6 +182,7 @@ always @(posedge clk) begin
                     base_0 <= filter_base_0; base_1 <= filter_base_1;
                     base_2 <= filter_base_2; base_3 <= filter_base_3;
                     chan_cnt <= 0;
+                    off_img <= 0; off_rom <= 0;
                     num_channels_r <= (num_channels == 4'd0) ? 4'd1 : num_channels;
                     rom_addr <= filter_base_0;
                     img_rd_en   <= 1;
@@ -323,12 +329,14 @@ if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
                     // More channels to go — reload weights/activations for
                     // the next channel WITHOUT clearing the accumulator.
                     chan_cnt <= chan_cnt + 1;
+                    off_img  <= off_img + chan_stride[11:0];
+                    off_rom  <= off_rom + 8'd9;
                     pre_cnt  <= 0;
                     act_cnt  <= 0;
                     img_rd_en   <= 1;
 /* verilator lint_off WIDTHEXPAND */
-                    img_rd_addr <= img_base_addr + (chan_cnt + 4'd1) * chan_stride + win_offset(4'd0, plane_width);
-                    rom_addr    <= base_0 + (chan_cnt + 4'd1) * 16'd9;
+                    img_rd_addr <= img_base_addr + {1'b0, off_img} + chan_stride + win_offset(4'd0, plane_width);
+                    rom_addr    <= base_0 + {8'd0, off_rom} + 16'd9;
 /* verilator lint_on WIDTHEXPAND */
                     state <= PRELOAD;
                 end
@@ -343,4 +351,32 @@ if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
         endcase
     end
 end
+`ifdef ADDR_SHADOW
+// Simulation-only check: each address built from the running offsets must equal the old
+// multiply form in the cycle the engine uses it. Gated by use, because chan_stride drops to 0
+// when the controller leaves conv2 while chan_cnt and off_img keep their last values.
+wire [12:0] sh_base_old    = img_base_addr + chan_cnt * chan_stride;
+wire [15:0] sh_wrom_old    = {12'd0, chan_cnt} * 16'd9;
+wire [12:0] sh_pre_img_new = img_base_addr + {1'b0, off_img} + chan_stride + win_offset(4'd0, plane_width);
+wire [12:0] sh_pre_img_old = img_base_addr + (chan_cnt + 4'd1) * chan_stride + win_offset(4'd0, plane_width);
+wire [15:0] sh_pre_rom_new = base_0 + {8'd0, off_rom} + 16'd9;
+wire [15:0] sh_pre_rom_old = base_0 + (chan_cnt + 4'd1) * 16'd9;
+always @(posedge clk) begin
+    if (rst == 1'b0) begin
+        if (state == PRELOAD && pre_cnt < 6'd36 && chan_wrom_off !== sh_wrom_old) begin
+            $display("SHADOW MISMATCH conv wrom t=%0t chan=%0d off_rom=%0d new=%0d old=%0d", $time, chan_cnt, off_rom, chan_wrom_off, sh_wrom_old);
+            $finish;
+        end
+        if (state == PRELOAD && act_cnt < 4'd9 && chan_base_addr !== sh_base_old) begin
+            $display("SHADOW MISMATCH conv base t=%0t chan=%0d off_img=%0d new=%0d old=%0d", $time, chan_cnt, off_img, chan_base_addr, sh_base_old);
+            $finish;
+        end
+        if (state == CH_ADV && chan_cnt != num_channels_r - 4'd1 &&
+            (sh_pre_img_new !== sh_pre_img_old || sh_pre_rom_new !== sh_pre_rom_old)) begin
+            $display("SHADOW MISMATCH conv prefetch t=%0t chan=%0d img %0d/%0d rom %0d/%0d", $time, chan_cnt, sh_pre_img_new, sh_pre_img_old, sh_pre_rom_new, sh_pre_rom_old);
+            $finish;
+        end
+    end
+end
+`endif
 endmodule

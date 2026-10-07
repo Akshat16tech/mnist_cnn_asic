@@ -1,0 +1,8 @@
+Per-module area, N15 script (hierarchical synth + abc, sky130_fd_sc_hd tt_025C_1v80), um2
+master      f54d200  fsm_controller 81722.128000  conv_engine 34923.494400  mac_unit 8981.113600  top 181424.000000  rc 0  24s
+phase2_ref  f277e9b  fsm_controller 46539.635200  conv_engine 34954.774400  mac_unit 8981.113600  top 146255.270400  rc 0  15s
+ctrlbase    7aeffbe  fsm_controller 45894.016000  conv_engine 33178.070400  mac_unit 8981.113600  top 143872.985600  rc 0  16s
+method check: master fsm_controller 81722.128 vs recorded 81722.128 -> SAME
+phase2_ref fsm_controller change vs master: -43.1 %
+ctrlbase fsm_controller change vs master: -43.8 %
+2.5 area exit (fsm_controller at 7aeffbe at least 40 % below master): PASS

@@ -1,0 +1,28 @@
+Full gate-level log: 2393693 lines, 250955024 bytes, sha256 7434c96a47b9ec85ed35806d72c844a5de4d7fa1ba0e51f1b8a754a2b8342a15
+Archived outside the repo as gls_7aeffbe_full.log.gz (gzip -9), sha256 a50bb87011e0c228e0ff2c8cb66d43342c31120ae3ebd309fd65e41841b9fd2d
+Most lines are the SRAM model's per-access prints. gls_3img_filtered.log.txt keeps every other line.
+Accesses per SRAM instance (Reading/Writing lines), and reads returning xxxxxxxx:
+  mnist_cnn3506240.00ns Reading                                1  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[0].u_sram Reading         6894  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[0].u_sram Writing         6240  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[1].u_sram Reading         5040  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[1].u_sram Writing         5808  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[2].u_sram Reading         3072  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[2].u_sram Writing         3072  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[3].u_sram Reading         3072  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[3].u_sram Writing         3072  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[4].u_sram Reading         3072  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[4].u_sram Writing         3072  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[5].u_sram Reading          864  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[5].u_sram Writing          864  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[6].u_sram Reading       125964  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[6].u_sram Writing         4272  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[7].u_sram Reading        28596  x-reads 0
+  mnist_cnn_top.u_feat_buf.g_sram[7].u_sram Writing          984  x-reads 0
+  mnist_cnn_top.u_img_buf.u_sram Reading                   40560  x-reads 0
+  mnist_cnn_top.u_img_buf.u_sram Writing                    2352  x-reads 0
+  mnist_cnn_top.u_weight_buf.g_sram[0].u_sram Reading    1051876  x-reads 6288
+  mnist_cnn_top.u_weight_buf.g_sram[0].u_sram Writing      21528  x-reads 0
+  mnist_cnn_top.u_weight_buf.g_sram[1].u_sram Reading    1051878  x-reads 8080
+  mnist_cnn_top.u_weight_buf.g_sram[1].u_sram Writing      21504  x-reads 0
+Lines outside the SRAM prints that show an x value: 0

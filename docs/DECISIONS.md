@@ -769,6 +769,12 @@ of that size between two RTL versions is not evidence that the RTL got better. T
 pin ends at the next RTL change, which re-synthesizes and re-runs EQY and GLS.
 Evidence: docs/evidence/netlist_pin_pool_done_sig_2026-09-25.txt.
 
+Removed 2026-10-01 on the address-rewrite branch. The pin ended as described above: on
+this RTL (shared requantizer, f277e9b) the synthesized netlist is byte-identical with and
+without the wire (sha256 a2866b8e), and so is worst setup slack at a 20 ns clock, -2.446 ns
+(docs/evidence/phase2_noise_20ns_2026-10-01, runs p2n_before_20ns and p2n_after_20ns).
+The 326-cell figure above stays as the measurement on the cb9a875a-era RTL.
+
 Closed 2026-09-26: the RTL now synthesizes to netlist 027c3a48d312 (22,929 cells, run
 p3_die2200_rsz_8e8feb4), so the pin has ended. EQY and gate-level simulation must be rerun on
 the new netlist in post-route verification.
