@@ -1,0 +1,13 @@
+2.6 checkpoint, 2026-10-07: the Phase 2 RTL (f0d3e00) on master's flow setup (f54d200: adopted floorplan, pinned
+Magic, run_flow.sh), full flow at the config clock (30 ns) to signoff. Run p26_f0d3e00, 16:49 to 18:10.
+The merged master e1999ca has the same rtl/pnr/scripts/syn index hash (c34136d58d1429f2) as this run's tree.
+Signoff (signoff/summary.txt, from final/metrics.json):
+  KLayout DRC 0, LVS 0, XOR 0, route DRC 0, max cap 0, max fanout 0.
+  Hybrid Magic DRC (LIM-17: standard cells from full mag views, SRAMs from LEF) 0 (magic_drc_hybrid/).
+  Setup met at all 9 corners, worst max_ss_100C_1v60 +9.164 ns; hold met at all 9, worst min_ff_n40C_1v95
+  +0.124 ns; TNS 0. 51,849 standard cells, 6,670 timing-repair buffers, 791 hold buffers, 22.86 mW.
+Open, as before the merge, not signoff-clean yet:
+  Antenna 43 nets / 59 pins before the scripted antenna ECO (closed in 6.1).
+  Max slew 223, all on SRAM macro pins: addr0 110, addr1 110 (LIM-15, D-064; 6.1 lists each with its slew),
+  clk1 3 (not in the 6.1 allowance; to be fixed in 6.1).
+Used as the 4.1 / 4.2 / 4.3 baseline on the new RTL.

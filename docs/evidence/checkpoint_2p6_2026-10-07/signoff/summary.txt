@@ -1,0 +1,30 @@
+2.6 checkpoint: master f54d200 flow setup + rtl/ from f0d3e00, full flow, final/metrics.json
+signoff checks (all must be 0):
+  klayout__drc_error__count                    0
+  magic__drc_error__count                      MISSING
+  design__lvs_error__count                     0
+  design__xor_difference__count                0
+  route__drc_errors                            0
+  antenna__violating__nets                     43
+  antenna__violating__pins                     59
+  design__max_slew_violation__count            223
+  design__max_cap_violation__count             0
+  design__max_fanout_violation__count          0
+timing per corner (setup ws / hold ws, ns):
+  max_ff_n40C_1v95         setup 12.318713509049816 hold 0.13008328116210155 setup tns 0 hold tns 0
+  max_ss_100C_1v60         setup 9.163653206729418 hold 0.7127609815215584 setup tns 0 hold tns 0
+  max_tt_025C_1v80         setup 11.508250678151999 hold 0.2235240944493399 setup tns 0 hold tns 0
+  min_ff_n40C_1v95         setup 12.470679064601548 hold 0.12427059732998016 setup tns 0 hold tns 0
+  min_ss_100C_1v60         setup 9.336043313798218 hold 0.7016827317793245 setup tns 0 hold tns 0
+  min_tt_025C_1v80         setup 11.65342166860086 hold 0.280631303915901 setup tns 0 hold tns 0
+  nom_ff_n40C_1v95         setup 12.404191802579248 hold 0.13074630637115933 setup tns 0 hold tns 0
+  nom_ss_100C_1v60         setup 9.248749583527577 hold 0.7013141377247244 setup tns 0 hold tns 0
+  nom_tt_025C_1v80         setup 11.585522202851298 hold 0.2836897463906371 setup tns 0 hold tns 0
+  corners found: 9 (expect 9)
+overall: setup ws 9.163653206729418, hold ws 0.12427059732998016, setup tns 0, hold tns 0
+  design__instance__count__stdcell                     51849
+  design__instance__area__stdcell                      293699
+  design__instance__count__class:timing_repair_buffer  6670
+  design__instance__count__hold_buffer                 791
+  power__total                                         0.02285648137331009
+  route__wirelength                                    1182910
