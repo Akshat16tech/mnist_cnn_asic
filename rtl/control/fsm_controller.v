@@ -88,6 +88,8 @@ localparam MULT_FC1   = 18'd11882;
 reg [1:0]  sub;
 reg [1:0]  done_hold;
 reg [9:0]  pixel_cnt;
+reg [12:0] base_r;   // conv base address row*plane+col, stepped with pixel_cnt; replaces the /26 %26 /11 %11 decode
+reg [4:0]  col_cnt;  // output column in the current row: 0..25 for conv1, 0..10 for conv2
 reg [4:0]  filter_cnt;
 reg [7:0]  neuron_cnt;
 reg [4:0]  pool_ch;
@@ -140,12 +142,17 @@ assign in_fc    = (state == ST_FC1)   || (state == ST_FC2);
 assign in_pool1 = (state == ST_POOL1);
 assign in_pool2 = (state == ST_POOL2);
 
+// Conv base address is the register base_r, stepped with pixel_cnt (+1 per column,
+// +3 at the row wrap: 26 of 28 columns in conv1, 11 of 13 in conv2). The old divide
+// and modulo decode stays only as the simulation reference under ADDR_SHADOW.
+`ifdef ADDR_SHADOW
 /* verilator lint_off WIDTHEXPAND */
 wire [12:0] c1_base = (pixel_cnt / 10'd26) * 10'd28 + (pixel_cnt % 10'd26);
 wire [12:0] c2_base = (pixel_cnt / 10'd11) * 10'd13 + (pixel_cnt % 10'd11);
 /* verilator lint_on WIDTHEXPAND */
+`endif
 
-assign img_base_addr     = is_conv2_state ? c2_base : c1_base;
+assign img_base_addr     = base_r;
 assign conv_num_channels = is_conv2_state ? 4'd8 : 4'd1;
 assign conv_plane_width  = is_conv2_state ? 13'd13 : 13'd28;
 // Conv2 reads its input from feature_buffer bank 1 -- matches the bank
@@ -222,6 +229,10 @@ wire [7:0] rq_out = (rq_scaled <= 32'sd0)  ? 8'd0 :
 // expression that used to be written there.
 always @(posedge clk) begin
     if (rst == 1'b0) begin
+        if ((base_r === (is_conv2_state ? c2_base : c1_base)) == 1'b0) begin
+            $display("SHADOW MISMATCH ctrl base t=%0t state=%0d pixel=%0d col=%0d new=%0d old=%0d", $time, state, pixel_cnt, col_cnt, base_r, is_conv2_state ? c2_base : c1_base);
+            $finish;
+        end
         if (rq_out !== requant_relu_clip(rq_x, rq_m)) begin
             $display("SHADOW MISMATCH requant x=%0d m=%0d new=%0d old=%0d", rq_x, rq_m, rq_out, requant_relu_clip(rq_x, rq_m));
             $finish;
@@ -273,7 +284,7 @@ always @(posedge clk) begin
     if (rst) begin
         state<=ST_IDLE; sub<=SUB_START;
         conv_start<=0; pool_start<=0; pool_valid_in<=0; fc_start<=0;
-        pixel_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
+        pixel_cnt<=0; base_r<=0; col_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
         pool_ch<=0; pool_row_out<=0; pool_col_out<=0; pool_quad<=0; pool_rd_pending<=0; pool_rd_done<=1'b0; argmax_cnt<=0; wr4_cnt<=0;
         act_wr_en<=0; act_wr_bank<=0; act_wr_addr<=0; act_wr_data<=0;
         act_rd_en<=0; act_rd_bank<=0; act_rd_addr<=0;
@@ -317,7 +328,7 @@ always @(posedge clk) begin
                 busy<=0; sub<=SUB_START;
                 if (start) begin
                     state<=ST_LOAD; busy<=1; fc_neuron_base<=16'd0;
-                    pixel_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
+                    pixel_cnt<=0; base_r<=0; col_cnt<=0; filter_cnt<=0; neuron_cnt<=0; done_hold<=2'd0;
                     act_wr_addr<=0; act_rd_addr<=0;
                     act_wr_bank<=0; act_rd_bank<=0;
                 end
@@ -325,7 +336,7 @@ always @(posedge clk) begin
 
             ST_LOAD: begin
                 if (w_loaded >= 14'd1224) begin state<=ST_CONV1; sub<=SUB_START; end
-                pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h1FFF;
+                pixel_cnt<=0; base_r<=0; col_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h1FFF;
                 act_wr_bank<=0; act_rd_bank<=0;
             end
 
@@ -355,10 +366,12 @@ always @(posedge clk) begin
                         if (filter_cnt >= 5'd4) begin
                             filter_cnt <= 0;
                             if (pixel_cnt == 10'd675) begin
-                                pixel_cnt<=0; act_wr_addr<=0;
+                                pixel_cnt<=0; base_r<=0; col_cnt<=0; act_wr_addr<=0;
                                 state<=ST_POOL1; sub<=SUB_START;
                             end else begin
                                 pixel_cnt<=pixel_cnt+1; sub<=SUB_START;
+                                if (col_cnt == 5'd25) begin col_cnt<=0; base_r<=base_r+13'd3; end
+                                else begin col_cnt<=col_cnt+5'd1; base_r<=base_r+13'd1; end
                             end
                         end else begin
                             filter_cnt<=filter_cnt+5'd4; sub<=SUB_START;
@@ -396,7 +409,7 @@ always @(posedge clk) begin
                             end else pool_quad <= pool_quad + 2'd1;
                         end else begin
                             state<=ST_CONV2; sub<=SUB_START;
-                            pixel_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h1FFF;
+                            pixel_cnt<=0; base_r<=0; col_cnt<=0; filter_cnt<=0; act_wr_addr<=13'h1FFF;
                             act_wr_bank<=0; act_rd_bank<=1;
                         end
                     end
@@ -439,10 +452,12 @@ always @(posedge clk) begin
                         if (filter_cnt >= 5'd12) begin
                             filter_cnt <= 0;
                             if (pixel_cnt == 10'd120) begin
-                                pixel_cnt<=0; act_wr_addr<=0;
+                                pixel_cnt<=0; base_r<=0; col_cnt<=0; act_wr_addr<=0;
                                 state<=ST_POOL2; sub<=SUB_START;
                             end else begin
                                 pixel_cnt<=pixel_cnt+1; sub<=SUB_START;
+                                if (col_cnt == 5'd10) begin col_cnt<=0; base_r<=base_r+13'd3; end
+                                else begin col_cnt<=col_cnt+5'd1; base_r<=base_r+13'd1; end
                             end
                         end else begin
                             filter_cnt<=filter_cnt+5'd4; sub<=SUB_START;
@@ -567,7 +582,7 @@ always @(posedge clk) begin
 
             ST_DONE: begin
                 inference_done<=1; busy<=0;
-                pixel_cnt  <= 10'd0;
+                pixel_cnt  <= 10'd0; base_r <= 13'd0; col_cnt <= 5'd0;
                 filter_cnt <= 5'd0;
                 neuron_cnt <= 8'd0;
                 if (done_hold == 2'd3) begin
