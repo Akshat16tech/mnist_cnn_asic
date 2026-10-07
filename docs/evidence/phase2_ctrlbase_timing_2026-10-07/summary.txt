@@ -1,0 +1,26 @@
+Registered controller base (7aeffbe on phase2-addr): timing, synthesis, gate-level and area evidence, 2026-10-07
+
+Timing (timing/): flow to OpenROAD.ResizerTimingPostGRT at CLOCK_PERIOD 20 with the sdc20 constraints, densities
+40 39 41, then sta_grt.tcl (ss_100C_1v60, SRAM TT), the recipe of phase2_noise_20ns_2026-10-01. Setup only, end of
+global-route repair, one corner; not a signoff number.
+  density 39: WNS +0.083 ns (baseline -2.857), TNS 0
+  density 40: WNS +0.305 ns (baseline -2.446), TNS 0
+  density 41: WNS +0.231 ns (baseline -2.647), TNS 0
+  mean +0.206 ns against the baseline mean -2.650: gain +2.856 ns, noise range 0.411 ns -> test 1 PASS
+  For reference, 52b72e3 (running channel offsets only) gave a mean of -2.370 ns with the same recipe.
+  Test 2: the five worst endpoints at all three densities are act_wr_data_w bits; no conv_img_rd_addr_w flop
+  (timing/endpoint_nets.txt). Startpoint u_fsm.wr4_cnt; the limiter is now the shared requantizer.
+Synthesis (timing/synth_share.txt): the controller divide and modulo cells and the share-pass merge are gone.
+Gate-level (gls/): zero-delay Icarus sim of the 7aeffbe synthesized netlist (density 40 run) with the sky130
+  primitives.v and sky130_fd_sc_hd.v models and the SRAM model, test_real_mnist_images, 3 images: 3 of 3 MATCH
+  (labels 7 2 1), image ends 3,506,240 / 7,012,490 / 10,518,740 ns as in RTL. Three images, not a proof.
+  The SRAM model prints every access (2.39 million lines, 251 MB); the repo keeps the filtered log and a
+  per-instance access table (gls/sram_access_summary.txt), the full log is archived with its sha256.
+  Every x in the log is an SRAM read of u_weight_buf returning xxxxxxxx (a location not written yet);
+  no x appears outside the SRAM prints, and all three images match.
+Area (area/): N15 script (hierarchical synth + abc, sky130_fd_sc_hd tt_025C_1v80) on three trees; master
+  reproduces the recorded fsm_controller 81,722.128 um2. fsm_controller: master 81,722.1, f277e9b 46,539.6
+  (-43.1 %), 7aeffbe 45,894.0 (-43.8 %). Most of the drop comes before f277e9b (shared requantizer);
+  2.2 + 2.3 add -1.4 % on the controller and -5.1 % on conv_engine (34,954.8 -> 33,178.1).
+  Top total 181,424.0 -> 143,873.0 (-20.7 %).
+Not covered here: hold, other corners, post-route timing, the 500-image regression at this commit.

@@ -1,0 +1,39 @@
+Timing exit, registered controller base, 20 ns, end of global-route repair, ss_100C_1v60 (same recipe as phase2_noise_20ns_2026-10-01)
+density 40: WNS 0.305 (baseline -2.446) TNS 0.000 flow flow_rc_0
+density 39: WNS 0.083 (baseline -2.857) TNS 0.000 flow flow_rc_0
+density 41: WNS 0.231 (baseline -2.647) TNS 0.000 flow flow_rc_0
+mean WNS 0.206 against baseline mean -2.650: gain +2.856 ns; noise range 0.411 ns -> test 1 PASS
+--- top5 endpoints density 39
+max_delay/setup group clk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_28206_/D (sky130_fd_sc_hd__dfxtp_1)   22.320   22.237    0.083 (MET)
+_28205_/D (sky130_fd_sc_hd__dfxtp_1)   22.322   22.213    0.109 (MET)
+_28208_/D (sky130_fd_sc_hd__dfxtp_1)   22.399   22.243    0.156 (MET)
+_28210_/D (sky130_fd_sc_hd__dfxtp_1)   22.402   22.246    0.156 (MET)
+_28207_/D (sky130_fd_sc_hd__dfxtp_1)   22.402   22.227    0.174 (MET)
+--- top5 endpoints density 40
+max_delay/setup group clk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_28206_/D (sky130_fd_sc_hd__dfxtp_1)   21.958   21.653    0.305 (MET)
+_28205_/D (sky130_fd_sc_hd__dfxtp_1)   21.956   21.634    0.322 (MET)
+_28204_/D (sky130_fd_sc_hd__dfxtp_1)   21.966   21.626    0.340 (MET)
+_28208_/D (sky130_fd_sc_hd__dfxtp_1)   21.959   21.597    0.362 (MET)
+_28207_/D (sky130_fd_sc_hd__dfxtp_1)   21.949   21.570    0.379 (MET)
+--- top5 endpoints density 41
+max_delay/setup group clk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_28208_/D (sky130_fd_sc_hd__dfxtp_1)   22.000   21.769    0.231 (MET)
+_28210_/D (sky130_fd_sc_hd__dfxtp_1)   22.003   21.752    0.251 (MET)
+_28207_/D (sky130_fd_sc_hd__dfxtp_1)   22.012   21.731    0.281 (MET)
+_28209_/D (sky130_fd_sc_hd__dfxtp_1)   21.992   21.677    0.314 (MET)
+_28206_/D (sky130_fd_sc_hd__dfxtp_1)   22.001   21.681    0.320 (MET)
+test 2 (image-address flops leave the five worst endpoints): judged from the endpoint names above and worst_path.rpt; instance numbers differ between netlists

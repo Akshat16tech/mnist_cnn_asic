@@ -1,0 +1,20 @@
+read_liberty -lib /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog -lib -sv rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v
+read_verilog -sv -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex" /home/ak_4682/scratch/area_2p5/ctrlbase/rtl/top/mnist_cnn_top.v
+read_verilog -sv -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex" /home/ak_4682/scratch/area_2p5/ctrlbase/rtl/conv/conv_engine.v
+read_verilog -sv -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex" /home/ak_4682/scratch/area_2p5/ctrlbase/rtl/fc/fc_layer.v
+read_verilog -sv -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex" /home/ak_4682/scratch/area_2p5/ctrlbase/rtl/mac/mac_array.v
+read_verilog -sv -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex" /home/ak_4682/scratch/area_2p5/ctrlbase/rtl/mac/mac_unit.v
+read_verilog -sv -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex" /home/ak_4682/scratch/area_2p5/ctrlbase/rtl/memory/weight_buffer.v
+read_verilog -sv -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex" /home/ak_4682/scratch/area_2p5/ctrlbase/rtl/memory/bias_rom.v
+read_verilog -sv -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex" /home/ak_4682/scratch/area_2p5/ctrlbase/rtl/memory/feature_buffer.v
+read_verilog -sv -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex" /home/ak_4682/scratch/area_2p5/ctrlbase/rtl/memory/image_buffer.v
+read_verilog -sv -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex" /home/ak_4682/scratch/area_2p5/ctrlbase/rtl/control/fsm_controller.v
+read_verilog -sv -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex" /home/ak_4682/scratch/area_2p5/ctrlbase/rtl/control/rst_sync.v
+read_verilog -sv -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex" /home/ak_4682/scratch/area_2p5/ctrlbase/rtl/axi/axi_lite_slave.v
+hierarchy -check -top mnist_cnn_top
+synth -top mnist_cnn_top
+dfflibmap -liberty /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+opt_clean
+tee -o /home/ak_4682/scratch/area_2p5/ctrlbase/hier_stat.txt stat -liberty /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
