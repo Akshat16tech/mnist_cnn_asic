@@ -457,4 +457,15 @@ fc_layer u_fc (
     /* verilator lint_on PINCONNECTEMPTY */
 );
 
+`ifdef ADDR_SHADOW
+// Simulation only (2.5 pipeline): the requantizer write, now two cycles later, must never coincide
+// with a pooling write, because fb_wr_* gives the pool write priority and would drop it.
+always @(posedge clk) begin
+    if (act_wr_en_w && pool_wr_en_r) begin
+        $display("SHADOW MISMATCH write collision t=%0t addr=%0d", $time, act_wr_addr_w);
+        $finish;
+    end
+end
+`endif
+
 endmodule
