@@ -1,0 +1,31 @@
+2026-10-08 20:48:01 cell model files differ between copies: primitives.v 352 lines, sky130_fd_sc_hd.v 126159 lines
+2026-10-08 20:48:04 cell models: flow PDK 0fe599b2 (/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog)
+2026-10-08 20:48:04 sim load start (+100 for 1800 clocks)
+2026-10-08 20:48:24 sim conv1 start (+40000 for 2000 clocks)
+2026-10-08 20:48:46 sim pool1 start (+99000 for 2000 clocks)
+2026-10-08 21:12:07 sim conv2 start (+200000 for 2000 clocks)
+2026-10-08 21:12:29 sim fc1 start (+330000 for 5000 clocks)
+2026-10-08 21:28:06 all sims ended
+2026-10-08 21:28:06 load: sim rc 0, result 0,7,7,7,6661685,1389.0,19.0, start to done 344336 clocks, dumped 1
+   vcd 37 MB, span 34200000 ps, want 34200000
+2026-10-08 21:28:25 load: power rc 0 done 1; Annotated 207164 pin activities.; period warnings 0
+2026-10-08 21:28:25 conv1: sim rc 0, result 0,7,7,7,6661685,1385.2,19.0, start to done 344336 clocks, dumped 1
+   vcd 52 MB, span 38000000 ps, want 38000000
+2026-10-08 21:28:50 conv1: power rc 0 done 1; Annotated 207164 pin activities.; period warnings 0
+2026-10-08 21:28:50 pool1: sim rc 0, result 0,7,7,7,6661685,1342.9,19.0, start to done 344336 clocks, dumped 1
+   vcd 45 MB, span 38000000 ps, want 38000000
+2026-10-08 21:29:11 pool1: power rc 0 done 1; Annotated 207164 pin activities.; period warnings 0
+2026-10-08 21:29:11 conv2: sim rc 0, result 0,7,7,7,6661685,950.7,19.0, start to done 344336 clocks, dumped 1
+   vcd 47 MB, span 38000000 ps, want 38000000
+2026-10-08 21:29:33 conv2: power rc 0 done 1; Annotated 207164 pin activities.; period warnings 0
+2026-10-08 21:29:33 fc1: sim rc 0, result 0,7,7,7,6661685,895.0,19.0, start to done 344336 clocks, dumped 1
+   vcd 87 MB, span 95000000 ps, want 95000000
+2026-10-08 21:30:04 fc1: power rc 0 done 1; Annotated 207164 pin activities.; period warnings 0
+phase (clocks)                 | total mW | macro | sequential | clock | combinational | switching | energy uJ
+load (2144)                    |   32.623 | 21.953 |      5.716 | 4.606 |         0.350 |     3.028 |    1.329
+conv1 (95992)                  |   33.315 | 21.953 |      5.766 | 4.606 |         0.991 |     3.451 |   60.762
+pool1 + pool2 (7020)           |   33.247 | 21.953 |      5.711 | 4.606 |         0.979 |     3.360 |    4.434
+conv2 (217316)                 |   33.151 | 21.953 |      5.747 | 4.606 |         0.846 |     3.367 |  136.882
+fc1 + fc2 + argmax (21855)     |   33.264 | 21.953 |      5.764 | 4.606 |         0.943 |     3.417 |   13.813
+compute start to done: 344327 clocks = 6.542 ms at 19 ns; energy 217.22 uJ per inference; average 33.20 mW
+2026-10-08 21:30:04 S1440 DONE

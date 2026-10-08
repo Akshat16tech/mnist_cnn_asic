@@ -1,0 +1,30 @@
+BEGIN_VECTORLESS
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           5.727315e-03 6.227841e-05 2.206240e-08 5.789616e-03  16.9%
+Combinational        9.570404e-04 1.048584e-03 9.768238e-08 2.005723e-03   5.8%
+Clock                1.798333e-03 2.807791e-03 1.315249e-07 4.606255e-03  13.4%
+Macro                2.174317e-02 0.000000e+00 2.093740e-04 2.195254e-02  63.9%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                3.022590e-02 3.918654e-03 2.094665e-04 3.435402e-02 100.0%
+                            88.0%        11.4%         0.6%
+END_VECTORLESS
+[WARNING STA-1452] clock clk vcd period 518.396 differs from SDC clock period 19.000
+Annotated 864018 pin activities.
+annotation report not available: invalid command name "report_activity_annotation"
+BEGIN_VCD
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           5.668860e-03 1.859473e-06 2.202127e-08 5.670742e-03  17.6%
+Combinational        1.459644e-05 2.149407e-05 9.320247e-08 3.618372e-05   0.1%
+Clock                1.798334e-03 2.807791e-03 1.315253e-07 4.606256e-03  14.3%
+Macro                2.174317e-02 0.000000e+00 2.093740e-04 2.195254e-02  68.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                2.922441e-02 2.831146e-03 2.094646e-04 3.226502e-02 100.0%
+                            90.6%         8.8%         0.6%
+END_VCD
+TCL DONE

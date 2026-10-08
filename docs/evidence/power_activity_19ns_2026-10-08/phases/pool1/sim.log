@@ -1,0 +1,37 @@
+rm -f /home/ak_4682/scratch/s1440/pool1/results.xml
+"make" -f Makefile.gls /home/ak_4682/scratch/s1440/pool1/results.xml
+make[1]: Entering directory '/home/ak_4682/mnist_cnn_asic/tb/test_top'
+mkdir -p /home/ak_4682/scratch/s1440/pool1/sim_build
+/usr/bin/iverilog -o /home/ak_4682/scratch/s1440/pool1/sim_build/sim.vvp -s mnist_cnn_top -g2012 -DFUNCTIONAL -DUNIT_DELAY=#1 -s vcd_ctrl  /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v /home/ak_4682/mnist_cnn_asic/tb/test_top/sram_quiet.v /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/nl/mnist_cnn_top.nl.v /home/ak_4682/scratch/s1440/vcd_ctrl.v
+/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using PLUSARGS is deprecated, please use COCOTB_PLUSARGS instead.
+rm -f /home/ak_4682/scratch/s1440/pool1/results.xml
+COCOTB_TEST_MODULES=test_power COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=mnist_cnn_top TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -m libcocotbvpi_icarus   /home/ak_4682/scratch/s1440/pool1/sim_build/sim.vvp  +WS=99000 +WL=2000 +VCD=/home/ak_4682/scratch/s1440/pool1/w.vcd 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.10.14 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb                             Seeding Python random module with 1791472741
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ak_4682/.local/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_power.test_power (1/1)
+     0.00ns WARNING  py.warnings                        /home/ak_4682/scratch/s1440/test_power.py:16: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, clk, units="ns").start())
+6661856.00ns INFO     test                               Image 0: RTL_output=7 at cycle=68866
+6661856.00ns INFO     test                               POWER_RESULT 0,7,7,7,6661685,1342.9,19.0
+6661856.00ns INFO     cocotb.regression                  test_power.test_power passed
+6661856.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                         ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         **************************************************************************************
+                                                         ** test_power.test_power          PASS     6661856.00        1343.02       4960.34  **
+                                                         **************************************************************************************
+                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0            6661856.00        1343.07       4960.17  **
+                                                         **************************************************************************************
+VCDCTRL window start 99000 length 2000 file /home/ak_4682/scratch/s1440/pool1/w.vcd
+VCDCTRL start at clock 6285, time 119396000
+VCD info: dumpfile /home/ak_4682/scratch/s1440/pool1/w.vcd opened for output.
+VCDCTRL dump on at clock 105285, time 2000396000
+VCDCTRL dump off at clock 107285, time 2038396000
+VCDCTRL done read at clock 350621: start to done 344336 clocks, dumped 1
+make[1]: Leaving directory '/home/ak_4682/mnist_cnn_asic/tb/test_top'
