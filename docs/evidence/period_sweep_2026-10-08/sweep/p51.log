@@ -1,0 +1,26 @@
+2026-10-07 20:54:37 tree /home/ak_4682/scratch/p51/tree at b06ffac, flow-inputs hash c34136d58d1429f2 (= 2.6 tree)
+2026-10-07 20:54:37 corner templates ok (9)
+2026-10-07 20:54:38 SDCs derived: only the create_clock period changed, for 19 18 20 22
+2026-10-07 20:54:40 START p51_19ns (free home 761 GB, D: 29 GB, AC)
+2026-10-07 21:55:49 FLOW END p51_19ns rc=0 (124 = 6 h timeout)
+2026-10-07 22:06:20 hybrid Magic DRC: control: tap cell from full mag view result: COUNT: 0 
+2026-10-07 22:07:52 STA done: 11 of 11 logs have results
+2026-10-07 22:07:52 POINT 19: 19,PASS,2.987@max_ss_100C_1v60,0.097@max_ff_n40C_1v95,2.987@max_ss_100C_1v60,0.097@max_ff_n40C_1v95,s_awvalid->_28581_/D,3.325,292444,51737,771,0,0,0,0,35,221,1:01:09
+2026-10-07 22:07:54 START p51_18ns (free home 758 GB, D: 25 GB, AC)
+2026-10-07 23:18:25 FLOW END p51_18ns rc=0 (124 = 6 h timeout)
+2026-10-07 23:30:30 hybrid Magic DRC: control: tap cell from full mag view result: COUNT: 0 
+2026-10-07 23:32:22 STA done: 11 of 11 logs have results
+2026-10-07 23:32:22 POINT 18: 18,PASS,0.946@max_ss_100C_1v60,0.115@max_ff_n40C_1v95,0.946@max_ss_100C_1v60,0.096@min_ff_n40C_1v95,s_wvalid->_28580_/D,2.607,292992,51855,726,0,0,0,0,35,223,1:10:31
+2026-10-07 23:32:24 START p51_20ns (free home 755 GB, D: 22 GB, AC)
+2026-10-08 00:35:48 FLOW END p51_20ns rc=0 (124 = 6 h timeout)
+2026-10-08 00:48:19 hybrid Magic DRC: control: tap cell from full mag view result: COUNT: 0 
+2026-10-08 00:49:53 STA done: 11 of 11 logs have results
+2026-10-08 00:49:53 POINT 20: 20,PASS,4.134@min_ss_100C_1v60,0.117@min_ff_n40C_1v95,3.783@max_ss_100C_1v60,0.096@min_ff_n40C_1v95,{u_feat_buf.g_sram[4].u_sram/dout1[0]}->_29068_/D,3.783,293100,51817,783,0,0,0,0,34,225,1:03:24
+2026-10-08 00:49:54 STOP before p51_22ns: free home 751 GB, D: 19 GB (need 20 each)
+2026-10-08 00:49:54 SWEEP TABLE
+P,verdict,flow_setup,flow_hold,est_setup,est_hold,limiter,half_ss_est,area_um2,instances,hold_buf,klayout_drc,magic_hybrid,lvs,route_drc,antenna_nets,max_slew,runtime
+19,PASS,2.987@max_ss_100C_1v60,0.097@max_ff_n40C_1v95,2.987@max_ss_100C_1v60,0.097@max_ff_n40C_1v95,s_awvalid->_28581_/D,3.325,292444,51737,771,0,0,0,0,35,221,1:01:09
+18,PASS,0.946@max_ss_100C_1v60,0.115@max_ff_n40C_1v95,0.946@max_ss_100C_1v60,0.096@min_ff_n40C_1v95,s_wvalid->_28580_/D,2.607,292992,51855,726,0,0,0,0,35,223,1:10:31
+20,PASS,4.134@min_ss_100C_1v60,0.117@min_ff_n40C_1v95,3.783@max_ss_100C_1v60,0.096@min_ff_n40C_1v95,{u_feat_buf.g_sram[4].u_sram/dout1[0]}->_29068_/D,3.783,293100,51817,783,0,0,0,0,34,225,1:03:24
+22,NOT_RUN_DISK
+2026-10-08 00:49:54 S1379 DONE

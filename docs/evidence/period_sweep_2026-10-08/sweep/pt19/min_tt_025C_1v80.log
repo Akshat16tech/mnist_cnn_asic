@@ -1,0 +1,52 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+RESULT sram_count 11
+RESULT lib sky130_fd_sc_hd__tt_025C_1v80
+RESULT lib sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C_lib
+RESULT setup_all 6.175197 {u_feat_buf.g_sram[7].u_sram/dout1[3]} _29071_/D
+RESULT hold_all 0.326871 _30371_/Q _30206_/D
+RESULT setup_from_sram 6.175197 {u_feat_buf.g_sram[7].u_sram/dout1[3]} _29071_/D
+RESULT hold_to_sram 0.365724 _28572_/Q {u_img_buf.u_sram/addr0[0]}
+RPT half
+Startpoint: u_feat_buf.g_sram[7].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29071_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   9.500    9.500   clock clk (fall edge)
+   1.582   11.082   clock network delay (propagated)
+   0.000   11.082 v u_feat_buf.g_sram[7].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.415   11.497 v u_feat_buf.g_sram[7].u_sram/dout1[3] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.134   11.631 v wire1580/X (sky130_fd_sc_hd__buf_6)
+   0.211   11.842 v wire1579/X (sky130_fd_sc_hd__clkbuf_8)
+   0.176   12.017 v wire1578/X (sky130_fd_sc_hd__buf_4)
+   0.111   12.128 v wire1577/X (sky130_fd_sc_hd__buf_6)
+   0.101   12.229 v wire1576/X (sky130_fd_sc_hd__buf_6)
+   0.194   12.423 v wire1575/X (sky130_fd_sc_hd__buf_4)
+   0.213   12.635 v wire1574/X (sky130_fd_sc_hd__buf_6)
+   0.149   12.784 v wire1573/X (sky130_fd_sc_hd__buf_6)
+   0.625   13.409 v _14712_/X (sky130_fd_sc_hd__mux4_2)
+   0.216   13.625 v wire1112/X (sky130_fd_sc_hd__buf_8)
+   0.292   13.917 v _14714_/X (sky130_fd_sc_hd__mux2_1)
+   0.000   13.917 v _29071_/D (sky130_fd_sc_hd__dfxtp_4)
+           13.917   data arrival time
+
+  19.000   19.000   clock clk (rise edge)
+   1.647   20.647   clock network delay (propagated)
+  -0.500   20.147   clock uncertainty
+   0.052   20.199   clock reconvergence pessimism
+           20.199 ^ _29071_/CLK (sky130_fd_sc_hd__dfxtp_4)
+  -0.108   20.092   library setup time
+           20.092   data required time
+-----------------------------------------------------------
+           20.092   data required time
+          -13.917   data arrival time
+-----------------------------------------------------------
+            6.175   slack (MET)
+
+
+RPT end
