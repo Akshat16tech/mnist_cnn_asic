@@ -6,7 +6,7 @@ Two files, one design: `syn/constraints.sdc` (signoff STA) and `syn/constraints_
 
 | Line | Value | Reason | Evidence |
 |---|---|---|---|
-| create_clock clk | 30.0 ns | Measured minimum period on so_ef854d9_eco2, half-cycle aware: 28.55 ns at max_ss, 14.45 to 15.08 ns at tt, 9.18 to 9.58 ns at ff. 30 ns keeps the slow corner closed with margin; the SRAM has no slow Liberty, so the margin also covers that unknown, bounded in LIM-01 | DECISIONS.md DEC-01; eco2 worst setup +1.446 ns at max_ss |
+| create_clock clk | 19 ns | Period sweep on the Phase 2 RTL: 18, 19 and 20 ns all pass. Input paths are the worst group at 18 and 19 ns; register to register alone would allow about 15.4 to 15.9 ns. 19 ns was chosen because the post-route ECO is closed there (setup +2.934 ns at max_ss after the ECO). The SRAM slow-corner Liberty is an estimate scaled from TT (LIM-01) | docs/evidence/period_sweep_2026-10-08; docs/evidence/eco_19ns_2026-10-08 |
 | set_clock_uncertainty -setup | 0.5 ns | After CTS the clock is propagated, so skew is real and the uncertainty covers only source jitter and unmodelled effects. No clock source is characterised (no PLL on chip; the clock comes from a pin), so 0.5 ns is an allowance, not a measurement | This file |
 | set_clock_uncertainty -hold | 0.25 ns | Same, for hold | This file |
 | set_clock_transition | 0.15 ns | Ideal-clock edge rate before CTS; ignored once the clock is propagated | OpenROAD propagates after CTS (cts.tcl, rcx.tcl) |
@@ -18,9 +18,9 @@ Known gap: before CTS the same 0.5 ns uncertainty stands in for skew, but the me
 
 | Line | Value | Reason | Evidence |
 |---|---|---|---|
-| set_input_delay -max on AXI inputs | 6.0 ns | 20% of the period for an assumed AXI-Lite host clocked by the same clock (matches IO_DELAY_CONSTRAINT 20) | config.json |
+| set_input_delay -max on AXI inputs | 6.0 ns | Budget for an assumed AXI-Lite host clocked by the same clock. Set at 20% of the 30 ns period and kept at 6.0 ns when the period moved to 19 ns (31.6%), so the host budget did not shrink. Input paths are the worst setup group at 19 ns | This file; docs/evidence/period_sweep_2026-10-08 |
 | set_input_delay -min on AXI inputs | 0.3 ns | The host holds data 0.3 ns after its clock edge. With about 2.57 ns of clock insertion delay inside the chip (measured in so_6cb33c4), this needs hold cells on input paths; the design has 44 | so_6cb33c4 hold on 27 input ports; run 8 netlist |
-| set_output_delay -max / -min | 6.0 / 0.0 ns | Same 20% budget for the host capturing outputs; 0.0 means no hold requirement at the host | This file |
+| set_output_delay -max / -min | 6.0 / 0.0 ns | The same 6.0 ns budget for the host capturing outputs; 0.0 means no hold requirement at the host | This file |
 | set_input_delay on rst, then set_false_path -from rst | 6.0 / 0.3 ns, false path | rst is asynchronous. Its assertion reaches only the 2 set pins of the 2-flop reset synchronizer; release is synchronized. The input delay keeps rst from being reported as an unconstrained input; the false path removes the untimeable asynchronous arc | docs/evidence/reset_sync_n1_2026-09-29 |
 | set_driving_cell inv_2 on all inputs except clk | sky130_fd_sc_hd__inv_2 | A weak on-chip driver as a stand-in for the host's output; matches SYNTH_DRIVING_CELL | config.json |
 | set_load on outputs | 0.05 pF (50 fF) | Output load for STA. Synthesis (ABC) assumes 17.65 fF; STA uses the heavier value, so it is the pessimistic side | config.json comment on OUTPUT_CAP_LOAD |
