@@ -1,0 +1,16 @@
+43a44
+>   source $::env(ECO_INSERT)
+12c12
+<   openroad -no_init -no_splash -exit "$ROOT/scripts/eco/antenna_post_route.tcl" > "$OUT/eco.log" 2>&1 < /dev/null || true
+---
+>   openroad -no_init -no_splash -exit "/home/ak_4682/scratch/s1419/eco2.tcl" > "$OUT/eco.log" 2>&1 < /dev/null || true
+6c6
+< S5=$HOME/scratch/p51; T=$S5/tree; RUN=$T/pnr/openlane/runs/p51_${P}ns; S=$HOME/scratch/p61_${P}; TAG=p61_${P}ns_eco; RD=$T/pnr/openlane/runs/$TAG
+---
+> S5=$HOME/scratch/p51; T=$S5/tree; RUN=$T/pnr/openlane/runs/p51_${P}ns; S=$HOME/scratch/p63_${P}; TAG=p63_${P}ns_eco; RD=$T/pnr/openlane/runs/$TAG
+23,24c23,24
+< log "6.1a at $P ns from $RUN (free home $FH GB, D: $FD GB, AC)"
+< ( cd $T && ECO_LIB=$ECO_LIB bash scripts/eco/antenna_post_route.sh $RUN $S/eco ) > $S/eco.out 2>&1; erc=$?
+---
+> log "6.1b strike 2b (s1419 run.sh, band 0.070, 93 addr pins, 6.1a chain) at $P ns from $RUN (free home $FH GB, D: $FD GB, AC)"
+> ( cd $T && ECO_LIB=$ECO_LIB ECO_INSERT=/home/ak_4682/scratch/s1419/insert.tcl ECO_FAIL=/home/ak_4682/scratch/s1419/list.tsv ECO_NADDR=93 ECO_LOOPS=4 bash /home/ak_4682/scratch/s1419/eco2.sh $RUN $S/eco ) > $S/eco.out 2>&1; erc=$?

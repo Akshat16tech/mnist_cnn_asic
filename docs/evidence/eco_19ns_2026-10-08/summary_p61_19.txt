@@ -1,0 +1,9 @@
+6.1a at 19 ns (ECO on p51_19ns, signoff from the ECO state)
+zero checks: antenna__violating__nets 0, antenna__violating__pins 0, klayout__drc_error__count 0, design__lvs_error__count 0, design__xor_difference__count 0, route__drc_errors 0, design__max_cap_violation__count 0, design__max_fanout_violation__count 1, magic_hybrid 0
+diodes in the final netlist 567
+flow STA: setup 2.906341916060698 at max_ss_100C_1v60, hold 0.03787559262318952 at max_ff_n40C_1v95 (9/9 corners)
+estimate STA: setup 2.906342 at max_ss_100C_1v60, hold 0.037876 at max_ff_n40C_1v95 (9/9 corners); half-cycle max_ss 3.389
+controls vs flow: SAME (max_ss setup 2.906342, max_ff hold 0.037876)
+max slew: metric 221; violating pins parsed 221 from 1359 lines (9 files): [('addr0', 110), ('addr1', 110), ('clk1', 1)]
+SRAM address pins above 0.077 ns (D-060 exit, any corner listed): 63 of 220 listed; worst 0.119693
+6.1a VERDICT: NOT CLEAN

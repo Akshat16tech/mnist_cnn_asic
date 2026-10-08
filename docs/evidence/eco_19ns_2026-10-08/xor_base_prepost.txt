@@ -1,0 +1,16 @@
+top A mnist_cnn_top, top B mnist_cnn_top, dbu 0.001
+top instances A 208679, B 208547; only in A 12760, only in B 12628
+  only in A by cell: sky130_fd_sc_hd__dlygate4sd3_1 2009, sky130_fd_sc_hd__dfxtp_1 698, sky130_ef_sc_hd__decap_12 563, sky130_fd_sc_hd__o211a_1 474, sky130_fd_sc_hd__a22o_1 451, sky130_fd_sc_hd__clkbuf_4 413, sky130_fd_sc_hd__buf_4 397, sky130_fd_sc_hd__nand2_1 371
+  only in B by cell: sky130_fd_sc_hd__dlygate4sd3_1 2009, sky130_fd_sc_hd__dfxtp_1 698, sky130_fd_sc_hd__o211a_1 474, sky130_fd_sc_hd__a22o_1 451, sky130_fd_sc_hd__clkbuf_4 411, sky130_fd_sc_hd__buf_4 395, sky130_fd_sc_hd__buf_12 381, sky130_fd_sc_hd__nand2_1 371
+nwell  64/20: xor polygons 0 area 0.000 um2; outside changed instances 0 area 0.000 um2
+diff   65/20: xor polygons 64604 area 12615.345 um2; outside changed instances 0 area 0.000 um2
+tap    65/44: xor polygons 0 area 0.000 um2; outside changed instances 0 area 0.000 um2
+poly   66/20: xor polygons 143376 area 33508.927 um2; outside changed instances 0 area 0.000 um2
+licon  66/44: xor polygons 538647 area 12091.882 um2; outside changed instances 0 area 0.000 um2
+li1    67/20: xor polygons 114561 area 41782.476 um2; outside changed instances 1427 area 3.691 um2
+    unexpected at (1346.565,1647.045;1346.57,1647.215)
+    unexpected at (1895.805,1647.385;1895.81,1647.415)
+    unexpected at (737.065,1608.965;737.07,1609.135)
+nsdm   93/44: xor polygons 612 area 14.749 um2; outside changed instances 0 area 0.000 um2
+psdm   94/20: xor polygons 7556 area 2061.574 um2; outside changed instances 0 area 0.000 um2
+XOR_BASE FAIL: 1427 polygons outside the changed instances
