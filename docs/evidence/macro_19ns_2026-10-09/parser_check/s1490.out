@@ -1,0 +1,52 @@
+== parser check on the committed baseline logs
+   per_macro.csv IDENTICAL, macro_nets.csv IDENTICAL
+pin-net entries 462 (per macro pin); distinct nets 415; nets touching 2+ macros 32 (max 3 macros); nets touching 2+ pin groups 11
+distinct-net routed length 88777 um (HPWL 81330 um)
+   summary has: distinct nets 415
+   summary has: nets touching 2+ macros 32
+   summary has: routed length 88777 um (HPWL 81330 um)
+== STA on p63_19ns_eco (nice, one corner at a time)
+   max_ss_100C_1v60 rc 0 in 281 s; MINST 11, MNET 462, MSLK 44
+   min_ff_n40C_1v95 rc 0 in 283 s; MINST 11, MNET 462, MSLK 44
+== tcl vs baseline:
+< read_db {pnr/openlane/runs/so_ef854d9_eco2/final/odb/mnist_cnn_top.odb}
+< read_spef {pnr/openlane/runs/so_ef854d9_eco2/final/spef/max/mnist_cnn_top.max.spef}
+> read_db {/home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/odb/mnist_cnn_top.odb}
+> read_spef {/home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/spef/max/mnist_cnn_top.max.spef}
+< source /home/ak_4682/scratch/p4_baseline_4p1/body.tcl
+> source /home/ak_4682/mnist_cnn_asic/docs/evidence/macro_baseline_2026-10-06/body.tcl
+< read_db {pnr/openlane/runs/so_ef854d9_eco2/final/odb/mnist_cnn_top.odb}
+< read_spef {pnr/openlane/runs/so_ef854d9_eco2/final/spef/min/mnist_cnn_top.min.spef}
+> read_db {/home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/odb/mnist_cnn_top.odb}
+> read_spef {/home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/spef/min/mnist_cnn_top.min.spef}
+< source /home/ak_4682/scratch/p4_baseline_4p1/body.tcl
+> source /home/ak_4682/mnist_cnn_asic/docs/evidence/macro_baseline_2026-10-06/body.tcl
+pin-net entries 462 (per macro pin); distinct nets 393; nets touching 2+ macros 37 (max 4 macros); nets touching 2+ pin groups 11
+distinct-net routed length 61149 um (HPWL 55551 um)
+group din          distinct nets  40, routed   31972 um (52.3 %), mean   799 um, max terms 5
+group clk          distinct nets  12, routed    9657 um (15.8 %), mean   805 um, max terms 14
+group csb          distinct nets  11, routed    6961 um (11.4 %), mean   633 um, max terms 2
+group addr         distinct nets 220, routed    6273 um (10.3 %), mean    29 um, max terms 3
+group csb+web      distinct nets  11, routed    3587 um ( 5.9 %), mean   326 um, max terms 4
+group dout         distinct nets  88, routed    2398 um ( 3.9 %), mean    27 um, max terms 3
+group wmask        distinct nets  11, routed     301 um ( 0.5 %), mean    27 um, max terms 2
+longest distinct nets: clknet_5_7__leaf_clk 2224 um, 9 terms, 3 macros, clk; clknet_5_31__leaf_clk 2163 um, 6 terms, 4 macros, clk; clknet_5_5__leaf_clk 1630 um, 6 terms, 1 macros, clk; clknet_5_21__leaf_clk 1149 um, 14 terms, 1 macros, clk
+worst setup from SRAM (max_ss) 3.468045 ns at u_feat_buf.g_sram[4].u_sram
+worst setup into SRAM (max_ss) 9.230606 ns at u_weight_buf.g_sram[1].u_sram
+worst hold from SRAM (min_ff) 9.589767 ns at u_weight_buf.g_sram[0].u_sram
+worst hold into SRAM (min_ff) 0.111646 ns at u_feat_buf.g_sram[2].u_sram
+control: whole-design max_ss setup 2.934183, min_ff hold 0.111646
+== before (so_ef854d9_eco2, 30 ns, old RTL and floorplan) vs after (p63_19ns_eco, 19 ns): per macro
+macro                          xy before         xy after          routed um     max net um    setup from (ss)       setup to (ss)         hold from (ff)        hold to (ff)         
+u_feat_buf.g_sram[0].u_sram    80,84 R0          1136,84 R180      13781>12005   1823>1630     10.004>4.174          22.374>10.545         15.853>10.198         0.569>0.400          
+u_feat_buf.g_sram[1].u_sram    608,84 R0         1136,612 MX       12123>11888   1823>2224     11.536>5.082          21.677>11.449         15.398>9.909          0.562>0.279          
+u_feat_buf.g_sram[2].u_sram    1136,84 R0        1136,1137 R0      13336>9848    1498>2163     9.754>5.874           21.934>11.346         15.882>9.762          0.306>0.112          
+u_feat_buf.g_sram[3].u_sram    80,1670 R0        1136,1670 MY      14262>12559   1510>2163     6.473>4.162           21.987>10.463         16.817>10.137         0.537>0.310          
+u_feat_buf.g_sram[4].u_sram    608,1670 R0       1664,84 MX        12592>11033   1510>1065     10.787>3.468          23.182>9.404          15.574>10.595         0.343>0.399          
+u_feat_buf.g_sram[5].u_sram    1136,1670 R0      1664,612 MX       11794>15161   937>2224      9.409>4.536           23.374>11.071         15.899>10.162         0.186>0.389          
+u_feat_buf.g_sram[6].u_sram    80,612 R0         1664,1137 R0      14943>14020   1823>2163     9.545>5.186           21.503>9.360          15.975>10.142         0.512>0.505          
+u_feat_buf.g_sram[7].u_sram    80,1137 R0        1664,1670 R0      14012>12427   1241>2163     10.484>3.714          22.104>10.541         15.676>10.521         0.557>0.310          
+u_img_buf.u_sram               1664,876 R0       608,612 MX        4100>8195     755>2224      14.156>7.593          25.488>14.665         15.013>9.713          0.311>0.162          
+u_weight_buf.g_sram[0].u_sram  1664,307 R0       608,1137 R0       13345>9498    1498>864      10.512>6.870          16.302>9.729          15.533>9.590          0.330>0.195          
+u_weight_buf.g_sram[1].u_sram  1664,1444 R0      608,1670 R0       9636>9455     890>864       11.387>5.564          19.417>9.231          15.381>9.922          0.266>0.206          
+== END step 1490 (outputs in /home/ak_4682/scratch/s1490; nothing committed)
