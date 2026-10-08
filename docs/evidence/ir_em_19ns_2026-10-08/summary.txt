@@ -1,0 +1,14 @@
+IR drop and EM at ff_n40C_1v95 (1.95 V), max SPEF, p63_19ns_eco; old = 2026-09-30 so_ef854d9_eco2 (30 ns, old RTL, default activity)
+straps default  total power 36.621 mW (ff 1.95 V) = 18.78 mA; VCD pins annotated 0
+   VDD worst 0.2350 mV, avg 0.0016 mV, 0.26 % of 90 mV, EM max segment current 0.3490 mA; old worst 0.150 mV
+   VSS worst 0.2360 mV, avg 0.0016 mV, 0.26 % of 90 mV, EM max segment current 0.3420 mA; old worst 0.150 mV
+straps conv1    total power 35.370 mW (ff 1.95 V) = 18.14 mA; VCD pins annotated 207164
+   VDD worst 0.2350 mV, avg 0.0015 mV, 0.26 % of 90 mV, EM max segment current 0.3490 mA; old worst 0.150 mV
+   VSS worst 0.2360 mV, avg 0.0015 mV, 0.26 % of 90 mV, EM max segment current 0.3420 mA; old worst 0.150 mV
+edge   default  total power 36.621 mW (ff 1.95 V) = 18.78 mA; VCD pins annotated 0
+   VDD worst 1.3200 mV, avg 0.4050 mV, 1.47 % of 90 mV, EM max segment current 0.6710 mA; old worst 0.773 mV
+   VSS worst 1.3400 mV, avg 0.4100 mV, 1.49 % of 90 mV, EM max segment current 0.6450 mA; old worst 0.767 mV
+edge   conv1    total power 35.370 mW (ff 1.95 V) = 18.14 mA; VCD pins annotated 207164
+   VDD worst 1.2500 mV, avg 0.3920 mV, 1.39 % of 90 mV, EM max segment current 0.6570 mA; old worst 0.773 mV
+   VSS worst 1.2500 mV, avg 0.3970 mV, 1.39 % of 90 mV, EM max segment current 0.6410 mA; old worst 0.767 mV
+VERDICT PASS: 8 of 8 net results; worst 1.3400 mV (edge default VSS) = 1.49 % of 90 mV; conv1 pins annotated straps 207164 edge 207164
