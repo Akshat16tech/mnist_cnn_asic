@@ -1,0 +1,8 @@
+1b08fe2 Shorten the SDC comments for 19 ns; keep the old text in docs/SDC_HISTORY.md
+
+ docs/SDC_HISTORY.md     | 738 ++++++++++++++++++++++++++++++++++++++++++++++++
+ docs/SDC_RATIONALE.md   |   6 +-
+ scripts/gen_sdc.py      |  92 ++++++
+ syn/constraints.sdc     | 344 ++--------------------
+ syn/constraints_pnr.sdc | 347 ++---------------------
+ 5 files changed, 875 insertions(+), 652 deletions(-)

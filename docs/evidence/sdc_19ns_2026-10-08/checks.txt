@@ -1,0 +1,11 @@
+A syn/constraints.sdc: period 30.0 -> 19; whole file byte-identical to docs/evidence/period_sweep_2026-10-08/sweep/sdc19/constraints.sdc (the SDC the 19 ns run read)
+A syn/constraints_pnr.sdc: period 30.0 -> 19; whole file byte-identical to docs/evidence/period_sweep_2026-10-08/sweep/sdc19/constraints_pnr.sdc (the SDC the 19 ns run read)
+A config.json vs p51_19ns/resolved.json: 90 keys compared; differences other than dir:: paths and 3.0 vs 3: 0
+A config.json lines still mentioning 30 ns (comment keys, not changed here): 0
+syn/constraints.sdc: 357 -> 55 lines; live lines identical (26)
+syn/constraints_pnr.sdc: 360 -> 55 lines; live lines identical (26)
+docs/SDC_HISTORY.md written with both old files verbatim and old/new sha256
+B docs/SDC_RATIONALE.md: 3 rows rewritten for 19 ns
+B syn/constraints.sdc: 55 lines; live lines identical to docs/evidence/period_sweep_2026-10-08/sweep/sdc19/constraints.sdc (26); comment lines mentioning 30 ns: 1
+B syn/constraints_pnr.sdc: 55 lines; live lines identical to docs/evidence/period_sweep_2026-10-08/sweep/sdc19/constraints_pnr.sdc (26); comment lines mentioning 30 ns: 1
+B docs/SDC_RATIONALE.md lines mentioning 30 ns: 1
