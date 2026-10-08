@@ -12,3 +12,18 @@ TIMESCALEMOD.*/tmp/[0-9a-f]{32}\.bb\.v
 The network is combinational
 # ABC info about full-adder cells (sky130_fd_sc_hd__fa_1) during synthesis.
 multi-output gates
+# Added 2026-10-09 (warnings triage of the 19 ns runs p51_19ns and p63_19ns_eco, docs/evidence/warnings_19ns_2026-10-09).
+# TritonRoute skips the LEF58_ENCLOSURE rules of the sky130 tech LEF (via, mcon, via2-via4); signoff DRC (KLayout, hybrid Magic) is 0.
+LEF58_ENCLOSURE with no CUTCLASS is not supported
+# Printed by the mid-PnR STA steps that run before global routing (stamidpnr); no routes exist yet.
+GRT-0097\] No global routing found for nets
+# The repair wire limit (1000 um) is set below the critical length on purpose, so long wires are buffered.
+RSZ-0065\] max wire length less than
+# IR drop is measured separately with stated source models (W-IR).
+'VSRC_LOC_FILES' was not given a value
+# Magic reading the OpenRAM bitcell boundary layer of the SRAM GDS (get_bbox, writelef); KLayout DRC, LVS and XOR are 0.
+Unknown layer/datatype in boundary
+# Global placement cell padding is a config choice; legalization and DRC are clean.
+'GPL_CELL_PADDING' is set to
+# Documented waivers: SRAM LEF without antenna areas (W-ANT); constant outputs without diffusion area (W-TIEANT).
+sky130_sram_1kbyte_1rw1r_8x1024_8' has \([0-9]+\) (output|input) pin\(s\) without antenna
