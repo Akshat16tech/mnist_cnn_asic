@@ -118,7 +118,7 @@
 # frequency sweep. Neither exists. 27 of 28 runs are at 30 ns; sweep_32ns is
 # the only other point and it never finished.
 # ---------------------------------------------------------------------------
-create_clock -name clk -period 30.0 [get_ports clk]
+create_clock -name clk -period 19 [get_ports clk]
 
 set_clock_uncertainty -setup 0.5  [get_clocks clk]
 set_clock_uncertainty -hold  0.25 [get_clocks clk]
