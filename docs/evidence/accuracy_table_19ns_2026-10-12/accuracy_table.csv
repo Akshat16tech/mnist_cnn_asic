@@ -1,0 +1,6 @@
+model,images,correct_vs_label,accuracy,digit_equals_int8_golden
+FP32 model (PyTorch),-,-,not measured,-
+"INT8 golden model (Python, bit-exact with the RTL)",10000,9903,99.03 %,reference
+"INT8 golden model, first 500",500,497,99.40 %,reference
+"RTL f0d3e00 (cocotb, Icarus)",500,497,99.40 %,500 of 500
+"Gate level p63_19ns_eco, zero delay",500,497,99.40 %,500 of 500
