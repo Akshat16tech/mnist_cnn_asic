@@ -1,0 +1,78 @@
+== STA r19_eco max_ff_n40C_1v95: openroad rc 0, 8 s, 462 PIN lines, 0 error lines
+== STA r19_eco max_ss_100C_1v60: openroad rc 0, 10 s, 462 PIN lines, 0 error lines
+== STA r19_eco max_tt_025C_1v80: openroad rc 0, 7 s, 462 PIN lines, 0 error lines
+== STA r19_eco min_ff_n40C_1v95: openroad rc 0, 7 s, 462 PIN lines, 0 error lines
+== STA r19_eco min_ss_100C_1v60: openroad rc 0, 7 s, 462 PIN lines, 0 error lines
+== STA r19_eco min_tt_025C_1v80: openroad rc 0, 6 s, 462 PIN lines, 0 error lines
+== STA r19_eco nom_ff_n40C_1v95: openroad rc 0, 11 s, 462 PIN lines, 0 error lines
+== STA r19_eco nom_ss_100C_1v60: openroad rc 0, 7 s, 462 PIN lines, 0 error lines
+== STA r19_eco nom_tt_025C_1v80: openroad rc 0, 8 s, 462 PIN lines, 0 error lines
+== worst SRAM pin slew per class, r19_eco (rebuild) vs p63 (signoff), limit 0.75 ns from syn/constraints.sdc:49
+   corner             class  worst pin (r19_eco)                  r19      slack    p63      r19-p63 
+   max_ff_n40C_1v95   clk0   u_feat_buf.g_sram[6].u_sram/clk0     0.5049   +0.2451  0.4947   +0.0102
+   max_ff_n40C_1v95   clk1   u_feat_buf.g_sram[7].u_sram/clk1     0.5276   +0.2224  0.5276   +0.0000
+   max_ff_n40C_1v95   csb0   u_weight_buf.g_sram[0].u_sram/csb0   0.2712   +0.4788  0.2706   +0.0006
+   max_ff_n40C_1v95   csb1   u_img_buf.u_sram/csb1                0.3536   +0.3964  0.3178   +0.0359
+   max_ff_n40C_1v95   web0   u_weight_buf.g_sram[0].u_sram/web0   0.2712   +0.4788  0.2706   +0.0006
+   max_ff_n40C_1v95   din0   u_feat_buf.g_sram[3].u_sram/din0[6]  0.4429   +0.3071  0.4429   +0.0001
+   max_ff_n40C_1v95   violators: 0 in design (p63 0), 0 on SRAM pins, 0 non-addr, 0 addr above 0.077
+   max_ss_100C_1v60   clk0   u_feat_buf.g_sram[5].u_sram/clk0     0.7345   +0.0155  0.7344   +0.0001
+   max_ss_100C_1v60   clk1   u_feat_buf.g_sram[7].u_sram/clk1     0.7401   +0.0099  0.7402   -0.0000
+   max_ss_100C_1v60   csb0   u_weight_buf.g_sram[0].u_sram/csb0   0.5466   +0.2034  0.5459   +0.0007
+   max_ss_100C_1v60   csb1   u_img_buf.u_sram/csb1                0.6079   +0.1421  0.5492   +0.0588
+   max_ss_100C_1v60   web0   u_weight_buf.g_sram[0].u_sram/web0   0.5466   +0.2034  0.5459   +0.0007
+   max_ss_100C_1v60   din0   u_feat_buf.g_sram[3].u_sram/din0[6]  0.6569   +0.0931  0.6567   +0.0002
+   max_ss_100C_1v60   violators: 220 in design (p63 220), 220 on SRAM pins, 0 non-addr, 0 addr above 0.077
+   max_tt_025C_1v80   clk0   u_feat_buf.g_sram[5].u_sram/clk0     0.5644   +0.1856  0.5643   +0.0001
+   max_tt_025C_1v80   clk1   u_feat_buf.g_sram[7].u_sram/clk1     0.5881   +0.1619  0.5881   +0.0000
+   max_tt_025C_1v80   csb0   u_weight_buf.g_sram[0].u_sram/csb0   0.3528   +0.3972  0.3520   +0.0008
+   max_tt_025C_1v80   csb1   u_img_buf.u_sram/csb1                0.4261   +0.3239  0.3837   +0.0425
+   max_tt_025C_1v80   web0   u_weight_buf.g_sram[0].u_sram/web0   0.3528   +0.3972  0.3520   +0.0008
+   max_tt_025C_1v80   din0   u_feat_buf.g_sram[3].u_sram/din0[6]  0.5015   +0.2485  0.5014   +0.0001
+   max_tt_025C_1v80   violators: 119 in design (p63 119), 119 on SRAM pins, 0 non-addr, 0 addr above 0.077
+   min_ff_n40C_1v95   clk0   u_feat_buf.g_sram[5].u_sram/clk0     0.3591   +0.3909  0.3590   +0.0001
+   min_ff_n40C_1v95   clk1   u_feat_buf.g_sram[7].u_sram/clk1     0.3784   +0.3716  0.3784   +0.0000
+   min_ff_n40C_1v95   csb0   u_weight_buf.g_sram[0].u_sram/csb0   0.2297   +0.5203  0.2294   +0.0004
+   min_ff_n40C_1v95   csb1   u_img_buf.u_sram/csb1                0.2799   +0.4701  0.2553   +0.0246
+   min_ff_n40C_1v95   web0   u_weight_buf.g_sram[0].u_sram/web0   0.2297   +0.5203  0.2294   +0.0004
+   min_ff_n40C_1v95   din0   u_feat_buf.g_sram[3].u_sram/din0[6]  0.3019   +0.4481  0.3019   +0.0000
+   min_ff_n40C_1v95   violators: 0 in design (p63 0), 0 on SRAM pins, 0 non-addr, 0 addr above 0.077
+   min_ss_100C_1v60   clk0   u_feat_buf.g_sram[5].u_sram/clk0     0.5993   +0.1507  0.5992   +0.0001
+   min_ss_100C_1v60   clk1   u_feat_buf.g_sram[5].u_sram/clk1     0.5987   +0.1513  0.5986   +0.0001
+   min_ss_100C_1v60   csb0   u_weight_buf.g_sram[0].u_sram/csb0   0.4713   +0.2787  0.4705   +0.0008
+   min_ss_100C_1v60   csb1   u_img_buf.u_sram/csb1                0.5174   +0.2326  0.4748   +0.0426
+   min_ss_100C_1v60   web0   u_weight_buf.g_sram[0].u_sram/web0   0.4713   +0.2787  0.4705   +0.0008
+   min_ss_100C_1v60   din0   u_feat_buf.g_sram[1].u_sram/din0[4]  0.5612   +0.1888  0.5535   +0.0077
+   min_ss_100C_1v60   violators: 220 in design (p63 220), 220 on SRAM pins, 0 non-addr, 0 addr above 0.077
+   min_tt_025C_1v80   clk0   u_feat_buf.g_sram[5].u_sram/clk0     0.4307   +0.3193  0.4306   +0.0001
+   min_tt_025C_1v80   clk1   u_feat_buf.g_sram[7].u_sram/clk1     0.4421   +0.3079  0.4421   +0.0000
+   min_tt_025C_1v80   csb0   u_weight_buf.g_sram[0].u_sram/csb0   0.3005   +0.4495  0.3001   +0.0005
+   min_tt_025C_1v80   csb1   u_img_buf.u_sram/csb1                0.3510   +0.3990  0.3202   +0.0308
+   min_tt_025C_1v80   web0   u_weight_buf.g_sram[0].u_sram/web0   0.3005   +0.4495  0.3001   +0.0005
+   min_tt_025C_1v80   din0   u_feat_buf.g_sram[1].u_sram/din0[4]  0.3618   +0.3882  0.3616   +0.0003
+   min_tt_025C_1v80   violators: 80 in design (p63 85), 80 on SRAM pins, 0 non-addr, 0 addr above 0.077
+   nom_ff_n40C_1v95   clk0   u_feat_buf.g_sram[5].u_sram/clk0     0.4175   +0.3325  0.4174   +0.0001
+   nom_ff_n40C_1v95   clk1   u_feat_buf.g_sram[7].u_sram/clk1     0.4444   +0.3056  0.4444   +0.0000
+   nom_ff_n40C_1v95   csb0   u_weight_buf.g_sram[0].u_sram/csb0   0.2464   +0.5036  0.2460   +0.0004
+   nom_ff_n40C_1v95   csb1   u_img_buf.u_sram/csb1                0.3214   +0.4286  0.2906   +0.0308
+   nom_ff_n40C_1v95   web0   u_weight_buf.g_sram[0].u_sram/web0   0.2464   +0.5036  0.2460   +0.0004
+   nom_ff_n40C_1v95   din0   u_feat_buf.g_sram[3].u_sram/din0[6]  0.3675   +0.3825  0.3675   +0.0001
+   nom_ff_n40C_1v95   violators: 0 in design (p63 0), 0 on SRAM pins, 0 non-addr, 0 addr above 0.077
+   nom_ss_100C_1v60   clk0   u_feat_buf.g_sram[5].u_sram/clk0     0.6628   +0.0872  0.6627   +0.0001
+   nom_ss_100C_1v60   clk1   u_feat_buf.g_sram[5].u_sram/clk1     0.6612   +0.0888  0.6611   +0.0001
+   nom_ss_100C_1v60   csb0   u_weight_buf.g_sram[0].u_sram/csb0   0.5030   +0.2470  0.5021   +0.0009
+   nom_ss_100C_1v60   csb1   u_img_buf.u_sram/csb1                0.5746   +0.1754  0.5215   +0.0531
+   nom_ss_100C_1v60   web0   u_weight_buf.g_sram[0].u_sram/web0   0.5030   +0.2470  0.5021   +0.0009
+   nom_ss_100C_1v60   din0   u_feat_buf.g_sram[1].u_sram/din0[4]  0.6191   +0.1309  0.6077   +0.0114
+   nom_ss_100C_1v60   violators: 220 in design (p63 220), 220 on SRAM pins, 0 non-addr, 0 addr above 0.077
+   nom_tt_025C_1v80   clk0   u_feat_buf.g_sram[5].u_sram/clk0     0.4893   +0.2607  0.4892   +0.0001
+   nom_tt_025C_1v80   clk1   u_feat_buf.g_sram[7].u_sram/clk1     0.5073   +0.2427  0.5073   +0.0000
+   nom_tt_025C_1v80   csb0   u_weight_buf.g_sram[0].u_sram/csb0   0.3221   +0.4279  0.3215   +0.0005
+   nom_tt_025C_1v80   csb1   u_img_buf.u_sram/csb1                0.3945   +0.3555  0.3573   +0.0372
+   nom_tt_025C_1v80   web0   u_weight_buf.g_sram[0].u_sram/web0   0.3221   +0.4279  0.3215   +0.0005
+   nom_tt_025C_1v80   din0   u_feat_buf.g_sram[3].u_sram/din0[6]  0.4284   +0.3216  0.4283   +0.0001
+   nom_tt_025C_1v80   violators: 103 in design (p63 106), 103 on SRAM pins, 0 non-addr, 0 addr above 0.077
+== GATE PASS: r19_eco worst SRAM clock-pin slew <= 0.75 at all 9 corners; no non-addr SRAM violator; no addr violator above 0.077
+== worst SRAM clock pin at max_ss in r19_eco: u_feat_buf.g_sram[7].u_sram/clk1 0.7401; its net in the r19_eco DEF:
+   clknet_5_31__leaf_clk: 2163.50 um routed, 6 connections: u_feat_buf.g_sram[2].u_sram/clk1; u_feat_buf.g_sram[6].u_sram/clk1; u_feat_buf.g_sram[7].u_sram/clk1; clkbuf_leaf_233_clk/A; u_feat_buf.g_sram[3].u_sram/clk1; clkbuf_5_31__f_clk/X
+== outputs in /home/ak_4682/scratch/s1529: report.txt, 9 STA logs

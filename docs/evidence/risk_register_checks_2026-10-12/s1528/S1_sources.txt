@@ -1,0 +1,13 @@
+== S1 sources: set_max_transition in the SDCs
+syn/constraints.sdc:3:# set_max_transition and set_max_fanout.
+syn/constraints.sdc:49:set_max_transition 0.75 [current_design]
+syn/constraints_pnr.sdc:3:# set_max_transition and set_max_fanout, which are tighter here.
+syn/constraints_pnr.sdc:49:set_max_transition 0.6 [current_design]
+== S1 sources: MAX_TRANSITION_CONSTRAINT in tracked config files
+   none
+== S1 sources: MAX_TRANSITION_CONSTRAINT in p63_19ns_eco/resolved.json
+107:    "MAX_TRANSITION_CONSTRAINT": 0.75,
+== S1 sources: SRAM Liberty default_max_transition
+/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib:33:    default_max_transition   : 0.5 
+/home/ak_4682/mnist_cnn_asic/docs/evidence/sram_corner_est_sta_2026-10-06/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_SS_1p6V_100C_EST.lib:36:    default_max_transition   : 0.5 ;
+/home/ak_4682/mnist_cnn_asic/docs/evidence/sram_corner_est_sta_2026-10-06/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_FF_1p95V_n40C_EST.lib:36:    default_max_transition   : 0.5 ;

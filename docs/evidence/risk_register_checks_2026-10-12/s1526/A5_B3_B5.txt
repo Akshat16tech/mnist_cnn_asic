@@ -1,0 +1,16 @@
+== A5: pre-ECO p51_19ns routed wirelength (NETS, Manhattan sum of DEF segments) 1178394 um over 23927 nets
+== A5: post-ECO p63_19ns_eco routed wirelength (NETS, Manhattan sum of DEF segments) 1211759 um over 24025 nets
+   metric route__wirelength 1,178,394 um (stale after the ECO); post minus pre +33365 um
+== B3: net on clkbuf_5_7__f_clk/X: clknet_5_7__leaf_clk, 2225.24 um routed, 9 connections
+== longest nets (post-ECO): clknet_5_7__leaf_clk 2225.24 um; clknet_5_31__leaf_clk 2163.50 um; clk 2128.20 um; clknet_5_5__leaf_clk 1630.25 um; net926 1181.08 um; u_weight_buf.rd_addr\[3\] 1177.48 um
+== B5: DEF VIAS on layer via4 used in SPECIALNETS: {'via5_6_1740_3000_1_1_1600_1600': 480, 'via5_6_1740_1710_1_1_1600_1600': 4, 'via5_6_3000_3000_1_1_1600_1600': 2720, 'via5_6_1740_2130_1_1_1600_1600': 6}
+   via5_6_1740_1710_1_1_1600_1600 (DEF VIAS): 0 cuts per via (RECT count); 4 uses
+   via5_6_1740_2130_1_1_1600_1600 (DEF VIAS): 0 cuts per via (RECT count); 6 uses
+   via5_6_1740_3000_1_1_1600_1600 (DEF VIAS): 0 cuts per via (RECT count); 480 uses
+   via5_6_3000_3000_1_1_1600_1600 (DEF VIAS): 0 cuts per via (RECT count); 2720 uses
+   M4M5_PR (tech LEF via): 1 via4 cut(s) per via; 0 uses in SPECIALNETS
+   M4M5_PR_R (tech LEF via): 1 via4 cut(s) per via; 0 uses in SPECIALNETS
+   M4M5_PR_M (tech LEF via): 1 via4 cut(s) per via; 0 uses in SPECIALNETS
+   M4M5_PR_MR (tech LEF via): 1 via4 cut(s) per via; 0 uses in SPECIALNETS
+   M4M5_PR_C (tech LEF via): 1 via4 cut(s) per via; 0 uses in SPECIALNETS
+   tech LEF vias with a via4 cut: 5

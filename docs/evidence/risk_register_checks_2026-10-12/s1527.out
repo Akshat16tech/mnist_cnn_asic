@@ -1,0 +1,335 @@
+== E8: syn/constraints.sdc lines 40-46
+40: assert_nonempty [all_outputs]   "all_outputs (output delay + load)"
+41: 
+42: # Input drive: inv_2 on the data inputs; clk gets the same 0.15 ns edge as
+43: # set_clock_transition (LIM-20). Output load 0.05 pF.
+44: set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin Y [all_inputs -no_clocks]
+45: set_input_transition 0.15 [get_ports clk]
+46: set_load 0.05 [all_outputs]
+== E8: every set_clock_transition / set_input_transition line (signoff and PnR SDC)
+syn/constraints.sdc:11:set_clock_transition  0.15        [get_clocks clk]
+syn/constraints.sdc:43:# set_clock_transition (LIM-20). Output load 0.05 pF.
+syn/constraints.sdc:45:set_input_transition 0.15 [get_ports clk]
+syn/constraints_pnr.sdc:11:set_clock_transition  0.15        [get_clocks clk]
+syn/constraints_pnr.sdc:43:# set_clock_transition (LIM-20). Output load 0.05 pF.
+syn/constraints_pnr.sdc:45:set_input_transition 0.15 [get_ports clk]
+== E8: docs/SDC_RATIONALE.md line 13
+| set_input_transition on clk | 0.15 ns | The clk pin is driven by a clock source, not a logic cell; the old inv_2 model gave 1.05 ns at the clock root | LIM-20 |
+== B5: DEF VIAS definitions that touch layer via4 (from /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/def/mnist_cnn_top.def)
+-- via5_6_1740_1710_1_1_1600_1600: 1 via4 cut(s) per via [VIARULE M4M5_PR, no ROWCOL (DEF default 1 x 1)]; 4 placements in SPECIALNETS
+   definition: - via5_6_1740_1710_1_1_1600_1600 + VIARULE M4M5_PR + CUTSIZE 800 800  + LAYERS met4 via4 met5  + CUTSPACING 800 800  + ENCLOSURE 470 455 310 455  ;
+-- via5_6_1740_2130_1_1_1600_1600: 1 via4 cut(s) per via [VIARULE M4M5_PR, no ROWCOL (DEF default 1 x 1)]; 6 placements in SPECIALNETS
+   definition: - via5_6_1740_2130_1_1_1600_1600 + VIARULE M4M5_PR + CUTSIZE 800 800  + LAYERS met4 via4 met5  + CUTSPACING 800 800  + ENCLOSURE 470 665 310 665  ;
+-- via5_6_1740_3000_1_1_1600_1600: 1 via4 cut(s) per via [VIARULE M4M5_PR, no ROWCOL (DEF default 1 x 1)]; 480 placements in SPECIALNETS
+   definition: - via5_6_1740_3000_1_1_1600_1600 + VIARULE M4M5_PR + CUTSIZE 800 800  + LAYERS met4 via4 met5  + CUTSPACING 800 800  + ENCLOSURE 470 1100 310 1100  ;
+-- via5_6_3000_3000_1_1_1600_1600: 1 via4 cut(s) per via [VIARULE M4M5_PR, no ROWCOL (DEF default 1 x 1)]; 2720 placements in SPECIALNETS
+   definition: - via5_6_3000_3000_1_1_1600_1600 + VIARULE M4M5_PR + CUTSIZE 800 800  + LAYERS met4 via4 met5  + CUTSPACING 800 800  + ENCLOSURE 1100 190 310 1100  ;
+== B5: via4 cuts in SPECIALNETS (cuts x placements, summed): 3210
+== A1 part 1: every SRAM timing table, index axes (variable lo..hi, points). Axis names come from lu_table_template.
+-- /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib: default_max_transition 0.5
+   clk0: direction input, max_transition None
+      min_pulse_width    rel clk0  fall_constraint  scalar
+      min_pulse_width    rel clk0  rise_constraint  scalar
+      minimum_period     rel clk0  fall_constraint  scalar
+      minimum_period     rel clk0  rise_constraint  scalar
+   clk1: direction input, max_transition None
+      min_pulse_width    rel clk1  fall_constraint  scalar
+      min_pulse_width    rel clk1  rise_constraint  scalar
+      minimum_period     rel clk1  fall_constraint  scalar
+      minimum_period     rel clk1  rise_constraint  scalar
+   csb0: direction input, max_transition None
+      hold_rising        rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   csb1: direction input, max_transition None
+      hold_rising        rel clk1  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk1  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk1  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk1  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   web0: direction input, max_transition None
+      hold_rising        rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   wmask0: direction input, max_transition 0.04
+      hold_rising        rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   addr0: direction input, max_transition 0.04
+      hold_rising        rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   addr1: direction input, max_transition 0.04
+      hold_rising        rel clk1  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk1  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk1  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk1  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   din0: direction input, max_transition None
+      hold_rising        rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   dout1: direction output, max_transition None
+      falling_edge       rel clk1  cell_fall        input_net_transition 0.00125..0.04000 (3 pts) | total_output_net_capacitance 0.00172..0.02756 (3 pts)
+      falling_edge       rel clk1  cell_rise        input_net_transition 0.00125..0.04000 (3 pts) | total_output_net_capacitance 0.00172..0.02756 (3 pts)
+      falling_edge       rel clk1  fall_transition  input_net_transition 0.00125..0.04000 (3 pts) | total_output_net_capacitance 0.00172..0.02756 (3 pts)
+      falling_edge       rel clk1  rise_transition  input_net_transition 0.00125..0.04000 (3 pts) | total_output_net_capacitance 0.00172..0.02756 (3 pts)
+-- /home/ak_4682/mnist_cnn_asic/docs/evidence/sram_corner_est_sta_2026-10-06/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_SS_1p6V_100C_EST.lib: default_max_transition 0.5; 40 tables; axes and variables identical to TT: yes
+   max_transition per class: clk0 None, clk1 None, csb0 None, csb1 None, web0 None, wmask0 0.04, addr0 0.04, addr1 0.04, din0 None, dout1 None
+-- /home/ak_4682/mnist_cnn_asic/docs/evidence/sram_corner_est_sta_2026-10-06/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_FF_1p95V_n40C_EST.lib: default_max_transition 0.5; 40 tables; axes and variables identical to TT: yes
+   max_transition per class: clk0 None, clk1 None, csb0 None, csb1 None, web0 None, wmask0 0.04, addr0 0.04, addr1 0.04, din0 None, dout1 None
+== STA max_ss_100C_1v60 flow: openroad rc 0, 8 s, 462 PIN lines, 0 error lines
+== STA max_ss_100C_1v60 est: openroad rc 0, 8 s, 462 PIN lines, 0 error lines
+== STA max_ff_n40C_1v95 flow: openroad rc 0, 8 s, 462 PIN lines, 0 error lines
+== STA max_ff_n40C_1v95 est: openroad rc 0, 11 s, 462 PIN lines, 0 error lines
+== STA min_ff_n40C_1v95 flow: openroad rc 0, 7 s, 462 PIN lines, 0 error lines
+== STA min_ff_n40C_1v95 est: openroad rc 0, 8 s, 462 PIN lines, 0 error lines
+== A1 clock axis first: worst routed clk0/clk1 slew vs the last index of every table axis that takes the clock slew
+   max_ss_100C_1v60 flow (TT lib, 11 SRAMs) clk0 worst slew 0.7344; related_pin_transition last 0.0400: PAST by 0.6944; input_net_transition (delay arcs) last n/a: n/a
+   max_ss_100C_1v60 flow (TT lib, 11 SRAMs) clk1 worst slew 0.7402; related_pin_transition last 0.0400: PAST by 0.7002; input_net_transition (delay arcs) last 0.0400: PAST by 0.7002
+   max_ss_100C_1v60 est  (SS lib, 11 SRAMs) clk0 worst slew 0.7344; related_pin_transition last 0.0400: PAST by 0.6944; input_net_transition (delay arcs) last n/a: n/a
+   max_ss_100C_1v60 est  (SS lib, 11 SRAMs) clk1 worst slew 0.7402; related_pin_transition last 0.0400: PAST by 0.7002; input_net_transition (delay arcs) last 0.0400: PAST by 0.7002
+   max_ff_n40C_1v95 flow (TT lib, 11 SRAMs) clk0 worst slew 0.4947; related_pin_transition last 0.0400: PAST by 0.4547; input_net_transition (delay arcs) last n/a: n/a
+   max_ff_n40C_1v95 flow (TT lib, 11 SRAMs) clk1 worst slew 0.5276; related_pin_transition last 0.0400: PAST by 0.4876; input_net_transition (delay arcs) last 0.0400: PAST by 0.4876
+   max_ff_n40C_1v95 est  (FF lib, 11 SRAMs) clk0 worst slew 0.4947; related_pin_transition last 0.0400: PAST by 0.4547; input_net_transition (delay arcs) last n/a: n/a
+   max_ff_n40C_1v95 est  (FF lib, 11 SRAMs) clk1 worst slew 0.5276; related_pin_transition last 0.0400: PAST by 0.4876; input_net_transition (delay arcs) last 0.0400: PAST by 0.4876
+   min_ff_n40C_1v95 flow (TT lib, 11 SRAMs) clk0 worst slew 0.3590; related_pin_transition last 0.0400: PAST by 0.3190; input_net_transition (delay arcs) last n/a: n/a
+   min_ff_n40C_1v95 flow (TT lib, 11 SRAMs) clk1 worst slew 0.3784; related_pin_transition last 0.0400: PAST by 0.3384; input_net_transition (delay arcs) last 0.0400: PAST by 0.3384
+   min_ff_n40C_1v95 est  (FF lib, 11 SRAMs) clk0 worst slew 0.3590; related_pin_transition last 0.0400: PAST by 0.3190; input_net_transition (delay arcs) last n/a: n/a
+   min_ff_n40C_1v95 est  (FF lib, 11 SRAMs) clk1 worst slew 0.3784; related_pin_transition last 0.0400: PAST by 0.3384; input_net_transition (delay arcs) last 0.0400: PAST by 0.3384
+== A1 part 2: worst routed slew per SRAM pin class (max analysis = setup slews, min analysis = hold slews)
+-- max_ss_100C_1v60 flow (TT lib): 11 SRAMs, 462 pins, 0 slew values unreadable
+   clk0   pins  11  worst slew max-analysis 0.7344  min-analysis 0.7344  last index on its axis 0.0400  PAST
+   clk1   pins  11  worst slew max-analysis 0.7402  min-analysis 0.7402  last index on its axis 0.0400  PAST
+   csb0   pins  11  worst slew max-analysis 0.5459  min-analysis 0.5446  last index on its axis 0.0400  PAST
+   csb1   pins  11  worst slew max-analysis 0.5492  min-analysis 0.5394  last index on its axis 0.0400  PAST
+   web0   pins  11  worst slew max-analysis 0.5459  min-analysis 0.5446  last index on its axis 0.0400  PAST
+   wmask0 pins  11  worst slew max-analysis 0.0000  min-analysis 0.0000  last index on its axis 0.0400  within
+   addr0  pins 110  worst slew max-analysis 0.0705  min-analysis 0.0705  last index on its axis 0.0400  PAST
+   addr1  pins 110  worst slew max-analysis 0.0739  min-analysis 0.0739  last index on its axis 0.0400  PAST
+   din0   pins  88  worst slew max-analysis 0.6567  min-analysis 0.6567  last index on its axis 0.0400  PAST
+   dout1  pins  88  worst slew max-analysis 0.0084  min-analysis 0.0084  last index on its axis n/a  
+-- max_ss_100C_1v60 est (SS lib): 11 SRAMs, 462 pins, 0 slew values unreadable
+   clk0   pins  11  worst slew max-analysis 0.7344  min-analysis 0.7344  last index on its axis 0.0400  PAST
+   clk1   pins  11  worst slew max-analysis 0.7402  min-analysis 0.7402  last index on its axis 0.0400  PAST
+   csb0   pins  11  worst slew max-analysis 0.5459  min-analysis 0.5446  last index on its axis 0.0400  PAST
+   csb1   pins  11  worst slew max-analysis 0.5492  min-analysis 0.5394  last index on its axis 0.0400  PAST
+   web0   pins  11  worst slew max-analysis 0.5459  min-analysis 0.5446  last index on its axis 0.0400  PAST
+   wmask0 pins  11  worst slew max-analysis 0.0000  min-analysis 0.0000  last index on its axis 0.0400  within
+   addr0  pins 110  worst slew max-analysis 0.0705  min-analysis 0.0705  last index on its axis 0.0400  PAST
+   addr1  pins 110  worst slew max-analysis 0.0739  min-analysis 0.0739  last index on its axis 0.0400  PAST
+   din0   pins  88  worst slew max-analysis 0.6567  min-analysis 0.6567  last index on its axis 0.0400  PAST
+   dout1  pins  88  worst slew max-analysis 0.0162  min-analysis 0.0162  last index on its axis n/a  
+-- max_ff_n40C_1v95 flow (TT lib): 11 SRAMs, 462 pins, 0 slew values unreadable
+   clk0   pins  11  worst slew max-analysis 0.4947  min-analysis 0.4947  last index on its axis 0.0400  PAST
+   clk1   pins  11  worst slew max-analysis 0.5276  min-analysis 0.5276  last index on its axis 0.0400  PAST
+   csb0   pins  11  worst slew max-analysis 0.2706  min-analysis 0.2698  last index on its axis 0.0400  PAST
+   csb1   pins  11  worst slew max-analysis 0.3178  min-analysis 0.3128  last index on its axis 0.0400  PAST
+   web0   pins  11  worst slew max-analysis 0.2706  min-analysis 0.2698  last index on its axis 0.0400  PAST
+   wmask0 pins  11  worst slew max-analysis 0.0000  min-analysis 0.0000  last index on its axis 0.0400  within
+   addr0  pins 110  worst slew max-analysis 0.0360  min-analysis 0.0360  last index on its axis 0.0400  within
+   addr1  pins 110  worst slew max-analysis 0.0367  min-analysis 0.0367  last index on its axis 0.0400  within
+   din0   pins  88  worst slew max-analysis 0.4429  min-analysis 0.4429  last index on its axis 0.0400  PAST
+   dout1  pins  88  worst slew max-analysis 0.0085  min-analysis 0.0085  last index on its axis n/a  
+-- max_ff_n40C_1v95 est (FF lib): 11 SRAMs, 462 pins, 0 slew values unreadable
+   clk0   pins  11  worst slew max-analysis 0.4947  min-analysis 0.4947  last index on its axis 0.0400  PAST
+   clk1   pins  11  worst slew max-analysis 0.5276  min-analysis 0.5276  last index on its axis 0.0400  PAST
+   csb0   pins  11  worst slew max-analysis 0.2706  min-analysis 0.2698  last index on its axis 0.0400  PAST
+   csb1   pins  11  worst slew max-analysis 0.3178  min-analysis 0.3128  last index on its axis 0.0400  PAST
+   web0   pins  11  worst slew max-analysis 0.2706  min-analysis 0.2698  last index on its axis 0.0400  PAST
+   wmask0 pins  11  worst slew max-analysis 0.0000  min-analysis 0.0000  last index on its axis 0.0400  within
+   addr0  pins 110  worst slew max-analysis 0.0360  min-analysis 0.0360  last index on its axis 0.0400  within
+   addr1  pins 110  worst slew max-analysis 0.0367  min-analysis 0.0367  last index on its axis 0.0400  within
+   din0   pins  88  worst slew max-analysis 0.4429  min-analysis 0.4429  last index on its axis 0.0400  PAST
+   dout1  pins  88  worst slew max-analysis 0.0053  min-analysis 0.0053  last index on its axis n/a  
+-- min_ff_n40C_1v95 flow (TT lib): 11 SRAMs, 462 pins, 0 slew values unreadable
+   clk0   pins  11  worst slew max-analysis 0.3590  min-analysis 0.3590  last index on its axis 0.0400  PAST
+   clk1   pins  11  worst slew max-analysis 0.3784  min-analysis 0.3784  last index on its axis 0.0400  PAST
+   csb0   pins  11  worst slew max-analysis 0.2294  min-analysis 0.2288  last index on its axis 0.0400  PAST
+   csb1   pins  11  worst slew max-analysis 0.2553  min-analysis 0.2471  last index on its axis 0.0400  PAST
+   web0   pins  11  worst slew max-analysis 0.2294  min-analysis 0.2288  last index on its axis 0.0400  PAST
+   wmask0 pins  11  worst slew max-analysis 0.0000  min-analysis 0.0000  last index on its axis 0.0400  within
+   addr0  pins 110  worst slew max-analysis 0.0331  min-analysis 0.0331  last index on its axis 0.0400  within
+   addr1  pins 110  worst slew max-analysis 0.0338  min-analysis 0.0338  last index on its axis 0.0400  within
+   din0   pins  88  worst slew max-analysis 0.3019  min-analysis 0.3019  last index on its axis 0.0400  PAST
+   dout1  pins  88  worst slew max-analysis 0.0082  min-analysis 0.0082  last index on its axis n/a  
+-- min_ff_n40C_1v95 est (FF lib): 11 SRAMs, 462 pins, 0 slew values unreadable
+   clk0   pins  11  worst slew max-analysis 0.3590  min-analysis 0.3590  last index on its axis 0.0400  PAST
+   clk1   pins  11  worst slew max-analysis 0.3784  min-analysis 0.3784  last index on its axis 0.0400  PAST
+   csb0   pins  11  worst slew max-analysis 0.2294  min-analysis 0.2288  last index on its axis 0.0400  PAST
+   csb1   pins  11  worst slew max-analysis 0.2553  min-analysis 0.2471  last index on its axis 0.0400  PAST
+   web0   pins  11  worst slew max-analysis 0.2294  min-analysis 0.2288  last index on its axis 0.0400  PAST
+   wmask0 pins  11  worst slew max-analysis 0.0000  min-analysis 0.0000  last index on its axis 0.0400  within
+   addr0  pins 110  worst slew max-analysis 0.0331  min-analysis 0.0331  last index on its axis 0.0400  within
+   addr1  pins 110  worst slew max-analysis 0.0338  min-analysis 0.0338  last index on its axis 0.0400  within
+   din0   pins  88  worst slew max-analysis 0.3019  min-analysis 0.3019  last index on its axis 0.0400  PAST
+   dout1  pins  88  worst slew max-analysis 0.0051  min-analysis 0.0051  last index on its axis n/a  
+== A1 part 3: constraint at the routed slews, extrapolated vs capped at the last index, per pin class
+   error = extrapolated minus capped (setup: positive = extrapolation asks for more setup time). margin = worst class slack minus max |error|.
+-- max_ss_100C_1v60 flow (TT lib)
+   addr0  setup pins 110  worst slack 12.6397  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.0687, clk slew 0.7344; u_feat_buf.g_sram[5].u_sram/addr0[3] rise_constraint)  margin 12.6397
+                at the worst data slew 0.0705 (u_feat_buf.g_sram[3].u_sram/addr0[5], clk slew 0.1318, rise_constraint): extrapolated 0.1030, capped 0.1030
+   addr0  hold  pins 110  worst slack 0.8747  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.0644, clk slew 0.7344; u_feat_buf.g_sram[5].u_sram/addr0[1] rise_constraint)  margin 0.8747
+                at the worst data slew 0.0705 (u_feat_buf.g_sram[3].u_sram/addr0[5], clk slew 0.1318, rise_constraint): extrapolated -0.0560, capped -0.0560
+   addr1  setup pins 110  worst slack 10.7100  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.0552, clk slew 0.7087; u_feat_buf.g_sram[1].u_sram/addr1[0] fall_constraint)  margin 10.7100
+                at the worst data slew 0.0739 (u_feat_buf.g_sram[2].u_sram/addr1[4], clk slew 0.6297, rise_constraint): extrapolated 0.1030, capped 0.1030
+   addr1  hold  pins 110  worst slack 1.0730  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.0646, clk slew 0.7087; u_feat_buf.g_sram[1].u_sram/addr1[4] rise_constraint)  margin 1.0730
+                at the worst data slew 0.0739 (u_feat_buf.g_sram[2].u_sram/addr1[4], clk slew 0.6297, rise_constraint): extrapolated -0.0560, capped -0.0560
+   csb0   setup pins  11  worst slack 12.7538  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.2000, clk slew 0.7344; u_feat_buf.g_sram[5].u_sram/csb0 fall_constraint)  margin 12.7538
+   csb0   hold  pins  11  worst slack 1.2297  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.1675, clk slew 0.6074; u_feat_buf.g_sram[1].u_sram/csb0 rise_constraint)  margin 1.2297
+   csb1   setup pins  11  worst slack 9.2306  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.1801, clk slew 0.7297; u_feat_buf.g_sram[5].u_sram/csb1 fall_constraint)  margin 9.2306
+   csb1   hold  pins  11  worst slack 1.2439  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.3045, clk slew 0.7087; u_feat_buf.g_sram[1].u_sram/csb1 rise_constraint)  margin 1.2439
+   web0   setup pins  11  worst slack 12.7538  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.3713, clk slew 0.6678; u_feat_buf.g_sram[6].u_sram/web0 rise_constraint)  margin 12.7538
+   web0   hold  pins  11  worst slack 1.2298  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.3713, clk slew 0.6678; u_feat_buf.g_sram[6].u_sram/web0 rise_constraint)  margin 1.2298
+   wmask0 setup pins  11  worst slack inf  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.0000, clk slew 0.7344; u_feat_buf.g_sram[5].u_sram/wmask0[0] rise_constraint)  margin inf
+   wmask0 hold  pins  11  worst slack inf  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.0000, clk slew 0.7344; u_feat_buf.g_sram[5].u_sram/wmask0[0] rise_constraint)  margin inf
+   din0   setup pins  88  worst slack 14.3763  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.5254, clk slew 0.1297; u_feat_buf.g_sram[0].u_sram/din0[3] rise_constraint)  margin 14.3763
+   din0   hold  pins  88  worst slack 0.7037  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.4149, clk slew 0.6678; u_feat_buf.g_sram[6].u_sram/din0[0] rise_constraint)  margin 0.7037
+-- max_ss_100C_1v60 est (SS lib)
+   addr0  setup pins 110  worst slack 12.5439  max |error| 0.0000 (extrap 0.1988 vs capped 0.1988; data slew 0.0639, clk slew 0.6074; u_feat_buf.g_sram[1].u_sram/addr0[0] rise_constraint)  margin 12.5439
+                at the worst data slew 0.0705 (u_feat_buf.g_sram[3].u_sram/addr0[5], clk slew 0.1318, rise_constraint): extrapolated 0.1988, capped 0.1988
+   addr0  hold  pins 110  worst slack 0.9268  max |error| 0.0000 (extrap -0.1081 vs capped -0.1081; data slew 0.0648, clk slew 0.7344; u_feat_buf.g_sram[5].u_sram/addr0[0] rise_constraint)  margin 0.9268
+                at the worst data slew 0.0705 (u_feat_buf.g_sram[3].u_sram/addr0[5], clk slew 0.1318, rise_constraint): extrapolated -0.1081, capped -0.1081
+   addr1  setup pins 110  worst slack 10.6142  max |error| 0.0000 (extrap 0.1988 vs capped 0.1988; data slew 0.0557, clk slew 0.7402; u_feat_buf.g_sram[7].u_sram/addr1[1] fall_constraint)  margin 10.6142
+                at the worst data slew 0.0739 (u_feat_buf.g_sram[2].u_sram/addr1[4], clk slew 0.6297, rise_constraint): extrapolated 0.1988, capped 0.1988
+   addr1  hold  pins 110  worst slack 1.1251  max |error| 0.0000 (extrap -0.1081 vs capped -0.1081; data slew 0.0669, clk slew 0.7087; u_feat_buf.g_sram[1].u_sram/addr1[1] rise_constraint)  margin 1.1251
+                at the worst data slew 0.0739 (u_feat_buf.g_sram[2].u_sram/addr1[4], clk slew 0.6297, rise_constraint): extrapolated -0.1081, capped -0.1081
+   csb0   setup pins  11  worst slack 12.6580  max |error| 0.0000 (extrap 0.1988 vs capped 0.1988; data slew 0.5459, clk slew 0.2111; u_weight_buf.g_sram[0].u_sram/csb0 rise_constraint)  margin 12.6580
+   csb0   hold  pins  11  worst slack 1.2817  max |error| 0.0000 (extrap -0.1081 vs capped -0.1081; data slew 0.3713, clk slew 0.6678; u_feat_buf.g_sram[6].u_sram/csb0 rise_constraint)  margin 1.2817
+   csb1   setup pins  11  worst slack 9.1348  max |error| 0.0000 (extrap 0.1988 vs capped 0.1988; data slew 0.1801, clk slew 0.7297; u_feat_buf.g_sram[5].u_sram/csb1 fall_constraint)  margin 9.1348
+   csb1   hold  pins  11  worst slack 1.2960  max |error| 0.0000 (extrap -0.1081 vs capped -0.1081; data slew 0.3045, clk slew 0.7087; u_feat_buf.g_sram[1].u_sram/csb1 rise_constraint)  margin 1.2960
+   web0   setup pins  11  worst slack 12.6580  max |error| 0.0000 (extrap 0.1988 vs capped 0.1988; data slew 0.5459, clk slew 0.2111; u_weight_buf.g_sram[0].u_sram/web0 rise_constraint)  margin 12.6580
+   web0   hold  pins  11  worst slack 1.2819  max |error| 0.0000 (extrap -0.1081 vs capped -0.1081; data slew 0.3713, clk slew 0.6678; u_feat_buf.g_sram[6].u_sram/web0 rise_constraint)  margin 1.2819
+   wmask0 setup pins  11  worst slack inf  max |error| 0.0000 (extrap 0.1988 vs capped 0.1988; data slew 0.0000, clk slew 0.6074; u_feat_buf.g_sram[1].u_sram/wmask0[0] rise_constraint)  margin inf
+   wmask0 hold  pins  11  worst slack inf  max |error| 0.0000 (extrap -0.1081 vs capped -0.1081; data slew 0.0000, clk slew 0.6678; u_feat_buf.g_sram[6].u_sram/wmask0[0] rise_constraint)  margin inf
+   din0   setup pins  88  worst slack 14.2805  max |error| 0.0000 (extrap 0.1988 vs capped 0.1988; data slew 0.4037, clk slew 0.2007; u_img_buf.u_sram/din0[0] rise_constraint)  margin 14.2805
+   din0   hold  pins  88  worst slack 0.7558  max |error| 0.0000 (extrap -0.1081 vs capped -0.1081; data slew 0.5051, clk slew 0.6678; u_feat_buf.g_sram[6].u_sram/din0[3] rise_constraint)  margin 0.7558
+-- max_ff_n40C_1v95 flow (TT lib)
+   addr0  setup pins 110  worst slack 16.2532  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.0346, clk slew 0.4947; u_feat_buf.g_sram[5].u_sram/addr0[3] rise_constraint)  margin 16.2532
+                at the worst data slew 0.0360 (u_feat_buf.g_sram[4].u_sram/addr0[1], clk slew 0.0622, rise_constraint): extrapolated 0.1030, capped 0.1030
+   addr0  hold  pins 110  worst slack 0.1865  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.0320, clk slew 0.4859; u_feat_buf.g_sram[6].u_sram/addr0[3] rise_constraint)  margin 0.1865
+                at the worst data slew 0.0360 (u_feat_buf.g_sram[4].u_sram/addr0[1], clk slew 0.0622, rise_constraint): extrapolated -0.0560, capped -0.0560
+   addr1  setup pins 110  worst slack 15.5427  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.0350, clk slew 0.5276; u_feat_buf.g_sram[7].u_sram/addr1[1] rise_constraint)  margin 15.5427
+                at the worst data slew 0.0367 (u_weight_buf.g_sram[0].u_sram/addr1[4], clk slew 0.1766, rise_constraint): extrapolated 0.1030, capped 0.1030
+   addr1  hold  pins 110  worst slack 0.2646  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.0332, clk slew 0.3770; u_feat_buf.g_sram[2].u_sram/addr1[0] rise_constraint)  margin 0.2646
+                at the worst data slew 0.0367 (u_weight_buf.g_sram[0].u_sram/addr1[4], clk slew 0.1766, rise_constraint): extrapolated -0.0560, capped -0.0560
+   csb0   setup pins  11  worst slack 16.5809  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.1824, clk slew 0.4947; u_feat_buf.g_sram[5].u_sram/csb0 rise_constraint)  margin 16.5809
+   csb0   hold  pins  11  worst slack 0.2771  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.1195, clk slew 0.4947; u_feat_buf.g_sram[5].u_sram/csb0 fall_constraint)  margin 0.2771
+   csb1   setup pins  11  worst slack 15.1658  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.1616, clk slew 0.4885; u_feat_buf.g_sram[5].u_sram/csb1 rise_constraint)  margin 15.1658
+   csb1   hold  pins  11  worst slack 0.3459  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.1455, clk slew 0.4600; u_feat_buf.g_sram[1].u_sram/csb1 rise_constraint)  margin 0.3459
+   web0   setup pins  11  worst slack 16.5809  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.1825, clk slew 0.4947; u_feat_buf.g_sram[5].u_sram/web0 rise_constraint)  margin 16.5809
+   web0   hold  pins  11  worst slack 0.2773  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.0741, clk slew 0.2786; u_feat_buf.g_sram[1].u_sram/web0 rise_constraint)  margin 0.2773
+   wmask0 setup pins  11  worst slack inf  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.0000, clk slew 0.1002; u_img_buf.u_sram/wmask0[0] rise_constraint)  margin inf
+   wmask0 hold  pins  11  worst slack inf  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.0000, clk slew 0.4859; u_feat_buf.g_sram[6].u_sram/wmask0[0] rise_constraint)  margin inf
+   din0   setup pins  88  worst slack 16.9315  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.1882, clk slew 0.4947; u_feat_buf.g_sram[5].u_sram/din0[0] rise_constraint)  margin 16.9315
+   din0   hold  pins  88  worst slack 0.0671  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.4133, clk slew 0.0648; u_feat_buf.g_sram[3].u_sram/din0[3] rise_constraint)  margin 0.0671
+-- max_ff_n40C_1v95 est (FF lib)
+   addr0  setup pins 110  worst slack 16.2923  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.0292, clk slew 0.2786; u_feat_buf.g_sram[1].u_sram/addr0[0] rise_constraint)  margin 16.2923
+                at the worst data slew 0.0360 (u_feat_buf.g_sram[4].u_sram/addr0[1], clk slew 0.0622, rise_constraint): extrapolated 0.0639, capped 0.0639
+   addr0  hold  pins 110  worst slack 0.1652  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.0307, clk slew 0.4947; u_feat_buf.g_sram[5].u_sram/addr0[0] rise_constraint)  margin 0.1652
+                at the worst data slew 0.0360 (u_feat_buf.g_sram[4].u_sram/addr0[1], clk slew 0.0622, rise_constraint): extrapolated -0.0347, capped -0.0347
+   addr1  setup pins 110  worst slack 15.5818  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.0295, clk slew 0.5276; u_feat_buf.g_sram[7].u_sram/addr1[0] rise_constraint)  margin 15.5818
+                at the worst data slew 0.0367 (u_weight_buf.g_sram[0].u_sram/addr1[4], clk slew 0.1766, rise_constraint): extrapolated 0.0639, capped 0.0639
+   addr1  hold  pins 110  worst slack 0.2433  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.0329, clk slew 0.4600; u_feat_buf.g_sram[1].u_sram/addr1[0] rise_constraint)  margin 0.2433
+                at the worst data slew 0.0367 (u_weight_buf.g_sram[0].u_sram/addr1[4], clk slew 0.1766, rise_constraint): extrapolated -0.0347, capped -0.0347
+   csb0   setup pins  11  worst slack 16.6201  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.1824, clk slew 0.4947; u_feat_buf.g_sram[5].u_sram/csb0 rise_constraint)  margin 16.6201
+   csb0   hold  pins  11  worst slack 0.2558  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.1824, clk slew 0.4947; u_feat_buf.g_sram[5].u_sram/csb0 rise_constraint)  margin 0.2558
+   csb1   setup pins  11  worst slack 15.2050  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.1822, clk slew 0.4974; u_feat_buf.g_sram[6].u_sram/csb1 rise_constraint)  margin 15.2050
+   csb1   hold  pins  11  worst slack 0.3246  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.1455, clk slew 0.4600; u_feat_buf.g_sram[1].u_sram/csb1 rise_constraint)  margin 0.3246
+   web0   setup pins  11  worst slack 16.6201  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.0768, clk slew 0.2786; u_feat_buf.g_sram[1].u_sram/web0 rise_constraint)  margin 16.6201
+   web0   hold  pins  11  worst slack 0.2560  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.1824, clk slew 0.4947; u_feat_buf.g_sram[5].u_sram/web0 rise_constraint)  margin 0.2560
+   wmask0 setup pins  11  worst slack inf  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.0000, clk slew 0.2786; u_feat_buf.g_sram[1].u_sram/wmask0[0] rise_constraint)  margin inf
+   wmask0 hold  pins  11  worst slack inf  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.0000, clk slew 0.4947; u_feat_buf.g_sram[5].u_sram/wmask0[0] rise_constraint)  margin inf
+   din0   setup pins  88  worst slack 16.9707  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.3613, clk slew 0.0648; u_feat_buf.g_sram[3].u_sram/din0[6] fall_constraint)  margin 16.9707
+   din0   hold  pins  88  worst slack 0.0458  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.2986, clk slew 0.0869; u_feat_buf.g_sram[2].u_sram/din0[4] rise_constraint)  margin 0.0458
+-- min_ff_n40C_1v95 flow (TT lib)
+   addr0  setup pins 110  worst slack 16.4134  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.0300, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/addr0[1] rise_constraint)  margin 16.4134
+                at the worst data slew 0.0331 (u_feat_buf.g_sram[3].u_sram/addr0[2], clk slew 0.0604, rise_constraint): extrapolated 0.1030, capped 0.1030
+   addr0  hold  pins 110  worst slack 0.1653  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.0242, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/addr0[0] fall_constraint)  margin 0.1653
+                at the worst data slew 0.0331 (u_feat_buf.g_sram[3].u_sram/addr0[2], clk slew 0.0604, rise_constraint): extrapolated -0.0560, capped -0.0560
+   addr1  setup pins 110  worst slack 15.8002  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.0297, clk slew 0.3618; u_feat_buf.g_sram[6].u_sram/addr1[1] rise_constraint)  margin 15.8002
+                at the worst data slew 0.0338 (u_feat_buf.g_sram[2].u_sram/addr1[4], clk slew 0.3009, rise_constraint): extrapolated 0.1030, capped 0.1030
+   addr1  hold  pins 110  worst slack 0.2334  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.0302, clk slew 0.3618; u_feat_buf.g_sram[6].u_sram/addr1[0] rise_constraint)  margin 0.2334
+                at the worst data slew 0.0338 (u_feat_buf.g_sram[2].u_sram/addr1[4], clk slew 0.3009, rise_constraint): extrapolated -0.0560, capped -0.0560
+   csb0   setup pins  11  worst slack 16.6521  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.0877, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/csb0 fall_constraint)  margin 16.6521
+   csb0   hold  pins  11  worst slack 0.2662  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.1512, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/csb0 rise_constraint)  margin 0.2662
+   csb1   setup pins  11  worst slack 15.3174  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.1371, clk slew 0.3618; u_feat_buf.g_sram[6].u_sram/csb1 rise_constraint)  margin 15.3174
+   csb1   hold  pins  11  worst slack 0.2903  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.1371, clk slew 0.3618; u_feat_buf.g_sram[6].u_sram/csb1 rise_constraint)  margin 0.2903
+   web0   setup pins  11  worst slack 16.6521  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.1512, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/web0 rise_constraint)  margin 16.6521
+   web0   hold  pins  11  worst slack 0.2662  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.1512, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/web0 rise_constraint)  margin 0.2662
+   wmask0 setup pins  11  worst slack inf  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.0000, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/wmask0[0] rise_constraint)  margin inf
+   wmask0 hold  pins  11  worst slack inf  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.0000, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/wmask0[0] rise_constraint)  margin inf
+   din0   setup pins  88  worst slack 17.0533  max |error| 0.0000 (extrap 0.1030 vs capped 0.1030; data slew 0.1736, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/din0[0] rise_constraint)  margin 17.0533
+   din0   hold  pins  88  worst slack 0.1116  max |error| 0.0000 (extrap -0.0560 vs capped -0.0560; data slew 0.0763, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/din0[0] fall_constraint)  margin 0.1116
+-- min_ff_n40C_1v95 est (FF lib)
+   addr0  setup pins 110  worst slack 16.4526  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.0297, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/addr0[0] rise_constraint)  margin 16.4526
+                at the worst data slew 0.0331 (u_feat_buf.g_sram[3].u_sram/addr0[2], clk slew 0.0604, rise_constraint): extrapolated 0.0639, capped 0.0639
+   addr0  hold  pins 110  worst slack 0.1440  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.0297, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/addr0[0] rise_constraint)  margin 0.1440
+                at the worst data slew 0.0331 (u_feat_buf.g_sram[3].u_sram/addr0[2], clk slew 0.0604, rise_constraint): extrapolated -0.0347, capped -0.0347
+   addr1  setup pins 110  worst slack 15.8393  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.0302, clk slew 0.3618; u_feat_buf.g_sram[6].u_sram/addr1[0] rise_constraint)  margin 15.8393
+                at the worst data slew 0.0338 (u_feat_buf.g_sram[2].u_sram/addr1[4], clk slew 0.3009, rise_constraint): extrapolated 0.0639, capped 0.0639
+   addr1  hold  pins 110  worst slack 0.2122  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.0311, clk slew 0.3418; u_feat_buf.g_sram[1].u_sram/addr1[0] rise_constraint)  margin 0.2121
+                at the worst data slew 0.0338 (u_feat_buf.g_sram[2].u_sram/addr1[4], clk slew 0.3009, rise_constraint): extrapolated -0.0347, capped -0.0347
+   csb0   setup pins  11  worst slack 16.6913  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.2294, clk slew 0.0976; u_weight_buf.g_sram[0].u_sram/csb0 rise_constraint)  margin 16.6913
+   csb0   hold  pins  11  worst slack 0.2449  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.1512, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/csb0 rise_constraint)  margin 0.2449
+   csb1   setup pins  11  worst slack 15.3565  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.1371, clk slew 0.3618; u_feat_buf.g_sram[6].u_sram/csb1 rise_constraint)  margin 15.3565
+   csb1   hold  pins  11  worst slack 0.2690  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.1327, clk slew 0.3418; u_feat_buf.g_sram[1].u_sram/csb1 rise_constraint)  margin 0.2690
+   web0   setup pins  11  worst slack 16.6913  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.0877, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/web0 fall_constraint)  margin 16.6913
+   web0   hold  pins  11  worst slack 0.2449  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.1512, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/web0 rise_constraint)  margin 0.2449
+   wmask0 setup pins  11  worst slack inf  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.0000, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/wmask0[0] rise_constraint)  margin inf
+   wmask0 hold  pins  11  worst slack inf  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.0000, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/wmask0[0] rise_constraint)  margin inf
+   din0   setup pins  88  worst slack 17.0925  max |error| 0.0000 (extrap 0.0639 vs capped 0.0639; data slew 0.0778, clk slew 0.3590; u_feat_buf.g_sram[5].u_sram/din0[1] fall_constraint)  margin 17.0925
+   din0   hold  pins  88  worst slack 0.0904  max |error| 0.0000 (extrap -0.0347 vs capped -0.0347; data slew 0.2687, clk slew 0.2683; u_feat_buf.g_sram[1].u_sram/din0[4] rise_constraint)  margin 0.0904
+== A1 part 4: worst slack ending on addr0 / addr1 (report_checks -to the class pins), tool library time vs Liberty
+   max_ss_100C_1v60 flow addr0 setup: endpoint u_feat_buf.g_sram[0].u_sram/addr0[1] v data slew 0.0527; u_feat_buf.g_sram[0].u_sram/clk0 slew 0.1297; tool library setup time 0.1030; slack 12.6397 MET
+      Liberty at these slews: extrapolated 0.1030, capped 0.1030 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+   max_ss_100C_1v60 flow addr0 hold: endpoint u_img_buf.u_sram/addr0[0] v data slew 0.0556; u_img_buf.u_sram/clk0 slew 0.2007; tool library hold time -0.0560; slack 0.8747 MET
+      Liberty at these slews: extrapolated -0.0560, capped -0.0560 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+   max_ss_100C_1v60 flow addr1 setup: endpoint u_feat_buf.g_sram[7].u_sram/addr1[5] v data slew 0.0535; u_feat_buf.g_sram[7].u_sram/clk1 slew 0.7402; tool library setup time 0.1030; slack 10.7100 MET
+      Liberty at these slews: extrapolated 0.1030, capped 0.1030 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+   max_ss_100C_1v60 flow addr1 hold: endpoint u_img_buf.u_sram/addr1[7] v data slew 0.0550; u_img_buf.u_sram/clk1 slew 0.6093; tool library hold time -0.0560; slack 1.0730 MET
+      Liberty at these slews: extrapolated -0.0560, capped -0.0560 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+   max_ss_100C_1v60 est  addr0 setup: endpoint u_feat_buf.g_sram[0].u_sram/addr0[1] v data slew 0.0527; u_feat_buf.g_sram[0].u_sram/clk0 slew 0.1297; tool library setup time 0.1988; slack 12.5439 MET
+      Liberty at these slews: extrapolated 0.1988, capped 0.1988 -> tool matches extrapolated (extrapolated minus capped -0.0000)
+   max_ss_100C_1v60 est  addr0 hold: endpoint u_img_buf.u_sram/addr0[0] v data slew 0.0556; u_img_buf.u_sram/clk0 slew 0.2007; tool library hold time -0.1081; slack 0.9268 MET
+      Liberty at these slews: extrapolated -0.1081, capped -0.1081 -> tool matches extrapolated (extrapolated minus capped -0.0000)
+   max_ss_100C_1v60 est  addr1 setup: endpoint u_feat_buf.g_sram[7].u_sram/addr1[5] v data slew 0.0535; u_feat_buf.g_sram[7].u_sram/clk1 slew 0.7402; tool library setup time 0.1988; slack 10.6142 MET
+      Liberty at these slews: extrapolated 0.1988, capped 0.1988 -> tool matches extrapolated (extrapolated minus capped -0.0000)
+   max_ss_100C_1v60 est  addr1 hold: endpoint u_img_buf.u_sram/addr1[7] v data slew 0.0550; u_img_buf.u_sram/clk1 slew 0.6093; tool library hold time -0.1081; slack 1.1251 MET
+      Liberty at these slews: extrapolated -0.1081, capped -0.1081 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+   max_ff_n40C_1v95 flow addr0 setup: endpoint u_feat_buf.g_sram[3].u_sram/addr0[3] v data slew 0.0259; u_feat_buf.g_sram[3].u_sram/clk0 slew 0.0648; tool library setup time 0.1030; slack 16.2532 MET
+      Liberty at these slews: extrapolated 0.1030, capped 0.1030 -> tool matches extrapolated (extrapolated minus capped -0.0000)
+   max_ff_n40C_1v95 flow addr0 hold: endpoint u_img_buf.u_sram/addr0[1] v data slew 0.0252; u_img_buf.u_sram/clk0 slew 0.1002; tool library hold time -0.0560; slack 0.1865 MET
+      Liberty at these slews: extrapolated -0.0560, capped -0.0560 -> tool matches extrapolated (extrapolated minus capped -0.0000)
+   max_ff_n40C_1v95 flow addr1 setup: endpoint u_feat_buf.g_sram[7].u_sram/addr1[5] v data slew 0.0243; u_feat_buf.g_sram[7].u_sram/clk1 slew 0.5276; tool library setup time 0.1030; slack 15.5427 MET
+      Liberty at these slews: extrapolated 0.1030, capped 0.1030 -> tool matches extrapolated (extrapolated minus capped -0.0000)
+   max_ff_n40C_1v95 flow addr1 hold: endpoint u_img_buf.u_sram/addr1[6] v data slew 0.0259; u_img_buf.u_sram/clk1 slew 0.2853; tool library hold time -0.0560; slack 0.2646 MET
+      Liberty at these slews: extrapolated -0.0560, capped -0.0560 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+   max_ff_n40C_1v95 est  addr0 setup: endpoint u_feat_buf.g_sram[3].u_sram/addr0[3] v data slew 0.0259; u_feat_buf.g_sram[3].u_sram/clk0 slew 0.0648; tool library setup time 0.0639; slack 16.2923 MET
+      Liberty at these slews: extrapolated 0.0639, capped 0.0639 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+   max_ff_n40C_1v95 est  addr0 hold: endpoint u_img_buf.u_sram/addr0[1] v data slew 0.0252; u_img_buf.u_sram/clk0 slew 0.1002; tool library hold time -0.0347; slack 0.1652 MET
+      Liberty at these slews: extrapolated -0.0347, capped -0.0347 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+   max_ff_n40C_1v95 est  addr1 setup: endpoint u_feat_buf.g_sram[7].u_sram/addr1[5] v data slew 0.0243; u_feat_buf.g_sram[7].u_sram/clk1 slew 0.5276; tool library setup time 0.0639; slack 15.5818 MET
+      Liberty at these slews: extrapolated 0.0639, capped 0.0639 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+   max_ff_n40C_1v95 est  addr1 hold: endpoint u_img_buf.u_sram/addr1[6] v data slew 0.0259; u_img_buf.u_sram/clk1 slew 0.2853; tool library hold time -0.0347; slack 0.2433 MET
+      Liberty at these slews: extrapolated -0.0347, capped -0.0347 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+   min_ff_n40C_1v95 flow addr0 setup: endpoint u_feat_buf.g_sram[3].u_sram/addr0[3] v data slew 0.0255; u_feat_buf.g_sram[3].u_sram/clk0 slew 0.0604; tool library setup time 0.1030; slack 16.4134 MET
+      Liberty at these slews: extrapolated 0.1030, capped 0.1030 -> tool matches extrapolated (extrapolated minus capped -0.0000)
+   min_ff_n40C_1v95 flow addr0 hold: endpoint u_img_buf.u_sram/addr0[0] v data slew 0.0245; u_img_buf.u_sram/clk0 slew 0.0913; tool library hold time -0.0560; slack 0.1653 MET
+      Liberty at these slews: extrapolated -0.0560, capped -0.0560 -> tool matches extrapolated (extrapolated minus capped -0.0000)
+   min_ff_n40C_1v95 flow addr1 setup: endpoint u_feat_buf.g_sram[7].u_sram/addr1[5] v data slew 0.0239; u_feat_buf.g_sram[7].u_sram/clk1 slew 0.3784; tool library setup time 0.1030; slack 15.8002 MET
+      Liberty at these slews: extrapolated 0.1030, capped 0.1030 -> tool matches extrapolated (extrapolated minus capped -0.0000)
+   min_ff_n40C_1v95 flow addr1 hold: endpoint u_img_buf.u_sram/addr1[6] v data slew 0.0245; u_img_buf.u_sram/clk1 slew 0.2692; tool library hold time -0.0560; slack 0.2334 MET
+      Liberty at these slews: extrapolated -0.0560, capped -0.0560 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+   min_ff_n40C_1v95 est  addr0 setup: endpoint u_feat_buf.g_sram[3].u_sram/addr0[3] v data slew 0.0255; u_feat_buf.g_sram[3].u_sram/clk0 slew 0.0604; tool library setup time 0.0639; slack 16.4526 MET
+      Liberty at these slews: extrapolated 0.0639, capped 0.0639 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+   min_ff_n40C_1v95 est  addr0 hold: endpoint u_img_buf.u_sram/addr0[0] v data slew 0.0245; u_img_buf.u_sram/clk0 slew 0.0913; tool library hold time -0.0347; slack 0.1440 MET
+      Liberty at these slews: extrapolated -0.0347, capped -0.0347 -> tool matches extrapolated (extrapolated minus capped -0.0000)
+   min_ff_n40C_1v95 est  addr1 setup: endpoint u_feat_buf.g_sram[7].u_sram/addr1[5] v data slew 0.0239; u_feat_buf.g_sram[7].u_sram/clk1 slew 0.3784; tool library setup time 0.0639; slack 15.8393 MET
+      Liberty at these slews: extrapolated 0.0639, capped 0.0639 -> tool matches extrapolated (extrapolated minus capped -0.0000)
+   min_ff_n40C_1v95 est  addr1 hold: endpoint u_img_buf.u_sram/addr1[6] v data slew 0.0245; u_img_buf.u_sram/clk1 slew 0.2692; tool library hold time -0.0347; slack 0.2121 MET
+      Liberty at these slews: extrapolated -0.0347, capped -0.0347 -> tool matches extrapolated (extrapolated minus capped +0.0000)
+== outputs in /home/ak_4682/scratch/s1527: E8.txt B5.txt A1_tables.txt A1_slew_error_slack.txt, 6 STA logs

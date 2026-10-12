@@ -1,0 +1,10 @@
+== B5: DEF VIAS definitions that touch layer via4 (from /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/def/mnist_cnn_top.def)
+-- via5_6_1740_1710_1_1_1600_1600: 1 via4 cut(s) per via [VIARULE M4M5_PR, no ROWCOL (DEF default 1 x 1)]; 4 placements in SPECIALNETS
+   definition: - via5_6_1740_1710_1_1_1600_1600 + VIARULE M4M5_PR + CUTSIZE 800 800  + LAYERS met4 via4 met5  + CUTSPACING 800 800  + ENCLOSURE 470 455 310 455  ;
+-- via5_6_1740_2130_1_1_1600_1600: 1 via4 cut(s) per via [VIARULE M4M5_PR, no ROWCOL (DEF default 1 x 1)]; 6 placements in SPECIALNETS
+   definition: - via5_6_1740_2130_1_1_1600_1600 + VIARULE M4M5_PR + CUTSIZE 800 800  + LAYERS met4 via4 met5  + CUTSPACING 800 800  + ENCLOSURE 470 665 310 665  ;
+-- via5_6_1740_3000_1_1_1600_1600: 1 via4 cut(s) per via [VIARULE M4M5_PR, no ROWCOL (DEF default 1 x 1)]; 480 placements in SPECIALNETS
+   definition: - via5_6_1740_3000_1_1_1600_1600 + VIARULE M4M5_PR + CUTSIZE 800 800  + LAYERS met4 via4 met5  + CUTSPACING 800 800  + ENCLOSURE 470 1100 310 1100  ;
+-- via5_6_3000_3000_1_1_1600_1600: 1 via4 cut(s) per via [VIARULE M4M5_PR, no ROWCOL (DEF default 1 x 1)]; 2720 placements in SPECIALNETS
+   definition: - via5_6_3000_3000_1_1_1600_1600 + VIARULE M4M5_PR + CUTSIZE 800 800  + LAYERS met4 via4 met5  + CUTSPACING 800 800  + ENCLOSURE 1100 190 310 1100  ;
+== B5: via4 cuts in SPECIALNETS (cuts x placements, summed): 3210

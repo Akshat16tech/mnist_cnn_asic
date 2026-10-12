@@ -1,0 +1,830 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+MARK srams 11
+MARK end
+PIN u_feat_buf.g_sram[0].u_sram din0[0] 0.467403 0.300856 0.467403 0.300856
+PIN u_feat_buf.g_sram[0].u_sram din0[1] 0.461118 0.279756 0.461109 0.279744
+PIN u_feat_buf.g_sram[0].u_sram din0[2] 0.572735 0.375069 0.572725 0.375069
+PIN u_feat_buf.g_sram[0].u_sram din0[3] 0.515756 0.328819 0.515737 0.328814
+PIN u_feat_buf.g_sram[0].u_sram din0[4] 0.588565 0.378547 0.588559 0.378529
+PIN u_feat_buf.g_sram[0].u_sram din0[5] 0.607773 0.424712 0.607762 0.424706
+PIN u_feat_buf.g_sram[0].u_sram din0[6] 0.613157 0.408961 0.613138 0.408957
+PIN u_feat_buf.g_sram[0].u_sram din0[7] 0.522608 0.338168 0.522603 0.338162
+PIN u_feat_buf.g_sram[0].u_sram addr0[0] 0.069468 0.056678 0.069468 0.056678
+PIN u_feat_buf.g_sram[0].u_sram addr0[1] 0.061127 0.052743 0.061127 0.052743
+PIN u_feat_buf.g_sram[0].u_sram addr0[2] 0.069459 0.056457 0.069459 0.056457
+PIN u_feat_buf.g_sram[0].u_sram addr0[3] 0.069112 0.057210 0.069112 0.057210
+PIN u_feat_buf.g_sram[0].u_sram addr0[4] 0.061945 0.053263 0.061945 0.053263
+PIN u_feat_buf.g_sram[0].u_sram addr0[5] 0.069746 0.057522 0.069746 0.057522
+PIN u_feat_buf.g_sram[0].u_sram addr0[6] 0.070010 0.057648 0.070010 0.057648
+PIN u_feat_buf.g_sram[0].u_sram addr0[7] 0.069019 0.057165 0.069019 0.057165
+PIN u_feat_buf.g_sram[0].u_sram addr0[8] 0.069480 0.057382 0.069480 0.057382
+PIN u_feat_buf.g_sram[0].u_sram addr0[9] 0.069478 0.057390 0.069478 0.057390
+PIN u_feat_buf.g_sram[0].u_sram addr1[0] 0.061199 0.052772 0.061199 0.052772
+PIN u_feat_buf.g_sram[0].u_sram addr1[1] 0.064633 0.055026 0.064633 0.055026
+PIN u_feat_buf.g_sram[0].u_sram addr1[2] 0.062595 0.053711 0.062595 0.053711
+PIN u_feat_buf.g_sram[0].u_sram addr1[3] 0.061686 0.053074 0.061686 0.053074
+PIN u_feat_buf.g_sram[0].u_sram addr1[4] 0.061109 0.052707 0.061109 0.052707
+PIN u_feat_buf.g_sram[0].u_sram addr1[5] 0.060932 0.052609 0.060932 0.052609
+PIN u_feat_buf.g_sram[0].u_sram addr1[6] 0.061261 0.052790 0.061261 0.052790
+PIN u_feat_buf.g_sram[0].u_sram addr1[7] 0.061394 0.052864 0.061394 0.052864
+PIN u_feat_buf.g_sram[0].u_sram addr1[8] 0.061009 0.052650 0.061009 0.052650
+PIN u_feat_buf.g_sram[0].u_sram addr1[9] 0.061971 0.053262 0.061971 0.053262
+PIN u_feat_buf.g_sram[0].u_sram csb0 0.143563 0.100115 0.143563 0.100114
+PIN u_feat_buf.g_sram[0].u_sram csb1 0.210801 0.136126 0.210801 0.136125
+PIN u_feat_buf.g_sram[0].u_sram web0 0.143594 0.100160 0.143594 0.100159
+PIN u_feat_buf.g_sram[0].u_sram clk0 0.129694 0.101459 0.129694 0.101459
+PIN u_feat_buf.g_sram[0].u_sram clk1 0.451027 0.309792 0.451027 0.309792
+PIN u_feat_buf.g_sram[0].u_sram wmask0[0] 0.000000 0.000000 0.000000 0.000000
+PIN u_feat_buf.g_sram[0].u_sram dout1[0] 0.006225 0.005996 0.006225 0.005996
+PIN u_feat_buf.g_sram[0].u_sram dout1[1] 0.004160 0.004052 0.004160 0.004052
+PIN u_feat_buf.g_sram[0].u_sram dout1[2] 0.005354 0.005124 0.005354 0.005124
+PIN u_feat_buf.g_sram[0].u_sram dout1[3] 0.003849 0.003741 0.003849 0.003741
+PIN u_feat_buf.g_sram[0].u_sram dout1[4] 0.007848 0.007420 0.007848 0.007420
+PIN u_feat_buf.g_sram[0].u_sram dout1[5] 0.003941 0.003833 0.003941 0.003833
+PIN u_feat_buf.g_sram[0].u_sram dout1[6] 0.005729 0.005528 0.005729 0.005528
+PIN u_feat_buf.g_sram[0].u_sram dout1[7] 0.004877 0.004770 0.004877 0.004770
+PIN u_feat_buf.g_sram[1].u_sram din0[0] 0.488046 0.326856 0.484906 0.325069
+PIN u_feat_buf.g_sram[1].u_sram din0[1] 0.560784 0.359175 0.558393 0.357410
+PIN u_feat_buf.g_sram[1].u_sram din0[2] 0.526231 0.343459 0.522857 0.341789
+PIN u_feat_buf.g_sram[1].u_sram din0[3] 0.623743 0.400047 0.620915 0.398990
+PIN u_feat_buf.g_sram[1].u_sram din0[4] 0.635103 0.392367 0.633060 0.390791
+PIN u_feat_buf.g_sram[1].u_sram din0[5] 0.622474 0.387554 0.618130 0.386028
+PIN u_feat_buf.g_sram[1].u_sram din0[6] 0.561073 0.369928 0.558318 0.368348
+PIN u_feat_buf.g_sram[1].u_sram din0[7] 0.507697 0.342832 0.504076 0.341303
+PIN u_feat_buf.g_sram[1].u_sram addr0[0] 0.063823 0.054583 0.063823 0.054583
+PIN u_feat_buf.g_sram[1].u_sram addr0[1] 0.064044 0.054728 0.064043 0.054728
+PIN u_feat_buf.g_sram[1].u_sram addr0[2] 0.069510 0.057329 0.069465 0.057325
+PIN u_feat_buf.g_sram[1].u_sram addr0[3] 0.063739 0.053381 0.063739 0.053381
+PIN u_feat_buf.g_sram[1].u_sram addr0[4] 0.063407 0.053955 0.063407 0.053955
+PIN u_feat_buf.g_sram[1].u_sram addr0[5] 0.063322 0.053774 0.063322 0.053774
+PIN u_feat_buf.g_sram[1].u_sram addr0[6] 0.062683 0.053499 0.062683 0.053499
+PIN u_feat_buf.g_sram[1].u_sram addr0[7] 0.063083 0.053580 0.063082 0.053580
+PIN u_feat_buf.g_sram[1].u_sram addr0[8] 0.064406 0.054482 0.064406 0.054482
+PIN u_feat_buf.g_sram[1].u_sram addr0[9] 0.062905 0.053456 0.062905 0.053456
+PIN u_feat_buf.g_sram[1].u_sram addr1[0] 0.067142 0.055192 0.067142 0.055192
+PIN u_feat_buf.g_sram[1].u_sram addr1[1] 0.068443 0.055052 0.068443 0.055052
+PIN u_feat_buf.g_sram[1].u_sram addr1[2] 0.064466 0.053130 0.064465 0.053130
+PIN u_feat_buf.g_sram[1].u_sram addr1[3] 0.067487 0.055495 0.067487 0.055495
+PIN u_feat_buf.g_sram[1].u_sram addr1[4] 0.064623 0.053959 0.064623 0.053959
+PIN u_feat_buf.g_sram[1].u_sram addr1[5] 0.067067 0.055147 0.067067 0.055147
+PIN u_feat_buf.g_sram[1].u_sram addr1[6] 0.064116 0.054758 0.064116 0.054758
+PIN u_feat_buf.g_sram[1].u_sram addr1[7] 0.068272 0.054862 0.068272 0.054862
+PIN u_feat_buf.g_sram[1].u_sram addr1[8] 0.065412 0.054351 0.065412 0.054351
+PIN u_feat_buf.g_sram[1].u_sram addr1[9] 0.067492 0.054378 0.067492 0.054378
+PIN u_feat_buf.g_sram[1].u_sram csb0 0.170253 0.227545 0.167554 0.227390
+PIN u_feat_buf.g_sram[1].u_sram csb1 0.308804 0.362111 0.304685 0.361135
+PIN u_feat_buf.g_sram[1].u_sram web0 0.170257 0.227548 0.167558 0.227393
+PIN u_feat_buf.g_sram[1].u_sram clk0 0.607502 0.395965 0.607502 0.395965
+PIN u_feat_buf.g_sram[1].u_sram clk1 0.708850 0.540224 0.708850 0.540224
+PIN u_feat_buf.g_sram[1].u_sram wmask0[0] 0.000000 0.000000 0.000000 0.000000
+PIN u_feat_buf.g_sram[1].u_sram dout1[0] 0.004184 0.004110 0.004184 0.004110
+PIN u_feat_buf.g_sram[1].u_sram dout1[1] 0.004331 0.004224 0.004331 0.004224
+PIN u_feat_buf.g_sram[1].u_sram dout1[2] 0.005550 0.005348 0.005550 0.005348
+PIN u_feat_buf.g_sram[1].u_sram dout1[3] 0.008202 0.007774 0.008202 0.007774
+PIN u_feat_buf.g_sram[1].u_sram dout1[4] 0.008393 0.007966 0.008393 0.007966
+PIN u_feat_buf.g_sram[1].u_sram dout1[5] 0.004135 0.004028 0.004135 0.004028
+PIN u_feat_buf.g_sram[1].u_sram dout1[6] 0.005440 0.005238 0.005440 0.005238
+PIN u_feat_buf.g_sram[1].u_sram dout1[7] 0.004776 0.004669 0.004776 0.004669
+PIN u_feat_buf.g_sram[2].u_sram din0[0] 0.488124 0.326980 0.484984 0.325189
+PIN u_feat_buf.g_sram[2].u_sram din0[1] 0.560757 0.359130 0.558366 0.357367
+PIN u_feat_buf.g_sram[2].u_sram din0[2] 0.526298 0.343566 0.522924 0.341891
+PIN u_feat_buf.g_sram[2].u_sram din0[3] 0.623987 0.400455 0.621160 0.399392
+PIN u_feat_buf.g_sram[2].u_sram din0[4] 0.634860 0.391850 0.632817 0.390274
+PIN u_feat_buf.g_sram[2].u_sram din0[5] 0.622587 0.387745 0.618243 0.386220
+PIN u_feat_buf.g_sram[2].u_sram din0[6] 0.561306 0.370296 0.558551 0.368718
+PIN u_feat_buf.g_sram[2].u_sram din0[7] 0.507119 0.341990 0.503494 0.340457
+PIN u_feat_buf.g_sram[2].u_sram addr0[0] 0.065271 0.055104 0.065271 0.055104
+PIN u_feat_buf.g_sram[2].u_sram addr0[1] 0.065992 0.054574 0.065992 0.054574
+PIN u_feat_buf.g_sram[2].u_sram addr0[2] 0.063885 0.054262 0.063885 0.054262
+PIN u_feat_buf.g_sram[2].u_sram addr0[3] 0.067920 0.056422 0.067877 0.056419
+PIN u_feat_buf.g_sram[2].u_sram addr0[4] 0.066005 0.055085 0.066005 0.055085
+PIN u_feat_buf.g_sram[2].u_sram addr0[5] 0.063926 0.054296 0.063926 0.054296
+PIN u_feat_buf.g_sram[2].u_sram addr0[6] 0.063677 0.053616 0.063677 0.053616
+PIN u_feat_buf.g_sram[2].u_sram addr0[7] 0.065830 0.054855 0.065830 0.054855
+PIN u_feat_buf.g_sram[2].u_sram addr0[8] 0.063146 0.053244 0.063146 0.053244
+PIN u_feat_buf.g_sram[2].u_sram addr0[9] 0.063004 0.053244 0.063003 0.053244
+PIN u_feat_buf.g_sram[2].u_sram addr1[0] 0.065187 0.053951 0.065187 0.053951
+PIN u_feat_buf.g_sram[2].u_sram addr1[1] 0.064064 0.053180 0.064064 0.053180
+PIN u_feat_buf.g_sram[2].u_sram addr1[2] 0.063548 0.052912 0.063548 0.052912
+PIN u_feat_buf.g_sram[2].u_sram addr1[3] 0.062121 0.053379 0.062121 0.053379
+PIN u_feat_buf.g_sram[2].u_sram addr1[4] 0.073884 0.058869 0.073884 0.058869
+PIN u_feat_buf.g_sram[2].u_sram addr1[5] 0.062286 0.053495 0.062286 0.053495
+PIN u_feat_buf.g_sram[2].u_sram addr1[6] 0.063898 0.054621 0.063898 0.054621
+PIN u_feat_buf.g_sram[2].u_sram addr1[7] 0.062929 0.053943 0.062929 0.053943
+PIN u_feat_buf.g_sram[2].u_sram addr1[8] 0.071499 0.057570 0.071499 0.057570
+PIN u_feat_buf.g_sram[2].u_sram addr1[9] 0.062695 0.053777 0.062695 0.053777
+PIN u_feat_buf.g_sram[2].u_sram csb0 0.267936 0.275150 0.266223 0.274726
+PIN u_feat_buf.g_sram[2].u_sram csb1 0.336855 0.382441 0.331224 0.380230
+PIN u_feat_buf.g_sram[2].u_sram web0 0.267958 0.275173 0.266248 0.274749
+PIN u_feat_buf.g_sram[2].u_sram clk0 0.167121 0.123354 0.167121 0.123354
+PIN u_feat_buf.g_sram[2].u_sram clk1 0.629682 0.460275 0.629682 0.460275
+PIN u_feat_buf.g_sram[2].u_sram wmask0[0] 0.000000 0.000000 0.000000 0.000000
+PIN u_feat_buf.g_sram[2].u_sram dout1[0] 0.005033 0.004785 0.005033 0.004785
+PIN u_feat_buf.g_sram[2].u_sram dout1[1] 0.004996 0.004746 0.004996 0.004746
+PIN u_feat_buf.g_sram[2].u_sram dout1[2] 0.005301 0.005030 0.005301 0.005030
+PIN u_feat_buf.g_sram[2].u_sram dout1[3] 0.005324 0.005122 0.005324 0.005122
+PIN u_feat_buf.g_sram[2].u_sram dout1[4] 0.007643 0.007215 0.007643 0.007215
+PIN u_feat_buf.g_sram[2].u_sram dout1[5] 0.005527 0.005325 0.005527 0.005325
+PIN u_feat_buf.g_sram[2].u_sram dout1[6] 0.004951 0.004701 0.004951 0.004701
+PIN u_feat_buf.g_sram[2].u_sram dout1[7] 0.005090 0.004848 0.005090 0.004848
+PIN u_feat_buf.g_sram[3].u_sram din0[0] 0.447501 0.269057 0.447495 0.269045
+PIN u_feat_buf.g_sram[3].u_sram din0[1] 0.391171 0.247351 0.391171 0.247351
+PIN u_feat_buf.g_sram[3].u_sram din0[2] 0.447059 0.268955 0.447039 0.268943
+PIN u_feat_buf.g_sram[3].u_sram din0[3] 0.536936 0.367995 0.536936 0.367995
+PIN u_feat_buf.g_sram[3].u_sram din0[4] 0.619871 0.432578 0.619859 0.432578
+PIN u_feat_buf.g_sram[3].u_sram din0[5] 0.535268 0.353031 0.535264 0.353031
+PIN u_feat_buf.g_sram[3].u_sram din0[6] 0.656857 0.460829 0.656857 0.460821
+PIN u_feat_buf.g_sram[3].u_sram din0[7] 0.588499 0.418149 0.588489 0.418143
+PIN u_feat_buf.g_sram[3].u_sram addr0[0] 0.063187 0.054146 0.063187 0.054146
+PIN u_feat_buf.g_sram[3].u_sram addr0[1] 0.061371 0.052870 0.061371 0.052870
+PIN u_feat_buf.g_sram[3].u_sram addr0[2] 0.070258 0.056925 0.070258 0.056925
+PIN u_feat_buf.g_sram[3].u_sram addr0[3] 0.068688 0.057006 0.068688 0.057006
+PIN u_feat_buf.g_sram[3].u_sram addr0[4] 0.070501 0.057890 0.070501 0.057890
+PIN u_feat_buf.g_sram[3].u_sram addr0[5] 0.070580 0.057929 0.070580 0.057929
+PIN u_feat_buf.g_sram[3].u_sram addr0[6] 0.069812 0.057556 0.069812 0.057556
+PIN u_feat_buf.g_sram[3].u_sram addr0[7] 0.069021 0.057169 0.069021 0.057169
+PIN u_feat_buf.g_sram[3].u_sram addr0[8] 0.069659 0.057479 0.069659 0.057479
+PIN u_feat_buf.g_sram[3].u_sram addr0[9] 0.069544 0.057426 0.069544 0.057426
+PIN u_feat_buf.g_sram[3].u_sram addr1[0] 0.062286 0.053504 0.062286 0.053504
+PIN u_feat_buf.g_sram[3].u_sram addr1[1] 0.065718 0.055559 0.065718 0.055559
+PIN u_feat_buf.g_sram[3].u_sram addr1[2] 0.064057 0.054718 0.064057 0.054718
+PIN u_feat_buf.g_sram[3].u_sram addr1[3] 0.060917 0.052611 0.060917 0.052611
+PIN u_feat_buf.g_sram[3].u_sram addr1[4] 0.062119 0.053370 0.062119 0.053370
+PIN u_feat_buf.g_sram[3].u_sram addr1[5] 0.061591 0.052993 0.061591 0.052993
+PIN u_feat_buf.g_sram[3].u_sram addr1[6] 0.061440 0.052903 0.061440 0.052903
+PIN u_feat_buf.g_sram[3].u_sram addr1[7] 0.062766 0.053817 0.062766 0.053817
+PIN u_feat_buf.g_sram[3].u_sram addr1[8] 0.061611 0.053013 0.061611 0.053013
+PIN u_feat_buf.g_sram[3].u_sram addr1[9] 0.061345 0.052842 0.061345 0.052842
+PIN u_feat_buf.g_sram[3].u_sram csb0 0.173151 0.111143 0.173151 0.111143
+PIN u_feat_buf.g_sram[3].u_sram csb1 0.211344 0.136454 0.211343 0.136453
+PIN u_feat_buf.g_sram[3].u_sram web0 0.173187 0.111195 0.173187 0.111195
+PIN u_feat_buf.g_sram[3].u_sram clk0 0.131809 0.102125 0.131809 0.102125
+PIN u_feat_buf.g_sram[3].u_sram clk1 0.573829 0.375896 0.573829 0.375896
+PIN u_feat_buf.g_sram[3].u_sram wmask0[0] 0.000000 0.000000 0.000000 0.000000
+PIN u_feat_buf.g_sram[3].u_sram dout1[0] 0.006472 0.006243 0.006472 0.006243
+PIN u_feat_buf.g_sram[3].u_sram dout1[1] 0.003787 0.003680 0.003787 0.003680
+PIN u_feat_buf.g_sram[3].u_sram dout1[2] 0.004141 0.004034 0.004141 0.004034
+PIN u_feat_buf.g_sram[3].u_sram dout1[3] 0.003641 0.003533 0.003641 0.003533
+PIN u_feat_buf.g_sram[3].u_sram dout1[4] 0.007713 0.007286 0.007713 0.007286
+PIN u_feat_buf.g_sram[3].u_sram dout1[5] 0.003823 0.003716 0.003823 0.003716
+PIN u_feat_buf.g_sram[3].u_sram dout1[6] 0.005166 0.004931 0.005166 0.004931
+PIN u_feat_buf.g_sram[3].u_sram dout1[7] 0.004223 0.004115 0.004223 0.004115
+PIN u_feat_buf.g_sram[4].u_sram din0[0] 0.464288 0.296597 0.464288 0.296597
+PIN u_feat_buf.g_sram[4].u_sram din0[1] 0.461028 0.279619 0.461019 0.279607
+PIN u_feat_buf.g_sram[4].u_sram din0[2] 0.571275 0.373025 0.571265 0.373025
+PIN u_feat_buf.g_sram[4].u_sram din0[3] 0.515597 0.328591 0.515578 0.328585
+PIN u_feat_buf.g_sram[4].u_sram din0[4] 0.587200 0.376585 0.587194 0.376567
+PIN u_feat_buf.g_sram[4].u_sram din0[5] 0.600433 0.415127 0.600422 0.415120
+PIN u_feat_buf.g_sram[4].u_sram din0[6] 0.611093 0.406121 0.611074 0.406117
+PIN u_feat_buf.g_sram[4].u_sram din0[7] 0.520335 0.334968 0.520331 0.334962
+PIN u_feat_buf.g_sram[4].u_sram addr0[0] 0.064906 0.054152 0.064906 0.054152
+PIN u_feat_buf.g_sram[4].u_sram addr0[1] 0.070414 0.057210 0.070414 0.057210
+PIN u_feat_buf.g_sram[4].u_sram addr0[2] 0.064163 0.053237 0.064163 0.053237
+PIN u_feat_buf.g_sram[4].u_sram addr0[3] 0.063834 0.054548 0.063834 0.054548
+PIN u_feat_buf.g_sram[4].u_sram addr0[4] 0.063492 0.054311 0.063492 0.054311
+PIN u_feat_buf.g_sram[4].u_sram addr0[5] 0.063556 0.054357 0.063556 0.054357
+PIN u_feat_buf.g_sram[4].u_sram addr0[6] 0.064905 0.055148 0.064905 0.055148
+PIN u_feat_buf.g_sram[4].u_sram addr0[7] 0.061464 0.052903 0.061464 0.052903
+PIN u_feat_buf.g_sram[4].u_sram addr0[8] 0.062233 0.053436 0.062233 0.053436
+PIN u_feat_buf.g_sram[4].u_sram addr0[9] 0.062880 0.053892 0.062880 0.053892
+PIN u_feat_buf.g_sram[4].u_sram addr1[0] 0.064388 0.054905 0.064388 0.054905
+PIN u_feat_buf.g_sram[4].u_sram addr1[1] 0.069276 0.055695 0.069276 0.055695
+PIN u_feat_buf.g_sram[4].u_sram addr1[2] 0.068332 0.055046 0.068332 0.055046
+PIN u_feat_buf.g_sram[4].u_sram addr1[3] 0.062351 0.053536 0.062351 0.053536
+PIN u_feat_buf.g_sram[4].u_sram addr1[4] 0.062245 0.053454 0.062245 0.053454
+PIN u_feat_buf.g_sram[4].u_sram addr1[5] 0.062282 0.053487 0.062282 0.053487
+PIN u_feat_buf.g_sram[4].u_sram addr1[6] 0.061978 0.053272 0.061978 0.053272
+PIN u_feat_buf.g_sram[4].u_sram addr1[7] 0.062140 0.053385 0.062140 0.053385
+PIN u_feat_buf.g_sram[4].u_sram addr1[8] 0.062446 0.053596 0.062446 0.053596
+PIN u_feat_buf.g_sram[4].u_sram addr1[9] 0.062521 0.053654 0.062521 0.053654
+PIN u_feat_buf.g_sram[4].u_sram csb0 0.192310 0.118991 0.192310 0.118991
+PIN u_feat_buf.g_sram[4].u_sram csb1 0.271993 0.175650 0.271993 0.175650
+PIN u_feat_buf.g_sram[4].u_sram web0 0.192318 0.119002 0.192317 0.119002
+PIN u_feat_buf.g_sram[4].u_sram clk0 0.129694 0.101458 0.129694 0.101458
+PIN u_feat_buf.g_sram[4].u_sram clk1 0.232057 0.184401 0.232057 0.184401
+PIN u_feat_buf.g_sram[4].u_sram wmask0[0] 0.000000 0.000000 0.000000 0.000000
+PIN u_feat_buf.g_sram[4].u_sram dout1[0] 0.005203 0.004972 0.005203 0.004972
+PIN u_feat_buf.g_sram[4].u_sram dout1[1] 0.005019 0.004770 0.005019 0.004770
+PIN u_feat_buf.g_sram[4].u_sram dout1[2] 0.005299 0.005097 0.005299 0.005097
+PIN u_feat_buf.g_sram[4].u_sram dout1[3] 0.005269 0.005067 0.005269 0.005067
+PIN u_feat_buf.g_sram[4].u_sram dout1[4] 0.008162 0.007734 0.008162 0.007734
+PIN u_feat_buf.g_sram[4].u_sram dout1[5] 0.005402 0.005200 0.005402 0.005200
+PIN u_feat_buf.g_sram[4].u_sram dout1[6] 0.005326 0.005124 0.005326 0.005124
+PIN u_feat_buf.g_sram[4].u_sram dout1[7] 0.005073 0.004830 0.005073 0.004830
+PIN u_feat_buf.g_sram[5].u_sram din0[0] 0.417080 0.213707 0.417080 0.213707
+PIN u_feat_buf.g_sram[5].u_sram din0[1] 0.427451 0.217107 0.427442 0.217092
+PIN u_feat_buf.g_sram[5].u_sram din0[2] 0.502988 0.251925 0.502977 0.251925
+PIN u_feat_buf.g_sram[5].u_sram din0[3] 0.461253 0.230328 0.461232 0.230319
+PIN u_feat_buf.g_sram[5].u_sram din0[4] 0.522973 0.259124 0.522966 0.259098
+PIN u_feat_buf.g_sram[5].u_sram din0[5] 0.498782 0.242484 0.498769 0.242475
+PIN u_feat_buf.g_sram[5].u_sram din0[6] 0.528417 0.258767 0.528395 0.258759
+PIN u_feat_buf.g_sram[5].u_sram din0[7] 0.460940 0.227590 0.460935 0.227581
+PIN u_feat_buf.g_sram[5].u_sram addr0[0] 0.064772 0.054895 0.064772 0.054895
+PIN u_feat_buf.g_sram[5].u_sram addr0[1] 0.063388 0.053855 0.063388 0.053855
+PIN u_feat_buf.g_sram[5].u_sram addr0[2] 0.064556 0.054696 0.064556 0.054696
+PIN u_feat_buf.g_sram[5].u_sram addr0[3] 0.067905 0.054235 0.067905 0.054235
+PIN u_feat_buf.g_sram[5].u_sram addr0[4] 0.067004 0.053766 0.067004 0.053766
+PIN u_feat_buf.g_sram[5].u_sram addr0[5] 0.067786 0.053992 0.067786 0.053992
+PIN u_feat_buf.g_sram[5].u_sram addr0[6] 0.066833 0.053569 0.066833 0.053569
+PIN u_feat_buf.g_sram[5].u_sram addr0[7] 0.066368 0.053554 0.066368 0.053554
+PIN u_feat_buf.g_sram[5].u_sram addr0[8] 0.066467 0.053701 0.066467 0.053701
+PIN u_feat_buf.g_sram[5].u_sram addr0[9] 0.065327 0.053949 0.065327 0.053949
+PIN u_feat_buf.g_sram[5].u_sram addr1[0] 0.066831 0.055066 0.066831 0.055066
+PIN u_feat_buf.g_sram[5].u_sram addr1[1] 0.066181 0.054152 0.066181 0.054152
+PIN u_feat_buf.g_sram[5].u_sram addr1[2] 0.065132 0.053121 0.065132 0.053121
+PIN u_feat_buf.g_sram[5].u_sram addr1[3] 0.066215 0.053438 0.066215 0.053438
+PIN u_feat_buf.g_sram[5].u_sram addr1[4] 0.066961 0.053613 0.066961 0.053613
+PIN u_feat_buf.g_sram[5].u_sram addr1[5] 0.066866 0.053643 0.066866 0.053643
+PIN u_feat_buf.g_sram[5].u_sram addr1[6] 0.067684 0.054322 0.067684 0.054322
+PIN u_feat_buf.g_sram[5].u_sram addr1[7] 0.066718 0.053904 0.066718 0.053904
+PIN u_feat_buf.g_sram[5].u_sram addr1[8] 0.068457 0.054626 0.068457 0.054626
+PIN u_feat_buf.g_sram[5].u_sram addr1[9] 0.065064 0.054146 0.065064 0.054146
+PIN u_feat_buf.g_sram[5].u_sram csb0 0.338582 0.199308 0.338577 0.199308
+PIN u_feat_buf.g_sram[5].u_sram csb1 0.272222 0.180140 0.272206 0.180130
+PIN u_feat_buf.g_sram[5].u_sram web0 0.338591 0.199323 0.338587 0.199323
+PIN u_feat_buf.g_sram[5].u_sram clk0 0.734520 0.571258 0.734520 0.571258
+PIN u_feat_buf.g_sram[5].u_sram clk1 0.729837 0.565655 0.729837 0.565655
+PIN u_feat_buf.g_sram[5].u_sram wmask0[0] 0.000000 0.000000 0.000000 0.000000
+PIN u_feat_buf.g_sram[5].u_sram dout1[0] 0.004316 0.004208 0.004316 0.004208
+PIN u_feat_buf.g_sram[5].u_sram dout1[1] 0.004322 0.004214 0.004322 0.004214
+PIN u_feat_buf.g_sram[5].u_sram dout1[2] 0.005473 0.005271 0.005473 0.005271
+PIN u_feat_buf.g_sram[5].u_sram dout1[3] 0.004530 0.004423 0.004530 0.004423
+PIN u_feat_buf.g_sram[5].u_sram dout1[4] 0.004528 0.004421 0.004528 0.004421
+PIN u_feat_buf.g_sram[5].u_sram dout1[5] 0.004523 0.004415 0.004523 0.004415
+PIN u_feat_buf.g_sram[5].u_sram dout1[6] 0.004369 0.004262 0.004369 0.004262
+PIN u_feat_buf.g_sram[5].u_sram dout1[7] 0.004507 0.004399 0.004507 0.004399
+PIN u_feat_buf.g_sram[6].u_sram din0[0] 0.415518 0.209625 0.415518 0.209625
+PIN u_feat_buf.g_sram[6].u_sram din0[1] 0.355905 0.185896 0.355905 0.185896
+PIN u_feat_buf.g_sram[6].u_sram din0[2] 0.501159 0.247335 0.501148 0.247335
+PIN u_feat_buf.g_sram[6].u_sram din0[3] 0.451749 0.223014 0.451749 0.223014
+PIN u_feat_buf.g_sram[6].u_sram din0[4] 0.512173 0.250770 0.512160 0.250770
+PIN u_feat_buf.g_sram[6].u_sram din0[5] 0.496879 0.236620 0.496866 0.236611
+PIN u_feat_buf.g_sram[6].u_sram din0[6] 0.538272 0.259700 0.538272 0.259690
+PIN u_feat_buf.g_sram[6].u_sram din0[7] 0.474149 0.228728 0.474137 0.228718
+PIN u_feat_buf.g_sram[6].u_sram addr0[0] 0.061367 0.052862 0.061367 0.052862
+PIN u_feat_buf.g_sram[6].u_sram addr0[1] 0.063150 0.054057 0.063150 0.054057
+PIN u_feat_buf.g_sram[6].u_sram addr0[2] 0.067950 0.056475 0.067950 0.056475
+PIN u_feat_buf.g_sram[6].u_sram addr0[3] 0.064266 0.053306 0.064266 0.053306
+PIN u_feat_buf.g_sram[6].u_sram addr0[4] 0.066446 0.053673 0.066446 0.053673
+PIN u_feat_buf.g_sram[6].u_sram addr0[5] 0.066202 0.053416 0.066202 0.053416
+PIN u_feat_buf.g_sram[6].u_sram addr0[6] 0.067072 0.053590 0.067072 0.053590
+PIN u_feat_buf.g_sram[6].u_sram addr0[7] 0.067417 0.053818 0.067417 0.053818
+PIN u_feat_buf.g_sram[6].u_sram addr0[8] 0.067643 0.053845 0.067643 0.053845
+PIN u_feat_buf.g_sram[6].u_sram addr0[9] 0.067384 0.053775 0.067383 0.053775
+PIN u_feat_buf.g_sram[6].u_sram addr1[0] 0.064772 0.053405 0.064772 0.053405
+PIN u_feat_buf.g_sram[6].u_sram addr1[1] 0.063647 0.052882 0.063647 0.052882
+PIN u_feat_buf.g_sram[6].u_sram addr1[2] 0.063271 0.052478 0.063271 0.052478
+PIN u_feat_buf.g_sram[6].u_sram addr1[3] 0.063743 0.054047 0.063743 0.054047
+PIN u_feat_buf.g_sram[6].u_sram addr1[4] 0.064604 0.054162 0.064604 0.054162
+PIN u_feat_buf.g_sram[6].u_sram addr1[5] 0.065476 0.053973 0.065476 0.053973
+PIN u_feat_buf.g_sram[6].u_sram addr1[6] 0.066206 0.054151 0.066206 0.054151
+PIN u_feat_buf.g_sram[6].u_sram addr1[7] 0.065995 0.054099 0.065995 0.054099
+PIN u_feat_buf.g_sram[6].u_sram addr1[8] 0.065480 0.053906 0.065480 0.053906
+PIN u_feat_buf.g_sram[6].u_sram addr1[9] 0.064991 0.053718 0.064991 0.053718
+PIN u_feat_buf.g_sram[6].u_sram csb0 0.371262 0.217502 0.371257 0.217502
+PIN u_feat_buf.g_sram[6].u_sram csb1 0.302231 0.200628 0.302195 0.200609
+PIN u_feat_buf.g_sram[6].u_sram web0 0.371268 0.217511 0.371262 0.217511
+PIN u_feat_buf.g_sram[6].u_sram clk0 0.695091 0.556417 0.695091 0.556417
+PIN u_feat_buf.g_sram[6].u_sram clk1 0.716497 0.566720 0.716497 0.566720
+PIN u_feat_buf.g_sram[6].u_sram wmask0[0] 0.000000 0.000000 0.000000 0.000000
+PIN u_feat_buf.g_sram[6].u_sram dout1[0] 0.005443 0.005213 0.005443 0.005213
+PIN u_feat_buf.g_sram[6].u_sram dout1[1] 0.005364 0.005134 0.005364 0.005134
+PIN u_feat_buf.g_sram[6].u_sram dout1[2] 0.005615 0.005414 0.005615 0.005414
+PIN u_feat_buf.g_sram[6].u_sram dout1[3] 0.005840 0.005639 0.005840 0.005639
+PIN u_feat_buf.g_sram[6].u_sram dout1[4] 0.007906 0.007479 0.007906 0.007479
+PIN u_feat_buf.g_sram[6].u_sram dout1[5] 0.005413 0.005211 0.005413 0.005211
+PIN u_feat_buf.g_sram[6].u_sram dout1[6] 0.004923 0.004673 0.004923 0.004673
+PIN u_feat_buf.g_sram[6].u_sram dout1[7] 0.004852 0.004602 0.004852 0.004602
+PIN u_feat_buf.g_sram[7].u_sram din0[0] 0.446978 0.268253 0.446972 0.268240
+PIN u_feat_buf.g_sram[7].u_sram din0[1] 0.390523 0.246416 0.390523 0.246416
+PIN u_feat_buf.g_sram[7].u_sram din0[2] 0.446562 0.268193 0.446542 0.268181
+PIN u_feat_buf.g_sram[7].u_sram din0[3] 0.535506 0.366101 0.535506 0.366101
+PIN u_feat_buf.g_sram[7].u_sram din0[4] 0.618252 0.430463 0.618241 0.430463
+PIN u_feat_buf.g_sram[7].u_sram din0[5] 0.532987 0.349882 0.532983 0.349882
+PIN u_feat_buf.g_sram[7].u_sram din0[6] 0.653698 0.456709 0.653698 0.456702
+PIN u_feat_buf.g_sram[7].u_sram din0[7] 0.580725 0.408178 0.580715 0.408172
+PIN u_feat_buf.g_sram[7].u_sram addr0[0] 0.063446 0.052809 0.063446 0.052809
+PIN u_feat_buf.g_sram[7].u_sram addr0[1] 0.064034 0.053120 0.064034 0.053120
+PIN u_feat_buf.g_sram[7].u_sram addr0[2] 0.065014 0.053802 0.065014 0.053802
+PIN u_feat_buf.g_sram[7].u_sram addr0[3] 0.062041 0.053305 0.062041 0.053305
+PIN u_feat_buf.g_sram[7].u_sram addr0[4] 0.064619 0.055027 0.064619 0.055027
+PIN u_feat_buf.g_sram[7].u_sram addr0[5] 0.064172 0.054783 0.064172 0.054783
+PIN u_feat_buf.g_sram[7].u_sram addr0[6] 0.063246 0.054137 0.063246 0.054137
+PIN u_feat_buf.g_sram[7].u_sram addr0[7] 0.061715 0.053074 0.061715 0.053074
+PIN u_feat_buf.g_sram[7].u_sram addr0[8] 0.064597 0.055000 0.064597 0.055000
+PIN u_feat_buf.g_sram[7].u_sram addr0[9] 0.062327 0.053505 0.062327 0.053505
+PIN u_feat_buf.g_sram[7].u_sram addr1[0] 0.064571 0.054990 0.064571 0.054990
+PIN u_feat_buf.g_sram[7].u_sram addr1[1] 0.069200 0.055660 0.069200 0.055660
+PIN u_feat_buf.g_sram[7].u_sram addr1[2] 0.068378 0.055235 0.068378 0.055235
+PIN u_feat_buf.g_sram[7].u_sram addr1[3] 0.061301 0.052816 0.061301 0.052816
+PIN u_feat_buf.g_sram[7].u_sram addr1[4] 0.062198 0.053432 0.062198 0.053432
+PIN u_feat_buf.g_sram[7].u_sram addr1[5] 0.062238 0.053455 0.062238 0.053455
+PIN u_feat_buf.g_sram[7].u_sram addr1[6] 0.062479 0.053625 0.062479 0.053625
+PIN u_feat_buf.g_sram[7].u_sram addr1[7] 0.062481 0.053626 0.062481 0.053626
+PIN u_feat_buf.g_sram[7].u_sram addr1[8] 0.062271 0.053481 0.062271 0.053481
+PIN u_feat_buf.g_sram[7].u_sram addr1[9] 0.062299 0.053501 0.062299 0.053501
+PIN u_feat_buf.g_sram[7].u_sram csb0 0.185754 0.116748 0.185754 0.116748
+PIN u_feat_buf.g_sram[7].u_sram csb1 0.289230 0.195660 0.289230 0.195660
+PIN u_feat_buf.g_sram[7].u_sram web0 0.185779 0.116785 0.185779 0.116785
+PIN u_feat_buf.g_sram[7].u_sram clk0 0.131813 0.102130 0.131813 0.102130
+PIN u_feat_buf.g_sram[7].u_sram clk1 0.740145 0.594184 0.740145 0.594184
+PIN u_feat_buf.g_sram[7].u_sram wmask0[0] 0.000000 0.000000 0.000000 0.000000
+PIN u_feat_buf.g_sram[7].u_sram dout1[0] 0.004869 0.004619 0.004869 0.004619
+PIN u_feat_buf.g_sram[7].u_sram dout1[1] 0.004887 0.004636 0.004887 0.004636
+PIN u_feat_buf.g_sram[7].u_sram dout1[2] 0.005168 0.004963 0.005168 0.004963
+PIN u_feat_buf.g_sram[7].u_sram dout1[3] 0.005701 0.005500 0.005701 0.005500
+PIN u_feat_buf.g_sram[7].u_sram dout1[4] 0.007778 0.007350 0.007778 0.007350
+PIN u_feat_buf.g_sram[7].u_sram dout1[5] 0.005688 0.005486 0.005688 0.005486
+PIN u_feat_buf.g_sram[7].u_sram dout1[6] 0.005750 0.005548 0.005750 0.005548
+PIN u_feat_buf.g_sram[7].u_sram dout1[7] 0.004792 0.004542 0.004792 0.004542
+PIN u_img_buf.u_sram din0[0] 0.402220 0.230976 0.402220 0.230976
+PIN u_img_buf.u_sram din0[1] 0.473874 0.268864 0.473874 0.268864
+PIN u_img_buf.u_sram din0[2] 0.430656 0.247820 0.430656 0.247820
+PIN u_img_buf.u_sram din0[3] 0.419618 0.239916 0.419618 0.239916
+PIN u_img_buf.u_sram din0[4] 0.379566 0.201856 0.379566 0.201856
+PIN u_img_buf.u_sram din0[5] 0.429613 0.243623 0.429613 0.243623
+PIN u_img_buf.u_sram din0[6] 0.446510 0.250301 0.446510 0.250301
+PIN u_img_buf.u_sram din0[7] 0.470705 0.271670 0.470705 0.271670
+PIN u_img_buf.u_sram addr0[0] 0.068494 0.055614 0.068494 0.055614
+PIN u_img_buf.u_sram addr0[1] 0.068746 0.055743 0.068746 0.055743
+PIN u_img_buf.u_sram addr0[2] 0.066270 0.055828 0.066270 0.055828
+PIN u_img_buf.u_sram addr0[3] 0.062805 0.053862 0.062805 0.053862
+PIN u_img_buf.u_sram addr0[4] 0.063241 0.054150 0.063241 0.054150
+PIN u_img_buf.u_sram addr0[5] 0.062252 0.053460 0.062252 0.053460
+PIN u_img_buf.u_sram addr0[6] 0.063042 0.054008 0.063042 0.054008
+PIN u_img_buf.u_sram addr0[7] 0.063019 0.053996 0.063019 0.053996
+PIN u_img_buf.u_sram addr0[8] 0.064594 0.055012 0.064594 0.055012
+PIN u_img_buf.u_sram addr0[9] 0.062063 0.053339 0.062063 0.053339
+PIN u_img_buf.u_sram addr1[0] 0.062845 0.053885 0.062845 0.053885
+PIN u_img_buf.u_sram addr1[1] 0.063758 0.054523 0.063758 0.054523
+PIN u_img_buf.u_sram addr1[2] 0.064936 0.055172 0.064936 0.055172
+PIN u_img_buf.u_sram addr1[3] 0.067576 0.055369 0.067576 0.055369
+PIN u_img_buf.u_sram addr1[4] 0.066134 0.054387 0.066134 0.054387
+PIN u_img_buf.u_sram addr1[5] 0.067000 0.055109 0.067000 0.055109
+PIN u_img_buf.u_sram addr1[6] 0.067026 0.054855 0.067026 0.054855
+PIN u_img_buf.u_sram addr1[7] 0.066331 0.055039 0.066331 0.055039
+PIN u_img_buf.u_sram addr1[8] 0.069119 0.053457 0.069119 0.053457
+PIN u_img_buf.u_sram addr1[9] 0.062051 0.053322 0.062051 0.053322
+PIN u_img_buf.u_sram csb0 0.362423 0.217942 0.362423 0.217942
+PIN u_img_buf.u_sram csb1 0.607913 0.578850 0.598225 0.574443
+PIN u_img_buf.u_sram web0 0.362331 0.217788 0.362331 0.217788
+PIN u_img_buf.u_sram clk0 0.203765 0.148621 0.203765 0.148621
+PIN u_img_buf.u_sram clk1 0.609347 0.399808 0.609347 0.399808
+PIN u_img_buf.u_sram wmask0[0] 0.000000 0.000000 0.000000 0.000000
+PIN u_img_buf.u_sram dout1[0] 0.005273 0.005044 0.005273 0.005044
+PIN u_img_buf.u_sram dout1[1] 0.005201 0.004969 0.005201 0.004969
+PIN u_img_buf.u_sram dout1[2] 0.005694 0.005493 0.005694 0.005493
+PIN u_img_buf.u_sram dout1[3] 0.005697 0.005496 0.005697 0.005496
+PIN u_img_buf.u_sram dout1[4] 0.008278 0.007850 0.008278 0.007850
+PIN u_img_buf.u_sram dout1[5] 0.005437 0.005236 0.005437 0.005236
+PIN u_img_buf.u_sram dout1[6] 0.005605 0.005403 0.005605 0.005403
+PIN u_img_buf.u_sram dout1[7] 0.005075 0.004831 0.005075 0.004831
+PIN u_weight_buf.g_sram[0].u_sram din0[0] 0.386780 0.221987 0.386780 0.221987
+PIN u_weight_buf.g_sram[0].u_sram din0[1] 0.362791 0.214776 0.362791 0.214776
+PIN u_weight_buf.g_sram[0].u_sram din0[2] 0.357325 0.207149 0.357325 0.207149
+PIN u_weight_buf.g_sram[0].u_sram din0[3] 0.398930 0.229815 0.398930 0.229815
+PIN u_weight_buf.g_sram[0].u_sram din0[4] 0.414841 0.241609 0.414841 0.241609
+PIN u_weight_buf.g_sram[0].u_sram din0[5] 0.370160 0.230976 0.370160 0.230976
+PIN u_weight_buf.g_sram[0].u_sram din0[6] 0.324316 0.199741 0.324316 0.199741
+PIN u_weight_buf.g_sram[0].u_sram din0[7] 0.332361 0.203921 0.332361 0.203921
+PIN u_weight_buf.g_sram[0].u_sram addr0[0] 0.065396 0.055413 0.065396 0.055413
+PIN u_weight_buf.g_sram[0].u_sram addr0[1] 0.063469 0.054309 0.063469 0.054309
+PIN u_weight_buf.g_sram[0].u_sram addr0[2] 0.067482 0.055335 0.067482 0.055335
+PIN u_weight_buf.g_sram[0].u_sram addr0[3] 0.067308 0.054243 0.067308 0.054243
+PIN u_weight_buf.g_sram[0].u_sram addr0[4] 0.068725 0.056510 0.068725 0.056510
+PIN u_weight_buf.g_sram[0].u_sram addr0[5] 0.065645 0.054699 0.065645 0.054699
+PIN u_weight_buf.g_sram[0].u_sram addr0[6] 0.067918 0.054084 0.067918 0.054084
+PIN u_weight_buf.g_sram[0].u_sram addr0[7] 0.063280 0.054172 0.063280 0.054172
+PIN u_weight_buf.g_sram[0].u_sram addr0[8] 0.067029 0.054983 0.067029 0.054983
+PIN u_weight_buf.g_sram[0].u_sram addr0[9] 0.064347 0.053764 0.064347 0.053764
+PIN u_weight_buf.g_sram[0].u_sram addr1[0] 0.063718 0.052494 0.063718 0.052494
+PIN u_weight_buf.g_sram[0].u_sram addr1[1] 0.063767 0.053041 0.063767 0.053041
+PIN u_weight_buf.g_sram[0].u_sram addr1[2] 0.064341 0.053199 0.064341 0.053199
+PIN u_weight_buf.g_sram[0].u_sram addr1[3] 0.067638 0.057678 0.067638 0.057676
+PIN u_weight_buf.g_sram[0].u_sram addr1[4] 0.069084 0.055133 0.069083 0.055133
+PIN u_weight_buf.g_sram[0].u_sram addr1[5] 0.066133 0.056389 0.066133 0.056388
+PIN u_weight_buf.g_sram[0].u_sram addr1[6] 0.061426 0.052891 0.061426 0.052891
+PIN u_weight_buf.g_sram[0].u_sram addr1[7] 0.069391 0.055154 0.069390 0.055154
+PIN u_weight_buf.g_sram[0].u_sram addr1[8] 0.061472 0.052926 0.061472 0.052926
+PIN u_weight_buf.g_sram[0].u_sram addr1[9] 0.070749 0.059533 0.070749 0.059533
+PIN u_weight_buf.g_sram[0].u_sram csb0 0.546622 0.363304 0.545382 0.362956
+PIN u_weight_buf.g_sram[0].u_sram csb1 0.279783 0.208051 0.279780 0.208043
+PIN u_weight_buf.g_sram[0].u_sram web0 0.546617 0.363297 0.545378 0.362949
+PIN u_weight_buf.g_sram[0].u_sram clk0 0.210793 0.153567 0.210793 0.153567
+PIN u_weight_buf.g_sram[0].u_sram clk1 0.345132 0.249086 0.345132 0.249086
+PIN u_weight_buf.g_sram[0].u_sram wmask0[0] 0.000000 0.000000 0.000000 0.000000
+PIN u_weight_buf.g_sram[0].u_sram dout1[0] 0.004402 0.004320 0.004402 0.004320
+PIN u_weight_buf.g_sram[0].u_sram dout1[1] 0.004295 0.004213 0.004295 0.004213
+PIN u_weight_buf.g_sram[0].u_sram dout1[2] 0.004326 0.004244 0.004326 0.004244
+PIN u_weight_buf.g_sram[0].u_sram dout1[3] 0.005465 0.005390 0.005465 0.005390
+PIN u_weight_buf.g_sram[0].u_sram dout1[4] 0.004510 0.004428 0.004510 0.004428
+PIN u_weight_buf.g_sram[0].u_sram dout1[5] 0.004670 0.004589 0.004670 0.004589
+PIN u_weight_buf.g_sram[0].u_sram dout1[6] 0.004539 0.004458 0.004539 0.004458
+PIN u_weight_buf.g_sram[0].u_sram dout1[7] 0.003619 0.003567 0.003619 0.003567
+PIN u_weight_buf.g_sram[1].u_sram din0[0] 0.375314 0.200651 0.375314 0.200651
+PIN u_weight_buf.g_sram[1].u_sram din0[1] 0.347943 0.188150 0.347943 0.188150
+PIN u_weight_buf.g_sram[1].u_sram din0[2] 0.345536 0.185316 0.345536 0.185316
+PIN u_weight_buf.g_sram[1].u_sram din0[3] 0.385832 0.205461 0.385832 0.205461
+PIN u_weight_buf.g_sram[1].u_sram din0[4] 0.399163 0.212875 0.399163 0.212875
+PIN u_weight_buf.g_sram[1].u_sram din0[5] 0.339816 0.176738 0.339816 0.176738
+PIN u_weight_buf.g_sram[1].u_sram din0[6] 0.302672 0.161192 0.302672 0.161192
+PIN u_weight_buf.g_sram[1].u_sram din0[7] 0.311110 0.166347 0.311110 0.166347
+PIN u_weight_buf.g_sram[1].u_sram addr0[0] 0.062303 0.053112 0.062303 0.053112
+PIN u_weight_buf.g_sram[1].u_sram addr0[1] 0.063247 0.052963 0.063247 0.052963
+PIN u_weight_buf.g_sram[1].u_sram addr0[2] 0.062685 0.053797 0.062685 0.053797
+PIN u_weight_buf.g_sram[1].u_sram addr0[3] 0.060932 0.052608 0.060932 0.052608
+PIN u_weight_buf.g_sram[1].u_sram addr0[4] 0.068015 0.055785 0.068015 0.055785
+PIN u_weight_buf.g_sram[1].u_sram addr0[5] 0.061420 0.052881 0.061420 0.052881
+PIN u_weight_buf.g_sram[1].u_sram addr0[6] 0.060736 0.052494 0.060736 0.052494
+PIN u_weight_buf.g_sram[1].u_sram addr0[7] 0.070550 0.057110 0.070550 0.057110
+PIN u_weight_buf.g_sram[1].u_sram addr0[8] 0.061043 0.052667 0.061043 0.052667
+PIN u_weight_buf.g_sram[1].u_sram addr0[9] 0.060998 0.052644 0.060998 0.052644
+PIN u_weight_buf.g_sram[1].u_sram addr1[0] 0.068630 0.055196 0.068630 0.055196
+PIN u_weight_buf.g_sram[1].u_sram addr1[1] 0.064358 0.054887 0.064358 0.054887
+PIN u_weight_buf.g_sram[1].u_sram addr1[2] 0.064705 0.055049 0.064705 0.055049
+PIN u_weight_buf.g_sram[1].u_sram addr1[3] 0.061293 0.052825 0.061293 0.052825
+PIN u_weight_buf.g_sram[1].u_sram addr1[4] 0.062053 0.053326 0.062053 0.053326
+PIN u_weight_buf.g_sram[1].u_sram addr1[5] 0.061893 0.053231 0.061893 0.053231
+PIN u_weight_buf.g_sram[1].u_sram addr1[6] 0.062061 0.053342 0.062061 0.053342
+PIN u_weight_buf.g_sram[1].u_sram addr1[7] 0.062211 0.053437 0.062211 0.053437
+PIN u_weight_buf.g_sram[1].u_sram addr1[8] 0.062178 0.053431 0.062178 0.053431
+PIN u_weight_buf.g_sram[1].u_sram addr1[9] 0.061920 0.053248 0.061920 0.053248
+PIN u_weight_buf.g_sram[1].u_sram csb0 0.217181 0.223467 0.216876 0.202764
+PIN u_weight_buf.g_sram[1].u_sram csb1 0.305731 0.205325 0.305728 0.205325
+PIN u_weight_buf.g_sram[1].u_sram web0 0.217186 0.223471 0.216880 0.202768
+PIN u_weight_buf.g_sram[1].u_sram clk0 0.185963 0.139142 0.185963 0.139142
+PIN u_weight_buf.g_sram[1].u_sram clk1 0.355379 0.263138 0.355379 0.263138
+PIN u_weight_buf.g_sram[1].u_sram wmask0[0] 0.000000 0.000000 0.000000 0.000000
+PIN u_weight_buf.g_sram[1].u_sram dout1[0] 0.004349 0.004237 0.004349 0.004237
+PIN u_weight_buf.g_sram[1].u_sram dout1[1] 0.004327 0.004215 0.004327 0.004215
+PIN u_weight_buf.g_sram[1].u_sram dout1[2] 0.003798 0.003691 0.003798 0.003691
+PIN u_weight_buf.g_sram[1].u_sram dout1[3] 0.004090 0.003983 0.004090 0.003983
+PIN u_weight_buf.g_sram[1].u_sram dout1[4] 0.004435 0.004327 0.004435 0.004327
+PIN u_weight_buf.g_sram[1].u_sram dout1[5] 0.004133 0.004026 0.004133 0.004026
+PIN u_weight_buf.g_sram[1].u_sram dout1[6] 0.005067 0.004966 0.005067 0.004966
+PIN u_weight_buf.g_sram[1].u_sram dout1[7] 0.004443 0.004331 0.004443 0.004331
+MARK violators
+max slew
+
+Pin                                      Limit      Slew     Slack
+------------------------------------------------------------------
+u_feat_buf.g_sram[2].u_sram/addr1[4]    0.0400    0.0739   -0.0339 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[8]    0.0400    0.0715   -0.0315 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[9]    0.0400    0.0707   -0.0307 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[5]    0.0400    0.0706   -0.0306 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[7]    0.0400    0.0705   -0.0305 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[4]    0.0400    0.0705   -0.0305 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[1]    0.0400    0.0704   -0.0304 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[2]    0.0400    0.0703   -0.0303 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[6]    0.0400    0.0700   -0.0300 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[6]    0.0400    0.0698   -0.0298 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[5]    0.0400    0.0697   -0.0297 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[8]    0.0400    0.0697   -0.0297 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[9]    0.0400    0.0695   -0.0295 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[2]    0.0400    0.0695   -0.0295 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[8]    0.0400    0.0695   -0.0295 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[9]    0.0400    0.0695   -0.0295 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[0]    0.0400    0.0695   -0.0295 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[2]    0.0400    0.0695   -0.0295 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[7]    0.0400    0.0694   -0.0294 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[1]    0.0400    0.0693   -0.0293 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[1]    0.0400    0.0692   -0.0292 (VIOLATED)
+u_img_buf.u_sram/addr1[8]               0.0400    0.0691   -0.0291 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[3]    0.0400    0.0691   -0.0291 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[4]    0.0400    0.0691   -0.0291 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[7]    0.0400    0.0690   -0.0290 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[7]    0.0400    0.0690   -0.0290 (VIOLATED)
+u_img_buf.u_sram/addr0[1]               0.0400    0.0687   -0.0287 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[4]    0.0400    0.0687   -0.0287 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[3]    0.0400    0.0687   -0.0287 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[0]    0.0400    0.0686   -0.0286 (VIOLATED)
+u_img_buf.u_sram/addr0[0]               0.0400    0.0685   -0.0285 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[8]    0.0400    0.0685   -0.0285 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[1]    0.0400    0.0684   -0.0284 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[2]    0.0400    0.0684   -0.0284 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[2]    0.0400    0.0683   -0.0283 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[7]    0.0400    0.0683   -0.0283 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[4]    0.0400    0.0680   -0.0280 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[2]    0.0400    0.0679   -0.0279 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[3]    0.0400    0.0679   -0.0279 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[6]    0.0400    0.0679   -0.0279 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[3]    0.0400    0.0679   -0.0279 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[5]    0.0400    0.0678   -0.0278 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[6]    0.0400    0.0677   -0.0277 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[8]    0.0400    0.0676   -0.0276 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[3]    0.0400    0.0676   -0.0276 (VIOLATED)
+u_img_buf.u_sram/addr1[3]               0.0400    0.0676   -0.0276 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[9]    0.0400    0.0675   -0.0275 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[3]    0.0400    0.0675   -0.0275 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[2]    0.0400    0.0675   -0.0275 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[7]    0.0400    0.0674   -0.0274 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[9]    0.0400    0.0674   -0.0274 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[3]    0.0400    0.0673   -0.0273 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[0]    0.0400    0.0671   -0.0271 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[6]    0.0400    0.0671   -0.0271 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[5]    0.0400    0.0671   -0.0271 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[8]    0.0400    0.0670   -0.0270 (VIOLATED)
+u_img_buf.u_sram/addr1[6]               0.0400    0.0670   -0.0270 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[4]    0.0400    0.0670   -0.0270 (VIOLATED)
+u_img_buf.u_sram/addr1[5]               0.0400    0.0670   -0.0270 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[4]    0.0400    0.0670   -0.0270 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[5]    0.0400    0.0669   -0.0269 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[6]    0.0400    0.0668   -0.0268 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[0]    0.0400    0.0668   -0.0268 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[7]    0.0400    0.0667   -0.0267 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[8]    0.0400    0.0665   -0.0265 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[4]    0.0400    0.0664   -0.0264 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[7]    0.0400    0.0664   -0.0264 (VIOLATED)
+u_img_buf.u_sram/addr1[7]               0.0400    0.0663   -0.0263 (VIOLATED)
+u_img_buf.u_sram/addr0[2]               0.0400    0.0663   -0.0263 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[3]    0.0400    0.0662   -0.0262 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[6]    0.0400    0.0662   -0.0262 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[5]    0.0400    0.0662   -0.0262 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[1]    0.0400    0.0662   -0.0262 (VIOLATED)
+u_img_buf.u_sram/addr1[4]               0.0400    0.0661   -0.0261 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[5]    0.0400    0.0661   -0.0261 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[4]    0.0400    0.0660   -0.0260 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[7]    0.0400    0.0660   -0.0260 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[1]    0.0400    0.0660   -0.0260 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[7]    0.0400    0.0658   -0.0258 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[1]    0.0400    0.0657   -0.0257 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[5]    0.0400    0.0656   -0.0256 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[8]    0.0400    0.0655   -0.0255 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[5]    0.0400    0.0655   -0.0255 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[8]    0.0400    0.0654   -0.0254 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[0]    0.0400    0.0654   -0.0254 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[9]    0.0400    0.0653   -0.0253 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[0]    0.0400    0.0653   -0.0253 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[0]    0.0400    0.0652   -0.0252 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[2]    0.0400    0.0651   -0.0251 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[9]    0.0400    0.0651   -0.0251 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[2]    0.0400    0.0650   -0.0250 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[9]    0.0400    0.0650   -0.0250 (VIOLATED)
+u_img_buf.u_sram/addr1[2]               0.0400    0.0649   -0.0249 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[0]    0.0400    0.0649   -0.0249 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[6]    0.0400    0.0649   -0.0249 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[0]    0.0400    0.0648   -0.0248 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[0]    0.0400    0.0648   -0.0248 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[2]    0.0400    0.0647   -0.0247 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[1]    0.0400    0.0646   -0.0246 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[4]    0.0400    0.0646   -0.0246 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[4]    0.0400    0.0646   -0.0246 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[4]    0.0400    0.0646   -0.0246 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[8]    0.0400    0.0646   -0.0246 (VIOLATED)
+u_img_buf.u_sram/addr0[8]               0.0400    0.0646   -0.0246 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[0]    0.0400    0.0646   -0.0246 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[2]    0.0400    0.0646   -0.0246 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[2]    0.0400    0.0645   -0.0245 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[8]    0.0400    0.0644   -0.0244 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[0]    0.0400    0.0644   -0.0244 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[1]    0.0400    0.0644   -0.0244 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[9]    0.0400    0.0643   -0.0243 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[2]    0.0400    0.0643   -0.0243 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[3]    0.0400    0.0643   -0.0243 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[5]    0.0400    0.0642   -0.0242 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[2]    0.0400    0.0642   -0.0242 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[6]    0.0400    0.0641   -0.0241 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[1]    0.0400    0.0641   -0.0241 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[2]    0.0400    0.0641   -0.0241 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[1]    0.0400    0.0640   -0.0240 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[1]    0.0400    0.0640   -0.0240 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[5]    0.0400    0.0639   -0.0239 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[6]    0.0400    0.0639   -0.0239 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[2]    0.0400    0.0639   -0.0239 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[3]    0.0400    0.0638   -0.0238 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[0]    0.0400    0.0638   -0.0238 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[1]    0.0400    0.0638   -0.0238 (VIOLATED)
+u_img_buf.u_sram/addr1[1]               0.0400    0.0638   -0.0238 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[3]    0.0400    0.0637   -0.0237 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[3]    0.0400    0.0637   -0.0237 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[0]    0.0400    0.0637   -0.0237 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[6]    0.0400    0.0637   -0.0237 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[1]    0.0400    0.0636   -0.0236 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[5]    0.0400    0.0636   -0.0236 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[2]    0.0400    0.0635   -0.0235 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[4]    0.0400    0.0635   -0.0235 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[1]    0.0400    0.0635   -0.0235 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[0]    0.0400    0.0634   -0.0234 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[4]    0.0400    0.0634   -0.0234 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[1]    0.0400    0.0634   -0.0234 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[5]    0.0400    0.0633   -0.0233 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[7]    0.0400    0.0633   -0.0233 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[2]    0.0400    0.0633   -0.0233 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[1]    0.0400    0.0632   -0.0232 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[6]    0.0400    0.0632   -0.0232 (VIOLATED)
+u_img_buf.u_sram/addr0[4]               0.0400    0.0632   -0.0232 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[0]    0.0400    0.0632   -0.0232 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[1]    0.0400    0.0632   -0.0232 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[8]    0.0400    0.0631   -0.0231 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[7]    0.0400    0.0631   -0.0231 (VIOLATED)
+u_img_buf.u_sram/addr0[6]               0.0400    0.0630   -0.0230 (VIOLATED)
+u_img_buf.u_sram/addr0[7]               0.0400    0.0630   -0.0230 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[9]    0.0400    0.0630   -0.0230 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[7]    0.0400    0.0629   -0.0229 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[9]    0.0400    0.0629   -0.0229 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[9]    0.0400    0.0629   -0.0229 (VIOLATED)
+u_img_buf.u_sram/addr1[0]               0.0400    0.0628   -0.0228 (VIOLATED)
+u_img_buf.u_sram/addr0[3]               0.0400    0.0628   -0.0228 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[7]    0.0400    0.0628   -0.0228 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[9]    0.0400    0.0627   -0.0227 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[2]    0.0400    0.0627   -0.0227 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[6]    0.0400    0.0627   -0.0227 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[2]    0.0400    0.0626   -0.0226 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[9]    0.0400    0.0625   -0.0225 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[7]    0.0400    0.0625   -0.0225 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[6]    0.0400    0.0625   -0.0225 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[8]    0.0400    0.0624   -0.0224 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[3]    0.0400    0.0624   -0.0224 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[9]    0.0400    0.0623   -0.0223 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[0]    0.0400    0.0623   -0.0223 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[9]    0.0400    0.0623   -0.0223 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[0]    0.0400    0.0623   -0.0223 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[5]    0.0400    0.0623   -0.0223 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[5]    0.0400    0.0623   -0.0223 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[8]    0.0400    0.0623   -0.0223 (VIOLATED)
+u_img_buf.u_sram/addr0[5]               0.0400    0.0623   -0.0223 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[4]    0.0400    0.0622   -0.0222 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[5]    0.0400    0.0622   -0.0222 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[8]    0.0400    0.0622   -0.0222 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[7]    0.0400    0.0622   -0.0222 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[4]    0.0400    0.0622   -0.0222 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[8]    0.0400    0.0622   -0.0222 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[7]    0.0400    0.0621   -0.0221 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[3]    0.0400    0.0621   -0.0221 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[4]    0.0400    0.0621   -0.0221 (VIOLATED)
+u_img_buf.u_sram/addr0[9]               0.0400    0.0621   -0.0221 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[6]    0.0400    0.0621   -0.0221 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[4]    0.0400    0.0621   -0.0221 (VIOLATED)
+u_img_buf.u_sram/addr1[9]               0.0400    0.0621   -0.0221 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[3]    0.0400    0.0620   -0.0220 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[6]    0.0400    0.0620   -0.0220 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[9]    0.0400    0.0620   -0.0220 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[4]    0.0400    0.0619   -0.0219 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[9]    0.0400    0.0619   -0.0219 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[5]    0.0400    0.0619   -0.0219 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[7]    0.0400    0.0617   -0.0217 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[3]    0.0400    0.0617   -0.0217 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[8]    0.0400    0.0616   -0.0216 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[5]    0.0400    0.0616   -0.0216 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[8]    0.0400    0.0615   -0.0215 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr0[7]    0.0400    0.0615   -0.0215 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[6]    0.0400    0.0614   -0.0214 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[6]    0.0400    0.0614   -0.0214 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[5]    0.0400    0.0614   -0.0214 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[7]    0.0400    0.0614   -0.0214 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr0[1]    0.0400    0.0614   -0.0214 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[0]    0.0400    0.0614   -0.0214 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[9]    0.0400    0.0613   -0.0213 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr1[3]    0.0400    0.0613   -0.0213 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr1[3]    0.0400    0.0613   -0.0213 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[6]    0.0400    0.0613   -0.0213 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[0]    0.0400    0.0612   -0.0212 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr0[1]    0.0400    0.0611   -0.0211 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[4]    0.0400    0.0611   -0.0211 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[8]    0.0400    0.0610   -0.0210 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[8]    0.0400    0.0610   -0.0210 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[9]    0.0400    0.0610   -0.0210 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[5]    0.0400    0.0609   -0.0209 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[3]    0.0400    0.0609   -0.0209 (VIOLATED)
+u_feat_buf.g_sram[3].u_sram/addr1[3]    0.0400    0.0609   -0.0209 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[6]    0.0400    0.0607   -0.0207 (VIOLATED)
+
+MARK end
+MARK verbose NAMED u_feat_buf.g_sram[7].u_sram/clk1
+max slew
+
+Pin u_feat_buf.g_sram[7].u_sram/clk1 ^
+max slew    0.7500
+slew        0.7401
+------------------
+Slack       0.0099 (MET)
+
+Pin u_feat_buf.g_sram[6].u_sram/clk1 ^
+max slew    0.7500
+slew        0.7165
+------------------
+Slack       0.0335 (MET)
+
+Pin u_feat_buf.g_sram[2].u_sram/clk1 ^
+max slew    0.7500
+slew        0.6297
+------------------
+Slack       0.1203 (MET)
+
+MARK end
+MARK verbose clk0 u_feat_buf.g_sram[5].u_sram/clk0
+max slew
+
+Pin u_feat_buf.g_sram[5].u_sram/clk0 ^
+max slew    0.7500
+slew        0.7345
+------------------
+Slack       0.0155 (MET)
+
+Pin u_feat_buf.g_sram[5].u_sram/clk1 ^
+max slew    0.7500
+slew        0.7298
+------------------
+Slack       0.0202 (MET)
+
+Pin u_img_buf.u_sram/clk1 ^
+max slew    0.7500
+slew        0.6093
+------------------
+Slack       0.1407 (MET)
+
+Pin clkbuf_leaf_251_clk/A ^
+max slew    0.7500
+slew        0.4619
+------------------
+Slack       0.2881 (MET)
+
+Pin ANTENNA_326/DIODE ^
+max slew    0.7500
+slew        0.4618
+------------------
+Slack       0.2882 (MET)
+
+MARK end
+MARK verbose clk1 u_feat_buf.g_sram[7].u_sram/clk1
+max slew
+
+Pin u_feat_buf.g_sram[7].u_sram/clk1 ^
+max slew    0.7500
+slew        0.7401
+------------------
+Slack       0.0099 (MET)
+
+Pin u_feat_buf.g_sram[6].u_sram/clk1 ^
+max slew    0.7500
+slew        0.7165
+------------------
+Slack       0.0335 (MET)
+
+Pin u_feat_buf.g_sram[2].u_sram/clk1 ^
+max slew    0.7500
+slew        0.6297
+------------------
+Slack       0.1203 (MET)
+
+MARK end
+MARK verbose csb0 u_weight_buf.g_sram[0].u_sram/csb0
+max slew
+
+Pin u_weight_buf.g_sram[0].u_sram/csb0 ^
+max slew    0.7500
+slew        0.5466
+------------------
+Slack       0.2034 (MET)
+
+Pin u_weight_buf.g_sram[0].u_sram/web0 ^
+max slew    0.7500
+slew        0.5466
+------------------
+Slack       0.2034 (MET)
+
+MARK end
+MARK verbose csb1 u_img_buf.u_sram/csb1
+max slew
+
+Pin u_img_buf.u_sram/csb1 ^
+max slew    0.7500
+slew        0.6079
+------------------
+Slack       0.1421 (MET)
+
+MARK end
+MARK verbose web0 u_weight_buf.g_sram[0].u_sram/web0
+max slew
+
+Pin u_weight_buf.g_sram[0].u_sram/csb0 ^
+max slew    0.7500
+slew        0.5466
+------------------
+Slack       0.2034 (MET)
+
+Pin u_weight_buf.g_sram[0].u_sram/web0 ^
+max slew    0.7500
+slew        0.5466
+------------------
+Slack       0.2034 (MET)
+
+MARK end
+MARK verbose din0 u_feat_buf.g_sram[3].u_sram/din0[6]
+max slew
+
+Pin u_feat_buf.g_sram[3].u_sram/din0[6] ^
+max slew    0.7500
+slew        0.6569
+------------------
+Slack       0.0931 (MET)
+
+Pin max_length1118/X ^
+max slew    0.7500
+slew        0.4027
+------------------
+Slack       0.3473 (MET)
+
+MARK end

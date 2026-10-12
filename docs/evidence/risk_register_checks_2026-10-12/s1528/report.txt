@@ -1,0 +1,278 @@
+== S1: limit OpenSTA applies (report_check_types -max_slew -verbose -net, on the named pin and on the worst-slew pin of each class)
+   max_ff_n40C_1v95 NAMED  u_feat_buf.g_sram[7].u_sram/clk1: limit 0.7500, slack 0.2224
+   max_ss_100C_1v60 NAMED  u_feat_buf.g_sram[7].u_sram/clk1: limit 0.7500, slack 0.0098
+   max_ss_100C_1v60 clk0   u_feat_buf.g_sram[5].u_sram/clk0: limit 0.7500, slack 0.0156
+   max_ss_100C_1v60 clk1   u_feat_buf.g_sram[7].u_sram/clk1: limit 0.7500, slack 0.0098
+   max_ss_100C_1v60 csb0   u_weight_buf.g_sram[0].u_sram/csb0: limit 0.7500, slack 0.2041
+   max_ss_100C_1v60 csb1   u_img_buf.u_sram/csb1: limit 0.7500, slack 0.2008
+   max_ss_100C_1v60 din0   u_feat_buf.g_sram[3].u_sram/din0[6]: limit 0.7500, slack 0.0933
+   max_ss_100C_1v60 web0   u_weight_buf.g_sram[0].u_sram/web0: limit 0.7500, slack 0.2041
+   raw verbose report, NAMED pin at max_ss_100C_1v60:
+      | max slew
+      | 
+      | Pin u_feat_buf.g_sram[7].u_sram/clk1 ^
+      | max slew    0.7500
+      | slew        0.7402
+      | ------------------
+      | Slack       0.0098 (MET)
+      | 
+      | Pin u_feat_buf.g_sram[6].u_sram/clk1 ^
+      | max slew    0.7500
+      | slew        0.7165
+      | ------------------
+      | Slack       0.0335 (MET)
+      | 
+      | Pin u_feat_buf.g_sram[2].u_sram/clk1 ^
+      | max slew    0.7500
+      | slew        0.6297
+      | ------------------
+      | Slack       0.1203 (MET)
+      | 
+   max_tt_025C_1v80 NAMED  u_feat_buf.g_sram[7].u_sram/clk1: limit 0.7500, slack 0.1619
+   min_ff_n40C_1v95 NAMED  u_feat_buf.g_sram[7].u_sram/clk1: limit 0.7500, slack 0.3716
+   min_ss_100C_1v60 NAMED  u_feat_buf.g_sram[7].u_sram/clk1: limit 0.7500, slack 0.1538
+   min_tt_025C_1v80 NAMED  u_feat_buf.g_sram[7].u_sram/clk1: limit 0.7500, slack 0.3079
+   nom_ff_n40C_1v95 NAMED  u_feat_buf.g_sram[7].u_sram/clk1: limit 0.7500, slack 0.3056
+   nom_ss_100C_1v60 NAMED  u_feat_buf.g_sram[7].u_sram/clk1: limit 0.7500, slack 0.0892
+   nom_tt_025C_1v80 NAMED  u_feat_buf.g_sram[7].u_sram/clk1: limit 0.7500, slack 0.2427
+== S2: SRAM pins above 0.5 ns and SRAM pins in the -max_slew -violators list, per corner (flow SRAM library)
+-- max_ff_n40C_1v95: 11 SRAMs; 0 slew violators in the design, 0 on SRAM pins
+   clk0   pins  11  worst slew 0.4947  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   clk1   pins  11  worst slew 0.5276  above 0.5 ns:   1  violators   0  limits in violator rows -  worst violator slew -
+   csb0   pins  11  worst slew 0.2706  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   csb1   pins  11  worst slew 0.3178  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   web0   pins  11  worst slew 0.2706  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   din0   pins  88  worst slew 0.4429  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   wmask0 pins  11  worst slew 0.0000  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   addr0  pins 110  worst slew 0.0360  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   addr1  pins 110  worst slew 0.0367  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   dout1  pins  88  worst slew 0.0085  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+-- max_ss_100C_1v60: 11 SRAMs; 220 slew violators in the design, 220 on SRAM pins
+   clk0   pins  11  worst slew 0.7344  above 0.5 ns:   3  violators   0  limits in violator rows -  worst violator slew -
+   clk1   pins  11  worst slew 0.7402  above 0.5 ns:   7  violators   0  limits in violator rows -  worst violator slew -
+   csb0   pins  11  worst slew 0.5459  above 0.5 ns:   1  violators   0  limits in violator rows -  worst violator slew -
+   csb1   pins  11  worst slew 0.5492  above 0.5 ns:   1  violators   0  limits in violator rows -  worst violator slew -
+   web0   pins  11  worst slew 0.5459  above 0.5 ns:   1  violators   0  limits in violator rows -  worst violator slew -
+   din0   pins  88  worst slew 0.6567  above 0.5 ns:  43  violators   0  limits in violator rows -  worst violator slew -
+   wmask0 pins  11  worst slew 0.0000  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   addr0  pins 110  worst slew 0.0705  above 0.5 ns:   0  violators 110  limits in violator rows ['0.0400']  worst violator slew 0.0705
+   addr1  pins 110  worst slew 0.0739  above 0.5 ns:   0  violators 110  limits in violator rows ['0.0400']  worst violator slew 0.0739
+   dout1  pins  88  worst slew 0.0084  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+-- max_tt_025C_1v80: 11 SRAMs; 119 slew violators in the design, 119 on SRAM pins
+   clk0   pins  11  worst slew 0.5643  above 0.5 ns:   2  violators   0  limits in violator rows -  worst violator slew -
+   clk1   pins  11  worst slew 0.5881  above 0.5 ns:   4  violators   0  limits in violator rows -  worst violator slew -
+   csb0   pins  11  worst slew 0.3520  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   csb1   pins  11  worst slew 0.3837  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   web0   pins  11  worst slew 0.3520  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   din0   pins  88  worst slew 0.5014  above 0.5 ns:   1  violators   0  limits in violator rows -  worst violator slew -
+   wmask0 pins  11  worst slew 0.0000  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   addr0  pins 110  worst slew 0.0456  above 0.5 ns:   0  violators  65  limits in violator rows ['0.0400']  worst violator slew 0.0456
+   addr1  pins 110  worst slew 0.0471  above 0.5 ns:   0  violators  54  limits in violator rows ['0.0400']  worst violator slew 0.0471
+   dout1  pins  88  worst slew 0.0085  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+-- min_ff_n40C_1v95: 11 SRAMs; 0 slew violators in the design, 0 on SRAM pins
+   clk0   pins  11  worst slew 0.3590  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   clk1   pins  11  worst slew 0.3784  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   csb0   pins  11  worst slew 0.2294  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   csb1   pins  11  worst slew 0.2553  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   web0   pins  11  worst slew 0.2294  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   din0   pins  88  worst slew 0.3019  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   wmask0 pins  11  worst slew 0.0000  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   addr0  pins 110  worst slew 0.0331  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   addr1  pins 110  worst slew 0.0338  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   dout1  pins  88  worst slew 0.0082  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+-- min_ss_100C_1v60: 11 SRAMs; 220 slew violators in the design, 220 on SRAM pins
+   clk0   pins  11  worst slew 0.5992  above 0.5 ns:   2  violators   0  limits in violator rows -  worst violator slew -
+   clk1   pins  11  worst slew 0.5986  above 0.5 ns:   7  violators   0  limits in violator rows -  worst violator slew -
+   csb0   pins  11  worst slew 0.4705  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   csb1   pins  11  worst slew 0.4748  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   web0   pins  11  worst slew 0.4705  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   din0   pins  88  worst slew 0.5535  above 0.5 ns:  12  violators   0  limits in violator rows -  worst violator slew -
+   wmask0 pins  11  worst slew 0.0000  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   addr0  pins 110  worst slew 0.0682  above 0.5 ns:   0  violators 110  limits in violator rows ['0.0400']  worst violator slew 0.0682
+   addr1  pins 110  worst slew 0.0700  above 0.5 ns:   0  violators 110  limits in violator rows ['0.0400']  worst violator slew 0.0700
+   dout1  pins  88  worst slew 0.0081  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+-- min_tt_025C_1v80: 11 SRAMs; 85 slew violators in the design, 85 on SRAM pins
+   clk0   pins  11  worst slew 0.4306  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   clk1   pins  11  worst slew 0.4421  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   csb0   pins  11  worst slew 0.3001  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   csb1   pins  11  worst slew 0.3202  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   web0   pins  11  worst slew 0.3001  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   din0   pins  88  worst slew 0.3616  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   wmask0 pins  11  worst slew 0.0000  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   addr0  pins 110  worst slew 0.0430  above 0.5 ns:   0  violators  49  limits in violator rows ['0.0400']  worst violator slew 0.0430
+   addr1  pins 110  worst slew 0.0445  above 0.5 ns:   0  violators  36  limits in violator rows ['0.0400']  worst violator slew 0.0445
+   dout1  pins  88  worst slew 0.0082  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+-- nom_ff_n40C_1v95: 11 SRAMs; 0 slew violators in the design, 0 on SRAM pins
+   clk0   pins  11  worst slew 0.4174  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   clk1   pins  11  worst slew 0.4444  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   csb0   pins  11  worst slew 0.2460  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   csb1   pins  11  worst slew 0.2906  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   web0   pins  11  worst slew 0.2460  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   din0   pins  88  worst slew 0.3675  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   wmask0 pins  11  worst slew 0.0000  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   addr0  pins 110  worst slew 0.0343  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   addr1  pins 110  worst slew 0.0349  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   dout1  pins  88  worst slew 0.0084  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+-- nom_ss_100C_1v60: 11 SRAMs; 220 slew violators in the design, 220 on SRAM pins
+   clk0   pins  11  worst slew 0.6627  above 0.5 ns:   3  violators   0  limits in violator rows -  worst violator slew -
+   clk1   pins  11  worst slew 0.6611  above 0.5 ns:   7  violators   0  limits in violator rows -  worst violator slew -
+   csb0   pins  11  worst slew 0.5021  above 0.5 ns:   1  violators   0  limits in violator rows -  worst violator slew -
+   csb1   pins  11  worst slew 0.5215  above 0.5 ns:   1  violators   0  limits in violator rows -  worst violator slew -
+   web0   pins  11  worst slew 0.5021  above 0.5 ns:   1  violators   0  limits in violator rows -  worst violator slew -
+   din0   pins  88  worst slew 0.6077  above 0.5 ns:  27  violators   0  limits in violator rows -  worst violator slew -
+   wmask0 pins  11  worst slew 0.0000  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   addr0  pins 110  worst slew 0.0693  above 0.5 ns:   0  violators 110  limits in violator rows ['0.0400']  worst violator slew 0.0693
+   addr1  pins 110  worst slew 0.0717  above 0.5 ns:   0  violators 110  limits in violator rows ['0.0400']  worst violator slew 0.0717
+   dout1  pins  88  worst slew 0.0082  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+-- nom_tt_025C_1v80: 11 SRAMs; 106 slew violators in the design, 106 on SRAM pins
+   clk0   pins  11  worst slew 0.4892  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   clk1   pins  11  worst slew 0.5073  above 0.5 ns:   1  violators   0  limits in violator rows -  worst violator slew -
+   csb0   pins  11  worst slew 0.3215  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   csb1   pins  11  worst slew 0.3573  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   web0   pins  11  worst slew 0.3215  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   din0   pins  88  worst slew 0.4283  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   wmask0 pins  11  worst slew 0.0000  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+   addr0  pins 110  worst slew 0.0441  above 0.5 ns:   0  violators  58  limits in violator rows ['0.0400']  worst violator slew 0.0441
+   addr1  pins 110  worst slew 0.0456  above 0.5 ns:   0  violators  48  limits in violator rows ['0.0400']  worst violator slew 0.0456
+   dout1  pins  88  worst slew 0.0084  above 0.5 ns:   0  violators   0  limits in violator rows -  worst violator slew -
+== GATE PASS: no SRAM pin violates the limit OpenSTA applies, apart from addr pins within the W-SLEW waiver (<= 0.077 ns)
+== S3a: constraint and delay table values (flatness)
+-- /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib
+   clk0   min_pulse_width rel clk0 fall_constraint  values 0.9405
+   clk0   min_pulse_width rel clk0 rise_constraint  values 0.9405
+   clk0   minimum_period  rel clk0 fall_constraint  values 1.881
+   clk0   minimum_period  rel clk0 rise_constraint  values 1.881
+   clk1   min_pulse_width rel clk1 fall_constraint  values 0.9405
+   clk1   min_pulse_width rel clk1 rise_constraint  values 0.9405
+   clk1   minimum_period  rel clk1 fall_constraint  values 1.881
+   clk1   minimum_period  rel clk1 rise_constraint  values 1.881
+   dout1  falling_edge    rel clk1 cell_fall        values 0.363,0.392,0.508 / 0.363,0.392,0.508 / 0.363,0.392,0.508
+   dout1  falling_edge    rel clk1 cell_rise        values 0.363,0.392,0.508 / 0.363,0.392,0.508 / 0.363,0.392,0.508
+   dout1  falling_edge    rel clk1 fall_transition  values 0.002,0.005,0.016 / 0.002,0.005,0.016 / 0.002,0.005,0.016
+   dout1  falling_edge    rel clk1 rise_transition  values 0.002,0.005,0.016 / 0.002,0.005,0.016 / 0.002,0.005,0.016
+   hold_rising  14 tables, all entries equal -0.056: addr0 fall_constraint, addr0 rise_constraint, addr1 fall_constraint, addr1 rise_constraint, csb0 fall_constraint, csb0 rise_constraint, csb1 fall_constraint, csb1 rise_constraint, din0 fall_constraint, din0 rise_constraint, web0 fall_constraint, web0 rise_constraint, wmask0 fall_constraint, wmask0 rise_constraint
+   setup_rising 14 tables, all entries equal 0.103: addr0 fall_constraint, addr0 rise_constraint, addr1 fall_constraint, addr1 rise_constraint, csb0 fall_constraint, csb0 rise_constraint, csb1 fall_constraint, csb1 rise_constraint, din0 fall_constraint, din0 rise_constraint, web0 fall_constraint, web0 rise_constraint, wmask0 fall_constraint, wmask0 rise_constraint
+-- /home/ak_4682/mnist_cnn_asic/docs/evidence/sram_corner_est_sta_2026-10-06/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_SS_1p6V_100C_EST.lib
+   clk0   min_pulse_width rel clk0 fall_constraint  values 1.81516
+   clk0   min_pulse_width rel clk0 rise_constraint  values 1.81516
+   clk0   minimum_period  rel clk0 fall_constraint  values 3.63033
+   clk0   minimum_period  rel clk0 rise_constraint  values 3.63033
+   clk1   min_pulse_width rel clk1 fall_constraint  values 1.81516
+   clk1   min_pulse_width rel clk1 rise_constraint  values 1.81516
+   clk1   minimum_period  rel clk1 fall_constraint  values 3.63033
+   clk1   minimum_period  rel clk1 rise_constraint  values 3.63033
+   dout1  falling_edge    rel clk1 cell_fall        values 0.70059,0.75656,0.98044 / 0.70059,0.75656,0.98044 / 0.70059,0.75656,0.98044
+   dout1  falling_edge    rel clk1 cell_rise        values 0.70059,0.75656,0.98044 / 0.70059,0.75656,0.98044 / 0.70059,0.75656,0.98044
+   dout1  falling_edge    rel clk1 fall_transition  values 0.00386,0.00965,0.03088 / 0.00386,0.00965,0.03088 / 0.00386,0.00965,0.03088
+   dout1  falling_edge    rel clk1 rise_transition  values 0.00386,0.00965,0.03088 / 0.00386,0.00965,0.03088 / 0.00386,0.00965,0.03088
+   hold_rising  14 tables, all entries equal -0.10808: addr0 fall_constraint, addr0 rise_constraint, addr1 fall_constraint, addr1 rise_constraint, csb0 fall_constraint, csb0 rise_constraint, csb1 fall_constraint, csb1 rise_constraint, din0 fall_constraint, din0 rise_constraint, web0 fall_constraint, web0 rise_constraint, wmask0 fall_constraint, wmask0 rise_constraint
+   setup_rising 14 tables, all entries equal 0.19879: addr0 fall_constraint, addr0 rise_constraint, addr1 fall_constraint, addr1 rise_constraint, csb0 fall_constraint, csb0 rise_constraint, csb1 fall_constraint, csb1 rise_constraint, din0 fall_constraint, din0 rise_constraint, web0 fall_constraint, web0 rise_constraint, wmask0 fall_constraint, wmask0 rise_constraint
+-- /home/ak_4682/mnist_cnn_asic/docs/evidence/sram_corner_est_sta_2026-10-06/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_FF_1p95V_n40C_EST.lib
+   clk0   min_pulse_width rel clk0 fall_constraint  values 0.58311
+   clk0   min_pulse_width rel clk0 rise_constraint  values 0.58311
+   clk0   minimum_period  rel clk0 fall_constraint  values 1.16622
+   clk0   minimum_period  rel clk0 rise_constraint  values 1.16622
+   clk1   min_pulse_width rel clk1 fall_constraint  values 0.58311
+   clk1   min_pulse_width rel clk1 rise_constraint  values 0.58311
+   clk1   minimum_period  rel clk1 fall_constraint  values 1.16622
+   clk1   minimum_period  rel clk1 rise_constraint  values 1.16622
+   dout1  falling_edge    rel clk1 cell_fall        values 0.22506,0.24304,0.31496 / 0.22506,0.24304,0.31496 / 0.22506,0.24304,0.31496
+   dout1  falling_edge    rel clk1 cell_rise        values 0.22506,0.24304,0.31496 / 0.22506,0.24304,0.31496 / 0.22506,0.24304,0.31496
+   dout1  falling_edge    rel clk1 fall_transition  values 0.00124,0.0031,0.00992 / 0.00124,0.0031,0.00992 / 0.00124,0.0031,0.00992
+   dout1  falling_edge    rel clk1 rise_transition  values 0.00124,0.0031,0.00992 / 0.00124,0.0031,0.00992 / 0.00124,0.0031,0.00992
+   hold_rising  14 tables, all entries equal -0.03472: addr0 fall_constraint, addr0 rise_constraint, addr1 fall_constraint, addr1 rise_constraint, csb0 fall_constraint, csb0 rise_constraint, csb1 fall_constraint, csb1 rise_constraint, din0 fall_constraint, din0 rise_constraint, web0 fall_constraint, web0 rise_constraint, wmask0 fall_constraint, wmask0 rise_constraint
+   setup_rising 14 tables, all entries equal 0.06386: addr0 fall_constraint, addr0 rise_constraint, addr1 fall_constraint, addr1 rise_constraint, csb0 fall_constraint, csb0 rise_constraint, csb1 fall_constraint, csb1 rise_constraint, din0 fall_constraint, din0 rise_constraint, web0 fall_constraint, web0 rise_constraint, wmask0 fall_constraint, wmask0 rise_constraint
+== S3b: clk1 -> dout1 delay (falling_edge arc), extrapolated vs capped at each SRAM clk1 fall slew (TT lib, flow)
+   max_ff_n40C_1v95: 44 evaluations; max |extrap - capped| 0.0000 (extrap 0.5080, capped 0.5080; clk1 fall slew 0.2936, load 0.02756 pF; u_feat_buf.g_sram[2].u_sram cell_rise)
+   max_ss_100C_1v60: 44 evaluations; max |extrap - capped| 0.0000 (extrap 0.5080, capped 0.5080; clk1 fall slew 0.5942, load 0.02756 pF; u_feat_buf.g_sram[7].u_sram cell_rise)
+      u_feat_buf.g_sram[0].u_sram cell_fall clk1 slew 0.3098 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[0].u_sram cell_fall clk1 slew 0.3098 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[0].u_sram cell_rise clk1 slew 0.3098 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[0].u_sram cell_rise clk1 slew 0.3098 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[1].u_sram cell_fall clk1 slew 0.5401 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[1].u_sram cell_fall clk1 slew 0.5401 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[1].u_sram cell_rise clk1 slew 0.5401 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[1].u_sram cell_rise clk1 slew 0.5401 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[2].u_sram cell_fall clk1 slew 0.4603 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[2].u_sram cell_fall clk1 slew 0.4603 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[2].u_sram cell_rise clk1 slew 0.4603 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[2].u_sram cell_rise clk1 slew 0.4603 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[3].u_sram cell_fall clk1 slew 0.3759 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[3].u_sram cell_fall clk1 slew 0.3759 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[3].u_sram cell_rise clk1 slew 0.3759 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[3].u_sram cell_rise clk1 slew 0.3759 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[4].u_sram cell_fall clk1 slew 0.1844 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[4].u_sram cell_fall clk1 slew 0.1844 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[4].u_sram cell_rise clk1 slew 0.1844 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[4].u_sram cell_rise clk1 slew 0.1844 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[5].u_sram cell_fall clk1 slew 0.5655 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[5].u_sram cell_fall clk1 slew 0.5655 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[5].u_sram cell_rise clk1 slew 0.5655 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[5].u_sram cell_rise clk1 slew 0.5655 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[6].u_sram cell_fall clk1 slew 0.5667 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[6].u_sram cell_fall clk1 slew 0.5667 load 0.02756: extrap 0.5080 capped 0.5080 diff -0.0000
+      u_feat_buf.g_sram[6].u_sram cell_rise clk1 slew 0.5667 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[6].u_sram cell_rise clk1 slew 0.5667 load 0.02756: extrap 0.5080 capped 0.5080 diff -0.0000
+      u_feat_buf.g_sram[7].u_sram cell_fall clk1 slew 0.5942 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[7].u_sram cell_fall clk1 slew 0.5942 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_feat_buf.g_sram[7].u_sram cell_rise clk1 slew 0.5942 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_feat_buf.g_sram[7].u_sram cell_rise clk1 slew 0.5942 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_img_buf.u_sram cell_fall clk1 slew 0.3998 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_img_buf.u_sram cell_fall clk1 slew 0.3998 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_img_buf.u_sram cell_rise clk1 slew 0.3998 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_img_buf.u_sram cell_rise clk1 slew 0.3998 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_weight_buf.g_sram[0].u_sram cell_fall clk1 slew 0.2491 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_weight_buf.g_sram[0].u_sram cell_fall clk1 slew 0.2491 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_weight_buf.g_sram[0].u_sram cell_rise clk1 slew 0.2491 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_weight_buf.g_sram[0].u_sram cell_rise clk1 slew 0.2491 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_weight_buf.g_sram[1].u_sram cell_fall clk1 slew 0.2631 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_weight_buf.g_sram[1].u_sram cell_fall clk1 slew 0.2631 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+      u_weight_buf.g_sram[1].u_sram cell_rise clk1 slew 0.2631 load 0.00172: extrap 0.3630 capped 0.3630 diff +0.0000
+      u_weight_buf.g_sram[1].u_sram cell_rise clk1 slew 0.2631 load 0.02756: extrap 0.5080 capped 0.5080 diff +0.0000
+   max_tt_025C_1v80: 44 evaluations; max |extrap - capped| 0.0000 (extrap 0.3630, capped 0.3630; clk1 fall slew 0.4961, load 0.00172 pF; u_feat_buf.g_sram[7].u_sram cell_rise)
+   min_ff_n40C_1v95: 44 evaluations; max |extrap - capped| 0.0000 (extrap 0.5080, capped 0.5080; clk1 fall slew 0.3059, load 0.02756 pF; u_feat_buf.g_sram[7].u_sram cell_rise)
+   min_ss_100C_1v60: 44 evaluations; max |extrap - capped| 0.0000 (extrap 0.3630, capped 0.3630; clk1 fall slew 0.4358, load 0.00172 pF; u_feat_buf.g_sram[6].u_sram cell_rise)
+   min_tt_025C_1v80: 44 evaluations; max |extrap - capped| 0.0000 (extrap 0.3630, capped 0.3630; clk1 fall slew 0.2160, load 0.00172 pF; u_img_buf.u_sram cell_rise)
+   nom_ff_n40C_1v95: 44 evaluations; max |extrap - capped| 0.0000 (extrap 0.5080, capped 0.5080; clk1 fall slew 0.3069, load 0.02756 pF; u_feat_buf.g_sram[1].u_sram cell_rise)
+   nom_ss_100C_1v60: 44 evaluations; max |extrap - capped| 0.0000 (extrap 0.5080, capped 0.5080; clk1 fall slew 0.2976, load 0.02756 pF; u_feat_buf.g_sram[0].u_sram cell_rise)
+   nom_tt_025C_1v80: 44 evaluations; max |extrap - capped| 0.0000 (extrap 0.5080, capped 0.5080; clk1 fall slew 0.4122, load 0.02756 pF; u_feat_buf.g_sram[7].u_sram cell_rise)
+== S3c: worst setup and hold path through dout1, per corner (launch/capture edges, tool clk1->dout1 delay vs Liberty)
+   max_ff_n40C_1v95 setup slack 6.7918 MET; launch fall edge at 9.5000, capture rise edge at 19.0000 (9.5000 ns apart)
+      u_feat_buf.g_sram[4].u_sram/dout1[3] v cap 0.0070 slew 0.0051 delay 0.4122 (/1.05 = 0.3926); clk1 slew 0.1187 -> Liberty extrapolated 0.3926, capped 0.3926; tool matches extrapolated and capped
+   max_ff_n40C_1v95 hold  slack 9.5989 MET; launch fall edge at 9.5000, capture rise edge at 0.0000 (-9.5000 ns apart)
+      u_weight_buf.g_sram[0].u_sram/dout1[7] ^ cap 0.0047 slew 0.0037 delay 0.3605 (/0.95 = 0.3795); clk1 slew 0.1137 -> Liberty extrapolated 0.3797, capped 0.3797; tool matches extrapolated and capped
+   max_ss_100C_1v60 setup slack 3.4680 MET; launch fall edge at 9.5000, capture rise edge at 19.0000 (9.5000 ns apart)
+      u_feat_buf.g_sram[4].u_sram/dout1[7] v cap 0.0066 slew 0.0048 delay 0.4099 (/1.05 = 0.3904); clk1 slew 0.1844 -> Liberty extrapolated 0.3904, capped 0.3904; tool matches extrapolated and capped
+   max_ss_100C_1v60 hold  slack 9.4232 MET; launch fall edge at 9.5000, capture rise edge at 0.0000 (-9.5000 ns apart)
+      u_weight_buf.g_sram[0].u_sram/dout1[2] ^ cap 0.0057 slew 0.0043 delay 0.3662 (/0.95 = 0.3855); clk1 slew 0.2491 -> Liberty extrapolated 0.3853, capped 0.3853; tool matches extrapolated and capped
+   max_tt_025C_1v80 setup slack 5.9317 MET; launch fall edge at 9.5000, capture rise edge at 19.0000 (9.5000 ns apart)
+      u_feat_buf.g_sram[4].u_sram/dout1[1] v cap 0.0065 slew 0.0047 delay 0.4090 (/1.05 = 0.3895); clk1 slew 0.1380 -> Liberty extrapolated 0.3898, capped 0.3898; tool matches extrapolated and capped
+   max_tt_025C_1v80 hold  slack 9.5256 MET; launch fall edge at 9.5000, capture rise edge at 0.0000 (-9.5000 ns apart)
+      u_weight_buf.g_sram[0].u_sram/dout1[2] ^ cap 0.0057 slew 0.0043 delay 0.3660 (/0.95 = 0.3853); clk1 slew 0.1499 -> Liberty extrapolated 0.3853, capped 0.3853; tool matches extrapolated and capped
+   min_ff_n40C_1v95 setup slack 6.8970 MET; launch fall edge at 9.5000, capture rise edge at 19.0000 (9.5000 ns apart)
+      u_feat_buf.g_sram[4].u_sram/dout1[1] v cap 0.0062 slew 0.0046 delay 0.4073 (/1.05 = 0.3879); clk1 slew 0.0869 -> Liberty extrapolated 0.3881, capped 0.3881; tool matches extrapolated and capped
+   min_ff_n40C_1v95 hold  slack 9.5898 MET; launch fall edge at 9.5000, capture rise edge at 0.0000 (-9.5000 ns apart)
+      u_weight_buf.g_sram[0].u_sram/dout1[7] ^ cap 0.0043 slew 0.0035 delay 0.3586 (/0.95 = 0.3775); clk1 slew 0.0992 -> Liberty extrapolated 0.3775, capped 0.3775; tool matches extrapolated and capped
+   min_ss_100C_1v60 setup slack 3.5766 MET; launch fall edge at 9.5000, capture rise edge at 19.0000 (9.5000 ns apart)
+      u_feat_buf.g_sram[4].u_sram/dout1[7] v cap 0.0063 slew 0.0046 delay 0.4079 (/1.05 = 0.3885); clk1 slew 0.1545 -> Liberty extrapolated 0.3887, capped 0.3887; tool matches extrapolated and capped
+   min_ss_100C_1v60 hold  slack 9.4672 MET; launch fall edge at 9.5000, capture rise edge at 0.0000 (-9.5000 ns apart)
+      u_weight_buf.g_sram[0].u_sram/dout1[7] ^ cap 0.0042 slew 0.0034 delay 0.3578 (/0.95 = 0.3766); clk1 slew 0.2205 -> Liberty extrapolated 0.3769, capped 0.3769; tool matches extrapolated and capped
+   min_tt_025C_1v80 setup slack 6.0199 MET; launch fall edge at 9.5000, capture rise edge at 19.0000 (9.5000 ns apart)
+      u_feat_buf.g_sram[4].u_sram/dout1[1] v cap 0.0061 slew 0.0045 delay 0.4070 (/1.05 = 0.3876); clk1 slew 0.1070 -> Liberty extrapolated 0.3876, capped 0.3876; tool matches extrapolated and capped
+   min_tt_025C_1v80 hold  slack 9.5412 MET; launch fall edge at 9.5000, capture rise edge at 0.0000 (-9.5000 ns apart)
+      u_weight_buf.g_sram[0].u_sram/dout1[2] ^ cap 0.0052 slew 0.0040 delay 0.3636 (/0.95 = 0.3827); clk1 slew 0.1326 -> Liberty extrapolated 0.3825, capped 0.3825; tool matches extrapolated and capped
+   nom_ff_n40C_1v95 setup slack 6.8421 MET; launch fall edge at 9.5000, capture rise edge at 19.0000 (9.5000 ns apart)
+      u_feat_buf.g_sram[4].u_sram/dout1[1] v cap 0.0063 slew 0.0047 delay 0.4082 (/1.05 = 0.3888); clk1 slew 0.1006 -> Liberty extrapolated 0.3887, capped 0.3887; tool matches extrapolated and capped
+   nom_ff_n40C_1v95 hold  slack 9.5905 MET; launch fall edge at 9.5000, capture rise edge at 0.0000 (-9.5000 ns apart)
+      u_weight_buf.g_sram[0].u_sram/dout1[7] ^ cap 0.0045 slew 0.0036 delay 0.3595 (/0.95 = 0.3784); clk1 slew 0.1061 -> Liberty extrapolated 0.3786, capped 0.3786; tool matches extrapolated and capped
+   nom_ss_100C_1v60 setup slack 3.4990 MET; launch fall edge at 9.5000, capture rise edge at 19.0000 (9.5000 ns apart)
+      u_feat_buf.g_sram[4].u_sram/dout1[7] v cap 0.0064 slew 0.0047 delay 0.4089 (/1.05 = 0.3894); clk1 slew 0.1679 -> Liberty extrapolated 0.3893, capped 0.3893; tool matches extrapolated and capped
+   nom_ss_100C_1v60 hold  slack 9.4424 MET; launch fall edge at 9.5000, capture rise edge at 0.0000 (-9.5000 ns apart)
+      u_weight_buf.g_sram[0].u_sram/dout1[2] ^ cap 0.0055 slew 0.0042 delay 0.3649 (/0.95 = 0.3841); clk1 slew 0.2360 -> Liberty extrapolated 0.3842, capped 0.3842; tool matches extrapolated and capped
+   nom_tt_025C_1v80 setup slack 5.9650 MET; launch fall edge at 9.5000, capture rise edge at 19.0000 (9.5000 ns apart)
+      u_feat_buf.g_sram[4].u_sram/dout1[1] v cap 0.0063 slew 0.0046 delay 0.4079 (/1.05 = 0.3885); clk1 slew 0.1205 -> Liberty extrapolated 0.3887, capped 0.3887; tool matches extrapolated and capped
+   nom_tt_025C_1v80 hold  slack 9.5282 MET; launch fall edge at 9.5000, capture rise edge at 0.0000 (-9.5000 ns apart)
+      u_weight_buf.g_sram[0].u_sram/dout1[7] ^ cap 0.0044 slew 0.0035 delay 0.3590 (/0.95 = 0.3779); clk1 slew 0.1415 -> Liberty extrapolated 0.3780, capped 0.3780; tool matches extrapolated and capped
+== S3d: clock net on the worst clk1 pin at max_ss (from the final DEF)
+   worst clk1 pin u_feat_buf.g_sram[7].u_sram/clk1 slew 0.7402
+   net clknet_5_31__leaf_clk: 2163.50 um routed, 6 connections: u_feat_buf.g_sram\[2\].u_sram/clk1; u_feat_buf.g_sram\[6\].u_sram/clk1; u_feat_buf.g_sram\[7\].u_sram/clk1; clkbuf_leaf_233_clk/A; u_feat_buf.g_sram\[3\].u_sram/clk1; clkbuf_5_31__f_clk/X

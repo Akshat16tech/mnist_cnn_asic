@@ -1,0 +1,56 @@
+== A1 part 1: every SRAM timing table, index axes (variable lo..hi, points). Axis names come from lu_table_template.
+-- /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib: default_max_transition 0.5
+   clk0: direction input, max_transition None
+      min_pulse_width    rel clk0  fall_constraint  scalar
+      min_pulse_width    rel clk0  rise_constraint  scalar
+      minimum_period     rel clk0  fall_constraint  scalar
+      minimum_period     rel clk0  rise_constraint  scalar
+   clk1: direction input, max_transition None
+      min_pulse_width    rel clk1  fall_constraint  scalar
+      min_pulse_width    rel clk1  rise_constraint  scalar
+      minimum_period     rel clk1  fall_constraint  scalar
+      minimum_period     rel clk1  rise_constraint  scalar
+   csb0: direction input, max_transition None
+      hold_rising        rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   csb1: direction input, max_transition None
+      hold_rising        rel clk1  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk1  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk1  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk1  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   web0: direction input, max_transition None
+      hold_rising        rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   wmask0: direction input, max_transition 0.04
+      hold_rising        rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   addr0: direction input, max_transition 0.04
+      hold_rising        rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   addr1: direction input, max_transition 0.04
+      hold_rising        rel clk1  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk1  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk1  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk1  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   din0: direction input, max_transition None
+      hold_rising        rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      hold_rising        rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  fall_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+      setup_rising       rel clk0  rise_constraint  related_pin_transition 0.00125..0.04000 (3 pts) | constrained_pin_transition 0.00125..0.04000 (3 pts)
+   dout1: direction output, max_transition None
+      falling_edge       rel clk1  cell_fall        input_net_transition 0.00125..0.04000 (3 pts) | total_output_net_capacitance 0.00172..0.02756 (3 pts)
+      falling_edge       rel clk1  cell_rise        input_net_transition 0.00125..0.04000 (3 pts) | total_output_net_capacitance 0.00172..0.02756 (3 pts)
+      falling_edge       rel clk1  fall_transition  input_net_transition 0.00125..0.04000 (3 pts) | total_output_net_capacitance 0.00172..0.02756 (3 pts)
+      falling_edge       rel clk1  rise_transition  input_net_transition 0.00125..0.04000 (3 pts) | total_output_net_capacitance 0.00172..0.02756 (3 pts)
+-- /home/ak_4682/mnist_cnn_asic/docs/evidence/sram_corner_est_sta_2026-10-06/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_SS_1p6V_100C_EST.lib: default_max_transition 0.5; 40 tables; axes and variables identical to TT: yes
+   max_transition per class: clk0 None, clk1 None, csb0 None, csb1 None, web0 None, wmask0 0.04, addr0 0.04, addr1 0.04, din0 None, dout1 None
+-- /home/ak_4682/mnist_cnn_asic/docs/evidence/sram_corner_est_sta_2026-10-06/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_FF_1p95V_n40C_EST.lib: default_max_transition 0.5; 40 tables; axes and variables identical to TT: yes
+   max_transition per class: clk0 None, clk1 None, csb0 None, csb1 None, web0 None, wmask0 0.04, addr0 0.04, addr1 0.04, din0 None, dout1 None

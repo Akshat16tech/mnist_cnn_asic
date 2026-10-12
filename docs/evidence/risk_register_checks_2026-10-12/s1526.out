@@ -1,0 +1,72 @@
+== PDK /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/; tech LEF /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+== A1: SRAM Liberty, addr0/addr1 transition index range (worst routed addr slew 0.0739 ns, max_ss)
+-- /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib (library default_max_transition 0.5)
+   bus addr0: max_transition 0.04; constrained-pin transition index ranges ['hold_rising clk0 fall_constraint 0.0013..0.0400 (3 points)', 'hold_rising clk0 rise_constraint 0.0013..0.0400 (3 points)', 'setup_rising clk0 fall_constraint 0.0013..0.0400 (3 points)', 'setup_rising clk0 rise_constraint 0.0013..0.0400 (3 points)']
+   bus addr1: max_transition 0.04; constrained-pin transition index ranges ['hold_rising clk1 fall_constraint 0.0013..0.0400 (3 points)', 'hold_rising clk1 rise_constraint 0.0013..0.0400 (3 points)', 'setup_rising clk1 fall_constraint 0.0013..0.0400 (3 points)', 'setup_rising clk1 rise_constraint 0.0013..0.0400 (3 points)']
+-- /home/ak_4682/mnist_cnn_asic/docs/evidence/sram_corner_est_sta_2026-10-06/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_SS_1p6V_100C_EST.lib (library default_max_transition 0.5)
+   bus addr0: max_transition 0.04; constrained-pin transition index ranges ['hold_rising clk0 fall_constraint 0.0013..0.0400 (3 points)', 'hold_rising clk0 rise_constraint 0.0013..0.0400 (3 points)', 'setup_rising clk0 fall_constraint 0.0013..0.0400 (3 points)', 'setup_rising clk0 rise_constraint 0.0013..0.0400 (3 points)']
+   bus addr1: max_transition 0.04; constrained-pin transition index ranges ['hold_rising clk1 fall_constraint 0.0013..0.0400 (3 points)', 'hold_rising clk1 rise_constraint 0.0013..0.0400 (3 points)', 'setup_rising clk1 fall_constraint 0.0013..0.0400 (3 points)', 'setup_rising clk1 rise_constraint 0.0013..0.0400 (3 points)']
+-- /home/ak_4682/mnist_cnn_asic/docs/evidence/sram_corner_est_sta_2026-10-06/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_FF_1p95V_n40C_EST.lib (library default_max_transition 0.5)
+   bus addr0: max_transition 0.04; constrained-pin transition index ranges ['hold_rising clk0 fall_constraint 0.0013..0.0400 (3 points)', 'hold_rising clk0 rise_constraint 0.0013..0.0400 (3 points)', 'setup_rising clk0 fall_constraint 0.0013..0.0400 (3 points)', 'setup_rising clk0 rise_constraint 0.0013..0.0400 (3 points)']
+   bus addr1: max_transition 0.04; constrained-pin transition index ranges ['hold_rising clk1 fall_constraint 0.0013..0.0400 (3 points)', 'hold_rising clk1 rise_constraint 0.0013..0.0400 (3 points)', 'setup_rising clk1 fall_constraint 0.0013..0.0400 (3 points)', 'setup_rising clk1 rise_constraint 0.0013..0.0400 (3 points)']
+== A5: pre-ECO p51_19ns routed wirelength (NETS, Manhattan sum of DEF segments) 1178394 um over 23927 nets
+== A5: post-ECO p63_19ns_eco routed wirelength (NETS, Manhattan sum of DEF segments) 1211759 um over 24025 nets
+   metric route__wirelength 1,178,394 um (stale after the ECO); post minus pre +33365 um
+== B3: net on clkbuf_5_7__f_clk/X: clknet_5_7__leaf_clk, 2225.24 um routed, 9 connections
+== longest nets (post-ECO): clknet_5_7__leaf_clk 2225.24 um; clknet_5_31__leaf_clk 2163.50 um; clk 2128.20 um; clknet_5_5__leaf_clk 1630.25 um; net926 1181.08 um; u_weight_buf.rd_addr\[3\] 1177.48 um
+== B5: DEF VIAS on layer via4 used in SPECIALNETS: {'via5_6_1740_3000_1_1_1600_1600': 480, 'via5_6_1740_1710_1_1_1600_1600': 4, 'via5_6_3000_3000_1_1_1600_1600': 2720, 'via5_6_1740_2130_1_1_1600_1600': 6}
+   via5_6_1740_1710_1_1_1600_1600 (DEF VIAS): 0 cuts per via (RECT count); 4 uses
+   via5_6_1740_2130_1_1_1600_1600 (DEF VIAS): 0 cuts per via (RECT count); 6 uses
+   via5_6_1740_3000_1_1_1600_1600 (DEF VIAS): 0 cuts per via (RECT count); 480 uses
+   via5_6_3000_3000_1_1_1600_1600 (DEF VIAS): 0 cuts per via (RECT count); 2720 uses
+   M4M5_PR (tech LEF via): 1 via4 cut(s) per via; 0 uses in SPECIALNETS
+   M4M5_PR_R (tech LEF via): 1 via4 cut(s) per via; 0 uses in SPECIALNETS
+   M4M5_PR_M (tech LEF via): 1 via4 cut(s) per via; 0 uses in SPECIALNETS
+   M4M5_PR_MR (tech LEF via): 1 via4 cut(s) per via; 0 uses in SPECIALNETS
+   M4M5_PR_C (tech LEF via): 1 via4 cut(s) per via; 0 uses in SPECIALNETS
+   tech LEF vias with a via4 cut: 5
+== E8: LIM-20 lines (repo, tracked files):
+docs/DECISIONS.md:877:## LIM-20  Clock source model, clock-tree slew target, PnR fanout margin
+docs/DECISIONS.md:883:After LIM-20, clock-net fanout was the only fanout violation left (11 branch nets over 14 at CTS, worst 23). Clustering size 16 (the project setting) vs 12 left the cluster count unchanged (384 vs 3
+docs/PROBLEMS_SOLVED.md:22:| The clock input was modelled as a data input driven by inv_2 (1.05 ns at the clock root) | The SDC drove every input, clk included, with the same cell | clk excluded from the drive model and 
+docs/SDC_HISTORY.md:298:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/SDC_HISTORY.md:663:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/SDC_HISTORY.md:673:set_max_fanout     10   [current_design]   ;# PnR only (LIM-20, LIM-22, R1): room for up to 6 antenna diodes added after repair; signoff SDC keeps 16
+docs/SDC_RATIONALE.md:13:| set_input_transition on clk | 0.15 ns | The clk pin is driven by a clock source, not a logic cell; the old inv_2 model gave 1.05 ns at the clock root | LIM-20 |
+docs/SDC_RATIONALE.md:33:| set_max_fanout | 16 | 10 | Antenna diodes added after repair count as loads. A net with 12 logic loads plus 5 diodes reached 17 in run 9; PnR 10 leaves room for 6 | docs/evidence/signoff_run9_2
+docs/WAIVERS.md:43:| LIM-20, LIM-21 | Clock source model, clock-tree slew target, sink clustering 13 / 100 um | Clock slew and clock fanout violations measured and removed | DECISIONS.md |
+docs/evidence/cts_clustering_2026-09-28/summary.txt:2:All runs: RC calibration loaded (LIM-19). Runs after 4d0708f: PnR SDC max_fanout 14, clk input transition 0.15, CTS_MAX_SLEW 0.5 (LIM-20). Config before LIM-21: size 
+docs/evidence/period_sweep_2026-10-08/sweep/sdc18/constraints.sdc:286:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/period_sweep_2026-10-08/sweep/sdc18/constraints_pnr.sdc:286:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/period_sweep_2026-10-08/sweep/sdc18/constraints_pnr.sdc:296:set_max_fanout     10   [current_design]   ;# PnR only (LIM-20, LIM-22, R1): room for up to 6 antenna diodes added after repair; signoff SDC keeps
+docs/evidence/period_sweep_2026-10-08/sweep/sdc19/constraints.sdc:286:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/period_sweep_2026-10-08/sweep/sdc19/constraints_pnr.sdc:286:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/period_sweep_2026-10-08/sweep/sdc19/constraints_pnr.sdc:296:set_max_fanout     10   [current_design]   ;# PnR only (LIM-20, LIM-22, R1): room for up to 6 antenna diodes added after repair; signoff SDC keeps
+docs/evidence/period_sweep_2026-10-08/sweep/sdc20/constraints.sdc:286:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/period_sweep_2026-10-08/sweep/sdc20/constraints_pnr.sdc:286:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/period_sweep_2026-10-08/sweep/sdc20/constraints_pnr.sdc:296:set_max_fanout     10   [current_design]   ;# PnR only (LIM-20, LIM-22, R1): room for up to 6 antenna diodes added after repair; signoff SDC keeps
+docs/evidence/phase2_noise_20ns_2026-10-01/sdc20/constraints.sdc:286:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/phase2_noise_20ns_2026-10-01/sdc20/constraints_pnr.sdc:286:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/phase2_noise_20ns_2026-10-01/sdc20/constraints_pnr.sdc:296:set_max_fanout     10   [current_design]   ;# PnR only (LIM-20, LIM-22, R1): room for up to 6 antenna diodes added after repair; signoff SDC keeps 
+docs/evidence/phase2_rqpipe_2026-10-07/pressure15/constraints.sdc:286:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/phase2_rqpipe_2026-10-07/pressure15/constraints_pnr.sdc:286:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/phase2_rqpipe_2026-10-07/pressure15/constraints_pnr.sdc:296:set_max_fanout     10   [current_design]   ;# PnR only (LIM-20, LIM-22, R1): room for up to 6 antenna diodes added after repair; signoff SDC keeps
+docs/evidence/sdc_19ns_2026-10-08/diff_values_and_rationale.txt:347:-# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/sdc_19ns_2026-10-08/diff_values_and_rationale.txt:350:+# set_clock_transition (LIM-20). Output load 0.05 pF.
+docs/evidence/sdc_19ns_2026-10-08/diff_values_and_rationale.txt:732:-# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/sdc_19ns_2026-10-08/diff_values_and_rationale.txt:735:+# set_clock_transition (LIM-20). Output load 0.05 pF.
+docs/evidence/sdc_19ns_2026-10-08/diff_values_and_rationale.txt:743:+# PnR design-rule limits, tighter than signoff (LIM-20, LIM-22).
+docs/evidence/sdc_19ns_2026-10-08/diff_values_and_rationale.txt:745: set_max_fanout     10   [current_design]   ;# PnR only (LIM-20, LIM-22, R1): room for up to 6 antenna diodes added after repair; signoff SDC keeps 16
+docs/evidence/sdc_19ns_2026-10-08/gen_sdc_2026-10-01.py:38:                      '# set_clock_transition (LIM-20). Output load 0.05 pF.']),
+docs/evidence/sdc_19ns_2026-10-08/gen_sdc_2026-10-01.py:44:       'syn/constraints_pnr.sdc': ['# PnR design-rule limits, tighter than signoff (LIM-20, LIM-22).']}
+docs/evidence/sdc_derate_n2_2026-09-29/src/constraints_fullderate.sdc:284:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/signoff_run7_2026-09-28/summary.txt:1:Run so_9cb842f (config 9cb842f: LIM-19 RC calibration, LIM-20 clock source + CTS_MAX_SLEW 0.5 + PnR SDC fanout 14, LIM-21 clustering 13 / 100 um). Launched 12:55:31, wa
+docs/evidence/sta_canary_2026-10-02/constraints_canary.sdc:286:# 2026-09-28 (LIM-20): clk is driven by a clock source, not a logic inverter. Run so_4187da2 showed the inv_2 model on clk
+docs/evidence/worst_paths_19ns_2026-10-12/s1523.out:5:43:# set_clock_transition (LIM-20). Output load 0.05 pF.
+scripts/gen_sdc.py:41:                      '# set_clock_transition (LIM-20). Output load 0.05 pF.']),
+scripts/gen_sdc.py:47:       'syn/constraints_pnr.sdc': ['# PnR design-rule limits, tighter than signoff (LIM-20, LIM-22).']}
+syn/constraints.sdc:43:# set_clock_transition (LIM-20). Output load 0.05 pF.
+syn/constraints_pnr.sdc:43:# set_clock_transition (LIM-20). Output load 0.05 pF.
+syn/constraints_pnr.sdc:48:# PnR design-rule limits, tighter than signoff (LIM-20, LIM-22).
+syn/constraints_pnr.sdc:50:set_max_fanout     10   [current_design]   ;# PnR only (LIM-20, LIM-22, R1): room for up to 6 antenna diodes added after repair; signoff SDC keeps 16
+== E8: is LIM-20 a heading or row in WAIVERS.md: docs/WAIVERS.md:1 (none means 0)
