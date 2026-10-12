@@ -1,0 +1,366 @@
+rm -f /home/ak_4682/scratch/s1454/res0.xml
+"make" -f Makefile.gls /home/ak_4682/scratch/s1454/res0.xml
+make[1]: Entering directory '/home/ak_4682/mnist_cnn_asic/tb/test_top'
+mkdir -p /home/ak_4682/scratch/s1454/build0
+/usr/bin/iverilog -o /home/ak_4682/scratch/s1454/build0/sim.vvp -s mnist_cnn_top -g2012 -DFUNCTIONAL -DUNIT_DELAY=#1 -f /home/ak_4682/scratch/s1454/build0/cmds.f  /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v /home/ak_4682/mnist_cnn_asic/tb/test_top/sram_quiet.v /home/ak_4682/scratch/s1454/mnist_cnn_top.nl.v
+/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f /home/ak_4682/scratch/s1454/res0.xml
+COCOTB_TEST_MODULES=test_gls_list COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=mnist_cnn_top TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -m libcocotbvpi_icarus   /home/ak_4682/scratch/s1454/build0/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.10.14 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb                             Seeding Python random module with 1791481260
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ak_4682/.local/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_gls_list.test_gls_list (1/1)
+     0.00ns WARNING  py.warnings                        /home/ak_4682/mnist_cnn_asic/tb/test_top/test_gls_list.py:28: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    90.00ns INFO     test                               LIST n=167 already_done=0 todo=167 first=[0, 3, 6]
+3506240.00ns INFO     test                               Image 0: RTL_output=7 at cycle=68866
+3506240.00ns INFO     test                               SHARD_RESULT 0,7,7,7,3506150,1636.5
+7012490.00ns INFO     test                               Image 3: RTL_output=0 at cycle=68866
+7012490.00ns INFO     test                               SHARD_RESULT 3,0,0,0,3506150,1749.0
+10518740.00ns INFO     test                               Image 6: RTL_output=4 at cycle=68866
+10518740.00ns INFO     test                               SHARD_RESULT 6,4,4,4,3506150,1758.8
+14024990.00ns INFO     test                               Image 9: RTL_output=9 at cycle=68866
+14024990.00ns INFO     test                               SHARD_RESULT 9,9,9,9,3506150,1701.6
+17531240.00ns INFO     test                               Image 12: RTL_output=9 at cycle=68866
+17531240.00ns INFO     test                               SHARD_RESULT 12,9,9,9,3506150,1674.6
+21037490.00ns INFO     test                               Image 15: RTL_output=5 at cycle=68866
+21037490.00ns INFO     test                               SHARD_RESULT 15,5,5,5,3506150,1710.2
+24543740.00ns INFO     test                               Image 18: RTL_output=3 at cycle=68866
+24543740.00ns INFO     test                               SHARD_RESULT 18,3,3,3,3506150,1741.7
+28049990.00ns INFO     test                               Image 21: RTL_output=6 at cycle=68866
+28049990.00ns INFO     test                               SHARD_RESULT 21,6,6,6,3506150,1681.4
+31556240.00ns INFO     test                               Image 24: RTL_output=4 at cycle=68866
+31556240.00ns INFO     test                               SHARD_RESULT 24,4,4,4,3506150,1729.6
+35062490.00ns INFO     test                               Image 27: RTL_output=4 at cycle=68866
+35062490.00ns INFO     test                               SHARD_RESULT 27,4,4,4,3506150,1344.9
+38568740.00ns INFO     test                               Image 30: RTL_output=3 at cycle=68866
+38568740.00ns INFO     test                               SHARD_RESULT 30,3,3,3,3506150,1238.2
+42074990.00ns INFO     test                               Image 33: RTL_output=4 at cycle=68866
+42074990.00ns INFO     test                               SHARD_RESULT 33,4,4,4,3506150,1245.7
+45581240.00ns INFO     test                               Image 36: RTL_output=7 at cycle=68866
+45581240.00ns INFO     test                               SHARD_RESULT 36,7,7,7,3506150,1234.1
+49087490.00ns INFO     test                               Image 39: RTL_output=1 at cycle=68866
+49087490.00ns INFO     test                               SHARD_RESULT 39,1,1,1,3506150,1221.4
+52593740.00ns INFO     test                               Image 42: RTL_output=4 at cycle=68866
+52593740.00ns INFO     test                               SHARD_RESULT 42,4,4,4,3506150,1258.4
+56099990.00ns INFO     test                               Image 45: RTL_output=5 at cycle=68866
+56099990.00ns INFO     test                               SHARD_RESULT 45,5,5,5,3506150,1235.5
+59606240.00ns INFO     test                               Image 48: RTL_output=4 at cycle=68866
+59606240.00ns INFO     test                               SHARD_RESULT 48,4,4,4,3506150,1255.4
+63112490.00ns INFO     test                               Image 51: RTL_output=3 at cycle=68866
+63112490.00ns INFO     test                               SHARD_RESULT 51,3,3,3,3506150,1267.9
+66618740.00ns INFO     test                               Image 54: RTL_output=6 at cycle=68866
+66618740.00ns INFO     test                               SHARD_RESULT 54,6,6,6,3506150,1243.7
+70124990.00ns INFO     test                               Image 57: RTL_output=1 at cycle=68866
+70124990.00ns INFO     test                               SHARD_RESULT 57,1,1,1,3506150,1229.3
+73631240.00ns INFO     test                               Image 60: RTL_output=7 at cycle=68866
+73631240.00ns INFO     test                               SHARD_RESULT 60,7,7,7,3506150,1241.9
+77137490.00ns INFO     test                               Image 63: RTL_output=3 at cycle=68866
+77137490.00ns INFO     test                               SHARD_RESULT 63,3,3,3,3506150,1232.5
+80643740.00ns INFO     test                               Image 66: RTL_output=6 at cycle=68866
+80643740.00ns INFO     test                               SHARD_RESULT 66,6,6,6,3506150,1248.1
+84149990.00ns INFO     test                               Image 69: RTL_output=0 at cycle=68866
+84149990.00ns INFO     test                               SHARD_RESULT 69,0,0,0,3506150,1242.0
+87656240.00ns INFO     test                               Image 72: RTL_output=2 at cycle=68866
+87656240.00ns INFO     test                               SHARD_RESULT 72,2,2,2,3506150,1219.2
+91162490.00ns INFO     test                               Image 75: RTL_output=7 at cycle=68866
+91162490.00ns INFO     test                               SHARD_RESULT 75,7,7,7,3506150,1223.3
+94668740.00ns INFO     test                               Image 78: RTL_output=9 at cycle=68866
+94668740.00ns INFO     test                               SHARD_RESULT 78,9,9,9,3506150,1353.4
+98174990.00ns INFO     test                               Image 81: RTL_output=6 at cycle=68866
+98174990.00ns INFO     test                               SHARD_RESULT 81,6,6,6,3506150,1274.7
+101681240.00ns INFO     test                               Image 84: RTL_output=8 at cycle=68866
+101681240.00ns INFO     test                               SHARD_RESULT 84,8,8,8,3506150,1248.5
+105187490.00ns INFO     test                               Image 87: RTL_output=3 at cycle=68866
+105187490.00ns INFO     test                               SHARD_RESULT 87,3,3,3,3506150,1247.0
+108693740.00ns INFO     test                               Image 90: RTL_output=3 at cycle=68866
+108693740.00ns INFO     test                               SHARD_RESULT 90,3,3,3,3506150,1231.4
+112199990.00ns INFO     test                               Image 93: RTL_output=3 at cycle=68866
+112199990.00ns INFO     test                               SHARD_RESULT 93,3,3,3,3506150,1238.3
+115706240.00ns INFO     test                               Image 96: RTL_output=1 at cycle=68866
+115706240.00ns INFO     test                               SHARD_RESULT 96,1,1,1,3506150,1262.4
+119212490.00ns INFO     test                               Image 99: RTL_output=9 at cycle=68866
+119212490.00ns INFO     test                               SHARD_RESULT 99,9,9,9,3506150,1233.3
+122718740.00ns INFO     test                               Image 102: RTL_output=5 at cycle=68866
+122718740.00ns INFO     test                               SHARD_RESULT 102,5,5,5,3506150,1226.0
+126224990.00ns INFO     test                               Image 105: RTL_output=9 at cycle=68866
+126224990.00ns INFO     test                               SHARD_RESULT 105,9,9,9,3506150,1251.2
+129731240.00ns INFO     test                               Image 108: RTL_output=9 at cycle=68866
+129731240.00ns INFO     test                               SHARD_RESULT 108,9,9,9,3506150,1230.2
+133237490.00ns INFO     test                               Image 111: RTL_output=7 at cycle=68866
+133237490.00ns INFO     test                               SHARD_RESULT 111,7,7,7,3506150,1233.8
+136743740.00ns INFO     test                               Image 114: RTL_output=7 at cycle=68866
+136743740.00ns INFO     test                               SHARD_RESULT 114,7,7,7,3506150,1752.9
+140249990.00ns INFO     test                               Image 117: RTL_output=4 at cycle=68866
+140249990.00ns INFO     test                               SHARD_RESULT 117,4,4,4,3506150,1393.9
+143756240.00ns INFO     test                               Image 120: RTL_output=5 at cycle=68866
+143756240.00ns INFO     test                               SHARD_RESULT 120,5,5,5,3506150,1252.6
+147262490.00ns INFO     test                               Image 123: RTL_output=6 at cycle=68866
+147262490.00ns INFO     test                               SHARD_RESULT 123,6,6,6,3506150,1242.7
+150768740.00ns INFO     test                               Image 126: RTL_output=0 at cycle=68866
+150768740.00ns INFO     test                               SHARD_RESULT 126,0,0,0,3506150,1239.9
+154274990.00ns INFO     test                               Image 129: RTL_output=5 at cycle=68866
+154274990.00ns INFO     test                               SHARD_RESULT 129,5,5,5,3506150,1234.9
+157781240.00ns INFO     test                               Image 132: RTL_output=5 at cycle=68866
+157781240.00ns INFO     test                               SHARD_RESULT 132,5,5,5,3506150,1242.6
+161287490.00ns INFO     test                               Image 135: RTL_output=1 at cycle=68866
+161287490.00ns INFO     test                               SHARD_RESULT 135,1,1,1,3506150,1241.3
+164793740.00ns INFO     test                               Image 138: RTL_output=6 at cycle=68866
+164793740.00ns INFO     test                               SHARD_RESULT 138,6,6,6,3506150,1240.4
+168299990.00ns INFO     test                               Image 141: RTL_output=7 at cycle=68866
+168299990.00ns INFO     test                               SHARD_RESULT 141,7,7,7,3506150,1521.1
+171806240.00ns INFO     test                               Image 144: RTL_output=7 at cycle=68866
+171806240.00ns INFO     test                               SHARD_RESULT 144,7,7,7,3506150,1227.1
+175312490.00ns INFO     test                               Image 147: RTL_output=2 at cycle=68866
+175312490.00ns INFO     test                               SHARD_RESULT 147,2,2,2,3506150,1265.5
+178818740.00ns INFO     test                               Image 150: RTL_output=9 at cycle=68866
+178818740.00ns INFO     test                               SHARD_RESULT 150,9,9,9,3506150,1238.2
+182324990.00ns INFO     test                               Image 153: RTL_output=5 at cycle=68866
+182324990.00ns INFO     test                               SHARD_RESULT 153,5,5,5,3506150,1253.9
+185831240.00ns INFO     test                               Image 156: RTL_output=6 at cycle=68866
+185831240.00ns INFO     test                               SHARD_RESULT 156,6,6,6,3506150,1266.4
+189337490.00ns INFO     test                               Image 159: RTL_output=4 at cycle=68866
+189337490.00ns INFO     test                               SHARD_RESULT 159,4,4,4,3506150,1232.8
+192843740.00ns INFO     test                               Image 162: RTL_output=5 at cycle=68866
+192843740.00ns INFO     test                               SHARD_RESULT 162,5,5,5,3506150,1270.8
+196349990.00ns INFO     test                               Image 165: RTL_output=5 at cycle=68866
+196349990.00ns INFO     test                               SHARD_RESULT 165,5,5,5,3506150,1293.0
+199856240.00ns INFO     test                               Image 168: RTL_output=1 at cycle=68866
+199856240.00ns INFO     test                               SHARD_RESULT 168,1,1,1,3506150,1243.6
+203362490.00ns INFO     test                               Image 171: RTL_output=7 at cycle=68866
+203362490.00ns INFO     test                               SHARD_RESULT 171,7,7,7,3506150,1270.4
+206868740.00ns INFO     test                               Image 174: RTL_output=2 at cycle=68866
+206868740.00ns INFO     test                               SHARD_RESULT 174,2,2,2,3506150,1344.6
+210374990.00ns INFO     test                               Image 177: RTL_output=8 at cycle=68866
+210374990.00ns INFO     test                               SHARD_RESULT 177,8,8,8,3506150,1238.1
+213881240.00ns INFO     test                               Image 180: RTL_output=1 at cycle=68866
+213881240.00ns INFO     test                               SHARD_RESULT 180,1,1,1,3506150,1216.4
+217387490.00ns INFO     test                               Image 183: RTL_output=0 at cycle=68866
+217387490.00ns INFO     test                               SHARD_RESULT 183,0,0,0,3506150,1244.2
+220893740.00ns INFO     test                               Image 186: RTL_output=2 at cycle=68866
+220893740.00ns INFO     test                               SHARD_RESULT 186,2,2,2,3506150,1436.6
+224399990.00ns INFO     test                               Image 189: RTL_output=1 at cycle=68866
+224399990.00ns INFO     test                               SHARD_RESULT 189,1,1,1,3506150,1992.4
+227906240.00ns INFO     test                               Image 192: RTL_output=0 at cycle=68866
+227906240.00ns INFO     test                               SHARD_RESULT 192,0,0,0,3506150,2149.1
+231412490.00ns INFO     test                               Image 195: RTL_output=3 at cycle=68866
+231412490.00ns INFO     test                               SHARD_RESULT 195,3,3,3,3506150,1994.2
+234918740.00ns INFO     test                               Image 198: RTL_output=4 at cycle=68866
+234918740.00ns INFO     test                               SHARD_RESULT 198,4,4,4,3506150,1857.8
+238424990.00ns INFO     test                               Image 201: RTL_output=6 at cycle=68866
+238424990.00ns INFO     test                               SHARD_RESULT 201,6,6,6,3506150,1306.0
+241931240.00ns INFO     test                               Image 204: RTL_output=1 at cycle=68866
+241931240.00ns INFO     test                               SHARD_RESULT 204,1,1,1,3506150,1249.6
+245437490.00ns INFO     test                               Image 207: RTL_output=5 at cycle=68866
+245437490.00ns INFO     test                               SHARD_RESULT 207,5,5,5,3506150,1272.1
+248943740.00ns INFO     test                               Image 210: RTL_output=4 at cycle=68866
+248943740.00ns INFO     test                               SHARD_RESULT 210,4,4,4,3506150,1242.3
+252449990.00ns INFO     test                               Image 213: RTL_output=3 at cycle=68866
+252449990.00ns INFO     test                               SHARD_RESULT 213,3,3,3,3506150,1260.1
+255956240.00ns INFO     test                               Image 216: RTL_output=3 at cycle=68866
+255956240.00ns INFO     test                               SHARD_RESULT 216,3,3,3,3506150,1263.5
+259462490.00ns INFO     test                               Image 219: RTL_output=5 at cycle=68866
+259462490.00ns INFO     test                               SHARD_RESULT 219,5,5,5,3506150,1264.0
+262968740.00ns INFO     test                               Image 222: RTL_output=2 at cycle=68866
+262968740.00ns INFO     test                               SHARD_RESULT 222,2,2,2,3506150,1277.4
+266474990.00ns INFO     test                               Image 225: RTL_output=2 at cycle=68866
+266474990.00ns INFO     test                               SHARD_RESULT 225,2,2,2,3506150,1285.0
+269981240.00ns INFO     test                               Image 228: RTL_output=1 at cycle=68866
+269981240.00ns INFO     test                               SHARD_RESULT 228,1,1,1,3506150,1245.1
+273487490.00ns INFO     test                               Image 231: RTL_output=3 at cycle=68866
+273487490.00ns INFO     test                               SHARD_RESULT 231,3,3,3,3506150,1258.7
+276993740.00ns INFO     test                               Image 234: RTL_output=7 at cycle=68866
+276993740.00ns INFO     test                               SHARD_RESULT 234,7,7,7,3506150,1284.6
+280499990.00ns INFO     test                               Image 237: RTL_output=2 at cycle=68866
+280499990.00ns INFO     test                               SHARD_RESULT 237,2,2,2,3506150,1263.8
+284006240.00ns INFO     test                               Image 240: RTL_output=5 at cycle=68866
+284006240.00ns INFO     test                               SHARD_RESULT 240,5,5,5,3506150,1490.7
+287512490.00ns INFO     test                               Image 243: RTL_output=7 at cycle=68866
+287512490.00ns INFO     test                               SHARD_RESULT 243,7,7,7,3506150,1815.4
+291018740.00ns INFO     test                               Image 246: RTL_output=0 at cycle=68866
+291018740.00ns INFO     test                               SHARD_RESULT 246,0,0,0,3506150,1806.7
+294524990.00ns INFO     test                               Image 249: RTL_output=2 at cycle=68866
+294524990.00ns INFO     test                               SHARD_RESULT 249,2,2,2,3506150,1805.3
+298031240.00ns INFO     test                               Image 252: RTL_output=9 at cycle=68866
+298031240.00ns INFO     test                               SHARD_RESULT 252,9,9,9,3506150,1802.5
+301537490.00ns INFO     test                               Image 255: RTL_output=7 at cycle=68866
+301537490.00ns INFO     test                               SHARD_RESULT 255,7,7,7,3506150,5455.3
+305043740.00ns INFO     test                               Image 258: RTL_output=2 at cycle=68866
+305043740.00ns INFO     test                               SHARD_RESULT 258,2,2,2,3506150,1224.0
+308549990.00ns INFO     test                               Image 261: RTL_output=5 at cycle=68866
+308549990.00ns INFO     test                               SHARD_RESULT 261,5,5,5,3506150,1213.8
+312056240.00ns INFO     test                               Image 264: RTL_output=9 at cycle=68866
+312056240.00ns INFO     test                               SHARD_RESULT 264,9,9,9,3506150,1237.7
+315562490.00ns INFO     test                               Image 267: RTL_output=1 at cycle=68866
+315562490.00ns INFO     test                               SHARD_RESULT 267,1,1,1,3506150,1209.3
+319068740.00ns INFO     test                               Image 270: RTL_output=3 at cycle=68866
+319068740.00ns INFO     test                               SHARD_RESULT 270,3,3,3,3506150,1232.2
+322574990.00ns INFO     test                               Image 273: RTL_output=9 at cycle=68866
+322574990.00ns INFO     test                               SHARD_RESULT 273,9,9,9,3506150,1247.2
+326081240.00ns INFO     test                               Image 276: RTL_output=1 at cycle=68866
+326081240.00ns INFO     test                               SHARD_RESULT 276,1,1,1,3506150,1217.7
+329587490.00ns INFO     test                               Image 279: RTL_output=1 at cycle=68866
+329587490.00ns INFO     test                               SHARD_RESULT 279,1,1,1,3506150,1197.5
+333093740.00ns INFO     test                               Image 282: RTL_output=7 at cycle=68866
+333093740.00ns INFO     test                               SHARD_RESULT 282,7,7,7,3506150,1254.0
+336599990.00ns INFO     test                               Image 285: RTL_output=2 at cycle=68866
+336599990.00ns INFO     test                               SHARD_RESULT 285,2,2,2,3506150,1250.2
+340106240.00ns INFO     test                               Image 288: RTL_output=1 at cycle=68866
+340106240.00ns INFO     test                               SHARD_RESULT 288,1,1,1,3506150,1251.2
+343612490.00ns INFO     test                               Image 291: RTL_output=2 at cycle=68866
+343612490.00ns INFO     test                               SHARD_RESULT 291,2,2,2,3506150,1371.8
+347118740.00ns INFO     test                               Image 294: RTL_output=0 at cycle=68866
+347118740.00ns INFO     test                               SHARD_RESULT 294,0,0,0,3506150,1648.1
+350624990.00ns INFO     test                               Image 297: RTL_output=0 at cycle=68866
+350624990.00ns INFO     test                               SHARD_RESULT 297,0,0,0,3506150,1738.0
+354131240.00ns INFO     test                               Image 300: RTL_output=4 at cycle=68866
+354131240.00ns INFO     test                               SHARD_RESULT 300,4,4,4,3506150,1724.0
+357637490.00ns INFO     test                               Image 303: RTL_output=2 at cycle=68866
+357637490.00ns INFO     test                               SHARD_RESULT 303,2,2,2,3506150,1340.5
+361143740.00ns INFO     test                               Image 306: RTL_output=2 at cycle=68866
+361143740.00ns INFO     test                               SHARD_RESULT 306,2,2,2,3506150,1509.6
+364649990.00ns INFO     test                               Image 309: RTL_output=3 at cycle=68866
+364649990.00ns INFO     test                               SHARD_RESULT 309,3,3,3,3506150,1718.5
+368156240.00ns INFO     test                               Image 312: RTL_output=0 at cycle=68866
+368156240.00ns INFO     test                               SHARD_RESULT 312,0,0,0,3506150,1738.8
+371662490.00ns INFO     test                               Image 315: RTL_output=9 at cycle=68866
+371662490.00ns INFO     test                               SHARD_RESULT 315,9,9,9,3506150,1421.2
+375168740.00ns INFO     test                               Image 318: RTL_output=2 at cycle=68866
+375168740.00ns INFO     test                               SHARD_RESULT 318,2,2,2,3506150,1232.0
+378674990.00ns INFO     test                               Image 321: RTL_output=2 at cycle=68866
+378674990.00ns INFO     test                               SHARD_RESULT 321,2,2,2,3506150,1218.7
+382181240.00ns INFO     test                               Image 324: RTL_output=0 at cycle=68866
+382181240.00ns INFO     test                               SHARD_RESULT 324,0,0,0,3506150,1229.9
+385687490.00ns INFO     test                               Image 327: RTL_output=0 at cycle=68866
+385687490.00ns INFO     test                               SHARD_RESULT 327,0,0,0,3506150,1239.1
+389193740.00ns INFO     test                               Image 330: RTL_output=1 at cycle=68866
+389193740.00ns INFO     test                               SHARD_RESULT 330,1,1,1,3506150,1242.0
+392699990.00ns INFO     test                               Image 333: RTL_output=5 at cycle=68866
+392699990.00ns INFO     test                               SHARD_RESULT 333,5,5,5,3506150,1227.2
+396206240.00ns INFO     test                               Image 336: RTL_output=9 at cycle=68866
+396206240.00ns INFO     test                               SHARD_RESULT 336,9,9,9,3506150,1227.3
+399712490.00ns INFO     test                               Image 339: RTL_output=6 at cycle=68866
+399712490.00ns INFO     test                               SHARD_RESULT 339,6,6,6,3506150,1232.9
+403218740.00ns INFO     test                               Image 342: RTL_output=1 at cycle=68866
+403218740.00ns INFO     test                               SHARD_RESULT 342,1,1,1,3506150,1215.5
+406724990.00ns INFO     test                               Image 345: RTL_output=1 at cycle=68866
+406724990.00ns INFO     test                               SHARD_RESULT 345,1,1,1,3506150,1230.7
+410231240.00ns INFO     test                               Image 348: RTL_output=1 at cycle=68866
+410231240.00ns INFO     test                               SHARD_RESULT 348,1,1,1,3506150,1278.6
+413737490.00ns INFO     test                               Image 351: RTL_output=5 at cycle=68866
+413737490.00ns INFO     test                               SHARD_RESULT 351,5,5,5,3506150,1257.4
+417243740.00ns INFO     test                               Image 354: RTL_output=1 at cycle=68866
+417243740.00ns INFO     test                               SHARD_RESULT 354,1,1,1,3506150,1261.2
+420749990.00ns INFO     test                               Image 357: RTL_output=1 at cycle=68866
+420749990.00ns INFO     test                               SHARD_RESULT 357,1,1,1,3506150,1789.7
+424256240.00ns INFO     test                               Image 360: RTL_output=4 at cycle=68866
+424256240.00ns INFO     test                               SHARD_RESULT 360,4,4,4,3506150,1762.6
+427762490.00ns INFO     test                               Image 363: RTL_output=2 at cycle=68866
+427762490.00ns INFO     test                               SHARD_RESULT 363,2,2,2,3506150,1462.6
+431268740.00ns INFO     test                               Image 366: RTL_output=6 at cycle=68866
+431268740.00ns INFO     test                               SHARD_RESULT 366,6,6,6,3506150,1253.0
+434774990.00ns INFO     test                               Image 369: RTL_output=3 at cycle=68866
+434774990.00ns INFO     test                               SHARD_RESULT 369,3,3,3,3506150,1257.1
+438281240.00ns INFO     test                               Image 372: RTL_output=0 at cycle=68866
+438281240.00ns INFO     test                               SHARD_RESULT 372,0,0,0,3506150,1241.4
+441787490.00ns INFO     test                               Image 375: RTL_output=5 at cycle=68866
+441787490.00ns INFO     test                               SHARD_RESULT 375,5,5,5,3506150,1351.4
+445293740.00ns INFO     test                               Image 378: RTL_output=1 at cycle=68866
+445293740.00ns INFO     test                               SHARD_RESULT 378,1,1,1,3506150,1292.9
+448799990.00ns INFO     test                               Image 381: RTL_output=3 at cycle=68866
+448799990.00ns INFO     test                               SHARD_RESULT 381,3,3,3,3506150,1242.1
+452306240.00ns INFO     test                               Image 384: RTL_output=6 at cycle=68866
+452306240.00ns INFO     test                               SHARD_RESULT 384,6,6,6,3506150,1226.2
+455812490.00ns INFO     test                               Image 387: RTL_output=2 at cycle=68866
+455812490.00ns INFO     test                               SHARD_RESULT 387,2,2,2,3506150,1228.1
+459318740.00ns INFO     test                               Image 390: RTL_output=2 at cycle=68866
+459318740.00ns INFO     test                               SHARD_RESULT 390,2,2,2,3506150,1233.6
+462824990.00ns INFO     test                               Image 393: RTL_output=1 at cycle=68866
+462824990.00ns INFO     test                               SHARD_RESULT 393,1,1,1,3506150,1221.2
+466331240.00ns INFO     test                               Image 396: RTL_output=2 at cycle=68866
+466331240.00ns INFO     test                               SHARD_RESULT 396,2,2,2,3506150,1232.1
+469837490.00ns INFO     test                               Image 399: RTL_output=4 at cycle=68866
+469837490.00ns INFO     test                               SHARD_RESULT 399,4,4,4,3506150,1224.8
+473343740.00ns INFO     test                               Image 402: RTL_output=3 at cycle=68866
+473343740.00ns INFO     test                               SHARD_RESULT 402,3,3,3,3506150,1248.9
+476849990.00ns INFO     test                               Image 405: RTL_output=4 at cycle=68866
+476849990.00ns INFO     test                               SHARD_RESULT 405,4,4,4,3506150,1233.4
+480356240.00ns INFO     test                               Image 408: RTL_output=3 at cycle=68866
+480356240.00ns INFO     test                               SHARD_RESULT 408,3,3,3,3506150,1229.3
+483862490.00ns INFO     test                               Image 411: RTL_output=7 at cycle=68866
+483862490.00ns INFO     test                               SHARD_RESULT 411,7,7,7,3506150,1226.6
+487368740.00ns INFO     test                               Image 414: RTL_output=9 at cycle=68866
+487368740.00ns INFO     test                               SHARD_RESULT 414,9,9,9,3506150,1231.0
+490874990.00ns INFO     test                               Image 417: RTL_output=9 at cycle=68866
+490874990.00ns INFO     test                               SHARD_RESULT 417,9,9,9,3506150,1219.3
+494381240.00ns INFO     test                               Image 420: RTL_output=4 at cycle=68866
+494381240.00ns INFO     test                               SHARD_RESULT 420,4,4,4,3506150,1224.7
+497887490.00ns INFO     test                               Image 423: RTL_output=2 at cycle=68866
+497887490.00ns INFO     test                               SHARD_RESULT 423,2,2,2,3506150,1453.3
+501393740.00ns INFO     test                               Image 426: RTL_output=9 at cycle=68866
+501393740.00ns INFO     test                               SHARD_RESULT 426,9,9,9,3506150,1727.0
+504899990.00ns INFO     test                               Image 429: RTL_output=8 at cycle=68866
+504899990.00ns INFO     test                               SHARD_RESULT 429,8,8,8,3506150,1748.7
+508406240.00ns INFO     test                               Image 432: RTL_output=4 at cycle=68866
+508406240.00ns INFO     test                               SHARD_RESULT 432,4,4,4,3506150,1724.8
+511912490.00ns INFO     test                               Image 435: RTL_output=8 at cycle=68866
+511912490.00ns INFO     test                               SHARD_RESULT 435,8,8,8,3506150,1746.6
+515418740.00ns INFO     test                               Image 438: RTL_output=7 at cycle=68866
+515418740.00ns INFO     test                               SHARD_RESULT 438,7,7,7,3506150,1737.9
+518924990.00ns INFO     test                               Image 441: RTL_output=0 at cycle=68866
+518924990.00ns INFO     test                               SHARD_RESULT 441,0,0,0,3506150,8278.9
+522431240.00ns INFO     test                               Image 444: RTL_output=2 at cycle=68866
+522431240.00ns INFO     test                               SHARD_RESULT 444,2,2,2,3506150,1201.6
+525937490.00ns INFO     test                               Image 447: RTL_output=4 at cycle=68866
+525937490.00ns INFO     test                               SHARD_RESULT 447,4,4,4,3506150,1195.3
+529443740.00ns INFO     test                               Image 450: RTL_output=3 at cycle=68866
+529443740.00ns INFO     test                               SHARD_RESULT 450,3,3,3,3506150,1225.0
+532949990.00ns INFO     test                               Image 453: RTL_output=3 at cycle=68866
+532949990.00ns INFO     test                               SHARD_RESULT 453,3,3,3,3506150,1210.8
+536456240.00ns INFO     test                               Image 456: RTL_output=2 at cycle=68866
+536456240.00ns INFO     test                               SHARD_RESULT 456,2,2,2,3506150,1210.9
+539962490.00ns INFO     test                               Image 459: RTL_output=0 at cycle=68866
+539962490.00ns INFO     test                               SHARD_RESULT 459,0,0,0,3506150,1243.1
+543468740.00ns INFO     test                               Image 462: RTL_output=6 at cycle=68866
+543468740.00ns INFO     test                               SHARD_RESULT 462,6,6,6,3506150,1219.2
+546974990.00ns INFO     test                               Image 465: RTL_output=8 at cycle=68866
+546974990.00ns INFO     test                               SHARD_RESULT 465,8,8,8,3506150,1220.4
+550481240.00ns INFO     test                               Image 468: RTL_output=7 at cycle=68866
+550481240.00ns INFO     test                               SHARD_RESULT 468,7,7,7,3506150,1270.1
+553987490.00ns INFO     test                               Image 471: RTL_output=9 at cycle=68866
+553987490.00ns INFO     test                               SHARD_RESULT 471,9,9,9,3506150,1746.8
+557493740.00ns INFO     test                               Image 474: RTL_output=8 at cycle=68866
+557493740.00ns INFO     test                               SHARD_RESULT 474,8,8,8,3506150,1857.7
+560999990.00ns INFO     test                               Image 477: RTL_output=2 at cycle=68866
+560999990.00ns INFO     test                               SHARD_RESULT 477,2,2,2,3506150,1625.4
+564506240.00ns INFO     test                               Image 480: RTL_output=1 at cycle=68866
+564506240.00ns INFO     test                               SHARD_RESULT 480,1,1,1,3506150,1284.7
+568012490.00ns INFO     test                               Image 483: RTL_output=5 at cycle=68866
+568012490.00ns INFO     test                               SHARD_RESULT 483,5,5,5,3506150,1746.3
+571518740.00ns INFO     test                               Image 486: RTL_output=8 at cycle=68866
+571518740.00ns INFO     test                               SHARD_RESULT 486,8,8,8,3506150,1861.1
+575024990.00ns INFO     test                               Image 489: RTL_output=1 at cycle=68866
+575024990.00ns INFO     test                               SHARD_RESULT 489,1,1,1,3506150,1829.4
+578531240.00ns INFO     test                               Image 492: RTL_output=2 at cycle=68866
+578531240.00ns INFO     test                               SHARD_RESULT 492,2,2,2,3506150,1618.6
+582037490.00ns INFO     test                               Image 495: RTL_output=8 at cycle=68866
+582037490.00ns INFO     test                               SHARD_RESULT 495,8,8,8,3506150,1066.8
+585543740.00ns INFO     test                               Image 498: RTL_output=0 at cycle=68866
+585543740.00ns INFO     test                               SHARD_RESULT 498,0,0,0,3506150,1158.0
+585543840.00ns WARNING  py.warnings                        /home/ak_4682/mnist_cnn_asic/tb/test_top/test_gls_list.py:19: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ak_4682/scratch/s1454/sub0.csv' mode='r' encoding='UTF-8'>
+                                                             for line in open(OUT):
+585543840.00ns INFO     test                               LIST_DONE n=167 lines_in_file=167
+585543840.00ns INFO     cocotb.regression                  test_gls_list.test_gls_list passed
+585543840.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                           ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                           **************************************************************************************
+                                                           ** test_gls_list.test_gls_list    PASS   585543840.00      240328.00       2436.44  **
+                                                           **************************************************************************************
+                                                           ** TESTS=1 PASS=1 FAIL=0 SKIP=0          585543840.00      240328.07       2436.44  **
+                                                           **************************************************************************************
+make[1]: Leaving directory '/home/ak_4682/mnist_cnn_asic/tb/test_top'

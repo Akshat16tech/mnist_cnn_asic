@@ -1,0 +1,61 @@
+== cec.sh vs the committed copy:
+2c2
+< cd /home/ak_4682/scratch/cec_nl
+---
+> cd /home/ak_4682/scratch/s1457
+8,10c8,10
+<   python3 cut_netlist.py /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/so_ef854d9/06-yosys-synthesis/mnist_cnn_top.nl.v gold_cut.v gold_top gold_rep.txt || return 1
+<   python3 cut_netlist.py /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v gate_cut.v gate_top gate_rep.txt || return 1
+<   python3 - /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/so_ef854d9_eco2/final/nl/mnist_cnn_top.nl.v gate_canary.v > canary.txt <<'PY' || return 1
+---
+>   python3 cut_netlist.py /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p51_19ns/06-yosys-synthesis/mnist_cnn_top.nl.v gold_cut.v gold_top gold_rep.txt || return 1
+>   python3 cut_netlist.py /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/nl/mnist_cnn_top.nl.v gate_cut.v gate_top gate_rep.txt || return 1
+>   python3 - /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/nl/mnist_cnn_top.nl.v gate_canary.v > canary.txt <<'PY' || return 1
+ee2ad79bea12a5c897e01f249ea6265733178df9cb234712457ec472913d0ad8  /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p51_19ns/06-yosys-synthesis/mnist_cnn_top.nl.v
+2675fa59b215fbc0e0273fc4fbe84b80cc7e87bea382cecc91b2b16e0329696b  /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/nl/mnist_cnn_top.nl.v
+== cec.sh rc 0 in 100 s
+== cec.log:
+== 23:14:09 
+source /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p51_19ns/06-yosys-synthesis/mnist_cnn_top.nl.v (module mnist_cnn_top) -> gold_top
+  SRAM output pins open        11
+  SRAMs cut                    11
+  flops cut                    2715
+  kept                         14235
+  new ports 8268
+source /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/nl/mnist_cnn_top.nl.v (module mnist_cnn_top) -> gate_top
+  SRAM output pins open        11
+  SRAMs cut                    11
+  dropped decap                125983
+  dropped diode                566
+  dropped fill                 30654
+  dropped tapvpwrvgnd          27337
+  flops cut                    2715
+  kept                         21281
+  new ports 8268
+canary: instance _22269_ changed from and2_1 to or2_1 (same pins A B X), 249 and2_1 instances in the netlist
+source gate_canary.v (module mnist_cnn_top) -> canary_top
+  SRAM output pins open        11
+  SRAMs cut                    11
+  dropped decap                125983
+  dropped diode                566
+  dropped fill                 30654
+  dropped tapvpwrvgnd          27337
+  flops cut                    2715
+  kept                         21281
+  new ports 8268
+flop and SRAM instance names identical in all three
+== 23:14:12 miter gold vs gate
+Warning: Async reset value `\SET' is not constant!
+abc rc=0
+UNSATISFIABLE  Time =     0.01 sec
+== 23:14:59 miter gold vs canary
+Warning: Async reset value `\SET' is not constant!
+abc rc=0
+SATISFIABLE (output = 0) Time =     0.01 sec
+== gold_rep.txt: FLOPS _28346_ _28347_ _28348_ _28349_ _28350_ _28351_ _28352_ _28353_ _28354_ _2;SRAMS \u_feat_buf.g_sram[0].u_sram \u_feat_buf.g_sram[1].u_sram \u_feat_buf.g_sr;
+== gate_rep.txt: FLOPS _28346_ _28347_ _28348_ _28349_ _28350_ _28351_ _28352_ _28353_ _28354_ _2;SRAMS \u_feat_buf.g_sram[0].u_sram \u_feat_buf.g_sram[1].u_sram \u_feat_buf.g_sr;
+== canary_rep.txt: FLOPS _28346_ _28347_ _28348_ _28349_ _28350_ _28351_ _28352_ _28353_ _28354_ _2;SRAMS \u_feat_buf.g_sram[0].u_sram \u_feat_buf.g_sram[1].u_sram \u_feat_buf.g_sr;
+== abc_gate: UNSATISFIABLE Time = 0.01 sec;
+== abc_canary: SATISFIABLE (output = 0) Time = 0.01 sec;
+VERDICT PASS: gate UNSAT (equivalent), canary SAT (caught), flop/SRAM names identical
+== END step 1457

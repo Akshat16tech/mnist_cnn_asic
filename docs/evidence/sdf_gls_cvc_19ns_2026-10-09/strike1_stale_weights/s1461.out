@@ -1,0 +1,21 @@
+== run_gls3.sh = committed copy
+== tb_gls.v = the copy in /home/ak_4682/mnist_cnn_asic/docs/evidence/sdf_gls_cvc_images_2026-10-05/runs/run3_sdf_max_ss_100C_1v60_i340/tb_gls.v
+== ren_escaped: netlist: 22 escaped instance names renamed mnist_cnn_top__max_ss_100C_1v60.sdf: 491 references renamed; backslashes left: 0 mnist_cnn_top__min_ff_n40C_1v95.sdf: 491 references renamed; backslashes left: 0 
+== map rows 22; backslashes left: netlist 12275, max_ss sdf 0, min_ff sdf 0
+== env_ren.sh:
+C=/home/ak_4682/scratch/cvc_probe/open-src-cvc/build64/cvc64
+V=/home/ak_4682/OpenLane/pdks/volare/sky130/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog
+NL=/home/ak_4682/scratch/s1461/ren/mnist_cnn_top.nl.v
+SRAM=/home/ak_4682/mnist_cnn_asic/tb/test_top/sram_quiet.v
+LIB=/home/ak_4682/scratch/cvc_probe/lib/sky130_fd_sc_hd_tied.v
+SDFDIR=/home/ak_4682/scratch/s1461/ren/sdf
+== weights: Phase 1 copy 6ea31994e312178c, committed (used) ce33e5b2d5e8d217
+IMG 0 label 7 golden_now 7 golden_phase1 7 SAME; pixels file 784 values, matches quantized
+IMG 340 label 5 golden_now 3 golden_phase1 3 SAME; pixels file 784 values, matches quantized
+IMG 449 label 3 golden_now 5 golden_phase1 5 SAME; pixels file 784 values, matches quantized
+IMG 460 label 5 golden_now 9 golden_phase1 9 SAME; pixels file 784 values, matches quantized
+== launched: sid 12859;  12859 01:00
+START 2026-10-08 23:21:30
+run3_sdf_max_ss_100C_1v60_19_i0
+Mem:            5929        1436        3847           4         645        4345
+== END step 1461 (9 runs in the background, about 3 h; progress: cat /home/ak_4682/scratch/s1461/result.csv)

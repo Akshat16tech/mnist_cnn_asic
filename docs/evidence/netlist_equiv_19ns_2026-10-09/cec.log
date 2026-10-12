@@ -1,0 +1,37 @@
+== 23:14:09 
+source /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p51_19ns/06-yosys-synthesis/mnist_cnn_top.nl.v (module mnist_cnn_top) -> gold_top
+  SRAM output pins open        11
+  SRAMs cut                    11
+  flops cut                    2715
+  kept                         14235
+  new ports 8268
+source /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/nl/mnist_cnn_top.nl.v (module mnist_cnn_top) -> gate_top
+  SRAM output pins open        11
+  SRAMs cut                    11
+  dropped decap                125983
+  dropped diode                566
+  dropped fill                 30654
+  dropped tapvpwrvgnd          27337
+  flops cut                    2715
+  kept                         21281
+  new ports 8268
+canary: instance _22269_ changed from and2_1 to or2_1 (same pins A B X), 249 and2_1 instances in the netlist
+source gate_canary.v (module mnist_cnn_top) -> canary_top
+  SRAM output pins open        11
+  SRAMs cut                    11
+  dropped decap                125983
+  dropped diode                566
+  dropped fill                 30654
+  dropped tapvpwrvgnd          27337
+  flops cut                    2715
+  kept                         21281
+  new ports 8268
+flop and SRAM instance names identical in all three
+== 23:14:12 miter gold vs gate
+Warning: Async reset value `\SET' is not constant!
+abc rc=0
+UNSATISFIABLE  Time =     0.01 sec
+== 23:14:59 miter gold vs canary
+Warning: Async reset value `\SET' is not constant!
+abc rc=0
+SATISFIABLE (output = 0) Time =     0.01 sec

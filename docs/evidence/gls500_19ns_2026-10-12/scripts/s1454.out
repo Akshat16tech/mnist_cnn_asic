@@ -1,0 +1,24 @@
+== lists: 167 167 166 images; union 500 distinct
+== launched: sid 12301;  12301 01:10
+== run.log:
+START 2026-10-08 23:10:52
+== processes: 3 vvp, 0 iverilog
+== sub0.log tail:
+     0.00ns WARNING  py.warnings                        /home/ak_4682/mnist_cnn_asic/tb/test_top/test_gls_list.py:28: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    90.00ns INFO     test                               LIST n=167 already_done=0 todo=167 first=[0, 3, 6]
+== sub1.log tail:
+     0.00ns WARNING  py.warnings                        /home/ak_4682/mnist_cnn_asic/tb/test_top/test_gls_list.py:28: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    90.00ns INFO     test                               LIST n=167 already_done=0 todo=167 first=[1, 4, 7]
+== sub2.log tail:
+     0.00ns WARNING  py.warnings                        /home/ak_4682/mnist_cnn_asic/tb/test_top/test_gls_list.py:28: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    90.00ns INFO     test                               LIST n=166 already_done=0 todo=166 first=[2, 5, 8]
+harness commit 522aa4d
+netlist /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/nl/mnist_cnn_top.nl.v
+netlist sha256 2675fa59b215fbc0e0273fc4fbe84b80cc7e87bea382cecc91b2b16e0329696b
+cell models /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog
+simulator Icarus Verilog version 11.0 (stable) ()
+cocotb 2.0.1
+== END step 1454 (simulation running in the background; about 68 h)
