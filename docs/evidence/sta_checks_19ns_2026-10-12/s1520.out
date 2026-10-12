@@ -1,0 +1,52 @@
+== DEF /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/final/def/mnist_cnn_top.def (44M); drivers 238
+== first STA-0323 line in s1519 run-2 log:
+4:[ERROR STA-0323] get_property NULL is not an object.
+== drivers read: 238
+== by instance-name prefix: [('clkload', 106), ('u_feat_buf', 72), ('mnist_cnn_top_', 32), ('u_weight_buf', 18), ('u_img_buf', 9), ('_', 1)]
+== by output pin: [('Y', 56), ('X', 50), ('HI', 33), ('dout0[0]', 11), ('dout0[1]', 11), ('dout0[2]', 11), ('dout0[3]', 11), ('dout0[4]', 11), ('dout0[5]', 11), ('dout0[6]', 11)]
+== DEF: masters found for 161 of 161 driver instances; (instance, pin) pairs found in NETS: 612
+== by master: [('sky130_sram_1kbyte_1rw1r_8x1024_8', 88), ('sky130_fd_sc_hd__clkbuf_4', 46), ('sky130_fd_sc_hd__conb_1', 44), ('sky130_fd_sc_hd__inv_8', 16), ('sky130_fd_sc_hd__clkinv_8', 9), ('sky130_fd_sc_hd__clkinvlp_4', 9), ('sky130_fd_sc_hd__clkinv_4', 6), ('sky130_fd_sc_hd__inv_6', 6), ('sky130_fd_sc_hd__clkinvlp_2', 5), ('sky130_fd_sc_hd__clkbuf_8', 4)]
+== by class: [('clkload_no_net', 106), ('OTHER', 88), ('tie', 44)]
+== clkload drivers in a net: 0
+   OTHER: u_feat_buf.g_sram\[0\].u_sram/dout0[0] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[0\].u_sram/dout0[1] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[0\].u_sram/dout0[2] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[0\].u_sram/dout0[3] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[0\].u_sram/dout0[4] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[0\].u_sram/dout0[5] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[0\].u_sram/dout0[6] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[0\].u_sram/dout0[7] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[1\].u_sram/dout0[0] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[1\].u_sram/dout0[1] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[1\].u_sram/dout0[2] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[1\].u_sram/dout0[3] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[1\].u_sram/dout0[4] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[1\].u_sram/dout0[5] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[1\].u_sram/dout0[6] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[1\].u_sram/dout0[7] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[2\].u_sram/dout0[0] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[2\].u_sram/dout0[1] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[2\].u_sram/dout0[2] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[2\].u_sram/dout0[3] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[2\].u_sram/dout0[4] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[2\].u_sram/dout0[5] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[2\].u_sram/dout0[6] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[2\].u_sram/dout0[7] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[3\].u_sram/dout0[0] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[3\].u_sram/dout0[1] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[3\].u_sram/dout0[2] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[3\].u_sram/dout0[3] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[3\].u_sram/dout0[4] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[3\].u_sram/dout0[5] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[3\].u_sram/dout0[6] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[3\].u_sram/dout0[7] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[4\].u_sram/dout0[0] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[4\].u_sram/dout0[1] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[4\].u_sram/dout0[2] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[4\].u_sram/dout0[3] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[4\].u_sram/dout0[4] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[4\].u_sram/dout0[5] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[4\].u_sram/dout0[6] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+   OTHER: u_feat_buf.g_sram\[4\].u_sram/dout0[7] (sky130_sram_1kbyte_1rw1r_8x1024_8, no net)
+VERDICT LISTED: 88 drivers are neither tie outputs nor clkload outputs without a net (named above, first 40)
+== python rc 2; table in /home/ak_4682/scratch/s1520/classified.tsv
