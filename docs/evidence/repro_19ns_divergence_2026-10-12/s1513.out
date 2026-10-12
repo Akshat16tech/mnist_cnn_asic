@@ -1,0 +1,53 @@
+== git (was the 6.2 commit made?)
+708d1c1 Add evidence ledger row for the one-command reproduction of the 19 ns signoff database
+4d80ed1 Add evidence for the one-command reproduction of the 19 ns signoff database from a fresh clone
+77bbe95 Add the strike 2b post-route ECO tools and inputs, the 19 ns STA body and a one-command reproduction of the signed-off database
+90d254d Add evidence ledger row for the accuracy table of the 19 ns design
+e1e4b39 Add the accuracy table of the 19 ns design: INT8 model on 10,000 images, RTL and gate level on 500
+f57dfb9 Add evidence ledger rows for the gate-level checks of the 19 ns netlist
+== status 0
+== steps: p51_19ns 74, r19 74; same names in the same order: True
+01-verilator-lint                                metrics 0 of 4 differ; files 0 of 0 differ
+02-checker-linttimingconstructs                  metrics 0 of 4 differ; files 0 of 0 differ
+03-checker-linterrors                            metrics 0 of 4 differ; files 0 of 0 differ
+04-checker-lintwarnings                          metrics 0 of 4 differ; files 0 of 0 differ
+05-yosys-jsonheader                              metrics 0 of 4 differ; files 0 of 0 differ
+06-yosys-synthesis                               metrics 0 of 8 differ; files 0 of 2 differ
+07-checker-yosysunmappedcells                    metrics 0 of 8 differ; files 0 of 0 differ
+08-checker-yosyssynthchecks                      metrics 0 of 8 differ; files 0 of 0 differ
+09-checker-netlistassignstatements               metrics 0 of 8 differ; files 0 of 0 differ
+10-openroad-checksdcfiles                        metrics 0 of 8 differ; files 0 of 0 differ
+11-openroad-checkmacroinstances                  metrics 0 of 8 differ; files 0 of 0 differ
+12-openroad-staprepnr                            metrics 0 of 80 differ; files 0 of 0 differ
+13-openroad-floorplan                            metrics 0 of 98 differ; files 0 of 5 differ
+14-odb-checkmacroantennaproperties               metrics 0 of 98 differ; files 0 of 0 differ
+15-odb-setpowerconnections                       metrics 0 of 98 differ; files 0 of 2 differ
+16-odb-manualmacroplacement                      metrics 0 of 98 differ; files 0 of 2 differ
+17-openroad-cutrows                              metrics 0 of 98 differ; files 0 of 2 differ
+18-openroad-tapendcapinsertion                   metrics 0 of 100 differ; files 0 of 5 differ
+19-odb-addpdnobstructions                        metrics 0 of 100 differ; files 0 of 0 differ
+20-openroad-generatepdn                          metrics 0 of 103 differ; files 0 of 5 differ
+21-odb-removepdnobstructions                     metrics 0 of 103 differ; files 0 of 0 differ
+22-odb-addroutingobstructions                    metrics 0 of 103 differ; files 0 of 0 differ
+23-openroad-globalplacementskipio                metrics 0 of 103 differ; files 0 of 5 differ
+24-openroad-ioplacement                          metrics 0 of 103 differ; files 0 of 0 differ
+25-odb-customioplacement                         metrics 0 of 103 differ; files 0 of 2 differ
+26-odb-applydeftemplate                          metrics 0 of 103 differ; files 0 of 0 differ
+27-openroad-globalplacement                      metrics 0 of 103 differ; files 0 of 5 differ
+28-odb-writeverilogheader                        metrics 0 of 103 differ; files 0 of 0 differ
+29-checker-powergridviolations                   metrics 0 of 103 differ; files 0 of 0 differ
+30-openroad-stamidpnr                            metrics 0 of 103 differ; files 0 of 0 differ
+31-openroad-repairdesignpostgpl                  metrics 0 of 111 differ; files 0 of 5 differ
+32-odb-manualglobalplacement                     metrics 0 of 111 differ; files 0 of 0 differ
+33-openroad-detailedplacement                    metrics 0 of 111 differ; files 0 of 5 differ
+34-openroad-cts                                  metrics 0 of 113 differ; files 2 of 5 differ ['mnist_cnn_top.def', 'mnist_cnn_top.odb']
+35-openroad-stamidpnr-1                          metrics 2 of 113 differ; files 0 of 0 differ ['power__switching__total', 'power__total']
+36-openroad-resizertimingpostcts                 metrics 3 of 115 differ; files 4 of 5 differ ['mnist_cnn_top.def', 'mnist_cnn_top.nl.v', 'mnist_cnn_top.odb', 'mnist_cnn_top.pnl.v'] ['design__instance__displacement__total', 'power__switching__total', 'power__total']
+37-openroad-stamidpnr-2                          metrics 3 of 115 differ; files 0 of 0 differ ['design__instance__displacement__total', 'power__switching__total', 'power__total']
+== examined 37 steps; first metric difference: 35-openroad-stamidpnr-1; first file difference: 34-openroad-cts
+== thread, core and seed settings (4 keys): p51_19ns -> r19
+   DRT_THREADS: None -> None
+   KLAYOUT_DRC_THREADS: None -> None
+   KLAYOUT_XOR_THREADS: 1 -> 1
+   STA_THREADS: None -> None
+== CPUs now 4
