@@ -1,0 +1,7 @@
+setup: _28760_ CLK->Q rise, dfxtp_4      lib 1.0068  tool 1.0503 / derate 1.05 = 1.0003  diff +0.7 %  [cell_rise; input_net_transition, total_output_net_capacitance]  ok
+setup: _20874_ A->X fall, or4bb_1        lib 1.1433  tool 1.1998 / derate 1.05 = 1.1427  diff +0.1 %  [cell_fall; input_net_transition, total_output_net_capacitance]  ok
+setup: _29002_ D fall setup, dfxtp_1     lib 0.2517  tool 0.2517 / derate 1.00 = 0.2517  diff +0.0 %  [fall_constraint; related_pin_transition, constrained_pin_transition]  ok
+hold: _29020_ CLK->Q rise, dfxtp_1       lib 0.2200  tool 0.2090 / derate 0.95 = 0.2200  diff +0.0 %  [cell_rise; input_net_transition, total_output_net_capacitance]  ok
+hold: hold230 A->X rise, dlygate4sd3_1   lib 0.3696  tool 0.3510 / derate 0.95 = 0.3695  diff +0.0 %  [cell_rise; input_net_transition, total_output_net_capacitance]  ok
+hold: _29022_ D rise hold, dfxtp_1       lib -0.0162  tool -0.0162 / derate 1.00 = -0.0162  diff +0.0 %  [rise_constraint; related_pin_transition, constrained_pin_transition]  ok
+== 6 of 6 arcs within 10 % (or 5 ps) of the tool

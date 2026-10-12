@@ -1,0 +1,10 @@
+setup, max_ss_100C_1v60, _28760_/Q -> _29002_/D, period 19 ns (s1523.out)
+  launch clock latency 3.2051; capture clock latency 2.6790; skew (capture - launch) -0.5261
+  clock-to-Q 1.0502; logic after Q 13.8754, of which 8 fanout-buffer stages 3.5268 and 4 wire buffers 1.6560 (37.4 %); or4bb_1 1.1998
+  setup time 0.2517; uncertainty 0.5000; CRPR +0.1376
+  slack = 19 + skew - clk-to-Q - logic - setup - uncertainty + CRPR = 2.9342 (tool 2.9342)
+hold, max_ff_n40C_1v95, _29020_/Q -> _29022_/D (s1523.out)
+  launch clock latency 1.0939; capture clock latency 1.4576; skew (capture - launch) +0.3637
+  clock-to-Q 0.2090; data 0.4197 of which hold230 (dlygate4sd3_1) 0.3510
+  hold time -0.0162; uncertainty 0.2500; CRPR -0.0243
+  slack = launch + clk-to-Q + data - (capture + uncertainty + CRPR + hold time) = 0.0555 (tool 0.0555); without hold230 -0.2955
