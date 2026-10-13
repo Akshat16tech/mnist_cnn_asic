@@ -32,7 +32,7 @@ runtime 4.9.3 ioplace_parser 0.4.0
 Same install with antlr4-python3-runtime 4.13.2 first on PYTHONPATH:
 
 ```
-antlr4 from /home/ak_4682/scratch/p4_trial_4p2/pyfix/antlr4/__init__.py
+antlr4 from <pyfix>/antlr4/__init__.py (a pip --target folder holding antlr4-python3-runtime 4.13.2)
 import ok
 ```
 

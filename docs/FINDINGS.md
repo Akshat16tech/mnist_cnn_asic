@@ -1,5 +1,7 @@
 # MNIST CNN Accelerator — Physical Design Findings
 
+> History file: numbers belong to the run or date they name and are not current. Current signoff: p63_19ns_eco at 19 ns (docs/evidence/signoff_audit_2026-10-13).
+
 **Design:** `mnist_cnn_top` | **PDK:** sky130A (volare `0fe599b2`) | **Flow:** OpenLane 2.3.10, Classic
 **Scope:** 28 run directories, forensic analysis only — no runs launched for this investigation.
 **Date:** 2026-08-30 | **Revised:** 2026-09-06 (§3.2–§3.4, §7 item 1, Summary)

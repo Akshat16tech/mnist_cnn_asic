@@ -1,12 +1,13 @@
 # Results
 
 State of the design on 2026-09-26. Every number points to a tracked file in this repo.
+Since 2026-10-08 the signoff clock is 19 ns on p63_19ns_eco (docs/evidence/signoff_audit_2026-10-13); numbers on this page are the 2026-09-26 state at 30 ns unless a line says otherwise.
 The previous version of this page, as of 2026-09-24 (nine-macro design), is docs/history/RESULTS_2026-09-24.md.
 
 ## Design
 
 INT8 CNN: conv 3x3x1x8, max pool, conv 3x3x8x16, max pool, FC 400x32, FC 32x10, argmax.
-14,344 weights. Five MAC units, AXI4-Lite, one 30 ns clock, eleven
+14,344 weights. Five MAC units, AXI4-Lite, one clock (19 ns at signoff; 30 ns on 2026-09-26), eleven
 sky130_sram_1kbyte_1rw1r_8x1024_8 macros: eight feature banks, the image buffer and two
 weight banks. The host streams all 14,344 weight bytes per image over AXI (3,586 32-bit
 writes at address 0x4) into the two weight banks, used as one 2,048-byte circular window

@@ -205,6 +205,8 @@ is docs/history/accuracy_report_2026-07-27.txt.
 
 ## DEC-01  Clock period, 30 ns
 
+**Superseded 2026-10-08.** The signoff period is 19 ns, chosen from the period sweep at 18, 19 and 20 ns (docs/evidence/period_sweep_2026-10-08) and signed off on p63_19ns_eco (docs/evidence/signoff_audit_2026-10-13). The text below is the 30 ns decision as it was made on so_ef854d9_eco2.
+
 **Derived from the final database's own paths at all nine corners**, not inherited.
 Database: `so_ef854d9_eco2/final`, standalone OpenSTA with the min, nom and max SPEF.
 Evidence: `docs/evidence/clock_period_eco2_2026-09-30/min_period_table.txt`; the
@@ -388,7 +390,7 @@ global routing 218 nets violate antenna rules, with no repair step run yet.
 A single `set_input_delay 2.0` served both setup and hold, which
 over-constrained one and under-constrained the other.
 
-- `-max 6.0` is 20 percent of the 30 ns period, a conventional budget for an
+- `-max 6.0` is 20 percent of the 30 ns period (31.6 percent of the 19 ns signoff period; the value was kept), a conventional budget for an
   off-chip or cross-block master. The old flat 2.0 implicitly claimed the master
   consumed 6.7 percent of the cycle, which nothing justified.
 - `-min 0.3` is the minimum clock-to-Q of a synchronous master in this PDK. The

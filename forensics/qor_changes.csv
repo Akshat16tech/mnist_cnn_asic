@@ -13,4 +13,4 @@ so_9cb842f_eco2,"run 7 ECO signoff chain (LVS, XOR, KLayout DRC); timing values 
 so_ece31ee,run 9: slew repair margins DESIGN_REPAIR_MAX_SLEW_PCT and GRT_DESIGN_REPAIR_MAX_SLEW_PCT set to 20 (docs/evidence/signoff_run9_2026-09-29)
 so_ef854d9,run 10: 41 antenna nets / 50 pins left after the flow; base of the two post-route ECOs (docs/evidence/signoff_run10_2026-09-29)
 so_ef854d9_eco,run 10 ECO 1: antenna repair plus 3 drivers to x2; antenna 0; one driver at 0.783 ns at max_ss; kept as fallback (docs/evidence/signoff_run10_eco_2026-09-30)
-so_ef854d9_eco2,SIGNOFF DATABASE. Run 10 ECO 2: 22 drive-strength swaps; DRC/LVS/XOR/antenna 0; setup and hold met at 9 corners. ir_drop_worst_v here is the ideal-source figure; measured 0.773 mV edge-fed (WAIVERS W-IR)
+so_ef854d9_eco2,Signoff database at 30 ns until 2026-10-08 (superseded by p63_19ns_eco at 19 ns). Run 10 ECO 2: 22 drive-strength swaps; DRC/LVS/XOR/antenna 0; setup and hold met at 9 corners. ir_drop_worst_v here is the ideal-source figure; measured 0.773 mV edge-fed (WAIVERS W-IR)

@@ -6,8 +6,8 @@ res = []
 def chk(name, ok, detail=''):
     res.append(ok); print(('PASS ' if ok else 'FAIL ') + name + ('  | ' + detail if detail else ''))
 chk('P0 git status clean', sh('git', 'status', '--porcelain').strip() == '')
-hits = sp.run('grep -rln "/home/ak_4682" rtl pnr syn scripts --exclude-dir=runs', shell=True, capture_output=True, text=True).stdout.split()
-chk('P0.9 no /home/ak_4682 in rtl pnr syn scripts', not hits, ' '.join(hits[:5]))
+hits = sp.run('grep -rlnE "/home/[A-Za-z0-9_.-]+/" rtl pnr syn scripts --exclude-dir=runs', shell=True, capture_output=True, text=True).stdout.split()
+chk('P0.9 no absolute home paths in rtl pnr syn scripts', not hits, ' '.join(hits[:5]))
 r = open('docs/RESULTS.md').read()
 chk('P0 RESULTS.md describes current design', all(k in r for k in ('eleven', '027c3a48', 'd4b43f6', '7178e6d')) and '14,344-byte weight ROM' not in r)
 bad = [l for l in sh('git', 'grep', '-n', r'99\.02', '--', ':!archive', ':!docs/evidence', ':!docs/history').splitlines()

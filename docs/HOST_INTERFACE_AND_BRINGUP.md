@@ -15,7 +15,7 @@ Write and read responses are always OKAY (tied constant; see LIM-14).
 
 ## Time per image
 
-Clock counts do not depend on the clock rate; the testbench ran at 10 ns, the signoff clock is 30 ns.
+Clock counts do not depend on the clock rate; the testbench ran at 10 ns, the signoff clock is 19 ns (p63_19ns_eco; 30 ns before 2026-10-08).
 
 | Phase | Clocks | Share | Notes |
 |---|---|---|---|
@@ -24,10 +24,12 @@ Clock counts do not depend on the clock rate; the testbench ran at 10 ns, the si
 | Start | 4 | | |
 | Compute, start to done | 344,335 | 98.2% | measured by polling status (68,866 + 1 polls x 5 clocks) |
 | Result read | 4 | | |
-| Total | 350,625 | | 10.52 ms per image at 30 ns, about 95 images per second |
+| Total | 350,625 | | 6.66 ms per image at 19 ns (350,625 x 19 ns), image load and result read included, about 150 images per second; 10.52 ms at the earlier 30 ns clock |
 
 Compute measured exactly, per controller state (docs/evidence/layer_cycles_2026-10-02): 344,327 clocks from start to done,
 the same on every image tested.
+
+Two times per image at 19 ns, by definition: 6.66 ms per image counts every clock of the table above, image load and result read included (350,625 x 19 ns); 6.542 ms is the compute alone, start to done (344,327 clocks; docs/evidence/power_activity_19ns_2026-10-08/README.md).
 
 | State | Clocks | Share |
 |---|---|---|
@@ -40,12 +42,12 @@ the same on every image tested.
 | fc2 | 470 | 0.14% |
 | argmax | 11 | |
 
-Weights: all 14,344 weight bytes are streamed again for every image (3,586 writes of 4 bytes to 0x4), because the two weight SRAM banks do not hold the whole network. The stream runs in parallel with compute; 14,344 bus clocks if never stalled, net cost 15,465 clocks (+4.61%) per image against the earlier design with weights in logic. The host must sustain about 1.36 MB/s at the 30 ns clock and honour the write back-pressure; a slow or stalled host lengthens compute (measured 80,561 and 88,864 polls in the slow-host and stalled-host tests, against 68,866).
+Weights: all 14,344 weight bytes are streamed again for every image (3,586 writes of 4 bytes to 0x4), because the two weight SRAM banks do not hold the whole network. The stream runs in parallel with compute; 14,344 bus clocks if never stalled, net cost 15,465 clocks (+4.61%) per image against the earlier design with weights in logic. The host must sustain about 2.15 MB/s at the 19 ns clock (1.36 MB/s at 30 ns) and honour the write back-pressure; a slow or stalled host lengthens compute (measured 80,561 and 88,864 polls in the slow-host and stalled-host tests, against 68,866).
 
 ## Bring-up sequence
 
 1. Supply 1.8 V core (signoff corners cover 1.60 to 1.95 V). The block has no pad ring; it needs a harness that provides a clock pin, a reset pin and an AXI-Lite master.
-2. Clock at 30 ns period or slower (33.3 MHz or less).
+2. Clock at 19 ns period or slower (52.6 MHz or less); 19 ns is the signoff period.
 3. Hold rst high for at least 10 clocks (the testbench value). Assertion is asynchronous; release passes through the 2-flop synchronizer, so the design leaves reset 2 clocks after rst falls.
 4. Read 0x4: expect 0 (not busy, not done).
 5. For each of the 784 pixels: write the address to 0xC, then the signed 8-bit pixel to 0x8.
