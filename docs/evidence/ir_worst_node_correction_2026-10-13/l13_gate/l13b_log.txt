@@ -1,0 +1,6 @@
+== 208547 nodes; terminals {'VGND': 208536, 'vssd1': 11}; layers {'li1': 208547}
+== drop mV: min 0.0100 p50 0.4120 p90 0.7580 p99 1.0880 max 1.3380 mean 0.4132
+== worst node: clkbuf_5_21__f_clk VGND li1 at (796.26, 1115.20) um, 1.3380 mV
+== GATE PASS: CSV reproduces the ir_report.out worst node
+== map: 220 x 220 bins of 10 um, 19766 with nodes (40.8 %), value = worst node drop in the bin
+== img_ir_map.png: 2400 x 2580 px, 0.22 MB

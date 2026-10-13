@@ -1,0 +1,19 @@
+# Re-read on 2026-10-13 11:02 by step 1573 (read-only on docs/evidence/ir_em_19ns_2026-10-08 and ~/scratch/s1446)
+## docs/evidence/ir_em_19ns_2026-10-08/default/ir_report.out lines 10-11
+edge    VDD  208547 nodes; worst 1.948679 V at (796.2600, 1112.4800) um, clkbuf_5_21__f_clk/VPWR on li1
+edge    VSS  208547 nodes; worst 0.001338 V at (796.2600, 1115.2000) um, clkbuf_5_21__f_clk/VGND on li1
+## docs/evidence/ir_em_19ns_2026-10-08/runs/ir_edge_default.log worst-case lines (VDD block then VSS block)
+23:Average IR drop  : 4.05e-04 V
+24:Worstcase IR drop: 1.32e-03 V
+44:Average IR drop  : 4.10e-04 V
+45:Worstcase IR drop: 1.34e-03 V
+## voltage files: sha256 vs docs/evidence/ir_em_19ns_2026-10-08/csv_sha256.txt
+default/v_edge_VSS.csv 007a075d0a2e6780e248caeafe6f9841c7394bf23a263959677b599a6f746cdb MATCH
+default/v_edge_VDD.csv d14ff47a4f11b1deaa09e0857abdfdb78fd88a8853e1bc5bcdb80d528fb67afd MATCH
+## clkbuf_5_21__f_clk rows (Instance Terminal Layer X Y Voltage)
+clkbuf_5_21__f_clk,VGND,li1,796.2600,1115.2000,0.001338
+clkbuf_5_21__f_clk,VPWR,li1,796.2600,1112.4800,1.948679
+## top 3 VSS nodes by voltage
+clkbuf_5_21__f_clk,VGND,li1,796.2600,1115.2000,0.001338
+TAP_TAPCELL_ROW_397_20463,VGND,li1,790.5100,1114.9080,0.001311
+FILLER_397_1653,VGND,li1,791.2000,1115.2000,0.001311
