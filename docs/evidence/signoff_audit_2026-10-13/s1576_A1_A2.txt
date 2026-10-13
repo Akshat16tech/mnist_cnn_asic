@@ -1,0 +1,195 @@
+== A1 metrics.json: 293 keys in the file, 223 match the patterns, 70 base names (per-corner keys collapsed)
+   [viol] antenna__violating__nets: all=0
+   [viol] antenna__violating__pins: all=0
+   [info] antenna_diodes_count: all=444
+   [viol] design__critical_disconnected_pin__count: all=0
+   [viol] design__disconnected_pin__count: all=88
+   [info] design__inferred_latch__count: all=0
+   [info] design__instance__count: all=51910
+   [viol] design__instance__count__class:antenna_cell: all=566
+   [info] design__instance__count__class:buffer: all=378
+   [info] design__instance__count__class:clock_buffer: all=350
+   [info] design__instance__count__class:clock_inverter: all=56
+   [info] design__instance__count__class:fill_cell: all=156637
+   [info] design__instance__count__class:inverter: all=222
+   [info] design__instance__count__class:macro: all=11
+   [info] design__instance__count__class:multi_input_combinational_cell: all=13733
+   [info] design__instance__count__class:sequential_cell: all=2715
+   [info] design__instance__count__class:tap_cell: all=27337
+   [info] design__instance__count__class:timing_repair_buffer: all=6542
+   [info] design__instance__count__hold_buffer: all=771
+   [info] design__instance__count__macros: all=11
+   [info] design__instance__count__setup_buffer: all=0
+   [info] design__instance__count__stdcell: all=51899
+   [info] design__instance_unmapped__count: all=0
+   [viol] design__lint_error__count: all=0
+   [info] design__lint_timing_construct__count: all=0
+   [info] design__lint_warning__count: all=443
+   [viol] design__lvs_device_difference__count: all=0
+   [viol] design__lvs_error__count: all=0
+   [viol] design__lvs_net_difference__count: all=0
+   [viol] design__lvs_property_fail__count: all=0
+   [viol] design__lvs_unmatched_device__count: all=0
+   [viol] design__lvs_unmatched_net__count: all=0
+   [viol] design__lvs_unmatched_pin__count: all=0
+   [viol] design__max_cap_violation__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [viol] design__max_fanout_violation__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [viol] design__max_slew_violation__count: all=220 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=220 | max_tt_025C_1v80=119 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=220 | min_tt_025C_1v80=85 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=220 | nom_tt_025C_1v80=106
+   [viol] design__power_grid_violation__count: all=0
+   [viol] design__power_grid_violation__count__net:VDD: all=0
+   [viol] design__power_grid_violation__count__net:VSS: all=0
+   [viol] design__violations: all=0
+   [viol] design__xor_difference__count: all=0
+   [viol] flow__errors__count: all=0
+   [info] flow__warnings__count: all=1
+   [viol] klayout__drc_error__count: all=0
+   [viol] magic__illegal_overlap__count: all=0
+   [viol] route__antenna_violation__count: all=0
+   [viol] route__drc_errors: all=0
+   [viol] route__drc_errors__iter:1: all=12135
+   [viol] route__drc_errors__iter:2: all=5189
+   [viol] route__drc_errors__iter:3: all=4745
+   [viol] route__drc_errors__iter:4: all=346
+   [viol] route__drc_errors__iter:5: all=37
+   [viol] route__drc_errors__iter:6: all=14
+   [viol] route__drc_errors__iter:7: all=14
+   [viol] route__drc_errors__iter:8: all=0
+   [viol] synthesis__check_error__count: all=0
+   [slack] timing__hold__tns: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [slack] timing__hold__wns: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [slack] timing__hold__ws: all=0.0554569 | max_ff_n40C_1v95=0.0554569 | max_ss_100C_1v60=0.703723 | max_tt_025C_1v80=0.240042 | min_ff_n40C_1v95=0.111646 | min_ss_100C_1v60=0.749251 | min_tt_025C_1v80=0.283737 | nom_ff_n40C_1v95=0.101026 | nom_ss_100C_1v60=0.742943 | nom_tt_025C_1v80=0.276469
+   [slack] timing__hold_r2r__ws: all=0.055457 | max_ff_n40C_1v95=0.055457 | max_ss_100C_1v60=0.703723 | max_tt_025C_1v80=0.240042 | min_ff_n40C_1v95=0.111646 | min_ss_100C_1v60=0.749251 | min_tt_025C_1v80=0.283737 | nom_ff_n40C_1v95=0.101026 | nom_ss_100C_1v60=0.742943 | nom_tt_025C_1v80=0.276469
+   [info] timing__hold_r2r_vio__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [info] timing__hold_vio__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [slack] timing__setup__tns: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [slack] timing__setup__wns: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [slack] timing__setup__ws: all=2.93418 | max_ff_n40C_1v95=6.79183 | max_ss_100C_1v60=2.93418 | max_tt_025C_1v80=5.93167 | min_ff_n40C_1v95=6.89698 | min_ss_100C_1v60=3.02784 | min_tt_025C_1v80=6.01993 | nom_ff_n40C_1v95=6.84205 | nom_ss_100C_1v60=3.01563 | nom_tt_025C_1v80=5.96502
+   [slack] timing__setup_r2r__ws: all=2.93418 | max_ff_n40C_1v95=6.79183 | max_ss_100C_1v60=2.93418 | max_tt_025C_1v80=5.93167 | min_ff_n40C_1v95=6.89698 | min_ss_100C_1v60=3.57658 | min_tt_025C_1v80=6.01993 | nom_ff_n40C_1v95=6.84205 | nom_ss_100C_1v60=3.2859 | nom_tt_025C_1v80=5.96502
+   [info] timing__setup_r2r_vio__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [info] timing__setup_vio__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [viol] timing__unannotated_net__count: all=238 | max_ff_n40C_1v95=238 | max_ss_100C_1v60=238 | max_tt_025C_1v80=238 | min_ff_n40C_1v95=238 | min_ss_100C_1v60=238 | min_tt_025C_1v80=238 | nom_ff_n40C_1v95=238 | nom_ss_100C_1v60=238 | nom_tt_025C_1v80=238
+   [viol] timing__unannotated_net_filtered__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+== A1 required checks missing from metrics.json (missing = FAIL): magic__drc_error__count
+== A1 FLAGGED (nonzero violation/error count or negative slack): 26 rows
+   FLAG design__disconnected_pin__count @ all = 88 (nonzero count)
+   FLAG design__instance__count__class:antenna_cell @ all = 566 (nonzero count)
+   FLAG design__max_slew_violation__count @ all = 220 (nonzero count)
+   FLAG design__max_slew_violation__count @ max_ss_100C_1v60 = 220 (nonzero count)
+   FLAG design__max_slew_violation__count @ max_tt_025C_1v80 = 119 (nonzero count)
+   FLAG design__max_slew_violation__count @ min_ss_100C_1v60 = 220 (nonzero count)
+   FLAG design__max_slew_violation__count @ min_tt_025C_1v80 = 85 (nonzero count)
+   FLAG design__max_slew_violation__count @ nom_ss_100C_1v60 = 220 (nonzero count)
+   FLAG design__max_slew_violation__count @ nom_tt_025C_1v80 = 106 (nonzero count)
+   FLAG route__drc_errors__iter:1 @ all = 12135 (nonzero count)
+   FLAG route__drc_errors__iter:2 @ all = 5189 (nonzero count)
+   FLAG route__drc_errors__iter:3 @ all = 4745 (nonzero count)
+   FLAG route__drc_errors__iter:4 @ all = 346 (nonzero count)
+   FLAG route__drc_errors__iter:5 @ all = 37 (nonzero count)
+   FLAG route__drc_errors__iter:6 @ all = 14 (nonzero count)
+   FLAG route__drc_errors__iter:7 @ all = 14 (nonzero count)
+   FLAG timing__unannotated_net__count @ all = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ max_ff_n40C_1v95 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ max_ss_100C_1v60 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ max_tt_025C_1v80 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ min_ff_n40C_1v95 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ min_ss_100C_1v60 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ min_tt_025C_1v80 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ nom_ff_n40C_1v95 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ nom_ss_100C_1v60 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ nom_tt_025C_1v80 = 238 (nonzero count)
+== A2 signoff reports (step folders of p63_19ns_eco)
+   KLayout DRC: 19-klayout-drc/reports/drc_violations.klayout.xml (last): 0 <item> entries
+   KLayout DRC json 19-klayout-drc/reports/drc_violations.klayout.json: total=0
+   Magic DRC (flow): FAIL (no file matches *-magic-drc/reports/drc_violations.magic.rpt)
+   LVS: 23-netgen-lvs/reports/lvs.netgen.rpt (last): 6490 lines; "Circuits match uniquely" 1 times; last matching lines:
+      Number of devices: 24367                   |Number of devices: 24367
+      Number of nets: 24265                      |Number of nets: 24265
+      Final result: Circuits match uniquely.
+   XOR: 17-klayout-xor/xor.xml (last): 0 <item> entries
+   Antenna summary: FAIL (no file matches *-openroad-checkantennas/reports/antenna_summary.rpt)
+   Disconnected pins: FAIL (no file matches *-odb-reportdisconnectedpins/reports/disconnected_pins.rpt)
+   Metal density: FAIL (no density report in the run folder)
+== A3-flow: checks.rpt of the last openroad-stapostpnr step (flow STA, TT SRAM lib)
+   step folder 11-openroad-stapostpnr (1 stapostpnr folders in the run)
+   corners with checks.rpt: 9
+   max_ff_n40C_1v95: slew 0, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   max_ss_100C_1v60: slew 220, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   max_tt_025C_1v80: slew 119, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   min_ff_n40C_1v95: slew 0, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   min_ss_100C_1v60: slew 220, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   min_tt_025C_1v80: slew 85, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   nom_ff_n40C_1v95: slew 0, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   nom_ss_100C_1v60: slew 220, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   nom_tt_025C_1v80: slew 106, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]

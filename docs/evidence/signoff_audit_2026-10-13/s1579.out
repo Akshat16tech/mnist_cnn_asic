@@ -1,0 +1,101 @@
+== docs/WAIVERS.md (sha16 6fd71f87d569cdf2)
+     1	# Waivers and risk register
+     2	
+     3	One register for every signoff item that is waived, bounded or limited. Each row names the silicon risk if the waiver is wrong and the measured number that bounds it. Full reasoning for LIM entries is in docs/DECISIONS.md.
+     4	
+     5	Classes: BLOCKER stops tapeout. MAJOR is a real silicon risk that is bounded but not closed. MINOR is bounded with margin or is a method note. DECISION rows are settings with a recorded reason, listed so nothing is untracke
+     6	
+     7	Status as of 2026-09-30. Numbers are from the signoff database so_ef854d9_eco2 (run 10 plus two post-route ECOs) unless a row names another run. Timing numbers come from standalone OpenSTA at all 9 corners with full OCV der
+     8	
+     9	## Open or bounded risks
+    10	
+    11	| ID | What is waived or limited | Class | Silicon risk if wrong | Bound (measured) | Evidence | Status |
+    12	|---|---|---|---|---|---|---|
+    13	| LIM-01 | SRAM has only a TT Liberty; all 9 corners time the 11 macros with TT arcs | MAJOR | SRAM setup/hold at SS or FF differs from TT; a hold miss at FF into the SRAM | Worst hold into the 374 SRAM input pins: +0.186 n
+    14	| LIM-15 / W-SLEW | SRAM addr0/addr1 input slew exceeds the SRAM Liberty max_transition 0.04 ns on all 220 address pins; the SRAM tables stop at 0.04 ns and are flat across slew (setup 0.103 ns, hold -0.056 ns at every poin
+    15	| LIM-05 / LIM-09 | RTL-to-netlist equivalence by EQY alone was partial (75 of 129 partitions proved, 53 unknown, 0 not equivalent, on netlist cb9a875a); equivalence is not run inside the flow | MAJOR | A synthesis or ECO c
+    16	| W-IR | Flow IR drop used the tool default voltage-source model (VSRC_LOC_FILES unset); re-measured with stated source models | MAJOR | Real IR drop higher than reported; timing at reduced local supply | so_ef854d9_eco2, P
+    17	
+    18	## Bounded by structure or measurement (closed)
+    19	
+    20	| ID | What is waived | Class | Silicon risk if wrong | Bound (measured) | Evidence | Status |
+    21	|---|---|---|---|---|---|---|
+    22	| W-RSTSYNC | Recovery/removal on the 2 SET_B pins of the reset synchronizer is not timed (set_false_path from the rst port) | MINOR | Metastable reset release | Only 2 async-pin flops in the design (dfstp_1). Standard 2-fl
+    23	| W-DRV | Max slew on non-SRAM nets | MINOR | Slow edges, higher short-circuit power, degraded timing accuracy | 0 standard-cell pins over 0.75 ns at all 9 corners on so_ef854d9_eco2 (run 8: 10 / 2 / 2 at the ss corners; ru
+    24	| W-TIEANT | 32 top-level outputs tied to constants (s_rdata[31:4], s_rresp[1:0], s_bresp[1:0]) have no ANTENNADIFFAREA in the block LEF | MINOR | A parent design that runs an antenna check on this block reads these outputs
+    25	| W-LONGWIRE | Routed wires longer than WIRE_LENGTH_THRESHOLD (1000 um) are reported, not failed (ERROR_ON_LONG_WIRE false) | MINOR | Slow edges or extra delay on long nets | 27 nets above 1000 um on p63_19ns_eco, longest 2
+    26	| W-ANT | SRAM input pins have no ANTENNAGATEAREA in the vendor LEF, so the flow's antenna check skips 290 nets whose only gates are SRAM pins | MINOR | Gate-oxide damage on SRAM input transistors | Gate areas measured from
+    27	| LIM-14 | 44 unconstrained endpoints | MINOR | An untimed functional path | All 44 are driven by sky130_fd_sc_hd__conb_1 tie cells (constant outputs): 28 s_rdata bits, 2 s_rresp, 2 s_bresp, wmask0 on 11 SRAMs, 1 flop D. Th
+    28	| LIM-02 | The detailed router skips LEF58_ENCLOSURE rules without CUTCLASS on mcon and via1 to via4 (DRT-0349) | MINOR | Via enclosure violations in silicon | KLayout DRC on the full GDS and the hybrid Magic DRC both check
+    29	| LIM-03 | Reset tree skew bounded by inspection | MINOR | Reset deassert reaching domains in different cycles | Synchronous deassert paths are timed: worst setup from the 2 synchronizer flops +20.911 ns (max_ss), worst hol
+    30	| LIM-10 / W-LINT | Linter warnings do not stop the flow | MINOR | A real RTL warning ignored | 443 linter warnings on the 19 ns run (p51_19ns): 442 TIMESCALEMOD on OpenLane-generated blackbox stubs under runs/*/tmp, none i
+    31	| LIM-11, 12, 13, 17, 18 | Magic reads the vendor SRAM GDS with an allowlist; Magic DRC uses SRAM abstracts plus full standard-cell views (hybrid); OpenLane's own Magic DRC step is off | MINOR | An SRAM-interior or stream-o
+    32	| W-ECOMET | After a post-route ECO the signoff chain metrics carry route__wirelength and antenna_diodes_count over from the input state | MINOR | A stale wire length or diode count gets quoted | Wire length 1,430,219 um is
+    33	| LIM-07 | An undriven, unused wire was kept in RTL to pin the netlist; removed 2026-10-01 | MINOR | None functional | On the cb9a875a-era RTL removing it changed synthesis by 326 cells (1.19% area); on the current RTL the 
+    34	| LIM-06 | Floorplan sweep measured on the pre-SRAM (ROM-in-logic) design | MINOR | Floorplan claims that do not hold for the final design | Final floorplan numbers are quoted only from current runs | DECISIONS.md LIM-06 | 
+    35	
+    36	## Decisions (settings with a recorded reason, not waivers)
+    37	
+    38	| ID | Setting | Reason in one line | Evidence |
+    39	|---|---|---|---|
+    40	| LIM-04 | GRT_ADJUSTMENT = 0.3 (run 9 resolved) | 0.05 handed unroutable guides to detailed routing; reversed | DECISIONS.md LIM-04 |
+    41	| LIM-08, LIM-16, LIM-22 | Antenna by repair (no heuristic diodes), margin 25% x 5 iterations, plus post-route ECO | Heuristic insertion left 1,761 violating nets; post-route ECO clears what routing changes | DECISIONS.md |
+    42	| LIM-19 | Pre-route RC calibrated to RCX | 246 post-route slews invisible to pre-route checks | DECISIONS.md LIM-19 |
+    43	| LIM-20, LIM-21 | Clock source model, clock-tree slew target, sink clustering 13 / 100 um | Clock slew and clock fanout violations measured and removed | DECISIONS.md |
+    44	| LIM-23 | All 9 PDK corners analysed and repaired | The fast corner was analysable after all | DECISIONS.md LIM-23 |
+    45	| LIM-24 | Resizer slew margins 20/20 | 5/10 left 10/2/2 ss slews | DECISIONS.md LIM-24 |
+    46	| DEC OCV (run 10) | Full OCV derate in both SDCs (clock and data, cell and net), CRPR on | The previous derate left clock-tree and wire OCV unmodelled. Run 8 at 9 corners: worst setup 1.134 to 0.970 ns, worst hold 0.657 to
+    47	| DEC HOLD (run 10) | GRT_RESIZER_HOLD_SLACK_MARGIN 0.8 to 0.2 | 0.8 fixed 27 input-port hold paths globally and added 6,477 of 8,543 hold buffers (85,528 um2, 21.9% of standard-cell area). Hold repair now covers max_tt and
+    48	| DEC WIRE (run 10) | WIRE_LENGTH_THRESHOLD 1000 um, report only | Lists long nets at the wire-repair limit; clock leaf nets are exempt from repair (run 8 max 1,835.38 um) | config.json comment |
+== scripts/known_benign.txt (sha16 3ec368d08ab075b9)
+     1	# Messages verified harmless for this design (log_digest.py --allow). One regex per line.
+     2	# Verified 2026-09-25 on run fp_base_707e3eb. Anything not listed here stays in the digest.
+     3	# OpenLane launches OpenROAD with -python, which skips .openroad (steps 14,15,16,28).
+     4	\.openroad ignored with -python
+     5	# Old LEF syntax inside the SRAM macro LEF; no effect on the layout (step 13).
+     6	NOWIREEXTENSIONATPIN statement is obsolete
+     7	# OpenLane reads the SRAM liberty as a corner library and again as a macro library; resolved.json names it once (MACROS). Upstream.
+     8	sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C\.lib line [0-9]+, library .*already exists
+     9	# Flow-generated blackbox stubs (tmp/<hash>.bb.v) have no timescale while the RTL uses 1ns/1ps; OpenLane's _deps.vlt does not waive TIMESCALEMOD. Upstream.
+    10	TIMESCALEMOD.*/tmp/[0-9a-f]{32}\.bb\.v
+    11	# ABC declines a sequential pass on the combinational logic Yosys hands it; mapping continues on the next lines (06-yosys-synthesis log line 63442).
+    12	The network is combinational
+    13	# ABC info about full-adder cells (sky130_fd_sc_hd__fa_1) during synthesis.
+    14	multi-output gates
+    15	# Added 2026-10-09 (warnings triage of the 19 ns runs p51_19ns and p63_19ns_eco, docs/evidence/warnings_19ns_2026-10-09).
+    16	# TritonRoute skips the LEF58_ENCLOSURE rules of the sky130 tech LEF (via, mcon, via2-via4); signoff DRC (KLayout, hybrid Magic) is 0.
+    17	LEF58_ENCLOSURE with no CUTCLASS is not supported
+    18	# Printed by the mid-PnR STA steps that run before global routing (stamidpnr); no routes exist yet.
+    19	GRT-0097\] No global routing found for nets
+    20	# The repair wire limit (1000 um) is set below the critical length on purpose, so long wires are buffered.
+    21	RSZ-0065\] max wire length less than
+    22	# IR drop is measured separately with stated source models (W-IR).
+    23	'VSRC_LOC_FILES' was not given a value
+    24	# Magic reading the OpenRAM bitcell boundary layer of the SRAM GDS (get_bbox, writelef); KLayout DRC, LVS and XOR are 0.
+    25	Unknown layer/datatype in boundary
+    26	# Global placement cell padding is a config choice; legalization and DRC are clean.
+    27	'GPL_CELL_PADDING' is set to
+    28	# Documented waivers: SRAM LEF without antenna areas (W-ANT); constant outputs without diffusion area (W-TIEANT).
+    29	sky130_sram_1kbyte_1rw1r_8x1024_8' has \([0-9]+\) (output|input) pin\(s\) without antenna
+== context of '--- Skipping' (first 3 hits)
+/home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p51_19ns/62-klayout-xor/klayout-xor.log:61:Warning: --- Skipping 235/4… ---
+/home/ak_4682/scratch/p63_19/flow.out:6303:Warning: --- Skipping 235/4… ---                                                
+/home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p63_19ns_eco/17-klayout-xor/klayout-xor.log:61:Warning: --- Skipping 235/4… ---
+== dry run: classification with known_benign + 16 proposed lines
+== log files read: {'p51_19ns': 78, 'p63_19': 17, 'p63_19ns_eco': 40}
+== unique messages: 56; by status and severity: {('6.6', 'ERROR'): 1, ('6.6', 'WARNING'): 1, ('UNCLASSIFIED', 'WARNING'): 7, ('benign', 'ERROR'): 22, ('benign', 'WARNING'): 25}
+== UNCLASSIFIED (7):
+   WARNING <path> line N, module skyN_fd_sc_hd__fill_N not found. Creat x36 [p51_19ns,p63_19ns_eco]: Warning: /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p51_19ns/53-openroad-fillinsertion/mnist_cnn_top.nl.v line 140829, module sky130_f
+   WARNING <path> line N, module skyN_fd_sc_hd__tapvpwrvgnd_N not found x18 [p51_19ns,p63_19ns_eco]: Warning: /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p51_19ns/53-openroad-fillinsertion/mnist_cnn_top.nl.v line 99210, module sky130_fd
+   WARNING <path> line N, module skyN_ef_sc_hd__decap_N not found. Crea x18 [p51_19ns,p63_19ns_eco]: Warning: /home/ak_4682/scratch/p51/tree/pnr/openlane/runs/p51_19ns/53-openroad-fillinsertion/mnist_cnn_top.nl.v line 140827, module sky130_e
+   WARNING --- Skipping N<path> --- x6 [p51_19ns,p63_19,p63_19ns_eco]: Warning: --- Skipping 235/4… ---
+   WARNING An unknown key '_COMMENT_FP_SIZING' was config.py:N x1 [p63_19]: [15:36:30] WARNING  An unknown key '_COMMENT_FP_SIZING' was        config.py:720
+   WARNING An unknown key '_COMMENT_OUTPUT_CAP_LOAD' was config.py:N x1 [p63_19]: [15:36:30] WARNING  An unknown key '_COMMENT_OUTPUT_CAP_LOAD' was  config.py:720
+   WARNING An unknown key '_COMMENT_RSZ_CORNERS' was config.py:N x1 [p63_19]: [15:36:30] WARNING  An unknown key '_COMMENT_RSZ_CORNERS' was      config.py:720
+== KLayout DRC folder /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/drc:
+gf180mcu_density.lydrc klayout_gds_drc_check.py met_min_ca_density.lydrc pin_label_purposes_overlapping_drawing.rb.drc sky130A.lydrc sky130A_mr.drc zeroarea.rb.drc 
+== files mentioning density: 3: /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/drc/gf180mcu_density.lydrc
+/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/drc/met_min_ca_density.lydrc
+/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/drc/sky130A.lydrc
+== density: not run (need exactly one deck; listing above). No guess.
+== outputs in /home/ak_4682/scratch/s1579

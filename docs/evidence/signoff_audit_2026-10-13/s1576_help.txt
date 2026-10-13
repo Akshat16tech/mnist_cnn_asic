@@ -1,0 +1,21 @@
+MARK help report_check_types
+report_check_types [-violators] [-verbose] [-corner corner]
+   [-format slack_only|end] [-max_delay] [-min_delay] [-recovery] [-removal]
+   [-clock_gating_setup] [-clock_gating_hold] [-max_slew] [-min_slew]
+   [-max_fanout] [-min_fanout] [-max_capacitance] [-min_capacitance]
+   [-min_pulse_width] [-min_period] [-max_skew] [-net net] [-digits digits]
+   [-no_line_splits] [> filename] [>> filename] 
+MARK help check_setup
+check_setup [-verbose] [-no_input_delay] [-no_output_delay] [-multiple_clock]
+   [-no_clock] [-unconstrained_endpoints] [-loops] [-generated_clocks]
+   [> filename] [>> filename]  
+MARK help report_parasitic_annotation
+report_parasitic_annotation -report_unannotated 
+MARK help check_power_grid
+check_power_grid -net power_net [-error_file error_file] [-floorplanning] 
+
+VAR sta_recovery_removal_checks_enabled 1
+VAR sta_gated_clock_checks_enabled 1
+VAR sta_crpr_enabled 1
+VAR sta_preset_clear_arcs_enabled 0
+VAR sta_cond_default_arcs_enabled 1

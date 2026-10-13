@@ -1,0 +1,101 @@
+== corner Tcl built: 9; SRAM lib per corner: TT_1p8V_25C.lib TT_1p8V_25C.lib TT_1p8V_25C.lib SS_1p6V_100C_EST.lib SS_1p6V_100C_EST.lib SS_1p6V_100C_EST.lib FF_1p95V_n40C_EST.lib FF_1p95V_n40C_EST.lib FF_1p95V_n40C_EST.lib 
+== nom_tt_025C_1v80: rc 0, 17 s, 0 error lines, 25 MARK blocks
+== min_tt_025C_1v80: rc 0, 8 s, 0 error lines, 23 MARK blocks
+== max_tt_025C_1v80: rc 0, 9 s, 0 error lines, 23 MARK blocks
+== min_ss_100C_1v60: rc 0, 7 s, 0 error lines, 23 MARK blocks
+== nom_ss_100C_1v60: rc 0, 8 s, 0 error lines, 23 MARK blocks
+== max_ss_100C_1v60: rc 0, 8 s, 0 error lines, 23 MARK blocks
+== min_ff_n40C_1v95: rc 0, 9 s, 0 error lines, 23 MARK blocks
+== nom_ff_n40C_1v95: rc 0, 8 s, 0 error lines, 23 MARK blocks
+== max_ff_n40C_1v95: rc 0, 7 s, 0 error lines, 23 MARK blocks
+== A2 re-read
+   antenna: 02-openroad-checkantennas-1/reports/antenna_summary.rpt: 4 non-empty lines; 02-openroad-checkantennas-1/reports/antenna.rpt: 0 "Net:" lines (= route__antenna_violation__count method)
+      ┏━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━┳━━━━━┳━━━━━━━┓
+      ┃ P / R ┃ Partial ┃ Required ┃ Net ┃ Pin ┃ Layer ┃
+      ┡━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━╇━━━━━╇━━━━━━━┩
+      └───────┴─────────┴──────────┴─────┴─────┴───────┘
+   disconnected pins: 04-odb-reportdisconnectedpins/full_disconnected_pins_table.txt: 476 lines; first 6:
+      ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      ┃ Macro/Instance                 ┃ Power Pins                         ┃ Disconnected ┃ Signal Pins                        ┃ Disconnected              
+      ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │ u_feat_buf.g_sram[0\].u_sram   │ u_feat_buf.g_sram[0\].u_sram/vccd1 │              │ u_feat_buf.g_sram[0\].u_sram/din0… │ u_feat_buf.g_sram[0\].u_sr
+      │                                │ u_feat_buf.g_sram[0\].u_sram/vssd1 │              │ u_feat_buf.g_sram[0\].u_sram/din0… │ u_feat_buf.g_sram[0\].u_sr
+      │                                │                                    │              │ u_feat_buf.g_sram[0\].u_sram/din0… │ u_feat_buf.g_sram[0\].u_sr
+   disconnected pins: bus-name counts in the table: {'addr0': 10, 'addr1': 10, 'din0': 8, 'dout0': 8, 'dout1': 8, 'wmask0': 1}
+   manufacturability: 29-misc-reportmanufacturability/manufacturability.rpt
+      * Antenna
+      Passed ✅
+      * LVS
+      Passed ✅
+      * DRC
+      Passed ✅
+   hybrid Magic DRC /home/ak_4682/scratch/p63_19/mdrc.out: 3 lines; key lines:
+      control: tap cell from full mag view
+      result: COUNT: 0
+== flow STA (11-openroad-stapostpnr, TT SRAM lib): max slew/cap/fanout violators classified
+   max_ff_n40C_1v95: 0 violator lines: {}; worst addr slew -; non-addr: none
+   max_ss_100C_1v60: 220 violator lines: {'SRAM addr': 220}; worst addr slew 0.0739; non-addr: none
+   max_tt_025C_1v80: 119 violator lines: {'SRAM addr': 119}; worst addr slew 0.0471; non-addr: none
+   min_ff_n40C_1v95: 0 violator lines: {}; worst addr slew -; non-addr: none
+   min_ss_100C_1v60: 220 violator lines: {'SRAM addr': 220}; worst addr slew 0.0700; non-addr: none
+   min_tt_025C_1v80: 85 violator lines: {'SRAM addr': 85}; worst addr slew 0.0445; non-addr: none
+   nom_ff_n40C_1v95: 0 violator lines: {}; worst addr slew -; non-addr: none
+   nom_ss_100C_1v60: 220 violator lines: {'SRAM addr': 220}; worst addr slew 0.0717; non-addr: none
+   nom_tt_025C_1v80: 106 violator lines: {'SRAM addr': 106}; worst addr slew 0.0456; non-addr: none
+   unconstrained endpoints (flow, max_ss): 44; constant AXI outputs (s_rdata[31:4], s_rresp, s_bresp): 32; others 12: _28526_/D u_feat_buf.g_sram[0].u_sram/wmask0[0] u_feat_buf.g_sram[1].u_sram/wmask0[0] u_feat_buf.g_sram[2].u_sram/wmask0[0] u_feat_buf.g_sram[3].u_sram/wmask0[0] u_feat_buf.g_sram[4].u_sram/wmask0[0] u_feat_buf.g_sram[5].u_sram/wmask0[0] u_feat_buf.g_sram[6].u_sram/wmask0[0] u_feat_buf.g_sram[7].u_sram/wmask0[0] u_img_buf.u_sram/wmask0[0] u_weight_buf.g_sram[0].u_sram/wmask0[0] u_weight_buf.g_sram[1].u_sram/wmask0[0]
+== s1577 STA: 9 corner logs (SS/FF corners with the SRAM estimate libs, TT corners with the vendor TT lib; flow SPEF per corner)
+   max_ff_n40C_1v95: error lines 0; worst slack setup/hold 6.9491/0.0458; MARK blocks 23
+   max_ss_100C_1v60: error lines 0; worst slack setup/hold 2.9342/0.7558; MARK blocks 23
+   max_tt_025C_1v80: error lines 0; worst slack setup/hold 5.9317/0.2400; MARK blocks 23
+   min_ff_n40C_1v95: error lines 0; worst slack setup/hold 7.0523/0.0904; MARK blocks 23
+   min_ss_100C_1v60: error lines 0; worst slack setup/hold 3.0278/0.8013; MARK blocks 23
+   min_tt_025C_1v80: error lines 0; worst slack setup/hold 6.0199/0.2837; MARK blocks 23
+   nom_ff_n40C_1v95: error lines 0; worst slack setup/hold 6.9977/0.0797; MARK blocks 23
+   nom_ss_100C_1v60: error lines 0; worst slack setup/hold 3.0156/0.7950; MARK blocks 23
+   nom_tt_025C_1v80: error lines 0; worst slack setup/hold 5.9650/0.2765; MARK blocks 25
+   max_slew           max_ff=0 (addr 0, other 0; worst addr -) | max_ss=220 (addr 220, other 0; worst addr 0.0739) | max_tt=119 (addr 119, other 0; worst addr 0.0471) | min_ff=0 (addr 0, other 0; worst addr -) | min_ss=220 (addr 220, other 0; worst addr 0.0700) | min_tt=85 (addr 85, other 0; worst addr 0.0445) | nom_ff=0 (addr 0, other 0; worst addr -) | nom_ss=220 (addr 220, other 0; worst addr 0.0717) | nom_tt=106 (addr 106, other 0; worst addr 0.0456)
+   max_capacitance    max_ff=0 | max_ss=0 | max_tt=0 | min_ff=0 | min_ss=0 | min_tt=0 | nom_ff=0 | nom_ss=0 | nom_tt=0
+   max_fanout         max_ff=0 | max_ss=0 | max_tt=0 | min_ff=0 | min_ss=0 | min_tt=0 | nom_ff=0 | nom_ss=0 | nom_tt=0
+   min_pulse_width    max_ff=0 | max_ss=0 | max_tt=0 | min_ff=0 | min_ss=0 | min_tt=0 | nom_ff=0 | nom_ss=0 | nom_tt=0
+   min_period         max_ff=0 | max_ss=0 | max_tt=0 | min_ff=0 | min_ss=0 | min_tt=0 | nom_ff=0 | nom_ss=0 | nom_tt=0
+   recovery           max_ff=0 | max_ss=0 | max_tt=0 | min_ff=0 | min_ss=0 | min_tt=0 | nom_ff=0 | nom_ss=0 | nom_tt=0
+   removal            max_ff=0 | max_ss=0 | max_tt=0 | min_ff=0 | min_ss=0 | min_tt=0 | nom_ff=0 | nom_ss=0 | nom_tt=0
+   clock_gating_setup max_ff=0 | max_ss=0 | max_tt=0 | min_ff=0 | min_ss=0 | min_tt=0 | nom_ff=0 | nom_ss=0 | nom_tt=0
+   clock_gating_hold  max_ff=0 | max_ss=0 | max_tt=0 | min_ff=0 | min_ss=0 | min_tt=0 | nom_ff=0 | nom_ss=0 | nom_tt=0
+   max_skew           max_ff=0 | max_ss=0 | max_tt=0 | min_ff=0 | min_ss=0 | min_tt=0 | nom_ff=0 | nom_ss=0 | nom_tt=0
+   worst check per type (nom_tt_025C_1v80 and max_ss_100C_1v60 shown):
+      max_slew nom_tt_025C_1v80: u_feat_buf.g_sram[2].u_sram/addr1[4]    0.0400    0.0456   -0.0056 (VIOLATED)
+      max_slew max_ss_100C_1v60: u_feat_buf.g_sram[2].u_sram/addr1[4]    0.0400    0.0739   -0.0339 (VIOLATED)
+      max_capacitance nom_tt_025C_1v80: u_feat_buf.g_sram[1].u_sram/dout1[4]    0.0276    0.0132    0.0144 (MET)
+      max_capacitance max_ss_100C_1v60: _16429_/Y                               0.0156    0.0040    0.0116 (MET)
+      max_fanout nom_tt_025C_1v80: clkbuf_5_13__f_clk/X                     16     16      0 (MET)
+      max_fanout max_ss_100C_1v60: clkbuf_5_13__f_clk/X                     16     16      0 (MET)
+      min_pulse_width nom_tt_025C_1v80: u_feat_buf.g_sram[5].u_sram/clk0 (high)    0.9405    9.4154    8.4749 (MET)
+      min_pulse_width max_ss_100C_1v60: u_feat_buf.g_sram[2].u_sram/clk0 (high)    1.8152    9.3083    7.4931 (MET)
+      min_period nom_tt_025C_1v80: empty
+      min_period max_ss_100C_1v60: empty
+      recovery nom_tt_025C_1v80: ----------------------------------------------
+      recovery max_ss_100C_1v60: ----------------------------------------------
+      removal nom_tt_025C_1v80: ----------------------------------------------
+      removal max_ss_100C_1v60: ----------------------------------------------
+      clock_gating_setup nom_tt_025C_1v80: ----------------------------------------------
+      clock_gating_setup max_ss_100C_1v60: ----------------------------------------------
+      clock_gating_hold nom_tt_025C_1v80: ----------------------------------------------
+      clock_gating_hold max_ss_100C_1v60: ----------------------------------------------
+      max_skew nom_tt_025C_1v80: empty
+      max_skew max_ss_100C_1v60: empty
+   max_ff_n40C_1v95 check_setup: Warning: There are 44 unconstrained endpoints.; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers.
+   max_ss_100C_1v60 check_setup: Warning: There are 44 unconstrained endpoints.; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers.
+   max_tt_025C_1v80 check_setup: Warning: There are 44 unconstrained endpoints.; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers.
+   min_ff_n40C_1v95 check_setup: Warning: There are 44 unconstrained endpoints.; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers.
+   min_ss_100C_1v60 check_setup: Warning: There are 44 unconstrained endpoints.; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers.
+   min_tt_025C_1v80 check_setup: Warning: There are 44 unconstrained endpoints.; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers.
+   nom_ff_n40C_1v95 check_setup: Warning: There are 44 unconstrained endpoints.; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers.
+   nom_ss_100C_1v60 check_setup: Warning: There are 44 unconstrained endpoints.; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers.
+   nom_tt_025C_1v80 check_setup: Warning: There are 44 unconstrained endpoints.; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers.
+      pdn VDD: [INFO PSM-0040] All shapes on net VDD are connected.
+      pdn VSS: [INFO PSM-0040] All shapes on net VSS are connected.
+   check_setup names (union over corners): 44; constant AXI outputs 32; others 12: _28526_/D u_feat_buf.g_sram[0].u_sram/wmask0[0] u_feat_buf.g_sram[1].u_sram/wmask0[0] u_feat_buf.g_sram[2].u_sram/wmask0[0] u_feat_buf.g_sram[3].u_sram/wmask0[0] u_feat_buf.g_sram[4].u_sram/wmask0[0] u_feat_buf.g_sram[5].u_sram/wmask0[0] u_feat_buf.g_sram[6].u_sram/wmask0[0] u_feat_buf.g_sram[7].u_sram/wmask0[0] u_img_buf.u_sram/wmask0[0] u_weight_buf.g_sram[0].u_sram/wmask0[0] u_weight_buf.g_sram[1].u_sram/wmask0[0]
+   distinct violators outside the SRAM address class (union over corners): 0
+== s1577 VERDICT: all blocks present
+== outputs in /home/ak_4682/scratch/s1577

@@ -1,0 +1,276 @@
+== repo HEAD 22192eb, porcelain lines 1; metrics.json sha16 bd68374cecda6daf
+== run folder: 34 entries
+01-odb-removeroutingobstructions 02-openroad-checkantennas-1 03-checker-trdrc 04-odb-reportdisconnectedpins 05-checker-disconnectedpins 06-odb-reportwirelength 07-checker-wirelength 08-openroad-fillin
+sertion 09-odb-cellfrequencytables 10-openroad-rcx 11-openroad-stapostpnr 12-openroad-irdropreport 13-magic-streamout 14-klayout-streamout 15-magic-writelef 16-odb-checkdesignantennaproperties 17-klay
+out-xor 18-checker-xor 19-klayout-drc 20-checker-klayoutdrc 21-magic-spiceextraction 22-checker-illegaloverlap 23-netgen-lvs 24-checker-lvs 25-checker-setupviolations 26-checker-holdviolations 27-chec
+ker-maxslewviolations 28-checker-maxcapviolations 29-misc-reportmanufacturability error.log final flow.log resolved.json warning.log 
+== A1 metrics.json: 293 keys in the file, 223 match the patterns, 70 base names (per-corner keys collapsed)
+   [viol] antenna__violating__nets: all=0
+   [viol] antenna__violating__pins: all=0
+   [info] antenna_diodes_count: all=444
+   [viol] design__critical_disconnected_pin__count: all=0
+   [viol] design__disconnected_pin__count: all=88
+   [info] design__inferred_latch__count: all=0
+   [info] design__instance__count: all=51910
+   [viol] design__instance__count__class:antenna_cell: all=566
+   [info] design__instance__count__class:buffer: all=378
+   [info] design__instance__count__class:clock_buffer: all=350
+   [info] design__instance__count__class:clock_inverter: all=56
+   [info] design__instance__count__class:fill_cell: all=156637
+   [info] design__instance__count__class:inverter: all=222
+   [info] design__instance__count__class:macro: all=11
+   [info] design__instance__count__class:multi_input_combinational_cell: all=13733
+   [info] design__instance__count__class:sequential_cell: all=2715
+   [info] design__instance__count__class:tap_cell: all=27337
+   [info] design__instance__count__class:timing_repair_buffer: all=6542
+   [info] design__instance__count__hold_buffer: all=771
+   [info] design__instance__count__macros: all=11
+   [info] design__instance__count__setup_buffer: all=0
+   [info] design__instance__count__stdcell: all=51899
+   [info] design__instance_unmapped__count: all=0
+   [viol] design__lint_error__count: all=0
+   [info] design__lint_timing_construct__count: all=0
+   [info] design__lint_warning__count: all=443
+   [viol] design__lvs_device_difference__count: all=0
+   [viol] design__lvs_error__count: all=0
+   [viol] design__lvs_net_difference__count: all=0
+   [viol] design__lvs_property_fail__count: all=0
+   [viol] design__lvs_unmatched_device__count: all=0
+   [viol] design__lvs_unmatched_net__count: all=0
+   [viol] design__lvs_unmatched_pin__count: all=0
+   [viol] design__max_cap_violation__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [viol] design__max_fanout_violation__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [viol] design__max_slew_violation__count: all=220 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=220 | max_tt_025C_1v80=119 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=220 | min_tt_025C_1v80=85 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=220 | nom_tt_025C_1v80=106
+   [viol] design__power_grid_violation__count: all=0
+   [viol] design__power_grid_violation__count__net:VDD: all=0
+   [viol] design__power_grid_violation__count__net:VSS: all=0
+   [viol] design__violations: all=0
+   [viol] design__xor_difference__count: all=0
+   [viol] flow__errors__count: all=0
+   [info] flow__warnings__count: all=1
+   [viol] klayout__drc_error__count: all=0
+   [viol] magic__illegal_overlap__count: all=0
+   [viol] route__antenna_violation__count: all=0
+   [viol] route__drc_errors: all=0
+   [viol] route__drc_errors__iter:1: all=12135
+   [viol] route__drc_errors__iter:2: all=5189
+   [viol] route__drc_errors__iter:3: all=4745
+   [viol] route__drc_errors__iter:4: all=346
+   [viol] route__drc_errors__iter:5: all=37
+   [viol] route__drc_errors__iter:6: all=14
+   [viol] route__drc_errors__iter:7: all=14
+   [viol] route__drc_errors__iter:8: all=0
+   [viol] synthesis__check_error__count: all=0
+   [slack] timing__hold__tns: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [slack] timing__hold__wns: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [slack] timing__hold__ws: all=0.0554569 | max_ff_n40C_1v95=0.0554569 | max_ss_100C_1v60=0.703723 | max_tt_025C_1v80=0.240042 | min_ff_n40C_1v95=0.111646 | min_ss_100C_1v60=0.749251 | min_tt_025C_1v80=0.283737 | nom_ff_n40C_1v95=0.101026 | nom_ss_100C_1v60=0.742943 | nom_tt_025C_1v80=0.276469
+   [slack] timing__hold_r2r__ws: all=0.055457 | max_ff_n40C_1v95=0.055457 | max_ss_100C_1v60=0.703723 | max_tt_025C_1v80=0.240042 | min_ff_n40C_1v95=0.111646 | min_ss_100C_1v60=0.749251 | min_tt_025C_1v80=0.283737 | nom_ff_n40C_1v95=0.101026 | nom_ss_100C_1v60=0.742943 | nom_tt_025C_1v80=0.276469
+   [info] timing__hold_r2r_vio__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [info] timing__hold_vio__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [slack] timing__setup__tns: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [slack] timing__setup__wns: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [slack] timing__setup__ws: all=2.93418 | max_ff_n40C_1v95=6.79183 | max_ss_100C_1v60=2.93418 | max_tt_025C_1v80=5.93167 | min_ff_n40C_1v95=6.89698 | min_ss_100C_1v60=3.02784 | min_tt_025C_1v80=6.01993 | nom_ff_n40C_1v95=6.84205 | nom_ss_100C_1v60=3.01563 | nom_tt_025C_1v80=5.96502
+   [slack] timing__setup_r2r__ws: all=2.93418 | max_ff_n40C_1v95=6.79183 | max_ss_100C_1v60=2.93418 | max_tt_025C_1v80=5.93167 | min_ff_n40C_1v95=6.89698 | min_ss_100C_1v60=3.57658 | min_tt_025C_1v80=6.01993 | nom_ff_n40C_1v95=6.84205 | nom_ss_100C_1v60=3.2859 | nom_tt_025C_1v80=5.96502
+   [info] timing__setup_r2r_vio__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [info] timing__setup_vio__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+   [viol] timing__unannotated_net__count: all=238 | max_ff_n40C_1v95=238 | max_ss_100C_1v60=238 | max_tt_025C_1v80=238 | min_ff_n40C_1v95=238 | min_ss_100C_1v60=238 | min_tt_025C_1v80=238 | nom_ff_n40C_1v95=238 | nom_ss_100C_1v60=238 | nom_tt_025C_1v80=238
+   [viol] timing__unannotated_net_filtered__count: all=0 | max_ff_n40C_1v95=0 | max_ss_100C_1v60=0 | max_tt_025C_1v80=0 | min_ff_n40C_1v95=0 | min_ss_100C_1v60=0 | min_tt_025C_1v80=0 | nom_ff_n40C_1v95=0 | nom_ss_100C_1v60=0 | nom_tt_025C_1v80=0
+== A1 required checks missing from metrics.json (missing = FAIL): magic__drc_error__count
+== A1 FLAGGED (nonzero violation/error count or negative slack): 26 rows
+   FLAG design__disconnected_pin__count @ all = 88 (nonzero count)
+   FLAG design__instance__count__class:antenna_cell @ all = 566 (nonzero count)
+   FLAG design__max_slew_violation__count @ all = 220 (nonzero count)
+   FLAG design__max_slew_violation__count @ max_ss_100C_1v60 = 220 (nonzero count)
+   FLAG design__max_slew_violation__count @ max_tt_025C_1v80 = 119 (nonzero count)
+   FLAG design__max_slew_violation__count @ min_ss_100C_1v60 = 220 (nonzero count)
+   FLAG design__max_slew_violation__count @ min_tt_025C_1v80 = 85 (nonzero count)
+   FLAG design__max_slew_violation__count @ nom_ss_100C_1v60 = 220 (nonzero count)
+   FLAG design__max_slew_violation__count @ nom_tt_025C_1v80 = 106 (nonzero count)
+   FLAG route__drc_errors__iter:1 @ all = 12135 (nonzero count)
+   FLAG route__drc_errors__iter:2 @ all = 5189 (nonzero count)
+   FLAG route__drc_errors__iter:3 @ all = 4745 (nonzero count)
+   FLAG route__drc_errors__iter:4 @ all = 346 (nonzero count)
+   FLAG route__drc_errors__iter:5 @ all = 37 (nonzero count)
+   FLAG route__drc_errors__iter:6 @ all = 14 (nonzero count)
+   FLAG route__drc_errors__iter:7 @ all = 14 (nonzero count)
+   FLAG timing__unannotated_net__count @ all = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ max_ff_n40C_1v95 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ max_ss_100C_1v60 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ max_tt_025C_1v80 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ min_ff_n40C_1v95 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ min_ss_100C_1v60 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ min_tt_025C_1v80 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ nom_ff_n40C_1v95 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ nom_ss_100C_1v60 = 238 (nonzero count)
+   FLAG timing__unannotated_net__count @ nom_tt_025C_1v80 = 238 (nonzero count)
+== A2 signoff reports (step folders of p63_19ns_eco)
+   KLayout DRC: 19-klayout-drc/reports/drc_violations.klayout.xml (last): 0 <item> entries
+   KLayout DRC json 19-klayout-drc/reports/drc_violations.klayout.json: total=0
+   Magic DRC (flow): FAIL (no file matches *-magic-drc/reports/drc_violations.magic.rpt)
+   LVS: 23-netgen-lvs/reports/lvs.netgen.rpt (last): 6490 lines; "Circuits match uniquely" 1 times; last matching lines:
+      Number of devices: 24367                   |Number of devices: 24367
+      Number of nets: 24265                      |Number of nets: 24265
+      Final result: Circuits match uniquely.
+   XOR: 17-klayout-xor/xor.xml (last): 0 <item> entries
+   Antenna summary: FAIL (no file matches *-openroad-checkantennas/reports/antenna_summary.rpt)
+   Disconnected pins: FAIL (no file matches *-odb-reportdisconnectedpins/reports/disconnected_pins.rpt)
+   Metal density: FAIL (no density report in the run folder)
+== A3-flow: checks.rpt of the last openroad-stapostpnr step (flow STA, TT SRAM lib)
+   step folder 11-openroad-stapostpnr (1 stapostpnr folders in the run)
+   corners with checks.rpt: 9
+   max_ff_n40C_1v95: slew 0, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   max_ss_100C_1v60: slew 220, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   max_tt_025C_1v80: slew 119, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   min_ff_n40C_1v95: slew 0, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   min_ss_100C_1v60: slew 220, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   min_tt_025C_1v80: slew 85, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   nom_ff_n40C_1v95: slew 0, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   nom_ss_100C_1v60: slew 220, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+   nom_tt_025C_1v80: slew 106, fanout 0, cap 0; annotation: Found 238 unannotated drivers. / Found 0 partially unannotated drivers. (241 lines); check_setup 45 lines
+      check_setup: Warning: There are 44 unconstrained endpoints.
+      check_setup: s_bresp[0]
+      check_setup: s_bresp[1]
+      check_setup: s_rdata[10]
+      check_setup: s_rdata[11]
+      check_setup: s_rdata[12]
+      check_setup: s_rdata[13]
+      check_setup: s_rdata[14]
+== A2 hybrid Magic DRC (run outside the flow): tracked files
+docs/evidence/checkpoint_2p6_2026-10-07/magic_drc_hybrid/drc_violations.magic.rpt
+docs/evidence/checkpoint_2p6_2026-10-07/magic_drc_hybrid/magic_log_excerpt.txt
+docs/evidence/checkpoint_2p6_2026-10-07/magic_drc_hybrid/result.txt
+docs/evidence/magic_drc_fullgds_partial_2026-09-27/summary.txt
+docs/evidence/magic_drc_hybrid_run5_2026-09-28/drc_hybrid.diff
+docs/evidence/magic_drc_hybrid_run5_2026-09-28/drc_hybrid.tcl
+docs/evidence/magic_drc_hybrid_run5_2026-09-28/drc_violations.magic.rpt
+docs/evidence/magic_drc_hybrid_run5_2026-09-28/summary.txt
+docs/evidence/period_sweep_2026-10-08/sweep/pt18/mdrc.out
+docs/evidence/period_sweep_2026-10-08/sweep/pt19/mdrc.out
+docs/evidence/period_sweep_2026-10-08/sweep/pt20/mdrc.out
+docs/evidence/repro_19ns_2026-10-12/mdrc.out
+   docs/evidence/repro_19ns_2026-10-12/mdrc.out: control: tap cell from full mag view result: COUNT: 0 
+   docs/evidence/repro_19ns_2026-10-12/mdrc/_env.tcl: 
+   docs/evidence/repro_19ns_2026-10-12/mdrc/magic.log: 
+   scratch folders: /home/ak_4682/scratch/mdrc_envcheck_2026-09-30 /home/ak_4682/scratch/mdrc_hybrid_2026-09-27 /home/ak_4682/scratch/mdrc_hybrid_eco2_2026-09-28 /home/ak_4682/scratch/mdrc_hybrid_eco2b_2026-09-30 /home/ak_4682/scratch/mdrc_hybrid_p26 /home/ak_4682/scratch/mdrc_hybrid_run6_2026-09-28 /home/ak_4682/scratch/p61_19/mdrc /home/ak_4682/scratch/p61_19/mdrc.out /home/ak_4682/scratch/p62_19/mdrc /home/ak_4682/scratch/p62_19/mdrc.out /home/ak_4682/scratch/p63_19/mdrc /home/ak_4682/scratch/p63_19/mdrc.out /home/ak_4682/scratch/repro19/mdrc /home/ak_4682/scratch/repro19/mdrc.out /home/ak_4682/scratch/s1372_mdrc.out 
+== A4 IR evidence (correction folder, first lines of extract.txt)
+# Re-read on 2026-10-13 11:02 by step 1573 (read-only on docs/evidence/ir_em_19ns_2026-10-08 and ~/scratch/s1446)
+## docs/evidence/ir_em_19ns_2026-10-08/default/ir_report.out lines 10-11
+edge    VDD  208547 nodes; worst 1.948679 V at (796.2600, 1112.4800) um, clkbuf_5_21__f_clk/VPWR on li1
+edge    VSS  208547 nodes; worst 0.001338 V at (796.2600, 1115.2000) um, clkbuf_5_21__f_clk/VGND on li1
+## docs/evidence/ir_em_19ns_2026-10-08/runs/ir_edge_default.log worst-case lines (VDD block then VSS block)
+23:Average IR drop  : 4.05e-04 V
+24:Worstcase IR drop: 1.32e-03 V
+44:Average IR drop  : 4.10e-04 V
+45:Worstcase IR drop: 1.34e-03 V
+## voltage files: sha256 vs docs/evidence/ir_em_19ns_2026-10-08/csv_sha256.txt
+default/v_edge_VSS.csv 007a075d0a2e6780e248caeafe6f9841c7394bf23a263959677b599a6f746cdb MATCH
+default/v_edge_VDD.csv d14ff47a4f11b1deaa09e0857abdfdb78fd88a8853e1bc5bcdb80d528fb67afd MATCH
+== A5 inventory
+   log files in the run folder: 40 in 27 folders
+   warning.log: 14 lines
+   error.log: 72 lines
+   flow.log: 269 lines
+   ECO references in the ECO evidence:
+docs/evidence/eco_19ns_2026-10-08/eco_tool_diffs.txt:6:>   openroad -no_init -no_splash -exit "/home/ak_4682/scratch/s1419/eco2.tcl" > "$OUT/eco.log" 2>&1 < /dev/null || true
+docs/evidence/eco_19ns_2026-10-08/eco_tool_diffs.txt:8:< S5=$HOME/scratch/p51; T=$S5/tree; RUN=$T/pnr/openlane/runs/p51_${P}ns; S=$HOME/scratch/p61_${P}; TAG=p61_${P}ns_eco; RD=$T/pnr/openlane/runs/$T
+docs/evidence/eco_19ns_2026-10-08/eco_tool_diffs.txt:10:> S5=$HOME/scratch/p51; T=$S5/tree; RUN=$T/pnr/openlane/runs/p51_${P}ns; S=$HOME/scratch/p63_${P}; TAG=p63_${P}ns_eco; RD=$T/pnr/openlane/runs/$
+docs/evidence/eco_19ns_2026-10-08/eco_tool_diffs.txt:16:> ( cd $T && ECO_LIB=$ECO_LIB ECO_INSERT=/home/ak_4682/scratch/s1419/insert.tcl ECO_FAIL=/home/ak_4682/scratch/s1419/list.tsv ECO_NADDR=93 ECO_L
+   scratch ECO folders: /home/ak_4682/scratch/eco2_rst_695 /home/ak_4682/scratch/eco2_sta_694 /home/ak_4682/scratch/mdrc_hybrid_eco2_2026-09-28 /home/ak_4682/scratch/mdrc_hybrid_eco2b_2026-09-30 /home/ak_4682/scratch/p61_19/eco /home/ak_4682/scratch/p62_19/eco /home/ak_4682/scratch/p63_19/eco /home/ak_4682/scratch/packA_eco2 /home/ak_4682/scratch/packB_eco2 /home/ak_4682/scratch/packC_eco2 /home/ak_4682/scratch/repro19/eco /home/ak_4682/scratch/sta_ss_eco2_2026-09-28 
+   docs/WAIVERS.md: 48 lines, sha16 6fd71f87d569cdf2
+   scripts/known_benign.txt: 29 lines, sha16 3ec368d08ab075b9
+   WAIVERS IDs: W-ANT W-DRV W-ECOMET W-IR W-LINT W-LONGWIRE W-RSTSYNC W-SLEW W-TIEANT 
+   known_benign first lines:
+\.openroad ignored with -python
+NOWIREEXTENSIONATPIN statement is obsolete
+sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C\.lib line [0-9]+, library .*already exists
+TIMESCALEMOD.*/tmp/[0-9a-f]{32}\.bb\.v
+The network is combinational
+xargs: basename: terminated by signal 13
+   6.6 warnings evidence: 16 files: MANIFEST.sha256 README.md grt0097_steps.txt lint_summary.txt p51_19ns_error.txt p51_19ns_error_unique.txt p51_19ns_warning.txt p51_19ns_warning_unique.txt p63_19ns_eco_error.txt p63_19ns_eco_error_unique.txt p63_19ns_eco_warning.txt p63_19ns_eco_warning_unique.txt 
+== A3 smoke: help text in this OpenROAD build (no design loaded)
+   rc 0
+MARK help report_check_types
+report_check_types [-violators] [-verbose] [-corner corner]
+   [-format slack_only|end] [-max_delay] [-min_delay] [-recovery] [-removal]
+   [-clock_gating_setup] [-clock_gating_hold] [-max_slew] [-min_slew]
+   [-max_fanout] [-min_fanout] [-max_capacitance] [-min_capacitance]
+   [-min_pulse_width] [-min_period] [-max_skew] [-net net] [-digits digits]
+   [-no_line_splits] [> filename] [>> filename] 
+MARK help check_setup
+check_setup [-verbose] [-no_input_delay] [-no_output_delay] [-multiple_clock]
+   [-no_clock] [-unconstrained_endpoints] [-loops] [-generated_clocks]
+   [> filename] [>> filename]  
+MARK help report_parasitic_annotation
+report_parasitic_annotation -report_unannotated 
+MARK help check_power_grid
+check_power_grid -net power_net [-error_file error_file] [-floorplanning] 
+VAR sta_recovery_removal_checks_enabled 1
+VAR sta_gated_clock_checks_enabled 1
+VAR sta_crpr_enabled 1
+VAR sta_preset_clear_arcs_enabled 0
+VAR sta_cond_default_arcs_enabled 1
+== outputs in /home/ak_4682/scratch/s1576

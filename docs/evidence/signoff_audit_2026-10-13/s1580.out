@@ -1,0 +1,88 @@
+== /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/drc/met_min_ca_density.lydrc (sha16 4e4a63809f597bdf, 134 lines); variables: $input $report $top_cell 
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description/>
+ <version/>
+ <category>drc</category>
+ <prolog/>
+ <epilog/>
+ <doc/>
+ <autorun>false</autorun>
+ <autorun-early>false</autorun-early>
+ <shortcut/>
+ <show-in-menu>true</show-in-menu>
+ <group-name>drc_scripts</group-name>
+ <menu-path>tools_menu.drc.end</menu-path>
+ <interpreter>dsl</interpreter>
+ <dsl-interpreter-name>drc-dsl-xml</dsl-interpreter-name>
+ <text>
+source($input, $top_cell)
+report("Density Checks", $report)
+verbose(true)
+deep
+li1_wildcard = "67/0-4,6-9,11-43,45-*"
+mcon_wildcard = "67/44"
+li1fill_wildcard = "56/28"
+m1_wildcard = "68/0-4,6-9,11-43,45-*"
+via_wildcard = "68/44"
+m1fill_wildcard = "36/28"
+m2_wildcard = "69/0-4,6-9,11-43,45-*"
+via2_wildcard = "69/44"
+m2fill_wildcard = "41/28"
+m3_wildcard = "70/0-4,6-9,11-43,45-*"
+via3_wildcard = "70/44"
+m3fill_wildcard = "34/28"
+m4_wildcard = "71/0-4,6-9,11-43,45-*"
+via4_wildcard = "71/44"
+m4fill_wildcard = "51/28"
+m5_wildcard = "72/0-4,6-9,11-43,45-*"
+m5fill_wildcard = "59/28"
+# ---------------
+li1 = polygons(li1_wildcard)
+mcon = polygons(mcon_wildcard)
+m1 = polygons(m1_wildcard)
+via = polygons(via_wildcard)
+m2 = polygons(m2_wildcard)
+via2 = polygons(via2_wildcard)
+== density lines in sky130A.lydrc:
+406:vpp.with_area(0..area(vpp.and(m3))*0.25).output("vpp.5a", "vpp.5a : max. m3 density in vpp : 0.25")
+407:vpp.with_area(0..area(vpp.and(m4))*0.3).output("vpp.5b", "vpp.5b : max. m4 density in vpp : 0.3")
+408:vpp.with_area(0..area(vpp.and(m5))*0.4).output("vpp.5c", "vpp.5c : max. m5 density in vpp : 0.4")
+== density deck: rc 0, 35 s; report items: 0
+no report (FAIL)
+    Elapsed: 0.340s  Memory: 1010.00M
+"area" in: met_min_ca_density.lydrc:69
+    Elapsed: 10.210s  Memory: 1079.00M
+m1_ca_density is 0.8361229586983472
+"polygons" in: met_min_ca_density.lydrc:79
+    Polygons (raw): 3319437 (flat)  210373 (hierarchical)
+    Elapsed: 0.220s  Memory: 1079.00M
+"area" in: met_min_ca_density.lydrc:79
+    Elapsed: 1.960s  Memory: 1079.00M
+m2_ca_density is 0.9034185631714876
+"polygons" in: met_min_ca_density.lydrc:89
+    Polygons (raw): 338947 (flat)  56321 (hierarchical)
+    Elapsed: 0.120s  Memory: 1079.00M
+"area" in: met_min_ca_density.lydrc:89
+    Elapsed: 0.680s  Memory: 1079.00M
+m3_ca_density is 0.9682425108316116
+"polygons" in: met_min_ca_density.lydrc:99
+    Polygons (raw): 66808 (flat)  6371 (hierarchical)
+    Elapsed: 0.090s  Memory: 1079.00M
+"area" in: met_min_ca_density.lydrc:99
+    Elapsed: 0.210s  Memory: 1079.00M
+m4_ca_density is 0.9168370192716943
+"polygons" in: met_min_ca_density.lydrc:109
+    Polygons (raw): 212 (flat)  212 (hierarchical)
+    Elapsed: 0.050s  Memory: 1079.00M
+"area" in: met_min_ca_density.lydrc:109
+    Elapsed: 0.090s  Memory: 1079.00M
+m5_ca_density is 0.8594308595041322
+Writing report database: /home/ak_4682/scratch/s1580/density.xml ..
+Total elapsed: 32.090s  Memory: 1005.00M
+== dry run: classification on full lines with known_benign + 16 proposed lines
+== log files read: {'p51_19ns': 78, 'p63_19': 17, 'p63_19ns_eco': 40}
+== unique messages: 56; by status and severity: {('6.6', 'ERROR'): 1, ('UNCLASSIFIED', 'WARNING'): 1, ('benign', 'ERROR'): 22, ('benign', 'WARNING'): 32}
+== UNCLASSIFIED (1):
+   WARNING [OpenROAD.IRDropReport] 'VSRC_LOC_FILES' was not flow.py:N x1 [p63_19]: [16:17:55] WARNING  [OpenROAD.IRDropReport] 'VSRC_LOC_FILES' was not flow.py:675
+== outputs in /home/ak_4682/scratch/s1580

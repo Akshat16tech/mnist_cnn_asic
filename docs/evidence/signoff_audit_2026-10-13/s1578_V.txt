@@ -1,0 +1,17 @@
+== SRAM LEF: 52 pins, 50 signal; 11 SRAM instances in the DEF
+== disconnected SRAM signal pins: 88 total; by bus: {'dout0': 88}
+   per instance: u_feat_buf.g_sram[0].u_sram 8 | u_feat_buf.g_sram[1].u_sram 8 | u_feat_buf.g_sram[2].u_sram 8 | u_feat_buf.g_sram[3].u_sram 8 | u_feat_buf.g_sram[4].u_sram 8 | u_feat_buf.g_sram[5].u_sram 8 | u_feat_buf.g_sram[6].u_sram 8 | u_feat_buf.g_sram[7].u_sram 8 | u_img_buf.u_sram 8 | u_weight_buf.g_sram[0].u_sram 8 | u_weight_buf.g_sram[1].u_sram 8
+== drivers of the 12 non-constant unconstrained endpoints
+   u_feat_buf.g_sram[0].u_sram/wmask0[0]: net net3246; other members: u_feat_buf.g_sram[0].u_sram_3246/HI (sky130_fd_sc_hd__conb_1)
+   u_feat_buf.g_sram[1].u_sram/wmask0[0]: net net3247; other members: u_feat_buf.g_sram[1].u_sram_3247/HI (sky130_fd_sc_hd__conb_1)
+   u_feat_buf.g_sram[2].u_sram/wmask0[0]: net net3248; other members: u_feat_buf.g_sram[2].u_sram_3248/HI (sky130_fd_sc_hd__conb_1)
+   u_feat_buf.g_sram[3].u_sram/wmask0[0]: net net3249; other members: u_feat_buf.g_sram[3].u_sram_3249/HI (sky130_fd_sc_hd__conb_1)
+   u_feat_buf.g_sram[4].u_sram/wmask0[0]: net net3250; other members: u_feat_buf.g_sram[4].u_sram_3250/HI (sky130_fd_sc_hd__conb_1)
+   u_feat_buf.g_sram[5].u_sram/wmask0[0]: net net3251; other members: u_feat_buf.g_sram[5].u_sram_3251/HI (sky130_fd_sc_hd__conb_1)
+   u_feat_buf.g_sram[6].u_sram/wmask0[0]: net net3252; other members: u_feat_buf.g_sram[6].u_sram_3252/HI (sky130_fd_sc_hd__conb_1)
+   u_feat_buf.g_sram[7].u_sram/wmask0[0]: net net3253; other members: u_feat_buf.g_sram[7].u_sram_3253/HI (sky130_fd_sc_hd__conb_1)
+   u_img_buf.u_sram/wmask0[0]: net net3254; other members: u_img_buf.u_sram_3254/HI (sky130_fd_sc_hd__conb_1)
+   u_weight_buf.g_sram[0].u_sram/wmask0[0]: net net3255; other members: u_weight_buf.g_sram[0].u_sram_3255/HI (sky130_fd_sc_hd__conb_1)
+   u_weight_buf.g_sram[1].u_sram/wmask0[0]: net net3256; other members: u_weight_buf.g_sram[1].u_sram_3256/HI (sky130_fd_sc_hd__conb_1)
+   _28526_/D: net net3213; other members: _28526__3213/LO (sky130_fd_sc_hd__conb_1)
+== cells with async set/reset (DEF COMPONENTS): {'sky130_fd_sc_hd__dfstp_1': 1, 'sky130_fd_sc_hd__dfstp_2': 1}
