@@ -1,0 +1,50 @@
+# Synthesis check: the RTL at every push still synthesizes, with the signoff tools, to 2,715 flip-flops and 11 SRAM macros.
+# Same OpenLane 2.3.10 image (pinned by digest, Yosys 0.46) and open_pdks version (0fe599b2) as the signed-off run.
+# The PDK subset (sky130_fd_sc_hd, sky130_sram_macros, sky130_fd_io) is cached; a cold fetch takes about 10 to 30 minutes.
+# Not checked here: place and route, timing, DRC, LVS (see docs/REPRODUCE.md for the full rebuild).
+name: synthesis-check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  synth:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    container:
+      image: ghcr.io/efabless/openlane2@sha256:37c3bd4ea0534a276cb2deb88d601044857bad2807b9bc5b36efe9d02c62624e
+    defaults:
+      run:
+        shell: bash
+    env:
+      PDK_VERSION: 0fe599b2afb6708d281543108caf8310912f54af
+      PDK_ROOT: /pdk
+    steps:
+      - uses: actions/checkout@v4
+      - name: PDK cache
+        id: pdk
+        uses: actions/cache@v4
+        with:
+          path: /pdk
+          key: sky130-${{ env.PDK_VERSION }}-fd_sc_hd-sram_macros-fd_io
+      - name: Fetch PDK subset
+        if: steps.pdk.outputs.cache-hit != 'true'
+        run: volare fetch --pdk sky130 --pdk-root "$PDK_ROOT" -l sky130_fd_sc_hd -l sky130_sram_macros -l sky130_fd_io "$PDK_VERSION"
+      - name: Synthesis (OpenLane up to Yosys.Synthesis)
+        run: |
+          openlane --manual-pdk --pdk-root "$PDK_ROOT/volare/sky130/versions/$PDK_VERSION" --pdk sky130A \
+            --run-tag ci_synth --to Yosys.Synthesis \
+            -c "VERILOG_DEFINES=WEIGHT_HEX_PATH=\"$GITHUB_WORKSPACE/weights/hex/weights_all.hex\",BIAS_HEX_DIR=\"$GITHUB_WORKSPACE/weights/hex\"" \
+            pnr/openlane/config.json
+      - name: Check 2715 flip-flops, 11 SRAM macros, lint errors 0, Yosys 0.46
+        run: python3 scripts/ci/check_synth.py pnr/openlane/runs/ci_synth
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-synth-reports
+          path: |
+            pnr/openlane/runs/ci_synth/*-verilator-lint/*.log
+            pnr/openlane/runs/ci_synth/*-yosys-synthesis/reports/
+            pnr/openlane/runs/ci_synth/*-yosys-synthesis/yosys-synthesis.log
+          if-no-files-found: warn
