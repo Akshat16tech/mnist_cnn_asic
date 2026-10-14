@@ -1,0 +1,549 @@
+OpenROAD ad808fd83c0766ab5e0401381d56d485e92b2845 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+Found 238 unannotated drivers.
+Found 0 partially unannotated drivers.
+### Q worst_setup
+Startpoint: u_feat_buf.g_sram[4].u_sram
+            (falling edge-triggered flip-flop clocked by clk)
+Endpoint: _29069_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   9.5000    9.5000   clock clk (fall edge)
+   1.2730   10.7730   clock network delay (propagated)
+   0.0000   10.7730 v u_feat_buf.g_sram[4].u_sram/clk1 (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.2525   11.0256 v u_feat_buf.g_sram[4].u_sram/dout1[1] (sky130_sram_1kbyte_1rw1r_8x1024_8)
+   0.1112   11.1367 v wire1715/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1495   11.2862 v wire1714/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1150   11.4012 v wire1713/X (sky130_fd_sc_hd__buf_4)
+   0.0718   11.4730 v wire1712/X (sky130_fd_sc_hd__buf_6)
+   0.0934   11.5664 v wire1711/X (sky130_fd_sc_hd__buf_6)
+   0.1153   11.6818 v wire1710/X (sky130_fd_sc_hd__buf_4)
+   0.1036   11.7853 v wire1709/X (sky130_fd_sc_hd__buf_6)
+   0.0986   11.8840 v wire1708/X (sky130_fd_sc_hd__buf_6)
+   0.3616   12.2456 v _14703_/X (sky130_fd_sc_hd__mux4_2)
+   0.1516   12.3972 v wire1114/X (sky130_fd_sc_hd__buf_8)
+   0.1543   12.5515 v _14705_/X (sky130_fd_sc_hd__mux2_1)
+   0.0000   12.5515 v _29069_/D (sky130_fd_sc_hd__dfxtp_1)
+            12.5515   data arrival time
+
+  19.0000   19.0000   clock clk (rise edge)
+   1.1523   20.1523   clock network delay (propagated)
+  -0.5000   19.6523   clock uncertainty
+   0.0202   19.6725   clock reconvergence pessimism
+            19.6725 ^ _29069_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.0687   19.6038   library setup time
+            19.6038   data required time
+-------------------------------------------------------------
+            19.6038   data required time
+           -12.5515   data arrival time
+-------------------------------------------------------------
+             7.0523   slack (MET)
+
+
+### Q awvalid_setup
+Startpoint: s_awvalid (input port clocked by clk)
+Endpoint: _28580_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   6.0000    6.0000 ^ input external delay
+   0.0156    6.0156 ^ s_awvalid (in)
+   0.3878    6.4034 ^ hold208/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.3877    6.7910 ^ hold191/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.3890    7.1800 ^ hold209/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.0872    7.2672 ^ input11/X (sky130_fd_sc_hd__buf_4)
+   0.1362    7.4033 ^ hold192/X (sky130_fd_sc_hd__buf_2)
+   0.1368    7.5401 ^ _15514_/X (sky130_fd_sc_hd__and4_4)
+   0.1268    7.6670 ^ hold193/X (sky130_fd_sc_hd__buf_4)
+   0.0373    7.7042 v _15584_/Y (sky130_fd_sc_hd__nand2_8)
+   0.4436    8.1478 v hold194/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.1545    8.3023 v hold168/X (sky130_fd_sc_hd__buf_4)
+   0.1503    8.4526 v fanout772/X (sky130_fd_sc_hd__clkbuf_4)
+   0.1856    8.6382 ^ _15603_/Y (sky130_fd_sc_hd__nor4b_2)
+   0.4471    9.0853 ^ hold151/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.1225    9.2078 ^ wire463/X (sky130_fd_sc_hd__dlymetal6s2s_1)
+   0.1104    9.3183 ^ wire462/X (sky130_fd_sc_hd__buf_1)
+   0.1092    9.4274 ^ wire461/X (sky130_fd_sc_hd__clkbuf_2)
+   0.1230    9.5504 ^ max_cap460/X (sky130_fd_sc_hd__buf_1)
+   0.0826    9.6330 ^ _15621_/X (sky130_fd_sc_hd__or2_1)
+   0.0685    9.7015 ^ _15622_/X (sky130_fd_sc_hd__o211a_1)
+   0.3931   10.0946 ^ hold156/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.0000   10.0947 ^ _28580_/D (sky130_fd_sc_hd__dfxtp_1)
+            10.0947   data arrival time
+
+  19.0000   19.0000   clock clk (rise edge)
+   0.0000   19.0000   clock source latency
+   0.0000   19.0000 ^ clk (in)
+   0.1920   19.1920 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.1535   19.3455 ^ clkbuf_1_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1625   19.5080 ^ clkbuf_2_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1390   19.6470 ^ clkbuf_3_1_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1376   19.7845 ^ clkbuf_4_3_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1396   19.9241 ^ clkbuf_5_6__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.1413   20.0654 ^ clkbuf_leaf_120_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.0003   20.0657 ^ _28580_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.5000   19.5657   clock uncertainty
+   0.0000   19.5657   clock reconvergence pessimism
+  -0.0289   19.5368   library setup time
+            19.5368   data required time
+-------------------------------------------------------------
+            19.5368   data required time
+           -10.0947   data arrival time
+-------------------------------------------------------------
+             9.4421   slack (MET)
+
+
+### Q worst_input_hold
+Startpoint: s_rready (input port clocked by clk)
+Endpoint: _28585_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   0.3000    0.3000 ^ input external delay
+   0.0139    0.3139 ^ s_rready (in)
+   0.3904    0.7043 ^ hold29/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.0855    0.7898 ^ input13/X (sky130_fd_sc_hd__buf_12)
+   0.1284    0.9182 ^ hold30/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1022    1.0204 ^ _15630_/X (sky130_fd_sc_hd__o2bb2a_1)
+   0.3612    1.3817 ^ hold31/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.0205    1.4022 v _15631_/Y (sky130_fd_sc_hd__nor2_1)
+   0.3418    1.7441 v hold32/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.0001    1.7441 v _28585_/D (sky130_fd_sc_hd__dfxtp_4)
+             1.7441   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk (in)
+   0.2122    0.2122 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.1696    0.3818 ^ clkbuf_1_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1796    0.5615 ^ clkbuf_2_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1904    0.7519 ^ clkbuf_3_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1492    0.9010 ^ clkbuf_4_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1654    1.0664 ^ clkbuf_5_0__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.1262    1.1925 ^ clkbuf_leaf_1_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.0001    1.1926 ^ _28585_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.2500    1.4426   clock uncertainty
+   0.0000    1.4426   clock reconvergence pessimism
+  -0.0359    1.4068   library hold time
+             1.4068   data required time
+-------------------------------------------------------------
+             1.4068   data required time
+            -1.7441   data arrival time
+-------------------------------------------------------------
+             0.3374   slack (MET)
+
+
+### Q awvalid_hold
+Startpoint: s_awvalid (input port clocked by clk)
+Endpoint: _28529_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   0.3000    0.3000 v input external delay
+   0.0046    0.3046 v s_awvalid (in)
+   0.3343    0.6389 v hold208/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.3406    0.9796 v hold191/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.3412    1.3208 v hold209/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.0943    1.4151 v input11/X (sky130_fd_sc_hd__buf_4)
+   0.1058    1.5209 v hold192/X (sky130_fd_sc_hd__buf_2)
+   0.0856    1.6065 ^ _15515_/Y (sky130_fd_sc_hd__nand4_2)
+   0.1045    1.7110 ^ fanout1077/X (sky130_fd_sc_hd__buf_12)
+   0.1878    1.8988 ^ fanout1073/X (sky130_fd_sc_hd__buf_4)
+   0.0363    1.9351 v _15517_/Y (sky130_fd_sc_hd__nor3_1)
+   0.0000    1.9351 v _28529_/D (sky130_fd_sc_hd__dfxtp_2)
+             1.9351   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk (in)
+   0.2122    0.2122 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.1580    0.3702 ^ clkbuf_1_1_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1731    0.5432 ^ clkbuf_2_3_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1677    0.7109 ^ clkbuf_3_6_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1381    0.8489 ^ clkbuf_4_13_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1330    0.9820 ^ clkbuf_5_26__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.1300    1.1120 ^ clkbuf_leaf_209_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.0006    1.1125 ^ _28529_/CLK (sky130_fd_sc_hd__dfxtp_2)
+   0.2500    1.3625   clock uncertainty
+   0.0000    1.3625   clock reconvergence pessimism
+  -0.0319    1.3306   library hold time
+             1.3306   data required time
+-------------------------------------------------------------
+             1.3306   data required time
+            -1.9351   data arrival time
+-------------------------------------------------------------
+             0.6046   slack (MET)
+
+
+### CELL hold208
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_28529_/D (sky130_fd_sc_hd__dfxtp_2)    1.3306    1.9351    0.6046 (MET)
+_28528_/D (sky130_fd_sc_hd__dfxtp_4)    1.2706    1.9557    0.6851 (MET)
+_28584_/D (sky130_fd_sc_hd__dfxtp_1)    1.4096    2.1619    0.7523 (MET)
+_28582_/D (sky130_fd_sc_hd__dfxtp_4)    1.3868    2.5081    1.1213 (MET)
+_28543_/D (sky130_fd_sc_hd__dfxtp_1)    1.3306    2.5162    1.1856 (MET)
+_28544_/D (sky130_fd_sc_hd__dfxtp_1)    1.3306    2.5175    1.1868 (MET)
+_28542_/D (sky130_fd_sc_hd__dfxtp_1)    1.3308    2.5185    1.1878 (MET)
+_28541_/D (sky130_fd_sc_hd__dfxtp_1)    1.3300    2.5242    1.1941 (MET)
+_28568_/D (sky130_fd_sc_hd__dfxtp_1)    1.4194    2.6685    1.2491 (MET)
+_28566_/D (sky130_fd_sc_hd__dfxtp_4)    1.4179    2.6708    1.2529 (MET)
+_28536_/D (sky130_fd_sc_hd__dfxtp_1)    1.3523    2.6063    1.2540 (MET)
+_28569_/D (sky130_fd_sc_hd__dfxtp_1)    1.4169    2.6721    1.2553 (MET)
+_28545_/D (sky130_fd_sc_hd__dfxtp_1)    1.3407    2.6209    1.2802 (MET)
+_28550_/D (sky130_fd_sc_hd__dfxtp_1)    1.3399    2.6245    1.2846 (MET)
+_28546_/D (sky130_fd_sc_hd__dfxtp_1)    1.3392    2.6267    1.2875 (MET)
+_28549_/D (sky130_fd_sc_hd__dfxtp_1)    1.3390    2.6292    1.2902 (MET)
+_28535_/D (sky130_fd_sc_hd__dfxtp_1)    1.3317    2.6551    1.3234 (MET)
+_28538_/D (sky130_fd_sc_hd__dfxtp_1)    1.3309    2.6569    1.3260 (MET)
+_28534_/D (sky130_fd_sc_hd__dfxtp_1)    1.3309    2.6572    1.3263 (MET)
+_28533_/D (sky130_fd_sc_hd__dfxtp_1)    1.3310    2.6575    1.3265 (MET)
+_28537_/D (sky130_fd_sc_hd__dfxtp_1)    1.3308    2.6574    1.3267 (MET)
+_28531_/D (sky130_fd_sc_hd__dfxtp_1)    1.3312    2.6607    1.3295 (MET)
+_28540_/D (sky130_fd_sc_hd__dfxtp_1)    1.3304    2.6628    1.3324 (MET)
+_28532_/D (sky130_fd_sc_hd__dfxtp_1)    1.3309    2.6655    1.3346 (MET)
+_28539_/D (sky130_fd_sc_hd__dfxtp_1)    1.3221    2.6623    1.3402 (MET)
+_28547_/D (sky130_fd_sc_hd__dfxtp_1)    1.3395    2.7443    1.4047 (MET)
+_28554_/D (sky130_fd_sc_hd__dfxtp_1)    1.3209    2.7432    1.4222 (MET)
+_28555_/D (sky130_fd_sc_hd__dfxtp_1)    1.3200    2.7450    1.4250 (MET)
+_28548_/D (sky130_fd_sc_hd__dfxtp_1)    1.3209    2.7460    1.4251 (MET)
+_28563_/D (sky130_fd_sc_hd__dfxtp_1)    1.3954    2.8941    1.4987 (MET)
+_28561_/D (sky130_fd_sc_hd__dfxtp_1)    1.3592    2.8710    1.5118 (MET)
+_28552_/D (sky130_fd_sc_hd__dfxtp_1)    1.3590    2.8771    1.5180 (MET)
+_28562_/D (sky130_fd_sc_hd__dfxtp_1)    1.3589    2.8827    1.5238 (MET)
+_28558_/D (sky130_fd_sc_hd__dfxtp_1)    1.3378    2.8688    1.5310 (MET)
+_28557_/D (sky130_fd_sc_hd__dfxtp_1)    1.3397    2.8709    1.5312 (MET)
+_28551_/D (sky130_fd_sc_hd__dfxtp_1)    1.3374    2.8695    1.5321 (MET)
+_28556_/D (sky130_fd_sc_hd__dfxtp_1)    1.3374    2.8701    1.5326 (MET)
+_28560_/D (sky130_fd_sc_hd__dfxtp_1)    1.3373    2.8706    1.5333 (MET)
+_28559_/D (sky130_fd_sc_hd__dfxtp_1)    1.3373    2.8706    1.5333 (MET)
+_28553_/D (sky130_fd_sc_hd__dfxtp_1)    1.3376    2.8734    1.5358 (MET)
+_28565_/D (sky130_fd_sc_hd__dfxtp_4)    1.4172    3.0201    1.6029 (MET)
+_28570_/D (sky130_fd_sc_hd__dfxtp_4)    1.4170    3.0220    1.6049 (MET)
+_28567_/D (sky130_fd_sc_hd__dfxtp_4)    1.4170    3.0231    1.6061 (MET)
+_28564_/D (sky130_fd_sc_hd__dfxtp_4)    1.4006    3.0338    1.6332 (MET)
+_28571_/D (sky130_fd_sc_hd__dfxtp_4)    1.4008    3.0373    1.6365 (MET)
+_28573_/D (sky130_fd_sc_hd__dfxtp_4)    1.4018    3.5606    2.1588 (MET)
+_28572_/D (sky130_fd_sc_hd__dfxtp_4)    1.4010    3.5651    2.1641 (MET)
+_28574_/D (sky130_fd_sc_hd__dfxtp_4)    1.4193    3.6179    2.1986 (MET)
+_28576_/D (sky130_fd_sc_hd__dfxtp_1)    1.4110    3.6251    2.2141 (MET)
+_28578_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.6279    2.2171 (MET)
+_28575_/D (sky130_fd_sc_hd__dfxtp_2)    1.4109    3.6297    2.2189 (MET)
+_28581_/D (sky130_fd_sc_hd__dfxtp_1)    1.4109    3.6302    2.2193 (MET)
+_28577_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.6320    2.2212 (MET)
+_28579_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.6335    2.2227 (MET)
+_28580_/D (sky130_fd_sc_hd__dfxtp_1)    1.4106    3.6362    2.2256 (MET)
+
+### CELL hold191
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_28529_/D (sky130_fd_sc_hd__dfxtp_2)    1.3306    1.9351    0.6046 (MET)
+_28528_/D (sky130_fd_sc_hd__dfxtp_4)    1.2706    1.9557    0.6851 (MET)
+_28584_/D (sky130_fd_sc_hd__dfxtp_1)    1.4096    2.1619    0.7523 (MET)
+_28582_/D (sky130_fd_sc_hd__dfxtp_4)    1.3868    2.5081    1.1213 (MET)
+_28543_/D (sky130_fd_sc_hd__dfxtp_1)    1.3306    2.5162    1.1856 (MET)
+_28544_/D (sky130_fd_sc_hd__dfxtp_1)    1.3306    2.5175    1.1868 (MET)
+_28542_/D (sky130_fd_sc_hd__dfxtp_1)    1.3308    2.5185    1.1878 (MET)
+_28541_/D (sky130_fd_sc_hd__dfxtp_1)    1.3300    2.5242    1.1941 (MET)
+_28568_/D (sky130_fd_sc_hd__dfxtp_1)    1.4194    2.6685    1.2491 (MET)
+_28566_/D (sky130_fd_sc_hd__dfxtp_4)    1.4179    2.6708    1.2529 (MET)
+_28536_/D (sky130_fd_sc_hd__dfxtp_1)    1.3523    2.6063    1.2540 (MET)
+_28569_/D (sky130_fd_sc_hd__dfxtp_1)    1.4169    2.6721    1.2553 (MET)
+_28545_/D (sky130_fd_sc_hd__dfxtp_1)    1.3407    2.6209    1.2802 (MET)
+_28550_/D (sky130_fd_sc_hd__dfxtp_1)    1.3399    2.6245    1.2846 (MET)
+_28546_/D (sky130_fd_sc_hd__dfxtp_1)    1.3392    2.6267    1.2875 (MET)
+_28549_/D (sky130_fd_sc_hd__dfxtp_1)    1.3390    2.6292    1.2902 (MET)
+_28535_/D (sky130_fd_sc_hd__dfxtp_1)    1.3317    2.6551    1.3234 (MET)
+_28538_/D (sky130_fd_sc_hd__dfxtp_1)    1.3309    2.6569    1.3260 (MET)
+_28534_/D (sky130_fd_sc_hd__dfxtp_1)    1.3309    2.6572    1.3263 (MET)
+_28533_/D (sky130_fd_sc_hd__dfxtp_1)    1.3310    2.6575    1.3265 (MET)
+_28537_/D (sky130_fd_sc_hd__dfxtp_1)    1.3308    2.6574    1.3267 (MET)
+_28531_/D (sky130_fd_sc_hd__dfxtp_1)    1.3312    2.6607    1.3295 (MET)
+_28540_/D (sky130_fd_sc_hd__dfxtp_1)    1.3304    2.6628    1.3324 (MET)
+_28532_/D (sky130_fd_sc_hd__dfxtp_1)    1.3309    2.6655    1.3346 (MET)
+_28539_/D (sky130_fd_sc_hd__dfxtp_1)    1.3221    2.6623    1.3402 (MET)
+_28547_/D (sky130_fd_sc_hd__dfxtp_1)    1.3395    2.7443    1.4047 (MET)
+_28554_/D (sky130_fd_sc_hd__dfxtp_1)    1.3209    2.7432    1.4222 (MET)
+_28555_/D (sky130_fd_sc_hd__dfxtp_1)    1.3200    2.7450    1.4250 (MET)
+_28548_/D (sky130_fd_sc_hd__dfxtp_1)    1.3209    2.7460    1.4251 (MET)
+_28563_/D (sky130_fd_sc_hd__dfxtp_1)    1.3954    2.8941    1.4987 (MET)
+_28561_/D (sky130_fd_sc_hd__dfxtp_1)    1.3592    2.8710    1.5118 (MET)
+_28552_/D (sky130_fd_sc_hd__dfxtp_1)    1.3590    2.8771    1.5180 (MET)
+_28562_/D (sky130_fd_sc_hd__dfxtp_1)    1.3589    2.8827    1.5238 (MET)
+_28558_/D (sky130_fd_sc_hd__dfxtp_1)    1.3378    2.8688    1.5310 (MET)
+_28557_/D (sky130_fd_sc_hd__dfxtp_1)    1.3397    2.8709    1.5312 (MET)
+_28551_/D (sky130_fd_sc_hd__dfxtp_1)    1.3374    2.8695    1.5321 (MET)
+_28556_/D (sky130_fd_sc_hd__dfxtp_1)    1.3374    2.8701    1.5326 (MET)
+_28560_/D (sky130_fd_sc_hd__dfxtp_1)    1.3373    2.8706    1.5333 (MET)
+_28559_/D (sky130_fd_sc_hd__dfxtp_1)    1.3373    2.8706    1.5333 (MET)
+_28553_/D (sky130_fd_sc_hd__dfxtp_1)    1.3376    2.8734    1.5358 (MET)
+_28565_/D (sky130_fd_sc_hd__dfxtp_4)    1.4172    3.0201    1.6029 (MET)
+_28570_/D (sky130_fd_sc_hd__dfxtp_4)    1.4170    3.0220    1.6049 (MET)
+_28567_/D (sky130_fd_sc_hd__dfxtp_4)    1.4170    3.0231    1.6061 (MET)
+_28564_/D (sky130_fd_sc_hd__dfxtp_4)    1.4006    3.0338    1.6332 (MET)
+_28571_/D (sky130_fd_sc_hd__dfxtp_4)    1.4008    3.0373    1.6365 (MET)
+_28573_/D (sky130_fd_sc_hd__dfxtp_4)    1.4018    3.5606    2.1588 (MET)
+_28572_/D (sky130_fd_sc_hd__dfxtp_4)    1.4010    3.5651    2.1641 (MET)
+_28574_/D (sky130_fd_sc_hd__dfxtp_4)    1.4193    3.6179    2.1986 (MET)
+_28576_/D (sky130_fd_sc_hd__dfxtp_1)    1.4110    3.6251    2.2141 (MET)
+_28578_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.6279    2.2171 (MET)
+_28575_/D (sky130_fd_sc_hd__dfxtp_2)    1.4109    3.6297    2.2189 (MET)
+_28581_/D (sky130_fd_sc_hd__dfxtp_1)    1.4109    3.6302    2.2193 (MET)
+_28577_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.6320    2.2212 (MET)
+_28579_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.6335    2.2227 (MET)
+_28580_/D (sky130_fd_sc_hd__dfxtp_1)    1.4106    3.6362    2.2256 (MET)
+
+### CELL hold209
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_28529_/D (sky130_fd_sc_hd__dfxtp_2)    1.3306    1.9351    0.6046 (MET)
+_28528_/D (sky130_fd_sc_hd__dfxtp_4)    1.2706    1.9557    0.6851 (MET)
+_28584_/D (sky130_fd_sc_hd__dfxtp_1)    1.4096    2.1619    0.7523 (MET)
+_28582_/D (sky130_fd_sc_hd__dfxtp_4)    1.3868    2.5081    1.1213 (MET)
+_28543_/D (sky130_fd_sc_hd__dfxtp_1)    1.3306    2.5162    1.1856 (MET)
+_28544_/D (sky130_fd_sc_hd__dfxtp_1)    1.3306    2.5175    1.1868 (MET)
+_28542_/D (sky130_fd_sc_hd__dfxtp_1)    1.3308    2.5185    1.1878 (MET)
+_28541_/D (sky130_fd_sc_hd__dfxtp_1)    1.3300    2.5242    1.1941 (MET)
+_28568_/D (sky130_fd_sc_hd__dfxtp_1)    1.4194    2.6685    1.2491 (MET)
+_28566_/D (sky130_fd_sc_hd__dfxtp_4)    1.4179    2.6708    1.2529 (MET)
+_28536_/D (sky130_fd_sc_hd__dfxtp_1)    1.3523    2.6063    1.2540 (MET)
+_28569_/D (sky130_fd_sc_hd__dfxtp_1)    1.4169    2.6721    1.2553 (MET)
+_28545_/D (sky130_fd_sc_hd__dfxtp_1)    1.3407    2.6209    1.2802 (MET)
+_28550_/D (sky130_fd_sc_hd__dfxtp_1)    1.3399    2.6245    1.2846 (MET)
+_28546_/D (sky130_fd_sc_hd__dfxtp_1)    1.3392    2.6267    1.2875 (MET)
+_28549_/D (sky130_fd_sc_hd__dfxtp_1)    1.3390    2.6292    1.2902 (MET)
+_28535_/D (sky130_fd_sc_hd__dfxtp_1)    1.3317    2.6551    1.3234 (MET)
+_28538_/D (sky130_fd_sc_hd__dfxtp_1)    1.3309    2.6569    1.3260 (MET)
+_28534_/D (sky130_fd_sc_hd__dfxtp_1)    1.3309    2.6572    1.3263 (MET)
+_28533_/D (sky130_fd_sc_hd__dfxtp_1)    1.3310    2.6575    1.3265 (MET)
+_28537_/D (sky130_fd_sc_hd__dfxtp_1)    1.3308    2.6574    1.3267 (MET)
+_28531_/D (sky130_fd_sc_hd__dfxtp_1)    1.3312    2.6607    1.3295 (MET)
+_28540_/D (sky130_fd_sc_hd__dfxtp_1)    1.3304    2.6628    1.3324 (MET)
+_28532_/D (sky130_fd_sc_hd__dfxtp_1)    1.3309    2.6655    1.3346 (MET)
+_28539_/D (sky130_fd_sc_hd__dfxtp_1)    1.3221    2.6623    1.3402 (MET)
+_28547_/D (sky130_fd_sc_hd__dfxtp_1)    1.3395    2.7443    1.4047 (MET)
+_28554_/D (sky130_fd_sc_hd__dfxtp_1)    1.3209    2.7432    1.4222 (MET)
+_28555_/D (sky130_fd_sc_hd__dfxtp_1)    1.3200    2.7450    1.4250 (MET)
+_28548_/D (sky130_fd_sc_hd__dfxtp_1)    1.3209    2.7460    1.4251 (MET)
+_28563_/D (sky130_fd_sc_hd__dfxtp_1)    1.3954    2.8941    1.4987 (MET)
+_28561_/D (sky130_fd_sc_hd__dfxtp_1)    1.3592    2.8710    1.5118 (MET)
+_28552_/D (sky130_fd_sc_hd__dfxtp_1)    1.3590    2.8771    1.5180 (MET)
+_28562_/D (sky130_fd_sc_hd__dfxtp_1)    1.3589    2.8827    1.5238 (MET)
+_28558_/D (sky130_fd_sc_hd__dfxtp_1)    1.3378    2.8688    1.5310 (MET)
+_28557_/D (sky130_fd_sc_hd__dfxtp_1)    1.3397    2.8709    1.5312 (MET)
+_28551_/D (sky130_fd_sc_hd__dfxtp_1)    1.3374    2.8695    1.5321 (MET)
+_28556_/D (sky130_fd_sc_hd__dfxtp_1)    1.3374    2.8701    1.5326 (MET)
+_28560_/D (sky130_fd_sc_hd__dfxtp_1)    1.3373    2.8706    1.5333 (MET)
+_28559_/D (sky130_fd_sc_hd__dfxtp_1)    1.3373    2.8706    1.5333 (MET)
+_28553_/D (sky130_fd_sc_hd__dfxtp_1)    1.3376    2.8734    1.5358 (MET)
+_28565_/D (sky130_fd_sc_hd__dfxtp_4)    1.4172    3.0201    1.6029 (MET)
+_28570_/D (sky130_fd_sc_hd__dfxtp_4)    1.4170    3.0220    1.6049 (MET)
+_28567_/D (sky130_fd_sc_hd__dfxtp_4)    1.4170    3.0231    1.6061 (MET)
+_28564_/D (sky130_fd_sc_hd__dfxtp_4)    1.4006    3.0338    1.6332 (MET)
+_28571_/D (sky130_fd_sc_hd__dfxtp_4)    1.4008    3.0373    1.6365 (MET)
+_28573_/D (sky130_fd_sc_hd__dfxtp_4)    1.4018    3.5606    2.1588 (MET)
+_28572_/D (sky130_fd_sc_hd__dfxtp_4)    1.4010    3.5651    2.1641 (MET)
+_28574_/D (sky130_fd_sc_hd__dfxtp_4)    1.4193    3.6179    2.1986 (MET)
+_28576_/D (sky130_fd_sc_hd__dfxtp_1)    1.4110    3.6251    2.2141 (MET)
+_28578_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.6279    2.2171 (MET)
+_28575_/D (sky130_fd_sc_hd__dfxtp_2)    1.4109    3.6297    2.2189 (MET)
+_28581_/D (sky130_fd_sc_hd__dfxtp_1)    1.4109    3.6302    2.2193 (MET)
+_28577_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.6320    2.2212 (MET)
+_28579_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.6335    2.2227 (MET)
+_28580_/D (sky130_fd_sc_hd__dfxtp_1)    1.4106    3.6362    2.2256 (MET)
+
+### CELL hold192
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_28529_/D (sky130_fd_sc_hd__dfxtp_2)    1.3306    1.9351    0.6046 (MET)
+_28528_/D (sky130_fd_sc_hd__dfxtp_4)    1.2706    1.9557    0.6851 (MET)
+_28584_/D (sky130_fd_sc_hd__dfxtp_1)    1.4096    2.1619    0.7523 (MET)
+_28582_/D (sky130_fd_sc_hd__dfxtp_4)    1.3868    2.5081    1.1213 (MET)
+_28543_/D (sky130_fd_sc_hd__dfxtp_1)    1.3306    2.5162    1.1856 (MET)
+_28544_/D (sky130_fd_sc_hd__dfxtp_1)    1.3306    2.5175    1.1868 (MET)
+_28542_/D (sky130_fd_sc_hd__dfxtp_1)    1.3308    2.5185    1.1878 (MET)
+_28541_/D (sky130_fd_sc_hd__dfxtp_1)    1.3300    2.5242    1.1941 (MET)
+_28568_/D (sky130_fd_sc_hd__dfxtp_1)    1.4194    2.6685    1.2491 (MET)
+_28566_/D (sky130_fd_sc_hd__dfxtp_4)    1.4179    2.6708    1.2529 (MET)
+_28536_/D (sky130_fd_sc_hd__dfxtp_1)    1.3523    2.6063    1.2540 (MET)
+_28569_/D (sky130_fd_sc_hd__dfxtp_1)    1.4169    2.6721    1.2553 (MET)
+_28545_/D (sky130_fd_sc_hd__dfxtp_1)    1.3407    2.6209    1.2802 (MET)
+_28550_/D (sky130_fd_sc_hd__dfxtp_1)    1.3399    2.6245    1.2846 (MET)
+_28546_/D (sky130_fd_sc_hd__dfxtp_1)    1.3392    2.6267    1.2875 (MET)
+_28549_/D (sky130_fd_sc_hd__dfxtp_1)    1.3390    2.6292    1.2902 (MET)
+_28535_/D (sky130_fd_sc_hd__dfxtp_1)    1.3317    2.6551    1.3234 (MET)
+_28538_/D (sky130_fd_sc_hd__dfxtp_1)    1.3309    2.6569    1.3260 (MET)
+_28534_/D (sky130_fd_sc_hd__dfxtp_1)    1.3309    2.6572    1.3263 (MET)
+_28533_/D (sky130_fd_sc_hd__dfxtp_1)    1.3310    2.6575    1.3265 (MET)
+_28537_/D (sky130_fd_sc_hd__dfxtp_1)    1.3308    2.6574    1.3267 (MET)
+_28531_/D (sky130_fd_sc_hd__dfxtp_1)    1.3312    2.6607    1.3295 (MET)
+_28540_/D (sky130_fd_sc_hd__dfxtp_1)    1.3304    2.6628    1.3324 (MET)
+_28532_/D (sky130_fd_sc_hd__dfxtp_1)    1.3309    2.6655    1.3346 (MET)
+_28539_/D (sky130_fd_sc_hd__dfxtp_1)    1.3221    2.6623    1.3402 (MET)
+_28547_/D (sky130_fd_sc_hd__dfxtp_1)    1.3395    2.7443    1.4047 (MET)
+_28554_/D (sky130_fd_sc_hd__dfxtp_1)    1.3209    2.7432    1.4222 (MET)
+_28555_/D (sky130_fd_sc_hd__dfxtp_1)    1.3200    2.7450    1.4250 (MET)
+_28548_/D (sky130_fd_sc_hd__dfxtp_1)    1.3209    2.7460    1.4251 (MET)
+_28563_/D (sky130_fd_sc_hd__dfxtp_1)    1.3954    2.8941    1.4987 (MET)
+_28561_/D (sky130_fd_sc_hd__dfxtp_1)    1.3592    2.8710    1.5118 (MET)
+_28552_/D (sky130_fd_sc_hd__dfxtp_1)    1.3590    2.8771    1.5180 (MET)
+_28562_/D (sky130_fd_sc_hd__dfxtp_1)    1.3589    2.8827    1.5238 (MET)
+_28558_/D (sky130_fd_sc_hd__dfxtp_1)    1.3378    2.8688    1.5310 (MET)
+_28557_/D (sky130_fd_sc_hd__dfxtp_1)    1.3397    2.8709    1.5312 (MET)
+_28551_/D (sky130_fd_sc_hd__dfxtp_1)    1.3374    2.8695    1.5321 (MET)
+_28556_/D (sky130_fd_sc_hd__dfxtp_1)    1.3374    2.8701    1.5326 (MET)
+_28560_/D (sky130_fd_sc_hd__dfxtp_1)    1.3373    2.8706    1.5333 (MET)
+_28559_/D (sky130_fd_sc_hd__dfxtp_1)    1.3373    2.8706    1.5333 (MET)
+_28553_/D (sky130_fd_sc_hd__dfxtp_1)    1.3376    2.8734    1.5358 (MET)
+_28565_/D (sky130_fd_sc_hd__dfxtp_4)    1.4172    3.0201    1.6029 (MET)
+_28570_/D (sky130_fd_sc_hd__dfxtp_4)    1.4170    3.0220    1.6049 (MET)
+_28567_/D (sky130_fd_sc_hd__dfxtp_4)    1.4170    3.0231    1.6061 (MET)
+_28564_/D (sky130_fd_sc_hd__dfxtp_4)    1.4006    3.0338    1.6332 (MET)
+_28571_/D (sky130_fd_sc_hd__dfxtp_4)    1.4008    3.0373    1.6365 (MET)
+_28573_/D (sky130_fd_sc_hd__dfxtp_4)    1.4018    3.5606    2.1588 (MET)
+_28572_/D (sky130_fd_sc_hd__dfxtp_4)    1.4010    3.5651    2.1641 (MET)
+_28574_/D (sky130_fd_sc_hd__dfxtp_4)    1.4193    3.6179    2.1986 (MET)
+_28576_/D (sky130_fd_sc_hd__dfxtp_1)    1.4110    3.6251    2.2141 (MET)
+_28578_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.6279    2.2171 (MET)
+_28575_/D (sky130_fd_sc_hd__dfxtp_2)    1.4109    3.6297    2.2189 (MET)
+_28581_/D (sky130_fd_sc_hd__dfxtp_1)    1.4109    3.6302    2.2193 (MET)
+_28577_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.6320    2.2212 (MET)
+_28579_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.6335    2.2227 (MET)
+_28580_/D (sky130_fd_sc_hd__dfxtp_1)    1.4106    3.6362    2.2256 (MET)
+
+### CELL hold193
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_28584_/D (sky130_fd_sc_hd__dfxtp_1)    1.3733    1.8316    0.4583 (MET)
+_28568_/D (sky130_fd_sc_hd__dfxtp_1)    1.3831    2.3382    0.9551 (MET)
+_28566_/D (sky130_fd_sc_hd__dfxtp_4)    1.3815    2.3405    0.9589 (MET)
+_28569_/D (sky130_fd_sc_hd__dfxtp_1)    1.3805    2.3418    0.9613 (MET)
+_28563_/D (sky130_fd_sc_hd__dfxtp_1)    1.3591    2.5638    1.2047 (MET)
+_28565_/D (sky130_fd_sc_hd__dfxtp_4)    1.3809    2.6898    1.3089 (MET)
+_28570_/D (sky130_fd_sc_hd__dfxtp_4)    1.3807    2.6916    1.3110 (MET)
+_28567_/D (sky130_fd_sc_hd__dfxtp_4)    1.3806    2.6927    1.3121 (MET)
+_28564_/D (sky130_fd_sc_hd__dfxtp_4)    1.3642    2.7035    1.3393 (MET)
+_28571_/D (sky130_fd_sc_hd__dfxtp_4)    1.3644    2.7070    1.3425 (MET)
+_28573_/D (sky130_fd_sc_hd__dfxtp_4)    1.3654    3.2303    1.8649 (MET)
+_28572_/D (sky130_fd_sc_hd__dfxtp_4)    1.3646    3.2347    1.8701 (MET)
+_28574_/D (sky130_fd_sc_hd__dfxtp_4)    1.3830    3.2876    1.9046 (MET)
+_28576_/D (sky130_fd_sc_hd__dfxtp_1)    1.3746    3.2947    1.9201 (MET)
+_28578_/D (sky130_fd_sc_hd__dfxtp_1)    1.3744    3.2976    1.9232 (MET)
+_28575_/D (sky130_fd_sc_hd__dfxtp_2)    1.3745    3.2994    1.9249 (MET)
+_28581_/D (sky130_fd_sc_hd__dfxtp_1)    1.3745    3.2999    1.9253 (MET)
+_28577_/D (sky130_fd_sc_hd__dfxtp_1)    1.3744    3.3016    1.9272 (MET)
+_28579_/D (sky130_fd_sc_hd__dfxtp_1)    1.3745    3.3032    1.9287 (MET)
+_28580_/D (sky130_fd_sc_hd__dfxtp_1)    1.3743    3.3059    1.9317 (MET)
+
+### CELL hold194
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_28568_/D (sky130_fd_sc_hd__dfxtp_1)    1.4194    2.1154    0.6960 (MET)
+_28566_/D (sky130_fd_sc_hd__dfxtp_4)    1.4179    2.1177    0.6998 (MET)
+_28569_/D (sky130_fd_sc_hd__dfxtp_1)    1.4169    2.1190    0.7021 (MET)
+_28563_/D (sky130_fd_sc_hd__dfxtp_1)    1.3954    2.3410    0.9456 (MET)
+_28565_/D (sky130_fd_sc_hd__dfxtp_4)    1.4172    2.4670    1.0498 (MET)
+_28570_/D (sky130_fd_sc_hd__dfxtp_4)    1.4170    2.4688    1.0518 (MET)
+_28567_/D (sky130_fd_sc_hd__dfxtp_4)    1.4170    2.4700    1.0530 (MET)
+_28564_/D (sky130_fd_sc_hd__dfxtp_4)    1.4006    2.4807    1.0801 (MET)
+_28571_/D (sky130_fd_sc_hd__dfxtp_4)    1.4008    2.4842    1.0834 (MET)
+_28573_/D (sky130_fd_sc_hd__dfxtp_4)    1.4018    3.0075    1.6057 (MET)
+_28572_/D (sky130_fd_sc_hd__dfxtp_4)    1.4010    3.0119    1.6109 (MET)
+_28574_/D (sky130_fd_sc_hd__dfxtp_4)    1.4193    3.0648    1.6454 (MET)
+_28576_/D (sky130_fd_sc_hd__dfxtp_1)    1.4110    3.0720    1.6610 (MET)
+_28578_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.0748    1.6640 (MET)
+_28575_/D (sky130_fd_sc_hd__dfxtp_2)    1.4109    3.0766    1.6658 (MET)
+_28581_/D (sky130_fd_sc_hd__dfxtp_1)    1.4109    3.0771    1.6662 (MET)
+_28577_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.0789    1.6681 (MET)
+_28579_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.0804    1.6696 (MET)
+_28580_/D (sky130_fd_sc_hd__dfxtp_1)    1.4106    3.0831    1.6725 (MET)
+
+### CELL hold168
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_28568_/D (sky130_fd_sc_hd__dfxtp_1)    1.4194    2.1154    0.6960 (MET)
+_28566_/D (sky130_fd_sc_hd__dfxtp_4)    1.4179    2.1177    0.6998 (MET)
+_28569_/D (sky130_fd_sc_hd__dfxtp_1)    1.4169    2.1190    0.7021 (MET)
+_28563_/D (sky130_fd_sc_hd__dfxtp_1)    1.3954    2.3410    0.9456 (MET)
+_28565_/D (sky130_fd_sc_hd__dfxtp_4)    1.4172    2.4670    1.0498 (MET)
+_28570_/D (sky130_fd_sc_hd__dfxtp_4)    1.4170    2.4688    1.0518 (MET)
+_28567_/D (sky130_fd_sc_hd__dfxtp_4)    1.4170    2.4700    1.0530 (MET)
+_28564_/D (sky130_fd_sc_hd__dfxtp_4)    1.4006    2.4807    1.0801 (MET)
+_28571_/D (sky130_fd_sc_hd__dfxtp_4)    1.4008    2.4842    1.0834 (MET)
+_28573_/D (sky130_fd_sc_hd__dfxtp_4)    1.4018    3.0075    1.6057 (MET)
+_28572_/D (sky130_fd_sc_hd__dfxtp_4)    1.4010    3.0119    1.6109 (MET)
+_28574_/D (sky130_fd_sc_hd__dfxtp_4)    1.4193    3.0648    1.6454 (MET)
+_28576_/D (sky130_fd_sc_hd__dfxtp_1)    1.4110    3.0720    1.6610 (MET)
+_28578_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.0748    1.6640 (MET)
+_28575_/D (sky130_fd_sc_hd__dfxtp_2)    1.4109    3.0766    1.6658 (MET)
+_28581_/D (sky130_fd_sc_hd__dfxtp_1)    1.4109    3.0771    1.6662 (MET)
+_28577_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.0789    1.6681 (MET)
+_28579_/D (sky130_fd_sc_hd__dfxtp_1)    1.4108    3.0804    1.6696 (MET)
+_28580_/D (sky130_fd_sc_hd__dfxtp_1)    1.4106    3.0831    1.6725 (MET)
+
+### CELL hold151
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_28573_/D (sky130_fd_sc_hd__dfxtp_4)    1.4018    2.3255    0.9237 (MET)
+_28572_/D (sky130_fd_sc_hd__dfxtp_4)    1.4010    2.3299    0.9289 (MET)
+_28575_/D (sky130_fd_sc_hd__dfxtp_2)    1.3938    2.4997    1.1060 (MET)
+_28576_/D (sky130_fd_sc_hd__dfxtp_1)    1.3892    2.4963    1.1071 (MET)
+_28577_/D (sky130_fd_sc_hd__dfxtp_1)    1.3887    2.5040    1.1153 (MET)
+_28574_/D (sky130_fd_sc_hd__dfxtp_4)    1.4035    2.5520    1.1485 (MET)
+_28578_/D (sky130_fd_sc_hd__dfxtp_1)    1.3889    2.5848    1.1958 (MET)
+_28581_/D (sky130_fd_sc_hd__dfxtp_1)    1.3888    2.5928    1.2040 (MET)
+_28579_/D (sky130_fd_sc_hd__dfxtp_1)    1.3888    2.5932    1.2044 (MET)
+_28580_/D (sky130_fd_sc_hd__dfxtp_1)    1.3878    2.5948    1.2070 (MET)
+
+### CELL hold156
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_28580_/D (sky130_fd_sc_hd__dfxtp_1)    1.2985    1.7454    0.4469 (MET)
+

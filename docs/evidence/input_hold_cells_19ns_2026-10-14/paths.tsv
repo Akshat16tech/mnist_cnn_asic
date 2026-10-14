@@ -1,0 +1,9 @@
+corner	query	startpoint	endpoint	input_delay_ns	hold_cells	hold_cell_sum_ns	capture_latency_ns	slack_ns
+max_ss_100C_1v60	worst_setup	_28760_	_29002_	None	0	0.0000	None	2.9342
+max_ss_100C_1v60	awvalid_setup	s_awvalid	_28580_	6.0	9	8.5428	2.8094	2.9766
+max_ss_100C_1v60	worst_input_hold	s_awaddr[3]	_28529_	0.3	3	2.3381	2.9517	1.1545
+max_ss_100C_1v60	awvalid_hold	s_awvalid	_28529_	0.3	4	3.5253	2.9517	2.1638
+min_ff_n40C_1v95	worst_setup	u_feat_buf.g_sram[4].u_sram	_29069_	None	0	0.0000	None	7.0523
+min_ff_n40C_1v95	awvalid_setup	s_awvalid	_28580_	6.0	9	2.8658	1.0657	9.4421
+min_ff_n40C_1v95	worst_input_hold	s_rready	_28585_	0.3	4	1.2218	1.1926	0.3374
+min_ff_n40C_1v95	awvalid_hold	s_awvalid	_28529_	0.3	4	1.1219	1.1125	0.6046

@@ -1,0 +1,9 @@
+CHECK max_ss worst setup slack                 got 2.9342 want 2.9342 OK
+CHECK max_ss s_awvalid setup slack             got 2.9766 want 2.9766 OK
+CHECK max_ss s_awvalid setup capture latency   got 2.8094 want 2.8094 OK
+CHECK max_ss s_awvalid hold-cell sum           got 8.5428 want 8.5428 OK
+CHECK min_ff s_awvalid hold-cell sum           got 2.8658 want 2.8658 OK
+CHECK max_ss OWN sum                           got 1.1952 want 1.1952 OK
+CHECK max_ss SHARED sum                        got 7.3476 want 7.3476 OK
+NCELLS 9 NEP 9
+VERDICT PASS
