@@ -1,0 +1,71 @@
+== C3 input side, max_ss_100C_1v60
+C3PORT port clk arr_max_rise NA arr_min_rise NA slew_max_rise 0.150000 slew_min_rise 0.150000
+C3PORT pin clkbuf_0_clk/A arr_max_rise 0.096385 arr_min_rise 0.087206 slew_max_rise 0.333591 slew_min_rise 0.333591
+C3PORT port_box_um 0.0 34.04 2.0 34.64 layer met3
+C3PORT clkbuf_0_clk_origin_um 1085.14 1068.96
+C3PORT routed_wire_length_dbu 2128050
+Net clk
+ Pin capacitance: 0.0080-0.0089
+ Wire capacitance: 0.2457
+ Total capacitance: 0.2536-0.2546
+ Number of drivers: 1
+ Number of loads: 2
+ Number of pins: 3
+
+Driver pins
+ clk input port (1, 34)
+
+Load pins
+ ANTENNA_clkbuf_0_clk_A/DIODE input (sky130_fd_sc_hd__diode_2) 0.0010-0.0010 (1086, 1078)
+ clkbuf_0_clk/A input (sky130_fd_sc_hd__clkbuf_16) 0.0070-0.0079 (1085, 1071)
+== clkbuf_0_clk output side, max_ss_100C_1v60 (step 1688)
+C3 cell sky130_fd_sc_hd__clkbuf_16 net clknet_0_clk loads 2
+C3PIN clkbuf_0_clk/A sky130_fd_sc_hd__clkbuf_16 arr_max_rise 0.096385 arr_min_rise 0.087206 slew_max_rise 0.333591 slew_min_rise 0.333591
+C3PIN clkbuf_0_clk/X sky130_fd_sc_hd__clkbuf_16 arr_max_rise 0.498570 arr_min_rise 0.451088 slew_max_rise 0.125957 slew_min_rise 0.125957
+C3PIN clkbuf_1_1_0_clk/A sky130_fd_sc_hd__clkbuf_8 arr_max_rise 0.519159 arr_min_rise 0.469715 slew_max_rise 0.131289 slew_min_rise 0.131289
+C3PIN clkbuf_1_0_0_clk/A sky130_fd_sc_hd__clkbuf_8 arr_max_rise 0.519119 arr_min_rise 0.469679 slew_max_rise 0.131271 slew_min_rise 0.131271
+== C3 input side, min_ff_n40C_1v95
+C3PORT port clk arr_max_rise NA arr_min_rise NA slew_max_rise 0.150000 slew_min_rise 0.150000
+C3PORT pin clkbuf_0_clk/A arr_max_rise 0.059062 arr_min_rise 0.053437 slew_max_rise 0.262499 slew_min_rise 0.262499
+C3PORT port_box_um 0.0 34.04 2.0 34.64 layer met3
+C3PORT clkbuf_0_clk_origin_um 1085.14 1068.96
+C3PORT routed_wire_length_dbu 2128050
+Net clk
+ Pin capacitance: 0.0078-0.0088
+ Wire capacitance: 0.2109-0.2109
+ Total capacitance: 0.2187-0.2197
+ Number of drivers: 1
+ Number of loads: 2
+ Number of pins: 3
+
+Driver pins
+ clk input port (1, 34)
+
+Load pins
+ ANTENNA_clkbuf_0_clk_A/DIODE input (sky130_fd_sc_hd__diode_2) 0.0008-0.0008 (1086, 1078)
+ clkbuf_0_clk/A input (sky130_fd_sc_hd__clkbuf_16) 0.0070-0.0080 (1085, 1071)
+== clkbuf_0_clk output side, min_ff_n40C_1v95 (step 1688)
+C3 cell sky130_fd_sc_hd__clkbuf_16 net clknet_0_clk loads 2
+C3PIN clkbuf_0_clk/A sky130_fd_sc_hd__clkbuf_16 arr_max_rise 0.059062 arr_min_rise 0.053437 slew_max_rise 0.262499 slew_min_rise 0.262499
+C3PIN clkbuf_0_clk/X sky130_fd_sc_hd__clkbuf_16 arr_max_rise 0.212216 arr_min_rise 0.192005 slew_max_rise 0.060210 slew_min_rise 0.060210
+C3PIN clkbuf_1_1_0_clk/A sky130_fd_sc_hd__clkbuf_8 arr_max_rise 0.224475 arr_min_rise 0.203097 slew_max_rise 0.064211 slew_min_rise 0.064211
+C3PIN clkbuf_1_0_0_clk/A sky130_fd_sc_hd__clkbuf_8 arr_max_rise 0.224456 arr_min_rise 0.203080 slew_max_rise 0.064200 slew_min_rise 0.064200
+== limits
+3:# set_max_transition and set_max_fanout.
+45:set_input_transition 0.15 [get_ports clk]
+49:set_max_transition 0.75 [current_design]
+== pin origin
+pnr/openlane/config.json: 260:    "FP_PIN_ORDER_CFG": "dir::pin_order_p4trial.cfg"
+pnr/openlane/pin_order_p4trial.cfg (2 lines):
+#W
+.*
+== hold-fix cells at max_ff, and the tighter of max_ff and min_ff
+max_ff hold slack of the worst path through each hold cell: n 3195 min 0.0555 p10 0.3777 median 0.4324 p90 0.7025 max 1.6595
+max_ff slack above 0.0 ns: 3195 (100.0 %)
+max_ff slack above 0.1 ns: 3194 (100.0 %)
+max_ff slack above 0.2 ns: 3182 (99.6 %)
+max_ff slack above 0.3 ns: 3146 (98.5 %)
+max_ff slack above 0.5 ns: 728 (22.8 %)
+hold cells where max_ff is the tighter corner (vs min_ff): 214 of 3195
+slack at the tighter of max_ff and min_ff: min 0.0555 median 0.4242; within 0.10 ns above the 0.2 ns margin (0.2 to 0.3): 42 (1.3 %); above 0.5: 616
+metrics.json timing__hold__ws__corner:max_ff_n40C_1v95 = 0.05545686289378085
