@@ -27,6 +27,7 @@ One row per problem met while taking this block from RTL to signoff. Each row li
 | 11 clock branch nets over fanout 14 (worst 23) | The 50 um default cluster diameter, not cluster size | Diameter 100 um, size 13: 0 violators, skew 0.769 ns (was 1.021), 285 clock buffers (was 413) | D-033, LIM-21 |
 | 21.9 % of standard-cell area was hold buffers (8,543 cells) | A 0.8 ns global hold margin at global routing (default 0.05 ns), set for input-port violations at a corner hold repair did not cover | Hold repair at 4 corners; margin 0.2 ns, 2.5x the measured 0.076 ns shift from global-route to extracted hold | D-037 |
 | A larger resizer slew margin moved violations instead of removing them | Two weak multi-input drivers (nor4_1, a2111oi_1) met the pre-route target and crossed 0.75 ns after routing, where no repair runs | PnR-only limits 0.6 ns and fanout 10; signoff limits unchanged | D-039, LIM-24 |
+| 3,195 hold-fix cells and a 1.40 ns worst hold skew | The skew is the SRAM half-cycle read launched on the falling clk1 edge, padded by the 0.25 ns hold uncertainty; at min_ff all clock sinks lie within 0.8798 to 1.1631 ns and hold cells show no bias toward late capture clocks | No change; the count follows the hold target (SDC 0.25 ns plus a 0.2 ns repair margin at all corners) | D-067 |
 
 ## Physical verification and power
 

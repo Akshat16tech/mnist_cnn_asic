@@ -2180,3 +2180,17 @@ Measured: all 24 synthesis logs on disk, including the reproduction runs r19 and
 Decision: the wrapper is tracked as scripts/tools/yosys_docker_wrapper.sh and pinned by digest (c6b36d6). reproduce_19ns.sh stops before the flow unless `yosys -y` reports 0.46, records both routes in deps.txt and fails if the synthesis log does not show 0.46. The committed deps.txt files stay as recorded; docs/REPRODUCE.md says which line is wrong and why.
 
 Evidence: docs/evidence/yosys_route_2026-10-14.
+
+## D-067: the hold-fix cells follow the hold target, not clock skew; the worst hold skew is a half-cycle SRAM path, 2026-10-14
+
+Measured on p63_19ns_eco with the corner setup of docs/evidence/input_hold_cells_19ns_2026-10-14: OpenSTA arrival at every clock pin, report_clock_skew -hold, and report_checks -through every hold cell at min_ff.
+
+Clock latency at min_ff: 2,715 flop CLK pins 0.8798 to 1.1631 ns (median 1.0527), SRAM clk0 0.8805 to 1.1362, clk1 0.9308 to 1.1344. At max_ss the flops span 2.5616 to 3.4455 ns.
+
+The worst hold skew in the metrics (-1.3969 ns at max_ss) is launch u_feat_buf.g_sram[3].u_sram/clk1 on the falling edge at 2.3855 ns to capture _29073_/CLK at 3.4455 ns, with 0.25 ns clock uncertainty and -0.0870 ns CRPR. The launch is the SRAM half-cycle read, so the path has half a period of hold margin; the latency difference is 1.0600 ns. At min_ff the worst hold skew is -0.6202 ns (latency difference 0.2719 ns).
+
+The 3,195 hold cells (2,424 inserted after CTS, 771 after global route) capture at 2,434 distinct sinks: flop 3,159, sram clk0 33, sram clk1 3. 315 of them (9.9 %) capture at a sink in the top latency decile, against the 10 % expected if latency played no part. The target per path is the SDC hold uncertainty of 0.25 ns plus a repair margin of 0.1 ns before routing and 0.2 ns after global route, applied at every STA corner (HOLD_VIOLATION_CORNERS *). At min_ff the worst path through each hold cell has 0.1244 to 1.7218 ns of hold slack (median 0.4283); 3,183 (99.6 %) are above 0.2 ns.
+
+Decision: no change to the frozen design. The README gives the hold-cell count with this cause. Whether the cells exceed the target needs the same trace at max_ff, the worst hold corner of the design; not measured.
+
+Evidence: docs/evidence/clock_latency_hold_19ns_2026-10-14.
