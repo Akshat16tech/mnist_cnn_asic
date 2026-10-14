@@ -1,0 +1,40 @@
+# Reproducing the signed-off 19 ns database
+
+`bash scripts/reproduce_19ns.sh WORKDIR` clones HEAD into WORKDIR, runs the full flow at 19 ns, applies the strike 2b post-route ECO, runs signoff and compares the result with the committed p63_19ns_eco evidence. The header of the script lists the stages and the environment variables. WORKDIR must not exist, and the run takes hours.
+
+## Tools the script expects
+
+- OpenLane 2.3.10 (Python package) with open_pdks 0fe599b2 under volare (`PDK_ROOT`), or the sky130A folder in `REPRO_PDK_DIR`.
+- Magic 8.3.489, enforced by `scripts/magic_pin.sh`.
+- Docker with the openlane2 2.3.10 image, for synthesis (next section).
+
+The script writes the tools it found to `WORKDIR/deps.txt`.
+
+## Yosys: one command, two routes
+
+OpenLane 2.3.10 runs synthesis as `yosys -y <script.py>`. On the machine that produced the signed-off database, `yosys` is `scripts/tools/yosys_docker_wrapper.sh`:
+
+| Call | Runs | Used by |
+|---|---|---|
+| `yosys -y ...` | Yosys 0.46 (git sha1 e97731b9) in `ghcr.io/efabless/openlane2@sha256:37c3bd4ea0534a276cb2deb88d601044857bad2807b9bc5b36efe9d02c62624e` (tag 2.3.10) | OpenLane synthesis |
+| any other call | the native Yosys in `YOSYS_NATIVE` (default `/usr/local/bin/yosys.orig`); 0.65+57 (9d0cdb855) on that machine | `scripts/install_formal_tools.sh` (EQY) and manual use |
+
+Install once:
+
+```bash
+sudo mv /usr/local/bin/yosys /usr/local/bin/yosys.orig   # only if this is still the native binary
+sudo install -m 755 scripts/tools/yosys_docker_wrapper.sh /usr/local/bin/yosys
+docker pull ghcr.io/efabless/openlane2@sha256:37c3bd4ea0534a276cb2deb88d601044857bad2807b9bc5b36efe9d02c62624e
+```
+
+The container sees only paths under `$HOME`, plus `YOSYS_EXTRA_MOUNT` if set, so WORKDIR and the PDK must be under one of them.
+
+`reproduce_19ns.sh` checks the route twice. Before the flow it runs one `yosys -y` probe and stops unless the output reports Yosys 0.46 (git sha1 e97731b9). After the flow it fails unless the synthesis step log shows the same version.
+
+## Correction to three committed deps.txt files
+
+`docs/evidence/repro_19ns_2026-10-12/deps.txt`, `docs/evidence/repro_19ns_divergence_2026-10-12/deps.txt` and `docs/evidence/repro_b455bb5_2026-10-07/chain/deps.txt` record `yosys version: Yosys 0.65+57`. That line came from `yosys -V`, which takes the native route. The same files record `/usr/local/bin/yosys` with sha16 a4be6f5448183e0b, which is the wrapper, so synthesis in those runs ran Yosys 0.46. All 24 synthesis logs found on that machine, the reproduction runs included, start with Yosys 0.46 (git sha1 e97731b9): `docs/evidence/yosys_route_2026-10-14/synth_versions.txt`. The evidence files stay as recorded.
+
+## Known limit
+
+The rebuild is not bit-identical: steps 01-33 match the signed-off run and the first difference is at CTS (step 34). See E1 in `docs/evidence/risk_register_checks_2026-10-12/RISK_REGISTER.md`.
