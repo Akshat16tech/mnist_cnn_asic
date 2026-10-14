@@ -1,0 +1,12 @@
+# yosys route probe, 2026-10-14T20:37:09+05:30
+live wrapper: /usr/local/bin/yosys 242 bytes sha16 a4be6f5448183e0b
+tracked wrapper: scripts/tools/yosys_docker_wrapper.sh sha16 4340b500c4d1a659
+image: ["ghcr.io/efabless/openlane2@sha256:37c3bd4ea0534a276cb2deb88d601044857bad2807b9bc5b36efe9d02c62624e"]
+yosys -V: Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+yosys -y probe: Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41
+docs/evidence/repro_19ns_2026-10-12/deps.txt:3:yosys /usr/local/bin/yosys a4be6f5448183e0b
+docs/evidence/repro_19ns_2026-10-12/deps.txt:8:yosys version: Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+docs/evidence/repro_19ns_divergence_2026-10-12/deps.txt:3:yosys /usr/local/bin/yosys a4be6f5448183e0b
+docs/evidence/repro_19ns_divergence_2026-10-12/deps.txt:8:yosys version: Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+docs/evidence/repro_b455bb5_2026-10-07/chain/deps.txt:7:yosys /usr/local/bin/yosys a4be6f5448183e0b
+docs/evidence/repro_b455bb5_2026-10-07/chain/deps.txt:12:yosys version: Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
