@@ -28,10 +28,14 @@ if [ -n "${REPRO_PYFIX:-}" ]; then PF=$REPRO_PYFIX; else PF=$W/pyfix
   python3 -m pip install -q --target "$PF" antlr4-python3-runtime==4.13.2 > "$W/pip.log" 2>&1 || fail "pip install antlr4-python3-runtime 4.13.2 (pip.log)"; fi
 V=$(PYTHONPATH=$PF python3 -c "import importlib.metadata as m; print(m.version('antlr4-python3-runtime'))" 2>/dev/null)
 [ "$V" = 4.13.2 ] || fail "antlr4 from $PF is '$V', want 4.13.2"
+YV='Yosys 0.46 (git sha1 e97731b9'; printf 'pass\n' > "$W/yosys_probe.py"
+yosys -y "$W/yosys_probe.py" > "$W/yosys_probe.out" 2>&1 || fail "yosys -y probe failed (yosys_probe.out)"
+grep -q -F "$YV" "$W/yosys_probe.out" || fail "yosys -y does not report $YV; install scripts/tools/yosys_docker_wrapper.sh as yosys (yosys_probe.out)"
 h16() { sha256sum "$1" 2>/dev/null | cut -c1-16; }
 { echo "clone $CL HEAD $H"
   for t in openroad yosys klayout netgen python3; do p=$(command -v $t); echo "$t ${p:-missing} $(h16 "${p:-/nonexistent}")"; done
-  echo "openroad version: $(openroad -version 2>&1 | head -n 1)"; echo "yosys version: $(yosys -V 2>&1 | head -n 1)"
+  echo "openroad version: $(openroad -version 2>&1 | head -n 1)"; echo "yosys -V (native route): $(yosys -V 2>&1 | head -n 1)"
+  echo "yosys -y (synthesis route): $(grep -m1 -o 'Yosys [0-9.]* (git sha1 [0-9a-f]*' "$W/yosys_probe.out")"
   python3 -c "import importlib.metadata as m; print('openlane', m.version('openlane'))" 2>&1 | tail -n 1
   echo "antlr4 $V from $PF"; echo "PDK_ROOT ${PDK_ROOT:-unset}; PDK dir $PDKD"
   for d in libs.ref/sky130_fd_sc_hd/lib libs.ref/sky130_sram_macros libs.tech/openlane; do
@@ -42,6 +46,9 @@ fl() { ( cd "$CL" && set -a && . pnr/openlane/rc_calibration.env && set +a && ex
 log "START full flow $TAG"; fl $TAG > "$W/flow_full.out" 2>&1; rc=$?
 RUN=$CL/pnr/openlane/runs/$TAG; grep -h 'magic pin' "$W/flow_full.out" | head -n 1 | tee -a "$LOG"
 [ $rc = 0 ] && [ -s "$RUN/final/metrics.json" ] || fail "full flow rc $rc (flow_full.out)"
+SL=$(ls "$RUN"/*-yosys-synthesis/yosys-synthesis.log 2>/dev/null | head -n 1)
+[ -n "$SL" ] && grep -q -F "$YV" "$SL" || fail "synthesis log does not show $YV (${SL:-no synthesis log})"
+log "synthesis ran $(grep -m1 -o 'Yosys [0-9.]* (git sha1 [0-9a-f]*' "$SL")"
 log "END full flow"; E=$CL/scripts/eco
 log "START ECO (strike 2b inputs from scripts/eco/strike2b)"
 ( cd "$CL" && ECO_LIB=$ECO_LIB ECO_SWAPS="$(cat "$E/strike2b/swaps.txt")" ECO_INSERT=$E/strike2b/insert.tcl ECO_FAIL=$E/strike2b/list.tsv ECO_NADDR=93 ECO_LOOPS=4 \
