@@ -1,0 +1,40 @@
+== clock latency at every sink, max_ss_100C_1v60 (arr_max_rise, ns)
+flop       n  2715 min 2.5616 median 3.1038 max 3.4455
+sram_clk0  n    11 min 2.5630 median 3.1808 max 3.3762
+sram_clk1  n    11 min 2.6919 median 2.8588 max 3.2656
+== clock latency at every sink, min_ff_n40C_1v95 (arr_min_rise, ns)
+flop       n  2715 min 0.8798 median 1.0527 max 1.1631
+sram_clk0  n    11 min 0.8805 median 1.0954 max 1.1362
+sram_clk1  n    11 min 0.9308 median 1.0008 max 1.1344
+== report_clock_skew -hold, max_ss_100C_1v60
+Clock clk
+ 2.3855 source latency u_feat_buf.g_sram[3].u_sram/clk1 v
+-3.4455 target latency _29073_/CLK ^
+-0.2500 clock uncertainty
+-0.0870 CRPR
+--------------
+-1.3969 hold skew
+sink u_feat_buf.g_sram[3].u_sram/clk1: net clknet_5_31__leaf_clk driver clkbuf_5_31__f_clk (sky130_fd_sc_hd__clkbuf_16)
+sink _29073_/CLK: net clknet_leaf_238_clk driver clkbuf_leaf_238_clk (sky130_fd_sc_hd__clkbuf_8)
+== report_clock_skew -hold, min_ff_n40C_1v95
+Clock clk
+ 0.9389 source latency _29040_/CLK ^
+-1.2108 target latency u_feat_buf.g_sram[0].u_sram/clk0 ^
+-0.2500 clock uncertainty
+-0.0983 CRPR
+--------------
+-0.6202 hold skew
+sink _29040_/CLK: net clknet_5_5__leaf_clk driver clkbuf_5_5__f_clk (sky130_fd_sc_hd__clkbuf_16)
+sink u_feat_buf.g_sram[0].u_sram/clk0: net clknet_leaf_247_clk driver clkbuf_leaf_247_clk (sky130_fd_sc_hd__clkbuf_8)
+== hold cells traced at min_ff: 3195
+capture group: flop 3159, sram_clk0 33, sram_clk1 3
+top latency decile threshold 1.0938 ns; hold cells capturing there 315 (9.9 %); distinct capture sinks 2434 of 2737
+hold slack of the worst path through each hold cell: min 0.1244 p10 0.3737 median 0.4283 p90 0.7498 max 1.7218
+slack above 0.1 ns: 3195 (100.0 %)
+slack above 0.2 ns: 3183 (99.6 %)
+slack above 0.3 ns: 3158 (98.8 %)
+slack above 0.5 ns: 652 (20.4 %)
+== flow hold settings (p51_19ns/resolved.json)
+PL_RESIZER_HOLD_SLACK_MARGIN 0.1
+GRT_RESIZER_HOLD_SLACK_MARGIN 0.2
+HOLD_VIOLATION_CORNERS ['*']
