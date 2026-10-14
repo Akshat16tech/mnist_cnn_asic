@@ -1,0 +1,75 @@
+{
+   "creator": "Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)",
+   "invocation": "stat -json -liberty /home/ak_4682/scratch/s1687/clone/pnr/openlane/runs/ci_synth2/tmp/cb4507e675ba41729110c109b7d9a4e1.lib ",
+   "modules": {
+      "\\mnist_cnn_top": {
+         "num_wires":         12574,
+         "num_wire_bits":     16402,
+         "num_pub_wires":     307,
+         "num_pub_wire_bits": 3539,
+         "num_ports":         18,
+         "num_port_bits":     88,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         15300,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 3276,
+            "$_AND_": 830,
+            "$_DFFE_PP_": 507,
+            "$_DFF_PP1_": 2,
+            "$_DFF_P_": 58,
+            "$_MUX_": 1935,
+            "$_NAND_": 406,
+            "$_NOR_": 917,
+            "$_NOT_": 303,
+            "$_ORNOT_": 466,
+            "$_OR_": 1662,
+            "$_SDFFCE_PN0P_": 648,
+            "$_SDFFE_PP0N_": 77,
+            "$_SDFFE_PP0P_": 1336,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PN0_": 1,
+            "$_SDFF_PP0_": 90,
+            "$_XNOR_": 1102,
+            "$_XOR_": 1672,
+            "sky130_sram_1kbyte_1rw1r_8x1024_8": 11
+         }
+      }
+   },
+      "design": {
+         "num_wires":         12574,
+         "num_wire_bits":     16402,
+         "num_pub_wires":     307,
+         "num_pub_wire_bits": 3539,
+         "num_ports":         18,
+         "num_port_bits":     88,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         15300,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 3276,
+            "$_AND_": 830,
+            "$_DFFE_PP_": 507,
+            "$_DFF_PP1_": 2,
+            "$_DFF_P_": 58,
+            "$_MUX_": 1935,
+            "$_NAND_": 406,
+            "$_NOR_": 917,
+            "$_NOT_": 303,
+            "$_ORNOT_": 466,
+            "$_OR_": 1662,
+            "$_SDFFCE_PN0P_": 648,
+            "$_SDFFE_PP0N_": 77,
+            "$_SDFFE_PP0P_": 1336,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PN0_": 1,
+            "$_SDFF_PP0_": 90,
+            "$_XNOR_": 1102,
+            "$_XOR_": 1672,
+            "sky130_sram_1kbyte_1rw1r_8x1024_8": 11
+         }
+      }
+}
+
