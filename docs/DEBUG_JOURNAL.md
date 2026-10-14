@@ -2151,7 +2151,7 @@ Evidence: docs/evidence/floorplan_trial_flipped_srams_2026-10-06 (README, chain/
 
 ## D-063: trial floorplan adopted, 2026-10-06
 
-Decision (user): config.json takes the MACROS placement and orientations and the west-edge pin file of the trial (D-061). Like for like at the same flow step before ECO: max_ss setup 2.263 ns against 1.671 ns for the previous floorplan; din 33.2 % shorter; antenna 33 nets against 41. Limits: macro and IO moves not separated; carry-over to the next RTL revision unverified; SRAM address slew worse (worst 0.43 ns), repaired next.
+Decision: config.json takes the MACROS placement and orientations and the west-edge pin file of the trial (D-061). Like for like at the same flow step before ECO: max_ss setup 2.263 ns against 1.671 ns for the previous floorplan; din 33.2 % shorter; antenna 33 nets against 41. Limits: macro and IO moves not separated; carry-over to the next RTL revision unverified; SRAM address slew worse (worst 0.43 ns), repaired next.
 
 Evidence: docs/evidence/floorplan_adopted_2026-10-06.
 
@@ -2159,7 +2159,7 @@ Evidence: docs/evidence/floorplan_adopted_2026-10-06.
 
 Tried: the whole flow on the adopted floorplan (run p4slew_r1) with an SRAM Liberty whose addr0 and addr1 max_transition is 0.077 ns instead of the vendor 0.04 ns, so the resizer aims at the D-060 target. Result: 220 of 220 address pins above 0.077 ns at max_ss (median 0.1547, worst 0.3672) against 219 of 220 (median 0.1362, worst 0.4297) without it; at nom_tt after the first repair 203 pins above 0.077 against 107. The resizer repairs toward the limit it is given, so a looser limit gives less repair. All 9 corners stay positive (max_ss setup 1.986 ns against 2.263). An earlier 1.8x "wiring-estimate gap" compared nom_tt mid-flow numbers with max_ss post-route numbers; at equal corner it is 1.11x. The resizer already repairs at max_ss (RSZ_CORNERS), so why it stops near a 0.136 ns median there is open.
 
-Decision (user): not adopted; the address-slew fix moves to the full flow on the next RTL revision.
+Decision: not adopted; the address-slew fix moves to the full flow on the next RTL revision.
 
 Evidence: docs/evidence/sram_addr_slew_repair_lib_2026-10-06.
 
@@ -2167,6 +2167,6 @@ Evidence: docs/evidence/sram_addr_slew_repair_lib_2026-10-06.
 
 Measured at 9 corners on the adopted floorplan (p4trial_r2): the SRAM-launched half-cycle read has +6.868 ns at max_ss (floor 16.264 ns) against +6.473 ns (floor 17.055 ns) on the signoff database. At 19 ns it keeps +0.955 ns with the SS SRAM estimate (floor 17.090 ns) and +1.368 ns with the TT SRAM Liberty. The clock tree already gives each SRAM its clock 0.026 to 0.555 ns before the capturing flops.
 
-Decision (user): close the item as measured; the exit reads "half-cycle read slack before/after the adopted floorplan, at 9 corners; deliberate SRAM clock skew not needed at 19 ns". Revisit if any period target is 17.1 ns or less. The new-RTL measurement belongs to its first full run, not to this item.
+Decision: close the item as measured; the exit reads "half-cycle read slack before/after the adopted floorplan, at 9 corners; deliberate SRAM clock skew not needed at 19 ns". Revisit if any period target is 17.1 ns or less. The new-RTL measurement belongs to its first full run, not to this item.
 
 Evidence: docs/evidence/sram_halfcycle_read_2026-10-06.
