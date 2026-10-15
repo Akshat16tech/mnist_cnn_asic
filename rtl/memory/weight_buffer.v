@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+// Time unit: 1ns/1ps, set on the simulator command line.
 // ============================================================
 // Weight buffer: two OpenRAM 1 KB banks used as one 2,048-byte circular
 // window over the absolute weight address (0..14343).

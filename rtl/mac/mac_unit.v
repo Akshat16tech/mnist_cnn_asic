@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+// Time unit: 1ns/1ps, set on the simulator command line.
 module mac_unit (
     input  wire        clk,
     input  wire        rst,

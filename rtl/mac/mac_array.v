@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+// Time unit: 1ns/1ps, set on the simulator command line.
 // ============================================================
 // mac_array.v — 4 parallel pipelined INT8 MACs
 // Fixed: valid_in per lane, bias per lane

@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+// Time unit: 1ns/1ps, set on the simulator command line.
 // BUG-FIX (Option B1): img_base_addr/chan_stride/img_rd_addr widened from
 // 10-bit to 13-bit to match feature_buffer's address space (needed for
 // Conv2, which must read from feature_buffer, not image_buffer). Added

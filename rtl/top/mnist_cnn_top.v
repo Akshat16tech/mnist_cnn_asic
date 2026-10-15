@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+// Time unit: 1ns/1ps, set on the simulator command line.
 module mnist_cnn_top (
 `ifdef USE_POWER_PINS
     inout wire          VDD,

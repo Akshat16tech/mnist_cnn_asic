@@ -1,5 +1,5 @@
 /* verilator lint_off MULTITOP */
-`timescale 1ns/1ps
+// Time unit: 1ns/1ps, set on the simulator command line.
 module rst_sync (
     input  wire clk,
     input  wire rst_async,

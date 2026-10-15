@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+// Time unit: 1ns/1ps, set on the simulator command line.
 // ============================================================
 // fsm_controller.v — 9-state MNIST CNN inference FSM
 // 4-parallel filter version: filter_cnt steps by 4
@@ -227,7 +227,7 @@ wire rq_req = (sub == SUB_WRITE4 && (state == ST_CONV1 || state == ST_CONV2)) ||
               (state == ST_FC1 && sub == SUB_WAIT && fc_done);
 reg signed [31:0] rq_x_r;
 reg        [17:0] rq_m_r;
-reg signed [54:0] rq_prod_r;
+/* verilator lint_off UNUSEDSIGNAL */ reg signed [54:0] rq_prod_r; /* verilator lint_on UNUSEDSIGNAL */ // [22:0] unread: requantization keeps [54:23]
 reg               rq_v2, rq_b2, rq_v3, rq_b3;
 reg        [12:0] rq_a2, rq_a3;
 reg        [7:0]  rq_wd;

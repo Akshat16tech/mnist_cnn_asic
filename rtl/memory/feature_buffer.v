@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+// Time unit: 1ns/1ps, set on the simulator command line.
 // ============================================================
 // OpenRAM 1kbyte 1rw1r array, 8 instances.
 //   bank0 -> g_sram[0..5]  6144 B, 5408 live (CONV1 26*26*8)

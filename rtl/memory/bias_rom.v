@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+// Time unit: 1ns/1ps, set on the simulator command line.
 module bias_rom (
     // Combinational read (always @*), so clk is unused; 66 entries (mem [0:65]) use 7 of the 8 addr bits.
     /* verilator lint_off UNUSEDSIGNAL */

@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+// Time unit: 1ns/1ps, set on the simulator command line.
 /* verilator lint_off UNUSEDSIGNAL */
 // ============================================================
 // fc_layer.v — Fully connected layer

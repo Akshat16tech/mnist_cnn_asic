@@ -1,5 +1,5 @@
 /* verilator lint_off UNUSEDSIGNAL */
-`timescale 1ns/1ps
+// Time unit: 1ns/1ps, set on the simulator command line.
 module axi_lite_slave (
     input  wire        clk,
     input  wire        rst,

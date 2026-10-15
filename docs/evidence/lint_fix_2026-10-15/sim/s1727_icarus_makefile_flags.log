@@ -1,0 +1,9 @@
+rm -f results_s1727_icarus.xml
+"make" -f Makefile results_s1727_icarus.xml
+make[1]: Entering directory '/home/ak_4682/scratch/s1724/clone/tb/test_top'
+mkdir -p sim_build_s1727_icarus
+/usr/bin/iverilog -o sim_build_s1727_icarus/sim.vvp -s mnist_cnn_top -g2012 -f sim_build_s1727_icarus/cmds.f --timing --timescale 1ns/1ps -Wno-WIDTHEXPAND -DCOCOTB_SIM -DWEIGHT_HEX_PATH=\"/home/ak_4682/scratch/s1724/clone/weights/hex/weights_all.hex\" -DBIAS_HEX_DIR=\"/home/ak_4682/scratch/s1724/clone/weights/hex\" /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/mac/mac_unit.v /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/mac/mac_array.v /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/control/rst_sync.v /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/conv/conv_engine.v /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/memory/weight_buffer.v /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/memory/feature_buffer.v /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/memory/image_buffer.v /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/memory/bias_rom.v /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/fc/fc_layer.v /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/control/fsm_controller.v /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/axi/axi_lite_slave.v /home/ak_4682/scratch/s1724/clone/tb/test_top/../../rtl/top/mnist_cnn_top.v
+/usr/bin/iverilog: invalid option -- '-'
+make[1]: *** [/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:52: sim_build_s1727_icarus/sim.vvp] Error 1
+make[1]: Leaving directory '/home/ak_4682/scratch/s1724/clone/tb/test_top'
+make: *** [/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2

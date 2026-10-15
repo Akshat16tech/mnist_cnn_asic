@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+// Time unit: 1ns/1ps, set on the simulator command line.
 // ============================================================
 // OpenRAM 1kbyte 1rw1r wrapper. Replaces the behavioral flop array.
 // Port 0 (rw) = AXI write side. Port 1 (r) = conv read side.
