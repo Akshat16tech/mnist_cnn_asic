@@ -1,0 +1,27 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+Found 238 unannotated drivers.
+Found 0 partially unannotated drivers.
+C3 cell sky130_fd_sc_hd__clkbuf_16 net clknet_0_clk loads 2
+C3PIN clkbuf_0_clk/A sky130_fd_sc_hd__clkbuf_16 arr_max_rise 0.059062 arr_min_rise 0.053437 slew_max_rise 0.262499 slew_min_rise 0.262499
+C3PIN clkbuf_0_clk/X sky130_fd_sc_hd__clkbuf_16 arr_max_rise 0.212216 arr_min_rise 0.192005 slew_max_rise 0.060210 slew_min_rise 0.060210
+C3PIN clkbuf_1_1_0_clk/A sky130_fd_sc_hd__clkbuf_8 arr_max_rise 0.224475 arr_min_rise 0.203097 slew_max_rise 0.064211 slew_min_rise 0.064211
+C3PIN clkbuf_1_0_0_clk/A sky130_fd_sc_hd__clkbuf_8 arr_max_rise 0.224456 arr_min_rise 0.203080 slew_max_rise 0.064200 slew_min_rise 0.064200
+### REPORT_NET
+Net clknet_0_clk
+ Pin capacitance: 0.0074-0.0084
+ Wire capacitance: 0.0478-0.0478
+ Total capacitance: 0.0552-0.0561
+ Number of drivers: 1
+ Number of loads: 2
+ Number of pins: 3
+
+Driver pins
+ clkbuf_0_clk/X output (sky130_fd_sc_hd__clkbuf_16) (1091, 1070)
+
+Load pins
+ clkbuf_1_0_0_clk/A input (sky130_fd_sc_hd__clkbuf_8) 0.0037-0.0042 (732, 1082)
+ clkbuf_1_1_0_clk/A input (sky130_fd_sc_hd__clkbuf_8) 0.0037-0.0042 (727, 1082)
+
+### MAX_SLEW_CHECK

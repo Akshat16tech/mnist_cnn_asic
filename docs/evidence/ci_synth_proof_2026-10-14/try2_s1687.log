@@ -1,0 +1,23 @@
+START 2026-10-14T22:58:21+05:30
+CMD1: volare fetch --pdk sky130 --pdk-root /home/ak_4682/scratch/s1687/pdk -l sky130_fd_sc_hd -l sky130_sram_macros -l sky130_fd_io 0fe599b2afb6708d281543108caf8310912f54af
+FETCH_RC 0 in 601 s
+1.8G	/home/ak_4682/scratch/s1687/pdk
+sky130_fd_io
+sky130_fd_sc_hd
+sky130_sram_macros
+TREE sky130_fd_sc_hd fetched 4938c2f36cff6516 local 4938c2f36cff6516 SAME
+TREE sky130_sram_macros fetched 84a9e40b5b6b37d0 local 84a9e40b5b6b37d0 SAME
+TREE sky130_fd_io fetched b9031f584437c32a local b9031f584437c32a SAME
+CLONE 9117811
+CMD2: openlane --manual-pdk --pdk-root /home/ak_4682/scratch/s1687/pdk/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af --pdk sky130A --run-tag ci_synth --to Yosys.Synthesis -c VERILOG_DEFINES=WEIGHT_HEX_PATH="/home/ak_4682/scratch/s1687/clone/weights/hex/weights_all.hex",BIAS_HEX_DIR="/home/ak_4682/scratch/s1687/clone/weights/hex" pnr/openlane/config.json
+SYNTH_RC 2 in 5 s
+                    'pnr/openlane/runs/ci_synth/03-checker-linterro             
+                    rs'…                                                        
+[17:38:54] ERROR    4 Lint errors found.                          checker.py:128
+Classic - Stage 3 - Lint Errors Checker ╸                           2/78 0:00:01
+[17:38:54] ERROR    The following error was encountered while    __main__.py:187
+                    running the flow:                                           
+                    4 Lint errors found.                                        
+[17:38:54] ERROR    OpenLane will now quit.                      __main__.py:188
+STAT 
+S1687 FAIL no stat.json

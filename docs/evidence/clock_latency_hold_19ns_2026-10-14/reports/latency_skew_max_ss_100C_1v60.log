@@ -1,0 +1,27 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+Found 238 unannotated drivers.
+Found 0 partially unannotated drivers.
+PROBE_OK _28346_/CLK arrival_max_rise 3.060459 period 19.000000
+SINKS 2737
+### SKEW_HOLD
+Clock clk
+ 2.3855 source latency u_feat_buf.g_sram[3].u_sram/clk1 v
+-3.4455 target latency _29073_/CLK ^
+-0.2500 clock uncertainty
+-0.0870 CRPR
+--------------
+-1.3969 hold skew
+
+### END_SKEW_HOLD
+### SKEW_SETUP
+Clock clk
+ 3.1391 source latency _29653_/CLK ^
+-2.3176 target latency _28592_/CLK ^
+ 0.5000 clock uncertainty
+-0.0475 CRPR
+--------------
+ 1.2741 setup skew
+
+### END_SKEW_SETUP

@@ -1,0 +1,58 @@
+[17:38:53] INFO     Loading the design configuration file has      config.py:716
+                    generated the following warnings:                           
+[17:38:53] WARNING  An unknown key '_COMMENT_FP_SIZING' was        config.py:720
+                    provided.                                                   
+[17:38:53] WARNING  An unknown key                                 config.py:720
+                    '_COMMENT_GRT_RESIZER_HOLD_SLACK_MARGIN' was                
+                    provided.                                                   
+[17:38:53] WARNING  An unknown key '_COMMENT_OUTPUT_CAP_LOAD' was  config.py:720
+                    provided.                                                   
+[17:38:53] WARNING  An unknown key '_COMMENT_RSZ_CORNERS' was      config.py:720
+                    provided.                                                   
+[17:38:53] WARNING  An unknown key                                 config.py:720
+                    '_COMMENT_WIRE_LENGTH_THRESHOLD' was provided.              
+[17:38:53] INFO     Starting a new run of the 'Classic' flow with    flow.py:628
+                    the tag 'ci_synth'.                                         
+[17:38:53] INFO     Starting…                                  sequential.py:294
+──────────────────────────────── Verilator Lint ────────────────────────────────
+[17:38:53] VERBOSE  Running 'Verilator.Lint' at                     step.py:1122
+                    'pnr/openlane/runs/ci_synth/01-verilator-lint'…             
+[17:38:54] VERBOSE  Logging subprocess to                           step.py:1318
+                    'pnr/openlane/runs/ci_synth/01-verilator-lint/v             
+                    erilator-lint.log'…                                         
+%Error: /home/ak_4682/scratch/s1687/clone/rtl/memory/bias_rom.v:22:16: syntax   
+error, unexpected '/', expecting TYPE-IDENTIFIER                                
+22 |     $readmemh({/home/ak_4682/scratch/s1687/clone/weights/hex,              
+"/conv1_bias.hex"}, mem,   0,   7);                                             
+|                ^                                                              
+%Error: /home/ak_4682/scratch/s1687/clone/rtl/memory/bias_rom.v:23:16: syntax   
+error, unexpected '/', expecting TYPE-IDENTIFIER                                
+23 |     $readmemh({/home/ak_4682/scratch/s1687/clone/weights/hex,              
+"/conv2_bias.hex"}, mem,   8,  23);                                             
+|                ^                                                              
+%Error: /home/ak_4682/scratch/s1687/clone/rtl/memory/bias_rom.v:24:16: syntax   
+error, unexpected '/', expecting TYPE-IDENTIFIER                                
+24 |     $readmemh({/home/ak_4682/scratch/s1687/clone/weights/hex,              
+"/fc1_bias.hex"},   mem,  24, 55);                                              
+|                ^                                                              
+%Error: /home/ak_4682/scratch/s1687/clone/rtl/memory/bias_rom.v:25:16: syntax   
+error, unexpected '/', expecting TYPE-IDENTIFIER                                
+25 |     $readmemh({/home/ak_4682/scratch/s1687/clone/weights/hex,              
+"/fc2_bias.hex"},   mem,  56, 65);                                              
+|                ^                                                              
+%Error: Exiting due to 4 error(s)                                               
+────────────────────────── Lint Timing Errors Checker ──────────────────────────
+[17:38:54] VERBOSE  Running 'Checker.LintTimingConstructs' at       step.py:1122
+                    'pnr/openlane/runs/ci_synth/02-checker-linttimi             
+                    ngconstructs'…                                              
+[17:38:54] INFO     Check for Lint Timing Errors clear.           checker.py:404
+───────────────────────────── Lint Errors Checker ──────────────────────────────
+[17:38:54] VERBOSE  Running 'Checker.LintErrors' at                 step.py:1122
+                    'pnr/openlane/runs/ci_synth/03-checker-linterro             
+                    rs'…                                                        
+[17:38:54] ERROR    4 Lint errors found.                          checker.py:128
+Classic - Stage 3 - Lint Errors Checker ╸                           2/78 0:00:01
+[17:38:54] ERROR    The following error was encountered while    __main__.py:187
+                    running the flow:                                           
+                    4 Lint errors found.                                        
+[17:38:54] ERROR    OpenLane will now quit.                      __main__.py:188
