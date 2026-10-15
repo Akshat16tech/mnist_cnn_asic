@@ -1,0 +1,23 @@
+DEF sha16 417bf6d73f46efb8 LEF sha16 5de46c6f7c2cf825; via definitions: tech LEF 25, DEF 7
+NETS via instances 186326, single-cut 186326 (100.00 %), types 5
+   M1M2_PR                            via    cuts   1  count 95701
+   L1M1_PR_MR                         mcon   cuts   1  count 83637
+   M2M3_PR                            via2   cuts   1  count 5813
+   M3M4_PR                            via3   cuts   1  count 1148
+   M1M2_PR_MR                         via    cuts   1  count 27
+SPECIALNETS via instances 57453, single-cut 3210 (5.59 %), types 7
+   via4_5_3000_480_1_7_400_400        via3   cuts   7  count 18081
+   via3_4_3000_480_1_7_400_400        via2   cuts   7  count 18081
+   via2_3_3000_480_1_9_320_320        via    cuts   9  count 18081
+   via5_6_3000_3000_1_1_1600_1600     via4   cuts   1  count 2720
+   via5_6_1740_3000_1_1_1600_1600     via4   cuts   1  count 480
+   via5_6_1740_2130_1_1_1600_1600     via4   cuts   1  count 6
+   via5_6_1740_1710_1_1_1600_1600     via4   cuts   1  count 4
+PDN via: minimum cuts per via 9 over 18081 instances
+PDN via2: minimum cuts per via 7 over 18081 instances
+PDN via3: minimum cuts per via 7 over 18081 instances
+PDN via4: minimum cuts per via 1 over 3210 instances
+CROSSCHECK NETS done
+CROSSCHECK SPECIALNETS done
+UNKNOWN_TOKENS_AFTER_A_POINT 0 {}
+WROTE docs/evidence/via_cuts_19ns_2026-10-15/via_counts.tsv
