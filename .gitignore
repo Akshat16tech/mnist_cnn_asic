@@ -39,11 +39,9 @@ tb/test_top/*.vcd
 
 # OpenLane run outputs (regenerable, huge)
 pnr/openlane/runs/
-pnr/*.log
 pnr/openlane/**/*.log
 
 # Simulation waveform dumps (regenerable, huge)
-*.vcd
 **/dump.vcd
 tb/**/*.vcd
 sim/**/*.vcd
@@ -65,9 +63,6 @@ model/data/
 **/results.xml
 **/sim_build/
 archive/
-*.vcd
-sim_build/
-pnr/openlane/runs/
 design_snapshot_*/
 mnist_snapshot_*/
 mac_debug/
@@ -88,7 +83,6 @@ sim_top/*.log
 
 # --- session artifacts (2026-08-19 SRAM swap) ---
 *.tgz
-*.bak
 *.prev
 *.predt
 *.predt2
@@ -105,7 +99,6 @@ tb/**/results.xml
 tb/**/__pycache__/
 *.pre_A3
 *.bak_A3
-*.bak
 forensics/all_runs/
 forensics/*.csv
 forensics/audit_*.txt
@@ -114,8 +107,6 @@ forensics/audit_*.txt
 *.bak_*
 *.pre_a
 .code-review-graph/
-__pycache__/
-*.pyc
 
 # --- phase 0 cleanup 2026-09-22 ---
 !forensics/ledger.csv
@@ -133,7 +124,6 @@ tb/test_top/*.log
 logs/
 *.log
 !docs/evidence/*.log
-!tb/test_top/run_500.log
 tb/test_top/sim_build_gls/
 /accuracy_report.txt
 /accuracy_report.json
