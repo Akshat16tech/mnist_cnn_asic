@@ -1,6 +1,6 @@
 // Time unit: 1ns/1ps, set on the simulator command line.
 // ============================================================
-// fsm_controller.v — 9-state MNIST CNN inference FSM
+// fsm_controller.v - 9-state MNIST CNN inference FSM
 // 4-parallel filter version: filter_cnt steps by 4
 // IDLE->LOAD->CONV1->POOL1->CONV2->POOL2->FC1->FC2->ARGMAX->DONE
 // ============================================================
@@ -8,7 +8,7 @@ module fsm_controller (
     input  wire        clk,
     input  wire        rst,
     input  wire        start,
-    // Conv engine — 4 parallel filter bases
+    // Conv engine: 4 parallel filter bases
     output reg         conv_start,
     input  wire        conv_done,
     output reg  [15:0] conv_filter_base_0,
@@ -38,8 +38,8 @@ module fsm_controller (
     output reg         act_rd_en,
     output reg         act_rd_bank,
     output reg  [12:0] act_rd_addr,
-    // Image buffer — conv_engine now owns img_rd_en/img_rd_addr directly;
-    // fsm_controller only supplies the base address for the current output pixel.
+    // Image buffer: conv_engine drives img_rd_en/img_rd_addr itself; the FSM
+    // only supplies the base address of the current output pixel.
     output wire [12:0] img_base_addr,
     output wire [3:0]  conv_num_channels,
     output wire [12:0] conv_chan_stride,
@@ -49,7 +49,7 @@ module fsm_controller (
     output wire        in_fc,
     output wire        in_pool1,
     output wire        in_pool2,
-    // Bias ROM — single port, muxed by top for FC; conv uses conv_bias_addr_0..3
+    // Bias ROM: single port, muxed by top for FC; conv uses conv_bias_addr_0..3
     output reg  [7:0]  bias_addr,
     // FC result capture
     input  wire signed [31:0] fc_out_acc,
@@ -88,9 +88,9 @@ localparam MULT_FC1   = 18'd11882;
 reg [1:0]  sub;
 reg [1:0]  done_hold;
 reg [9:0]  pixel_cnt;
-reg [12:0] base_r;   // conv base address row*plane+col, stepped with pixel_cnt; replaces the /26 %26 /11 %11 decode
+reg [12:0] base_r;   // conv base address row*plane+col, stepped with pixel_cnt (no divide or modulo)
 reg [4:0]  col_cnt;  // output column in the current row: 0..25 for conv1, 0..10 for conv2
-reg        wq_en;     // write request issued by the FSM (the old act_wr_en); act_wr_* outputs are this, two cycles later
+reg        wq_en;     // write request from the FSM; act_wr_* outputs are this, two cycles later
 reg        wq_bank;
 reg [12:0] wq_addr;
 reg [4:0]  filter_cnt;
@@ -136,8 +136,8 @@ wire [15:0] fc2_nb = 16'd14024 + ({12'd0,neuron_cnt[3:0]}<<5);
 // Conv1 output grid is 26x26. pixel_cnt (0..675) -> row*28+col base address
 // into the 28x28 image buffer. conv_engine adds the 3x3 window offsets itself.
 // One decoded wire drives every consumer; the top reads the decoded in_conv, in_fc,
-// in_pool1 and in_pool2 outputs instead of comparing state. The earlier duplicated-wire
-// attempt and why it did not split the fanout: docs/DECISIONS.md, REF-01.
+// in_pool1 and in_pool2 outputs instead of comparing state. Why duplicating the wire
+// did not split the fanout: docs/DECISIONS.md, REF-01.
 wire is_conv2_state = (state == ST_CONV2);
 
 assign in_conv  = (state == ST_CONV1) || (state == ST_CONV2);
@@ -146,8 +146,8 @@ assign in_pool1 = (state == ST_POOL1);
 assign in_pool2 = (state == ST_POOL2);
 
 // Conv base address is the register base_r, stepped with pixel_cnt (+1 per column,
-// +3 at the row wrap: 26 of 28 columns in conv1, 11 of 13 in conv2). The old divide
-// and modulo decode stays only as the simulation reference under ADDR_SHADOW.
+// +3 at the row wrap: 26 of 28 columns in conv1, 11 of 13 in conv2). The divide
+// and modulo form below is only a simulation reference under ADDR_SHADOW.
 `ifdef ADDR_SHADOW
 /* verilator lint_off WIDTHEXPAND */
 wire [12:0] c1_base = (pixel_cnt / 10'd26) * 10'd28 + (pixel_cnt % 10'd26);
@@ -158,33 +158,22 @@ wire [12:0] c2_base = (pixel_cnt / 10'd11) * 10'd13 + (pixel_cnt % 10'd11);
 assign img_base_addr     = base_r;
 assign conv_num_channels = is_conv2_state ? 4'd8 : 4'd1;
 assign conv_plane_width  = is_conv2_state ? 13'd13 : 13'd28;
-// Conv2 reads its input from feature_buffer bank 1 -- matches the bank
-// convention already used elsewhere in this FSM: ST_CONV1's SUB_WRITE4
-// writes pooled/requantized Conv1 output to act_wr_bank=0, and ST_POOL1
-// reads act_rd_bank=1 into pooling.
-// CONFIRMED: act_wr_bank/act_rd_bank toggle between 0 and 1 multiple times
-// within a single image's FSM sequence (not just once per image) -- see
-// bank flips at CONV1 write-switch (~line 301-302), CONV1->POOL1 handoff
-// (~line 324, wr<=0/rd<=1), and CONV2 stage (~line 399-422, 457).
-// conv_bank_sel_w (mnist_cnn_top.v) cleanly muxes feature_buffer vs img_buffer
-// reads via a ternary select with no overlap. The full single-image exhaustive
-// sweep (0/5408 CONV1 mismatches, 0/1936 CONV2 mismatches) executed this exact
-// FSM sequence, meaning every bank transition above was exercised and verified
-// against golden, not just a single static bank state.
+// Conv2 reads its input from feature_buffer bank 1. ST_CONV1's SUB_WRITE4
+// writes requantized conv1 output to act_wr_bank=0, and ST_POOL1 reads
+// act_rd_bank=1 into pooling. The banks swap several times per image; the
+// single-image sweep against the golden model (0/5408 conv1 and 0/1936 conv2
+// mismatches) runs every one of those swaps.
+// conv_bank_sel_w in mnist_cnn_top.v selects feature_buffer or image_buffer.
 assign conv_bank_sel     = is_conv2_state;
 
-// CONFIRMED: stride between channel planes in feature_buffer.
-// 169 assumes PLANAR layout (each channel = contiguous 13x13 block).
-// chan_cnt (conv_engine.v) sweeps 0 through num_channels_r-1 (8 channels into
-// CONV2); chan_base_addr = img_base_addr + chan_cnt*chan_stride was therefore
-// exercised across its full 0-7 range, not just chan_cnt=0. Verified against
-// golden: full CONV2 sweep (121 output pixels x 16 filters, 1936 addrs) shows
-// 0 mismatches, confirming correct addressing across every channel/stride
-// combination actually used by this design.
+// Stride between channel planes in feature_buffer: 169 = one 13x13 plane,
+// channels stored one plane after another. conv_engine steps chan_cnt over
+// all 8 conv2 input channels, and the conv2 sweep (121 pixels x 16 filters,
+// 1936 outputs) matches the golden model with this stride.
 assign conv_chan_stride = is_conv2_state ? 13'd169 : 13'd0;
 
-// FIX A-03: requantize with calibrated right-shift before clamp
-// conv1 shift=5, conv2 shift=4, fc1 shift=2, fc2 shift=0
+// Simulation reference for the shared requantizer below: x * mult >>> 23 in
+// 64 bits, then ReLU and clamp to 0..127. Compiled only under ADDR_SHADOW.
 `ifdef ADDR_SHADOW
 function [7:0] requant_relu_clip;
     input signed [31:0] x;
@@ -213,16 +202,16 @@ endfunction
 // SUB_WRITE4) and fc1 never requantize in the same cycle, so the operand and
 // constant are selected first and one 32 x 19 signed multiply serves all five
 // writes. |product| < 2^49, so 55 signed bits hold it and bits [54:23] equal
-// the old 64-bit (product >>> 23) truncated to 32 bits.
+// the 64-bit (product >>> 23) truncated to 32 bits.
 wire signed [31:0] rq_x = (state == ST_FC1)  ? fc_out_acc :
                           (wr4_cnt == 2'd0)  ? conv_out_0 :
                           (wr4_cnt == 2'd1)  ? conv_out_1 :
                           (wr4_cnt == 2'd2)  ? conv_out_2 : conv_out_3;
 wire [17:0] rq_m = (state == ST_FC1)   ? MULT_FC1 :
                    (state == ST_CONV1) ? MULT_CONV1 : MULT_CONV2;
-// Pipelined (2.5): stage 0 registers the selected operand and constant, stage 1 the 55-bit
+// Three stages: stage 0 registers the selected operand and constant, stage 1 the 55-bit
 // product, stage 2 the clamped byte. The write request (wq_*) travels with it, so the
-// act_wr_* outputs carry exactly the old write stream, two cycles later.
+// act_wr_* outputs carry the FSM's write stream unchanged, two cycles later.
 wire rq_req = (sub == SUB_WRITE4 && (state == ST_CONV1 || state == ST_CONV2)) ||
               (state == ST_FC1 && sub == SUB_WAIT && fc_done);
 reg signed [31:0] rq_x_r;
@@ -249,14 +238,14 @@ always @(posedge clk) begin
     end
 end
 assign act_wr_en   = rq_v3;
-assign act_wr_bank = rq_v3 ? rq_b3 : wq_bank;   // outside a requant write the pool path sees wq_bank as before
+assign act_wr_bank = rq_v3 ? rq_b3 : wq_bank;   // outside a requant write the pool path sees wq_bank
 assign act_wr_addr = rq_v3 ? rq_a3 : wq_addr;
 assign act_wr_data = rq_wd;
 
 `ifdef ADDR_SHADOW
-// Simulation only. Every cycle: the shared path equals the old 64-bit function
-// on the same operands. On every requant write: it equals the per-lane
-// expression that used to be written there.
+// Simulation only. Every cycle: the shared path equals the 64-bit reference
+// function on the same operands. On every requant write: it equals the
+// per-lane reference expression for that lane.
 always @(posedge clk) begin
     if (rst == 1'b0) begin
         if ((base_r === (is_conv2_state ? c2_base : c1_base)) == 1'b0) begin
@@ -283,9 +272,8 @@ integer i;
 // Pooling address generation (shared by ST_POOL1 and ST_POOL2): gathers a
 // true 2x2 spatial neighborhood of ONE channel from CONV1/CONV2's
 // channel-interleaved write layout addr(row,col,ch) = (row*W+col)*C + ch.
-// Replaces the old sequential pool_rd_cnt scheme, which fed 4 DIFFERENT
-// CHANNELS at the same pixel into the max -- confirmed via simulation
-// trace to be maxing across channels instead of space. See session notes.
+// Reading 4 consecutive addresses here would take the max across 4 channels
+// of one pixel instead of 4 pixels of one channel.
 wire pool_is_p1 = (state == ST_POOL1);
 wire [4:0]  pool_C  = pool_is_p1 ? 5'd8   : 5'd16;
 wire [5:0]  pool_Wp = pool_is_p1 ? 6'd26  : 6'd11;
@@ -326,12 +314,9 @@ always @(posedge clk) begin
         conv_start<=0; pool_start<=0; pool_valid_in<=pool_rd_pending; pool_rd_pending<=0; fc_start<=0;
         wq_en<=0; act_rd_en<=0; inference_done<=0;
 
-        // FANOUT FIX: SUB_WRITE4 handling merged into one shared instance
-    // (previously duplicated identically in ST_CONV1 and ST_CONV2, each
-    // synthesizing its own requant_relu_clip datapath and doubling the
-    // real fanout on conv_out_0/1/2/3). Intercepted here, once, before
-    // the per-state case -- states themselves keep their SUB_WRITE4 arms
-    // as dead/unreachable code for clarity, since this check fires first.
+    // SUB_WRITE4 for both conv states is handled here, once, before the
+    // per-state case, so conv_out_0..3 feed one requantizer instead of two.
+    // The SUB_WRITE4 arms inside ST_CONV1 and ST_CONV2 are never reached.
     if (sub == SUB_WRITE4 && (state == ST_CONV1 || state == ST_CONV2)) begin
         wq_en   <= 1;
         wq_bank <= 0;
@@ -447,13 +432,10 @@ always @(posedge clk) begin
                         conv_bias_addr_1 <= 8'd8 + {3'd0, filter_cnt[3:0]} + 8'd1;
                         conv_bias_addr_2 <= 8'd8 + {3'd0, filter_cnt[3:0]} + 8'd2;
                         conv_bias_addr_3 <= 8'd8 + {3'd0, filter_cnt[3:0]} + 8'd3;
-                        // BUG-FIX: act_rd_en/act_rd_addr removed here — conv_engine
-                        // now drives feature_buffer reads directly via its own
-                        // img_rd_en/img_rd_addr (muxed in at top level, gated on
-                        // conv_bank_sel/is_conv2_state). act_rd_bank stays as
-                        // set by ST_POOL1's exit (=1) -- feature_buffer's bank
-                        // input is shared by both read paths regardless of
-                        // which one is muxed in, so this doesn't need re-driving.
+                        // No act_rd_en/act_rd_addr here: conv_engine reads
+                        // feature_buffer through its own img_rd_en/img_rd_addr
+                        // (muxed in at the top level). act_rd_bank keeps the 1
+                        // set when ST_POOL1 exits.
                         `ifdef COCOTB_SIM
                         //$display("TRACE_FSM t=%0t filter_cnt=%0d c2_fb0=%0d c2_fb1=%0d c2_fb2=%0d c2_fb3=%0d", $time, filter_cnt, c2_fb0, c2_fb1, c2_fb2, c2_fb3);
                         `endif
@@ -528,12 +510,8 @@ always @(posedge clk) begin
                         fc_neuron_base <= fc1_nb;
                         fc_input_len   <= 11'd400;
                         bias_addr      <= 8'd24 + neuron_cnt;
-                        // BUG-FIX: act_rd_en/act_rd_addr removed here — fc_layer.v
-                        // now owns activation addressing for FC1/FC2 (steps through
-                        // the full input vector per neuron, from index 0, instead of
-                        // this FSM holding a single static address for the whole
-                        // computation). act_rd_bank stays FSM-owned: it's a static
-                        // per-call value (which buffer bank), not a per-cycle address.
+                        // fc_layer.v generates the activation addresses; the FSM
+                        // only picks the bank, which is fixed for the whole layer.
                         act_rd_bank<=1;
                         if ({2'b00, w_loaded} >= fc1_nb + 16'd400) begin fc_start<=1; sub<=SUB_WAIT; end
                     end
@@ -563,7 +541,7 @@ always @(posedge clk) begin
                         fc_neuron_base <= fc2_nb;
                         fc_input_len   <= 11'd32;
                         bias_addr      <= 8'd56 + {4'd0, neuron_cnt[3:0]};
-                        // BUG-FIX: act_rd_en/act_rd_addr removed here — see ST_FC1.
+                        // Activation addresses come from fc_layer.v, as in ST_FC1.
                         act_rd_bank<=0;
                         if ({2'b00, w_loaded} >= fc2_nb + 16'd32) begin fc_start<=1; sub<=SUB_WAIT; end
                     end
@@ -616,8 +594,8 @@ always @(posedge clk) begin
     end
 end
 `ifdef ADDR_SHADOW
-// Simulation only (2.5 pipeline). sh_* is the old write stream: the FSM request (wq_*) with the byte the
-// old 64-bit function gives on the operands selected at the request cycle, delayed by two cycles.
+// Simulation only. sh_* is the reference write stream: the FSM request (wq_*) with the byte the
+// 64-bit reference function gives on the operands selected at the request cycle, delayed by two cycles.
 reg sh_v1, sh_v2, sh_b1, sh_b2;
 reg [12:0] sh_a1, sh_a2;
 reg [7:0] sh_d0, sh_d1, sh_d2;

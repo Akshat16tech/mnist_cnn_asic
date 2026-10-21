@@ -26,11 +26,10 @@ module mnist_cnn_top (
 
 // ---- Reset Synchronizer (BUG-002) ----
 wire rst_synced;
-// SYNCASYNCNET is waived HERE ONLY, not file-wide as before. rst_async is used
-// as an async reset inside rst_sync and nowhere else; every downstream domain
-// consumes the synchronised rst_synced. A file-wide lint_off on the one file
-// containing the async reset distribution suppressed the exact check that would
-// catch a genuine mixed sync/async use.
+// SYNCASYNCNET is waived around this instance only. rst_async is used as an
+// async reset inside rst_sync and nowhere else; everything downstream uses
+// the synchronised rst_synced. A file-wide waiver would hide a real mixed
+// sync/async use anywhere else in this file.
 /* verilator lint_off SYNCASYNCNET */
 rst_sync u_rst_sync (
     .clk        (clk),
@@ -44,10 +43,9 @@ rst_sync u_rst_sync (
 // rst_synced drives every block directly. The reset net fans out to
 // ~1370 flip-flops, so the tree is built by the flow: set_max_fanout 16
 // in syn/constraints.sdc plus repair_design. The 11 hand-instantiated
-// sky130 buffers that used to sit here were removed in phase 1 because
-// they froze one sizing choice into the RTL and had to be carried in
-// RSZ_DONT_TOUCH_LIST, where one of the 11 was never actually listed.
-// ============================================================
+// sky130 buffers were taken out of the RTL: they fixed one sizing choice
+// in the source and had to be kept in RSZ_DONT_TOUCH_LIST, which was
+// missing one of them.
 // ============================================================
 
 // ---- AXI slave ----
@@ -262,17 +260,9 @@ wire        pool_wr_en_r;
 wire        pool_wr_bank;
 wire [12:0] pool_wr_addr_r;
 
-// BUG-FIX: pool_out_0_w now driven directly from
-// mp_acc_r, the inline 4-way max accumulator in the pooling always-block
-// below (POOL1/POOL2 read-address restructure feeds it 4 real spatial
-// samples and it already computes the correct running max). Previously
-// this wire was driven by u_max_pool's pool_out_0 output instead, which
-// only received acc_in_0=act_rd_data_w with acc_in_1..3 hardwired to 0 —
-// i.e. it never actually reduced 4 samples, just relu-clipped whichever
-// single sample was on the bus when the valid pulse fired. mp_acc_r was
-// computed correctly but never consumed. u_max_pool is no longer wired
-// into the data path (see its instantiation below) but is NOT deleted
-// pending a separate, explicit confirmation step.
+// Max pooling is done inline in the always-block below: mp_acc_r keeps the
+// running max of the 4 samples of one 2x2 window, and pool_out_captured_r
+// holds the clipped result that is written back to feature_buffer.
 function signed [7:0] mp_relu_clip;
     input signed [31:0] v;
     begin
@@ -289,20 +279,15 @@ wire        fb_wr_bank = pool_wr_en_r ? pool_wr_bank   : act_wr_bank_w;
 wire [12:0] fb_wr_addr = pool_wr_en_r ? pool_wr_addr_r : act_wr_addr_w;
 wire [7:0]  fb_wr_data = pool_wr_en_r ? pool_out_0_w   : act_wr_data_w;
 
-// fc_layer's own activation-address outputs, previously
-// left unconnected, causing the two PINMISSING warnings and disabling
-// feature_buffer reads entirely during FC1/FC2.
+// fc_layer's activation read enable and address, muxed into feature_buffer
+// during FC1/FC2.
 wire        fc_act_rd_en_w;
 wire [12:0] fc_act_rd_addr_w;
 
-// 3-way read-port mux (was 2-way): CONV2 uses conv_engine's own read
-// interface; FC1/FC2 (in_fc) use fc_layer's own act_rd_en/act_rd_addr
-// and everything else (POOL1/POOL2) uses the FSM's act_rd_en/
-// act_rd_addr, which is the only regime where the FSM still drives this
-// port directly. rd_bank_sel is unchanged: conv_engine's bank for CONV2,
-// FSM-owned act_rd_bank_w otherwise (FC1/FC2 rely on the FSM setting
-// act_rd_bank as a static per-call value, confirmed in fc_layer.v's own
-// comments — it does not own bank selection, only addr/en).
+// 3-way read-port mux: CONV2 uses conv_engine's read interface, FC1/FC2
+// (in_fc) use fc_layer's act_rd_en/act_rd_addr, and POOL1/POOL2 use the
+// FSM's act_rd_en/act_rd_addr. The bank is conv_engine's during CONV2 and
+// the FSM's act_rd_bank_w otherwise; fc_layer never picks the bank.
 feature_buffer u_feat_buf (
 `ifdef USE_POWER_PINS
     .VDD(VDD),
@@ -378,8 +363,8 @@ always @(posedge clk) begin
     end
 end
 
-// feature_buffer.rd_data now has a capture flop, so pooling read data
-// lands one cycle later. Delay the sample strobe by the same cycle.
+// feature_buffer.rd_data has a capture flop, so pooling read data lands
+// one cycle after the read. Delay the sample strobe by the same cycle.
 reg pool_valid_in_d1;
 always @(posedge clk) begin
     if (rst_synced) pool_valid_in_d1 <= 1'b0;
@@ -431,12 +416,6 @@ always @(posedge clk) begin
     end
 end
 
-// REMOVED (confirmed dead, both outputs unused): u_max_pool instance
-// previously here. pool_out_0 was already disconnected per the prior
-// BUG-FIX comment; verified done->pool_done_sig also had zero downstream
-// readers before deletion. Live pooling path is mp_acc_r/mp_relu_clip
-// logic above, unrelated to this module.
-
 // ---- FC Layer ----
 
 fc_layer u_fc (
@@ -458,7 +437,7 @@ fc_layer u_fc (
 );
 
 `ifdef ADDR_SHADOW
-// Simulation only (2.5 pipeline): the requantizer write, now two cycles later, must never coincide
+// Simulation only: the requantizer write, two cycles after the FSM request, must never coincide
 // with a pooling write, because fb_wr_* gives the pool write priority and would drop it.
 always @(posedge clk) begin
     if (act_wr_en_w && pool_wr_en_r) begin

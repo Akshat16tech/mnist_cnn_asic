@@ -1,27 +1,17 @@
 // Time unit: 1ns/1ps, set on the simulator command line.
 /* verilator lint_off UNUSEDSIGNAL */
 // ============================================================
-// fc_layer.v — Fully connected layer
-// FIX R-08: added clear_cnt to drain 4-stage MAC pipeline
-// FIX A-03: relu_saturate now applies calibrated right-shift
-//           before clamp — matches Python quantization model
+// fc_layer.v - fully connected layer, one neuron per start pulse.
+// Returns the raw accumulator (bias + sum of weight*activation) on out_acc;
+// requantization is done once, in fsm_controller.v, for every layer.
 //
-// BUG-FIX (coordinated, two issues fixed together since both require
-// restructuring the same issue/capture loop):
-//  1. Activation addressing: fc_layer previously had NO way to step
-//     through the input activation vector itself — it relied on
-//     fsm_controller.v holding a single external act_rd_addr constant
-//     for the whole computation (a confirmed bug: every MAC cycle read
-//     the SAME activation value). fc_layer now owns act_rd_en/act_rd_addr
-//     as its own outputs, generated from the same counter (req_cnt) that
-//     drives rom_addr — a single source of truth, matching the pattern
-//     already used by conv_engine.v for image_buffer. Input vectors for
-//     both FC1 and FC2 start at address 0 of whichever bank fsm_controller
-//     selects via act_rd_bank (a static per-call value, still FSM-owned).
-//  2. Latency: weight_buffer and feature_buffer each register the address,
-//     read the SRAM and capture the output, so the weight and activation for
-//     index i arrive together and are captured two req_cnt steps after index
-//     i is issued. No alignment stage is needed.
+// Addressing: req_cnt drives both rom_addr (weights) and act_rd_addr
+// (activations), so index i of both vectors is always issued in the same
+// cycle. The input vector starts at address 0 of whichever feature_buffer
+// bank the FSM selects with act_rd_bank.
+// Latency: weight_buffer and feature_buffer each register the address,
+// read the SRAM and capture the output, so the weight and activation for
+// index i arrive together two req_cnt steps after index i is issued.
 // ============================================================
 module fc_layer (
     input  wire        clk,
@@ -40,17 +30,15 @@ module fc_layer (
     output reg         done
 );
 
-reg [10:0] req_cnt;          // was mac_cnt — now drives BOTH weight and
-                              // activation address issue, and capture
-                              // indexing (issue index N, capture index N-2)
+reg [10:0] req_cnt;          // issues index N to both buffers, captures index N-2
 reg [2:0]  flush_cnt;
-reg [1:0]  clear_cnt;        // FIX R-08: pipeline drain counter
+reg [1:0]  clear_cnt;        // cycles mac_clear has been held
 reg signed [7:0] w_r;
 reg signed [7:0] a_r;
 
 
 localparam IDLE    = 3'd0;
-localparam RUN     = 3'd1;   // unified issue+capture loop (was PRELOAD/RUN/LASTMAC)
+localparam RUN     = 3'd1;   // issue and capture in one loop
 localparam FLUSH   = 3'd2;
 localparam DONE_S  = 3'd3;
 localparam CLEAR   = 3'd4;
@@ -71,15 +59,8 @@ mac_unit u_mac (
 
 wire signed [7:0] act_mux = act_in;
 
-// STEP 9 RESOLUTION: FC layers use a single shared requant scheme, owned
-// by fsm_controller.v: raw accumulator (out_acc) is read back and
-// requantized via MULT_CONV1/CONV2/FC1 + fixed >>>23 shift
-// (requant_relu_clip()), identical to Conv1/Conv2. An earlier, separate
-// per-layer shift-based scheme (requant_relu(), driven by a requant_shift
-// port and an out_relu output) computed a value every cycle that was never
-// read by anything downstream -- confirmed via full rtl/ grep and a clean
-// iverilog elaboration after removal. Removed to stop wasting area/power
-// on a discarded computation.
+// No requantization here. fsm_controller.v reads out_acc and applies the
+// same multiply and >>>23 shift it uses for conv1 and conv2 (MULT_FC1).
 
 always @(posedge clk) begin
     if (rst) begin
@@ -99,8 +80,8 @@ always @(posedge clk) begin
                 end
             end
 
-            // FIX R-08: hold mac_clear for 3 cycles total so all
-            // 4 pipeline stages drain before mac_valid is asserted.
+            // Hold mac_clear for 3 cycles so all 4 mac_unit stages are
+            // empty before the first mac_valid.
             CLEAR: begin
                 mac_en<=1; mac_clear<=1;
                 if (clear_cnt == 2'd2) begin
@@ -136,21 +117,19 @@ always @(posedge clk) begin
                     act_rd_en <= 1'b0;  // no more addresses to issue
                 end
 
-                // D-008 FIX: was `req_cnt >= 11'd1`, which captured one cycle before
-                // index 0's weight arrived, so the first mac_valid multiplied stale bus
-                // data. Now matches the documented index-(req_cnt-2) mapping above.
+                // Capture starts at req_cnt = 2, when index 0's data is on both buses.
+                // Starting at 1 multiplies whatever was left on the bus (DEC-06).
                 if (req_cnt >= 11'd2) begin
-                    w_r <= rom_data;  // weight_buffer capture flop replaces rom_data_d1
-                    a_r <= act_mux;  // feature_buffer is 2 cycles now, so the pad stage is gone
+                    w_r <= rom_data;
+                    a_r <= act_mux;
                     mac_valid <= 1'b1;
                 end
 
-                // D-008 FIX: was `req_cnt == input_len`, which ended the loop one
-                // cycle early so the final tap (index input_len-1) was never
-                // captured. Both halves are required: fixing only the capture
-                // condition would drop tap 0 as well.
+                // The last index (input_len-1) is captured at req_cnt = input_len+1.
+                // This end condition and the start condition above go together:
+                // changing one alone drops the first or the last tap (DEC-06).
                 if (req_cnt == input_len + 11'd1) begin
-                    // Last capture happened THIS cycle — done issuing & capturing.
+                    // Last capture is this cycle.
                     flush_cnt <= 0;
                     state <= FLUSH;
                 end else begin

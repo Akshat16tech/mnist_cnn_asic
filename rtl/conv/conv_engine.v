@@ -1,13 +1,10 @@
 // Time unit: 1ns/1ps, set on the simulator command line.
-// BUG-FIX: img_base_addr/chan_stride/img_rd_addr widened from
-// 10-bit to 13-bit to match feature_buffer's address space (needed for
-// Conv2, which must read from feature_buffer, not image_buffer). Added
-// img_rd_bank output + bank_sel input so this same read interface can
-// target either buffer. Added plane_width runtime input, replacing the
-// old IMG_WIDTH compile-time parameter — win_offset's row-stride was
-// hardcoded to 28 (correct for Conv1's 28x28 image) but this same single
-// conv_engine instance also serves Conv2 (13x13 feature map, stride 13),
-// which a compile-time parameter can't supply two different values for.
+// conv_engine.v - 3x3 convolution, 4 filters in parallel, one instance for
+// both conv1 and conv2.
+// Conv1 reads the 28x28 image from image_buffer; conv2 reads the 13x13
+// pooled maps from feature_buffer. So the read addresses are 13 bits wide
+// (feature_buffer's space), bank_sel/img_rd_bank pick the buffer and bank,
+// and the row stride comes in at run time on plane_width (28 or 13).
 module conv_engine #(
     parameter KERNEL    = 3
 )(
@@ -41,7 +38,7 @@ module conv_engine #(
     output reg         done
 );
 
-localparam TAPS = KERNEL * KERNEL;  // 9 — fixed, kernel size is compile-time
+localparam TAPS = KERNEL * KERNEL;  // 9, kernel size is fixed at compile time
 
 // FSM states
 localparam IDLE      = 4'd0;
@@ -108,15 +105,13 @@ endfunction
 // off_img holds chan_cnt * chan_stride as a running sum, so no multiplier sits on the address path.
 wire [12:0] chan_base_addr = img_base_addr + {1'b0, off_img};
 
-// BUG-FIX: img_rd_bank was declared but never driven, leaving it stuck at
-// its reset value (0) forever -- CONV2 was reading feature_buffer bank 0
-// (CONV1's stale pre-pool activations) instead of bank 1 (POOL1's actual
-// output), regardless of bank_sel. Combinational, tracks bank_sel directly
-// (not registered -- registering at each of the three img_rd_en/img_rd_addr
-// sites would just recreate a sync-drift bug between the three copies).
+// Conv2 must read bank 1 (POOL1 output). With img_rd_bank left undriven it
+// sat at 0 and conv2 read conv1's pre-pool data. It follows bank_sel
+// combinationally: registering it at each of the three img_rd_en/img_rd_addr
+// sites would give three copies that can drift apart.
 assign img_rd_bank = bank_sel;
 
-// Weight ROM offset for current channel — TAPS(=9) entries per channel,
+// Weight ROM offset for current channel: TAPS (=9) entries per channel,
 // channel-major layout: filter_base + chan*9 + local_tap.
 // off_rom holds chan_cnt * 9 as a running sum (no multiplier).
 wire [15:0] chan_wrom_off = {8'd0, off_rom};
@@ -198,19 +193,14 @@ always @(posedge clk) begin
             // pre_cnt = k + 3 (registered rom_addr, SRAM read, weight_buffer capture
             // flop), so PRELOAD runs pre_cnt 0..38.
             //
-            // BUG-FIX #2 (pre-existing, found while re-deriving this block —
-            // unrelated to ROM latency): the wbank_3 address-issue range was
-            // `pre_cnt < 6'd35`, issuing only 8 addresses (offsets 0-7) for a
-            // bank that needs 9 (offsets 0-8). wbank_3[8] was capturing
-            // whatever rom_data was left over from wbank_3[7]'s address
-            // (never re-issued), silently duplicating tap 7's weight into
-            // tap 8's slot. Fixed by extending the issue range to
-            // `pre_cnt < 6'd36` (9 addresses, offsets 0-8, pre_cnt 27..35).
+            // Each bank gets 9 addresses: wbank_3 issues at pre_cnt 27..35.
+            // With the bound at 35 it got only 8, and tap 8 silently took a
+            // copy of tap 7's weight.
             PRELOAD: begin
                 // The outer guard is redundant with the inner ranges (addresses issue only
                 // for pre_cnt < 36); it stays so the synthesized netlist stays bit-identical.
                 if (pre_cnt <= 6'd37)
-                // ---- Address issue: same cadence as before, wbank_3 range fixed ----
+                // ---- Address issue: 9 per bank, pre_cnt 0..35 ----
                 if (pre_cnt < 6'd9)
 /* verilator lint_off WIDTHEXPAND */
                     rom_addr <= base_0 + chan_wrom_off + pre_cnt;
@@ -218,7 +208,7 @@ always @(posedge clk) begin
                     rom_addr <= base_1 + chan_wrom_off + (pre_cnt - 9);
                 else if (pre_cnt < 6'd27)
                     rom_addr <= base_2 + chan_wrom_off + (pre_cnt - 18);
-                else if (pre_cnt < 6'd36)  // was < 6'd35 — BUG-FIX #2
+                else if (pre_cnt < 6'd36)  // 36, not 35: see above
                     rom_addr <= base_3 + chan_wrom_off + (pre_cnt - 27);
 /* verilator lint_on WIDTHEXPAND */
 
@@ -233,7 +223,7 @@ if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
                     wbank_2[wbank_2_idx] <= rom_data;
                 else if (pre_cnt >= 6'd30 && pre_cnt <= 6'd38)
                     wbank_3[wbank_3_idx] <= rom_data;
-                if (pre_cnt == 6'd38) begin  // 37 before the weight_buffer capture flop; was 6'd36 — extra drain cycle
+                if (pre_cnt == 6'd38) begin  // last capture: address 35 + 3 cycles
                     pre_cnt <= 0;
                 end else begin
                     pre_cnt <= pre_cnt + 1;
@@ -255,9 +245,9 @@ if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
                 if (act_cnt < 4'd12)
                     act_cnt <= act_cnt + 1;
 
-                if (pre_cnt == 6'd38) begin  // 37 before the weight_buffer capture flop; was 6'd36
-                    // Only clear the accumulator before the FIRST channel —
-                    // subsequent channels accumulate on top of the running sum.
+                if (pre_cnt == 6'd38) begin
+                    // Clear the accumulator only before the first channel;
+                    // later channels add onto the running sum.
                     state <= (chan_cnt == 4'd0) ? CLEAR : ADDR0;
                 end
             end
@@ -284,17 +274,10 @@ if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
 
             ADDR1: begin
                 mac_en <= 1; mac_valid <= 1;
-                // BUG-FIX: previously advanced a_r <= act_bank[1] here, one
-                // cycle before mac_valid's assertion actually reaches
-                // mac_array. Since w0..w3 are NOT re-driven in this state
-                // (still holding wbank_x[0] from ADDR0), the first
-                // mac_valid=1 cycle ended up presenting tap0's weight
-                // paired with tap1's activation, while act_bank[0] was
-                // never validated at all. a_r is left untouched here so it
-                // keeps act_bank[0] (loaded by ADDR0) through into the
-                // first RUN cycle, matching w0 correctly. RUN's own
-                // mac_cnt-indexed advance already handles taps 1-8 with
-                // correct pairing, so no other change is needed.
+                // a_r is not advanced here. w0..w3 still hold tap 0 from
+                // ADDR0, so a_r must keep act_bank[0] into the first RUN
+                // cycle; loading act_bank[1] here would pair tap 0's weight
+                // with tap 1's activation. RUN advances taps 1-8.
                 mac_cnt <= 1;
                 state <= RUN;
             end
@@ -313,7 +296,7 @@ if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
             DRAIN: begin
                 mac_en <= 1;
                 drain_cnt <= drain_cnt + 1;
-                if (drain_cnt == 4'd3) begin  // was 4'd8: mac_unit is s1->s2->s3->accumulator = 4 stages
+                if (drain_cnt == 4'd3) begin  // mac_unit is s1->s2->s3->accumulator, 4 stages
                     mac_en <= 0;
                     state <= CH_ADV;
                 end
@@ -321,12 +304,12 @@ if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
 
             CH_ADV: begin
                 if (chan_cnt == num_channels_r - 4'd1) begin
-                    // Last channel done — capture the fully-accumulated result.
+                    // Last channel done: capture the accumulated result.
                     out_acc_0 <= acc_0; out_acc_1 <= acc_1;
                     out_acc_2 <= acc_2; out_acc_3 <= acc_3;
                     state <= DONE_OUT;
                 end else begin
-                    // More channels to go — reload weights/activations for
+                    // More channels to go: reload weights/activations for
                     // the next channel WITHOUT clearing the accumulator.
                     chan_cnt <= chan_cnt + 1;
                     off_img  <= off_img + chan_stride[11:0];
@@ -352,7 +335,7 @@ if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
     end
 end
 `ifdef ADDR_SHADOW
-// Simulation-only check: each address built from the running offsets must equal the old
+// Simulation-only check: each address built from the running offsets must equal the direct
 // multiply form in the cycle the engine uses it. Gated by use, because chan_stride drops to 0
 // when the controller leaves conv2 while chan_cnt and off_img keep their last values.
 wire [12:0] sh_base_old    = img_base_addr + chan_cnt * chan_stride;
