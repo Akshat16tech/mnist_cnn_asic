@@ -1,6 +1,8 @@
 # Synthesis check: the RTL at every push still synthesizes, with the signoff tools, to 2,753 flip-flops and 11 SRAM macros (2,715 before the AXI fix).
 # Same OpenLane 2.3.10 image (pinned by digest, Yosys 0.46) and open_pdks version (0fe599b2) as the signed-off run.
 # The PDK subset (sky130_fd_sc_hd, sky130_sram_macros, sky130_fd_io) is cached; a cold fetch takes about 10 to 30 minutes.
+# GitHub's Node runtime cannot start inside the OpenLane image (exec /__e/node24/bin/node fails), so checkout,
+# cache and upload run on the host runner, and the tools run in the image through docker run.
 # Not checked here: place and route, timing, DRC, LVS (see docs/REPRODUCE.md for the full rebuild).
 name: synthesis-check
 on:
@@ -11,31 +13,37 @@ jobs:
   synth:
     runs-on: ubuntu-22.04
     timeout-minutes: 90
-    container:
-      image: ghcr.io/efabless/openlane2@sha256:37c3bd4ea0534a276cb2deb88d601044857bad2807b9bc5b36efe9d02c62624e
     defaults:
       run:
         shell: bash
     env:
+      IMAGE: ghcr.io/efabless/openlane2@sha256:37c3bd4ea0534a276cb2deb88d601044857bad2807b9bc5b36efe9d02c62624e
       PDK_VERSION: 0fe599b2afb6708d281543108caf8310912f54af
-      PDK_ROOT: /pdk
+      PDK_HOST: /home/runner/pdk
     steps:
       - uses: actions/checkout@v4
       - name: PDK cache
         id: pdk
         uses: actions/cache@v4
         with:
-          path: /pdk
+          path: /home/runner/pdk
           key: sky130-${{ env.PDK_VERSION }}-fd_sc_hd-sram_macros-fd_io
+      - name: Pull the OpenLane image
+        run: docker pull "$IMAGE"
       - name: Fetch PDK subset
         if: steps.pdk.outputs.cache-hit != 'true'
-        run: volare fetch --pdk sky130 --pdk-root "$PDK_ROOT" -l sky130_fd_sc_hd -l sky130_sram_macros -l sky130_fd_io "$PDK_VERSION"
+        run: |
+          mkdir -p "$PDK_HOST"
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PDK_HOST:/pdk" "$IMAGE" \
+            volare fetch --pdk sky130 --pdk-root /pdk -l sky130_fd_sc_hd -l sky130_sram_macros -l sky130_fd_io "$PDK_VERSION"
       - name: Synthesis (OpenLane up to Yosys.Synthesis)
         run: |
-          openlane --manual-pdk --pdk-root "$PDK_ROOT/volare/sky130/versions/$PDK_VERSION" --pdk sky130A \
-            --run-tag ci_synth --to Yosys.Synthesis \
-            -c "VERILOG_DEFINES=WEIGHT_HEX_PATH=\"$GITHUB_WORKSPACE/weights/hex/weights_all.hex\",BIAS_HEX_DIR=\"$GITHUB_WORKSPACE/weights/hex\"" \
-            pnr/openlane/config.json
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -v "$PDK_HOST:/pdk" -w "$GITHUB_WORKSPACE" "$IMAGE" \
+            openlane --manual-pdk --pdk-root "/pdk/volare/sky130/versions/$PDK_VERSION" --pdk sky130A \
+              --run-tag ci_synth --to Yosys.Synthesis \
+              -c "VERILOG_DEFINES=WEIGHT_HEX_PATH=\"$GITHUB_WORKSPACE/weights/hex/weights_all.hex\",BIAS_HEX_DIR=\"$GITHUB_WORKSPACE/weights/hex\"" \
+              pnr/openlane/config.json
       - name: Check 2753 flip-flops, 11 SRAM macros, lint errors 0, Yosys 0.46
         run: python3 scripts/ci/check_synth.py pnr/openlane/runs/ci_synth
       - name: Keep the reports
