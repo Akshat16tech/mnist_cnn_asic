@@ -1,0 +1,16 @@
+# docs/history
+
+Files the design no longer uses, kept because DECISIONS.md, DEBUG_JOURNAL.md, evidence
+folders or old commit messages point at them by path. Nothing here is built, run or
+tested. Numbers in these files belong to the run or date they name; current results
+are in docs/RESULTS.md.
+
+| Path | What it is | Why it is kept |
+|---|---|---|
+| RESULTS_2026-09-07.md, RESULTS_2026-09-24.md | Earlier versions of docs/RESULTS.md | Superseded; linked from older entries |
+| HARNESS_2026-09-06.md | Earlier version of docs/HARNESS.md | Superseded; linked from older entries |
+| accuracy_report_2026-07-27.txt | The 99.02 % INT8 report on weights that changed on 2026-08-05 | DECISIONS.md REF-05 |
+| rtl/weight_rom.v, model/gen_weight_rom.py | The weight ROM in logic and its generator, before the weights moved to SRAM | DECISIONS.md DEC-02 |
+| pnr/config_die2400.json, pnr/config_die2600.json | Flow configs from the die-size runs of the 9-macro to 11-macro change | DEC-02 and LIM-06 measurements |
+| tb/test_single_image_trace.py | Single-image trace test from before the SRAM weights | DEBUG_JOURNAL.md D-008 and D-014 run it |
+| stale_tb_2026-09/ | test_conv and test_fc as they were before 2026-09. They drive ports that no longer exist | DECISIONS.md DEC-10; both engines have new tests in tb/ |
