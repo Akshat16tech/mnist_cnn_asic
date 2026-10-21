@@ -1,0 +1,107 @@
+# Verification
+
+How the RTL and the netlists are checked, and what each test asserts. Results are in
+docs/RESULTS.md. The page this replaces, docs/HARNESS.md, is in git history; its
+2026-09-06 version is docs/history/HARNESS_2026-09-06.md.
+
+Tools: cocotb 2.0.1, Verilator 5.048, Icarus Verilog 11.0. Run `make` inside a
+folder; `MODULE=<file>` picks a test file other than the folder's default.
+
+## Unit and block tests
+
+| Folder | Simulator | Top | Default module | Tests |
+|---|---|---|---|---|
+| tb/test_mac | Icarus | mac_unit | test_mac | 7 |
+| tb/test_mac_unit | Verilator | mac_unit | test_mac_trace | 1, plus 1 in test_mac_unit |
+| tb/test_axi | Icarus | axi_lite_slave | test_axi | 8 |
+| tb/test_weight_buffer | Verilator | weight_buffer | test_weight_buffer | 2 |
+| tb/test_conv | Verilator | conv_tb_top | test_conv | 5 |
+| tb/test_fc | Verilator | fc_tb_top | test_fc | 4 |
+| tb/test_pool | Verilator | mnist_cnn_top | test_pool | 5 |
+
+test_mac covers pipeline latency, a single MAC, accumulation over 9 inputs, clear
+with no stale product, negative weights, negative times negative, and 50 random
+single MACs. test_mac_trace runs two taps (bias 1000, 10 x 5 and 2 x 3) and asserts
+the final accumulator is 1056, small enough to check every printed line by hand.
+test_mac_unit (`MODULE=test_mac_unit`) drives one filter's 9 taps with conv_engine's
+own CLEAR, ADDR0, ADDR1, RUN, DRAIN timing and checks the accumulator and valid_out
+every cycle.
+
+test_axi checks the start pulse, the status and result reads, B held until BREADY,
+and the four split-channel cases added with the AXI fix (DECISIONS.md DEC-13):
+address before data, data before address, a second write held until the first B is
+taken, and read data held while R is pending. The last four fail on the slave in
+tag signoff-19ns-2026-10-15.
+
+test_weight_buffer covers the two cases behind the same-cycle read and write
+warnings: the read port parked on a word the loader is writing, and a live read of
+one bank in the cycle the other bank's same offset is written.
+
+test_conv and test_fc run the engines against the real SRAM buffers. test_conv
+checks conv1 at its first and last positions, conv2 over 8 channels at its first
+position and with filter bases that cross into weight bank 1, and conv2 then conv1
+back to back. test_fc checks FC1 at base 1224 with 400 taps, FC2 at base 14024 with
+32, a neuron that wraps the 2,048-byte weight window, and two neurons back to back.
+Every accumulator is compared with bias plus the signed dot product computed in
+Python.
+
+test_pool runs the full design and watches the feature_buffer write
+bus: write counts and addresses, every POOL1 and POOL2 output equal to the 2x2 max
+of the conv values the RTL itself wrote, all four window positions exercised by the
+stimulus, and no output outside the ReLU clip range of 0 to 127.
+
+## Full design
+
+tb/test_top runs mnist_cnn_top over AXI4-Lite with the real weight stream.
+
+| Module | Tests | What it checks |
+|---|---|---|
+| test_real_mnist (default) | 7, one skipped | test_real_mnist_images: the first N_IMAGES MNIST test images (default 50); each RTL digit must equal the digit of the bit-exact INT8 model in model/full_golden_model.py. test_slow_host and test_stalled_host: image 0 with 0 to 40 idle clocks before every weight word, and with 50,000-clock host pauses during conv and fc; the result must not change. test_weight_stream_waits logs the clocks spent waiting on weights. test_distinct_patterns and test_check_buffer_contents are diagnostics. test_trace_conv1_timing is a signal dump and is skipped. |
+| test_coverage_gaps | 3 | Unmapped and unaligned AXI addresses; saturation and the digits 8 and 9; every state and state change of the five state registers over one inference (written as JSON) |
+| test_layer_cycles | 1 | Clocks spent in each layer |
+| test_gls_list | 1 | The images in a list on a gate-level netlist; each digit must equal the golden digit |
+
+A 500-image run is `N_IMAGES=500 make`, about 20 s per image on Verilator
+(docs/evidence/regression_500_2026-09-23.log).
+
+common/mnist_input.py holds the one input quantizer and MNIST loader that every test
+uses; its self-test compares the quantizer with the float32 torchvision path on all
+256 byte values. tb/hex_paths.mk gives the weight and bias file paths, and a build
+without them fails.
+
+## Last full run
+
+2026-10-21 and 2026-10-22, on the RTL with the AXI fix: test_mac 7/7, test_mac_trace
+1/1, test_axi 8/8, test_weight_buffer 2/2, test_conv 5/5, test_fc 4/4, test_pool 5/5,
+test_real_mnist 6 passed and 1 skipped with 50 of 50 images matching the golden digit,
+test_coverage_gaps 3/3, test_layer_cycles 1/1, and test_gls_list passed on images 0,
+1 and 2. The 500-image results are in RESULTS.md.
+
+## Gate level
+
+tb/test_top/Makefile.gls runs the same tests on a synthesized or routed netlist under
+Icarus, with the sky130 cell models and the SRAM model:
+
+    make -f Makefile.gls NETLIST=<netlist.v> CELLS="<the run's CELL_VERILOG_MODELS>" \
+         N_IMAGES=10 COCOTB_TEST_FILTER=test_real_mnist_images
+
+The cell models are compiled with `-DFUNCTIONAL -DUNIT_DELAY=#1`: one time unit of
+delay per cell, no timing checks, no SDF. These runs prove function, not timing.
+Runs recorded as zero-delay before 2026-10-21 used the same setting (DECISIONS.md
+REF-06). A synthesis-netlist run takes about 29 minutes per image
+(docs/evidence/gls_2d81b63/gls_10img_results.txt).
+
+Timing simulation with SDF covers 4 images; the SRAM model has no timing checks
+(RESULTS.md, known limits). Equivalence of the synthesis netlist to the RTL is
+proved by a register cut, not by simulation (DECISIONS.md LIM-05).
+
+## Rules
+
+- Run every tb/* Makefile after any RTL or testbench change.
+- A testbench that prints no TESTS= line counts as a failure, not a skip.
+- make deletes results.xml when it starts, so never run two simulations in one folder
+  at once; two concurrent gate-level runs once wrote into one log.
+- CI (.github/workflows/synth.yml) synthesizes on every push and checks the flip-flop
+  count, the SRAM count, lint and the Yosys version. It does not run these tests.
+
+EQY and its PDK model helper are installed by scripts/install_formal_tools.sh.

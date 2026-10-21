@@ -1,6 +1,6 @@
 > History file: numbers belong to the run or date they name and are not current. Current signoff: p63_19ns_eco at 19 ns (docs/evidence/signoff_audit_2026-10-13).
 
-> Historical debug log, kept because other files cite its numbered entries (D-nnn). Each entry describes the design at the time it was written. Current results are in docs/RESULTS.md and the test setup in docs/HARNESS.md; where they disagree, those files win.
+> Historical debug log, kept because other files cite its numbered entries (D-nnn). Each entry describes the design at the time it was written. Current results are in docs/RESULTS.md and the test setup in docs/VERIFICATION.md; where they disagree, those files win.
 
 ---
 
