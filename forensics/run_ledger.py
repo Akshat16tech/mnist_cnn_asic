@@ -495,7 +495,7 @@ def build_row(run_dir: str, extra_config: List[str], use_openlane: bool,
 
     row: Dict[str, str] = {
         "run": os.path.basename(run_dir),
-        "run_path": run_dir,
+        "run_path": run_dir.replace(os.path.expanduser("~"), "~", 1),
         "openlane_version": str(meta.get("openlane_version") or ""),
         "flow": flow_name,
     }
