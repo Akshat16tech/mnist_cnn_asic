@@ -12,3 +12,10 @@ Evidence files and folders were renamed to plain names. Their contents are uncha
 - p19_gls_2d81b63 -> gls_2d81b63
 - regression_500_p14_2026-09-23.log -> regression_500_2026-09-23.log
 - regression_500_p14_2026-09-23_results.xml -> regression_500_2026-09-23_results.xml
+
+# Doc renames, 2026-10-22
+
+Evidence files and forensics/evidence_ledger.csv rows written before this date use the old names.
+
+- docs/SDC_RATIONALE.md -> docs/CONSTRAINTS.md
+- docs/SDC_HISTORY.md -> docs/history/SDC_HISTORY.md

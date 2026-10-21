@@ -2,7 +2,7 @@
 Rewrite the comments of syn/constraints.sdc and syn/constraints_pnr.sdc.
 Live lines (every non-blank line that does not start with #) are copied verbatim,
 in order; only comments and blank lines change. The full old text of both files
-goes to docs/SDC_HISTORY.md. Refuses to write unless, for each file, the new
+goes to docs/history/SDC_HISTORY.md. Refuses to write unless, for each file, the new
 file's live lines equal the old file's live lines exactly.
 Run from the repo root."""
 import hashlib, re, sys, pathlib
@@ -16,12 +16,12 @@ HEAD = {
   '# constraints.sdc: signoff SDC for mnist_cnn_top (SIGNOFF_SDC_FILE in pnr/openlane/config.json).',
   '# syn/constraints_pnr.sdc is the PnR copy (PNR_SDC_FILE). The two differ only in',
   '# set_max_transition and set_max_fanout.',
-  '# Why each value: docs/SDC_RATIONALE.md. Full text of this file before 2026-10-08: docs/SDC_HISTORY.md.'],
+  '# Why each value: docs/CONSTRAINTS.md. Full text of this file before 2026-10-08: docs/history/SDC_HISTORY.md.'],
  'syn/constraints_pnr.sdc': [
   '# constraints_pnr.sdc: PnR SDC for mnist_cnn_top (PNR_SDC_FILE in pnr/openlane/config.json).',
   '# syn/constraints.sdc is the signoff copy (SIGNOFF_SDC_FILE). The two differ only in',
   '# set_max_transition and set_max_fanout, which are tighter here.',
-  '# Why each value: docs/SDC_RATIONALE.md. Full text of this file before 2026-10-08: docs/SDC_HISTORY.md.'],
+  '# Why each value: docs/CONSTRAINTS.md. Full text of this file before 2026-10-08: docs/history/SDC_HISTORY.md.'],
 }
 # (anchor regex matched against the first live line of a section, comment lines)
 SECTIONS = [
@@ -64,8 +64,8 @@ def build(path, old):
 def main():
     r = pathlib.Path('.')
     errs, new, olds = [], {}, {}
-    if (r / 'docs/SDC_HISTORY.md').exists():
-        print('NOTHING WRITTEN: docs/SDC_HISTORY.md already exists (already run?)'); sys.exit(1)
+    if (r / 'docs/history/SDC_HISTORY.md').exists():
+        print('NOTHING WRITTEN: docs/history/SDC_HISTORY.md already exists (already run?)'); sys.exit(1)
     for p in HEAD:
         old = (r / p).read_text(); olds[p] = old
         txt, missing = build(p, old)
@@ -84,9 +84,9 @@ def main():
         h = hashlib.sha256(olds[p].encode()).hexdigest()
         hist += [f'## {p}', '', f'sha256 before: {h}', f'sha256 after:  {hashlib.sha256(new[p].encode()).hexdigest()}', '',
                  '```tcl', olds[p].rstrip('\n'), '```', '']
-    (r / 'docs/SDC_HISTORY.md').write_text('\n'.join(hist))
+    (r / 'docs/history/SDC_HISTORY.md').write_text('\n'.join(hist))
     for p in HEAD:
         (r / p).write_text(new[p])
         print(f'{p}: {len(olds[p].splitlines())} -> {len(new[p].splitlines())} lines; live lines identical ({len(live(new[p]))})')
-    print('docs/SDC_HISTORY.md written with both old files verbatim and old/new sha256')
+    print('docs/history/SDC_HISTORY.md written with both old files verbatim and old/new sha256')
 main()

@@ -1,7 +1,7 @@
 # constraints.sdc: signoff SDC for mnist_cnn_top (SIGNOFF_SDC_FILE in pnr/openlane/config.json).
 # syn/constraints_pnr.sdc is the PnR copy (PNR_SDC_FILE). The two differ only in
 # set_max_transition and set_max_fanout.
-# Why each value: docs/SDC_RATIONALE.md. Full text of this file before 2026-10-08: docs/SDC_HISTORY.md.
+# Why each value: docs/CONSTRAINTS.md. Full text of this file before 2026-10-08: docs/history/SDC_HISTORY.md.
 
 # Clock: 19 ns, chosen from the period sweep at 18, 19 and 20 ns (docs/evidence/period_sweep_2026-10-08)
 # and signed off on p63_19ns_eco. CLOCK_PERIOD in pnr/openlane/config.json must match.

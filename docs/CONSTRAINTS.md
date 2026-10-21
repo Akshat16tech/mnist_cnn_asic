@@ -1,12 +1,12 @@
-# SDC rationale
+# Timing constraints
 
-Two files, one design: `syn/constraints.sdc` (signoff STA) and `syn/constraints_pnr.sdc` (placement, CTS, routing and resizer). They are identical except for two PnR-only limits (max transition and max fanout, under Design rules). Every active line is below with the reason it exists and the measured number behind it. The same SDC is read unchanged by PrimeTime or Tempus; Innovus and ICC2 would load it per analysis view instead of through OpenLane's corner list.
+Two files, one design: `syn/constraints.sdc` (signoff STA) and `syn/constraints_pnr.sdc` (placement, CTS, routing and resizer). They are identical except for two PnR-only limits (max transition and max fanout, under Design rules). Every active line is below with the reason it exists and the measured number behind it. Apart from the `assert_nonempty` guard, which is plain Tcl, the files use only standard SDC commands; in Innovus or ICC2 they would be loaded per analysis view instead of through OpenLane's corner list.
 
 ## Clock
 
 | Line | Value | Reason | Evidence |
 |---|---|---|---|
-| create_clock clk | 19 ns | Period sweep on the Phase 2 RTL: 18, 19 and 20 ns all pass. Input paths are the worst group at 18 and 19 ns; register to register alone would allow about 15.4 to 15.9 ns. 19 ns was chosen because the post-route ECO is closed there (setup +2.934 ns at max_ss after the ECO). The SRAM slow-corner Liberty is an estimate scaled from TT (LIM-01) | docs/evidence/period_sweep_2026-10-08; docs/evidence/eco_19ns_2026-10-08 |
+| create_clock clk | 19 ns | Period sweep on the RTL of 2026-10-08: 18, 19 and 20 ns all pass. Input paths are the worst group at 18 and 19 ns; register to register alone would allow about 15.4 to 15.9 ns. 19 ns was chosen because the post-route ECO is closed there (setup +2.934 ns at max_ss after the ECO). The SRAM slow-corner Liberty is an estimate scaled from TT (LIM-01) | docs/evidence/period_sweep_2026-10-08; docs/evidence/eco_19ns_2026-10-08 |
 | set_clock_uncertainty -setup | 0.5 ns | After CTS the clock is propagated, so skew is real and the uncertainty covers only source jitter and unmodelled effects. No clock source is characterised (no PLL on chip; the clock comes from a pin), so 0.5 ns is an allowance, not a measurement | This file |
 | set_clock_uncertainty -hold | 0.25 ns | Same, for hold | This file |
 | set_clock_transition | 0.15 ns | Ideal-clock edge rate before CTS; ignored once the clock is propagated | OpenROAD propagates after CTS (cts.tcl, rcx.tcl) |
@@ -55,3 +55,11 @@ A flat 5% derate is the simplest OCV model. PrimeTime and Tempus sign off with A
 - No multicycle paths and no false paths other than rst.
 - No explicit clock source latency; the clock is taken as ideal at the pin.
 - No case analysis or mode constraints: the design has one functional mode and no scan (DFT is not inserted).
+
+## History
+
+- REF-02 in docs/DECISIONS.md: the first SDC carried three exceptions that matched no object for a whole run. They were removed, and `assert_nonempty` was added so that cannot happen silently again.
+- DEC-03: the single 2.0 ns input delay was split into -max 6.0 and -min 0.3; the effect on hold is in DEC-03 and DEBUG_JOURNAL D-013.
+- DEC-01: the period moved from 30 ns to 19 ns on 2026-10-08.
+- docs/history/SDC_HISTORY.md holds the full text of both files as they stood before their comments were shortened on 2026-10-08, with sha256 before and after. Only comments changed then.
+- The AXI slave fix after signoff (67654a1, DEC-13) added no top-level port, so these files did not change with it.
