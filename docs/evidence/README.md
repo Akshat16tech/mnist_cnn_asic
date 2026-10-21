@@ -40,7 +40,7 @@ Correction, 2026-10-21: the gate-level runs in gls500_19ns_2026-10-12, accuracy_
 | 2026-09-28 | `antenna_eco_run7_2026-09-28` | Post-route antenna ECO on run so_9cb842f, and the signoff run from its result. |
 | 2026-09-28 | `cts_clustering_2026-09-28` | CTS clustering test, 2026-09-28, CTS-stage STA (step OpenROAD.STAMidPNR-1, nom corner), max_tt not run at this step. |
 | 2026-09-28 | `magic_drc_hybrid_run5_2026-09-28` | Hybrid Magic DRC of run so_2064a48 (routed DEF 54-odb-cellfrequencytables), 2026-09-27 23:47:58 to 2026-09-28 00:00:36. |
-| 2026-09-28 | `signoff_run6_2026-09-28` | Run so_4187da2 (config 4187da2: RC calibrated per LIM-19, OpenLane Magic DRC off per LIM-18, weight banks N, macro mode). final/ present. |
+| 2026-09-28 | `signoff_run6_2026-09-28` | Run 6 (so_4187da2): pre-route RC calibrated to extraction, OpenLane's own Magic DRC off in favour of the hybrid Magic DRC, weight banks in N orientation, macro mode. |
 | 2026-09-28 | `signoff_run7_2026-09-28` | Run 7 (so_9cb842f): pre-route RC calibration, clock source model with CTS max slew 0.5 ns, PnR fanout limit 14, CTS clustering 13 / 100 um. |
 | 2026-09-28 | `sta_corners_eco7_2026-09-28` | Standalone OpenSTA on so_9cb842f_eco2 final netlist; SRAM TT Liberty at every corner (the only one shipped); signoff SDC, propagated clocks. |
 | 2026-09-29 | `hand_calcs_2026-09-29` | Hand calculations against the tools (run so_3660582, nom_tt) |
