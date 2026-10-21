@@ -2,21 +2,20 @@
 """
 full_golden_model.py
 
-Bit-exact (to the extent possible) reference model of the MNIST CNN ASIC,
-using the SAME fixed-point hardware math as the RTL:
-    - INT8 weights/activations, INT32 accumulators
-    - requant: scaled = (acc * MULT) >>> 23 ; clip to [0,127] ; else 0 if <=0
-    - MULT_CONV1 = 27743, MULT_CONV2 = 25890, MULT_FC1 = 11882  (from fsm_controller.v)
-    - FC2: no requant, raw INT32 accumulator -> argmax
+Bit-exact reference model of the MNIST CNN ASIC. It uses the RTL's fixed-point
+arithmetic, not PyTorch's quantization:
+    - INT8 weights and activations, INT32 accumulators
+    - requantization: (acc * MULT) >>> 23, then 0 if <= 0, clipped to 127
+    - MULT_CONV1 = 27743, MULT_CONV2 = 25890, MULT_FC1 = 11882 (fsm_controller.v)
+    - fc2: no requantization; argmax over the INT32 accumulators
 
-This does NOT use PyTorch's dynamic per-image quantization (that was the
-training-time cheat in quantize.py). It uses the fixed multiply/shift
-constants your hardware actually has burned in, matching real chip behavior.
+quantize.py evaluates with PyTorch's per-image dynamic quantization while
+training. The hardware does not compute that, so this file, not quantize.py,
+is the reference for every RTL and gate-level comparison.
 
-Run this on the SAME machine where you have:
-  ~/mnist_cnn_asic/weights/conv1_weights_int8.npy  (etc for conv2/fc1/fc2)
-  ~/mnist_cnn_asic/weights/hex/*_bias.hex
-  ~/mnist_cnn_asic/tb/golden_outputs.txt
+Reads weights/<layer>_weights_int8.npy, weights/hex/<layer>_bias.hex and
+tb/golden_outputs.txt. Writes <layer>_golden_full_img<N>.json for the chosen
+image.
 
 Usage:
     python3 full_golden_model.py --image_index 0
