@@ -262,7 +262,7 @@ wire        pool_wr_en_r;
 wire        pool_wr_bank;
 wire [12:0] pool_wr_addr_r;
 
-// BUG-FIX (Option A, approved): pool_out_0_w now driven directly from
+// BUG-FIX: pool_out_0_w now driven directly from
 // mp_acc_r, the inline 4-way max accumulator in the pooling always-block
 // below (POOL1/POOL2 read-address restructure feeds it 4 real spatial
 // samples and it already computes the correct running max). Previously
@@ -289,7 +289,7 @@ wire        fb_wr_bank = pool_wr_en_r ? pool_wr_bank   : act_wr_bank_w;
 wire [12:0] fb_wr_addr = pool_wr_en_r ? pool_wr_addr_r : act_wr_addr_w;
 wire [7:0]  fb_wr_data = pool_wr_en_r ? pool_out_0_w   : act_wr_data_w;
 
-// fc_layer's own activation-address outputs (Option A1) — previously
+// fc_layer's own activation-address outputs, previously
 // left unconnected, causing the two PINMISSING warnings and disabling
 // feature_buffer reads entirely during FC1/FC2.
 wire        fc_act_rd_en_w;
@@ -297,7 +297,7 @@ wire [12:0] fc_act_rd_addr_w;
 
 // 3-way read-port mux (was 2-way): CONV2 uses conv_engine's own read
 // interface; FC1/FC2 (in_fc) use fc_layer's own act_rd_en/act_rd_addr
-// (Option A1); everything else (POOL1/POOL2) uses the FSM's act_rd_en/
+// and everything else (POOL1/POOL2) uses the FSM's act_rd_en/
 // act_rd_addr, which is the only regime where the FSM still drives this
 // port directly. rd_bank_sel is unchanged: conv_engine's bank for CONV2,
 // FSM-owned act_rd_bank_w otherwise (FC1/FC2 rely on the FSM setting
