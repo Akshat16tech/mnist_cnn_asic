@@ -46,3 +46,13 @@ async def test_gls_list(dut):
         cocotb.log.info(f"SHARD_RESULT {line}")
         await reset_dut(dut)
     cocotb.log.info(f"LIST_DONE n={len(LIST)} lines_in_file={len(done_indices() & set(LIST))}")
+    want = set(LIST)
+    rows = {}
+    for line in open(OUT):
+        f = line.strip().split(",")
+        if len(f) == 6 and f[0].isdigit() and int(f[0]) in want:
+            rows[int(f[0])] = f
+    missing = sorted(want - set(rows))
+    assert not missing, f"no result for images {missing}"
+    bad = sorted(i for i, f in rows.items() if f[1] != f[3])
+    assert not bad, f"chip digit differs from golden on images {bad}"

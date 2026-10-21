@@ -104,3 +104,5 @@ async def test_mac_trace_2tap(dut):
         dump(dut, f"drain{i+1}")
 
     dut._log.info("Expected fully-settled accumulator = 1056 (1000 + 10*5 + 2*3)")
+    acc = s32(int(dut.accumulator.value))
+    assert acc == 1056, f"accumulator {acc}, expected 1056"

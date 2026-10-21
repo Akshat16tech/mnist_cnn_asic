@@ -39,7 +39,7 @@ def recompute_mult_constants(input_scale, report_path='../accuracy_report.json')
     mult_fc1   = round((2**23) * ws['fc1']   * acts['conv2'] / acts['fc1'])
     return mult_conv1, mult_conv2, mult_fc1
 
-def regenerate_golden_outputs(input_scale, n_images=10, out_path='../tb/golden_outputs.txt'):
+def regenerate_golden_outputs(input_scale, n_images=10, out_path='../tb/golden_outputs_regenerated.txt'):
     transform = transforms.Compose([
         transforms.ToTensor(),
         transforms.Normalize((MEAN,), (STD,))
@@ -75,7 +75,7 @@ def main():
     print(f"  MULT_CONV2 = {mult_conv2}   (RTL now has 25890 — this string was pre-fix)")
     print(f"  MULT_FC1   = {mult_fc1}   (RTL now has 11882 — this string was pre-fix)")
 
-    print("\n[3/3] Regenerating tb/golden_outputs.txt with proper quantized pixels...")
+    print("\n[3/3] Writing tb/golden_outputs_regenerated.txt (the live tb/golden_outputs.txt is not touched)...")
     regenerate_golden_outputs(input_scale, n_images=10)
     print(f"\nDONE. Fixed input_scale = {input_scale:.8f}")
 

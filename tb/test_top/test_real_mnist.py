@@ -219,7 +219,7 @@ async def test_check_buffer_contents(dut):
     cocotb.log.info(f"Read back from mem[]: {readback}")
     assert readback == test_pixels[:5], f"FAIL: buffer contents don't match what was written. Wrote {test_pixels[:5]}, got {readback}"
 
-@cocotb.test()
+@cocotb.test(skip=True)
 async def test_trace_conv1_timing(dut):
     """Diagnostic: dump conv_engine's internal signals cycle-by-cycle to derive real timing"""
     cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())

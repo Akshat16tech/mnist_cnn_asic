@@ -1,7 +1,7 @@
 """Single source of truth for MNIST input quantization.
 
 FIXED_INPUT_SCALE is conv1's input scale, produced by
-model/fix_input_quantization.py and recorded at model/quantize.py:101 and :315.
+model/calibrate_input_scale.py and recorded at model/quantize.py:101 and :315.
 
 quantize_pixel models torchvision ToTensor+Normalize in float64. self_test()
 proves that model agrees with the float32 torchvision path on all 256 byte

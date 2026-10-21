@@ -154,21 +154,30 @@ async def write_bus_monitor(dut, cap):
     address. Pool writes are identified by pool_wr_en_r, which is what actually
     drives the write mux -- not by state alone, because the final pool write of
     a phase can land as the state advances."""
+    # The last output group of a conv phase drains a few cycles after
+    # fsm_state has moved on, so a non-pool write shortly after a conv phase
+    # still belongs to that phase.
+    TRAIL = 16
+    last_conv, since_conv = None, TRAIL + 1
     while True:
         await RisingEdge(dut.clk)
         await ReadOnly()
         try:
+            state = int(dut.fsm_state.value)
+            if state == ST_CONV1:
+                last_conv, since_conv = "conv1", 0
+            elif state == ST_CONV2:
+                last_conv, since_conv = "conv2", 0
+            else:
+                since_conv += 1
             if int(dut.fb_wr_en.value) != 1:
                 continue
-            state = int(dut.fsm_state.value)
             addr = int(dut.fb_wr_addr.value)
             data = int(dut.fb_wr_data.value)
             if int(dut.pool_wr_en_r.value) == 1:
                 cap["pool_order"].append((addr, data))
-            elif state == ST_CONV1:
-                cap["conv1"][addr] = data
-            elif state == ST_CONV2:
-                cap["conv2"][addr] = data
+            elif last_conv and since_conv <= TRAIL:
+                cap[last_conv][addr] = data
         except Exception:
             pass
 
