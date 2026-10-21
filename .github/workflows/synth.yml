@@ -1,4 +1,4 @@
-# Synthesis check: the RTL at every push still synthesizes, with the signoff tools, to 2,715 flip-flops and 11 SRAM macros.
+# Synthesis check: the RTL at every push still synthesizes, with the signoff tools, to 2,753 flip-flops and 11 SRAM macros (2,715 before the AXI fix).
 # Same OpenLane 2.3.10 image (pinned by digest, Yosys 0.46) and open_pdks version (0fe599b2) as the signed-off run.
 # The PDK subset (sky130_fd_sc_hd, sky130_sram_macros, sky130_fd_io) is cached; a cold fetch takes about 10 to 30 minutes.
 # Not checked here: place and route, timing, DRC, LVS (see docs/REPRODUCE.md for the full rebuild).
@@ -36,7 +36,7 @@ jobs:
             --run-tag ci_synth --to Yosys.Synthesis \
             -c "VERILOG_DEFINES=WEIGHT_HEX_PATH=\"$GITHUB_WORKSPACE/weights/hex/weights_all.hex\",BIAS_HEX_DIR=\"$GITHUB_WORKSPACE/weights/hex\"" \
             pnr/openlane/config.json
-      - name: Check 2715 flip-flops, 11 SRAM macros, lint errors 0, Yosys 0.46
+      - name: Check 2753 flip-flops, 11 SRAM macros, lint errors 0, Yosys 0.46
         run: python3 scripts/ci/check_synth.py pnr/openlane/runs/ci_synth
       - name: Keep the reports
         if: always()

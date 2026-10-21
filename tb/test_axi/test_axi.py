@@ -109,3 +109,137 @@ async def test_bvalid_bready_backpressure(dut):
     await RisingEdge(dut.clk)
     assert int(dut.s_bvalid.value) == 0, "bvalid not cleared after bready"
     dut._log.info("PASS test_bvalid_bready_backpressure")
+
+
+# Split-channel and back-pressure checks. Inputs change on the falling edge;
+# a watcher samples on the falling edge, after all inputs for the coming
+# rising edge are settled.
+from cocotb.clock import Clock as _Clock
+from cocotb.triggers import FallingEdge as _Fall, ReadOnly as _RO, RisingEdge as _Rise
+
+
+async def _start(dut, bready=1, rready=1):
+    cocotb.start_soon(_Clock(dut.clk, 10, units="ns").start())
+    for n, v in (("rst", 1), ("s_awaddr", 0), ("s_awvalid", 0), ("s_wdata", 0),
+                 ("s_wvalid", 0), ("s_bready", bready), ("s_araddr", 0),
+                 ("s_arvalid", 0), ("s_rready", rready), ("status_done", 0),
+                 ("status_busy", 0), ("result_class", 0), ("w_block", 0)):
+        getattr(dut, n).value = v
+    for _ in range(3):
+        await _Rise(dut.clk)
+    await _Fall(dut.clk)
+    dut.rst.value = 0
+    st = {"writes": [], "b": 0}
+
+    async def watch():
+        while True:
+            await _Fall(dut.clk)
+            await _RO()
+            if int(dut.img_wr_en.value):
+                st["writes"].append(int(dut.img_wr_data.value))
+            if int(dut.s_bvalid.value) and int(dut.s_bready.value):
+                st["b"] += 1
+    cocotb.start_soon(watch())
+    return st
+
+
+async def _handshake(dut, valid, ready, fields):
+    """Raise one channel with its payload, keep it up through the accepting
+    rising edge, then drop it."""
+    await _Fall(dut.clk)
+    for n, v in fields:
+        getattr(dut, n).value = v
+    getattr(dut, valid).value = 1
+    for _ in range(50):
+        await _Rise(dut.clk)
+        await _RO()
+        if int(getattr(dut, ready).value):
+            break
+    else:
+        assert False, f"{ready} never rose"
+    await _Rise(dut.clk)
+    await _Fall(dut.clk)
+    getattr(dut, valid).value = 0
+
+
+async def _cycles(dut, n):
+    for _ in range(n):
+        await _Rise(dut.clk)
+
+
+async def _both(dut, addr, data):
+    a = cocotb.start_soon(_handshake(dut, "s_awvalid", "s_awready", [("s_awaddr", addr)]))
+    w = cocotb.start_soon(_handshake(dut, "s_wvalid", "s_wready", [("s_wdata", data)]))
+    await a
+    await w
+
+
+@cocotb.test()
+async def test_aw_before_w(dut):
+    """Address first, data three cycles later: one pixel write and one B."""
+    st = await _start(dut)
+    await _handshake(dut, "s_awvalid", "s_awready", [("s_awaddr", 0x8)])
+    await _cycles(dut, 3)
+    await _handshake(dut, "s_wvalid", "s_wready", [("s_wdata", 0x5A)])
+    await _cycles(dut, 6)
+    assert st["writes"] == [0x5A] and st["b"] == 1, f"writes={st['writes']} b={st['b']}"
+
+
+@cocotb.test()
+async def test_w_before_aw(dut):
+    """Data first, address three cycles later: one pixel write and one B."""
+    st = await _start(dut)
+    await _handshake(dut, "s_wvalid", "s_wready", [("s_wdata", 0x3C)])
+    await _cycles(dut, 3)
+    await _handshake(dut, "s_awvalid", "s_awready", [("s_awaddr", 0x8)])
+    await _cycles(dut, 6)
+    assert st["writes"] == [0x3C] and st["b"] == 1, f"writes={st['writes']} b={st['b']}"
+
+
+@cocotb.test()
+async def test_second_write_waits_for_b(dut):
+    """bready low: a second write must not take effect until the first B is
+    accepted; then both land in order with two Bs."""
+    st = await _start(dut, bready=0)
+    await _both(dut, 0x8, 0x11)
+    await _cycles(dut, 4)
+    assert st["writes"] == [0x11], f"first write: {st['writes']}"
+    await _both(dut, 0x8, 0x22)
+    await _cycles(dut, 5)
+    assert st["writes"] == [0x11], f"second write took effect while B was pending: {st['writes']}"
+    await _Fall(dut.clk)
+    dut.s_bready.value = 1
+    await _cycles(dut, 6)
+    assert st["writes"] == [0x11, 0x22] and st["b"] == 2, f"writes={st['writes']} b={st['b']}"
+
+
+@cocotb.test()
+async def test_read_not_overwritten_while_r_pending(dut):
+    """rready low: a second AR must not change rdata until R is accepted."""
+    await _start(dut, rready=0)
+    dut.result_class.value = 3
+    await _handshake(dut, "s_arvalid", "s_arready", [("s_araddr", 0x8)])
+    await _cycles(dut, 1)
+    await _RO()
+    assert int(dut.s_rvalid.value) == 1 and int(dut.s_rdata.value) == 3, "first read"
+    await _Fall(dut.clk)
+    dut.result_class.value = 5
+    dut.s_arvalid.value = 1
+    for _ in range(6):
+        await _Rise(dut.clk)
+        await _RO()
+        assert int(dut.s_rvalid.value) == 1 and int(dut.s_rdata.value) == 3, \
+            f"rdata changed to {int(dut.s_rdata.value)} while R was pending"
+    await _Fall(dut.clk)
+    dut.s_rready.value = 1
+    got = None
+    for _ in range(20):
+        await _Rise(dut.clk)
+        await _RO()
+        if int(dut.s_rvalid.value) and int(dut.s_rdata.value) == 5:
+            got = 5
+            break
+    await _Fall(dut.clk)
+    dut.s_arvalid.value = 0
+    assert got == 5, "second read never returned the new value"
+

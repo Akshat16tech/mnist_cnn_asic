@@ -41,17 +41,50 @@ reg done_latch;
 wire _unused_wdata_hi = |s_wdata[31:10];
 /* verilator lint_on UNUSEDSIGNAL */
 
-// Weight words (0x4) stall both readies while the loader is busy or the
-// window rule in mnist_cnn_top blocks the next word.
-wire wstall = w_block && (s_awaddr == 4'h4);
+// AW and W are accepted independently. Each is held until the other has
+// arrived and the B channel is free; then the write takes effect.
+reg        aw_hold, w_hold;
+reg [3:0]  aw_addr_q;
+reg [31:0] w_data_q;
+
+wire        aw_fire = s_awvalid && s_awready;
+wire        w_fire  = s_wvalid  && s_wready;
+wire [3:0]  wr_addr = aw_hold ? aw_addr_q : s_awaddr;
+wire [31:0] wr_data = w_hold  ? w_data_q  : s_wdata;
+wire        b_free  = !s_bvalid || s_bready;
+
+// Weight words (0x4) stall the readies while the loader is busy or the
+// window rule in mnist_cnn_top blocks the next word. A weight word accepted
+// in two parts also waits for the block to clear before it takes effect.
+wire aw_stall = w_block && (s_awaddr == 4'h4);
+wire w_stall  = w_block && (aw_hold || s_awvalid) && (wr_addr == 4'h4);
+wire wr_go    = (aw_hold || aw_fire) && (w_hold || w_fire) && b_free &&
+                ((aw_fire && w_fire) || !(w_block && wr_addr == 4'h4));
 
 always @(posedge clk) begin
     if (rst) begin
         s_awready <= 1'b0;
         s_wready  <= 1'b0;
+        aw_hold   <= 1'b0;
+        w_hold    <= 1'b0;
+        aw_addr_q <= 4'd0;
+        w_data_q  <= 32'd0;
     end else begin
-        s_awready <= s_awvalid && ~s_awready && ~wstall;
-        s_wready  <= s_wvalid  && ~s_wready && ~wstall;
+        s_awready <= s_awvalid && ~s_awready && ~aw_hold && ~aw_stall;
+        s_wready  <= s_wvalid  && ~s_wready  && ~w_hold  && ~w_stall;
+        if (wr_go) begin
+            aw_hold <= 1'b0;
+            w_hold  <= 1'b0;
+        end else begin
+            if (aw_fire) begin
+                aw_hold   <= 1'b1;
+                aw_addr_q <= s_awaddr;
+            end
+            if (w_fire) begin
+                w_hold   <= 1'b1;
+                w_data_q <= s_wdata;
+            end
+        end
     end
 end
 
@@ -74,18 +107,18 @@ always @(posedge clk) begin
         if (ctrl_start)  done_latch <= 1'b0;
         if (s_bvalid && s_bready)
             s_bvalid <= 1'b0;
-        if (s_awvalid && s_awready && s_wvalid && s_wready) begin
+        if (wr_go) begin
             s_bvalid <= 1'b1;
             s_bresp  <= 2'b00;
-            case (s_awaddr)
-                4'h0: ctrl_start  <= s_wdata[0];
-                4'hC: img_wr_addr <= s_wdata[9:0];
+            case (wr_addr)
+                4'h0: ctrl_start  <= wr_data[0];
+                4'hC: img_wr_addr <= wr_data[9:0];
                 4'h8: begin
-                    img_wr_data <= s_wdata[7:0];
+                    img_wr_data <= wr_data[7:0];
                     img_wr_en   <= 1'b1;
                 end
                 4'h4: begin
-                    wword       <= s_wdata;
+                    wword       <= wr_data;
                     wword_valid <= 1'b1;
                 end
                 default: ;
@@ -101,7 +134,7 @@ always @(posedge clk) begin
         s_rdata   <= 32'h0;
         s_rresp   <= 2'b00;
     end else begin
-        s_arready <= s_arvalid && !s_arready;
+        s_arready <= s_arvalid && !s_arready && !s_rvalid;
         if (s_arvalid && s_arready) begin
             s_rvalid <= 1'b1;
             s_rresp  <= 2'b00;

@@ -41,6 +41,6 @@ The rebuild is not bit-identical: steps 01-33 match the signed-off run and the f
 
 ## Continuous synthesis check
 
-`.github/workflows/synth.yml` runs on every push and pull request. It runs OpenLane 2.3.10 up to `Yosys.Synthesis` in the openlane2 image pinned by digest, with open_pdks 0fe599b2 fetched by volare and cached: `sky130_fd_sc_hd`, `sky130_sram_macros`, and `sky130_fd_io` (the PDK's OpenLane configuration names a file in it, so OpenLane will not start without it). `scripts/ci/check_synth.py` passes on 0 lint errors, 2,715 flip-flops, 11 SRAM macros and Yosys 0.46 (git sha1 e97731b9). The same command passed on the signoff machine (`docs/evidence/ci_synth_proof_2026-10-14`). It does not run place and route, timing, DRC or LVS.
+`.github/workflows/synth.yml` runs on every push and pull request. It runs OpenLane 2.3.10 up to `Yosys.Synthesis` in the openlane2 image pinned by digest, with open_pdks 0fe599b2 fetched by volare and cached: `sky130_fd_sc_hd`, `sky130_sram_macros`, and `sky130_fd_io` (the PDK's OpenLane configuration names a file in it, so OpenLane will not start without it). `scripts/ci/check_synth.py` passes on 0 lint errors, 2,753 flip-flops, 11 SRAM macros and Yosys 0.46 (git sha1 e97731b9). The same command passed on the signoff machine (`docs/evidence/ci_synth_proof_2026-10-14`). It does not run place and route, timing, DRC or LVS.
 
 The image lints with its own Verilator, not the one on the signoff machine; `versions.txt` in that evidence folder gives both, and both report the same warnings and no errors on this RTL.

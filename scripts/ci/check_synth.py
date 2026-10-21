@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Pass/fail check for the CI synthesis run: lint errors 0, 2715 flip-flops, 11 SRAM macros, Yosys 0.46 (e97731b9).
+"""Pass/fail check for the CI synthesis run: lint errors 0, 2753 flip-flops, 11 SRAM macros, Yosys 0.46 (e97731b9).
 Usage: python3 scripts/ci/check_synth.py RUN_DIR   (RUN_DIR = pnr/openlane/runs/<tag>)"""
 import glob, json, re, sys
 
-WANT_FLOPS, WANT_SRAM, WANT_YOSYS = 2715, 11, 'Yosys 0.46 (git sha1 e97731b9'
+WANT_FLOPS, WANT_SRAM, WANT_YOSYS = 2753, 11, 'Yosys 0.46 (git sha1 e97731b9'
 run = sys.argv[1] if len(sys.argv) > 1 else 'pnr/openlane/runs/ci_synth'
 fails = []
 lint = glob.glob(run + '/*-verilator-lint/*.log')
