@@ -1,5 +1,5 @@
 #!/bin/bash
-# Zero-delay gate-level simulation over three fixed 16-image lists, one Icarus process per list.
+# Unit-delay gate-level simulation over three fixed 16-image lists, one Icarus process per list.
 # Usage: tb/test_top/run_gls_subset.sh OUTDIR [NETLIST]
 # PDK_ROOT must be the open_pdks version directory that contains sky130A.
 # Output: OUTDIR/sub0..2.csv (idx,dut,label,py,sim_ns,wall_s) and logs. A rerun skips images already in a CSV.

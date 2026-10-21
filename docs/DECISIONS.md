@@ -203,7 +203,7 @@ is docs/history/accuracy_report_2026-07-27.txt.
 
 ---
 
-## DEC-01  Clock period, 30 ns
+## DEC-01  Clock period, 30 ns (superseded 2026-10-08: 19 ns)
 
 **Superseded 2026-10-08.** The signoff period is 19 ns, chosen from the period sweep at 18, 19 and 20 ns (docs/evidence/period_sweep_2026-10-08) and signed off on p63_19ns_eco (docs/evidence/signoff_audit_2026-10-13). The text below is the 30 ns decision as it was made on so_ef854d9_eco2.
 
