@@ -231,8 +231,7 @@ def export_weights(model, scales):
         bq = np.round(layer.bias.data.numpy() / bias_scale).astype(np.int32)
         B_out[name] = bq
 
-        for fname in [f'../weights/hex/{name}_bias.hex',
-                      f'../weights/hex/{name}_biases.hex']:
+        for fname in [f'../weights/hex/{name}_bias.hex']:
             with open(fname, 'w') as f:
                 for v in bq:
                     f.write(f'{int(v) & 0xFFFFFFFF:08x}\n')
@@ -246,8 +245,9 @@ def export_weights(model, scales):
         for name in ['conv1', 'conv2', 'fc1', 'fc2']:
             f.write(f'{name} weight_scale={scales[name]:.8f} bias_scale={scales[name]/127.0:.8f} zero_point=0\n')
 
-    # Concatenate all layer weight hex files into weights_all.hex
-    # This is the single file loaded by weight_rom.v at simulation/synthesis time.
+    # Concatenate the layer weight hex files into weights_all.hex, the weight
+    # stream the host sends to 0x4. model/build_weight_stream.py --check
+    # rebuilds it from the .npy files and compares.
     # Provenance: quantize.py symmetric INT8, zero_point=0, scale=abs_max/127.0
     hex_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weights', 'hex')
     all_hex = os.path.join(hex_dir, 'weights_all.hex')
@@ -325,7 +325,7 @@ def main():
         bq = np.round(layer.bias.data.numpy() / correct_bias_scale).astype(np.int32)
         B[name] = bq
         print(f"    {name}: bias_scale={correct_bias_scale:.8f}")
-        for fname in [f'../weights/hex/{name}_bias.hex', f'../weights/hex/{name}_biases.hex']:
+        for fname in [f'../weights/hex/{name}_bias.hex']:
             with open(fname, 'w') as f:
                 for v in bq:
                     f.write(f'{int(v) & 0xFFFFFFFF:08x}\n')
