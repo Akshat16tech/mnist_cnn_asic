@@ -1,6 +1,16 @@
 # Reproducing the signed-off 19 ns database
 
-`bash scripts/reproduce_19ns.sh WORKDIR` clones HEAD into WORKDIR, runs the full flow at 19 ns, applies the strike 2b post-route ECO, runs signoff and compares the result with the committed p63_19ns_eco evidence. The header of the script lists the stages and the environment variables. WORKDIR must not exist, and the run takes hours.
+`bash scripts/reproduce_19ns.sh WORKDIR` clones the HEAD of the checkout it runs from into WORKDIR, runs the full flow at 19 ns, applies the post-route ECO, runs signoff and compares the result with the committed p63_19ns_eco evidence. The header of the script lists the stages and the environment variables. WORKDIR must not exist, and the run takes hours.
+
+Run it from the signoff tag, not from the current branch. The branch has the AXI slave fix (67654a1, DECISIONS.md DEC-13), which changes the netlist, so the flow on the branch HEAD cannot match the signed-off layout:
+
+```bash
+git worktree add ../mnist_19ns signoff-19ns-2026-10-15
+cd ../mnist_19ns
+bash scripts/reproduce_19ns.sh ~/repro_19ns
+```
+
+The script checks that the clone's HEAD equals the checkout's HEAD and stops if it does not. On the tag the ECO inputs are in scripts/eco/strike2b; on the branch the same files are in scripts/eco/eco_19ns.
 
 ## Tools the script expects
 
@@ -41,6 +51,6 @@ The rebuild is not bit-identical: steps 01-33 match the signed-off run and the f
 
 ## Continuous synthesis check
 
-`.github/workflows/synth.yml` runs on every push and pull request. It runs OpenLane 2.3.10 up to `Yosys.Synthesis` in the openlane2 image pinned by digest, with open_pdks 0fe599b2 fetched by volare and cached: `sky130_fd_sc_hd`, `sky130_sram_macros`, and `sky130_fd_io` (the PDK's OpenLane configuration names a file in it, so OpenLane will not start without it). `scripts/ci/check_synth.py` passes on 0 lint errors, 2,753 flip-flops, 11 SRAM macros and Yosys 0.46 (git sha1 e97731b9). The same command passed on the signoff machine (`docs/evidence/ci_synth_proof_2026-10-14`). It does not run place and route, timing, DRC or LVS.
+`.github/workflows/synth.yml` runs on every push and pull request. Checkout, the PDK cache and the artifact upload run on the runner; volare and OpenLane 2.3.10 run in the openlane2 image pinned by digest, through `docker run`, up to `Yosys.Synthesis`, with open_pdks 0fe599b2 fetched by volare and cached: `sky130_fd_sc_hd`, `sky130_sram_macros`, and `sky130_fd_io` (the PDK's OpenLane configuration names a file in it, so OpenLane will not start without it). `scripts/ci/check_synth.py` passes on 0 lint errors, 2,753 flip-flops, 11 SRAM macros and Yosys 0.46 (git sha1 e97731b9). The flip-flop count is for the current RTL; the signoff tag synthesizes to 2,715, which is the count in `docs/evidence/ci_synth_proof_2026-10-14`, where the same command passed on the signoff machine. GitHub run 39658578253 passed on the current RTL. The workflow does not run place and route, timing, DRC or LVS.
 
 The image lints with its own Verilator, not the one on the signoff machine; `versions.txt` in that evidence folder gives both, and both report the same warnings and no errors on this RTL.

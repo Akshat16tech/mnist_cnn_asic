@@ -1,6 +1,6 @@
 # One-command reproduction of the signed-off 19 ns database (p63_19ns_eco) from a fresh clone of this repo.
 # Usage: bash scripts/reproduce_19ns.sh WORKDIR   (WORKDIR must not exist; takes hours, so start it with setsid nohup)
-# Stages: clone HEAD; record tools; full flow at 19 ns; strike 2b post-route ECO (217 swaps, 93 address-pin buffers,
+# Stages: clone HEAD; record tools; full flow at 19 ns; post-route ECO (217 swaps, 93 address-pin buffers,
 # clk1 buffer, net split: scripts/eco/eco_19ns); signoff from the ECO state; hybrid Magic DRC; 11 STA runs (9 corners
 # with the SS/FF SRAM estimate libraries, 2 TT controls); comparison with the committed p63_19ns_eco evidence.
 # Environment: PDK_ROOT (open_pdks 0fe599b2 under volare) or REPRO_PDK_DIR (the sky130A folder); REPRO_PYFIX (a folder
