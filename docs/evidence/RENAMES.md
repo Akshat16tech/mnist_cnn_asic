@@ -20,3 +20,4 @@ Evidence files and forensics/evidence_ledger.csv rows written before this date u
 - docs/SDC_RATIONALE.md -> docs/CONSTRAINTS.md
 - docs/SDC_HISTORY.md -> docs/history/SDC_HISTORY.md
 - docs/HARNESS.md -> docs/VERIFICATION.md
+- docs/FINDINGS.md -> docs/history/FINDINGS.md

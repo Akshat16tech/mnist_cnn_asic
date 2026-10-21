@@ -9,6 +9,7 @@ are in docs/RESULTS.md.
 |---|---|---|
 | RESULTS_2026-09-07.md, RESULTS_2026-09-24.md | Earlier versions of docs/RESULTS.md | Superseded; linked from older entries |
 | HARNESS_2026-09-06.md | Earlier version of docs/HARNESS.md, now docs/VERIFICATION.md | Superseded; linked from older entries |
+| FINDINGS.md | The routing investigation of 2026-08-30, revised 2026-09-06: 28 runs, seven refuted mechanisms, the checker-masking audit | Moved from docs/ on 2026-10-22; DECISIONS.md DEC-02 and evidence folders cite it |
 | SDC_HISTORY.md | Full text of both SDC files before their comments were shortened on 2026-10-08, with sha256 before and after | Moved from docs/ on 2026-10-22; docs/CONSTRAINTS.md and the SDC headers point here |
 | accuracy_report_2026-07-27.txt | The 99.02 % INT8 report on weights that changed on 2026-08-05 | DECISIONS.md REF-05 |
 | rtl/weight_rom.v, model/gen_weight_rom.py | The weight ROM in logic and its generator, before the weights moved to SRAM | DECISIONS.md DEC-02 |

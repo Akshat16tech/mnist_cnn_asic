@@ -310,7 +310,7 @@ measurements changed the case. Synthesized alone, the weight ROM is 9,510 cells 
 56,803 um2 (docs/evidence/rom_standalone_2026-09-24/summary.txt). Each sky130_sram_1kbyte_1rw1r_8x1024_8 macro is
 455.3 x 446.46 um, 203,273 um2 (its LEF), so two more macros add about 350,000 um2
 of macro area and raise bare macro coverage of the 2,200 x 2,200 um die from 37.8%
-to 46.2%, which is the confound FINDINGS.md could not separate from macro count.
+to 46.2%, which is the confound docs/history/FINDINGS.md could not separate from macro count.
 FC1's 12,800 weight bytes are also 13 refills of a 1 KB bank, so a two-bank
 ping-pong has to refill mid-layer. Still to measure before deciding: cycles per
 AXI-Lite write, whether each weight is read exactly once per image, the loader's
