@@ -108,6 +108,6 @@ The adopted floorplan cut routed length on the macros' signal nets from 88,777 t
 - The gate-level runs labelled zero-delay in gls500_19ns_2026-10-12, accuracy_table_19ns_2026-10-12 and
   power_activity_19ns_2026-10-08 used unit-delay cell models (tb/test_top/Makefile.gls line 7; ledger row 2026-10-21).
 - 3,195 hold-fix cells, 13.0 % of the 24,562 placed logic cells, from stacked hold margins.
-- Standard cells use 12.8 % of the core; the clock pin sits at the die corner.
+- Standard cells use 12.8 % of the core area outside the macros; the clock pin sits at the die corner.
 - No DFT, no clock gating, no SI analysis, no metal fill.
 - scripts/reproduce_19ns.sh rebuilds this layout only from tag signoff-19ns-2026-10-15, not from the current RTL.

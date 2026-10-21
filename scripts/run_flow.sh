@@ -17,6 +17,11 @@ W=$ROOT/weights/hex/weights_all.hex; B=$ROOT/weights/hex
 [ -f "$W" ] || die "missing $W"
 [ -d "$B" ] || die "missing $B"
 CFG=${RUN_FLOW_CONFIG:-$ROOT/pnr/openlane/config.json}
+# Pre-route layer RC calibrated to extraction (DECISIONS.md LIM-19). OpenLane reads
+# LAYERS_RC and VIAS_RC from the environment; reproduce_19ns.sh loads the same file.
+RC=$ROOT/pnr/openlane/rc_calibration.env
+[ -f "$RC" ] || die "missing $RC"
+set -a; . "$RC"; set +a
 [ -f "$CFG" ] || die "missing $CFG"
 exec openlane "$CFG" --run-tag "$TAG" \
   -c "VERILOG_DEFINES=WEIGHT_HEX_PATH=\"$W\",BIAS_HEX_DIR=\"$B\"" "$@"
