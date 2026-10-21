@@ -2194,3 +2194,22 @@ The 3,195 hold cells (2,424 inserted after CTS, 771 after global route) capture 
 Decision: no change to the frozen design. The README gives the hold-cell count with this cause. Whether the cells exceed the target needs the same trace at max_ff, the worst hold corner of the design; not measured.
 
 Evidence: docs/evidence/clock_latency_hold_19ns_2026-10-14.
+
+## D-068: test_pool failed 3 of 5 because its monitor filed the last writes under the next state, 2026-10-21
+
+tb/test_pool/test_pool.py sorted every feature_buffer write by the FSM state in the same cycle. The requantizer writes land two cycles after the FSM issues them (the three-stage requantizer in fsm_controller.v), so the last conv1 writes, addresses 5406 and 5407, arrive with the FSM already in state 3 (POOL1), and the last conv2 writes, 1934 and 1935, in state 5 (POOL2). The monitor dropped them, and the conv1 and conv2 checks reported mismatches on exactly those addresses.
+
+The RTL was right: the same writes are in the buffer, and test_top matches the golden digit on all 50 images. The fix is in the test. A write is filed under the last conv state if it lands within 16 cycles after that state. test_pool 5/5 after the change (1ed941e).
+
+## D-069: the AXI4-Lite slave needed address and data in the same cycle, 2026-10-22
+
+A review of rtl/axi/axi_lite_slave.v against the AXI4-Lite channel rules found three gaps. A write completed only when AWVALID and WVALID were high together; a new write was not held back while BVALID waited for BREADY; and ARREADY could rise while RVALID was still high. The testbenches always drive address and data in the same cycle, so no test had failed.
+
+I wrote the four tests first (AW before W, W before AW, a second write waiting for B, a read held off while R is pending), and all four failed on the old RTL. The fix (67654a1) gives AW and W their own holding registers, commits a write only when B is free, and keeps ARREADY low while RVALID is high. test_axi 8/8, and test_top 50 of 50 before and after. Synthesis goes from 2,715 to 2,753 flip-flops. The signed-off layout still has the old slave (DECISIONS.md DEC-13, WAIVERS.md W-AXI).
+
+## D-070: CI failed at checkout inside the OpenLane image, 2026-10-22
+
+The synthesis workflow ran the whole job inside the openlane2 image. GitHub's runner starts its own Node inside the job container for actions such as checkout, and in this image that failed at once: `exec /__e/node24/bin/node: no such file or directory`. No step after checkout ran.
+
+The workflow now runs on the runner itself. Checkout, cache and artifact upload run there, and volare and OpenLane run in the pinned image through `docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp`, with the PDK in /home/runner/pdk (4e04c56). A local run of the same commands passed first; GitHub run 39658578253 then passed with 2,753 flip-flops and RESULT PASS.
+
