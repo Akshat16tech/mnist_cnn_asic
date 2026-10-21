@@ -1,4 +1,4 @@
-# test_mac.py — cocotb testbench for mac_unit (FIXED)
+# test_mac.py: cocotb testbench for mac_unit
 # Root cause of 2x failures: clear cycle fed same weight/act as first
 # MAC cycle. Fixed: clear with zero inputs, then feed data next cycle.
 
@@ -89,7 +89,7 @@ async def test_pipeline_latency(dut):
     dut._log.info(f"PASS test_pipeline_latency: valid_out at cycle {valid_cycle}")
 
 # ------------------------------------------------------------------
-# TEST 2: Single MAC — 3 * 4 = 12
+# TEST 2: Single MAC, 3 * 4 = 12
 # ------------------------------------------------------------------
 @cocotb.test()
 async def test_single_mac(dut):
@@ -100,7 +100,7 @@ async def test_single_mac(dut):
     dut._log.info(f"PASS test_single_mac: 3*4={result}")
 
 # ------------------------------------------------------------------
-# TEST 3: Accumulation — 9 inputs, golden reference
+# TEST 3: Accumulation, 9 inputs, golden reference
 # ------------------------------------------------------------------
 @cocotb.test()
 async def test_accumulation(dut):
@@ -137,7 +137,7 @@ async def test_accumulation(dut):
     dut._log.info(f"PASS test_accumulation: golden={golden} result={result}")
 
 # ------------------------------------------------------------------
-# TEST 4: Clear resets to zero — no stale product
+# TEST 4: Clear resets to zero, no stale product
 # en must stay HIGH throughout -- this MAC pipeline has no gated-clock stage,
 # so en directly controls whether the pipeline registers advance each cycle.
 # Keep en=1 always. Fill pipeline, let it fully drain (8 cycles),
@@ -148,7 +148,7 @@ async def test_clear_no_stale(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, unit="ns").start())
     await reset_dut(dut)
 
-    # Keep en=1 for entire test — gated clock must keep running
+    # Keep en=1 for entire test: gated clock must keep running
     dut.en.value = 1
 
     # Clear then fill pipeline with large values (5 MACs of 127*127)
@@ -163,12 +163,12 @@ async def test_clear_no_stale(dut):
         dut.activation.value = to_signed8(127)
         await RisingEdge(dut.clk)
 
-    # Feed zeros and wait 8 cycles — fully drain all pipeline stages
+    # Feed zeros and wait 8 cycles to drain all pipeline stages
     dut.weight.value     = 0
     dut.activation.value = 0
     await ClockCycles(dut.clk, 8)
 
-    # Clear again with zeros — accumulator must reset to 0
+    # Clear again with zeros: accumulator must reset to 0
     dut.clear.value      = 1
     dut.weight.value     = 0
     dut.activation.value = 0
@@ -177,7 +177,7 @@ async def test_clear_no_stale(dut):
     dut.weight.value     = 0
     dut.activation.value = 0
 
-    # Drain pipeline after clear — 8 cycles to be safe
+    # Drain pipeline after clear, 8 cycles to be safe
     await ClockCycles(dut.clk, 8)
 
     result = from_signed32(dut.accumulator.value)
@@ -207,7 +207,7 @@ async def test_neg_x_neg(dut):
     dut._log.info(f"PASS test_neg_x_neg: -7*-9={result}")
 
 # ------------------------------------------------------------------
-# TEST 7: Random stress — 50 random single MACs
+# TEST 7: Random stress, 50 random single MACs
 # ------------------------------------------------------------------
 @cocotb.test()
 async def test_random_stress(dut):

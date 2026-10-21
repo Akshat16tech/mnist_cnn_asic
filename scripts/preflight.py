@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pre-flight config gate — SRAM LINE.
+"""Pre-flight config gate for the SRAM line.
 
 REWRITTEN 2026-08-26. The previous version encoded the RETIRED canonical-line
 policy: it required the three *_bb.v blackbox stubs in VERILOG_FILES and

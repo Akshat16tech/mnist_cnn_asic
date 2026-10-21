@@ -1,4 +1,4 @@
-# Makefile — test_pool
+# Makefile for test_pool
 #
 # RETARGETED (D-008 / roadmap-v3 item 0H). This testbench previously pointed at
 # rtl/pooling/max_pool.v with TOPLEVEL = max_pool. That module was deleted after

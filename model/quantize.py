@@ -146,7 +146,7 @@ def calibrate_scales(W, B, weight_scales, calib_loader):
             amax    = fp_fc1.max()
             act_maxes['fc1'].append(amax if amax > 0 else 1e-8)
 
-    # 99th percentile — robust to outliers
+    # 99th percentile, so a few outliers do not set the scale
     calib_act_scales = {
         'conv1': float(np.percentile(act_maxes['conv1'], 99)) / 127.0,
         'conv2': float(np.percentile(act_maxes['conv2'], 99)) / 127.0,
@@ -389,7 +389,7 @@ def main():
         "  ReLU+Requant: dequant to float, ReLU, requantize per layer",
         "  Sim method  : Numpy float64 dequant + int64 accumulate",
         "",
-        "INTERVIEW ANSWER",
+        "SUMMARY",
         f"  FP32: {fp32_acc:.2f}%   INT8: {int8_acc:.2f}%   drop: {delta:.2f}%",
         "  Per-layer PTQ symmetric min-max.",
         "  1,000-image calibration set from training data.",

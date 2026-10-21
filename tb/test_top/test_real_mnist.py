@@ -136,7 +136,7 @@ async def run_real_inference(dut, pixels, image_id, host=None, count=False):
             if count:
                 cocotb.log.info(f"Image {image_id}: controller wait clocks: LOAD {WAITS['load']}, FC SUB_START {WAITS['fc_start']} (no-wait floor: 1 LOAD, 42 neurons x 1)")
             return digit
-    assert False, f"Image {image_id}: TIMEOUT — status_done never asserted"
+    assert False, f"Image {image_id}: TIMEOUT, status_done never asserted"
 
 @cocotb.test()
 async def test_real_mnist_images(dut):

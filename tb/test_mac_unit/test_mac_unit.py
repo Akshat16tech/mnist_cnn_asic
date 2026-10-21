@@ -1,5 +1,5 @@
 # ============================================================
-# test_mac_unit.py — isolated pipeline verification for mac_unit.v
+# test_mac_unit.py: isolated pipeline verification for mac_unit.v
 #
 # Goal: feed a known 9-tap MAC sequence (mimicking one Conv1 filter's
 # accumulation: 1 clear+bias cycle, then 9 weight*activation pairs),
@@ -151,6 +151,6 @@ async def test_mac_unit_9tap_sequence(dut):
     dut._log.info(f"Golden model final accumulator = {golden.accumulator}")
 
     assert golden.accumulator == expected_final, (
-        "Golden model itself disagrees with hand-computed expected value — "
+        "Golden model itself disagrees with hand-computed expected value: "
         "check GoldenMac pipeline modeling before trusting the RTL comparison."
     )

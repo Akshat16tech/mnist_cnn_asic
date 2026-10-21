@@ -1,6 +1,6 @@
 TB_RTL := $(shell pwd)/../../rtl
 RTL ?= $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../../rtl)
-# Makefile — test_mac
+# Makefile for test_mac
 # Tests mac_unit: pipeline latency, clear, accumulation, sign correctness
 
 TOPLEVEL_LANG = verilog

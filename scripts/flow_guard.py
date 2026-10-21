@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-flow_guard.py — pre/post-run integrity gate for OpenLane 2.
+flow_guard.py: pre/post-run integrity gate for OpenLane 2.
 
 CHECK 1 (--check-modules): the RIGHT member of each duplicate module pair is in
     the flow, and there are no other duplicates.

@@ -71,9 +71,9 @@ def main():
 
     print("\n[2/3] Recomputing MULT constants using this fixed input_scale...")
     mult_conv1, mult_conv2, mult_fc1 = recompute_mult_constants(input_scale)
-    print(f"  MULT_CONV1 = {mult_conv1}   (RTL now has 27743 — this string was pre-fix)")
-    print(f"  MULT_CONV2 = {mult_conv2}   (RTL now has 25890 — this string was pre-fix)")
-    print(f"  MULT_FC1   = {mult_fc1}   (RTL now has 11882 — this string was pre-fix)")
+    print(f"  MULT_CONV1 = {mult_conv1}   (RTL: 27743)")
+    print(f"  MULT_CONV2 = {mult_conv2}   (RTL: 25890)")
+    print(f"  MULT_FC1   = {mult_fc1}   (RTL: 11882)")
 
     print("\n[3/3] Writing tb/golden_outputs_regenerated.txt (the live tb/golden_outputs.txt is not touched)...")
     regenerate_golden_outputs(input_scale, n_images=10)

@@ -1,5 +1,5 @@
 """
-test_pool — unit tests for the LIVE inline pooling path in mnist_cnn_top.v.
+test_pool: unit tests for the inline pooling path in mnist_cnn_top.v.
 
 WHY THIS FILE EXISTS
 --------------------

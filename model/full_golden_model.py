@@ -261,7 +261,7 @@ def main():
     # conv1 dump used addr = (r*26+c)*8 + f  -> channel-interleaved (row,col,channel)
     # Assume same order for pool2 -> fc1 flatten: (row, col, channel)
 
-    flat = pool2.flatten().astype(np.int64)  # (16*5*5,) = 400, channel-major — matches PyTorch's x.view(-1, 400)
+    flat = pool2.flatten().astype(np.int64)  # (16*5*5,) = 400, channel-major, matches PyTorch's x.view(-1, 400)
     print(f"\nFlattened length: {flat.shape[0]} (expect 400)")
     print(f"flat min={flat.min()} max={flat.max()}")
 

@@ -180,7 +180,7 @@ a design where the memories were invisible to STA. That number cannot support a
 clock period, an area figure, or a utilization claim.
 
 **What changed.** The entire run line is retired. No number from it is quoted
-anywhere. `baseline_v3b` was the first run on honest macro views, and it reports
+anywhere. `baseline_v3b` was the first run on real macro views, and it reports
 setup WNS `-0.535` and hold WNS `-0.160` at `max_ss`, which is what the design
 actually did.
 
