@@ -23,3 +23,4 @@ Evidence files and forensics/evidence_ledger.csv rows written before this date u
 - docs/FINDINGS.md -> docs/history/FINDINGS.md
 - docs/FLOORPLAN_RATIONALE.md -> docs/FLOORPLAN.md
 - docs/CLOSURE_DIARY.md -> docs/history/CLOSURE_DIARY.md
+- docs/HOST_INTERFACE_AND_BRINGUP.md -> docs/ARCHITECTURE.md (host interface, bring-up and time per image sections)
