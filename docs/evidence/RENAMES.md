@@ -21,3 +21,5 @@ Evidence files and forensics/evidence_ledger.csv rows written before this date u
 - docs/SDC_HISTORY.md -> docs/history/SDC_HISTORY.md
 - docs/HARNESS.md -> docs/VERIFICATION.md
 - docs/FINDINGS.md -> docs/history/FINDINGS.md
+- docs/FLOORPLAN_RATIONALE.md -> docs/FLOORPLAN.md
+- docs/CLOSURE_DIARY.md -> docs/history/CLOSURE_DIARY.md
