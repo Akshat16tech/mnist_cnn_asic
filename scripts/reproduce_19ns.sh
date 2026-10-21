@@ -1,7 +1,7 @@
 # One-command reproduction of the signed-off 19 ns database (p63_19ns_eco) from a fresh clone of this repo.
 # Usage: bash scripts/reproduce_19ns.sh WORKDIR   (WORKDIR must not exist; takes hours, so start it with setsid nohup)
 # Stages: clone HEAD; record tools; full flow at 19 ns; strike 2b post-route ECO (217 swaps, 93 address-pin buffers,
-# clk1 buffer, net split: scripts/eco/strike2b); signoff from the ECO state; hybrid Magic DRC; 11 STA runs (9 corners
+# clk1 buffer, net split: scripts/eco/eco_19ns); signoff from the ECO state; hybrid Magic DRC; 11 STA runs (9 corners
 # with the SS/FF SRAM estimate libraries, 2 TT controls); comparison with the committed p63_19ns_eco evidence.
 # Environment: PDK_ROOT (open_pdks 0fe599b2 under volare) or REPRO_PDK_DIR (the sky130A folder); REPRO_PYFIX (a folder
 # holding antlr4-python3-runtime 4.13.2; default: pip install --target into WORKDIR). Magic 8.3.489 is enforced by
@@ -50,8 +50,8 @@ SL=$(ls "$RUN"/*-yosys-synthesis/yosys-synthesis.log 2>/dev/null | head -n 1)
 [ -n "$SL" ] && grep -q -F "$YV" "$SL" || fail "synthesis log does not show $YV (${SL:-no synthesis log})"
 log "synthesis ran $(grep -m1 -o 'Yosys [0-9.]* (git sha1 [0-9a-f]*' "$SL")"
 log "END full flow"; E=$CL/scripts/eco
-log "START ECO (strike 2b inputs from scripts/eco/strike2b)"
-( cd "$CL" && ECO_LIB=$ECO_LIB ECO_SWAPS="$(cat "$E/strike2b/swaps.txt")" ECO_INSERT=$E/strike2b/insert.tcl ECO_FAIL=$E/strike2b/list.tsv ECO_NADDR=93 ECO_LOOPS=4 \
+log "START ECO (ECO inputs from scripts/eco/eco_19ns)"
+( cd "$CL" && ECO_LIB=$ECO_LIB ECO_SWAPS="$(cat "$E/eco_19ns/swaps.txt")" ECO_INSERT=$E/eco_19ns/insert.tcl ECO_FAIL=$E/eco_19ns/list.tsv ECO_NADDR=93 ECO_LOOPS=4 \
   bash "$E/post_route_insert.sh" "$RUN" "$W/eco" ) > "$W/eco.out" 2>&1 < /dev/null; erc=$?
 grep -E '^(ECO:|input|state:|ECO did not)' "$W/eco.out" | grep -v '^ECO: swap ' | tee -a "$LOG"
 NS=$(grep -c '^ECO: swap ' "$W/eco.out"); log "swap lines $NS (p63: 217)"
