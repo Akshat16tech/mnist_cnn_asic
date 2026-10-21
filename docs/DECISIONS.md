@@ -1,4 +1,4 @@
-# Design decisions and findings
+# Design decisions
 
 Every decision that shaped this design, every claim I had to retract, and the
 artifact that proves each one. Source files point here by ID instead of carrying
@@ -11,6 +11,12 @@ Three prefixes:
 - `LIM-nn` a limitation I could not remove, stated rather than hidden
 
 `D-nnn` references point at `docs/DEBUG_JOURNAL.md`, which keeps its own numbering.
+Where a journal entry turned into a decision, the ID map below says which.
+
+Each entry is dated, and its numbers are for the run or netlist it names, not for
+the current design. Several early entries are on the 30 ns, nine-macro design.
+Current numbers are in `docs/RESULTS.md`. From LIM-13 on, most entries record a
+flow setting and the limitation that forced it.
 
 ---
 
@@ -142,8 +148,7 @@ ended weaker than `u_rstbuf_axi`, which became `clkbuf_16`.
 `null` in all 28 runs on disk until 2026-09-06, so the instances were
 unprotected in every run that exists.
 
-**Conclusion.** The domain split survived. The sizing did not. A documented
-intent with no constraint behind it is not an instruction to the tool.
+**Conclusion.** The domain split survived. The sizing did not.
 
 **What changed.** The buffers are gone (see REF-01). Fanout is handled by
 constraint, which is where it belonged.
@@ -167,7 +172,7 @@ design.
 
 **What was wrong.** Its three macros were hand-generated LEF and GDS abstracts.
 Measured against the real sky130 SRAM they understated macro area by 7.25x.
-`canonical_v2` additionally ran with `EXTRA_LIBS: None`, so roughly 23 KB of
+`canonical_v2` also ran with `EXTRA_LIBS: None`, so roughly 23 KB of
 memory contributed no timing arcs at all.
 
 **Consequence.** `canonical_v2`'s `+4.909 ns` worst setup slack was measured on
@@ -266,6 +271,10 @@ at 70 percent with 9,060 violations.
 **Not measured.** A period below 30 ns. Removing the multiply from line 330, for
 example by adding `chan_stride` once per channel, is the candidate change for a
 shorter period; its effect has not been synthesised or timed.
+
+**Done later.** conv_engine now keeps `chan_cnt * chan_stride` and `chan_cnt * 9` as
+running sums (`off_img`, `off_rom`), checked against the multiply form in every
+cycle that uses them, in simulation under `ADDR_SHADOW`. The 19 ns signoff is on that RTL.
 
 Referenced from: `syn/constraints.sdc`
 
@@ -373,6 +382,19 @@ Resynthesis reproduces every netlist bit for bit, but removing comments and simu
 smaller than that. The final netlist (027c3a48, 22,929 cells, 11 SRAM) replaces a44935c1; the floorplan
 numbers above were measured on a44935c1.
 
+**Closure numbers (2026-09-27).** Decision: stream the weights. The host streams all 14,344 weight bytes (3,586 AXI writes) per image into a 2 KB window over two sky130_sram_1kbyte_1rw1r_8x1024_8 banks (weight_buffer.v); weight_rom.v is out of rtl/ and the flow file list (kept only as history under docs/history/). Macro count 9 to 11. Measured before (9 macros, netlist cb9a875a, run p18_synth_2d81b63) and after (11 macros, netlist 027c3a48, run p3_die2200_877d835):
+
+- Cell instances 30,056 to 22,929 (-7,127, -23.71%); cell area 320,835.21 to 249,424.22 um2 (-71,410.99 um2, -22.26%), Yosys synthesis metrics.
+- Total GRT demand on the 2,200 um die 878,271 to 183,820 (-79.1%), and overflow to 0 at die 2,200, 2,300 and 2,400 (D-030 experiment 3, docs/evidence/floorplan_2026-09-26/src/sweep5_chain.log).
+- Mean demand per 50 um bin on the 2,600 um die 70.6 to 22.8 (-67.7%), routed nets 34,025 to 24,797 (docs/evidence/floorplan_2026-09-26/guide_density_9_vs_11_macros_die2600.json).
+- Long nets on the 2,600 um die: spanning > 1300 um, 81 nets = 4.63% of demand before, 52 nets = 7.44% after (docs/evidence/dec02_closure_2026-09-27/). On the routed 2,200 um winner, nets over 1,100 um are 6.75% (docs/evidence/phase_gate_2026-09-26/gate_p3_output.txt).
+- Regression 497/500 with the same misses (340, 449, 460) and 500/500 agreement with the reference (docs/evidence/weights_sram_exit_2026-09-26/summary.txt).
+- Cost: 350,625 clocks per image against 335,160 with weights in logic (+15,465, +4.61%); the weight writes overlap compute (docs/evidence/cycles_per_image_2026-09-27/summary.txt).
+
+The 38-cycle PRELOAD state stays: the reason given above for deleting it (weights and activations arriving with the same latency) was measured false, since conv reads 36 weights per channel per output position through one 8-bit port (docs/evidence/weight_reads_2026-09-25/summary.txt). This is the RTL change driven by PD data: the ROM logic, not the placement, was the routing root cause (D-030).
+
+The long-net share rises from 4.63% to 7.44% because total demand fell faster than long-net demand. In absolute terms, demand on nets spanning > 1300 um fell from 43,921 to 14,762 (-66.39%) and those nets from 81 to 52 (docs/evidence/dec02_closure_2026-09-27/).
+
 Still open. Standard cells fill
 7.3% of the core outside the macros at die 2,600. The die was sized for a design that no longer
 exists, so the 11-macro floorplan gets its own sweep, and LIM-06 stays open until it has one. At
@@ -434,14 +456,15 @@ Referenced from: `rtl/fc/fc_layer.v`
 
 ## DEC-06  Latency alignment in fc_layer
 
-`weight_rom` is registered, giving 2 cycles from address to data on top of the
-registered `rom_addr`. `feature_buffer` gives 1. `rom_data_d1` and `act_in_d1`
-pad both to a matched 2 cycles so weight and activation land on the same capture
-cycle.
+Now: `weight_buffer` and `feature_buffer` each register the address, read the
+SRAM and capture the output, so weight and activation for index i arrive in the
+same cycle, two `req_cnt` steps after index i is issued. No pad stage is needed.
 
-Two off-by-one errors were fixed together because they interact. The capture
-condition was `req_cnt >= 1`, one cycle before index 0's weight reached
-`rom_data_d1`, so the first `mac_valid` multiplied stale bus data. The loop end
+When the weights were a ROM in logic, `weight_rom` took 2 cycles and
+`feature_buffer` 1, and two pad flops (`rom_data_d1`, `act_in_d1`) matched them.
+Two off-by-one errors in that version were fixed together because they interact.
+The capture condition was `req_cnt >= 1`, one cycle before index 0's weight
+reached the capture, so the first `mac_valid` multiplied stale bus data. The loop end
 was `req_cnt == input_len`, one cycle early, so the final tap was never
 captured. Fixing only one drops a different tap.
 
@@ -457,8 +480,9 @@ relu-clipped whichever single sample happened to be on the bus when the valid
 pulse fired.
 
 The inline 4-way max accumulator `mp_acc_r` was computing the correct running
-max and nothing consumed it. `pool_out_0_w` now comes from `mp_acc_r`, and the
-`max_pool` instance is deleted.
+max and nothing consumed it. The pooled byte now comes from `mp_acc_r`, clipped
+into `pool_out_captured_r` on the fourth sample, and the `max_pool` instance is
+deleted.
 
 The read-address restructure that feeds it was a separate fix: the old
 sequential `pool_rd_cnt` scheme fed four different channels at the same pixel
@@ -485,6 +509,12 @@ Constants derive from `round(2**23 * w_scale * in_scale / act_scale)`:
 
 `bias_scale / weight_scale` recovers the input activation scale per layer.
 conv1 gives 0.022216, matching `FIXED_INPUT_SCALE = 0.02221643`.
+
+**Implementation.** Since f277e9b there is one requantizer for all five writes
+(four conv lanes, then fc1); they never fall in the same cycle. It is one 32 x 19
+signed multiply into 55 bits, in three register stages, and bits [54:23] equal the
+64-bit form above. The 64-bit function stays only as the simulation reference
+under `ADDR_SHADOW`, compared on every write.
 
 **Superseded.** An earlier per-layer shift-based scheme (`requant_relu()`,
 driven by a `requant_shift` port and an `out_relu` output) computed a value
@@ -518,7 +548,7 @@ Branch wip/onehot-fsm-0813 (0d8b4af) was the same idea, recovered from a stash o
 
 ---
 
-## DEC-10  Two engine unit tests retired until the phase 2 interfaces settle
+## DEC-10  Two engine unit tests retired until the SRAM-weight interfaces settle
 
 test_conv drives conv_engine.act_in, a port gone since a499c2e (2026-07-08).
 test_fc drives fc_layer.requant_shift, gone since b939795 (2026-08-01). Both
@@ -533,7 +563,7 @@ engine unit tests are part of the testbench update for the SRAM-weights change.
 Every tb/* now runs after any RTL or testbench change, and a testbench that prints
 no result counts as a failure.
 
-**Closed 2026-09-26.** Both engines have unit tests again, on the phase 2 interfaces and
+**Closed 2026-09-26.** Both engines have unit tests again, on the SRAM-weight interfaces and
 against the real SRAM buffers rather than behavioral models. tb/test_fc (ec4b952) checks FC1 at
 base 1224 with 400 taps, FC2 at base 14024 with 32, a neuron that crosses absolute address 2048,
 and two neurons back to back: 4/4, 413 clocks for 400 taps. tb/test_conv (c1d66dd) checks conv1
@@ -561,7 +591,8 @@ The die is 2,200 x 2,200 um with the core from 30 to 2,170 um. The nine SRAM mac
 (455.3 x 446.46 um each) are placed at fixed coordinates, not by the automatic macro
 placer, so every run starts from the same macro layout and any change to it is a
 deliberate, measured factor. From the baseline on, the coordinates move from
-macro_placement_v2.cfg into the MACROS variable, unchanged.
+macro_placement_v2.cfg into the MACROS variable, unchanged (the .cfg left the tree in
+5ebddef and is in git history).
 
 The control layout is a perimeter: three feature banks along the bottom, three along
 the top, two stacked on the left, and the image buffer on the right edge. Standard
@@ -600,12 +631,55 @@ and 7 (overflow_bands.txt), and 49 of the 90 IO pins sit behind a macro, with
 s_wdata and s_rdata each spread over all four edges (pin_map.txt). Kill signal: if
 density 40 still leaves more than 10,000 overflow outside the macro footprints (24,204
 at the baseline), the next suspect is the
-high-fanout nets. The plan's "weight banks by the MACs" level is dropped: those
+high-fanout nets. The "weight banks by the MACs" arrangement is dropped: those
 macros do not exist while DEC-02 is deferred (552ef5e).
 
 Rejected: letting the macro placer choose positions for the control run. It would
 tie macro positions to the netlist and hide the one variable the sweep is built to
 measure.
+
+---
+
+## DEC-13  AXI4-Lite write and read channels handled independently
+
+The slave from the 19 ns signoff only completed a write when the address and the
+data arrived in the same cycle, did not hold a new write back while the previous
+response was still waiting for BREADY, and could accept a new read while the last
+one was still on the R channel. A master that drives the channels as AXI allows
+would break all three.
+
+Now the AW and W channels each have a holding register, so either can arrive
+first; a write commits only when the B channel is free; and ARREADY stays low while
+RVALID is high. The weight-port stall still holds off writes to 0x4 while the
+loader is full. Commit 67654a1.
+
+Checks: four new tests in tb/test_axi (AW before W, W before AW, a second write
+waiting for B, a read held off while R is pending) fail on the old RTL and pass on
+the new; test_axi 8/8; all 50 test_top images match the golden digit before and
+after. Synthesis: 2,753 flip-flops (+38) and 196,651 um2 (+0.58 %).
+
+Rejected: documenting the same-cycle rule as a host requirement. The testbenches
+drive address and data together, which is why nothing failed, but a standard AXI
+master or interconnect is free not to, and the port would hang.
+
+Not done yet: place and route. The signed-off layout (tag signoff-19ns-2026-10-15)
+has the old slave.
+
+Code: `rtl/axi/axi_lite_slave.v`, tests in `tb/test_axi/test_axi.py`.
+
+---
+
+## REF-06  Gate-level runs labelled zero-delay were unit-delay
+
+`tb/test_top/Makefile.gls` line 7 compiles the cell models with
+`-DFUNCTIONAL -DUNIT_DELAY=#1`, so every gate-level run I called zero-delay ran
+with one time unit (#1) of delay on every cell. Affected labels:
+gls500_19ns_2026-10-12, accuracy_table_19ns_2026-10-12 and
+power_activity_19ns_2026-10-08. With `FUNCTIONAL` the models carry no timing
+checks, so the digit results stand. The switching activity in the power run was
+recorded under unit delay, and RESULTS now says so. Corrected in
+forensics/evidence_ledger.csv (row of 2026-10-21) and in docs/RESULTS.md; the
+evidence folders keep their original text because their manifests are hashed.
 
 ---
 
@@ -633,7 +707,7 @@ SDC:
 
 Estimate check (2026-10-06): With SS and FF estimate copies of the TT SRAM Liberty (delays x1.93 and x0.62 from sky130_fd_sc_hd ratios; not characterized) setup from the SRAM is +6.060 ns at max_ss_100C_1v60 (fails only at 16.47 x the TT delay) and the worst hold into the SRAM +0.165 ns at min_ff_n40C_1v95; signoff slacks still use TT (D-059; docs/evidence/sram_corner_est_sta_2026-10-06).
 
-Half-cycle read (2026-10-06, D-065): on the adopted floorplan the SRAM read keeps +0.955 ns at a 19 ns period with the SS estimate (floor 17.09 ns) and +1.368 ns with TT data (floor 16.264 ns) at max_ss_100C_1v60; no deliberate SRAM clock skew is needed at 19 ns (docs/evidence/sram_halfcycle_read_2026-10-06). New RTL (2026-10-07, 2.6 checkpoint at 30 ns): the half-cycle read keeps +9.164 ns at max_ss_100C_1v60 with TT data, period floor 11.672 ns; it is now a register right after the SRAM (act_rd_data_w), so the 17.1 ns revisit trigger of D-065 no longer applies (docs/evidence/macro_halfcycle_2p6_2026-10-07).
+Half-cycle read (2026-10-06, D-065): on the adopted floorplan the SRAM read keeps +0.955 ns at a 19 ns period with the SS estimate (floor 17.09 ns) and +1.368 ns with TT data (floor 16.264 ns) at max_ss_100C_1v60; no deliberate SRAM clock skew is needed at 19 ns (docs/evidence/sram_halfcycle_read_2026-10-06). New RTL (2026-10-07, checked at 30 ns): the half-cycle read keeps +9.164 ns at max_ss_100C_1v60 with TT data, period floor 11.672 ns; it is now a register right after the SRAM (act_rd_data_w), so the 17.1 ns revisit trigger of D-065 no longer applies (docs/evidence/macro_halfcycle_2p6_2026-10-07).
 
 For scale, the PDK's own standard-cell libraries, interpolated at one common table
 point per arc, give delay ss/tt of 1.32 to 1.93 over 8 arcs, and move the
@@ -650,6 +724,8 @@ late and 0.95 early reproduce the flow slacks. Evidence: `docs/evidence/sram_sen
 Closure path: SS and FF Liberty for the macro, characterized from
 `sky130_sram_1kbyte_1rw1r_8x1024_8.spice` and calibrated against the TT file, then
 9-corner STA with those libraries. Until then this entry stays open.
+
+**Fast-corner hold (2026-09-28).** The fast corner can be evaluated: the flow maps the SRAM's single TT Liberty to every corner, and the std-cell ff_n40C_1v95 Liberty is loaded. On so_9cb842f_eco2 with min SPEF: worst hold +0.312 ns (reg->reg), THS 0. What remains unmeasurable is the SRAM's own arcs at ss and ff; they are typical at every corner until the SRAM is characterized at those corners.
 
 ---
 
@@ -684,10 +760,11 @@ reset flop. Synthesis mapped 2,510 `dfxtp_2` and 2 `dfstp_2`, and `dfxtp_2` has
 no reset pin, so every synchronous reset became a mux on the data path.
 `rst_conv` appears at 123 sites as `.A` / `.B` / `.B1` into and2, nor2 and a21o
 cells. Recovery and removal apply to asynchronous set and reset pins, and there
-are none.
+are none. (Cell counts are for the netlist of that time.)
 
-What remains genuinely unconstrained is buffer sizing, which was chosen by
-fanout inspection. See REF-03 for how that turned out.
+What is left unconstrained is the shape of the reset tree. The hand-placed
+buffers are gone (REF-01, REF-03); the resizer builds the tree under
+`set_max_fanout 16`, and the deassert edge is timed as data at every flop.
 
 ---
 
@@ -697,8 +774,6 @@ fanout inspection. See REF-03 for how that turned out.
 derating. The result is a clean GRT handing unroutable guides to detailed
 routing. 0.3 was tested (`grt_probe_03`, `sram_v11_grt03_nodiode`) and not
 adopted at the time. That was the wrong call and it is being reversed.
-
-A congested GRT you can see is worth more than a clean GRT you cannot route.
 
 **Correction 2026-09-24.** GRT_ADJUSTMENT never reached the metal layers. OpenLane's
 set_layer_adjustments.tcl applies it to every layer, then overwrites each routing
@@ -728,12 +803,12 @@ Until then the unproven logic is exercised only by simulation; gate-level
 simulation of the same netlist on 10 images agrees with RTL.
 Evidence: docs/evidence/eqy_2d81b63/summary.txt.
 
----
-
-Correction (2026-10-05): the partial EQY result above ran on netlist cb9a875a, not on the signed-off
+**Correction (2026-10-05).** the partial EQY result above ran on netlist cb9a875a, not on the signed-off
 synthesis netlist 027c3a48. Equivalence of 027c3a48 to the RTL is now proved by a register cut for every
 input from every state reachable after reset, under stated assumptions (D-057,
 docs/evidence/rtl_netlist_equiv_2026-10-05). The partial result above is kept as history.
+
+---
 
 ## LIM-06  Floorplan results are measured on the nine-macro, ROM-in-logic design
 
@@ -766,23 +841,23 @@ of that size between two RTL versions is not evidence that the RTL got better. T
 pin ends at the next RTL change, which re-synthesizes and re-runs EQY and GLS.
 Evidence: docs/evidence/netlist_pin_pool_done_sig_2026-09-25.txt.
 
-Removed 2026-10-01 on the address-rewrite branch. The pin ended as described above: on
-this RTL (shared requantizer, f277e9b) the synthesized netlist is byte-identical with and
-without the wire (sha256 a2866b8e), and so is worst setup slack at a 20 ns clock, -2.446 ns
-(docs/evidence/phase2_noise_20ns_2026-10-01, runs p2n_before_20ns and p2n_after_20ns).
-The 326-cell figure above stays as the measurement on the cb9a875a-era RTL.
-
 Closed 2026-09-26: the RTL now synthesizes to netlist 027c3a48d312 (22,929 cells, run
 p3_die2200_rsz_8e8feb4), so the pin has ended. EQY and gate-level simulation must be rerun on
 the new netlist in post-route verification.
+
+Removed 2026-10-01 on the address-rewrite branch. On this RTL (shared requantizer, f277e9b)
+the synthesized netlist is byte-identical with and without the wire (sha256 a2866b8e), and so
+is worst setup slack at a 20 ns clock, -2.446 ns (docs/evidence/phase2_noise_20ns_2026-10-01,
+runs p2n_before_20ns and p2n_after_20ns). The 326-cell figure above stays as the measurement
+on the cb9a875a-era RTL.
 
 ---
 
 ## LIM-08  Antenna violations are fixed by repair, not by heuristic diodes
 
 RUN_HEURISTIC_DIODE_INSERTION is off and antenna repair is on. The earlier flow's heuristic
-insertion placed 55,095 diodes and still left 1,761 violating nets (execution plan, floorplan
-phase). After detailed routing of drt_a068e00, the antenna checker reports 26 violating nets and
+insertion placed 55,095 diodes and still left 1,761 violating nets (earlier floorplan
+runs). After detailed routing of drt_a068e00, the antenna checker reports 26 violating nets and
 27 pins (docs/evidence/detailed_route_drt_a068e00/summary.txt). Signoff needs 0; the signoff
 run's antenna count is the number that counts.
 
@@ -824,6 +899,8 @@ MAGIC_MACRO_STD_CELL_SOURCE changes from macro to PDK. In macro mode Magic place
 
 Run so_6345dd7 used PDK mode. Its KLayout XOR found 16,146,282 differences, all inside the 11 SRAM macros (cp1m and cfom mask layers, licon1, labels, pins, boundary, via): PDK mode redraws the SRAM interiors from Magic's own reading instead of copying the vendor GDS. Macro mode copies the vendor bytes but offsets any flipped instance by one macro dimension per flipped axis: FN moved +455.30 um in x (docs/evidence/magic_macro_mode_2026-09-27), S moved +455.30 um in x and +446.46 um in y (docs/evidence/magic_orientation_S_2026-09-27). N instances are exact. The two weight banks are therefore N at unchanged coordinates, with macro mode (commit 52aa1d4). Cost: their ports face the core edge instead of the logic, so the weight read routes are longer; run 5 STA measures it. Rejected: waiving XOR, and patching instance transforms in the GDS after stream-out. KLAYOUT_XOR_THREADS is 1 after a 10.7 GB XOR peak in run 4. MAGIC_DRC_USE_GDS stays false as in LIM-12.
 
+Closed 2026-09-27: run so_2064a48 with the weight banks at N in macro mode has KLayout XOR 0 and all 11 SRAMs at their DEF positions in the GDS (docs/evidence/orientation_N_run5_2026-09-27).
+
 LIM-13 correction (2026-09-27): 16,146,282 above, and in the message of commit 52aa1d4, is the XOR count after 47 of 51 layers. The final total in run so_6345dd7 is 16,770,631 (so_6345dd7.flow.out). The conclusion is unchanged.
 
 ## LIM-14  The 44 unconstrained endpoints are tie-cell driven; no SDC change
@@ -838,30 +915,13 @@ Update 2026-10-06 (D-060): Target 0.077 ns at max_ss (0.04 ns x 1.93) for the SR
 
 Update 2026-10-06 (D-064): on the adopted floorplan a full run with a repair-only SRAM Liberty (address max_transition 0.077 ns) left 220 of 220 address pins above 0.077 ns at max_ss (worst 0.367 ns) against 219 of 220 (worst 0.430 ns) without it. The resizer repairs toward the limit it is given, so the copy was not adopted; the fix moves to the final run on the next RTL revision. Mid-flow figures are nom_tt and the post-route figure is max_ss; at max_ss the corner and wiring shares are not separated (docs/evidence/sram_addr_slew_repair_lib_2026-10-06).
 
-## DEC-02 closure (2026-09-27): weights moved from ROM logic into two SRAM banks
-
-Decision taken: option A. The host streams all 14,344 weight bytes (3,586 AXI writes) per image into a 2 KB window over two sky130_sram_1kbyte_1rw1r_8x1024_8 banks (weight_buffer.v); weight_rom.v is out of rtl/ and the flow file list (kept only as history under docs/history/). Macro count 9 to 11. Measured before (9 macros, netlist cb9a875a, run p18_synth_2d81b63) and after (11 macros, netlist 027c3a48, run p3_die2200_877d835):
-
-- Cell instances 30,056 to 22,929 (-7,127, -23.71%); cell area 320,835.21 to 249,424.22 um2 (-71,410.99 um2, -22.26%), Yosys synthesis metrics.
-- Total GRT demand on the 2,200 um die 878,271 to 183,820 (-79.1%), and overflow to 0 at die 2,200, 2,300 and 2,400 (D-030 experiment 3, docs/evidence/floorplan_2026-09-26/src/sweep5_chain.log).
-- Mean demand per 50 um bin on the 2,600 um die 70.6 to 22.8 (-67.7%), routed nets 34,025 to 24,797 (docs/evidence/floorplan_2026-09-26/guide_density_9_vs_11_macros_die2600.json).
-- Long nets on the 2,600 um die: spanning > 1300 um, 81 nets = 4.63% of demand before, 52 nets = 7.44% after (docs/evidence/dec02_closure_2026-09-27/). On the routed 2,200 um winner, nets over 1,100 um are 6.75% (docs/evidence/phase_gate_2026-09-26/gate_p3_output.txt).
-- Regression 497/500 with the same misses (340, 449, 460) and 500/500 agreement with the reference (docs/evidence/weights_sram_exit_2026-09-26/summary.txt).
-- Cost: 350,625 clocks per image against 335,160 with weights in logic (+15,465, +4.61%); the weight writes overlap compute (docs/evidence/cycles_per_image_2026-09-27/summary.txt).
-
-The 38-cycle PRELOAD state stays: the plan's reason to delete it (weights and activations arriving with the same latency) was measured false, since conv reads 36 weights per channel per output position through one 8-bit port (docs/evidence/weight_reads_2026-09-25/summary.txt). This is the RTL change driven by PD data: the ROM logic, not the placement, was the routing root cause (D-030).
-
-DEC-02 closure note (2026-09-27): the long-net share rises from 4.63% to 7.44% because total demand fell faster than long-net demand. In absolute terms, demand on nets spanning > 1300 um fell from 43,921 to 14,762 (-66.39%) and those nets from 81 to 52 (docs/evidence/dec02_closure_2026-09-27/).
-
-LIM-13 closed (2026-09-27): run so_2064a48 with the weight banks at N in macro mode has KLayout XOR 0 and all 11 SRAMs at their DEF positions in the GDS (docs/evidence/orientation_N_run5_2026-09-27).
-
 ## LIM-16  Antenna repair margin 25% and 5 iterations, with wire-length repair
 
 Run so_2064a48 ends with 59 nets (73 pins, 78 side-area checks: met3 33, met1 31, met2 14) over the antenna limit after detailed routing, worst 10.96x on u_feat_buf.rd_addr[8] into a resizer wire buffer, smallest 1.01x (docs/evidence/antenna_run5_2026-09-27). The repair step, which runs on the global route before detailed routing, reported itself done (28 violations, 42 diodes, then 2 and 2), so the gap is between the global-route estimate and the real route. OpenLane 2.3.10 has no antenna repair after detailed routing. From run 6: GRT_ANTENNA_MARGIN 10 to 25 and GRT_ANTENNA_ITERS 3 to 5, together with the 1000 um wire-length repair (DESIGN_REPAIR_MAX_WIRE_LENGTH and GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH, from run 6) that shortens the worst long nets. Heuristic diodes stay off (restored default). Exit: 0 antenna nets; any residual is fixed after detailed routing with repair_antennas and an incremental re-route.
 
 ## LIM-17  Magic DRC signoff method: full standard-cell views with SRAM abstracts, plus a full-GDS record of the SRAM interiors
 
-Magic DRC on the DEF with LEF views (OpenLane default when MAGIC_DRC_USE_GDS is false) reported 2,560 nwell.4 errors that are an artifact: the tap cell's LEF view has nwell but no N+ tap layers (docs/evidence: run so_2064a48 64-magic-drc). Magic DRC on the full GDS flags 9.67M+ boxes on 6 rules, all inside the 11 vendor SRAM arrays and none at their edges or in the standard-cell area (docs/evidence/magic_drc_fullgds_partial_2026-09-27), and on this 6 GB machine it swaps past 12 GB. The signoff Magic DRC is therefore the hybrid run: standard cells from full .mag views, SRAMs from LEF. On run so_2064a48 it reports 0 (docs/evidence/magic_drc_hybrid_run5_2026-09-28). The SRAM interiors rest on the vendor's verification; their boundaries with the routing are covered by KLayout DRC on the full GDS (0) and the location split above. Equivalent to a Calibre run with memory macros black-boxed.
+Magic DRC on the DEF with LEF views (OpenLane default when MAGIC_DRC_USE_GDS is false) reported 2,560 nwell.4 errors that are an artifact: the tap cell's LEF view has nwell but no N+ tap layers (docs/evidence: run so_2064a48 64-magic-drc). Magic DRC on the full GDS flags 9.67M+ boxes on 6 rules, all inside the 11 vendor SRAM arrays and none at their edges or in the standard-cell area (docs/evidence/magic_drc_fullgds_partial_2026-09-27), and on this 6 GB machine it swaps past 12 GB. The signoff Magic DRC is therefore the hybrid run: standard cells from full .mag views, SRAMs from LEF. On run so_2064a48 it reports 0 (docs/evidence/magic_drc_hybrid_run5_2026-09-28). The SRAM interiors rest on the vendor's verification; their boundaries with the routing are covered by KLayout DRC on the full GDS (0) and the location split above.
 
 ## LIM-18  OpenLane's Magic DRC step is off from run 6; the hybrid Magic DRC is the signoff check
 
@@ -882,10 +942,6 @@ After LIM-20, clock-net fanout was the only fanout violation left (11 branch net
 ## LIM-22  Post-route antenna ECO; 3 fanout nets carried to run 8
 
 Run so_9cb842f ended with 47 antenna nets after the flow's global-route-stage repair (margin 25, 5 iterations): detailed routing changes the wires after that repair. OpenLane 2.3.10 has no post-route antenna step, so a post-route ECO was run in OpenROAD on a copy of run 7's detailed-routing input: detailed_route with -save_guide_updates, then repair_antennas -iterations 1 -ratio_margin 25 and detailed_route again, twice. Antenna nets 47 -> 1 -> 0, route DRC 0 after each pass, diodes 423 -> 537, reroutes 443 s and 306 s against 1370 s for the full route. Two conditions found by measurement: without -save_guide_updates the second route fails (DRT-0218, stale global-route guides), and repair_antennas leaves each new diode's 4 power pins unconnected, so global_connect must follow every repair (456 floating pins -> 0). Signoff chain so_9cb842f_eco2: LVS, XOR, KLayout DRC and route DRC 0, antenna 0, setup/hold +10.198 / +0.575 ns (run 7: +10.194 / +0.575), power +0.003 mW, disconnected pins 88 as in run 7. Remaining: 3 nets at fanout 17-18, each 14 logic loads (the PnR limit) plus 3-4 antenna diodes added after the resizer; a post-route buffer split was tried and stopped at DRT-0218 because this OpenROAD build cannot reroute after a manual netlist change. Decision: record here; root fix in run 8 is set_max_fanout 12 in the PnR SDC so diodes fit under the signoff limit of 16. Evidence: docs/evidence/antenna_eco_run7_2026-09-28/.
-
-## LIM-01 addendum (2026-09-28): fast-corner hold measured
-
-The fast corner can be evaluated: the flow maps the SRAM's single TT Liberty to every corner, and the std-cell ff_n40C_1v95 Liberty is loaded. On so_9cb842f_eco2 with min SPEF: worst hold +0.312 ns (reg->reg), THS 0. What remains unmeasurable is the SRAM's own arcs at ss and ff; they are typical at every corner until the SRAM is characterized at those corners.
 
 ## LIM-23  All 9 PDK corners analysed and repaired from run 8
 
