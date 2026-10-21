@@ -118,9 +118,8 @@ experiments/**/*.log
 experiments/**/*.nohup
 intake_*.txt
 
-# debug traces from the testbench (keep run_500.log, it is cited evidence)
+# debug traces from the testbench
 tb/test_top/*.log
-!tb/test_top/run_500.log
 logs/
 *.log
 !docs/evidence/*.log
