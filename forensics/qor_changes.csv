@@ -14,3 +14,17 @@ so_ece31ee,run 9: slew repair margins DESIGN_REPAIR_MAX_SLEW_PCT and GRT_DESIGN_
 so_ef854d9,run 10: 41 antenna nets / 50 pins left after the flow; base of the two post-route ECOs (docs/evidence/signoff_run10_2026-09-29)
 so_ef854d9_eco,run 10 ECO 1: antenna repair plus 3 drivers to x2; antenna 0; one driver at 0.783 ns at max_ss; kept as fallback (docs/evidence/signoff_run10_eco_2026-09-30)
 so_ef854d9_eco2,Signoff database at 30 ns until 2026-10-08 (superseded by p63_19ns_eco at 19 ns). Run 10 ECO 2: 22 drive-strength swaps; DRC/LVS/XOR/antenna 0; setup and hold met at 9 corners. ir_drop_worst_v here is the ideal-source figure; measured 0.773 mV edge-fed (WAIVERS W-IR)
+p51_18ns,"period sweep, 18 ns point (docs/evidence/period_sweep_2026-10-08)"
+p51_19ns,"period sweep, 19 ns point; base run of the post-route ECO (docs/evidence/eco_19ns_2026-10-08)"
+p51_20ns,"period sweep, 20 ns point (docs/evidence/period_sweep_2026-10-08)"
+p61_19ns_eco,"post-route ECO attempt 1 on p51_19ns, called strike 1 in docs/evidence/eco_19ns_2026-10-08"
+p62_19ns_eco,"post-route ECO attempt 2 on p51_19ns, called strike 2 in docs/evidence/eco_19ns_2026-10-08"
+p63_19ns_eco,"Signoff database at 19 ns: post-route ECO attempt 3 on p51_19ns, called strike 2b in docs/evidence/eco_19ns_2026-10-08; audit in docs/evidence/signoff_audit_2026-10-13. Has the AXI slave from before 67654a1 (WAIVERS W-AXI)"
+r19,one-command rebuild of the 19 ns flow from 77bbe95 (docs/evidence/repro_19ns_2026-10-12); first difference at CTS (docs/evidence/repro_19ns_divergence_2026-10-12)
+r19_eco,the post-route ECO applied to r19 (docs/evidence/risk_register_checks_2026-10-12)
+repro1,rebuild check of b455bb5 against p4trial_r2 (docs/evidence/repro_b455bb5_2026-10-07)
+p26_f0d3e00,30 ns check of the RTL of 2026-10-07 (docs/evidence/checkpoint_2p6_2026-10-07)
+p71_16ns,16 ns trial; stopped in OpenROAD.GlobalPlacement
+p2n_before_20ns,"20 ns comparison run with and without the unused wire (docs/evidence/phase2_noise_20ns_2026-10-01, DECISIONS LIM-07)"
+ci_synth,synthesis-only CI check (docs/evidence/ci_synth_proof_2026-10-14)
+ci_synth2,synthesis-only CI check (docs/evidence/ci_synth_proof_2026-10-14)
