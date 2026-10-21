@@ -24,14 +24,9 @@ maps them so old commit messages and journal entries still resolve.
 | FIX T-01 | REF-01 |
 | STEP 7 DECISION (manual buffers) | REF-03 |
 | D-019, D-020 (macro abstracts) | REF-04 |
-| Roadmap 0E (canonical SDC) | REF-02 |
 | D-012 (split I/O delays) | DEC-03 |
 | Option B1 (conv_engine address width) | DEC-04 |
-| Option A1 (fc_layer owns activation addressing) | DEC-05 |
-| D-008, FIX R-08 (fc_layer capture alignment) | DEC-06 |
-| Option A (pooling output source) | DEC-07 |
-| STEP 9 RESOLUTION (shared requant) | DEC-08 |
-| FIX A-03 (per-layer shift requant) | superseded by DEC-08 |
+| D-008 (fc_layer capture alignment) | DEC-06 |
 | D-013 (RSZ_CORNERS) | LIM-01 |
 | defect 10 (reset tree skew) | LIM-03 |
 | D-021 (GRT_ADJUSTMENT) | LIM-04 |
