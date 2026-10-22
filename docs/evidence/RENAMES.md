@@ -24,3 +24,4 @@ Evidence files and forensics/evidence_ledger.csv rows written before this date u
 - docs/FLOORPLAN_RATIONALE.md -> docs/FLOORPLAN.md
 - docs/CLOSURE_DIARY.md -> docs/history/CLOSURE_DIARY.md
 - docs/HOST_INTERFACE_AND_BRINGUP.md -> docs/ARCHITECTURE.md (host interface, bring-up and time per image sections)
+- sim/top_results.json -> docs/history/sim_top_results_2026-08-11.json
