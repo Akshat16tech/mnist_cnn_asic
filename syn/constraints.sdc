@@ -13,8 +13,10 @@ set_clock_transition  0.15        [get_clocks clk]
 # AXI inputs: -max 6.0 ns, a cross-block budget kept from the 30 ns design (20 percent there,
 # 31.6 percent of 19 ns); input paths are the worst setup group at 19 ns.
 # -min 0.3 ns: the earliest a synchronous master output can change (DEBUG_JOURNAL D-012).
-set_input_delay -max 6.0 -clock clk [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
-set_input_delay -min 0.3 -clock clk [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
+# Experiment p82: the master is taken to sit on this clock tree, so its launch is delayed by the
+# insertion measured on p81: +0.954 ns (earliest flop clock, min_ff) on -min, +3.459 ns (latest, max_ss) on -max.
+set_input_delay -max 9.459 -clock clk [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
+set_input_delay -min 1.254 -clock clk [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
 
 # Outputs: -max 6.0 ns; -min 0.0 asserts no external hold requirement.
 set_output_delay -max 6.0 -clock clk [all_outputs]
