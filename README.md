@@ -90,9 +90,16 @@ The signed-off layout is rebuilt from its tag: `git checkout signoff-19ns-2026-1
 
 ## Where to look
 
+- docs/ARCHITECTURE.md: the network, the blocks, the buffers, the register map and bring-up
 - docs/RESULTS.md: every signoff number with its evidence folder
+- docs/PROBLEMS_SOLVED.md: one row per problem found, what it was and how it was closed
+- docs/IMPLEMENTATION.md: the flow and every setting chosen, with the reason
+- docs/FLOORPLAN.md: die, macro placement, pins and power grid
+- docs/CONSTRAINTS.md: every SDC line and why
+- docs/VERIFICATION.md: the testbenches, what each asserts, and gate-level simulation
+- docs/MODEL.md: training, quantization and the golden model
 - docs/DECISIONS.md: decisions and the options I rejected
-- docs/DEBUG_JOURNAL.md: problems, wrong first guesses and fixes
 - docs/WAIVERS.md: every waiver with its bound
+- docs/DEBUG_JOURNAL.md: problems, wrong first guesses and fixes, dated
 - docs/REPRODUCE.md: tool versions and full rebuild
 - docs/evidence/README.md: index of all evidence
