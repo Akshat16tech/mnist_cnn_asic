@@ -1,0 +1,14 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1792616848" />
+    <testcase name="test_real_mnist_images" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="141" time="12063.77891612053" sim_time_ns="1753125090.0" ratio_time="145321.38745160046" />
+    <testcase name="test_distinct_patterns" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="178" time="78.91081690788269" sim_time_ns="10518850.0" ratio_time="133300.48290184705" />
+    <testcase name="test_check_buffer_contents" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="199" time="0.3392372131347656" sim_time_ns="62830.0" ratio_time="185209.63375276906" />
+    <testcase name="test_trace_conv1_timing" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="222" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_weight_stream_waits" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="253" time="29.110004901885986" sim_time_ns="3506250.0" ratio_time="120448.27927091267" />
+    <testcase name="test_slow_host" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="263" time="34.38584756851196" sim_time_ns="4091000.0" ratio_time="118973.3651860377" />
+    <testcase name="test_stalled_host" classname="test_real_mnist" file="/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py" lineno="275" time="37.52105784416199" sim_time_ns="4506150.0" ratio_time="120096.56067575731" />
+  </testsuite>
+</testsuites>
