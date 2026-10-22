@@ -22,6 +22,14 @@ CFG=${RUN_FLOW_CONFIG:-$ROOT/pnr/openlane/config.json}
 RC=$ROOT/pnr/openlane/rc_calibration.env
 [ -f "$RC" ] || die "missing $RC"
 set -a; . "$RC"; set +a
+# ioplace_parser 0.4.0 ships an ANTLR 4.10.1 parser but declares runtime <4.10, which breaks
+# Odb.CustomIOPlacement (DECISIONS.md, known tool issues). Same fix as reproduce_19ns.sh:
+# antlr4-python3-runtime 4.13.2 from its own folder, first on PYTHONPATH for this run only.
+PF=${MNIST_PYFIX:-$HOME/.local/share/mnist_cnn_asic/pyfix}
+[ -d "$PF/antlr4" ] || python3 -m pip install -q --target "$PF" antlr4-python3-runtime==4.13.2 || die "pip install antlr4-python3-runtime 4.13.2 into $PF"
+V=$(PYTHONPATH=$PF python3 -c "import importlib.metadata as m; print(m.version('antlr4-python3-runtime'))" 2>/dev/null || true)
+[ "$V" = 4.13.2 ] || die "antlr4 from $PF is '$V', want 4.13.2"
+export PYTHONPATH=$PF${PYTHONPATH:+:$PYTHONPATH}
 [ -f "$CFG" ] || die "missing $CFG"
 exec openlane "$CFG" --run-tag "$TAG" \
   -c "VERILOG_DEFINES=WEIGHT_HEX_PATH=\"$W\",BIAS_HEX_DIR=\"$B\"" "$@"
