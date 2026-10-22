@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: scripts/eco/antenna_post_route.sh RUN_DIR OUT_DIR   (runs the ECO on a copy of RUN_DIR's detailed-routing input; writes OUT_DIR/state_eco.json)
+# usage: scripts/eco/post_route_insert.sh RUN_DIR OUT_DIR   (runs the ECO on a copy of RUN_DIR's detailed-routing input; writes OUT_DIR/state_eco.json)
 set -eu
 RUN=$(readlink -f "$1"); OUT=$(readlink -f -m "$2"); ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 [ -e "$OUT" ] && { echo "refusing: $OUT exists"; exit 2; }

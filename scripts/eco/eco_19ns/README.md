@@ -1,4 +1,8 @@
-# Strike 2b post-route ECO inputs and tools (19 ns signoff database p63_19ns_eco)
+# Post-route ECO inputs and tools (19 ns signoff database p63_19ns_eco)
+
+The evidence calls this ECO strike 2b; it is the third attempt. insert.tcl and
+../post_route_insert.tcl are kept byte for byte as the p63 run executed them, comments
+included, so their sha256 values below still match.
 
 - insert.tcl, list.tsv, swaps.txt: byte copies of docs/evidence/eco_19ns_2026-10-08 (the files the p63 run read).
   swaps.txt holds the 217 driver swaps to buf_12; list.tsv the 93 SRAM address pins and the clk1 pin that get a buffer
