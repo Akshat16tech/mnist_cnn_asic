@@ -1,8 +1,10 @@
 # MNIST digit classifier ASIC in sky130
 
-An INT8 CNN that takes a 28x28 MNIST image over an AXI4-Lite port and returns the digit. I took it from RTL to a signed-off GDS with open-source tools only: OpenLane 2.3.10 on sky130A, open_pdks 0fe599b2. The layout in tag `signoff-19ns-2026-10-15` closed at 19 ns on 2026-10-08.
+A small CNN accelerator for MNIST, built to practise block-level physical design end to end. A host loads a 28x28 image and the weights over AXI4-Lite, the design runs two conv layers, two pooling layers and two fully connected layers in INT8, and the host reads back one digit.
 
-After signoff I found that the AXI slave lost a write when the address and the data arrived in different cycles. The fix is in the RTL and passes its tests, but it has not been through place and route yet, so the layout numbers below belong to the RTL before the fix.
+I took it from RTL to a signed-off GDS with open-source tools only: OpenLane 2.3.10, sky130A, open_pdks 0fe599b2. The signed-off layout is tag `signoff-19ns-2026-10-15`: 19 ns clock, 11 SRAM macros, setup and hold met at all 9 corners, DRC and LVS clean.
+
+One thing to know before the numbers. After signoff I found that the AXI slave could lose a write when the address and the data came in different cycles. The fix is in the RTL and passes its tests and the 500-image regression, but it has not been through place and route yet, so the layout numbers below are for the RTL before the fix.
 
 ## Numbers
 
@@ -47,9 +49,9 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 - Global routing ran optimistic until run 9. GRT_ADJUSTMENT was 0.05, and raising it to 0.3 changed nothing on the metal layers, because the PDK's per-layer adjustments override it. Setting the layer adjustments directly fixed it.
 - OpenLane's checkers skipped corners whose names did not match their pattern, so violations at those corners were never reported. forensics/checker_audit.py now checks every corner.
 - Magic's GDS put the die boundary at 4,400 um, twice the real 2,200 um, because of a unit mismatch between the flow and Magic. Magic is pinned to 8.3.489 (D-050, D-062).
-- test_pool failed 3 of its 5 tests for a month without anyone noticing. Its monitor filed writes by FSM state and lost the last two writes of each conv layer. The RTL was right; I fixed the monitor.
+- test_pool failed 3 of its 5 tests after the requantizer was pipelined. Its monitor filed writes by FSM state and lost the last two writes of each conv layer, which land after the state changes. The RTL was right; I fixed the monitor.
 - The AXI slave dropped a write when AW and W came in different cycles, and a new read could overwrite a pending one. Four new tests showed both on the old RTL. The fix adds 38 flops, 0.58% of the area.
-- The CI synthesis check had never run on GitHub: GitHub's Node runtime cannot start inside the OpenLane image. Checkout now runs on the host and the tools run in the image.
+- The CI synthesis check had never passed on GitHub: GitHub's Node runtime cannot start inside the OpenLane image. Checkout now runs on the host and the tools run in the image.
 
 ## Known limits
 
