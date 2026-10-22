@@ -12,3 +12,8 @@ correction is a new row that says what it corrects.
 | qor_changes.csv | One-line change notes per run for docs/qor.csv (scripts/qor_table.py) |
 | metric_keys.txt | Metric key list used by run_ledger.py |
 | checker_audit.py | Audits the flow's checker verdicts per corner (docs/history/FINDINGS.md, section 4) |
+
+The run folders that ledger.csv names under ~/scratch were deleted on 2026-10-22 after a
+verified compressed copy (153,390 entries) was made on the author's backup drive, with
+separate archives of p51_19ns and p63_19ns_eco. The numbers each row quotes are in the row
+and in the evidence folders.
