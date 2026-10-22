@@ -21,10 +21,10 @@ jobs:
       PDK_VERSION: 0fe599b2afb6708d281543108caf8310912f54af
       PDK_HOST: /home/runner/pdk
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: PDK cache
         id: pdk
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: /home/runner/pdk
           key: sky130-${{ env.PDK_VERSION }}-fd_sc_hd-sram_macros-fd_io
@@ -48,7 +48,7 @@ jobs:
         run: python3 scripts/ci/check_synth.py pnr/openlane/runs/ci_synth
       - name: Keep the reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ci-synth-reports
           path: |
