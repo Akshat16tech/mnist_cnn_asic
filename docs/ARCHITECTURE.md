@@ -89,8 +89,11 @@ Bring-up sequence:
 
 ## Time per image
 
-Measured on the RTL before commit 67654a1, with the testbench host; not re-measured
-since (docs/evidence/cycles_per_image_2026-09-27, docs/evidence/layer_cycles_2026-10-02).
+Measured on the RTL before commit 67654a1, with the testbench host
+(docs/evidence/cycles_per_image_2026-09-27, docs/evidence/layer_cycles_2026-10-02). On
+the RTL with that fix, the 500-image run of 2026-10-22 gives the same poll counts: 68,866
+for every image, 80,561 in test_slow_host and 88,864 in test_stalled_host. Image-load
+clocks were not measured again.
 
 | Phase | Clocks |
 |---|---|

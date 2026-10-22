@@ -65,6 +65,7 @@ signoff above covers the result.
 |---|---|---|---|
 | INT8 golden model (Python, bit-exact with the RTL) | 10,000 | 9,903 (99.03 %) | reference |
 | RTL f0d3e00 (cocotb, Icarus) | 500 | 497 (99.40 %) | 500 of 500 |
+| RTL with the AXI fix 67654a1 (cocotb, Verilator; docs/evidence/regression_500_2026-10-22.log) | 500 | 497 (99.40 %) | 500 of 500 |
 | Gate level p63_19ns_eco, unit delay | 500 | 497 (99.40 %) | 500 of 500 |
 | Gate level p63_19ns_eco, SDF at max_ss and min_ff | 4 (0, 340, 449, 460) | - | 4 of 4 at both corners, 0 X reads, 0 timing-check violations |
 
