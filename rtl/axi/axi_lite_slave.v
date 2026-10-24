@@ -41,25 +41,24 @@ reg done_latch;
 wire _unused_wdata_hi = |s_wdata[31:10];
 /* verilator lint_on UNUSEDSIGNAL */
 
-// AW and W are accepted independently. Each is held until the other has
-// arrived and the B channel is free; then the write takes effect.
+// AW and W are accepted independently into aw_addr_q / w_data_q. The write
+// takes effect the cycle after both are held and B is empty, so the AXI inputs
+// reach only these registers and the readies, never the decode behind wr_go.
 reg        aw_hold, w_hold;
 reg [3:0]  aw_addr_q;
 reg [31:0] w_data_q;
 
 wire        aw_fire = s_awvalid && s_awready;
 wire        w_fire  = s_wvalid  && s_wready;
-wire [3:0]  wr_addr = aw_hold ? aw_addr_q : s_awaddr;
-wire [31:0] wr_data = w_hold  ? w_data_q  : s_wdata;
-wire        b_free  = !s_bvalid || s_bready;
+wire [3:0]  wr_addr = aw_addr_q;
+wire [31:0] wr_data = w_data_q;
 
 // Weight words (0x4) stall the readies while the loader is busy or the
 // window rule in mnist_cnn_top blocks the next word. A weight word accepted
 // in two parts also waits for the block to clear before it takes effect.
 wire aw_stall = w_block && (s_awaddr == 4'h4);
-wire w_stall  = w_block && (aw_hold || s_awvalid) && (wr_addr == 4'h4);
-wire wr_go    = (aw_hold || aw_fire) && (w_hold || w_fire) && b_free &&
-                ((aw_fire && w_fire) || !(w_block && wr_addr == 4'h4));
+wire w_stall  = w_block && (aw_hold ? (aw_addr_q == 4'h4) : (s_awvalid && s_awaddr == 4'h4));
+wire wr_go    = aw_hold && w_hold && !s_bvalid && !(w_block && aw_addr_q == 4'h4);
 
 always @(posedge clk) begin
     if (rst) begin
