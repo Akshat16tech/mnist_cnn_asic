@@ -1,0 +1,6 @@
+0a1
+> # General copy of eco_19ns/insert.tcl: the number of clk1 buffers comes from ECO_NCLK (make_eco_lists.py list prints it).
+35c36
+< if {$na == $::env(ECO_NADDR) && $nc == 1} { say "strike2 inserted addr $na clk1 $nc" } else { say "STOP strike2 inserted addr $na clk1 $nc (want $::env(ECO_NADDR) 1)"; exit 1 }
+---
+> if {$na == $::env(ECO_NADDR) && $nc == $::env(ECO_NCLK)} { say "strike2 inserted addr $na clk1 $nc" } else { say "STOP strike2 inserted addr $na clk1 $nc (want $::env(ECO_NADDR) $::env(ECO_NCLK))"; exit 1 }
