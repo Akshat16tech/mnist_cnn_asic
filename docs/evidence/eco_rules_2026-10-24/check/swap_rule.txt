@@ -1,0 +1,5 @@
+address pins with a slew: 220; address pins in pins.tsv: 220; same names: True
+cut 0.077 ns: 217 pins above, 217 drivers; swaps.txt has 217; equal: True
+  not above the cut: u_weight_buf.g_sram[0].u_sram/addr1[6] 0.0763 ns, driver load_slew636
+  not above the cut: u_weight_buf.g_sram[0].u_sram/addr1[8] 0.0769 ns, driver load_slew634
+  not above the cut: u_weight_buf.g_sram[1].u_sram/addr1[2] 0.0741 ns, driver wire641
