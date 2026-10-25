@@ -1,0 +1,53 @@
+BEGIN_POWER
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           6.865920e-03 2.650891e-04 4.332100e-08 7.131053e-03  19.2%
+Combinational        9.536666e-04 1.437261e-03 2.915196e-07 2.391219e-03   6.5%
+Clock                2.098965e-03 3.486651e-03 1.268571e-07 5.585743e-03  15.1%
+Macro                2.174317e-02 0.000000e+00 2.093740e-04 2.195254e-02  59.2%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                3.166173e-02 5.189002e-03 2.097267e-04 3.706046e-02 100.0%
+                            85.4%        14.0%         0.6%
+END_POWER
+RESULT start straps VDD 11:50:17
+[INFO PSM-0040] All shapes on net VDD are connected.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Supply voltage   : 1.95e+00 V
+Worstcase voltage: 1.95e+00 V
+Average voltage  : 1.95e+00 V
+Average IR drop  : 2.45e-06 V
+Worstcase IR drop: 3.39e-04 V
+Percentage drop  : 0.02 %
+######################################
+########## EM analysis ###############
+Net                : VDD
+Corner             : default
+Maximum current    : 3.71e-04 A
+Average current    : 6.58e-07 A
+Number of resistors: 130466
+######################################
+RESULT end straps VDD 11:50:26
+RESULT start straps VSS 11:50:26
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 3.11e-04 V
+Average voltage  : 2.39e-06 V
+Average IR drop  : 2.39e-06 V
+Worstcase IR drop: 3.11e-04 V
+Percentage drop  : 0.02 %
+######################################
+########## EM analysis ###############
+Net                : VSS
+Corner             : default
+Maximum current    : 3.45e-04 A
+Average current    : 6.27e-07 A
+Number of resistors: 130906
+######################################
+RESULT end straps VSS 11:50:37

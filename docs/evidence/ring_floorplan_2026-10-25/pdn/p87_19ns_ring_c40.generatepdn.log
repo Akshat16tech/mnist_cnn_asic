@@ -1,0 +1,90 @@
+Reading OpenROAD database at '/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p87_19ns_ring_c40/18-openroad-tapendcapinsertion/mnist_cnn_top.odb'…
+Reading library file at '/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading library file at '/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib'…
+Reading macro library file at '/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib'…
+[WARNING STA-1140] /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib line 1, library sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C_lib already exists.
+Reading design constraints file at '/home/ak_4682/mnist_cnn_asic/syn/constraints_pnr.sdc'…
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+[INFO] No information on clock propagation in input SDC file-- propagating all clocks.
+[INFO] Setting global connections...
+.*u_sram$ matched with u_feat_buf.g_sram\[0\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[1\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[2\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[3\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[4\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[5\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[6\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[7\].u_sram
+.*u_sram$ matched with u_img_buf.u_sram
+.*u_sram$ matched with u_weight_buf.g_sram\[0\].u_sram
+.*u_sram$ matched with u_weight_buf.g_sram\[1\].u_sram
+[INFO PDN-0001] Inserting grid: stdcell_grid
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[0\].u_sram
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[1\].u_sram
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[2\].u_sram
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[3\].u_sram
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[4\].u_sram
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[5\].u_sram
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[6\].u_sram
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[7\].u_sram
+[INFO PDN-0001] Inserting grid: macro - u_img_buf.u_sram
+[INFO PDN-0001] Inserting grid: macro - u_weight_buf.g_sram\[0\].u_sram
+[INFO PDN-0001] Inserting grid: macro - u_weight_buf.g_sram\[1\].u_sram
+[WARNING PDN-0110] No via inserted between met4 and met5 at (565.1800, 529.5800) - (568.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (605.1800, 529.5800) - (608.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (645.1800, 529.5800) - (648.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (685.1800, 529.5800) - (688.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (725.1800, 529.5800) - (728.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (765.1800, 529.5800) - (768.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (805.1800, 529.5800) - (808.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (845.1800, 529.5800) - (848.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (885.1800, 529.5800) - (888.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (925.1800, 529.5800) - (928.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (965.1800, 529.5800) - (968.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1005.1800, 529.5800) - (1008.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1085.1800, 529.5800) - (1088.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1125.1800, 529.5800) - (1128.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1165.1800, 529.5800) - (1168.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1205.1800, 529.5800) - (1208.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1245.1800, 529.5800) - (1248.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1285.1800, 529.5800) - (1288.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1325.1800, 529.5800) - (1328.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1365.1800, 530.5000) - (1368.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1365.1800, 1527.7900) - (1368.1800, 1528.9200) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1405.1800, 529.5800) - (1408.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1445.1800, 530.5000) - (1448.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1445.1800, 1527.7900) - (1448.1800, 1528.9200) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1485.1800, 529.5800) - (1488.1800, 530.7900) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1525.1800, 529.5800) - (1528.1800, 530.7900) on VDD
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+.*u_sram$ matched with u_feat_buf.g_sram\[0\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[1\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[2\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[3\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[4\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[5\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[6\].u_sram
+.*u_sram$ matched with u_feat_buf.g_sram\[7\].u_sram
+.*u_sram$ matched with u_img_buf.u_sram
+.*u_sram$ matched with u_weight_buf.g_sram\[0\].u_sram
+.*u_sram$ matched with u_weight_buf.g_sram\[1\].u_sram
+Updating metrics…
+Cell type report:                       Count       Area
+  Macro                                    11 2236005.62
+  Fill cell                              3978   14931.82
+  Tap cell                              19376   24243.25
+  Buffer                                  280    1051.01
+  Inverter                                212     795.76
+  Sequential cell                        2753   58567.42
+  Multi-Input combinational cell        14056  139991.76
+  Total                                 40666 2475586.65
+Writing OpenROAD database to '/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p87_19ns_ring_c40/20-openroad-generatepdn/mnist_cnn_top.odb'…
+Writing netlist to '/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p87_19ns_ring_c40/20-openroad-generatepdn/mnist_cnn_top.nl.v'…
+Writing powered netlist to '/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p87_19ns_ring_c40/20-openroad-generatepdn/mnist_cnn_top.pnl.v'…
+Writing layout to '/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p87_19ns_ring_c40/20-openroad-generatepdn/mnist_cnn_top.def'…
+Writing timing constraints to '/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p87_19ns_ring_c40/20-openroad-generatepdn/mnist_cnn_top.sdc'…
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.

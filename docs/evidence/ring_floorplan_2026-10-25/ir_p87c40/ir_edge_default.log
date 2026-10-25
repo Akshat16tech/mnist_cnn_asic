@@ -1,0 +1,55 @@
+BEGIN_POWER
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           6.865920e-03 2.650891e-04 4.332100e-08 7.131053e-03  19.2%
+Combinational        9.536666e-04 1.437261e-03 2.915196e-07 2.391219e-03   6.5%
+Clock                2.098965e-03 3.486651e-03 1.268571e-07 5.585743e-03  15.1%
+Macro                2.174317e-02 0.000000e+00 2.093740e-04 2.195254e-02  59.2%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                3.166173e-02 5.189002e-03 2.097267e-04 3.706046e-02 100.0%
+                            85.4%        14.0%         0.6%
+END_POWER
+RESULT start edge VDD 11:50:45
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0015] Reading location of sources from: /home/ak_4682/ir_p87c40_2026-10-25/default/vsrc_edge_VDD.loc.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Supply voltage   : 1.95e+00 V
+Worstcase voltage: 1.95e+00 V
+Average voltage  : 1.95e+00 V
+Average IR drop  : 6.33e-04 V
+Worstcase IR drop: 1.41e-03 V
+Percentage drop  : 0.07 %
+######################################
+########## EM analysis ###############
+Net                : VDD
+Corner             : default
+Maximum current    : 7.75e-04 A
+Average current    : 8.38e-06 A
+Number of resistors: 130466
+######################################
+RESULT end edge VDD 11:50:54
+RESULT start edge VSS 11:50:54
+[INFO PSM-0040] All shapes on net VSS are connected.
+[INFO PSM-0015] Reading location of sources from: /home/ak_4682/ir_p87c40_2026-10-25/default/vsrc_edge_VSS.loc.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 1.28e-03 V
+Average voltage  : 6.32e-04 V
+Average IR drop  : 6.32e-04 V
+Worstcase IR drop: 1.28e-03 V
+Percentage drop  : 0.07 %
+######################################
+########## EM analysis ###############
+Net                : VSS
+Corner             : default
+Maximum current    : 7.82e-04 A
+Average current    : 8.33e-06 A
+Number of resistors: 130906
+######################################
+RESULT end edge VSS 11:51:03
