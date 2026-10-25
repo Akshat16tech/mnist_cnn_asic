@@ -3,17 +3,15 @@
 
     python3 make_ring_variant.py CHANNEL [--edge E] [--write]
 
-Slots (4 per die side, 12 for 11 macros): feature banks 0-3 up the west edge, 4-7 up the east edge,
-weight banks 0 and 1 along the south edge between them, the image buffer on the north edge, and
-the north slot next to it left empty for the I/O pins, which all move to the north edge
-(pin_order_ring_n.cfg). Every macro turns its write port to the die edge and its read port
-(addr1, csb1, clk1, dout1) to the logic: west column N (top macro FS), east column FN (top
-macro S), south row N, north row FS, so the S side with din0 faces the die edge on the top and
-bottom macros and dout1 never does. CHANNEL is the gap between neighbouring
-macros, E (default 40) the gap to the core edge. x snaps to the 0.46 um site, y to the 2.72 um
-row. Macro rows are moved up by the smallest number of rows (up to 14, one strap pitch) at which
-no met5 strap only partly covers an SRAM power ring, and the core height follows (the PDN-0110 case of
-2026-10-24). The screen is a model; the PDN step decides. Changes DIE_AREA, CORE_AREA, MACROS and FP_PIN_ORDER_CFG only.
+Feature banks 0-3 on the west edge and 4-7 on the east edge, weight banks on the south edge, the image
+buffer and all I/O pins on the north edge (pin_order_ring_n.cfg). Write ports face the die edge, read
+ports (addr1, csb1, clk1, dout1) face the logic. CHANNEL is the gap between macros, E (default 40) the
+gap to the core edge; x snaps to the 0.46 um site, y to the 2.72 um row.
+Rows shift up by at most 14 rows so no met5 strap partly covers the SRAM ring band 4.76-6.5 um inside a
+macro edge, and the weight banks and image buffer move so no strap sits on the halo line on their side
+facing the centre. Nothing else is screened: p88_ring_c40_pdn still had 20 PDN-0110 below the weight
+banks (all shapes connected, PSM-0040) and p87_19ns_ring_c60 had 11 VSS ones 1.36 um inside macro edges.
+The PDN step decides. Changes DIE_AREA, CORE_AREA, MACROS and FP_PIN_ORDER_CFG only.
 """
 import json, math, os, sys
 
@@ -81,9 +79,32 @@ def main():
     for k in range(4):
         place[f"u_feat_buf.g_sram[{k}].u_sram"] = ([xw, ys[k]], "FS" if k == 3 else "N")
         place[f"u_feat_buf.g_sram[{k + 4}].u_sram"] = ([xe, ys[k]], "S" if k == 3 else "FN")
-    place["u_weight_buf.g_sram[0].u_sram"] = ([xm1, ys[0]], "N")
-    place["u_weight_buf.g_sram[1].u_sram"] = ([xm2, ys[0]], "N")
-    place["u_img_buf.u_sram"] = ([xm2, ys[3]], "FS")
+    # The south-row weight banks have open logic above them and the north-row image buffer below it. There the
+    # stdcell met4 straps stop at the macro halo, about 9.7 to 10.6 um from the macro edge; a met5 strap that
+    # crosses that line leaves a via window of about 1.2 um and the PDN drops it (26 PDN-0110 on
+    # p87_19ns_ring_c40 at rows 73.44 / 1539.52). Their rows are searched on their own: weight banks up,
+    # image buffer down, until neither the ring nor the halo line is half covered by a strap.
+    def halo(edge, up):
+        zlo, zhi = (edge + 9.5, edge + 10.8) if up else (edge - 10.8, edge - 9.5)
+        out = []
+        for j in range(int((chh + 10) / hp) + 2):
+            c0 = cy0 + ho + j * hp
+            for net, a, b in (("VDD", c0 - hw / 2, c0 + hw / 2), ("VSS", c0 + hw / 2 + hs, c0 + hw / 2 + hs + hw)):
+                if a < zhi and b > zlo: out.append(f"{net} strap {a:.2f}-{b:.2f} on the halo line")
+        return out
+    yw = yi = None
+    for k in range(SLACK_ROWS + 1):
+        t = round(ys[0] + k * ROW_Y, 2)
+        if not screen(t) and not halo(t + MH, True): yw, kw = t, k; break
+    for k in range(SLACK_ROWS + 1):
+        t = round(ys[3] - k * ROW_Y, 2)
+        if not screen(t) and not halo(t, False): yi, ki = t, k; break
+    if yw is None or yi is None: sys.exit("STOP: no clean row for the weight banks or the image buffer")
+    if yi - (yw + MH) < 2 * MH: sys.exit("STOP: the centre got too short")
+    print(f"weight banks y {ys[0]} -> {yw} (up {kw} rows), image buffer y {ys[3]} -> {yi} (down {ki} rows)")
+    place["u_weight_buf.g_sram[0].u_sram"] = ([xm1, yw], "N")
+    place["u_weight_buf.g_sram[1].u_sram"] = ([xm2, yw], "N")
+    place["u_img_buf.u_sram"] = ([xm2, yi], "FS")
     boxes = {n: (p[0], p[1], p[0] + MW, p[1] + MH) for n, (p, o) in place.items()}
     for n, (x0, y0, x1, y1) in boxes.items():
         if x0 < cx0 - 0.01 or y0 < cy0 - 0.01 or x1 > cx1 + 0.01 or y1 > cy1 + 0.01: sys.exit(f"STOP: {n} leaves the core")
@@ -98,7 +119,7 @@ def main():
     c["DIE_AREA"] = [0, 0, W, H]; c["CORE_AREA"] = [cx0, cy0, cx1, cy1]
     c["FP_PIN_ORDER_CFG"] = "dir::" + os.path.basename(PIN_FILE)
     c["_COMMENT_RING_VARIANT"] = (f"Stage 2.6 ring floorplan: config.json with the 11 SRAMs on the die edges (write port out, read port in), "
-                                  f"logic in the middle, all pins on the north edge, channel {ch:g} um, edge {e:g} um"
+                                  f"logic in the middle, all pins on the north edge, channel {ch:g} um, edge {e:g} um, weight row {yw} and image row {yi} screened against the halo-line straps on the side facing the centre only"
                                   f", row shifts {','.join(f'{r}:{n}' for r, n in sorted(shifts.items()))}; "
                                   f"written by scripts/floorplan/make_ring_variant.py; every other key as in config.json.")
     core = cw * chh; free = core - 11 * MW * MH

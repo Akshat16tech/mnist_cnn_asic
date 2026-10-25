@@ -228,21 +228,21 @@
                 "u_img_buf.u_sram": {
                     "location": [
                         1061.22,
-                        1539.52
+                        1536.8
                     ],
                     "orientation": "FS"
                 },
                 "u_weight_buf.g_sram[0].u_sram": {
                     "location": [
                         565.8,
-                        73.44
+                        97.92
                     ],
                     "orientation": "N"
                 },
                 "u_weight_buf.g_sram[1].u_sram": {
                     "location": [
                         1061.22,
-                        73.44
+                        97.92
                     ],
                     "orientation": "N"
                 }
@@ -258,5 +258,5 @@
         0.3
     ],
     "FP_PIN_ORDER_CFG": "dir::pin_order_ring_n.cfg",
-    "_COMMENT_RING_VARIANT": "Stage 2.6 ring floorplan: config.json with the 11 SRAMs on the die edges (write port out, read port in), logic in the middle, all pins on the north edge, channel 40 um, edge 40 um, row shifts 1:0,2:0,3:2,4:2; written by scripts/floorplan/make_ring_variant.py; every other key as in config.json."
+    "_COMMENT_RING_VARIANT": "Stage 2.6 ring floorplan: config.json with the 11 SRAMs on the die edges (write port out, read port in), logic in the middle, all pins on the north edge, channel 40 um, edge 40 um, weight row 97.92 and image row 1536.8 clear of the halo-line straps, row shifts 1:0,2:0,3:2,4:2; written by scripts/floorplan/make_ring_variant.py; every other key as in config.json."
 }
