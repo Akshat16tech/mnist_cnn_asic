@@ -1,0 +1,47 @@
+== worst input-port hold and setup paths per corner (from step 99 reports)
+   inhold  max_ff_n40C_1v95   p89_19ns_ring_c40h10         s_arvalid      -> _29249_      slack 0.5371
+   inhold  max_ss_100C_1v60   p89_19ns_ring_c40h10         s_bready       -> _29248_      slack 0.1722
+   inhold  max_tt_025C_1v80   p89_19ns_ring_c40h10         s_bready       -> _29248_      slack 0.3974
+   inhold  min_ff_n40C_1v95   p89_19ns_ring_c40h10         s_arvalid      -> _29249_      slack 0.6505
+   inhold  min_ss_100C_1v60   p89_19ns_ring_c40h10         s_bready       -> _29248_      slack 0.3382
+   inhold  min_tt_025C_1v80   p89_19ns_ring_c40h10         s_bready       -> _29248_      slack 0.5110
+   inhold  nom_ff_n40C_1v95   p89_19ns_ring_c40h10         s_arvalid      -> _29249_      slack 0.5979
+   inhold  nom_ss_100C_1v60   p89_19ns_ring_c40h10         s_bready       -> _29248_      slack 0.2669
+   inhold  nom_tt_025C_1v80   p89_19ns_ring_c40h10         s_bready       -> _29248_      slack 0.4624
+   inhold  max_ff_n40C_1v95   p98_19ns_ring_c40h10_clk43   s_awaddr[2]    -> _29192_      slack 0.5672
+   inhold  max_ss_100C_1v60   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _31097_      slack 0.2281
+   inhold  max_tt_025C_1v80   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _31097_      slack 0.4027
+   inhold  min_ff_n40C_1v95   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _31097_      slack 0.6558
+   inhold  min_ss_100C_1v60   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _31097_      slack 0.4256
+   inhold  min_tt_025C_1v80   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _31097_      slack 0.5219
+   inhold  nom_ff_n40C_1v95   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _31097_      slack 0.6157
+   inhold  nom_ss_100C_1v60   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _31097_      slack 0.3310
+   inhold  nom_tt_025C_1v80   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _31097_      slack 0.4662
+   insetup max_ff_n40C_1v95   p89_19ns_ring_c40h10         s_wvalid       -> _29170_      slack 7.9035
+   insetup max_ss_100C_1v60   p89_19ns_ring_c40h10         s_wvalid       -> _29170_      slack 5.0142
+   insetup max_tt_025C_1v80   p89_19ns_ring_c40h10         s_wvalid       -> _29170_      slack 7.2457
+   insetup min_ff_n40C_1v95   p89_19ns_ring_c40h10         s_wvalid       -> _29170_      slack 7.8767
+   insetup min_ss_100C_1v60   p89_19ns_ring_c40h10         s_wvalid       -> _29170_      slack 4.9711
+   insetup min_tt_025C_1v80   p89_19ns_ring_c40h10         s_wvalid       -> _29170_      slack 7.2142
+   insetup nom_ff_n40C_1v95   p89_19ns_ring_c40h10         s_wvalid       -> _29170_      slack 7.8883
+   insetup nom_ss_100C_1v60   p89_19ns_ring_c40h10         s_wvalid       -> _29170_      slack 4.9816
+   insetup nom_tt_025C_1v80   p89_19ns_ring_c40h10         s_wvalid       -> _29170_      slack 7.2233
+   insetup max_ff_n40C_1v95   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _29164_      slack 8.0151
+   insetup max_ss_100C_1v60   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _29164_      slack 5.3560
+   insetup max_tt_025C_1v80   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _29164_      slack 7.4272
+   insetup min_ff_n40C_1v95   p98_19ns_ring_c40h10_clk43   s_araddr[1]    -> _31721_      slack 7.9716
+   insetup min_ss_100C_1v60   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _29164_      slack 5.2811
+   insetup min_tt_025C_1v80   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _29164_      slack 7.3712
+   insetup nom_ff_n40C_1v95   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _29164_      slack 7.9865
+   insetup nom_ss_100C_1v60   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _29164_      slack 5.2987
+   insetup nom_tt_025C_1v80   p98_19ns_ring_c40h10_clk43   s_wvalid       -> _29164_      slack 7.3874
+== clock buffer arrivals by tree level, max_ss_100C_1v60 (late rise at buffer input A; level from the instance name)
+   p89_19ns_ring_c40h10: clkbuf_0_clk A late/early None  X late/early None  buffers 0
+   p98_19ns_ring_c40h10_clk43: clkbuf_0_clk A late/early None  X late/early None  buffers 0
+== clock buffer arrivals by tree level, min_ff_n40C_1v95 (late rise at buffer input A; level from the instance name)
+   p89_19ns_ring_c40h10: clkbuf_0_clk A late/early None  X late/early None  buffers 0
+   p98_19ns_ring_c40h10_clk43: clkbuf_0_clk A late/early None  X late/early None  buffers 0
+== max cap violators in p98 (checks.rpt, every corner)
+   max_ff_n40C_1v95   u_feat_buf.g_sram[5].u_sram/dout1[6] 0.027560 0.027899 -0.000339 (VIOLATED)
+   max_ss_100C_1v60   u_feat_buf.g_sram[5].u_sram/dout1[6] 0.027560 0.027988 -0.000428 (VIOLATED)
+   max_tt_025C_1v80   u_feat_buf.g_sram[5].u_sram/dout1[6] 0.027560 0.027930 -0.000370 (VIOLATED)

@@ -1,0 +1,45 @@
+Startpoint: s_wvalid (input port clocked by clk)
+Endpoint: _29164_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   9.4590    9.4590 ^ input external delay
+   0.0400    9.4990 ^ s_wvalid (in)
+   1.1583   10.6573 ^ hold137/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.3090   10.9664 ^ input46/X (sky130_fd_sc_hd__buf_8)
+   0.3373   11.3037 ^ wire3139/X (sky130_fd_sc_hd__buf_12)
+   0.4461   11.7498 v _15812_/Y (sky130_fd_sc_hd__nand3_4)
+   0.5163   12.2661 v fanout94/X (sky130_fd_sc_hd__buf_4)
+   0.5070   12.7732 v _15833_/X (sky130_fd_sc_hd__or2_1)
+   1.1902   13.9634 v hold107/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.2469   14.2102 v _15834_/X (sky130_fd_sc_hd__o211a_1)
+   1.1637   15.3739 v hold108/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.0001   15.3740 v _29164_/D (sky130_fd_sc_hd__dfxtp_1)
+            15.3740   data arrival time
+
+  19.0000   19.0000   clock clk (rise edge)
+   0.0000   19.0000   clock source latency
+   0.0000   19.0000 ^ clk (in)
+   0.3945   19.3945 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.4181   19.8126 ^ clkbuf_1_1_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.3975   20.2101 ^ clkbuf_2_3_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.3588   20.5689 ^ clkbuf_3_7_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.2798   20.8487 ^ clkbuf_4_15_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.3045   21.1532 ^ clkbuf_5_30__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.2921   21.4452 ^ clkbuf_leaf_120_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.0005   21.4457 ^ _29164_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.5000   20.9457   clock uncertainty
+   0.0000   20.9457   clock reconvergence pessimism
+  -0.2730   20.6727   library setup time
+            20.6727   data required time
+-------------------------------------------------------------
+            20.6727   data required time
+           -15.3740   data arrival time
+-------------------------------------------------------------
+             5.2987   slack (MET)
+
+

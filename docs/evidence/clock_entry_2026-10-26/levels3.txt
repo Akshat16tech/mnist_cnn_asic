@@ -1,0 +1,20 @@
+== clock buffer input arrivals by tree level, max_ss_100C_1v60 (late rise, ns; level from the instance name)
+   p89_19ns_ring_c40h10: rc 0  clkbuf_0_clk A late/early (0.04978, 0.045039)  X late/early (0.505274, 0.457152)  buffers 297
+   p98_19ns_ring_c40h10_clk43: rc 0  clkbuf_0_clk A late/early (0.018799, 0.017008)  X late/early (0.452852, 0.409723)  buffers 295
+   level 0     n   1 mean 0.0498 min 0.0498 max 0.0498 | n   1 mean 0.0188 min 0.0188 max 0.0188
+   level 1     n   2 mean 0.5163 min 0.5154 max 0.5172 | n   2 mean 0.4638 min 0.4633 max 0.4643
+   level 2     n   4 mean 0.9745 min 0.9705 max 0.9775 | n   4 mean 0.9499 min 0.9326 max 0.9660
+   level 3     n   8 mean 1.4186 min 1.3690 max 1.4635 | n   8 mean 1.4240 min 1.3581 max 1.4859
+   level 4     n  16 mean 1.8776 min 1.7826 max 1.9648 | n  16 mean 1.8831 min 1.7914 max 1.9808
+   level 5     n  32 mean 2.2656 min 2.1473 max 2.3655 | n  32 mean 2.2622 min 2.1455 max 2.3793
+   level leaf  n 234 mean 2.6784 min 2.5000 max 2.8566 | n 232 mean 2.6812 min 2.4862 max 2.8608
+== clock buffer input arrivals by tree level, min_ff_n40C_1v95 (late rise, ns; level from the instance name)
+   p89_19ns_ring_c40h10: rc 0  clkbuf_0_clk A late/early (0.030264, 0.027381)  X late/early (0.216804, 0.196156)  buffers 297
+   p98_19ns_ring_c40h10_clk43: rc 0  clkbuf_0_clk A late/early (0.010981, 0.009936)  X late/early (0.193282, 0.174875)  buffers 295
+   level 0     n   1 mean 0.0303 min 0.0303 max 0.0303 | n   1 mean 0.0110 min 0.0110 max 0.0110
+   level 1     n   2 mean 0.2194 min 0.2193 max 0.2194 | n   2 mean 0.1959 min 0.1959 max 0.1960
+   level 2     n   4 mean 0.3848 min 0.3832 max 0.3859 | n   4 mean 0.3698 min 0.3644 max 0.3751
+   level 3     n   8 mean 0.5427 min 0.5222 max 0.5610 | n   8 mean 0.5371 min 0.5128 max 0.5582
+   level 4     n  16 mean 0.7081 min 0.6742 max 0.7391 | n  16 mean 0.7010 min 0.6666 max 0.7293
+   level 5     n  32 mean 0.8424 min 0.8011 max 0.8838 | n  32 mean 0.8327 min 0.7886 max 0.8672
+   level leaf  n 234 mean 1.0001 min 0.9340 max 1.0710 | n 232 mean 0.9927 min 0.9189 max 1.0596

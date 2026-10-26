@@ -1,0 +1,44 @@
+WS_SETUP
+worst slack 6.3933
+WS_HOLD
+worst slack 0.3679
+SKEW_SETUP
+Clock clk
+ 1.9047 source latency _29429_/CLK ^
+-1.3670 target latency u_feat_buf.g_sram[2].u_sram/clk1 ^
+ 0.5000 clock uncertainty
+-0.0329 CRPR
+--------------
+ 1.0048 setup skew
+
+SKEW_HOLD
+Clock clk
+ 1.3262 source latency u_feat_buf.g_sram[6].u_sram/clk1 v
+-1.9175 target latency _29741_/CLK ^
+-0.2500 clock uncertainty
+-0.0579 CRPR
+--------------
+-0.8992 hold skew
+
+LATENCY
+Clock clk
+rise -> rise
+    min     max
+ 0.0000  0.0000 source latency
+ 1.3670         network latency u_feat_buf.g_sram[2].u_sram/clk1
+         1.9472 network latency u_weight_buf.g_sram[1].u_sram/clk1
+---------------
+ 1.3670  1.9472 latency
+         0.5802 skew
+
+fall -> fall
+    min     max
+ 0.0000  0.0000 source latency
+ 1.3262         network latency u_feat_buf.g_sram[6].u_sram/clk1
+         1.8382 network latency u_weight_buf.g_sram[1].u_sram/clk1
+---------------
+ 1.3262  1.8382 latency
+         0.5120 skew
+
+
+END_LATENCY

@@ -1,0 +1,14 @@
+== step-100 log, 20 lines; error/warning lines:
+   last: ['15# __libc_start_main in /lib/x86_64-linux-gnu/libc.so.6', '16# _start in openroad', 'timeout: the monitored command dumped core']
+   pattern get_cells clkbuf_*                       -> 295 clkbuf_leaf_0_clk
+   pattern get_cells -hierarchical clkbuf_*         -> 295 clkbuf_leaf_0_clk
+   pattern get_cells *clkbuf*                       -> 296 clkbuf_leaf_0_clk
+   pattern get_pins clkbuf_*/A                      -> 295 clkbuf_leaf_0_clk/A
+   pattern get_pins -of_objects [get_nets clk]      -> 2 ANTENNA_clkbuf_0_clk_A/DIODE
+== using: get_cells clkbuf_*
+== clock buffer input arrivals by tree level, max_ss_100C_1v60 (late rise, ns; level from the instance name)
+   p89_19ns_ring_c40h10: clkbuf_0_clk A late/early None  X late/early None  buffers 0
+   p98_19ns_ring_c40h10_clk43: clkbuf_0_clk A late/early None  X late/early None  buffers 0
+== clock buffer input arrivals by tree level, min_ff_n40C_1v95 (late rise, ns; level from the instance name)
+   p89_19ns_ring_c40h10: clkbuf_0_clk A late/early None  X late/early None  buffers 0
+   p98_19ns_ring_c40h10_clk43: clkbuf_0_clk A late/early None  X late/early None  buffers 0

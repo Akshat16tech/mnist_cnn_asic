@@ -1,0 +1,230 @@
+== p89_19ns_ring_c40h10 | sdc derate lines 2 ['set_timing_derate -early 0.9500', 'set_timing_derate -late 1.0500']
+  nom_tt_025C_1v80   rc 0   9 s  ws 6.4304/0.3783 flow 6.4304/0.3783 gate ok  flops 2753 srampins 22
+  min_tt_025C_1v80   rc 0   7 s  ws 6.4726/0.3703 flow 6.4726/0.3703 gate ok  flops 2753 srampins 22
+  max_tt_025C_1v80   rc 0   8 s  ws 6.3994/0.3819 flow 6.3994/0.3819 gate ok  flops 2753 srampins 22
+  nom_ss_100C_1v60   rc 0   8 s  ws 2.4915/0.2669 flow 2.4915/0.2669 gate ok  flops 2753 srampins 22
+  min_ss_100C_1v60   rc 0   9 s  ws 2.7557/0.3382 flow 2.7557/0.3382 gate ok  flops 2753 srampins 22
+  max_ss_100C_1v60   rc 0   7 s  ws 2.2199/0.1722 flow 2.2199/0.1722 gate ok  flops 2753 srampins 22
+  nom_ff_n40C_1v95   rc 0   7 s  ws 7.1874/0.1453 flow 7.1874/0.1453 gate ok  flops 2753 srampins 22
+  min_ff_n40C_1v95   rc 0   7 s  ws 7.2316/0.1402 flow 7.2316/0.1402 gate ok  flops 2753 srampins 22
+  max_ff_n40C_1v95   rc 0   7 s  ws 7.1476/0.1469 flow 7.1476/0.1469 gate ok  flops 2753 srampins 22
+== p98_19ns_ring_c40h10_clk43 | sdc derate lines 2 ['set_timing_derate -early 0.9500', 'set_timing_derate -late 1.0500']
+  nom_tt_025C_1v80   rc 0   8 s  ws 6.4484/0.3697 flow 6.4484/0.3697 gate ok  flops 2753 srampins 22
+  min_tt_025C_1v80   rc 0   7 s  ws 6.4924/0.3526 flow 6.4924/0.3526 gate ok  flops 2753 srampins 22
+  max_tt_025C_1v80   rc 0   8 s  ws 6.4329/0.3567 flow 6.4329/0.3567 gate ok  flops 2753 srampins 22
+  nom_ss_100C_1v60   rc 0   7 s  ws 2.0368/0.3310 flow 2.0368/0.3310 gate ok  flops 2753 srampins 22
+  min_ss_100C_1v60   rc 0   7 s  ws 2.3243/0.4256 flow 2.3243/0.4256 gate ok  flops 2753 srampins 22
+  max_ss_100C_1v60   rc 0   7 s  ws 1.8060/0.2281 flow 1.8060/0.2281 gate ok  flops 2753 srampins 22
+  nom_ff_n40C_1v95   rc 0   7 s  ws 7.2092/0.1314 flow 7.2092/0.1314 gate ok  flops 2753 srampins 22
+  min_ff_n40C_1v95   rc 0   7 s  ws 7.2497/0.1306 flow 7.2497/0.1306 gate ok  flops 2753 srampins 22
+  max_ff_n40C_1v95   rc 0   7 s  ws 7.1820/0.1239 flow 7.1820/0.1239 gate ok  flops 2753 srampins 22
+
+GATE all 18 sessions reproduce flow WS within 0.0006 ns with 2753 flop and 22 SRAM clock pins: ok
+
+per corner: p89_19ns_ring_c40h10 / p98_19ns_ring_c40h10_clk43 / |diff|  (ns; fl = flop CLK rise arrival, sr = SRAM clk0/clk1 rise arrival, in_ = worst path from input ports, cap = capture CLK arrival)
+-- nom_tt_025C_1v80 | flow skew metric setup 0.9836671755559081 / 0.9913590229326564
+   fl_late_max     1.8453 / 1.8325 / 0.0128
+   fl_late_min     1.5027 / 1.4567 / 0.0460
+   fl_early_min    1.3596 / 1.3180 / 0.0416
+   fl_late_mean    1.7176 / 1.7090 / 0.0086
+   fl_spread       0.3426 / 0.3758 / 0.0332
+   sr_late_max     1.8379 / 1.8155 / 0.0224
+   sr_late_min     1.4155 / 1.4145 / 0.0010
+   skew_s          0.9837 / 0.9914 / 0.0077
+   crpr_s          -0.0304 / -0.0268 / 0.0036
+   skew_h          -0.8564 / -0.8458 / 0.0106
+   crpr_h          -0.0542 / -0.0508 / 0.0034
+   in_hold_slack   0.4624 / 0.4662 / 0.0038
+   in_hold_cap     1.7127 / 1.6717 / 0.0410
+   in_setup_slack  7.2233 / 7.3874 / 0.1641
+   in_setup_cap    20.5155 / 20.4276 / 0.0879
+-- min_tt_025C_1v80 | flow skew metric setup 0.9579921571622876 / 0.9582932496550814
+   fl_late_max     1.7598 / 1.7443 / 0.0155
+   fl_late_min     1.4300 / 1.3923 / 0.0377
+   fl_early_min    1.2938 / 1.2597 / 0.0341
+   fl_late_mean    1.6376 / 1.6311 / 0.0065
+   fl_spread       0.3298 / 0.3520 / 0.0222
+   sr_late_max     1.7494 / 1.7308 / 0.0185
+   sr_late_min     1.3508 / 1.3483 / 0.0025
+   skew_s          0.9580 / 0.9583 / 0.0003
+   crpr_s          -0.0284 / -0.0255 / 0.0029
+   skew_h          -0.8123 / -0.8061 / 0.0062
+   crpr_h          -0.0510 / -0.0488 / 0.0022
+   in_hold_slack   0.5110 / 0.5219 / 0.0109
+   in_hold_cap     1.6360 / 1.5984 / 0.0376
+   in_setup_slack  7.2142 / 7.3712 / 0.1570
+   in_setup_cap    20.4475 / 20.3658 / 0.0817
+-- max_tt_025C_1v80 | flow skew metric setup 1.0148437932813519 / 1.0418679547326533
+   fl_late_max     1.9215 / 1.9372 / 0.0157
+   fl_late_min     1.5799 / 1.5251 / 0.0548
+   fl_early_min    1.4294 / 1.3798 / 0.0496
+   fl_late_mean    1.8002 / 1.7918 / 0.0084
+   fl_spread       0.3416 / 0.4121 / 0.0706
+   sr_late_max     1.9283 / 1.9079 / 0.0203
+   sr_late_min     1.4829 / 1.4841 / 0.0012
+   skew_s          1.0148 / 1.0419 / 0.0271
+   crpr_s          -0.0323 / -0.0279 / 0.0044
+   skew_h          -0.9051 / -0.8965 / 0.0086
+   crpr_h          -0.0570 / -0.0526 / 0.0044
+   in_hold_slack   0.3974 / 0.4027 / 0.0053
+   in_hold_cap     1.7953 / 1.7506 / 0.0447
+   in_setup_slack  7.2457 / 7.4272 / 0.1815
+   in_setup_cap    20.5820 / 20.4954 / 0.0866
+-- nom_ss_100C_1v60 | flow skew metric setup 1.332368697527389 / 1.3394883359410623
+   fl_late_max     3.1576 / 3.1370 / 0.0205
+   fl_late_min     2.5231 / 2.4943 / 0.0288
+   fl_early_min    2.2828 / 2.2568 / 0.0261
+   fl_late_mean    2.9249 / 2.9280 / 0.0031
+   fl_spread       0.6345 / 0.6427 / 0.0083
+   sr_late_max     3.1364 / 3.1188 / 0.0177
+   sr_late_min     2.4015 / 2.4112 / 0.0096
+   skew_s          1.3324 / 1.3395 / 0.0071
+   crpr_s          -0.0457 / -0.0415 / 0.0042
+   skew_h          -1.2996 / -1.2931 / 0.0065
+   crpr_h          -0.0848 / -0.0820 / 0.0028
+   in_hold_slack   0.2669 / 0.3310 / 0.0641
+   in_hold_cap     2.9142 / 2.8656 / 0.0486
+   in_setup_slack  4.9816 / 5.2987 / 0.3171
+   in_setup_cap    21.5741 / 21.4457 / 0.1284
+-- min_ss_100C_1v60 | flow skew metric setup 1.2902352884620403 / 1.283615472468189
+   fl_late_max     3.0194 / 2.9945 / 0.0249
+   fl_late_min     2.4150 / 2.3893 / 0.0257
+   fl_early_min    2.1850 / 2.1617 / 0.0232
+   fl_late_mean    2.8007 / 2.8035 / 0.0027
+   fl_spread       0.6044 / 0.6052 / 0.0008
+   sr_late_max     2.9971 / 2.9815 / 0.0157
+   sr_late_min     2.3034 / 2.3093 / 0.0059
+   skew_s          1.2902 / 1.2836 / 0.0066
+   crpr_s          -0.0429 / -0.0396 / 0.0033
+   skew_h          -1.2305 / -1.2224 / 0.0081
+   crpr_h          -0.0810 / -0.0788 / 0.0022
+   in_hold_slack   0.3382 / 0.4256 / 0.0874
+   in_hold_cap     2.7954 / 2.7490 / 0.0464
+   in_setup_slack  4.9711 / 5.2811 / 0.3100
+   in_setup_cap    21.4689 / 21.3494 / 0.1195
+-- max_ss_100C_1v60 | flow skew metric setup 1.3825425640090776 / 1.4196975108466017
+   fl_late_max     3.2727 / 3.3023 / 0.0296
+   fl_late_min     2.6327 / 2.6009 / 0.0319
+   fl_early_min    2.3820 / 2.3532 / 0.0288
+   fl_late_mean    3.0488 / 3.0567 / 0.0078
+   fl_spread       0.6400 / 0.7014 / 0.0614
+   sr_late_max     3.2740 / 3.2642 / 0.0098
+   sr_late_min     2.5020 / 2.5233 / 0.0213
+   skew_s          1.3825 / 1.4197 / 0.0372
+   crpr_s          -0.0481 / -0.0431 / 0.0050
+   skew_h          -1.3788 / -1.3773 / 0.0015
+   crpr_h          -0.0883 / -0.0850 / 0.0033
+   in_hold_slack   0.1722 / 0.2281 / 0.0559
+   in_hold_cap     3.0379 / 2.9868 / 0.0511
+   in_setup_slack  5.0142 / 5.3560 / 0.3418
+   in_setup_cap    21.6692 / 21.5493 / 0.1199
+-- nom_ff_n40C_1v95 | flow skew metric setup 0.8377454522765624 / 0.843480142938998
+   fl_late_max     1.2758 / 1.2691 / 0.0067
+   fl_late_min     1.0572 / 1.0099 / 0.0473
+   fl_early_min    0.9565 / 0.9137 / 0.0428
+   fl_late_mean    1.1939 / 1.1852 / 0.0088
+   fl_spread       0.2186 / 0.2592 / 0.0406
+   sr_late_max     1.2715 / 1.2514 / 0.0201
+   sr_late_min     0.9851 / 0.9845 / 0.0006
+   skew_s          0.8377 / 0.8435 / 0.0058
+   crpr_s          -0.0223 / -0.0194 / 0.0029
+   skew_h          -0.6489 / -0.6454 / 0.0035
+   crpr_h          -0.0384 / -0.0366 / 0.0018
+   in_hold_slack   0.5979 / 0.6157 / 0.0178
+   in_hold_cap     1.0572 / 1.1605 / 0.1033
+   in_setup_slack  7.8883 / 7.9865 / 0.0982
+   in_setup_cap    20.0567 / 19.9887 / 0.0680
+-- min_ff_n40C_1v95 | flow skew metric setup 0.8192792787191667 / 0.8212732948389394
+   fl_late_max     1.2138 / 1.2063 / 0.0075
+   fl_late_min     0.9994 / 0.9618 / 0.0376
+   fl_early_min    0.9043 / 0.8702 / 0.0340
+   fl_late_mean    1.1337 / 1.1280 / 0.0058
+   fl_spread       0.2144 / 0.2444 / 0.0301
+   sr_late_max     1.2059 / 1.1909 / 0.0150
+   sr_late_min     0.9354 / 0.9354 / 0.0000
+   skew_s          0.8193 / 0.8213 / 0.0020
+   crpr_s          -0.0206 / -0.0184 / 0.0022
+   skew_h          -0.6209 / -0.6176 / 0.0033
+   crpr_h          -0.0361 / -0.0347 / 0.0014
+   in_hold_slack   0.6505 / 0.6558 / 0.0053
+   in_hold_cap     0.9994 / 1.1052 / 0.1058
+   in_setup_slack  7.8767 / 7.9716 / 0.0949
+   in_setup_cap    20.0038 / 20.0362 / 0.0324
+-- max_ff_n40C_1v95 | flow skew metric setup 0.8593438426307668 / 0.8777197550537076
+   fl_late_max     1.3372 / 1.3427 / 0.0055
+   fl_late_min     1.1209 / 1.0604 / 0.0604
+   fl_early_min    1.0141 / 0.9595 / 0.0547
+   fl_late_mean    1.2566 / 1.2460 / 0.0106
+   fl_spread       0.2163 / 0.2822 / 0.0659
+   sr_late_max     1.3399 / 1.3174 / 0.0225
+   sr_late_min     1.0360 / 1.0358 / 0.0002
+   skew_s          0.8593 / 0.8777 / 0.0184
+   crpr_s          -0.0236 / -0.0201 / 0.0035
+   skew_h          -0.6804 / -0.6758 / 0.0046
+   crpr_h          -0.0406 / -0.0382 / 0.0024
+   in_hold_slack   0.5371 / 0.5672 / 0.0301
+   in_hold_cap     1.1209 / 1.2625 / 0.1416
+   in_setup_slack  7.9035 / 8.0151 / 0.1116
+   in_setup_cap    20.1085 / 20.0386 / 0.0699
+
+report_clock_latency, p89_19ns_ring_c40h10 max_ss, first lines:
+    Clock clk
+    rise -> rise
+        min     max
+     0.0000  0.0000 source latency
+     2.2637         network latency u_feat_buf.g_sram[2].u_sram/clk1
+             3.2740 network latency u_weight_buf.g_sram[1].u_sram/clk1
+    ---------------
+     2.2637  3.2740 latency
+worst input-port paths at max_ss, p89_19ns_ring_c40h10: hold ('s_bready', '_29248_') | setup ('s_wvalid', '_29170_')
+
+SRAM clock pins at max_ss (late rise arrival) p89_19ns_ring_c40h10 / p98_19ns_ring_c40h10_clk43:
+   u_feat_buf.g_sram[0].u_sram/clk0                 2.9119 / 2.9091
+   u_feat_buf.g_sram[0].u_sram/clk1                 2.8373 / 2.8367
+   u_feat_buf.g_sram[1].u_sram/clk0                 2.8895 / 2.8879
+   u_feat_buf.g_sram[1].u_sram/clk1                 2.7425 / 2.7995
+   u_feat_buf.g_sram[2].u_sram/clk0                 2.9194 / 2.8158
+   u_feat_buf.g_sram[2].u_sram/clk1                 2.5020 / 2.5267
+   u_feat_buf.g_sram[3].u_sram/clk0                 2.6419 / 3.0473
+   u_feat_buf.g_sram[3].u_sram/clk1                 2.5762 / 2.6008
+   u_feat_buf.g_sram[4].u_sram/clk0                 2.9166 / 2.9323
+   u_feat_buf.g_sram[4].u_sram/clk1                 3.2739 / 3.2642
+   u_feat_buf.g_sram[5].u_sram/clk0                 2.8952 / 2.9110
+   u_feat_buf.g_sram[5].u_sram/clk1                 2.8009 / 2.8231
+   u_feat_buf.g_sram[6].u_sram/clk0                 2.8051 / 2.8192
+   u_feat_buf.g_sram[6].u_sram/clk1                 2.5057 / 2.5233
+   u_feat_buf.g_sram[7].u_sram/clk0                 2.6110 / 2.5463
+   u_feat_buf.g_sram[7].u_sram/clk1                 2.8354 / 2.8205
+   u_img_buf.u_sram/clk0                            3.0733 / 3.0023
+   u_img_buf.u_sram/clk1                            2.8356 / 2.8206
+   u_weight_buf.g_sram[0].u_sram/clk0               2.8468 / 2.8465
+   u_weight_buf.g_sram[0].u_sram/clk1               2.7842 / 2.7092
+   u_weight_buf.g_sram[1].u_sram/clk0               2.8439 / 2.8860
+   u_weight_buf.g_sram[1].u_sram/clk1               3.2740 / 3.2642
+
+clock wire (DEF parse):
+   p89_19ns_ring_c40h10 DEF total 1231452 vs route__wirelength 1231452 GATE ok | clock nets 298 total 58958.2 um | root net clk 2010.0 um | longest clk 2010.0, clknet_5_0__leaf_clk 1627.2, clknet_5_21__leaf_clk 1613.8
+   p98_19ns_ring_c40h10_clk43 DEF total 1229443 vs route__wirelength 1229442 GATE ok | clock nets 296 total 59783.1 um | root net clk 1001.2 um | longest clknet_5_0__leaf_clk 1863.6, clknet_5_21__leaf_clk 1719.8, clknet_5_27__leaf_clk 1175.9
+
+signoff metrics (A / B):
+   antenna__violating__nets                             52 / 41
+   antenna__violating__pins                             56 / 47
+   design__instance__count                              47740 / 47710
+   design__lvs_error__count                             0 / 0
+   design__max_cap_violation__count                     0 / 1
+   design__max_fanout_violation__count                  1 / 0
+   design__max_slew_violation__count                    238 / 256
+   design__xor_difference__count                        0 / 0
+   klayout__drc_error__count                            0 / 0
+   power__total                                         0.037215255200862885 / 0.03735451400279999
+   route__antenna_violation__count                      52 / 41
+   route__drc_errors                                    0 / 0
+   route__wirelength                                    1231452 / 1229442
+   timing__hold__tns                                    0 / 0
+   timing__hold__ws                                     0.1401877542618965 / 0.1239038906545753
+   timing__hold__ws__corner:max_ss_100C_1v60            0.17217938673276786 / 0.22809799139554926
+   timing__setup__tns                                   0 / 0
+   timing__setup__ws                                    2.2199398503352707 / 1.8060469186924815
+   timing__setup__ws__corner:max_ss_100C_1v60           2.2199398503352707 / 1.8060469186924815
+   p89_19ns_ring_c40h10 root buffer sky130_fd_sc_hd__clkbuf_16 at (1041.90, 1066.24) | clk pin at (21.39, 2057.56)
+   p98_19ns_ring_c40h10_clk43 root buffer sky130_fd_sc_hd__clkbuf_16 at (1041.90, 1066.24) | clk pin at (1030.17, 2057.56)

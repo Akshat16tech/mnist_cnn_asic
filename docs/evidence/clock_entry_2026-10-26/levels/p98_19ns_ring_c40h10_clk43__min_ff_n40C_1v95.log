@@ -1,0 +1,20 @@
+Signal 11 received
+Stack trace:
+ 0# 0x00006222BE51488D in openroad
+ 1# 0x00007ADF94242520 in /lib/x86_64-linux-gnu/libc.so.6
+ 2# sta::Graph::pinVertices(sta::Pin const*, sta::Vertex*&, sta::Vertex*&) const in openroad
+ 3# sta::Sta::pinArrival(sta::Pin const*, sta::RiseFall const*, sta::MinMax const*) in openroad
+ 4# sta::getProperty(sta::Pin const*, char const*, sta::Sta*) in openroad
+ 5# 0x00006222BE7064EE in openroad
+ 6# TclNRRunCallbacks in /lib/x86_64-linux-gnu/libtcl8.6.so
+ 7# 0x00007ADF98EBF028 in /lib/x86_64-linux-gnu/libtcl8.6.so
+ 8# Tcl_EvalEx in /lib/x86_64-linux-gnu/libtcl8.6.so
+ 9# Tcl_Eval in /lib/x86_64-linux-gnu/libtcl8.6.so
+10# sta::sourceTclFile(char const*, bool, bool, Tcl_Interp*) in openroad
+11# ord::tclAppInit(Tcl_Interp*) in openroad
+12# Tcl_MainEx in /lib/x86_64-linux-gnu/libtcl8.6.so
+13# main in openroad
+14# 0x00007ADF94229D90 in /lib/x86_64-linux-gnu/libc.so.6
+15# __libc_start_main in /lib/x86_64-linux-gnu/libc.so.6
+16# _start in openroad
+timeout: the monitored command dumped core
