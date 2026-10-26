@@ -17,3 +17,5 @@ The run folders that ledger.csv names under ~/scratch were deleted on 2026-10-22
 verified compressed copy (153,390 entries) was made on the author's backup drive, with
 separate archives of p51_19ns and p63_19ns_eco. The numbers each row quotes are in the row
 and in the evidence folders.
+
+hold_buf_count is design__instance__count__hold_buffer, which counts only the hold buffers inserted by the last resizer timing step (D-075). The netlist total is in hold_buf_recount.csv for every run whose final netlist was on disk on 2026-10-26, and `python3 forensics/hold_recount.py -o FILE` rebuilds it.
