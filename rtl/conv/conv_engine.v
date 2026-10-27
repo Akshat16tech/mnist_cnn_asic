@@ -197,9 +197,6 @@ always @(posedge clk) begin
             // With the bound at 35 it got only 8, and tap 8 silently took a
             // copy of tap 7's weight.
             PRELOAD: begin
-                // The outer guard is redundant with the inner ranges (addresses issue only
-                // for pre_cnt < 36); it stays so the synthesized netlist stays bit-identical.
-                if (pre_cnt <= 6'd37)
                 // ---- Address issue: 9 per bank, pre_cnt 0..35 ----
                 if (pre_cnt < 6'd9)
 /* verilator lint_off WIDTHEXPAND */
@@ -215,7 +212,7 @@ always @(posedge clk) begin
                 // ---- Data capture: the word addressed at pre_cnt = k is on rom_data at
                 //      pre_cnt = k + 3, which wbank_*_idx = pre_cnt - N encodes
                 //      (N = 3, 12, 21, 30). ----
-if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
+                if (pre_cnt >= 6'd3 && pre_cnt <= 6'd11)
                     wbank_0[wbank_0_idx] <= rom_data;
                 else if (pre_cnt >= 6'd12 && pre_cnt <= 6'd20)
                     wbank_1[wbank_1_idx] <= rom_data;

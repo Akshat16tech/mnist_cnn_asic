@@ -163,8 +163,27 @@ wire [15:0] weight_rd_addr_w = in_fc ? fc_rom_addr_w : conv_rom_addr_w;
 reg  [31:0] ld_word;
 reg  [2:0]  ld_left;
 wire [15:0] w_low = in_fc ? fc_neuron_base_w : 16'd0;
-assign w_block_w = wword_valid_w || (|ld_left) || (w_loaded >= 14'd14344) ||
+// The two w_loaded compares go into w_full_r one cycle early, from the next
+// w_loaded, so the 32 wword load enables see a flop and one OR gate instead
+// of the adder and compare. w_low is this cycle's value, so for one cycle after
+// w_low moves the register can block longer than the old logic, never shorter.
+wire [13:0] w_loaded_nx = (rst_synced || ctrl_start)     ? 14'd0 :
+                          (!wword_valid_w && (|ld_left)) ? w_loaded + 14'd1 : w_loaded;
+reg w_full_r;
+always @(posedge clk) begin
+    if (rst_synced) w_full_r <= 1'b1;
+    else            w_full_r <= (w_loaded_nx >= 14'd14344) ||
+                                ({2'b00, w_loaded_nx} + 16'd4 > w_low + 16'd2048);
+end
+assign w_block_w = wword_valid_w || (|ld_left) || w_full_r;
+`ifndef SYNTHESIS
+// Old combinational block, simulation only: w_block_w must never be lower.
+wire w_block_old = wword_valid_w || (|ld_left) || (w_loaded >= 14'd14344) ||
                    ({2'b00, w_loaded} + 16'd4 > w_low + 16'd2048);
+always @(posedge clk)
+    if (!rst_synced && w_block_old && !w_block_w)
+        $display("SHADOW MISMATCH w_block at %0t: w_loaded %0d w_low %0d", $time, w_loaded, w_low);
+`endif
 always @(posedge clk) begin
     if (rst_synced || ctrl_start) begin
         ld_left  <= 3'd0;
