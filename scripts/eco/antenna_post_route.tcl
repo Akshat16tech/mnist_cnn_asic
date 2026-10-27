@@ -28,23 +28,27 @@ add_global_connection -net VSS -pin_pattern {^VNB$}
 # Drive-strength ECO (run 10, 2026-09-29): weak x1 drivers that crossed 0.75 ns slew at ss after routing are swapped to x2 here,
 # before the full detailed route, so the router starts from guides that match the new cells. ECO_SWAPS = "inst master inst master ...".
 # Routing setup copied from OpenLane common/grt.tcl with run 10 values: RT met1-met5, GRT_ADJUSTMENT 0.3, layers 0.99/0.3x5, macro extension 0.
-if {[info exists ::env(ECO_SWAPS)] && [string trim $::env(ECO_SWAPS)] ne ""} {
+set _swl [expr {[info exists ::env(ECO_SWAPS)] ? [string trim $::env(ECO_SWAPS)] : ""}]
+# ECO_SPLIT_TCL (path to split_fanout.tcl) splits nets above the signoff fanout before the placement and GRT below.
+set _sp [info exists ::env(ECO_SPLIT_TCL)]
+if {$_swl ne "" || $_sp} {
   set_routing_layers -signal met1-met5 -clock met1-met5
   set_global_routing_layer_adjustment * 0.3
   foreach {l a} {li1 0.99 met1 0.3 met2 0.3 met3 0.3 met4 0.3 met5 0.3} { set_global_routing_layer_adjustment $l $a }
   set_macro_extension 0
   set inc 0; set e "off: swapMaster crashes in the incremental GRT callback, docs/DEBUG_JOURNAL.md D-041"
   if {!$inc} { say "incremental GRT not available ($e); full GRT after the swap" }
-  foreach {iname mname} $::env(ECO_SWAPS) {
+  foreach {iname mname} $_swl {
     set inst [[ord::get_db_block] findInst $iname]; set m [[ord::get_db] findMaster $mname]
     if {$inst eq "NULL" || $inst eq "" || $m eq "NULL" || $m eq ""} { say "STOP swap target missing: $iname $mname"; exit 1 }
     say "swap $iname [[$inst getMaster] getName] -> $mname"
     $inst swapMaster $m
   }
+  if {$_sp} { source $::env(ECO_SPLIT_TCL) }
   detailed_placement
   if {[catch {check_placement -verbose} e]} { say "STOP check_placement after swap: $e"; exit 1 }
   if {$inc} { global_route -end_incremental } else { global_route -congestion_iterations 50 -verbose }
-  say "swaps done ([expr {[llength $::env(ECO_SWAPS)] / 2}] cells, incremental GRT $inc)"
+  say "swaps done ([expr {[llength $_swl] / 2}] cells, split $_sp, incremental GRT $inc)"
 }
 say "diodes at start [ndiodes]; floating power pins [floating]"
 drt drt1; write_db $::env(ECO_DIR)/drt1.odb
