@@ -1,0 +1,31 @@
+OpenROAD ad808fd83c0766ab5e0401381d56d485e92b2845 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+Found 465 unannotated drivers.
+Found 0 partially unannotated drivers.
+PROBE_OK _28972_/CLK arrival_max_rise 3.072261 period 19.000000
+SINKS 2775
+### SKEW_HOLD
+Clock clk
+ 2.2437 source latency u_feat_buf.g_sram[6].u_sram/clk1 v
+-3.2300 target latency _29744_/CLK ^
+-0.2500 clock uncertainty
+-0.0874 CRPR
+--------------
+-1.3237 hold skew
+
+### END_SKEW_HOLD
+### SKEW_SETUP
+Clock clk
+ 3.1854 source latency _29106_/CLK ^
+-2.2991 target latency _29190_/CLK ^
+ 0.5000 clock uncertainty
+-0.0923 CRPR
+--------------
+ 1.2940 setup skew
+
+### END_SKEW_SETUP
