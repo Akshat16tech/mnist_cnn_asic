@@ -31,7 +31,11 @@ add_global_connection -net VSS -pin_pattern {^VNB$}
 set _swl [expr {[info exists ::env(ECO_SWAPS)] ? [string trim $::env(ECO_SWAPS)] : ""}]
 # ECO_SPLIT_TCL (path to split_fanout.tcl) splits nets above the signoff fanout before the placement and GRT below.
 set _sp [info exists ::env(ECO_SPLIT_TCL)]
-if {$_swl ne "" || $_sp} {
+# The split runs first; placement and GRT below run only if it inserted buffers or swaps are set,
+# so with nothing to change the router keeps the flow guides (p114: a GRT rerun cost the ff hold paths 12 ps).
+set sfk 0
+if {$_sp} { source $::env(ECO_SPLIT_TCL) }
+if {$_swl ne "" || $sfk > 0} {
   set_routing_layers -signal met1-met5 -clock met1-met5
   set_global_routing_layer_adjustment * 0.3
   foreach {l a} {li1 0.99 met1 0.3 met2 0.3 met3 0.3 met4 0.3 met5 0.3} { set_global_routing_layer_adjustment $l $a }
@@ -44,11 +48,10 @@ if {$_swl ne "" || $_sp} {
     say "swap $iname [[$inst getMaster] getName] -> $mname"
     $inst swapMaster $m
   }
-  if {$_sp} { source $::env(ECO_SPLIT_TCL) }
   detailed_placement
   if {[catch {check_placement -verbose} e]} { say "STOP check_placement after swap: $e"; exit 1 }
   if {$inc} { global_route -end_incremental } else { global_route -congestion_iterations 50 -verbose }
-  say "swaps done ([expr {[llength $_swl] / 2}] cells, split $_sp, incremental GRT $inc)"
+  say "swaps done ([expr {[llength $_swl] / 2}] cells, split buffers $sfk, incremental GRT $inc)"
 }
 say "diodes at start [ndiodes]; floating power pins [floating]"
 drt drt1; write_db $::env(ECO_DIR)/drt1.odb
