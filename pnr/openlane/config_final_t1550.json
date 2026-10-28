@@ -1,0 +1,262 @@
+{
+    "DESIGN_NAME": "mnist_cnn_top",
+    "PNR_SDC_FILE": "dir::../../syn/constraints_pnr_t1550.sdc",
+    "SIGNOFF_SDC_FILE": "dir::../../syn/constraints_t1550.sdc",
+    "VERILOG_FILES": [
+        "dir::../../rtl/top/mnist_cnn_top.v",
+        "dir::../../rtl/conv/conv_engine.v",
+        "dir::../../rtl/fc/fc_layer.v",
+        "dir::../../rtl/mac/mac_array.v",
+        "dir::../../rtl/mac/mac_unit.v",
+        "dir::../../rtl/memory/weight_buffer.v",
+        "dir::../../rtl/memory/bias_rom.v",
+        "dir::../../rtl/memory/feature_buffer.v",
+        "dir::../../rtl/memory/image_buffer.v",
+        "dir::../../rtl/control/fsm_controller.v",
+        "dir::../../rtl/control/rst_sync.v",
+        "dir::../../rtl/axi/axi_lite_slave.v"
+    ],
+    "VERILOG_POWER_DEFINE": "USE_POWER_PINS",
+    "CLOCK_PORT": "clk",
+    "CLOCK_NET": "clk",
+    "CLOCK_PERIOD": 15.5,
+    "CLOCK_UNCERTAINTY_CONSTRAINT": 0.5,
+    "SYNTH_STRATEGY": "DELAY 3",
+    "MAX_FANOUT_CONSTRAINT": 16,
+    "_COMMENT_OUTPUT_CAP_LOAD": "17.65 is what ABC assumes on each mapped output during technology mapping (see 06-yosys-synthesis/synthesis.abc.sdc, which contains only set_driving_cell and set_load 17.65). syn/constraints.sdc separately sets set_load 0.05 on all_outputs for OpenSTA. Different tools, different quantities, never both consulted by one tool. Not a conflict.",
+    "OUTPUT_CAP_LOAD": 17.65,
+    "SYNTH_HIERARCHY_MODE": "flatten",
+    "_COMMENT_FP_SIZING": "absolute -- DIE_AREA and CORE_AREA govern. FP_CORE_UTIL is INERT: 13-openroad-floorplan logs 'Using the set CORE_AREA; ignoring core margin parameters'. Do not quote FP_CORE_UTIL as this design's utilization; use design__instance__utilization__stdcell.",
+    "FP_SIZING": "absolute",
+    "DIE_AREA": [
+        0,
+        0,
+        2084.08,
+        2058.56
+    ],
+    "CORE_AREA": [
+        30.36,
+        32.64,
+        2053.44,
+        2026.4
+    ],
+    "FP_TAPCELL_DIST": 13,
+    "FP_IO_HLENGTH": 2,
+    "FP_IO_VLENGTH": 2,
+    "FP_PDN_VPITCH": 40,
+    "FP_PDN_HPITCH": 40,
+    "FP_PDN_VWIDTH": 3.0,
+    "FP_PDN_HWIDTH": 3.0,
+    "FP_PDN_ENABLE_RAILS": true,
+    "PL_TARGET_DENSITY_PCT": 40,
+    "MAGICRC": "dir::sky130A.magicrc",
+    "MAGIC_CAPTURE_ERRORS": false,
+    "MAGIC_DRC_USE_GDS": false,
+    "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.15,
+    "_COMMENT_GRT_RESIZER_HOLD_SLACK_MARGIN": "0.1 -> 0.15 on 2026-10-27 (D-077). At 0.1, p114_19ns_ring_c40h10_grt010_ant failed hold at the ff corners after the antenna ECO (nom_ff -0.0087, min_ff -0.0083, max_ff -0.0062 ns); at 0.2 p90_19ns_ring_c40h10_ant kept +0.1402 at min_ff with 872 more hold cells. 0.15 sits between them.",
+    "WIRE_LENGTH_THRESHOLD": 1000,
+    "ERROR_ON_LONG_WIRE": false,
+    "_COMMENT_WIRE_LENGTH_THRESHOLD": "Report-only long-wire list at the wire-repair limit (DESIGN_REPAIR_MAX_WIRE_LENGTH 1000). ERROR_ON_LONG_WIRE is false because clock nets are exempt from wire repair: run 8 route__wirelength__max 1835.38 um is a clock leaf net.",
+    "PL_TIME_DRIVEN": true,
+    "PL_ROUTABILITY_DRIVEN": true,
+    "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
+    "STA_CORNERS": [
+        "nom_tt_025C_1v80",
+        "min_tt_025C_1v80",
+        "max_tt_025C_1v80",
+        "nom_ss_100C_1v60",
+        "min_ss_100C_1v60",
+        "max_ss_100C_1v60",
+        "nom_ff_n40C_1v95",
+        "min_ff_n40C_1v95",
+        "max_ff_n40C_1v95"
+    ],
+    "_COMMENT_RSZ_CORNERS": "2026-09-28 (LIM-23): all 9 PDK corners analysed; resizer repairs at max_ss (slew, setup), max_tt, nom_tt and min_ff (hold). The SRAM has one Liberty (TT_1p8V_25C), mapped to every corner, so SRAM arcs are typical at every corner (LIM-01). Measured on so_9cb842f_eco2 before this change: SS setup +1.667 ns, FF hold +0.312 ns, 949 max-slew violations at SS never repaired.",
+    "RSZ_CORNERS": [
+        "max_ss_100C_1v60",
+        "max_tt_025C_1v80",
+        "nom_tt_025C_1v80",
+        "min_ff_n40C_1v95"
+    ],
+    "TIMING_VIOLATION_CORNERS": [
+        "*"
+    ],
+    "HOLD_VIOLATION_CORNERS": [
+        "*"
+    ],
+    "CTS_CLK_BUFFERS": [
+        "sky130_fd_sc_hd__clkbuf_4",
+        "sky130_fd_sc_hd__clkbuf_8"
+    ],
+    "CTS_SINK_CLUSTERING_SIZE": 13,
+    "CTS_SINK_CLUSTERING_MAX_DIAMETER": 100,
+    "GRT_ALLOW_CONGESTION": false,
+    "GRT_OVERFLOW_ITERS": 50,
+    "GRT_ANTENNA_MARGIN": 25,
+    "GRT_MACRO_EXTENSION": 0,
+    "DRT_OPT_ITERS": 64,
+    "RUN_HEURISTIC_DIODE_INSERTION": false,
+    "DIODE_ON_PORTS": "in",
+    "RUN_ANTENNA_REPAIR": true,
+    "RUN_POST_GRT_RESIZER_TIMING": true,
+    "VDD_NETS": [
+        "VDD"
+    ],
+    "GND_NETS": [
+        "VSS"
+    ],
+    "MAGIC_ZEROIZE_ORIGIN": false,
+    "MAGIC_WRITE_FULL_LEF": false,
+    "MAGIC_MACRO_STD_CELL_SOURCE": "macro",
+    "KLAYOUT_XOR_THREADS": 1,
+    "DESIGN_REPAIR_MAX_WIRE_LENGTH": 1000,
+    "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 1000,
+    "GRT_ANTENNA_ITERS": 5,
+    "RUN_KLAYOUT_XOR": true,
+    "KLAYOUT_XOR_IGNORE_LAYERS": [
+        "235/4",
+        "81/14"
+    ],
+    "RUN_KLAYOUT_DRC": true,
+    "RUN_MAGIC_DRC": false,
+    "CTS_MAX_SLEW": 0.5,
+    "RUN_IRDROP_REPORT": true,
+    "LVS_FLATTEN_CELLS": [
+        "mnist_cnn_top"
+    ],
+    "DESIGN_REPAIR_REMOVE_BUFFERS": false,
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 20,
+    "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 20,
+    "EXTRA_VERILOG_MODELS": [
+        "dir::../../rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v"
+    ],
+    "FP_PPL_MODE": "random_equidistant",
+    "FP_PDN_CFG": "dir::custom_pdn_cfg.tcl",
+    "PDN_MACRO_CONNECTIONS": [
+        ".*u_sram$ vccd1 vssd1 VDD VSS"
+    ],
+    "PDN_CONNECT_MACROS_TO_GRID": true,
+    "PDN_ENABLE_GLOBAL_CONNECTIONS": true,
+    "FP_MACRO_HORIZONTAL_HALO": 10,
+    "FP_MACRO_VERTICAL_HALO": 10.69,
+    "FP_PDN_HORIZONTAL_LAYER": "met5",
+    "FP_PDN_VERTICAL_LAYER": "met4",
+    "FP_PDN_MULTILAYER": true,
+    "FP_PDN_RAIL_LAYER": "met1",
+    "FP_PDN_RAIL_WIDTH": 0.48,
+    "IGNORE_DISCONNECTED_MODULES": [
+        "sky130_fd_sc_hd__conb_1"
+    ],
+    "STA_MACRO_PRIORITIZE_NL": true,
+    "RSZ_DONT_TOUCH_LIST": [],
+    "RUN_POST_GRT_DESIGN_REPAIR": true,
+    "RUN_EQY": false,
+    "MACROS": {
+        "sky130_sram_1kbyte_1rw1r_8x1024_8": {
+            "gds": [
+                "pdk_dir::libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_8x1024_8.gds"
+            ],
+            "lef": [
+                "pdk_dir::libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef"
+            ],
+            "lib": {
+                "*": [
+                    "pdk_dir::libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib"
+                ]
+            },
+            "spice": [
+                "pdk_dir::libs.ref/sky130_sram_macros/spice/sky130_sram_1kbyte_1rw1r_8x1024_8.spice"
+            ],
+            "nl": [],
+            "instances": {
+                "u_feat_buf.g_sram[0].u_sram": {
+                    "location": [
+                        70.38,
+                        75.97
+                    ],
+                    "orientation": "N"
+                },
+                "u_feat_buf.g_sram[1].u_sram": {
+                    "location": [
+                        70.38,
+                        560.13
+                    ],
+                    "orientation": "N"
+                },
+                "u_feat_buf.g_sram[2].u_sram": {
+                    "location": [
+                        70.38,
+                        1049.73
+                    ],
+                    "orientation": "N"
+                },
+                "u_feat_buf.g_sram[3].u_sram": {
+                    "location": [
+                        70.38,
+                        1531.17
+                    ],
+                    "orientation": "FS"
+                },
+                "u_feat_buf.g_sram[4].u_sram": {
+                    "location": [
+                        1558.02,
+                        75.97
+                    ],
+                    "orientation": "FN"
+                },
+                "u_feat_buf.g_sram[5].u_sram": {
+                    "location": [
+                        1558.02,
+                        560.13
+                    ],
+                    "orientation": "FN"
+                },
+                "u_feat_buf.g_sram[6].u_sram": {
+                    "location": [
+                        1558.02,
+                        1049.73
+                    ],
+                    "orientation": "FN"
+                },
+                "u_feat_buf.g_sram[7].u_sram": {
+                    "location": [
+                        1558.02,
+                        1531.17
+                    ],
+                    "orientation": "S"
+                },
+                "u_img_buf.u_sram": {
+                    "location": [
+                        1061.22,
+                        1531.17
+                    ],
+                    "orientation": "FS"
+                },
+                "u_weight_buf.g_sram[0].u_sram": {
+                    "location": [
+                        565.8,
+                        95.01
+                    ],
+                    "orientation": "N"
+                },
+                "u_weight_buf.g_sram[1].u_sram": {
+                    "location": [
+                        1061.22,
+                        95.01
+                    ],
+                    "orientation": "N"
+                }
+            }
+        }
+    },
+    "GRT_LAYER_ADJUSTMENTS": [
+        0.99,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+    ],
+    "FP_PIN_ORDER_CFG": "dir::pin_order_ring_n.cfg",
+    "_COMMENT_RING_VARIANT": "Stage 2.6 ring floorplan: config.json with the 11 SRAMs on the die edges (write port out, read port in), logic in the middle, all pins on the north edge, channel 40 um, edge 40 um, weight row 97.92 and image row 1536.8 clear of the halo-line straps, row shifts 1:0,2:0,3:2,4:2; written by scripts/floorplan/make_ring_variant.py; every other key as in config.json. Macro halo 10 um instead of 20 (one-variable test against config_ring_c40.json)."
+}

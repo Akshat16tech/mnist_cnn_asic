@@ -16,9 +16,9 @@ multi-output gates
 # TritonRoute skips the LEF58_ENCLOSURE rules of the sky130 tech LEF (via, mcon, via2-via4); signoff DRC (KLayout, hybrid Magic) is 0.
 LEF58_ENCLOSURE with no CUTCLASS is not supported
 # Printed by the mid-PnR STA steps that run before global routing (stamidpnr); no routes exist yet.
-GRT-0097\] No global routing found for nets
+No global routing found for nets
 # The repair wire limit (1000 um) is set below the critical length on purpose, so long wires are buffered.
-RSZ-0065\] max wire length less than
+max wire length less than [0-9]+u increases wire delays
 # IR drop is measured separately with stated source models (W-IR).
 'VSRC_LOC_FILES' was not given a value
 # Magic reading the OpenRAM bitcell boundary layer of the SRAM GDS (get_bbox, writelef); KLayout DRC, LVS and XOR are 0.
@@ -51,3 +51,8 @@ Threshold-surpassing long wires|\[Checker\.WireLength\]
 has \(\d+\) output pin|\[Odb\.CheckDesignAntennaProperties\]
 magic__drc_error__count not reported|\[Misc\.ReportManufacturability\]
 There are \d+ unconstrained endpoints
+# Added 2026-10-28 (final layout p119, 15.5 ns). vclk_host is the virtual clock behind the input delays; it has no source pin, so set_propagated_clock warns it cannot be propagated (it stays ideal, as a virtual clock should).
+virtual clock vclk_host can not be propagated
+# Added 2026-10-28: OpenRAM SRAM GDS places contact_7, contact_14 and contact_19 twice at the same spot; Magic drops the copy (get_bbox and writelef of the SRAM GDS only, p119). KLayout DRC, LVS and XOR are 0.
+cell "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_[0-9]+" placed on top of itself
+# The GRT-0097 and RSZ-0065 lines above lost their [CODE] prefix on 2026-10-28: log_digest matches the message text after the code, so the old form never matched.
