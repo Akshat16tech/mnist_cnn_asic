@@ -1,0 +1,77 @@
+# Runs the cocotb unit tests and five real MNIST images on every push. synthesis-check never ran a testbench.
+# Simulators match the laptop. Icarus 11.0 comes from Ubuntu 22.04, Verilator 5.048 is built from its tag
+# and cached, and cocotb is pinned to 2.0.1 with numpy 2.2.6.
+# A folder fails if make fails, if it prints no TESTS= line, or if FAIL is not 0.
+# tb/test_top runs images 0 to 4 only. Each RTL digit has to equal the label and the Python INT8 model.
+# The MNIST t10k files are downloaded and checked against sha256 before use.
+# Left out on purpose: the rest of tb/test_top, the 500-image regression and the gate-level runs.
+name: unit-tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  unit:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERILATOR_TAG: v5.048
+      VERILATOR_ROOT_DIR: /home/runner/verilator
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python packages
+        run: python -m pip install cocotb==2.0.1 numpy==2.2.6
+      - name: Icarus and Verilator build dependencies
+        run: sudo apt-get update && sudo apt-get install -y iverilog git make autoconf g++ flex bison help2man perl libfl2 libfl-dev zlib1g-dev ccache
+      - name: Verilator cache
+        id: vcache
+        uses: actions/cache@v5
+        with:
+          path: /home/runner/verilator
+          key: verilator-${{ env.VERILATOR_TAG }}-ubuntu-22.04
+      - name: Build Verilator
+        if: steps.vcache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch "$VERILATOR_TAG" https://github.com/verilator/verilator.git /tmp/verilator-src
+          cd /tmp/verilator-src && autoconf && ./configure --prefix="$VERILATOR_ROOT_DIR" && make -j"$(nproc)" && make install
+      - name: Tool versions
+        run: |
+          echo "$VERILATOR_ROOT_DIR/bin" >> "$GITHUB_PATH"
+          "$VERILATOR_ROOT_DIR/bin/verilator" --version; iverilog -V 2>&1 | head -1; python -c "import cocotb; print('cocotb', cocotb.__version__)"
+      - name: Fetch the MNIST test set (sha256 checked)
+        run: |
+          D=/home/runner/mnist/MNIST/raw; mkdir -p "$D"; cd "$D"
+          for f in t10k-images-idx3-ubyte t10k-labels-idx1-ubyte; do
+            curl -fsSL --retry 3 -o "$f.gz" "https://ossci-datasets.s3.amazonaws.com/mnist/$f.gz" || curl -fsSL --retry 3 -o "$f.gz" "https://storage.googleapis.com/cvdf-datasets/mnist/$f.gz"
+            gunzip -kf "$f.gz"
+          done
+          printf '%s\n' \
+            "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6  t10k-images-idx3-ubyte.gz" \
+            "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7  t10k-images-idx3-ubyte" \
+            "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6  t10k-labels-idx1-ubyte.gz" \
+            "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2  t10k-labels-idx1-ubyte" | sha256sum -c -
+          echo "MNIST_DATA_DIR=$D" >> "$GITHUB_ENV"
+      - name: Unit and block tests
+        run: bash scripts/ci/run_unit_tests.sh tb/test_mac tb/test_mac_unit tb/test_axi tb/test_weight_buffer tb/test_conv tb/test_fc tb/test_pool
+      - name: Five MNIST images end to end
+        env:
+          N_IMAGES: "5"
+          COCOTB_TEST_FILTER: test_real_mnist_images
+        run: |
+          bash scripts/ci/run_unit_tests.sh tb/test_top
+          grep -E 'Image [0-9]+: |RTL vs Python INT8' tb/test_top/ci_make.log
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: unit-test-logs
+          path: |
+            tb/*/ci_make.log
+            tb/*/results.xml
+          if-no-files-found: warn
