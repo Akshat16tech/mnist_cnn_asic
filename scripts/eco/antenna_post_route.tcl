@@ -35,6 +35,9 @@ set _sp [info exists ::env(ECO_SPLIT_TCL)]
 # so with nothing to change the router keeps the flow guides (p114: a GRT rerun cost the ff hold paths 12 ps).
 set sfk 0
 if {$_sp} { source $::env(ECO_SPLIT_TCL) }
+# ECO_SLEW_TCL (slew_buffers_v2.tcl) reads ECO_SLEW_TSV and buffers SRAM din0 and standard-cell slew
+# violators and SRAM clock pins whose clock net collects antenna diodes; it adds its count to sfk.
+if {[info exists ::env(ECO_SLEW_TCL)]} { source $::env(ECO_SLEW_TCL) }
 if {$_swl ne "" || $sfk > 0} {
   set_routing_layers -signal met1-met5 -clock met1-met5
   set_global_routing_layer_adjustment * 0.3
