@@ -1,0 +1,7 @@
+FP32 model/mnist_model.pth (sha256 5f4a9fa2992fd378) on 10000 MNIST test images
+FP32 correct 9903 / 10000 = 99.03 %
+INT8 golden correct 9903 / 10000 = 99.03 % (predictions.csv.gz)
+FP32 and INT8 disagree on 7 images: FP32 right only 3, INT8 right only 3, both wrong 1
+first disagreements: [3951, 4761, 5634, 7216, 8095, 8508, 9642]
+first 500 images: FP32 497, INT8 497
+files unchanged: 10 of 10 (pth and weights/hex)
