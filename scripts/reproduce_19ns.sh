@@ -5,16 +5,16 @@
 # with the SS/FF SRAM estimate libraries, 2 TT controls); comparison with the committed p63_19ns_eco evidence.
 # Environment: PDK_ROOT (open_pdks 0fe599b2 under volare) or REPRO_PDK_DIR (the sky130A folder); REPRO_PYFIX (a folder
 # holding antlr4-python3-runtime 4.13.2; default: pip install --target into WORKDIR). Magic 8.3.489 is enforced by
-# scripts/magic_pin.sh through scripts/run_flow.sh. repro.log ends with a line REPRO VERDICT PASS, REVIEW or FAIL
+# scripts/magic_pin.sh through scripts/run_flow.sh. repro.log ends with a line REPRO RESULT PASS, REVIEW or FAIL
 # (PASS: every check below holds; REVIEW: checks hold but a non-timing metric differs by more than 1 % or is missing).
 set -u
 SRC=$(cd "$(dirname "$0")/.." && pwd)
 W=${1:?usage: scripts/reproduce_19ns.sh WORKDIR}
-[ -e "$W" ] && { echo "STOP: $W exists"; exit 1; }
+[ -e "$W" ] && { echo "error: $W exists" >&2; exit 1; }
 mkdir -p "$W" && W=$(cd "$W" && pwd) || exit 1
 echo $$ > "$W/sid"; LOG=$W/repro.log
 log() { echo "$(date '+%F %T') $*" | tee -a "$LOG"; }
-fail() { log "FAIL: $*"; log "REPRO VERDICT FAIL"; exit 1; }
+fail() { log "FAIL: $*"; log "REPRO RESULT FAIL"; exit 1; }
 P=19; TAG=r19; ETAG=r19_eco; CL=$W/mnist_cnn_asic; EV=docs/evidence/eco_19ns_2026-10-08
 PDKD=${REPRO_PDK_DIR:-${PDK_ROOT:-$HOME/OpenLane/pdks}/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A}
 ECO_LIB=$PDKD/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
@@ -135,5 +135,5 @@ for rel, k, a, b in sorted(dif, reverse=True)[:20]: print('  %s: %s -> %s (%s)' 
 over = [k for rel, k, a, b in dif if rel > 0.01 and not k.startswith('timing__')]
 print('== gates failing: %s' % (bad or 'none'))
 print('== metrics over 1 %% (timing keys excluded): %s; missing: %s' % (over or 'none', miss[:10] or 'none'))
-print('REPRO VERDICT %s' % ('FAIL' if bad else 'REVIEW' if over or miss else 'PASS'))
+print('REPRO RESULT %s' % ('FAIL' if bad else 'REVIEW' if over or miss else 'PASS'))
 PY

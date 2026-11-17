@@ -29,7 +29,7 @@ def main():
     ap.add_argument("-o", "--out", required=True)
     a = ap.parse_args()
     if os.path.exists(a.out):
-        sys.exit("STOP: %s exists" % a.out)
+        sys.exit("error: %s exists" % a.out)
     rows = list(csv.DictReader(open(a.ledger)))
     out, skipped, seen = [], [], set()
     for r in rows:
@@ -63,7 +63,7 @@ def main():
             "note": note,
         })
     if not out:
-        sys.exit("STOP: no run with a final netlist")
+        sys.exit("error: no run with a final netlist")
     with open(a.out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]), lineterminator="\n")
         w.writeheader()

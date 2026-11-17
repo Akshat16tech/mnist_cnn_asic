@@ -20,8 +20,8 @@ power() {
 log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
 say() { log "$*"; if [ "$WALL" = 1 ]; then echo "power_watch: $*" | wall 2>/dev/null; fi; true; }
 rows() { c=$(grep -c '^[0-9]' "$1" 2>/dev/null); echo "${c:-0}"; }
-CSV=(); PAT=(); BASE=(); STOP=()
-for a in "$@"; do CSV+=("${a%%=*}"); PAT+=("${a#*=}"); BASE+=(0); STOP+=(0); done
+CSV=(); PAT=(); BASE=(); STOPPED=()
+for a in "$@"; do CSV+=("${a%%=*}"); PAT+=("${a#*=}"); BASE+=(0); STOPPED+=(0); done
 n=${#CSV[@]}
 stop_shard() {
   local i=$1 pids
@@ -29,7 +29,7 @@ stop_shard() {
   log "stopping shard $i (${CSV[$i]} rows $(rows "${CSV[$i]}")): TERM to pids $pids"
   if [ -n "$pids" ]; then kill -TERM $pids 2>/dev/null; fi
   ( sleep "$GRACE"; for p in $pids; do if kill -0 "$p" 2>/dev/null; then kill -KILL "$p" 2>/dev/null; log "shard $i pid $p KILLed after ${GRACE} s"; fi; done ) &
-  STOP[$i]=1
+  STOPPED[$i]=1
 }
 armed=0; last=0
 log "start: group $PG, $n shards (${CSV[*]}), POLL=$POLL LOW=$LOW CRIT=$CRIT GRACE=$GRACE"
@@ -50,7 +50,7 @@ while kill -0 -- -"$PG" 2>/dev/null; do
   if [ $bad = 0 ] && [ $armed = 1 ]; then armed=0; say "power OK again (power=$on charge=${pct}%); disarmed, run continues"; fi
   if [ $armed = 1 ]; then
     for i in $(seq 0 $((n-1))); do
-      if [ "${STOP[$i]}" = 0 ] && [ "$(rows "${CSV[$i]}")" -gt "${BASE[$i]}" ]; then stop_shard "$i"; fi
+      if [ "${STOPPED[$i]}" = 0 ] && [ "$(rows "${CSV[$i]}")" -gt "${BASE[$i]}" ]; then stop_shard "$i"; fi
     done
     now=$(date +%s); if [ $((now - last)) -ge 600 ]; then log "still armed: power=$on charge=${pct}%"; last=$now; fi
   fi

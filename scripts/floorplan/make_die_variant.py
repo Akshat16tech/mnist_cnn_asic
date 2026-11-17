@@ -39,31 +39,31 @@ def main():
     args = argv
     W, H = float(args[0]), float(args[1])
     c = json.load(open(SRC))
-    if c["DIE_AREA"] != [0, 0, 2200, 2200]: sys.exit(f"STOP: {SRC} DIE_AREA is {c['DIE_AREA']}, expected the 2,200 um die")
+    if c["DIE_AREA"] != [0, 0, 2200, 2200]: sys.exit(f"error: {SRC} DIE_AREA is {c['DIE_AREA']}, expected the 2,200 um die")
     oc = c["CORE_AREA"]; old_xmax = oc[2]
     halo = (c["FP_MACRO_HORIZONTAL_HALO"], c["FP_MACRO_VERTICAL_HALO"])
-    if halo != (20, 20): sys.exit(f"STOP: macro halo is {halo}, this script assumes 20 / 20")
+    if halo != (20, 20): sys.exit(f"error: macro halo is {halo}, this script assumes 20 / 20")
     cx0, cy0 = oc[0], oc[1]
     cx1 = round(cx0 + snap((W - (2200 - oc[2])) - cx0, SITE_X), 2)
     cy1 = round(cy0 + snap((H - (2200 - oc[3])) - cy0, ROW_Y), 2)
     inst = c["MACROS"]["sky130_sram_1kbyte_1rw1r_8x1024_8"]["instances"]
-    if len(inst) != 11: sys.exit(f"STOP: {len(inst)} macro instances, expected 11")
+    if len(inst) != 11: sys.exit(f"error: {len(inst)} macro instances, expected 11")
     xs = sorted({p["location"][0] for p in inst.values()}); ys = sorted({p["location"][1] for p in inst.values()})
-    if len(xs) != 3 or len(ys) != 4: sys.exit(f"STOP: macro grid is {len(xs)} x {len(ys)}, expected 3 x 4")
+    if len(xs) != 3 or len(ys) != 4: sys.exit(f"error: macro grid is {len(xs)} x {len(ys)}, expected 3 x 4")
     ch = 2 * halo[1]; edge = ((cy1 - cy0) - 4 * MH - 3 * ch) / 2
     if edge < emin:
         need = 4 * MH + 3 * ch + 2 * emin + (cy0 - 0) + (2200 - oc[3])
-        sys.exit(f"STOP: height {H:g} leaves {edge:.2f} um at the core edges with {ch} um channels; need {emin:g}, so a die height of at least {need:.2f} um")
+        sys.exit(f"error: height {H:g} leaves {edge:.2f} um at the core edges with {ch} um channels; need {emin:g}, so a die height of at least {need:.2f} um")
     newy, y = {}, cy0 + edge
     for old in ys:
         ny = snap(y, ROW_Y, up=True); newy[old] = ny; y = ny + MH + ch
     m = newy[ys[0]] - cy0
     for r, n in shifts.items():
-        if r not in (1, 2, 3, 4): sys.exit(f"STOP: row {r} in --row-shift; rows are 1 to 4")
+        if r not in (1, 2, 3, 4): sys.exit(f"error: row {r} in --row-shift; rows are 1 to 4")
         newy[ys[r - 1]] = round(newy[ys[r - 1]] + n * ROW_Y, 2)
     ry = [newy[y] for y in ys]
-    if ry[0] - cy0 < emin - 0.01 or cy1 - (ry[3] + MH) < emin - 0.01: sys.exit(f"STOP: after --row-shift an edge margin is under {emin:g} um")
-    if any(ry[i + 1] - (ry[i] + MH) < ch - 0.01 for i in range(3)): sys.exit(f"STOP: after --row-shift a row gap is under {ch} um")
+    if ry[0] - cy0 < emin - 0.01 or cy1 - (ry[3] + MH) < emin - 0.01: sys.exit(f"error: after --row-shift an edge margin is under {emin:g} um")
+    if any(ry[i + 1] - (ry[i] + MH) < ch - 0.01 for i in range(3)): sys.exit(f"error: after --row-shift a row gap is under {ch} um")
     newx, x = {}, cx1 - m - MW
     for old in reversed(xs):
         nx = snap(x, SITE_X); newx[old] = nx; x = nx - ch - MW
@@ -73,16 +73,16 @@ def main():
         x, yv = newx[p["location"][0]], newy[p["location"][1]]
         p["location"] = [x, yv]; boxes[n] = (x, yv, x + MW, yv + MH)
     for n, (x0, y0, x1, y1) in boxes.items():
-        if x0 < cx0 or y0 < cy0 or x1 > cx1 or y1 > cy1: sys.exit(f"STOP: {n} leaves the core")
+        if x0 < cx0 or y0 < cy0 or x1 > cx1 or y1 > cy1: sys.exit(f"error: {n} leaves the core")
         for m, (a0, b0, a1, b1) in boxes.items():
             if m <= n: continue
             gx = max(a0 - x1, x0 - a1); gy = max(b0 - y1, y0 - b1)
-            if max(gx, gy) < ch - 0.01: sys.exit(f"STOP: {n} and {m} are {max(gx, gy):.2f} um apart, under {ch}")
+            if max(gx, gy) < ch - 0.01: sys.exit(f"error: {n} and {m} are {max(gx, gy):.2f} um apart, under {ch}")
     ref = json.load(open(PDN_REF)) if os.path.exists(PDN_REF) else {}
     pv = []
     for k in ("FP_PDN_HWIDTH", "FP_PDN_HSPACING", "FP_PDN_HPITCH", "FP_PDN_HOFFSET"):
         v = c.get(k, ref.get(k))
-        if v is None: sys.exit(f"STOP: {k} is in neither {SRC} nor {PDN_REF}")
+        if v is None: sys.exit(f"error: {k} is in neither {SRC} nor {PDN_REF}")
         pv.append(float(v))
     hw, hs, hp, ho = pv
     print(f"met5 straps: width {hw:g}, spacing {hs:g}, pitch {hp:g}, offset {ho:g} (keys not in {SRC} taken from {PDN_REF})")
@@ -107,7 +107,7 @@ def main():
     print(f"rows y {ys} -> {[newy[y] for y in ys]}; edge margins {newy[ys[0]] - cy0:.2f} / {cy1 - (newy[ys[-1]] + MH):.2f} um")
     out = f"pnr/openlane/config_die{W:g}x{H:g}.json"
     if not write: print(f"dry run; would write {out}"); return
-    if os.path.exists(out): sys.exit(f"STOP: {out} exists")
+    if os.path.exists(out): sys.exit(f"error: {out} exists")
     json.dump(c, open(out, "w"), indent=4); open(out, "a").write("\n")
     back = json.load(open(out)); src = json.load(open(SRC))
     diff = sorted(k for k in set(src) | set(back) if src.get(k) != back.get(k))

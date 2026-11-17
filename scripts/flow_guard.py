@@ -1,60 +1,7 @@
 #!/usr/bin/env python3
-"""
-flow_guard.py: pre/post-run integrity gate for OpenLane 2.
-
-CHECK 1 (--check-modules): the RIGHT member of each duplicate module pair is in
-    the flow, and there are no other duplicates.
-
-    Original behaviour (2026-08-12: replaced) was "no two files in rtl/ may
-    define the same module", which this repo can never satisfy. feature_buffer
-    and image_buffer (and weight_rom, until it moved to docs/history on
-    2026-09-26) each intentionally have TWO sources -- a
-    real behavioural .v for simulation and a same-named _bb.v blackbox for
-    OpenLane macro hookup -- and both files exist on disk permanently. The
-    check therefore failed on every invocation regardless of the design's
-    state, which makes it useless as a gate: an alarm that is always ringing
-    gets ignored, and the day it means something nobody notices.
-
-    What actually matters is not whether a module is defined twice, but
-    whether the flow picked the correct one:
-        PnR  -> the _bb.v blackbox (behavioural memories once synthesised as
-                ~900k flip-flops, the golden_v1 defect)
-        sim  -> the behavioural .v (the blackbox simulates as empty memory)
-    Anything else -- a duplicate that is not a known dual-source pair, both
-    members in the flow, neither member in the flow, or the wrong member in
-    the flow -- is a real fault and exits 1.
-
-CHECK 2 (--post): which config.json keys did OpenLane silently drop?
-    Any key present in config.json but absent from the run's resolved.json
-    had no effect. OpenLane accepts unknown keys without warning.
-
-CHECK 3 (--check-keys): which config.json keys are deprecated, unknown, or
-    trigger a hidden migration -- and what does each one actually resolve to?
-
-    This repo has been bitten three times by keys whose real effect was
-    invisible to a grep for the modern name (DEBUG_JOURNAL D-009, D-012):
-
-      * FP_IO_MODE / GLB_RESIZER_TIMING_OPTIMIZATIONS -- deprecated aliases.
-        canonical_v2 was configured through them, so deleting those lines during
-        a cleanup silently reverted two keys to OpenLane defaults, costing
-        ~3.15 ns of setup margin with no visible diff (D-009).
-      * VERILATOR_LINT_ARGS -- not a variable in OpenLane 2 at all. Accepted,
-        warned about once, then ignored forever.
-      * DIODE_INSERTION_STRATEGY -- not a Variable; a migration in
-        openlane/config/config.py that FORCE-WRITES three other keys, one of
-        which (RUN_ANTENNA_REPAIR) it sets to False, overriding a default of
-        True. Antenna repair was therefore off in every run this project has
-        ever done, including the taped-out one (D-012 Finding 8).
-
-    The variable table is read from the installed OpenLane, not hardcoded, so
-    this cannot drift from the tool. Exits 1 if anything is flagged.
-
-Usage:
-    python3 scripts/flow_guard.py --check-modules pnr/openlane/config.json
-    python3 scripts/flow_guard.py --check-modules <cfg> --flow sim
-    python3 scripts/flow_guard.py --post pnr/openlane/runs/canonical_v2
-    python3 scripts/flow_guard.py --check-keys pnr/openlane/config.json
-"""
+"""flow_guard.py: integrity checks around an OpenLane 2 run.
+--check-modules CONFIG [--flow sim]: the flow reads the right member of each dual-source memory module.
+--post RUN_DIR: config keys missing from resolved.json. --check-keys CONFIG: deprecated or unknown keys."""
 import json, sys, glob, os
 
 # Keys that are NOT OpenLane Variables but are intercepted by migration code in

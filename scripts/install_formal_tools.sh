@@ -8,7 +8,7 @@
 #   line 281  eqy.formal_pdk_proc   (the sky130A branch -- the one this PDK takes)
 #   line 366  eqy
 # Both must be on PATH. With RUN_EQY true and either missing, the step raises
-# FileNotFoundError and HARD-STOPS the flow; it does not skip.
+# FileNotFoundError and stops the flow; it does not skip.
 #
 # Already present on this machine and NOT installed here:
 #   yosys 0.65+57      /usr/local/bin/yosys

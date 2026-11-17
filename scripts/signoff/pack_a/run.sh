@@ -8,10 +8,10 @@ mkdir -p "$O"
 # Liberty paths come from the committed standalone STA script that reproduced the flow on 2026-09-30.
 REF=docs/evidence/signoff_run10_eco_2026-09-30/sta_standalone/so_ef854d9_eco_max.tcl
 SSLIB=$(sed -n 1p "$REF" | grep -o '{[^}]*}' | tr -d '{}'); SRAMLIB=$(sed -n 2p "$REF" | grep -o '{[^}]*}' | tr -d '{}')
-for f in "$SSLIB" "$SRAMLIB" "$F/odb/mnist_cnn_top.odb"; do test -f "$f" || { echo "STOP missing $f"; exit 1; }; done
+for f in "$SSLIB" "$SRAMLIB" "$F/odb/mnist_cnn_top.odb"; do test -f "$f" || { echo "error: missing $f" >&2; exit 1; }; done
 echo "-- STA, DRV, unconstrained endpoints, PDN (9 corners)"
 for P in ss_100C_1v60 tt_025C_1v80 ff_n40C_1v95; do
- LIB=${SSLIB/ss_100C_1v60/$P}; test -f "$LIB" || { echo "STOP missing $LIB"; exit 1; }
+ LIB=${SSLIB/ss_100C_1v60/$P}; test -f "$LIB" || { echo "error: missing $LIB" >&2; exit 1; }
  for RC in min nom max; do
   C=${RC}_${P}
   cat > "$O/sta_$C.tcl" <<TCL
