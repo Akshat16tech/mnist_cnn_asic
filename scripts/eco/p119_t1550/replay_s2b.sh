@@ -73,8 +73,8 @@ echo "tier $tier: $why; count line $cnt" > "$CK/tier.txt"; say "midpoint tier $t
 if [ $cnt = differs ] && [ $tier = 1 ]; then say "STOP tier 1 and the count line differs; nothing applied"; exit 5; fi
 [ $cnt = differs ] && say "warning: tier 2, count line differs from 10-29; going on to the ECO and the final check"
 [ "${REPLAY_CHECK_ONLY:-0}" = 1 ] && { say "checks passed, REPLAY_CHECK_ONLY=1, stop"; exit 0; }
-env ECO_THREADS=4 ECO_LIB=$TT ECO_SPLIT_TCL=$ROOT/scripts/eco/split_fanout.tcl ECO_SLEW_TCL=$P/slew_insert_v1.tcl \
-  ECO_SLEW_REAL=$ROOT/scripts/eco/slew_buffers_v3.tcl ECO_SLEW_TSV=$P/pass4.tsv ECO_SWAPS="$(cat "$P/swaps.txt")" \
+env ECO_THREADS=4 ECO_LIB=$TT ECO_SPLIT_TCL=$ROOT/scripts/eco/split_fanout.tcl ECO_SLEW_TCL=$P/slew_insert.tcl \
+  ECO_SLEW_REAL=$ROOT/scripts/eco/slew_buffers.tcl ECO_SLEW_TSV=$P/pass4.tsv ECO_SWAPS="$(cat "$P/swaps.txt")" \
   ECO_INSERT=$ROOT/scripts/eco/insert.tcl ECO_FAIL=$P/list_2b.tsv ECO_NADDR=121 ECO_NCLK=0 ECO_LOOPS=4 \
   bash scripts/eco/antenna_post_route.sh "$RUN" "$OUT" > "$CK/eco.out" 2>&1; r=$?
 say "eco rc $r"

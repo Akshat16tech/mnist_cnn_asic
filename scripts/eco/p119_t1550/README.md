@@ -22,12 +22,12 @@ LIBS_REF is sky130A/libs.ref of open_pdks 0fe599b2 (volare).
 
 | File | Role | sha16 |
 |---|---|---|
-| replay_s2b.sh | replay (v3, 11-03) | 71880aaaa9209c87 |
+| replay_s2b.sh | replay (v3, 11-03) | 48a9e0da4e9815c9 |
 | p119h_v1.sh | as-run launch record, 10-29 16:25 | 1e4e4cf139dd6ec6 |
 | pass4.tsv | ECO_SLEW_TSV | 0a86771bb5f53d9b |
 | swaps.txt | ECO_SWAPS | f306d2ace42e7f92 |
 | list_2b.tsv | ECO_FAIL | 01c9e0137944e186 |
-| slew_insert_v1.tcl | ECO_SLEW_TCL | dfc650419d6c7b67 |
+| slew_insert.tcl | ECO_SLEW_TCL | dfc650419d6c7b67 |
 | dump_names.tcl | name check | 241770cdf3606c8b |
 | names_expected.tsv | name rows of the 10-29 step-43 odb (766918bb6af7921f) | 71201db23c95cb76 |
 | dn_expected.txt | count line of the same dump | e24ad102560f11e8 |
