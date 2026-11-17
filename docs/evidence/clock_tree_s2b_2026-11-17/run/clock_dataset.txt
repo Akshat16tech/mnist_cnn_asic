@@ -1,0 +1,16 @@
+Per corner, max arrival (ns): flops min/median/max, SRAM pins min/max, all-sink spread, SRAM median minus flop median, left/right flop medians (x split at 1041.2 um)
+max_ss_100C_1v60   flops 2753 2.7115/3.1811/3.3646 sram 22 2.7072/3.3938 spread 0.6866 sram-flop -0.1320 left 3.2866 right 3.1643 (n 1151/1602)
+min_ss_100C_1v60   flops 2753 2.4647/2.8914/3.0606 sram 22 2.4557/3.0618 spread 0.6061 sram-flop -0.1045 left 2.9530 right 2.8683 (n 1151/1602)
+nom_ss_100C_1v60   flops 2753 2.5910/3.0370/3.2222 sram 22 2.5864/3.2229 spread 0.6366 sram-flop -0.1173 left 3.1128 right 3.0194 (n 1151/1602)
+max_tt_025C_1v80   flops 2753 1.6311/1.9079/2.0086 sram 22 1.6282/2.0564 spread 0.4282 sram-flop -0.0829 left 1.9661 right 1.8973 (n 1151/1602)
+min_tt_025C_1v80   flops 2753 1.4672/1.7140/1.8124 sram 22 1.4644/1.8339 spread 0.3695 sram-flop -0.0670 left 1.7484 right 1.7056 (n 1151/1602)
+nom_tt_025C_1v80   flops 2753 1.5506/1.8107/1.9111 sram 22 1.5472/1.9407 spread 0.3936 sram-flop -0.0764 left 1.8548 right 1.8002 (n 1151/1602)
+max_ff_n40C_1v95   flops 2753 1.1476/1.3439/1.4261 sram 22 1.1457/1.4586 spread 0.3128 sram-flop -0.0395 left 1.3792 right 1.3345 (n 1151/1602)
+min_ff_n40C_1v95   flops 2753 1.0233/1.1946/1.2590 sram 22 1.0211/1.2827 spread 0.2616 sram-flop -0.0465 left 1.2197 right 1.1875 (n 1151/1602)
+nom_ff_n40C_1v95   flops 2753 1.0861/1.2679/1.3324 sram 22 1.0837/1.3679 spread 0.2842 sram-flop -0.0422 left 1.2984 right 1.2609 (n 1151/1602)
+Histogram max_ss, 2775 sinks, 0.1 ns bins: 2.7:5 2.8:3 2.9:6 3.0:331 3.1:1180 3.2:713 3.3:537
+Clock cells by master: {'sky130_fd_sc_hd__clkinv_8': 7, 'sky130_fd_sc_hd__clkinv_4': 12, 'sky130_fd_sc_hd__clkbuf_1': 373, 'sky130_fd_sc_hd__clkbuf_16': 106, 'sky130_fd_sc_hd__clkbuf_8': 598, 'sky130_fd_sc_hd__clkinv_1': 3, 'sky130_fd_sc_hd__clkbuf_4': 749, 'sky130_fd_sc_hd__clkinv_2': 6, 'sky130_fd_sc_hd__clkinvlp_4': 6, 'sky130_fd_sc_hd__clkinvlp_2': 1, 'sky130_fd_sc_hd__clkbuf_2': 267}
+clkload cells 111 {'sky130_fd_sc_hd__clkbuf_8': 10, 'sky130_fd_sc_hd__clkinv_4': 8, 'sky130_fd_sc_hd__bufinv_16': 5, 'sky130_fd_sc_hd__clkinv_1': 3, 'sky130_fd_sc_hd__inv_8': 6, 'sky130_fd_sc_hd__clkbuf_4': 54, 'sky130_fd_sc_hd__clkinv_2': 6, 'sky130_fd_sc_hd__inv_6': 9, 'sky130_fd_sc_hd__clkinvlp_4': 6, 'sky130_fd_sc_hd__clkinv_8': 3, 'sky130_fd_sc_hd__clkinvlp_2': 1}
+Clock nets 300, routed length 62582.7 um, diode connections on clock nets 12
+Longest nets (routed um, pins): clk 2006.6 3; clknet_5_10__leaf_clk 1617.1 10; clknet_5_21__leaf_clk 1610.7 10; clknet_5_0__leaf_clk 1603.1 5; net5735 1415.7 4; net5734 1408.4 4
+Clock net capacitance in max SPEF: 0.0000 (C_UNIT 1 PF)

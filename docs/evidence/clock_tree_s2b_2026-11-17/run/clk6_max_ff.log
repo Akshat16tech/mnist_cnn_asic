@@ -1,0 +1,19 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+STAGE hold_ff
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_29726_/D (sky130_fd_sc_hd__dfxtp_4)    1.5431    2.2951    0.7521 (MET)
+
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_29364_/D (sky130_fd_sc_hd__dfxtp_1)    1.6130    1.6774    0.0643 (MET)
+
+STAGE done

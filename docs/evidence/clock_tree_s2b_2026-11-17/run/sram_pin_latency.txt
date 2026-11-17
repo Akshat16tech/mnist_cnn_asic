@@ -1,0 +1,23 @@
+SRAM clock pin, driver cell, net, late arrival max_ss / max_tt / max_ff (ns), early max_ss derived as late x 0.95/1.05
+u_feat_buf.g_sram[4].u_sram/clk0   eco_s65                eco_s65_n                3.3938 2.0564 1.4586 early_ss 3.0706
+u_feat_buf.g_sram[5].u_sram/clk0   eco_s66                eco_s66_n                3.3601 2.0270 1.4338 early_ss 3.0401
+u_weight_buf.g_sram[1].u_sram/clk1 clkbuf_leaf_236_clk    clknet_leaf_236_clk      3.3450 1.9950 1.3940 early_ss 3.0264
+u_feat_buf.g_sram[2].u_sram/clk0   eco_s67                eco_s67_n                3.3449 2.0151 1.4202 early_ss 3.0263
+u_feat_buf.g_sram[4].u_sram/clk1   clkbuf_leaf_236_clk    clknet_leaf_236_clk      3.3449 1.9949 1.3938 early_ss 3.0263
+u_feat_buf.g_sram[5].u_sram/clk1   clkbuf_leaf_233_clk    clknet_leaf_233_clk      3.3048 1.9548 1.3572 early_ss 2.9901
+u_weight_buf.g_sram[0].u_sram/clk1 clkbuf_leaf_252_clk    clknet_leaf_252_clk      3.2847 1.9627 1.3764 early_ss 2.9719
+u_feat_buf.g_sram[3].u_sram/clk0   eco_s69                eco_s69_n                3.2703 1.9922 1.4172 early_ss 2.9589
+u_img_buf.u_sram/clk0              clkbuf_leaf_136_clk    clknet_leaf_136_clk      3.2239 1.9420 1.3687 early_ss 2.9168
+u_feat_buf.g_sram[3].u_sram/clk1   eco_s68                eco_s68_n                3.1718 1.9008 1.3337 early_ss 2.8698
+u_img_buf.u_sram/clk1              clkbuf_leaf_143_clk    clknet_leaf_143_clk      3.0492 1.8202 1.2762 early_ss 2.7588
+u_feat_buf.g_sram[7].u_sram/clk1   clkbuf_leaf_143_clk    clknet_leaf_143_clk      3.0491 1.8202 1.2761 early_ss 2.7587
+u_feat_buf.g_sram[0].u_sram/clk0   clkbuf_5_0__f_clk      clknet_5_0__leaf_clk     3.0002 1.8297 1.3112 early_ss 2.7145
+u_feat_buf.g_sram[1].u_sram/clk0   clkbuf_5_0__f_clk      clknet_5_0__leaf_clk     2.9864 1.8158 1.2975 early_ss 2.7020
+u_weight_buf.g_sram[0].u_sram/clk0 clkbuf_5_0__f_clk      clknet_5_0__leaf_clk     2.9566 1.7849 1.2669 early_ss 2.6750
+u_feat_buf.g_sram[0].u_sram/clk1   clkbuf_5_0__f_clk      clknet_5_0__leaf_clk     2.9465 1.7749 1.2566 early_ss 2.6659
+u_feat_buf.g_sram[6].u_sram/clk0   clkbuf_5_23__f_clk     clknet_5_23__leaf_clk    2.9441 1.7952 1.2842 early_ss 2.6637
+u_feat_buf.g_sram[1].u_sram/clk1   clkbuf_5_1__f_clk      clknet_5_1__leaf_clk     2.8846 1.7319 1.2187 early_ss 2.6099
+u_feat_buf.g_sram[7].u_sram/clk0   clkbuf_5_31__f_clk     clknet_5_31__leaf_clk    2.8497 1.7361 1.2374 early_ss 2.5783
+u_weight_buf.g_sram[1].u_sram/clk0 clkbuf_5_16__f_clk     clknet_5_16__leaf_clk    2.7979 1.6910 1.1965 early_ss 2.5315
+u_feat_buf.g_sram[2].u_sram/clk1   clkbuf_5_8__f_clk      clknet_5_8__leaf_clk     2.7339 1.6545 1.1691 early_ss 2.4735
+u_feat_buf.g_sram[6].u_sram/clk1   clkbuf_5_29__f_clk     clknet_5_29__leaf_clk    2.7072 1.6282 1.1457 early_ss 2.4494

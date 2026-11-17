@@ -1,0 +1,24 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+STAGE clkpin
+Signal 11 received
+Stack trace:
+ 0# 0x0000569F278B488D in openroad
+ 1# 0x000079E6C22424B0 in /lib/x86_64-linux-gnu/libc.so.6
+ 2# sta::Graph::pinVertices(sta::Pin const*, sta::Vertex*&, sta::Vertex*&) const in openroad
+ 3# sta::Sta::pinArrival(sta::Pin const*, sta::RiseFall const*, sta::MinMax const*) in openroad
+ 4# sta::getProperty(sta::Pin const*, char const*, sta::Sta*) in openroad
+ 5# 0x0000569F27AA64EE in openroad
+ 6# TclNRRunCallbacks in /lib/x86_64-linux-gnu/libtcl8.6.so
+ 7# 0x000079E6C6E94028 in /lib/x86_64-linux-gnu/libtcl8.6.so
+ 8# Tcl_EvalEx in /lib/x86_64-linux-gnu/libtcl8.6.so
+ 9# Tcl_Eval in /lib/x86_64-linux-gnu/libtcl8.6.so
+10# sta::sourceTclFile(char const*, bool, bool, Tcl_Interp*) in openroad
+11# ord::tclAppInit(Tcl_Interp*) in openroad
+12# Tcl_MainEx in /lib/x86_64-linux-gnu/libtcl8.6.so
+13# main in openroad
+14# 0x000079E6C2229D90 in /lib/x86_64-linux-gnu/libc.so.6
+15# __libc_start_main in /lib/x86_64-linux-gnu/libc.so.6
+16# _start in openroad
+timeout: the monitored command dumped core

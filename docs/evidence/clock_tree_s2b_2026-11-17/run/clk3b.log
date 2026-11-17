@@ -1,0 +1,36 @@
+STAGE leaf
+LEAF clk port clk
+LEAF clk ANTENNA_clkbuf_0_clk_A/DIODE sky130_fd_sc_hd__diode_2 1040.98 1068.96
+LEAF clk clkbuf_0_clk/A sky130_fd_sc_hd__clkbuf_16 1041.9 1068.96
+LEAF clknet_5_10__leaf_clk ANTENNA_558/DIODE sky130_fd_sc_hd__diode_2 722.66 1713.6
+LEAF clknet_5_10__leaf_clk eco_s69/A sky130_fd_sc_hd__clkbuf_16 49.68 1936.64
+LEAF clknet_5_10__leaf_clk eco_s68/A sky130_fd_sc_hd__clkbuf_16 537.28 1583.04
+LEAF clknet_5_10__leaf_clk ANTENNA_315/DIODE sky130_fd_sc_hd__diode_2 495.88 2018.24
+LEAF clknet_5_10__leaf_clk ANTENNA_314/DIODE sky130_fd_sc_hd__diode_2 346.38 2018.24
+LEAF clknet_5_10__leaf_clk clkload5/A sky130_fd_sc_hd__clkbuf_4 723.58 1713.6
+LEAF clknet_5_10__leaf_clk clkbuf_leaf_69_clk/A sky130_fd_sc_hd__clkbuf_8 819.72 1389.92
+LEAF clknet_5_10__leaf_clk clkbuf_leaf_60_clk/A sky130_fd_sc_hd__clkbuf_8 496.8 2018.24
+LEAF clknet_5_10__leaf_clk clkbuf_leaf_59_clk/A sky130_fd_sc_hd__clkbuf_8 347.3 2018.24
+LEAF clknet_5_10__leaf_clk clkbuf_5_10__f_clk/X sky130_fd_sc_hd__clkbuf_16 723.58 1710.88
+LEAF clknet_5_21__leaf_clk eco_s66/A sky130_fd_sc_hd__clkbuf_16 2024.92 601.12
+LEAF clknet_5_21__leaf_clk eco_s65/A sky130_fd_sc_hd__clkbuf_16 2024.92 116.96
+LEAF clknet_5_21__leaf_clk clkload10/A sky130_fd_sc_hd__clkinv_4 1543.3 769.76
+LEAF clknet_5_21__leaf_clk clkbuf_leaf_236_clk/A sky130_fd_sc_hd__clkbuf_8 1537.32 481.44
+LEAF clknet_5_21__leaf_clk clkbuf_leaf_233_clk/A sky130_fd_sc_hd__clkbuf_8 1541.0 976.48
+LEAF clknet_5_21__leaf_clk clkbuf_leaf_230_clk/A sky130_fd_sc_hd__clkbuf_8 1476.6 916.64
+LEAF clknet_5_21__leaf_clk clkbuf_leaf_229_clk/A sky130_fd_sc_hd__clkbuf_8 1472.46 922.08
+LEAF clknet_5_21__leaf_clk clkbuf_leaf_226_clk/A sky130_fd_sc_hd__clkbuf_8 1483.5 968.32
+LEAF clknet_5_21__leaf_clk clkbuf_leaf_225_clk/A sky130_fd_sc_hd__clkbuf_8 1513.4 979.2
+LEAF clknet_5_21__leaf_clk clkbuf_5_21__f_clk/X sky130_fd_sc_hd__clkbuf_16 1537.32 772.48
+LEAF clknet_5_0__leaf_clk u_feat_buf.g_sram\[0\].u_sram/clk0 sky130_sram_1kbyte_1rw1r_8x1024_8 70.38 75.97
+LEAF clknet_5_0__leaf_clk u_feat_buf.g_sram\[0\].u_sram/clk1 sky130_sram_1kbyte_1rw1r_8x1024_8 70.38 75.97
+LEAF clknet_5_0__leaf_clk u_weight_buf.g_sram\[0\].u_sram/clk0 sky130_sram_1kbyte_1rw1r_8x1024_8 565.8 95.01
+LEAF clknet_5_0__leaf_clk u_feat_buf.g_sram\[1\].u_sram/clk0 sky130_sram_1kbyte_1rw1r_8x1024_8 70.38 560.13
+LEAF clknet_5_0__leaf_clk clkbuf_5_0__f_clk/X sky130_fd_sc_hd__clkbuf_16 537.28 734.4
+STAGE levels
+LEVELS _29279_/CLK 7 clkbuf_leaf_88_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_5_12__f_clk:sky130_fd_sc_hd__clkbuf_16 <- clkbuf_4_6_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_3_3_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_2_1_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_1_0_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_0_clk:sky130_fd_sc_hd__clkbuf_16 <- port:clk
+LEVELS _29726_/CLK 7 clkbuf_leaf_43_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_5_1__f_clk:sky130_fd_sc_hd__clkbuf_16 <- clkbuf_4_0_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_3_0_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_2_0_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_1_0_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_0_clk:sky130_fd_sc_hd__clkbuf_16 <- port:clk
+LEVELS _29428_/CLK 7 clkbuf_leaf_247_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_5_13__f_clk:sky130_fd_sc_hd__clkbuf_16 <- clkbuf_4_6_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_3_3_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_2_1_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_1_0_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_0_clk:sky130_fd_sc_hd__clkbuf_16 <- port:clk
+LEVELS _29236_/CLK 6 clkbuf_5_11__f_clk:sky130_fd_sc_hd__clkbuf_16 <- clkbuf_4_5_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_3_2_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_2_1_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_1_0_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_0_clk:sky130_fd_sc_hd__clkbuf_16 <- port:clk
+LEVELS _29781_/CLK 7 clkbuf_leaf_247_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_5_13__f_clk:sky130_fd_sc_hd__clkbuf_16 <- clkbuf_4_6_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_3_3_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_2_1_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_1_0_0_clk:sky130_fd_sc_hd__clkbuf_8 <- clkbuf_0_clk:sky130_fd_sc_hd__clkbuf_16 <- port:clk
+STAGE done
