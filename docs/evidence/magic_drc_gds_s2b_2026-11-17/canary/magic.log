@@ -1,0 +1,819 @@
+
+Magic 8.3 revision 489 - Compiled on Tue Oct  6 02:01:43 PM IST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "/tmp/gdsdrc/drc_gds_abstract.tcl" from command line.
+Reading LEF data from file /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef.
+This action cannot be undone.
+LEF read, Line 82 (Message): Unknown keyword "ANTENNAMODEL" in LEF file; ignoring.
+LEF read, Line 83 (Message): Unknown keyword "ANTENNADIFFSIDEAREARATIO" in LEF file; ignoring.
+LEF read, Line 116 (Message): Unknown keyword "MINENCLOSEDAREA" in LEF file; ignoring.
+LEF read, Line 118 (Message): Unknown keyword "ANTENNAMODEL" in LEF file; ignoring.
+LEF read, Line 119 (Message): Unknown keyword "ANTENNADIFFSIDEAREARATIO" in LEF file; ignoring.
+LEF read, Line 125 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file; ignoring.
+LEF read, Line 126 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; ignoring.
+LEF read, Line 127 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file; ignoring.
+LEF read, Line 160 (Message): Unknown keyword "MINENCLOSEDAREA" in LEF file; ignoring.
+LEF read, Line 168 (Message): Unknown keyword "ANTENNAMODEL" in LEF file; ignoring.
+LEF read, Line 169 (Message): Unknown keyword "ANTENNADIFFSIDEAREARATIO" in LEF file; ignoring.
+LEF read, Line 171 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file; ignoring.
+LEF read, Line 172 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; ignoring.
+LEF read, Line 173 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file; ignoring.
+LEF read, Line 210 (Message): Unknown keyword "ANTENNAMODEL" in LEF file; ignoring.
+LEF read, Line 211 (Message): Unknown keyword "ANTENNADIFFSIDEAREARATIO" in LEF file; ignoring.
+LEF read, Line 213 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file; ignoring.
+LEF read, Line 214 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; ignoring.
+LEF read, Line 215 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file; ignoring.
+LEF read, Line 252 (Message): Unknown keyword "ANTENNAMODEL" in LEF file; ignoring.
+LEF read, Line 253 (Message): Unknown keyword "ANTENNADIFFSIDEAREARATIO" in LEF file; ignoring.
+LEF read, Line 255 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file; ignoring.
+LEF read, Line 256 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; ignoring.
+LEF read, Line 257 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file; ignoring.
+LEF read, Line 294 (Message): Unknown keyword "ANTENNAMODEL" in LEF file; ignoring.
+LEF read, Line 295 (Message): Unknown keyword "ANTENNADIFFSIDEAREARATIO" in LEF file; ignoring.
+LEF read: Processed 801 lines.
+Reading LEF data from file /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef.
+This action cannot be undone.
+LEF read: Processed 538 lines.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: LIB
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_12".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_11".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_13".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_16".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m2_w1_260_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m2_w0_740_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_28".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_29".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_15".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m1_w1_120_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m1_w0_360_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m1_w1_120_sli_dli".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m1_w0_740_sli_dactive".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m1_w0_740_sactive_dli".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_dec".
+CIF file read warning: CIF style sky130(): units rescaled by factor of 5 / 1
+Reading "UZ_sky130_fd_bd_sram__openram_dp_nand2_dec".
+Reading "UZ_sky130_fd_bd_sram__openram_dp_nand3_dec".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m1_w7_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m1_w7_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m1_w0_550_sli_dli".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_21".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_22".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_23".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pnand2".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m1_w2_880_sli_dli".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_and3_dec".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_17".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_20".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_and2_dec".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_dec_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m1_w0_740_sactive_dactive".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m3_w1_680_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m3_w1_680_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m7_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m7_w1_680_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m9_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m9_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m5_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m5_w1_680_sli_dli_da_p".
+Reading "UZ_sky130_fd_bd_sram__openram_dp_cell".
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell" (byte position 75194): Unknown layer/datatype in boundary, layer=33 type=42
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell" (byte position 78970): Unknown layer/datatype in boundary, layer=33 type=43
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell" (byte position 83162): Unknown layer/datatype in boundary, layer=22 type=21
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell" (byte position 84538): Unknown layer/datatype in boundary, layer=22 type=22
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell" (byte position 84794): Unknown layer/datatype in boundary, layer=235 type=0
+Reading "UZ_sky130_fd_bd_sram__openram_dp_cell_cap_col".
+Reading "UZ_sky130_fd_bd_sram__openram_dp_cell_replica".
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 105452): Unknown layer/datatype in boundary, layer=33 type=42
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 109228): Unknown layer/datatype in boundary, layer=33 type=43
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 113420): Unknown layer/datatype in boundary, layer=22 type=21
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 114796): Unknown layer/datatype in boundary, layer=22 type=22
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 115052): Unknown layer/datatype in boundary, layer=235 type=0
+Reading "UZ_sky130_fd_bd_sram__openram_dp_cell_dummy".
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 131898): Unknown layer/datatype in boundary, layer=33 type=42
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 135674): Unknown layer/datatype in boundary, layer=33 type=43
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 139866): Unknown layer/datatype in boundary, layer=22 type=21
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 140730): Unknown layer/datatype in boundary, layer=22 type=22
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 140986): Unknown layer/datatype in boundary, layer=235 type=0
+Reading "UZ_sky130_fd_bd_sram__openram_dp_cell_cap_row".
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_cap_row" (byte position 144860): Unknown layer/datatype in boundary, layer=33 type=42
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_cap_row" (byte position 145564): Unknown layer/datatype in boundary, layer=33 type=43
+Error while reading cell "UZ_sky130_fd_bd_sram__openram_dp_cell_cap_row" (byte position 146524): Unknown layer/datatype in boundary, layer=22 type=21
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_precharge_0".
+Reading "UZ_sky130_fd_bd_sram__openram_sense_amp".
+Reading "UZ_sky130_fd_bd_sram__openram_write_driver".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pand2".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_column_mux".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_24".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_25".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_26".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_27".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_precharge_1".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_column_mux_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode2x4".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_wordline_driver".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pnand3".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_0".
+Reading "UZ_sky130_fd_bd_sram__openram_dff".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_2".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_3".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m8_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m8_w1_680_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m22_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m22_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_4".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m3_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m3_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m8_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m24_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m24_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_14".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_15".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m4_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m4_w1_260_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m12_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m12_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pmos_m21_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_nmos_m21_w2_000_sli_dli_da_p".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_bitcell_array".
+    5000 uses
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_replica_column".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_replica_column_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_dummy_array".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_col_cap_array_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_col_cap_array".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array".
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4872610): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4875366): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4875646): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4875926): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4876206): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4876486): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4876766): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4877046): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4877326): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4877606): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4877886): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4878166): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4878446): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4878726): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4879006): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4879286): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4879776): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4880056): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4880336): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4880616): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4880896): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4881176): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4881456): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4881742): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4884282): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4884562): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4884842): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4885122): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4885402): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4885682): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4885962): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4886102): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4886528): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4886808): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4887088): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4887368): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4887648): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4887928): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4888208): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4888488): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4888768): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4889048): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4889328): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4889608): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4889888): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4890168): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4890448): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4892988): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4895592): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4895872): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4896152): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4896432): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4896712): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4896992): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4897272): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4897552): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4897832): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4898112): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4898392): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4898672): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4898952): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4899232): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array" (byte position 4899512): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0".
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4976326): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4979580): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4979860): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4980140): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4980420): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4980700): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4980980): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4981260): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4981540): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4981820): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4982100): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4982380): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4982660): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4982940): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4983220): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4983500): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4983990): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4984270): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4984550): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4984830): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4985110): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4985390): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4985670): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4985968): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4988958): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4989238): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4989518): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4989798): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4990078): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4990358): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4990638): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4990778): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4991216): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4991496): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4991776): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4992056): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4992336): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4992616): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4992896): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4993176): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4993456): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4993736): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4994016): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4994296): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4994576): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4994856): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4995136): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 4998144): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5001186): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5001466): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5001746): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5002026): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5002306): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5002586): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5002866): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5003146): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5003426): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5003706): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5003986): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5004266): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5004546): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5004826): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_cap_array_0" (byte position 5005106): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_8".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_9".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_precharge_array".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_sense_amp_array".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_write_driver_array".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_write_mask_and_array".
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_write_mask_and_array" (byte position 5164920): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_write_mask_and_array" (byte position 5165206): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_write_mask_and_array" (byte position 5165492): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_write_mask_and_array" (byte position 5165778): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_column_mux_array".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_precharge_array_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_column_mux_array_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_decoder".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_wordline_driver_array".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_and2_dec_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_1".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pand3".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_dff_buf_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_7".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_8".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_9".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pnand2_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_1".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_10".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_11".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_12".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_13".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_4".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_5".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_18".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_16".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_17".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pinv_19".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_32".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_33".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_replica_bitcell_array".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_port_data".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_port_data_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_port_address".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_port_address_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0".
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6758256): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6758328): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6758398): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6758470): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6758542): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6758612): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6760618): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6760690): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6760760): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6760832): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6760904): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6760974): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6761902): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6761974): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6762044): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6762116): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6762188): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6762258): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6762330): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6762402): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6762472): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6762544): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6762616): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6762686): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6764042): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6764114): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6764184): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6764256): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6764328): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6764398): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6767468): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6767540): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6767610): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6767682): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6767754): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6767824): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6767896): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6767968): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6768038): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6768110): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6768182): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_hierarchical_predecode3x8_0" (byte position 6768252): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_dff_buf_array".
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_dff_buf_array" (byte position 6783984): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_dff_buf_array" (byte position 6784056): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_dff_buf_array" (byte position 6784126): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_2".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pand2_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_3".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pand3_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pand3_1".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain".
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6796812): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6796884): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6796954): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6797454): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6797526): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6797596): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6797668): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6798882): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6798954): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6799024): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6800168): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6800240): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6800310): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6801308): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6801378): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6802956): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6803028): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6803098): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6803170): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6803740): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6803810): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6804240): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6804886): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6804958): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6805030): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6805870): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6806156): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6806228): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6806298): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6807654): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6807874): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6808658): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6808728): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6809942): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6810516): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6811164): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6811236): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6813526): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6813598): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6813668): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6813740): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6813812): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6813882): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6815228): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6815298): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6816088): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6816160): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6816230): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_delay_chain" (byte position 6816516): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pnand2_1".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_6".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_dff_buf_array_0".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_pdriver_7".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_bank".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw".
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7444686): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7444758): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7444828): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7448066): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7448138): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7448208): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7448926): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7448998): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7450218): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7450290): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7450360): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7450860): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7450932): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7451002): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7451074): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7451146): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7451216): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7451716): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7451788): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7451858): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7451930): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7452002): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7452072): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7452502): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7452574): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7452646): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7452716): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_rw" (byte position 7452788): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r".
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7471544): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7471616): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7471686): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7472624): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7472696): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7472912): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7472984): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7473844): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7473916): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7473986): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7474486): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7474558): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7474628): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7474700): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7474772): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7474842): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7475342): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7475414): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7475484): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7475556): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7475628): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_control_logic_r" (byte position 7475698): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff".
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7489574): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7489646): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7489716): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7490216): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7490288): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7490358): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7490430): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7490502): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7490572): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7491072): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7491144): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7491214): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7491286): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7491358): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7491428): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7491928): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7492000): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_19" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_row_addr_dff" (byte position 7492070): Warning: cell "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_7" placed on top of itself.  Ignoring the extra one.
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_col_addr_dff".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_wmask_dff".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_data_dff".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_cr_3".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_cr_4".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_cr_5".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_38".
+Reading "UZ_sky130_sram_1kbyte_1rw1r_8x1024_8_contact_39".
+Reading "sky130_fd_sc_hd__dfstp_2".
+Reading "sky130_fd_sc_hd__dfstp_1".
+Reading "sky130_fd_sc_hd__clkinvlp_2".
+Reading "sky130_fd_sc_hd__clkinv_1".
+Reading "sky130_fd_sc_hd__nor4_2".
+Reading "sky130_fd_sc_hd__nor3b_2".
+Reading "sky130_fd_sc_hd__xor2_4".
+Reading "sky130_fd_sc_hd__o22a_4".
+Reading "sky130_fd_sc_hd__o21ba_2".
+Reading "sky130_fd_sc_hd__o311ai_1".
+Reading "sky130_fd_sc_hd__bufinv_16".
+Reading "sky130_fd_sc_hd__o41ai_2".
+Reading "sky130_fd_sc_hd__o41ai_1".
+Reading "sky130_fd_sc_hd__a311o_4".
+Reading "sky130_fd_sc_hd__a41oi_4".
+Reading "sky130_fd_sc_hd__nand2b_4".
+Reading "sky130_fd_sc_hd__nor3_4".
+Reading "sky130_fd_sc_hd__and4b_4".
+Reading "sky130_fd_sc_hd__and4bb_2".
+Reading "sky130_fd_sc_hd__nand4b_1".
+Reading "sky130_fd_sc_hd__a2bb2o_4".
+Reading "sky130_fd_sc_hd__a311o_2".
+Reading "sky130_fd_sc_hd__o41a_2".
+Reading "sky130_fd_sc_hd__o31a_4".
+Reading "sky130_fd_sc_hd__nor2_8".
+Reading "sky130_fd_sc_hd__clkinv_2".
+Reading "sky130_fd_sc_hd__and4bb_4".
+Reading "sky130_fd_sc_hd__and3b_2".
+Reading "sky130_fd_sc_hd__and2b_2".
+Reading "sky130_fd_sc_hd__a221o_4".
+Reading "sky130_fd_sc_hd__or4bb_4".
+Reading "sky130_fd_sc_hd__a221oi_2".
+Reading "sky130_fd_sc_hd__nand2b_2".
+Reading "sky130_fd_sc_hd__buf_16".
+Reading "sky130_fd_sc_hd__and2b_4".
+Reading "sky130_fd_sc_hd__or3_4".
+Reading "sky130_fd_sc_hd__nor4_4".
+Reading "sky130_fd_sc_hd__o21a_4".
+Reading "sky130_fd_sc_hd__a2bb2o_2".
+Reading "sky130_fd_sc_hd__a221o_2".
+Reading "sky130_fd_sc_hd__or4_2".
+Reading "sky130_fd_sc_hd__nand4b_2".
+Reading "sky130_fd_sc_hd__a311oi_2".
+Reading "sky130_fd_sc_hd__or4bb_1".
+Reading "sky130_fd_sc_hd__a21o_4".
+Reading "sky130_fd_sc_hd__o41a_4".
+Reading "sky130_fd_sc_hd__o41ai_4".
+Reading "sky130_fd_sc_hd__a2111oi_4".
+Reading "sky130_fd_sc_hd__or3b_4".
+Reading "sky130_fd_sc_hd__o311ai_4".
+Reading "sky130_fd_sc_hd__xnor2_4".
+Reading "sky130_fd_sc_hd__o2bb2a_4".
+Reading "sky130_fd_sc_hd__a41oi_2".
+Reading "sky130_fd_sc_hd__o41a_1".
+Reading "sky130_fd_sc_hd__o2111a_4".
+Reading "sky130_fd_sc_hd__nor3b_1".
+Reading "sky130_fd_sc_hd__nor4b_4".
+Reading "sky130_fd_sc_hd__or4b_4".
+Reading "sky130_fd_sc_hd__a2111oi_1".
+CIF file read warning: Input off lambda grid by 2/5; snapped to grid.
+Reading "sky130_fd_sc_hd__o221ai_2".
+Reading "sky130_fd_sc_hd__or4_4".
+Reading "sky130_fd_sc_hd__xor2_2".
+Reading "sky130_fd_sc_hd__a211o_4".
+Reading "sky130_fd_sc_hd__o32a_2".
+Reading "sky130_fd_sc_hd__a311oi_4".
+Reading "sky130_fd_sc_hd__o2bb2a_2".
+Reading "sky130_fd_sc_hd__o21ba_1".
+Reading "sky130_fd_sc_hd__xnor2_2".
+Reading "sky130_fd_sc_hd__nor4b_1".
+Reading "sky130_fd_sc_hd__o22ai_1".
+Reading "sky130_fd_sc_hd__a32oi_1".
+Reading "sky130_fd_sc_hd__a21bo_2".
+Reading "sky130_fd_sc_hd__nand2b_1".
+Reading "sky130_fd_sc_hd__o311a_2".
+Reading "sky130_fd_sc_hd__o311ai_2".
+Reading "sky130_fd_sc_hd__mux2_4".
+Reading "sky130_fd_sc_hd__o311a_4".
+Reading "sky130_fd_sc_hd__and3b_4".
+Reading "sky130_fd_sc_hd__mux4_2".
+Reading "sky130_fd_sc_hd__a221oi_1".
+Reading "sky130_fd_sc_hd__a311o_1".
+Reading "sky130_fd_sc_hd__o22a_2".
+Reading "sky130_fd_sc_hd__o31ai_1".
+Reading "sky130_fd_sc_hd__or3b_1".
+Reading "sky130_fd_sc_hd__a221o_1".
+Reading "sky130_fd_sc_hd__o2111a_1".
+Reading "sky130_fd_sc_hd__mux2_2".
+Reading "sky130_fd_sc_hd__mux2_8".
+Reading "sky130_fd_sc_hd__dlymetal6s2s_1".
+Reading "sky130_fd_sc_hd__and2b_1".
+Reading "sky130_fd_sc_hd__or2_4".
+Reading "sky130_fd_sc_hd__a211oi_2".
+Reading "sky130_fd_sc_hd__and4b_1".
+Reading "sky130_fd_sc_hd__mux4_1".
+Reading "sky130_fd_sc_hd__a311oi_1".
+Reading "sky130_fd_sc_hd__o21bai_1".
+Reading "sky130_fd_sc_hd__nor2_4".
+Reading "sky130_fd_sc_hd__xnor2_1".
+Reading "sky130_fd_sc_hd__or4b_1".
+Reading "sky130_fd_sc_hd__inv_12".
+Reading "sky130_fd_sc_hd__a221oi_4".
+Reading "sky130_fd_sc_hd__or4bb_2".
+Reading "sky130_fd_sc_hd__a41o_1".
+Reading "sky130_fd_sc_hd__or4_1".
+Reading "sky130_fd_sc_hd__and4b_2".
+Reading "sky130_fd_sc_hd__o221a_2".
+Reading "sky130_fd_sc_hd__and3_4".
+Reading "sky130_fd_sc_hd__xor2_1".
+Reading "sky130_fd_sc_hd__or3b_2".
+Reading "sky130_fd_sc_hd__o32ai_4".
+Reading "sky130_fd_sc_hd__a32o_4".
+Reading "sky130_fd_sc_hd__a41o_2".
+Reading "sky130_fd_sc_hd__o31ai_2".
+Reading "sky130_fd_sc_hd__a2bb2o_1".
+Reading "sky130_fd_sc_hd__o221a_1".
+Reading "sky130_fd_sc_hd__nand3b_2".
+Reading "sky130_fd_sc_hd__clkbuf_1".
+Reading "sky130_fd_sc_hd__o221ai_1".
+Reading "sky130_fd_sc_hd__a22o_4".
+Reading "sky130_fd_sc_hd__nand3b_1".
+Reading "sky130_fd_sc_hd__o32a_1".
+Reading "sky130_fd_sc_hd__a22oi_1".
+Reading "sky130_fd_sc_hd__or3_2".
+Reading "sky130_fd_sc_hd__a21boi_4".
+Reading "sky130_fd_sc_hd__o2111a_2".
+Reading "sky130_fd_sc_hd__and2_1".
+Reading "sky130_fd_sc_hd__o21bai_2".
+Reading "sky130_fd_sc_hd__a2bb2oi_4".
+Reading "sky130_fd_sc_hd__a2bb2oi_1".
+Reading "sky130_fd_sc_hd__nor3_2".
+Reading "sky130_fd_sc_hd__o211a_2".
+Reading "sky130_fd_sc_hd__o2111ai_1".
+Reading "sky130_fd_sc_hd__inv_4".
+Reading "sky130_fd_sc_hd__clkinv_8".
+Reading "sky130_fd_sc_hd__a41oi_1".
+Reading "sky130_fd_sc_hd__and3b_1".
+Reading "sky130_fd_sc_hd__buf_1".
+Reading "sky130_fd_sc_hd__a32oi_2".
+Reading "sky130_fd_sc_hd__o32ai_2".
+Reading "sky130_fd_sc_hd__a2111o_1".
+Reading "sky130_fd_sc_hd__a31o_2".
+Reading "sky130_fd_sc_hd__a31oi_2".
+Reading "sky130_fd_sc_hd__a21boi_2".
+Reading "sky130_fd_sc_hd__o21bai_4".
+Reading "sky130_fd_sc_hd__a211o_2".
+Reading "sky130_fd_sc_hd__a211oi_1".
+Reading "sky130_fd_sc_hd__o221a_4".
+Reading "sky130_fd_sc_hd__nor2_1".
+Reading "sky130_fd_sc_hd__a31o_4".
+Reading "sky130_fd_sc_hd__o211a_4".
+Reading "sky130_fd_sc_hd__a21bo_1".
+Reading "sky130_fd_sc_hd__and4_4".
+Reading "sky130_fd_sc_hd__and2_2".
+Reading "sky130_fd_sc_hd__buf_2".
+Reading "sky130_fd_sc_hd__and3_2".
+Reading "sky130_fd_sc_hd__and2_4".
+Reading "sky130_fd_sc_hd__nand2_8".
+Reading "sky130_fd_sc_hd__o22ai_4".
+Reading "sky130_fd_sc_hd__inv_8".
+Reading "sky130_fd_sc_hd__a22oi_2".
+Reading "sky130_fd_sc_hd__a21o_2".
+Reading "sky130_fd_sc_hd__and4bb_1".
+Reading "sky130_fd_sc_hd__nand3b_4".
+Reading "sky130_fd_sc_hd__nor4_1".
+Reading "sky130_fd_sc_hd__o22a_1".
+Reading "sky130_fd_sc_hd__or2_2".
+Reading "sky130_fd_sc_hd__nand2_4".
+Reading "sky130_fd_sc_hd__a211o_1".
+Reading "sky130_fd_sc_hd__nor2_2".
+Reading "sky130_fd_sc_hd__and4_2".
+Reading "sky130_fd_sc_hd__a32oi_4".
+Reading "sky130_fd_sc_hd__o21a_2".
+Reading "sky130_fd_sc_hd__a32o_2".
+Reading "sky130_fd_sc_hd__a211oi_4".
+Reading "sky130_fd_sc_hd__o21ai_4".
+Reading "sky130_fd_sc_hd__a31oi_1".
+Reading "sky130_fd_sc_hd__o2bb2a_1".
+Reading "sky130_fd_sc_hd__and4_1".
+Reading "sky130_fd_sc_hd__a21oi_4".
+Reading "sky130_fd_sc_hd__a2bb2oi_2".
+Reading "sky130_fd_sc_hd__or3_1".
+Reading "sky130_fd_sc_hd__buf_4".
+Reading "sky130_fd_sc_hd__or4b_2".
+Reading "sky130_fd_sc_hd__a22o_2".
+Reading "sky130_fd_sc_hd__nand2_2".
+Reading "sky130_fd_sc_hd__o2111ai_4".
+Reading "sky130_fd_sc_hd__a31oi_4".
+Reading "sky130_fd_sc_hd__o22ai_2".
+Reading "sky130_fd_sc_hd__or2_1".
+Reading "sky130_fd_sc_hd__o211ai_4".
+Reading "sky130_fd_sc_hd__o2bb2ai_2".
+Reading "sky130_fd_sc_hd__nand4_4".
+Reading "sky130_fd_sc_hd__o221ai_4".
+Reading "sky130_fd_sc_hd__a32o_1".
+Reading "sky130_fd_sc_hd__nand3_4".
+Reading "sky130_fd_sc_hd__nand4_2".
+Reading "sky130_fd_sc_hd__o31a_1".
+Reading "sky130_fd_sc_hd__a31o_1".
+Reading "sky130_fd_sc_hd__a22o_1".
+Reading "sky130_fd_sc_hd__nand4b_4".
+Reading "sky130_fd_sc_hd__o2bb2ai_4".
+Reading "sky130_fd_sc_hd__o2111ai_2".
+Reading "sky130_fd_sc_hd__o211a_1".
+Reading "sky130_fd_sc_hd__o21ai_1".
+Reading "sky130_fd_sc_hd__a21oi_2".
+Reading "sky130_fd_sc_hd__nand3_2".
+Reading "sky130_fd_sc_hd__and3_1".
+Reading "sky130_fd_sc_hd__o31ai_4".
+Reading "sky130_fd_sc_hd__o211ai_2".
+Reading "sky130_fd_sc_hd__a21oi_1".
+Reading "sky130_fd_sc_hd__a21o_1".
+Reading "sky130_fd_sc_hd__nand3_1".
+Reading "sky130_fd_sc_hd__nor3_1".
+Reading "sky130_fd_sc_hd__a22oi_4".
+Reading "sky130_fd_sc_hd__o21ai_2".
+Reading "sky130_fd_sc_hd__inv_2".
+Reading "sky130_fd_sc_hd__a21boi_1".
+Reading "sky130_fd_sc_hd__o31a_2".
+Reading "sky130_fd_sc_hd__o21a_1".
+Reading "sky130_fd_sc_hd__o311a_1".
+Reading "sky130_fd_sc_hd__nand2_1".
+Reading "sky130_fd_sc_hd__o2bb2ai_1".
+Reading "sky130_fd_sc_hd__o211ai_1".
+Reading "sky130_fd_sc_hd__nand4_1".
+Reading "sky130_fd_sc_hd__clkbuf_4".
+Reading "sky130_fd_sc_hd__dfxtp_2".
+Reading "sky130_fd_sc_hd__inv_6".
+Reading "sky130_fd_sc_hd__dlygate4sd3_1".
+Reading "sky130_fd_sc_hd__dfxtp_4".
+Reading "sky130_fd_sc_hd__dfxtp_1".
+Reading "sky130_fd_sc_hd__mux2_1".
+Reading "sky130_fd_sc_hd__clkinvlp_4".
+Reading "sky130_fd_sc_hd__clkbuf_2".
+Reading "sky130_fd_sc_hd__clkinv_4".
+Reading "sky130_fd_sc_hd__clkbuf_8".
+Reading "sky130_fd_sc_hd__buf_8".
+Reading "sky130_fd_sc_hd__clkbuf_16".
+Reading "sky130_sram_1kbyte_1rw1r_8x1024_8".
+Warning:  cell sky130_sram_1kbyte_1rw1r_8x1024_8 already existed before reading GDS!
+Using pre-existing cell definition
+Reading "sky130_fd_sc_hd__conb_1".
+Reading "sky130_fd_sc_hd__diode_2".
+Reading "sky130_fd_sc_hd__decap_8".
+Reading "sky130_fd_sc_hd__buf_12".
+Reading "sky130_fd_sc_hd__buf_6".
+Reading "sky130_fd_sc_hd__fill_2".
+Reading "sky130_fd_sc_hd__decap_6".
+Reading "sky130_fd_sc_hd__decap_4".
+Reading "sky130_fd_sc_hd__tapvpwrvgnd_1".
+Reading "sky130_fd_sc_hd__fill_1".
+Reading "sky130_fd_sc_hd__decap_3".
+Reading "sky130_ef_sc_hd__decap_12".
+Reading "mnist_cnn_top".
+    5000 uses
+    10000 uses
+    15000 uses
+    20000 uses
+    25000 uses
+    30000 uses
+    35000 uses
+    40000 uses
+    45000 uses
+    50000 uses
+    55000 uses
+    60000 uses
+    65000 uses
+    70000 uses
+    75000 uses
+    80000 uses
+    85000 uses
+    90000 uses
+    95000 uses
+    100000 uses
+    105000 uses
+    110000 uses
+    115000 uses
+    120000 uses
+    125000 uses
+    130000 uses
+    135000 uses
+    140000 uses
+    145000 uses
+    150000 uses
+    155000 uses
+    160000 uses
+    165000 uses
+    170000 uses
+    175000 uses
+[INFO] Loading mnist_cnn_top
+
+default
+HYBRID tap view: 
+default
+HYBRID sram view: 
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+[INFO] COUNT: 24
+[INFO] Should be divided by 3 or 4
+[INFO] DRC Checking DONE (/home/ak_4682/mdrc_gds_canary_2026-11-17/out/reports/drc_violations.magic.rpt)
+[INFO] Saving mag view with DRC errors (/home/ak_4682/mdrc_gds_canary_2026-11-17/out/views/mnist_cnn_top.drc.mag)
+[INFO] Saved

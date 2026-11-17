@@ -1,0 +1,6 @@
+2026-11-17 16:53:12 windows temp: C:\Users\AKSHAT\AppData\Local\Temp (/mnt/c/Users/AKSHAT/AppData/Local/Temp)
+2026-11-17 16:53:12 guard: ac=Online lid_ac=0x00000000
+2026-11-17 16:53:14 keep-awake ON confirmed (Windows log /mnt/c/Users/AKSHAT/AppData/Local/Temp/keepawake_mdrc_gds_canary.log)
+2026-11-17 16:53:14 launched pgid 8790: bash -c . /home/ak_4682/mnist_cnn_asic/scripts/magic_pin.sh && cd /home/ak_4682/mdrc_gds_canary_2026-11-17/out && env PROBE_ENV=/home/ak_4682/mdrc_s2b_2026-11-17/_env.tcl OUT_DIR=/home/ak_4682/mdrc_gds_canary_2026-11-17/out GDS_IN=/home/ak_4682/mdrc_gds_canary_2026-11-17/mnist_cnn_top_canary_m1.gds prlimit --as=4831838208 /usr/bin/time -v -o /home/ak_4682/mdrc_gds_canary_2026-11-17/time_v.txt magic -dnull -noconsole -rcfile /home/ak_4682/mnist_cnn_asic/pnr/openlane/sky130A.magicrc /tmp/gdsdrc/drc_gds_abstract.tcl < /dev/null > /home/ak_4682/mdrc_gds_canary_2026-11-17/out/magic.log 2>&1
+2026-11-17 16:53:14 watcher started on group 8790
+2026-11-17 17:04:56 group 8790 ended; keep-awake flag removed
