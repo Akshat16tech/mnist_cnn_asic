@@ -1,0 +1,5 @@
+0c99b5e has the same rtl/ tree as ede98fd: 568846fc4e874b8c52d70a17780250d0d8a90523.
+ede98fd is the hash the same commit had before the 17 Nov history rewrite; its tree was read from the pre-rewrite bundle (sha256 cb30469d).
+The syn/ tree is 7b58eb37736c89f6010b0aa2e82be68d572707b6 in both.
+After 0c99b5e and before the 28 Oct run, two commits changed syn/ only: dc21d38 (27 Oct 15:01, constraints.sdc and constraints_pnr.sdc) and 2192666 (27 Oct 18:49, adds the t1525, t1550 and t1575 SDC files).
+The run used syn/constraints_pnr_t1550.sdc (blob 90cedfb6) for PnR and syn/constraints_t1550.sdc (blob c41475ce) for signoff (resolved.json PNR_SDC_FILE and SIGNOFF_SDC_FILE); both blobs are the same in 2192666 and 1cc2665.
