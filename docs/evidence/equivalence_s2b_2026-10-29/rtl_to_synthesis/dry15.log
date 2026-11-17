@@ -1,0 +1,12 @@
+== 12:08:10 optimized copy of the RTL (classification only)
+== 12:08:25 cut netlists
+source /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/06-yosys-synthesis/mnist_cnn_top.nl.v (module mnist_cnn_top) -> gate_top
+  SRAM output pins open        11
+  SRAMs cut                    11
+  flops cut                    2753
+  kept                         14552
+  new ports 8382
+Traceback (most recent call last):
+  File "/home/ak_4682/equiv_ede98fd_2026-10-28/canary14.py", line 35, in <module>
+    start = target if mode == 'port' else flopq[target]
+KeyError: 'u_fsm.state[4]'

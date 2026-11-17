@@ -1,0 +1,15 @@
+== 12:18:26 optimized copy of the RTL (classification only)
+== 12:18:40 cut netlists
+source /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/06-yosys-synthesis/mnist_cnn_top.nl.v (module mnist_cnn_top) -> gate_top
+  SRAM output pins open        11
+  SRAMs cut                    11
+  flops cut                    2753
+  kept                         14552
+  new ports 8382
+canary port s_rdata[0]: instance _28675_ changed from and3_2 to or3_2, 3 cells walked
+canary fsm u_fsm.state[9]: instance _14758_ changed from nand2_2 to nor2_2, 2 cells walked
+== 12:18:42 pairing and miter
+Traceback (most recent call last):
+  File "/home/ak_4682/equiv_ede98fd_2026-10-28/build14.py", line 139, in <module>
+    assert gb in gname and gname[gb] in gff, ('cone: not an RTL register bit', gb)
+AssertionError: ('cone: not an RTL register bit', '$\\u_conv.act_bank$rdreg[1]$q[0]')

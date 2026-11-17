@@ -1,0 +1,97 @@
+# netlist one-hot bits whose Q net took a decode-wire name (bits 2, 7, 8; bit 4 = code 6, fsm_controller.v:210 rq_m[9] = (fsm_state == 6))
+fsm u_fsm.state 2 conv_bank_sel_w
+fsm u_fsm.state 7 in_pool2
+fsm u_fsm.state 8 in_pool1
+fsm u_fsm.state 4 u_fsm.rq_m[9]
+# registers whose Q net took the name of a wire equal to one of their bits (fc1_nb = 1224 + n*400, c1_fb0 = f0*9)
+pair u_fsm.fc1_nb[4] u_fsm.neuron_cnt[0]
+pair u_fsm.fc1_nb[5] u_fsm.neuron_cnt[1]
+pair u_fsm.c1_fb0[2] u_fsm.f0[2]
+# anonymous netlist flops, found by a public net in their D cone, paired in instance-number order
+cone u_fsm.argmax_cnt $\u_fsm.fc2_buf$rdreg[0]$q[0],$\u_fsm.fc2_buf$rdreg[0]$q[1],$\u_fsm.fc2_buf$rdreg[0]$q[2],$\u_fsm.fc2_buf$rdreg[0]$q[3]
+cone u_conv.mac_cnt $\u_conv.act_bank$rdreg[0]$q[0],$\u_conv.act_bank$rdreg[0]$q[1],$\u_conv.act_bank$rdreg[0]$q[2],$\u_conv.act_bank$rdreg[0]$q[3]
+cone pool_total pool_total[8]
+# conv weight-bank read-address registers ($rdreg[1] of each wbank, $rdreg[0] of act_bank in this RTL): the netlist keeps one copy (the act_bank one); tied, each with a D-equal check
+twin $\u_conv.wbank_0$rdreg[1]$q[0] $\u_conv.act_bank$rdreg[0]$q[0]
+twin $\u_conv.wbank_0$rdreg[1]$q[1] $\u_conv.act_bank$rdreg[0]$q[1]
+twin $\u_conv.wbank_0$rdreg[1]$q[2] $\u_conv.act_bank$rdreg[0]$q[2]
+twin $\u_conv.wbank_0$rdreg[1]$q[3] $\u_conv.act_bank$rdreg[0]$q[3]
+twin $\u_conv.wbank_1$rdreg[1]$q[0] $\u_conv.act_bank$rdreg[0]$q[0]
+twin $\u_conv.wbank_1$rdreg[1]$q[1] $\u_conv.act_bank$rdreg[0]$q[1]
+twin $\u_conv.wbank_1$rdreg[1]$q[2] $\u_conv.act_bank$rdreg[0]$q[2]
+twin $\u_conv.wbank_1$rdreg[1]$q[3] $\u_conv.act_bank$rdreg[0]$q[3]
+twin $\u_conv.wbank_2$rdreg[1]$q[0] $\u_conv.act_bank$rdreg[0]$q[0]
+twin $\u_conv.wbank_2$rdreg[1]$q[1] $\u_conv.act_bank$rdreg[0]$q[1]
+twin $\u_conv.wbank_2$rdreg[1]$q[2] $\u_conv.act_bank$rdreg[0]$q[2]
+twin $\u_conv.wbank_2$rdreg[1]$q[3] $\u_conv.act_bank$rdreg[0]$q[3]
+twin $\u_conv.wbank_3$rdreg[1]$q[0] $\u_conv.act_bank$rdreg[0]$q[0]
+twin $\u_conv.wbank_3$rdreg[1]$q[1] $\u_conv.act_bank$rdreg[0]$q[1]
+twin $\u_conv.wbank_3$rdreg[1]$q[2] $\u_conv.act_bank$rdreg[0]$q[2]
+twin $\u_conv.wbank_3$rdreg[1]$q[3] $\u_conv.act_bank$rdreg[0]$q[3]
+# bits synthesis removed as constant 0 (log: Removed top N bits; RTL: {2'b0, ...}); each tie has its own D == 0 check
+const u_conv.base_0[12] 0
+const u_conv.base_0[13] 0
+const u_conv.base_0[14] 0
+const u_conv.base_0[15] 0
+const conv_filter_base_0_w[12] 0
+const conv_filter_base_0_w[13] 0
+const conv_filter_base_0_w[14] 0
+const conv_filter_base_0_w[15] 0
+const bias_addr_w[7] 0
+const conv_bias_addr_0_w[7] 0
+const conv_bias_addr_1_w[7] 0
+const conv_bias_addr_2_w[7] 0
+const conv_bias_addr_3_w[7] 0
+const bias_mux_addr[7] 0
+const pool_wr_addr_r[11] 0
+const pool_wr_addr_r[12] 0
+# fc_input_len only ever holds 0, 400, 32: bits 4, 7 and 8 are equal in all three
+twin fc_input_len_w[7] fc_input_len_w[4]
+# invariants (assumed on the current state, each checked on the next state)
+# conv bias addresses: {5'd0,f[2:0]}+k <= 10 and 8+{3'd0,f[3:0]}+k <= 26, so bits 5..7 are 0
+inv conv_bias_addr_0_w <= 8'd31
+inv conv_bias_addr_1_w <= 8'd31
+inv conv_bias_addr_2_w <= 8'd31
+inv conv_bias_addr_3_w <= 8'd31
+# bias ROM holds 66 words: every address source stays at most 65
+inv bias_mux_addr <= 8'd65
+inv bias_addr_w <= 8'd65
+# fc1 runs 32 neurons, fc2 (state code 7) runs 10
+inv u_fsm.neuron_cnt <= 8'd31
+inv (fsm_state != 4'd7) || (u_fsm.neuron_cnt <= 8'd9)
+# equal bits: filter_cnt[1:0] = 0, so these registers' low bits equal another register's bit (derived in the RTL arithmetic), each checked
+twin u_conv.base_2[1] u_conv.base_1[0]
+twin u_conv.base_2[2] u_conv.base_0[2]
+twin u_conv.base_2[3] u_conv.base_0[3]
+twin u_conv.base_3[0] u_conv.base_1[0]
+twin u_conv.base_3[2] u_conv.base_0[2]
+twin u_conv.base_3[3] u_conv.base_1[3]
+twin conv_filter_base_2_w[1] conv_filter_base_1_w[0]
+twin conv_filter_base_2_w[2] conv_filter_base_0_w[2]
+twin conv_filter_base_2_w[3] conv_filter_base_0_w[3]
+twin conv_filter_base_3_w[0] conv_filter_base_1_w[0]
+twin conv_filter_base_3_w[2] conv_filter_base_0_w[2]
+twin conv_filter_base_3_w[3] conv_filter_base_1_w[3]
+twin conv_bias_addr_1_w[2] conv_bias_addr_0_w[2]
+twin conv_bias_addr_3_w[0] conv_bias_addr_1_w[0]
+twin conv_bias_addr_3_w[1] conv_bias_addr_1_w[0]
+twin conv_bias_addr_3_w[2] conv_bias_addr_0_w[2]
+twin conv_bias_addr_3_w[3] conv_bias_addr_0_w[3]
+twin conv_bias_addr_3_w[4] conv_bias_addr_0_w[4]
+twin fc_rom_addr_w[0] fc_act_rd_addr_w[0]
+twin fc_rom_addr_w[1] fc_act_rd_addr_w[1]
+twin fc_rom_addr_w[2] fc_act_rd_addr_w[2]
+# reachable conv bias addresses: conv1 {5'd0,f[2:0]}+k <= 4+k, conv2 8+{3'd0,f[3:0]}+k <= 20+k (f[1:0] = 0)
+inv conv_bias_addr_0_w <= 8'd20
+inv conv_bias_addr_1_w <= 8'd21
+inv conv_bias_addr_2_w <= 8'd22
+inv conv_bias_addr_3_w <= 8'd23
+# filter bases are multiples of 9*4 (conv1) or 72 + 72*f (conv2): bit 0 is 0
+inv conv_filter_base_0_w[0] == 1'b0
+inv u_conv.base_0[0] == 1'b0
+# reachable state: filter_cnt in {0,4,8,12}; the four filter bases, the latched conv bases and the four conv bias addresses
+# are written together from one filter_cnt (conv1 9*(f+k), conv2 72+72*(f+k), bias f[2:0]+k or 8+f[3:0]+k) or reset to 0
+inv (u_fsm.filter_cnt[0] == 1'b0) && (u_fsm.filter_cnt[1] == 1'b0) && (u_fsm.filter_cnt <= 5'd12)
+inv ((conv_filter_base_1_w == conv_filter_base_0_w + 16'd9) && (conv_filter_base_2_w == conv_filter_base_0_w + 16'd18) && (conv_filter_base_3_w == conv_filter_base_0_w + 16'd27) && ((conv_filter_base_0_w == 16'd0) || (conv_filter_base_0_w == 16'd36) || (conv_filter_base_0_w == 16'd72) || (conv_filter_base_0_w == 16'd108))) || ((conv_filter_base_1_w == conv_filter_base_0_w + 16'd72) && (conv_filter_base_2_w == conv_filter_base_0_w + 16'd144) && (conv_filter_base_3_w == conv_filter_base_0_w + 16'd216) && ((conv_filter_base_0_w == 16'd72) || (conv_filter_base_0_w == 16'd360) || (conv_filter_base_0_w == 16'd648) || (conv_filter_base_0_w == 16'd936))) || ((conv_filter_base_0_w == 16'd0) && (conv_filter_base_1_w == 16'd0) && (conv_filter_base_2_w == 16'd0) && (conv_filter_base_3_w == 16'd0))
+inv ((u_conv.base_1 == u_conv.base_0 + 16'd9) && (u_conv.base_2 == u_conv.base_0 + 16'd18) && (u_conv.base_3 == u_conv.base_0 + 16'd27) && ((u_conv.base_0 == 16'd0) || (u_conv.base_0 == 16'd36) || (u_conv.base_0 == 16'd72) || (u_conv.base_0 == 16'd108))) || ((u_conv.base_1 == u_conv.base_0 + 16'd72) && (u_conv.base_2 == u_conv.base_0 + 16'd144) && (u_conv.base_3 == u_conv.base_0 + 16'd216) && ((u_conv.base_0 == 16'd72) || (u_conv.base_0 == 16'd360) || (u_conv.base_0 == 16'd648) || (u_conv.base_0 == 16'd936))) || ((u_conv.base_0 == 16'd0) && (u_conv.base_1 == 16'd0) && (u_conv.base_2 == 16'd0) && (u_conv.base_3 == 16'd0))
+inv ((conv_bias_addr_1_w == conv_bias_addr_0_w + 8'd1) && (conv_bias_addr_2_w == conv_bias_addr_0_w + 8'd2) && (conv_bias_addr_3_w == conv_bias_addr_0_w + 8'd3) && ((conv_bias_addr_0_w == 8'd0) || (conv_bias_addr_0_w == 8'd4) || (conv_bias_addr_0_w == 8'd8) || (conv_bias_addr_0_w == 8'd12) || (conv_bias_addr_0_w == 8'd16) || (conv_bias_addr_0_w == 8'd20))) || ((conv_bias_addr_0_w == 8'd0) && (conv_bias_addr_1_w == 8'd0) && (conv_bias_addr_2_w == 8'd0) && (conv_bias_addr_3_w == 8'd0))

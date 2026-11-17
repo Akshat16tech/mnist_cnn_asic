@@ -1,0 +1,4 @@
+Prediction, written 2026-10-29 before the run: synthesis netlist a0bf2e0802fbd65d (p119_final_t1550/06-yosys-synthesis) vs final netlist 23871c2910780f15 (p119_final_t1550_s2b), committed cut_netlist.py and cec.sh with paths only changed.
+Flop and SRAM instance names identical in both cuts (s2b's ECO added buffers, swaps and diodes, no flops).
+Miter synthesis vs final: UNSATISFIABLE (equivalent); canary (middle and2_1 changed to or2_1): SATISFIABLE.
+Wrong if: names differ, the real miter is SAT or undecided, or the canary is UNSAT.

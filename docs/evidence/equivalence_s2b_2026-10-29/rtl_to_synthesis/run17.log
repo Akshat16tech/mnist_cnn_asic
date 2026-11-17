@@ -1,0 +1,71 @@
+== 12:37:37 optimized copy of the RTL (classification only)
+== 12:37:42 cut netlists
+source /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/06-yosys-synthesis/mnist_cnn_top.nl.v (module mnist_cnn_top) -> gate_top
+  SRAM output pins open        11
+  SRAMs cut                    11
+  flops cut                    2753
+  kept                         14552
+  new ports 8382
+canary port s_rdata[0]: instance _28675_ changed from and3_2 to or3_2, 3 cells walked
+canary fsm u_fsm.state[9]: instance _14758_ changed from nand2_2 to nor2_2, 2 cells walked
+== 12:37:43 pairing and miter
+RTL register bits 3271 in 298 cells
+gate flops 2753
+fsm pool_total width 11 states 2
+fsm u_conv.num_channels_r width 4 states 3
+fsm u_conv.state width 4 states 9
+fsm u_fc.state width 3 states 5
+fsm u_fsm.state width 4 states 10
+fsm u_fsm.sub width 2 states 4
+fsm pool_total one-hot gate flops 2 bits [0, 1]
+fsm u_conv.num_channels_r one-hot gate flops 2 bits [1, 2]
+fsm u_conv.state one-hot gate flops 9 bits [0, 1, 2, 3, 4, 5, 6, 7, 8]
+fsm u_fc.state one-hot gate flops 5 bits [0, 1, 2, 3, 4]
+fsm u_fsm.state one-hot gate flops 10 bits [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+fsm u_fsm.sub one-hot gate flops 4 bits [0, 1, 2, 3]
+gate flops by class {'pair': 3, 'cone:u_fsm.argmax_cnt': 4, 'cone:u_conv.mac_cnt': 4, 'cone:pool_total': 1, 'fsm': 32, 'name': 2709}
+RTL bits by class {'paired': 2720, 'const': 68, 'twin(rule)': 49, 'dead': 65, 'const(rule)': 16, 'fsm': 28, 'free': 5, 'twin': 320}
+gold cut: ports 9509 x/z made free inputs 2529 SRAM cells cut 11
+inv 0 conv_bias_addr_0_w <= 8'd31
+inv 1 conv_bias_addr_1_w <= 8'd31
+inv 2 conv_bias_addr_2_w <= 8'd31
+inv 3 conv_bias_addr_3_w <= 8'd31
+inv 4 bias_mux_addr <= 8'd65
+inv 5 bias_addr_w <= 8'd65
+inv 6 u_fsm.neuron_cnt <= 8'd31
+inv 7 (fsm_state != 4'd7) || (u_fsm.neuron_cnt <= 8'd9)
+inv 8 conv_bias_addr_0_w <= 8'd20
+inv 9 conv_bias_addr_1_w <= 8'd21
+inv 10 conv_bias_addr_2_w <= 8'd22
+inv 11 conv_bias_addr_3_w <= 8'd23
+inv 12 conv_filter_base_0_w[0] == 1'b0
+inv 13 u_conv.base_0[0] == 1'b0
+inv 14 (u_fsm.filter_cnt[0] == 1'b0) && (u_fsm.filter_cnt[1] == 1'b0) && (u_fsm.filter_cnt <= 5'd12)
+inv 15 ((conv_filter_base_1_w == conv_filter_base_0_w + 16'd9) && (conv_filter_base_2_w == conv_filter_base_0_w + 16'd18) && (conv_filter_base_3_w == conv_filter_base_0_w + 16'd27) && ((conv_filter_base_0_w == 16'd0) || (conv_filter_base_0_w == 16'd36) || (conv_filter_base_0_w == 16'd72) || (conv_filter_base_0_w == 16'd108))) || ((conv_filter_base_1_w == conv_filter_base_0_w + 16'd72) && (conv_filter_base_2_w == conv_filter_base_0_w + 16'd144) && (conv_filter_base_3_w == conv_filter_base_0_w + 16'd216) && ((conv_filter_base_0_w == 16'd72) || (conv_filter_base_0_w == 16'd360) || (conv_filter_base_0_w == 16'd648) || (conv_filter_base_0_w == 16'd936))) || ((conv_filter_base_0_w == 16'd0) && (conv_filter_base_1_w == 16'd0) && (conv_filter_base_2_w == 16'd0) && (conv_filter_base_3_w == 16'd0))
+inv 16 ((u_conv.base_1 == u_conv.base_0 + 16'd9) && (u_conv.base_2 == u_conv.base_0 + 16'd18) && (u_conv.base_3 == u_conv.base_0 + 16'd27) && ((u_conv.base_0 == 16'd0) || (u_conv.base_0 == 16'd36) || (u_conv.base_0 == 16'd72) || (u_conv.base_0 == 16'd108))) || ((u_conv.base_1 == u_conv.base_0 + 16'd72) && (u_conv.base_2 == u_conv.base_0 + 16'd144) && (u_conv.base_3 == u_conv.base_0 + 16'd216) && ((u_conv.base_0 == 16'd72) || (u_conv.base_0 == 16'd360) || (u_conv.base_0 == 16'd648) || (u_conv.base_0 == 16'd936))) || ((u_conv.base_0 == 16'd0) && (u_conv.base_1 == 16'd0) && (u_conv.base_2 == 16'd0) && (u_conv.base_3 == 16'd0))
+inv 17 ((conv_bias_addr_1_w == conv_bias_addr_0_w + 8'd1) && (conv_bias_addr_2_w == conv_bias_addr_0_w + 8'd2) && (conv_bias_addr_3_w == conv_bias_addr_0_w + 8'd3) && ((conv_bias_addr_0_w == 8'd0) || (conv_bias_addr_0_w == 8'd4) || (conv_bias_addr_0_w == 8'd8) || (conv_bias_addr_0_w == 8'd12) || (conv_bias_addr_0_w == 8'd16) || (conv_bias_addr_0_w == 8'd20))) || ((conv_bias_addr_0_w == 8'd0) && (conv_bias_addr_1_w == 8'd0) && (conv_bias_addr_2_w == 8'd0) && (conv_bias_addr_3_w == 8'd0))
+checks 6092
+== 12:37:44 miter port
+abc &sat -a rc=0
+[1;37mmiter_top                     :[0m i/o = 5570/ 6092  lat =    0  and =  94784  lev = 71
+checks 6092: SAT 1, UNSAT 6036, UNDEC 55
+SAT by register: 1 s_rdata
+UNDEC by register: 25 u_fsm.rq_prod_r | 7 u_conv.u_mac_array.u1.s2_product | 7 u_conv.u_mac_array.u2.s2_product | 6 u_conv.u_mac_array.u3.s2_product | 5 u_conv.u_mac_array.u0.s2_product | 5 u_fc.u_mac.s2_product
+VERDICT SAT
+verdict port: SAT
+== 12:39:04 miter fsm
+abc &sat -a rc=0
+[1;37mmiter_top                     :[0m i/o = 5570/ 6092  lat =    0  and =  94784  lev = 71
+checks 6092: SAT 2, UNSAT 6035, UNDEC 55
+SAT by register: 1 u_fsm.state | 1 u_fsm.sub
+UNDEC by register: 25 u_fsm.rq_prod_r | 7 u_conv.u_mac_array.u1.s2_product | 7 u_conv.u_mac_array.u2.s2_product | 6 u_conv.u_mac_array.u3.s2_product | 5 u_conv.u_mac_array.u0.s2_product | 5 u_fc.u_mac.s2_product
+VERDICT SAT
+verdict fsm: SAT
+== 12:40:30 miter gate
+abc &sat -a rc=0
+[1;37mmiter_top                     :[0m i/o = 5570/ 6092  lat =    0  and =  94784  lev = 71
+checks 6092: SAT 0, UNSAT 6037, UNDEC 55
+UNDEC by register: 25 u_fsm.rq_prod_r | 7 u_conv.u_mac_array.u1.s2_product | 7 u_conv.u_mac_array.u2.s2_product | 6 u_conv.u_mac_array.u3.s2_product | 5 u_conv.u_mac_array.u0.s2_product | 5 u_fc.u_mac.s2_product
+VERDICT UNDEC
+abc iprove rc=124
+verdict gate: UNDECIDED

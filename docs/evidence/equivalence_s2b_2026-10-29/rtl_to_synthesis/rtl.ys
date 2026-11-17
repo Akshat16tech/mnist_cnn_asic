@@ -1,0 +1,13 @@
+verilog_defines -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex"
+verilog_defines -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex"
+read_verilog -sv -lib /home/ak_4682/mnist_cnn_asic/rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v
+blackbox
+read_verilog -sv /home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v /home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v /home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v /home/ak_4682/mnist_cnn_asic/rtl/mac/mac_array.v /home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v /home/ak_4682/mnist_cnn_asic/rtl/memory/weight_buffer.v /home/ak_4682/mnist_cnn_asic/rtl/memory/bias_rom.v /home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v /home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer.v /home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v /home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v /home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v
+hierarchy -check -top mnist_cnn_top
+proc
+flatten
+memory -nomap
+memory_map
+opt_clean
+stat
+write_json rtl.json

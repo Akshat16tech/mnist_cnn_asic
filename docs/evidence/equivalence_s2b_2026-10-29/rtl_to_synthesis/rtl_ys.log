@@ -1,0 +1,1325 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+
+-- Executing script file `rtl.ys' --
+
+1. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v' to AST representation.
+Generating RTLIL representation for module `\sky130_sram_1kbyte_1rw1r_8x1024_8'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v' to AST representation.
+Generating RTLIL representation for module `\mnist_cnn_top'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v' to AST representation.
+Generating RTLIL representation for module `\conv_engine'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v' to AST representation.
+Generating RTLIL representation for module `\fc_layer'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/mac/mac_array.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_array.v' to AST representation.
+Generating RTLIL representation for module `\mac_array'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v' to AST representation.
+Generating RTLIL representation for module `\mac_unit'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/memory/weight_buffer.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/memory/weight_buffer.v' to AST representation.
+Generating RTLIL representation for module `\weight_buffer'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/memory/bias_rom.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/memory/bias_rom.v' to AST representation.
+Generating RTLIL representation for module `\bias_rom'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v' to AST representation.
+Generating RTLIL representation for module `\feature_buffer'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer.v' to AST representation.
+Generating RTLIL representation for module `\image_buffer'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v' to AST representation.
+Generating RTLIL representation for module `\fsm_controller'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v' to AST representation.
+Generating RTLIL representation for module `\rst_sync'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: /home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v
+Parsing SystemVerilog input from `/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v' to AST representation.
+Generating RTLIL representation for module `\axi_lite_slave'.
+Successfully finished Verilog frontend.
+
+14. Executing HIERARCHY pass (managing design hierarchy).
+
+14.1. Analyzing design hierarchy..
+Top module:  \mnist_cnn_top
+Used module:     \fc_layer
+Used module:         \mac_unit
+Used module:     \conv_engine
+Used module:         \mac_array
+Used module:     \feature_buffer
+Used module:     \image_buffer
+Used module:     \bias_rom
+Used module:     \weight_buffer
+Used module:     \fsm_controller
+Used module:     \axi_lite_slave
+Used module:     \rst_sync
+Parameter \KERNEL = 3
+
+14.2. Executing AST frontend in derive mode using pre-parsed AST for module `\conv_engine'.
+Parameter \KERNEL = 3
+Generating RTLIL representation for module `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011'.
+
+14.3. Analyzing design hierarchy..
+Top module:  \mnist_cnn_top
+Used module:     \fc_layer
+Used module:         \mac_unit
+Used module:     $paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011
+Used module:         \mac_array
+Used module:     \feature_buffer
+Used module:     \image_buffer
+Used module:     \bias_rom
+Used module:     \weight_buffer
+Used module:     \fsm_controller
+Used module:     \axi_lite_slave
+Used module:     \rst_sync
+
+14.4. Analyzing design hierarchy..
+Top module:  \mnist_cnn_top
+Used module:     \fc_layer
+Used module:         \mac_unit
+Used module:     $paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011
+Used module:         \mac_array
+Used module:     \feature_buffer
+Used module:     \image_buffer
+Used module:     \bias_rom
+Used module:     \weight_buffer
+Used module:     \fsm_controller
+Used module:     \axi_lite_slave
+Used module:     \rst_sync
+Removing unused module `\conv_engine'.
+Removed 1 unused modules.
+
+15. Executing PROC pass (convert processes to netlists).
+
+15.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `bias_rom.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/bias_rom.v:21$447'.
+Found and cleaned up 2 empty switches in `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+Cleaned up 2 empty switches.
+
+15.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:129$772 in module axi_lite_slave.
+Marked 1 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770 in module axi_lite_slave.
+Marked 2 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:63$757 in module axi_lite_slave.
+Marked 1 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v:9$739 in module rst_sync.
+Marked 29 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630 in module fsm_controller.
+Marked 1 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603 in module fsm_controller.
+Marked 2 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420 in module mac_unit.
+Marked 5 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406 in module fc_layer.
+Marked 16 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837 in module $paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.
+Removed 1 dead cases from process $proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45 in module mnist_cnn_top.
+Marked 5 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45 in module mnist_cnn_top.
+Marked 1 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:388$44 in module mnist_cnn_top.
+Marked 2 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:376$43 in module mnist_cnn_top.
+Marked 2 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:230$30 in module mnist_cnn_top.
+Marked 2 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:187$21 in module mnist_cnn_top.
+Marked 1 switch rules as full_case in process $proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:173$12 in module mnist_cnn_top.
+Removed a total of 1 dead cases.
+
+15.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 36 redundant assignments.
+Promoted 89 assignments to connections.
+
+15.4. Executing PROC_INIT pass (extract init attributes).
+
+15.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_async in `\rst_sync.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v:9$739'.
+
+15.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~110 debug messages>
+
+15.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:129$772'.
+     1/4: $0\s_arready[0:0]
+     2/4: $0\s_rvalid[0:0]
+     3/4: $0\s_rresp[1:0]
+     4/4: $0\s_rdata[31:0]
+Creating decoders for process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770'.
+     1/9: $0\wword_valid[0:0]
+     2/9: $0\img_wr_en[0:0]
+     3/9: $0\ctrl_start[0:0]
+     4/9: $0\done_latch[0:0]
+     5/9: $0\wword[31:0]
+     6/9: $0\img_wr_data[7:0]
+     7/9: $0\img_wr_addr[9:0]
+     8/9: $0\s_bvalid[0:0]
+     9/9: $0\s_bresp[1:0]
+Creating decoders for process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:63$757'.
+     1/6: $0\s_wready[0:0]
+     2/6: $0\s_awready[0:0]
+     3/6: $0\w_data_q[31:0]
+     4/6: $0\aw_addr_q[3:0]
+     5/6: $0\w_hold[0:0]
+     6/6: $0\aw_hold[0:0]
+Creating decoders for process `\rst_sync.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v:9$739'.
+     1/1: $0\sync_ff[1:0]
+Creating decoders for process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+     1/67: $5$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_EN[31:0]$729
+     2/67: $5$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_DATA[31:0]$728
+     3/67: $5$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_ADDR[3:0]$727
+     4/67: $4$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_EN[31:0]$723
+     5/67: $4$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_DATA[31:0]$722
+     6/67: $4$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_ADDR[3:0]$721
+     7/67: $3$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_EN[31:0]$670
+     8/67: $3$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_DATA[31:0]$669
+     9/67: $3$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_ADDR[3:0]$668
+    10/67: $2$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_EN[31:0]$664
+    11/67: $2$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_DATA[31:0]$663
+    12/67: $2$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_ADDR[3:0]$662
+    13/67: $1\i[31:0]
+    14/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$527_EN[31:0]$653
+    15/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$526_EN[31:0]$652
+    16/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$525_EN[31:0]$651
+    17/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$524_EN[31:0]$650
+    18/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$523_EN[31:0]$649
+    19/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$522_EN[31:0]$648
+    20/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$521_EN[31:0]$647
+    21/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$520_EN[31:0]$646
+    22/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$519_EN[31:0]$645
+    23/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$518_EN[31:0]$644
+    24/67: $0\inference_done[0:0]
+    25/67: $0\act_rd_en[0:0]
+    26/67: $0\wq_en[0:0]
+    27/67: $0\pool_rd_pending[0:0]
+    28/67: $0\fc_start[0:0]
+    29/67: $0\pool_valid_in[0:0]
+    30/67: $0\pool_start[0:0]
+    31/67: $0\conv_start[0:0]
+    32/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_EN[31:0]$656
+    33/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_DATA[31:0]$655
+    34/67: $1$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_ADDR[3:0]$654
+    35/67: $0\max_val[31:0]
+    36/67: $0\wr4_cnt[1:0]
+    37/67: $0\argmax_cnt[3:0]
+    38/67: $0\pool_rd_done[0:0]
+    39/67: $0\pool_quad[1:0]
+    40/67: $0\pool_col_out[5:0]
+    41/67: $0\pool_row_out[5:0]
+    42/67: $0\pool_ch[4:0]
+    43/67: $0\neuron_cnt[7:0]
+    44/67: $0\filter_cnt[4:0]
+    45/67: $0\wq_addr[12:0]
+    46/67: $0\wq_bank[0:0]
+    47/67: $0\col_cnt[4:0]
+    48/67: $0\base_r[12:0]
+    49/67: $0\pixel_cnt[9:0]
+    50/67: $0\done_hold[1:0]
+    51/67: $0\sub[1:0]
+    52/67: $0\busy[0:0]
+    53/67: $0\state[3:0]
+    54/67: $0\bias_addr[7:0]
+    55/67: $0\act_rd_addr[12:0]
+    56/67: $0\act_rd_bank[0:0]
+    57/67: $0\fc_input_len[10:0]
+    58/67: $0\fc_neuron_base[15:0]
+    59/67: $0\conv_bias_addr_3[7:0]
+    60/67: $0\conv_bias_addr_2[7:0]
+    61/67: $0\conv_bias_addr_1[7:0]
+    62/67: $0\conv_bias_addr_0[7:0]
+    63/67: $0\conv_filter_base_3[15:0]
+    64/67: $0\conv_filter_base_2[15:0]
+    65/67: $0\conv_filter_base_1[15:0]
+    66/67: $0\conv_filter_base_0[15:0]
+    67/67: $0\result_class[3:0]
+Creating decoders for process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+     1/10: $0\rq_a3[12:0]
+     2/10: $0\rq_b3[0:0]
+     3/10: $0\rq_v3[0:0]
+     4/10: $0\rq_a2[12:0]
+     5/10: $0\rq_b2[0:0]
+     6/10: $0\rq_v2[0:0]
+     7/10: $0\rq_prod_r[54:0]
+     8/10: $0\rq_wd[7:0]
+     9/10: $0\rq_m_r[17:0]
+    10/10: $0\rq_x_r[31:0]
+Creating decoders for process `\image_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer.v:61$516'.
+Creating decoders for process `\feature_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v:81$456'.
+Creating decoders for process `\feature_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v:42$452'.
+     1/1: $0\rd_sel_q[2:0]
+Creating decoders for process `\bias_rom.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/bias_rom.v:28$441'.
+Creating decoders for process `\weight_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/weight_buffer.v:76$428'.
+Creating decoders for process `\weight_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/weight_buffer.v:33$424'.
+Creating decoders for process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+     1/13: $0\s3_valid[0:0]
+     2/13: $0\s3_acc[31:0]
+     3/13: $0\s2_bias[31:0]
+     4/13: $0\s2_clear[0:0]
+     5/13: $0\s2_valid[0:0]
+     6/13: $0\s2_product[15:0]
+     7/13: $0\s1_bias[31:0]
+     8/13: $0\s1_clear[0:0]
+     9/13: $0\s1_valid[0:0]
+    10/13: $0\s1_act[7:0]
+    11/13: $0\s1_weight[7:0]
+    12/13: $0\valid_out[0:0]
+    13/13: $0\accumulator[31:0]
+Creating decoders for process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+     1/15: $0\done[0:0]
+     2/15: $0\out_valid[0:0]
+     3/15: $0\mac_valid[0:0]
+     4/15: $0\mac_clear[0:0]
+     5/15: $0\w_r[7:0]
+     6/15: $0\flush_cnt[2:0]
+     7/15: $0\req_cnt[10:0]
+     8/15: $0\a_r[7:0]
+     9/15: $0\mac_en[0:0]
+    10/15: $0\clear_cnt[1:0]
+    11/15: $0\out_acc[31:0]
+    12/15: $0\rom_addr[15:0]
+    13/15: $0\state[2:0]
+    14/15: $0\act_rd_addr[12:0]
+    15/15: $0\act_rd_en[0:0]
+Creating decoders for process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+     1/164: $4\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:318$781.$result[12:0]$1108
+     2/164: $3\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:318$781.plane_w[12:0]$1104
+     3/164: $3\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:318$781.$result[12:0]$1103
+     4/164: $3$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:240$831_EN[7:0]$1078
+     5/164: $3$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:240$831_DATA[7:0]$1077
+     6/164: $3$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:240$831_ADDR[3:0]$1076
+     7/164: $4\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:235$780.$result[12:0]$1063
+     8/164: $3\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:235$780.$result[12:0]$1060
+     9/164: $3\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:235$780.plane_w[12:0]$1062
+    10/164: $3\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:235$780.idx[3:0]$1061
+    11/164: $6$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_EN[7:0]$1056
+    12/164: $6$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_DATA[7:0]$1055
+    13/164: $6$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_ADDR[3:0]$1054
+    14/164: $5$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_EN[7:0]$1047
+    15/164: $5$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_DATA[7:0]$1046
+    16/164: $5$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_ADDR[3:0]$1045
+    17/164: $5$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_EN[7:0]$1050
+    18/164: $5$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_DATA[7:0]$1049
+    19/164: $5$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_ADDR[3:0]$1048
+    20/164: $4$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_EN[7:0]$1035
+    21/164: $4$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_DATA[7:0]$1034
+    22/164: $4$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_ADDR[3:0]$1033
+    23/164: $4$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_EN[7:0]$1041
+    24/164: $4$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_DATA[7:0]$1040
+    25/164: $4$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_ADDR[3:0]$1039
+    26/164: $4$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_EN[7:0]$1038
+    27/164: $4$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_DATA[7:0]$1037
+    28/164: $4$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_ADDR[3:0]$1036
+    29/164: $3$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:216$827_EN[7:0]$1020
+    30/164: $3$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:216$827_DATA[7:0]$1019
+    31/164: $3$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:216$827_ADDR[3:0]$1018
+    32/164: $3$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_EN[7:0]$1029
+    33/164: $3$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_DATA[7:0]$1028
+    34/164: $3$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_ADDR[3:0]$1027
+    35/164: $3$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_EN[7:0]$1026
+    36/164: $3$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_DATA[7:0]$1025
+    37/164: $3$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_ADDR[3:0]$1024
+    38/164: $3$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_EN[7:0]$1023
+    39/164: $3$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_DATA[7:0]$1022
+    40/164: $3$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_ADDR[3:0]$1021
+    41/164: $4\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:184$779.$result[12:0]$998
+    42/164: $3\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:184$779.$result[12:0]$994
+    43/164: $3\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:184$779.plane_w[12:0]$995
+    44/164: $2\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:184$779.plane_w[12:0]$973
+    45/164: $2\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:184$779.$result[12:0]$972
+    46/164: $2$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:240$831_EN[7:0]$993
+    47/164: $2$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:240$831_DATA[7:0]$992
+    48/164: $2$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:240$831_ADDR[3:0]$991
+    49/164: $2$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_EN[7:0]$990
+    50/164: $2$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_DATA[7:0]$989
+    51/164: $2$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_ADDR[3:0]$988
+    52/164: $2$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_EN[7:0]$987
+    53/164: $2$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_DATA[7:0]$986
+    54/164: $2$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_ADDR[3:0]$985
+    55/164: $2$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_EN[7:0]$984
+    56/164: $2$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_DATA[7:0]$983
+    57/164: $2$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_ADDR[3:0]$982
+    58/164: $2$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:216$827_EN[7:0]$981
+    59/164: $2$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:216$827_DATA[7:0]$980
+    60/164: $2$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:216$827_ADDR[3:0]$979
+    61/164: $2\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:318$781.plane_w[12:0]$978
+    62/164: $2\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:318$781.$result[12:0]$977
+    63/164: $2\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:235$780.plane_w[12:0]$976
+    64/164: $2\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:235$780.idx[3:0]$975
+    65/164: $2\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:235$780.$result[12:0]$974
+    66/164: $1\i[31:0]
+    67/164: $1$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$826_EN[7:0]$956
+    68/164: $1$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$825_EN[7:0]$955
+    69/164: $1$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$824_EN[7:0]$954
+    70/164: $1$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$823_EN[7:0]$953
+    71/164: $1$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$822_EN[7:0]$952
+    72/164: $1$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$821_EN[7:0]$951
+    73/164: $1$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$820_EN[7:0]$950
+    74/164: $1$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$819_EN[7:0]$949
+    75/164: $1$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$818_EN[7:0]$948
+    76/164: $1$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$817_EN[7:0]$947
+    77/164: $1$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$816_EN[7:0]$946
+    78/164: $1$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$815_EN[7:0]$945
+    79/164: $1$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$814_EN[7:0]$944
+    80/164: $1$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$813_EN[7:0]$943
+    81/164: $1$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$812_EN[7:0]$942
+    82/164: $1$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$811_EN[7:0]$941
+    83/164: $1$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$810_EN[7:0]$940
+    84/164: $1$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$809_EN[7:0]$939
+    85/164: $1$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$808_EN[7:0]$938
+    86/164: $1$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$807_EN[7:0]$937
+    87/164: $1$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$806_EN[7:0]$936
+    88/164: $1$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$805_EN[7:0]$935
+    89/164: $1$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$804_EN[7:0]$934
+    90/164: $1$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$803_EN[7:0]$933
+    91/164: $1$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$802_EN[7:0]$932
+    92/164: $1$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$801_EN[7:0]$931
+    93/164: $1$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$800_EN[7:0]$930
+    94/164: $1$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$799_EN[7:0]$929
+    95/164: $1$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$798_EN[7:0]$928
+    96/164: $1$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$797_EN[7:0]$927
+    97/164: $1$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$796_EN[7:0]$926
+    98/164: $1$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$795_EN[7:0]$925
+    99/164: $1$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$794_EN[7:0]$924
+   100/164: $1$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$793_EN[7:0]$923
+   101/164: $1$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$792_EN[7:0]$922
+   102/164: $1$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$791_EN[7:0]$921
+   103/164: $1$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$790_EN[7:0]$920
+   104/164: $1$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$789_EN[7:0]$919
+   105/164: $1$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$788_EN[7:0]$918
+   106/164: $1$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$787_EN[7:0]$917
+   107/164: $1$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$786_EN[7:0]$916
+   108/164: $1$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$785_EN[7:0]$915
+   109/164: $1$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$784_EN[7:0]$914
+   110/164: $1$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$783_EN[7:0]$913
+   111/164: $1$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$782_EN[7:0]$912
+   112/164: $0\done[0:0]
+   113/164: $0\out_valid[0:0]
+   114/164: $0\mac_valid[0:0]
+   115/164: $0\mac_clear[0:0]
+   116/164: $1$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:240$831_EN[7:0]$971
+   117/164: $1$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:240$831_DATA[7:0]$970
+   118/164: $1$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:240$831_ADDR[3:0]$969
+   119/164: $1$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_EN[7:0]$968
+   120/164: $1$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_DATA[7:0]$967
+   121/164: $1$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_ADDR[3:0]$966
+   122/164: $1$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_EN[7:0]$965
+   123/164: $1$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_DATA[7:0]$964
+   124/164: $1$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_ADDR[3:0]$963
+   125/164: $1$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_EN[7:0]$962
+   126/164: $1$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_DATA[7:0]$961
+   127/164: $1$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_ADDR[3:0]$960
+   128/164: $1$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:216$827_EN[7:0]$959
+   129/164: $1$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:216$827_DATA[7:0]$958
+   130/164: $1$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:216$827_ADDR[3:0]$957
+   131/164: $1\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:318$781.plane_w[12:0]$911
+   132/164: $1\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:318$781.$result[12:0]$910
+   133/164: $1\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:235$780.plane_w[12:0]$909
+   134/164: $1\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:235$780.idx[3:0]$908
+   135/164: $1\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:235$780.$result[12:0]$907
+   136/164: $1\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:184$779.plane_w[12:0]$906
+   137/164: $1\win_offset$func$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:184$779.$result[12:0]$905
+   138/164: $0\base_3[15:0]
+   139/164: $0\base_2[15:0]
+   140/164: $0\base_1[15:0]
+   141/164: $0\base_0[15:0]
+   142/164: $0\w3[7:0]
+   143/164: $0\w2[7:0]
+   144/164: $0\w1[7:0]
+   145/164: $0\w0[7:0]
+   146/164: $0\a_r[7:0]
+   147/164: $0\mac_en[0:0]
+   148/164: $0\num_channels_r[3:0]
+   149/164: $0\off_rom[7:0]
+   150/164: $0\off_img[11:0]
+   151/164: $0\chan_cnt[3:0]
+   152/164: $0\clear_cnt[1:0]
+   153/164: $0\drain_cnt[3:0]
+   154/164: $0\mac_cnt[3:0]
+   155/164: $0\act_cnt[3:0]
+   156/164: $0\pre_cnt[5:0]
+   157/164: $0\out_acc_3[31:0]
+   158/164: $0\out_acc_2[31:0]
+   159/164: $0\out_acc_1[31:0]
+   160/164: $0\out_acc_0[31:0]
+   161/164: $0\rom_addr[15:0]
+   162/164: $0\img_rd_addr[12:0]
+   163/164: $0\img_rd_en[0:0]
+   164/164: $0\state[3:0]
+Creating decoders for process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45'.
+     1/16: $5\mp_relu_clip$func$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:419$2.$result[7:0]$65
+     2/16: $4\mp_relu_clip$func$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:419$2.$result[7:0]$63
+     3/16: $3\mp_relu_clip$func$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:419$2.v[31:0]$53
+     4/16: $3\mp_relu_clip$func$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:419$2.$result[7:0]$52
+     5/16: $2\mp_relu_clip$func$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:419$2.v[31:0]$51
+     6/16: $2\mp_relu_clip$func$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:419$2.$result[7:0]$50
+     7/16: $0\pool_done_r[0:0]
+     8/16: $0\pool_wr_en_reg[0:0]
+     9/16: $0\mp_valid_r[0:0]
+    10/16: $1\mp_relu_clip$func$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:419$2.v[31:0]$49
+    11/16: $1\mp_relu_clip$func$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:419$2.$result[7:0]$48
+    12/16: $0\pool_out_cnt[10:0]
+    13/16: $0\pool_out_captured_r[7:0]
+    14/16: $0\mp_acc_r[31:0]
+    15/16: $0\mp_feed_cnt[1:0]
+    16/16: $0\pool_wr_addr_reg[12:0]
+Creating decoders for process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:388$44'.
+     1/1: $0\pool_valid_in_d1[0:0]
+Creating decoders for process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:376$43'.
+     1/1: $0\pool_total[10:0]
+Creating decoders for process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:230$30'.
+     1/7: $0\conv_start_gated[0:0]
+     2/7: $0\bias_mux_addr[7:0]
+     3/7: $0\bload_state[2:0]
+     4/7: $0\bias_reg_3[31:0]
+     5/7: $0\bias_reg_2[31:0]
+     6/7: $0\bias_reg_1[31:0]
+     7/7: $0\bias_reg_0[31:0]
+Creating decoders for process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:187$21'.
+     1/3: $0\ld_left[2:0]
+     2/3: $0\ld_word[31:0]
+     3/3: $0\w_loaded[13:0]
+Creating decoders for process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:173$12'.
+     1/1: $0\w_full_r[0:0]
+
+15.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\bias_rom.\data_out' from process `\bias_rom.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/bias_rom.v:28$441'.
+
+15.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\axi_lite_slave.\s_arready' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:129$772'.
+  created $dff cell `$procdff$4925' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\s_rdata' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:129$772'.
+  created $dff cell `$procdff$4926' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\s_rresp' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:129$772'.
+  created $dff cell `$procdff$4927' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\s_rvalid' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:129$772'.
+  created $dff cell `$procdff$4928' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\s_bresp' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770'.
+  created $dff cell `$procdff$4929' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\s_bvalid' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770'.
+  created $dff cell `$procdff$4930' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\ctrl_start' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770'.
+  created $dff cell `$procdff$4931' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\img_wr_en' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770'.
+  created $dff cell `$procdff$4932' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\img_wr_addr' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770'.
+  created $dff cell `$procdff$4933' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\img_wr_data' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770'.
+  created $dff cell `$procdff$4934' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\wword_valid' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770'.
+  created $dff cell `$procdff$4935' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\wword' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770'.
+  created $dff cell `$procdff$4936' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\done_latch' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770'.
+  created $dff cell `$procdff$4937' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\s_awready' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:63$757'.
+  created $dff cell `$procdff$4938' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\s_wready' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:63$757'.
+  created $dff cell `$procdff$4939' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\aw_hold' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:63$757'.
+  created $dff cell `$procdff$4940' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\w_hold' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:63$757'.
+  created $dff cell `$procdff$4941' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\aw_addr_q' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:63$757'.
+  created $dff cell `$procdff$4942' with positive edge clock.
+Creating register for signal `\axi_lite_slave.\w_data_q' using process `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:63$757'.
+  created $dff cell `$procdff$4943' with positive edge clock.
+Creating register for signal `\rst_sync.\sync_ff' using process `\rst_sync.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v:9$739'.
+  created $adff cell `$procdff$4946' with positive edge clock and positive level reset.
+Creating register for signal `\fsm_controller.\i' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4947' with positive edge clock.
+Creating register for signal `\fsm_controller.\result_class' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4948' with positive edge clock.
+Creating register for signal `\fsm_controller.\conv_start' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4949' with positive edge clock.
+Creating register for signal `\fsm_controller.\conv_filter_base_0' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4950' with positive edge clock.
+Creating register for signal `\fsm_controller.\conv_filter_base_1' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4951' with positive edge clock.
+Creating register for signal `\fsm_controller.\conv_filter_base_2' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4952' with positive edge clock.
+Creating register for signal `\fsm_controller.\conv_filter_base_3' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4953' with positive edge clock.
+Creating register for signal `\fsm_controller.\conv_bias_addr_0' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4954' with positive edge clock.
+Creating register for signal `\fsm_controller.\conv_bias_addr_1' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4955' with positive edge clock.
+Creating register for signal `\fsm_controller.\conv_bias_addr_2' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4956' with positive edge clock.
+Creating register for signal `\fsm_controller.\conv_bias_addr_3' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4957' with positive edge clock.
+Creating register for signal `\fsm_controller.\pool_start' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4958' with positive edge clock.
+Creating register for signal `\fsm_controller.\pool_valid_in' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4959' with positive edge clock.
+Creating register for signal `\fsm_controller.\fc_start' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4960' with positive edge clock.
+Creating register for signal `\fsm_controller.\fc_neuron_base' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4961' with positive edge clock.
+Creating register for signal `\fsm_controller.\fc_input_len' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4962' with positive edge clock.
+Creating register for signal `\fsm_controller.\act_rd_en' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4963' with positive edge clock.
+Creating register for signal `\fsm_controller.\act_rd_bank' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4964' with positive edge clock.
+Creating register for signal `\fsm_controller.\act_rd_addr' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4965' with positive edge clock.
+Creating register for signal `\fsm_controller.\bias_addr' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4966' with positive edge clock.
+Creating register for signal `\fsm_controller.\state' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4967' with positive edge clock.
+Creating register for signal `\fsm_controller.\inference_done' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4968' with positive edge clock.
+Creating register for signal `\fsm_controller.\busy' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4969' with positive edge clock.
+Creating register for signal `\fsm_controller.\sub' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4970' with positive edge clock.
+Creating register for signal `\fsm_controller.\done_hold' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4971' with positive edge clock.
+Creating register for signal `\fsm_controller.\pixel_cnt' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4972' with positive edge clock.
+Creating register for signal `\fsm_controller.\base_r' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4973' with positive edge clock.
+Creating register for signal `\fsm_controller.\col_cnt' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4974' with positive edge clock.
+Creating register for signal `\fsm_controller.\wq_en' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4975' with positive edge clock.
+Creating register for signal `\fsm_controller.\wq_bank' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4976' with positive edge clock.
+Creating register for signal `\fsm_controller.\wq_addr' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4977' with positive edge clock.
+Creating register for signal `\fsm_controller.\filter_cnt' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4978' with positive edge clock.
+Creating register for signal `\fsm_controller.\neuron_cnt' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4979' with positive edge clock.
+Creating register for signal `\fsm_controller.\pool_ch' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4980' with positive edge clock.
+Creating register for signal `\fsm_controller.\pool_row_out' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4981' with positive edge clock.
+Creating register for signal `\fsm_controller.\pool_col_out' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4982' with positive edge clock.
+Creating register for signal `\fsm_controller.\pool_quad' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4983' with positive edge clock.
+Creating register for signal `\fsm_controller.\pool_rd_done' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4984' with positive edge clock.
+Creating register for signal `\fsm_controller.\pool_rd_pending' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4985' with positive edge clock.
+Creating register for signal `\fsm_controller.\argmax_cnt' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4986' with positive edge clock.
+Creating register for signal `\fsm_controller.\wr4_cnt' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4987' with positive edge clock.
+Creating register for signal `\fsm_controller.\max_val' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4988' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$518_EN' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4989' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$519_EN' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4990' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$520_EN' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4991' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$521_EN' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4992' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$522_EN' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4993' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$523_EN' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4994' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$524_EN' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4995' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$525_EN' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4996' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$526_EN' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4997' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:312$527_EN' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4998' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_ADDR' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$4999' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_DATA' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$5000' with positive edge clock.
+Creating register for signal `\fsm_controller.$memwr$\fc2_buf$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:550$528_EN' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+  created $dff cell `$procdff$5001' with positive edge clock.
+Creating register for signal `\fsm_controller.\rq_x_r' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+  created $dff cell `$procdff$5002' with positive edge clock.
+Creating register for signal `\fsm_controller.\rq_m_r' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+  created $dff cell `$procdff$5003' with positive edge clock.
+Creating register for signal `\fsm_controller.\rq_prod_r' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+  created $dff cell `$procdff$5004' with positive edge clock.
+Creating register for signal `\fsm_controller.\rq_v2' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+  created $dff cell `$procdff$5005' with positive edge clock.
+Creating register for signal `\fsm_controller.\rq_b2' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+  created $dff cell `$procdff$5006' with positive edge clock.
+Creating register for signal `\fsm_controller.\rq_v3' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+  created $dff cell `$procdff$5007' with positive edge clock.
+Creating register for signal `\fsm_controller.\rq_b3' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+  created $dff cell `$procdff$5008' with positive edge clock.
+Creating register for signal `\fsm_controller.\rq_a2' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+  created $dff cell `$procdff$5009' with positive edge clock.
+Creating register for signal `\fsm_controller.\rq_a3' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+  created $dff cell `$procdff$5010' with positive edge clock.
+Creating register for signal `\fsm_controller.\rq_wd' using process `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+  created $dff cell `$procdff$5011' with positive edge clock.
+Creating register for signal `\image_buffer.\rd_data' using process `\image_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer.v:61$516'.
+  created $dff cell `$procdff$5012' with positive edge clock.
+Creating register for signal `\feature_buffer.\rd_data' using process `\feature_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v:81$456'.
+  created $dff cell `$procdff$5013' with positive edge clock.
+Creating register for signal `\feature_buffer.\rd_sel_q' using process `\feature_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v:42$452'.
+  created $dff cell `$procdff$5014' with positive edge clock.
+Creating register for signal `\weight_buffer.\rd_data' using process `\weight_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/weight_buffer.v:76$428'.
+  created $dff cell `$procdff$5015' with positive edge clock.
+Creating register for signal `\weight_buffer.\rd_sel_q' using process `\weight_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/weight_buffer.v:33$424'.
+  created $dff cell `$procdff$5016' with positive edge clock.
+Creating register for signal `\mac_unit.\accumulator' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5017' with positive edge clock.
+Creating register for signal `\mac_unit.\valid_out' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5018' with positive edge clock.
+Creating register for signal `\mac_unit.\s1_weight' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5019' with positive edge clock.
+Creating register for signal `\mac_unit.\s1_act' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5020' with positive edge clock.
+Creating register for signal `\mac_unit.\s1_valid' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5021' with positive edge clock.
+Creating register for signal `\mac_unit.\s1_clear' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5022' with positive edge clock.
+Creating register for signal `\mac_unit.\s1_bias' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5023' with positive edge clock.
+Creating register for signal `\mac_unit.\s2_product' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5024' with positive edge clock.
+Creating register for signal `\mac_unit.\s2_valid' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5025' with positive edge clock.
+Creating register for signal `\mac_unit.\s2_clear' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5026' with positive edge clock.
+Creating register for signal `\mac_unit.\s2_bias' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5027' with positive edge clock.
+Creating register for signal `\mac_unit.\s3_acc' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5028' with positive edge clock.
+Creating register for signal `\mac_unit.\s3_valid' using process `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+  created $dff cell `$procdff$5029' with positive edge clock.
+Creating register for signal `\fc_layer.\act_rd_en' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5030' with positive edge clock.
+Creating register for signal `\fc_layer.\act_rd_addr' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5031' with positive edge clock.
+Creating register for signal `\fc_layer.\state' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5032' with positive edge clock.
+Creating register for signal `\fc_layer.\rom_addr' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5033' with positive edge clock.
+Creating register for signal `\fc_layer.\out_valid' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5034' with positive edge clock.
+Creating register for signal `\fc_layer.\done' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5035' with positive edge clock.
+Creating register for signal `\fc_layer.\out_acc' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5036' with positive edge clock.
+Creating register for signal `\fc_layer.\clear_cnt' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5037' with positive edge clock.
+Creating register for signal `\fc_layer.\mac_en' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5038' with positive edge clock.
+Creating register for signal `\fc_layer.\mac_clear' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5039' with positive edge clock.
+Creating register for signal `\fc_layer.\mac_valid' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5040' with positive edge clock.
+Creating register for signal `\fc_layer.\a_r' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5041' with positive edge clock.
+Creating register for signal `\fc_layer.\req_cnt' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5042' with positive edge clock.
+Creating register for signal `\fc_layer.\flush_cnt' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5043' with positive edge clock.
+Creating register for signal `\fc_layer.\w_r' using process `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+  created $dff cell `$procdff$5044' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\i' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5045' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\state' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5046' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\img_rd_en' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5047' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\img_rd_addr' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5048' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\rom_addr' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5049' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\out_acc_0' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5050' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\out_acc_1' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5051' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\out_acc_2' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5052' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\out_acc_3' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5053' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\out_valid' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5054' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\done' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5055' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\pre_cnt' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5056' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\act_cnt' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5057' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\mac_cnt' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5058' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\drain_cnt' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5059' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\clear_cnt' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5060' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\chan_cnt' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5061' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\off_img' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5062' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\off_rom' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5063' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\num_channels_r' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5064' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\mac_en' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5065' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\mac_clear' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5066' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\mac_valid' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5067' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\a_r' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5068' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\w0' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5069' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\w1' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5070' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\w2' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5071' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\w3' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5072' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\base_0' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5073' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\base_1' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5074' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\base_2' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5075' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.\base_3' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5076' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$782_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5077' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$783_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5078' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$784_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5079' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$785_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5080' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$786_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5081' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$787_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5082' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$788_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5083' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$789_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5084' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$790_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5085' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$791_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5086' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$792_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5087' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$793_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5088' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$794_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5089' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$795_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5090' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$796_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5091' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$797_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5092' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$798_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5093' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$799_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5094' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$800_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5095' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$801_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5096' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$802_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5097' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$803_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5098' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$804_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5099' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$805_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5100' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$806_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5101' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$807_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5102' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$808_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5103' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$809_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5104' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$810_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5105' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$811_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5106' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$812_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5107' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$813_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5108' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$814_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5109' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$815_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5110' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$816_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5111' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$817_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5112' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$818_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5113' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$819_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5114' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$820_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5115' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$821_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5116' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$822_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5117' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:164$823_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5118' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$824_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5119' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:165$825_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5120' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:166$826_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5121' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:216$827_ADDR' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5122' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:216$827_DATA' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5123' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_0$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:216$827_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5124' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_ADDR' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5125' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_DATA' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5126' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_1$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:218$828_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5127' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_ADDR' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5128' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_DATA' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5129' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_2$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:220$829_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5130' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_ADDR' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5131' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_DATA' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5132' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\wbank_3$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:222$830_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5133' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:240$831_ADDR' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5134' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:240$831_DATA' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5135' with positive edge clock.
+Creating register for signal `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$memwr$\act_bank$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:240$831_EN' using process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+  created $dff cell `$procdff$5136' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\pool_done_r' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45'.
+  created $dff cell `$procdff$5137' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\pool_wr_en_reg' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45'.
+  created $dff cell `$procdff$5138' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\pool_wr_addr_reg' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45'.
+  created $dff cell `$procdff$5139' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\mp_feed_cnt' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45'.
+  created $dff cell `$procdff$5140' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\mp_valid_r' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45'.
+  created $dff cell `$procdff$5141' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\mp_acc_r' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45'.
+  created $dff cell `$procdff$5142' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\pool_out_captured_r' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45'.
+  created $dff cell `$procdff$5143' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\pool_out_cnt' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45'.
+  created $dff cell `$procdff$5144' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\pool_valid_in_d1' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:388$44'.
+  created $dff cell `$procdff$5145' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\pool_total' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:376$43'.
+  created $dff cell `$procdff$5146' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\bias_reg_0' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:230$30'.
+  created $dff cell `$procdff$5147' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\bias_reg_1' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:230$30'.
+  created $dff cell `$procdff$5148' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\bias_reg_2' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:230$30'.
+  created $dff cell `$procdff$5149' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\bias_reg_3' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:230$30'.
+  created $dff cell `$procdff$5150' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\bload_state' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:230$30'.
+  created $dff cell `$procdff$5151' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\bias_mux_addr' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:230$30'.
+  created $dff cell `$procdff$5152' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\conv_start_gated' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:230$30'.
+  created $dff cell `$procdff$5153' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\w_loaded' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:187$21'.
+  created $dff cell `$procdff$5154' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\ld_word' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:187$21'.
+  created $dff cell `$procdff$5155' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\ld_left' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:187$21'.
+  created $dff cell `$procdff$5156' with positive edge clock.
+Creating register for signal `\mnist_cnn_top.\w_full_r' using process `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:173$12'.
+  created $dff cell `$procdff$5157' with positive edge clock.
+
+15.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+15.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:129$772'.
+Removing empty process `axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:129$772'.
+Found and cleaned up 6 empty switches in `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770'.
+Removing empty process `axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:90$770'.
+Found and cleaned up 4 empty switches in `\axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:63$757'.
+Removing empty process `axi_lite_slave.$proc$/home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v:63$757'.
+Removing empty process `rst_sync.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v:9$739'.
+Found and cleaned up 39 empty switches in `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+Removing empty process `fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:297$630'.
+Found and cleaned up 3 empty switches in `\fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+Removing empty process `fsm_controller.$proc$/home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v:228$603'.
+Removing empty process `image_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer.v:61$516'.
+Removing empty process `feature_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v:81$456'.
+Found and cleaned up 1 empty switch in `\feature_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v:42$452'.
+Removing empty process `feature_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v:42$452'.
+Removing empty process `bias_rom.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/bias_rom.v:28$441'.
+Removing empty process `weight_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/weight_buffer.v:76$428'.
+Removing empty process `weight_buffer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/memory/weight_buffer.v:33$424'.
+Found and cleaned up 4 empty switches in `\mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+Removing empty process `mac_unit.$proc$/home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v:25$420'.
+Found and cleaned up 8 empty switches in `\fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+Removing empty process `fc_layer.$proc$/home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v:65$406'.
+Found and cleaned up 22 empty switches in `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+Removing empty process `$paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.$proc$/home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v:150$837'.
+Found and cleaned up 8 empty switches in `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45'.
+Removing empty process `mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:393$45'.
+Found and cleaned up 1 empty switch in `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:388$44'.
+Removing empty process `mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:388$44'.
+Found and cleaned up 3 empty switches in `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:376$43'.
+Removing empty process `mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:376$43'.
+Found and cleaned up 3 empty switches in `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:230$30'.
+Removing empty process `mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:230$30'.
+Found and cleaned up 3 empty switches in `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:187$21'.
+Removing empty process `mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:187$21'.
+Found and cleaned up 1 empty switch in `\mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:173$12'.
+Removing empty process `mnist_cnn_top.$proc$/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v:173$12'.
+Cleaned up 110 empty switches.
+
+15.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_slave.
+<suppressed ~1 debug messages>
+Optimizing module rst_sync.
+<suppressed ~1 debug messages>
+Optimizing module fsm_controller.
+<suppressed ~121 debug messages>
+Optimizing module image_buffer.
+Optimizing module feature_buffer.
+<suppressed ~2 debug messages>
+Optimizing module bias_rom.
+Optimizing module weight_buffer.
+<suppressed ~2 debug messages>
+Optimizing module mac_unit.
+Optimizing module mac_array.
+Optimizing module fc_layer.
+<suppressed ~6 debug messages>
+Optimizing module $paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.
+<suppressed ~26 debug messages>
+Optimizing module mnist_cnn_top.
+<suppressed ~7 debug messages>
+
+16. Executing FLATTEN pass (flatten design).
+Deleting now unused module axi_lite_slave.
+Deleting now unused module rst_sync.
+Deleting now unused module fsm_controller.
+Deleting now unused module image_buffer.
+Deleting now unused module feature_buffer.
+Deleting now unused module bias_rom.
+Deleting now unused module weight_buffer.
+Deleting now unused module mac_unit.
+Deleting now unused module mac_array.
+Deleting now unused module fc_layer.
+Deleting now unused module $paramod\conv_engine\KERNEL=s32'00000000000000000000000000000011.
+<suppressed ~15 debug messages>
+
+17. Executing MEMORY pass.
+
+17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 225 transformations.
+
+17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing mnist_cnn_top.u_conv.wbank_0 write port 0.
+  Analyzing mnist_cnn_top.u_conv.wbank_0 write port 1.
+  Analyzing mnist_cnn_top.u_conv.wbank_0 write port 2.
+  Analyzing mnist_cnn_top.u_conv.wbank_0 write port 3.
+  Analyzing mnist_cnn_top.u_conv.wbank_0 write port 4.
+  Analyzing mnist_cnn_top.u_conv.wbank_0 write port 5.
+  Analyzing mnist_cnn_top.u_conv.wbank_0 write port 6.
+  Analyzing mnist_cnn_top.u_conv.wbank_0 write port 7.
+  Analyzing mnist_cnn_top.u_conv.wbank_0 write port 8.
+  Analyzing mnist_cnn_top.u_conv.wbank_0 write port 9.
+  Analyzing mnist_cnn_top.u_conv.wbank_1 write port 0.
+  Analyzing mnist_cnn_top.u_conv.wbank_1 write port 1.
+  Analyzing mnist_cnn_top.u_conv.wbank_1 write port 2.
+  Analyzing mnist_cnn_top.u_conv.wbank_1 write port 3.
+  Analyzing mnist_cnn_top.u_conv.wbank_1 write port 4.
+  Analyzing mnist_cnn_top.u_conv.wbank_1 write port 5.
+  Analyzing mnist_cnn_top.u_conv.wbank_1 write port 6.
+  Analyzing mnist_cnn_top.u_conv.wbank_1 write port 7.
+  Analyzing mnist_cnn_top.u_conv.wbank_1 write port 8.
+  Analyzing mnist_cnn_top.u_conv.wbank_1 write port 9.
+  Analyzing mnist_cnn_top.u_conv.wbank_2 write port 0.
+  Analyzing mnist_cnn_top.u_conv.wbank_2 write port 1.
+  Analyzing mnist_cnn_top.u_conv.wbank_2 write port 2.
+  Analyzing mnist_cnn_top.u_conv.wbank_2 write port 3.
+  Analyzing mnist_cnn_top.u_conv.wbank_2 write port 4.
+  Analyzing mnist_cnn_top.u_conv.wbank_2 write port 5.
+  Analyzing mnist_cnn_top.u_conv.wbank_2 write port 6.
+  Analyzing mnist_cnn_top.u_conv.wbank_2 write port 7.
+  Analyzing mnist_cnn_top.u_conv.wbank_2 write port 8.
+  Analyzing mnist_cnn_top.u_conv.wbank_2 write port 9.
+  Analyzing mnist_cnn_top.u_conv.wbank_3 write port 0.
+  Analyzing mnist_cnn_top.u_conv.wbank_3 write port 1.
+  Analyzing mnist_cnn_top.u_conv.wbank_3 write port 2.
+  Analyzing mnist_cnn_top.u_conv.wbank_3 write port 3.
+  Analyzing mnist_cnn_top.u_conv.wbank_3 write port 4.
+  Analyzing mnist_cnn_top.u_conv.wbank_3 write port 5.
+  Analyzing mnist_cnn_top.u_conv.wbank_3 write port 6.
+  Analyzing mnist_cnn_top.u_conv.wbank_3 write port 7.
+  Analyzing mnist_cnn_top.u_conv.wbank_3 write port 8.
+  Analyzing mnist_cnn_top.u_conv.wbank_3 write port 9.
+  Analyzing mnist_cnn_top.u_conv.act_bank write port 0.
+  Analyzing mnist_cnn_top.u_conv.act_bank write port 1.
+  Analyzing mnist_cnn_top.u_conv.act_bank write port 2.
+  Analyzing mnist_cnn_top.u_conv.act_bank write port 3.
+  Analyzing mnist_cnn_top.u_conv.act_bank write port 4.
+  Analyzing mnist_cnn_top.u_conv.act_bank write port 5.
+  Analyzing mnist_cnn_top.u_conv.act_bank write port 6.
+  Analyzing mnist_cnn_top.u_conv.act_bank write port 7.
+  Analyzing mnist_cnn_top.u_conv.act_bank write port 8.
+  Analyzing mnist_cnn_top.u_conv.act_bank write port 9.
+  Analyzing mnist_cnn_top.u_fsm.fc2_buf write port 0.
+  Analyzing mnist_cnn_top.u_fsm.fc2_buf write port 1.
+  Analyzing mnist_cnn_top.u_fsm.fc2_buf write port 2.
+  Analyzing mnist_cnn_top.u_fsm.fc2_buf write port 3.
+  Analyzing mnist_cnn_top.u_fsm.fc2_buf write port 4.
+  Analyzing mnist_cnn_top.u_fsm.fc2_buf write port 5.
+  Analyzing mnist_cnn_top.u_fsm.fc2_buf write port 6.
+  Analyzing mnist_cnn_top.u_fsm.fc2_buf write port 7.
+  Analyzing mnist_cnn_top.u_fsm.fc2_buf write port 8.
+  Analyzing mnist_cnn_top.u_fsm.fc2_buf write port 9.
+  Analyzing mnist_cnn_top.u_fsm.fc2_buf write port 10.
+
+17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\u_conv.wbank_0'[0] in module `\mnist_cnn_top': no output FF found.
+Checking read port `\u_conv.wbank_0'[1] in module `\mnist_cnn_top': no output FF found.
+Checking read port `\u_conv.wbank_1'[0] in module `\mnist_cnn_top': no output FF found.
+Checking read port `\u_conv.wbank_1'[1] in module `\mnist_cnn_top': no output FF found.
+Checking read port `\u_conv.wbank_2'[0] in module `\mnist_cnn_top': no output FF found.
+Checking read port `\u_conv.wbank_2'[1] in module `\mnist_cnn_top': no output FF found.
+Checking read port `\u_conv.wbank_3'[0] in module `\mnist_cnn_top': no output FF found.
+Checking read port `\u_conv.wbank_3'[1] in module `\mnist_cnn_top': no output FF found.
+Checking read port `\u_conv.act_bank'[0] in module `\mnist_cnn_top': no output FF found.
+Checking read port `\u_conv.act_bank'[1] in module `\mnist_cnn_top': no output FF found.
+Checking read port `\u_bias_rom.mem'[0] in module `\mnist_cnn_top': no output FF found.
+Checking read port `\u_fsm.fc2_buf'[0] in module `\mnist_cnn_top': no output FF found.
+Checking read port `\u_fsm.fc2_buf'[1] in module `\mnist_cnn_top': no output FF found.
+Checking read port address `\u_conv.wbank_0'[0] in module `\mnist_cnn_top': merged address FF to cell.
+Checking read port address `\u_conv.wbank_0'[1] in module `\mnist_cnn_top': no address FF found.
+Checking read port address `\u_conv.wbank_1'[0] in module `\mnist_cnn_top': merged address FF to cell.
+Checking read port address `\u_conv.wbank_1'[1] in module `\mnist_cnn_top': no address FF found.
+Checking read port address `\u_conv.wbank_2'[0] in module `\mnist_cnn_top': merged address FF to cell.
+Checking read port address `\u_conv.wbank_2'[1] in module `\mnist_cnn_top': no address FF found.
+Checking read port address `\u_conv.wbank_3'[0] in module `\mnist_cnn_top': merged address FF to cell.
+Checking read port address `\u_conv.wbank_3'[1] in module `\mnist_cnn_top': no address FF found.
+Checking read port address `\u_conv.act_bank'[0] in module `\mnist_cnn_top': merged address FF to cell.
+Checking read port address `\u_conv.act_bank'[1] in module `\mnist_cnn_top': no address FF found.
+Checking read port address `\u_bias_rom.mem'[0] in module `\mnist_cnn_top': no address FF found.
+Checking read port address `\u_fsm.fc2_buf'[0] in module `\mnist_cnn_top': merged address FF to cell.
+Checking read port address `\u_fsm.fc2_buf'[1] in module `\mnist_cnn_top': merged address FF to cell.
+
+17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mnist_cnn_top..
+Removed 195 unused cells and 1606 unused wires.
+<suppressed ~221 debug messages>
+
+17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory mnist_cnn_top.u_conv.wbank_0 by address:
+Consolidating write ports of memory mnist_cnn_top.u_conv.wbank_0 by address:
+  Merging ports 0, 1 (address 0).
+  Merging ports 0, 2 (address 0).
+  Merging ports 0, 3 (address 0).
+  Merging ports 0, 4 (address 0).
+  Merging ports 0, 5 (address 0).
+  Merging ports 0, 6 (address 0).
+  Merging ports 0, 7 (address 0).
+  Merging ports 0, 8 (address 0).
+Consolidating write ports of memory mnist_cnn_top.u_conv.wbank_0 by address:
+Consolidating read ports of memory mnist_cnn_top.u_conv.wbank_1 by address:
+Consolidating write ports of memory mnist_cnn_top.u_conv.wbank_1 by address:
+  Merging ports 0, 1 (address 0).
+  Merging ports 0, 2 (address 0).
+  Merging ports 0, 3 (address 0).
+  Merging ports 0, 4 (address 0).
+  Merging ports 0, 5 (address 0).
+  Merging ports 0, 6 (address 0).
+  Merging ports 0, 7 (address 0).
+  Merging ports 0, 8 (address 0).
+Consolidating write ports of memory mnist_cnn_top.u_conv.wbank_1 by address:
+Consolidating read ports of memory mnist_cnn_top.u_conv.wbank_2 by address:
+Consolidating write ports of memory mnist_cnn_top.u_conv.wbank_2 by address:
+  Merging ports 0, 1 (address 0).
+  Merging ports 0, 2 (address 0).
+  Merging ports 0, 3 (address 0).
+  Merging ports 0, 4 (address 0).
+  Merging ports 0, 5 (address 0).
+  Merging ports 0, 6 (address 0).
+  Merging ports 0, 7 (address 0).
+  Merging ports 0, 8 (address 0).
+Consolidating write ports of memory mnist_cnn_top.u_conv.wbank_2 by address:
+Consolidating read ports of memory mnist_cnn_top.u_conv.wbank_3 by address:
+Consolidating write ports of memory mnist_cnn_top.u_conv.wbank_3 by address:
+  Merging ports 0, 1 (address 0).
+  Merging ports 0, 2 (address 0).
+  Merging ports 0, 3 (address 0).
+  Merging ports 0, 4 (address 0).
+  Merging ports 0, 5 (address 0).
+  Merging ports 0, 6 (address 0).
+  Merging ports 0, 7 (address 0).
+  Merging ports 0, 8 (address 0).
+Consolidating write ports of memory mnist_cnn_top.u_conv.wbank_3 by address:
+Consolidating read ports of memory mnist_cnn_top.u_conv.act_bank by address:
+Consolidating write ports of memory mnist_cnn_top.u_conv.act_bank by address:
+  Merging ports 0, 1 (address 0).
+  Merging ports 0, 2 (address 0).
+  Merging ports 0, 3 (address 0).
+  Merging ports 0, 4 (address 0).
+  Merging ports 0, 5 (address 0).
+  Merging ports 0, 6 (address 0).
+  Merging ports 0, 7 (address 0).
+  Merging ports 0, 8 (address 0).
+Consolidating write ports of memory mnist_cnn_top.u_conv.act_bank by address:
+Consolidating read ports of memory mnist_cnn_top.u_fsm.fc2_buf by address:
+  Merging ports 0, 1 (address $flatten\u_fsm.$0\argmax_cnt[3:0]).
+Consolidating write ports of memory mnist_cnn_top.u_fsm.fc2_buf by address:
+  Merging ports 0, 1 (address 0).
+  Merging ports 0, 2 (address 0).
+  Merging ports 0, 3 (address 0).
+  Merging ports 0, 4 (address 0).
+  Merging ports 0, 5 (address 0).
+  Merging ports 0, 6 (address 0).
+  Merging ports 0, 7 (address 0).
+  Merging ports 0, 8 (address 0).
+  Merging ports 0, 9 (address 0).
+Consolidating write ports of memory mnist_cnn_top.u_fsm.fc2_buf by address:
+Consolidating write ports of memory mnist_cnn_top.u_conv.wbank_0 using sat-based resource sharing:
+Consolidating write ports of memory mnist_cnn_top.u_conv.wbank_1 using sat-based resource sharing:
+Consolidating write ports of memory mnist_cnn_top.u_conv.wbank_2 using sat-based resource sharing:
+Consolidating write ports of memory mnist_cnn_top.u_conv.wbank_3 using sat-based resource sharing:
+Consolidating write ports of memory mnist_cnn_top.u_conv.act_bank using sat-based resource sharing:
+Consolidating write ports of memory mnist_cnn_top.u_fsm.fc2_buf using sat-based resource sharing:
+
+17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mnist_cnn_top..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \u_conv.wbank_0 in module \mnist_cnn_top:
+  created 16 $dff cells and 0 static cells of width 8.
+Extracted addr FF from read port 1 of mnist_cnn_top.u_conv.wbank_0: $\u_conv.wbank_0$rdreg[1]
+  read interface: 1 $dff and 30 $mux cells.
+  write interface: 207 write mux blocks.
+Mapping memory \u_conv.wbank_1 in module \mnist_cnn_top:
+  created 16 $dff cells and 0 static cells of width 8.
+Extracted addr FF from read port 1 of mnist_cnn_top.u_conv.wbank_1: $\u_conv.wbank_1$rdreg[1]
+  read interface: 1 $dff and 30 $mux cells.
+  write interface: 207 write mux blocks.
+Mapping memory \u_conv.act_bank in module \mnist_cnn_top:
+  created 16 $dff cells and 0 static cells of width 8.
+Extracted addr FF from read port 0 of mnist_cnn_top.u_conv.act_bank: $\u_conv.act_bank$rdreg[0]
+  read interface: 1 $dff and 30 $mux cells.
+  write interface: 207 write mux blocks.
+Mapping memory \u_conv.wbank_2 in module \mnist_cnn_top:
+  created 16 $dff cells and 0 static cells of width 8.
+Extracted addr FF from read port 1 of mnist_cnn_top.u_conv.wbank_2: $\u_conv.wbank_2$rdreg[1]
+  read interface: 1 $dff and 30 $mux cells.
+  write interface: 207 write mux blocks.
+Mapping memory \u_conv.wbank_3 in module \mnist_cnn_top:
+  created 16 $dff cells and 0 static cells of width 8.
+Extracted addr FF from read port 1 of mnist_cnn_top.u_conv.wbank_3: $\u_conv.wbank_3$rdreg[1]
+  read interface: 1 $dff and 30 $mux cells.
+  write interface: 207 write mux blocks.
+Mapping memory \u_fsm.fc2_buf in module \mnist_cnn_top:
+  created 16 $dff cells and 0 static cells of width 32.
+Extracted addr FF from read port 0 of mnist_cnn_top.u_fsm.fc2_buf: $\u_fsm.fc2_buf$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 838 write mux blocks.
+Mapping memory \u_bias_rom.mem in module \mnist_cnn_top:
+  created 66 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 127 $mux cells.
+  write interface: 0 write mux blocks.
+
+19. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mnist_cnn_top..
+Removed 0 unused cells and 338 unused wires.
+<suppressed ~1 debug messages>
+
+20. Printing statistics.
+
+=== mnist_cnn_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     7008 wires
+    31523 wire bits
+      632 public wires
+     6274 public wire bits
+       18 ports
+       88 port bits
+     6719 cells
+      112   $add
+        1   $adff
+     2334   $and
+      297   $dff
+      458   $eq
+       12   $ge
+        8   $gt
+        7   $le
+       30   $logic_and
+      108   $logic_not
+       15   $logic_or
+        8   $lt
+       12   $mul
+     3129   $mux
+       41   $not
+       99   $pmux
+        1   $reduce_bool
+        4   $reduce_or
+       15   $scopeinfo
+        2   $shiftx
+       15   $sub
+       11   sky130_sram_1kbyte_1rw1r_8x1024_8
+
+21. Executing JSON backend.
+
+End of script. Logfile hash: 2b5ff26b54, time: 0.81s, user: 0.66s, system: 0.34s, MEM: 45.21 MB peak
+Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+Time spent: 28% 3x opt_clean (0 sec), 16% 15x read_verilog (0 sec), ...
