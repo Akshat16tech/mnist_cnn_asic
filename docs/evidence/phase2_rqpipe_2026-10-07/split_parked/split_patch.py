@@ -1,4 +1,4 @@
-# s1356: split the requantizer multiply into two registered partial products,
+# Split the requantizer multiply into two registered partial products,
 # a registered add, then the clamp. Write stream moves from two to three cycles.
 import re, sys
 src, dst = sys.argv[1], sys.argv[2]

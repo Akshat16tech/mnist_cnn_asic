@@ -1,7 +1,7 @@
 # Worst setup and hold paths of the 19 ns signoff database, derived by hand (2026-10-12)
 
 OpenSTA on p63_19ns_eco with the flow setup (TT SRAM library), report_checks -format full_clock_expanded
--fields {slew cap input_pins fanout} -digits 4 (s1523.sh; reports in s1523.out and the two logs). Both slacks equal
+-fields {slew cap input_pins fanout} -digits 4 (worst_path_reports.sh; reports in worst_path_reports.out and the two logs). Both slacks equal
 the flow values to 4 digits. decomposition.txt recomputes every term below from the report.
 
 ## Setup, max_ss_100C_1v60: _28760_/Q to _29002_/D, +2.9342 ns at 19 ns
@@ -38,7 +38,7 @@ includes the 0.25 ns hold uncertainty.
 
 ## Liberty check
 
-liberty_check.txt (s1524.sh) recomputes six arcs from the sky130_fd_sc_hd ss and ff Liberty tables at the reported
+liberty_check.txt (hand_derivation.sh) recomputes six arcs from the sky130_fd_sc_hd ss and ff Liberty tables at the reported
 slews and loads (cell delays divided by the 1.05 late or 0.95 early derate; setup and hold times not derated): both
 clock-to-Q arcs, the or4bb_1 arc, the hold buffer, the setup time and the hold time. All six are within 10 % or 5 ps
 of the tool.

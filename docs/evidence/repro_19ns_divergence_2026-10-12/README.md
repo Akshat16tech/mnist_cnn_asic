@@ -2,9 +2,9 @@
 
 The one-command rebuild (docs/evidence/repro_19ns_2026-10-12, run r19 of 77bbe95) used the same RTL, the same 331-key
 configuration and the same constraints as the reference full flow p51_19ns: after removing the two tree roots only
-PNR_SDC_FILE and SIGNOFF_SDC_FILE differ, and those files are identical without comments. s1513.sh compared both runs
+PNR_SDC_FILE and SIGNOFF_SDC_FILE differ, and those files are identical without comments. first_divergence.sh compared both runs
 step by step (74 steps each, same names and order): the metrics in each step's state_out.json and the hashes of the
-design-view files (odb, def, netlists, sdc, spef, gds, sdf; text files after removing the tree roots). s1513.out is
+design-view files (odb, def, netlists, sdc, spef, gds, sdf; text files after removing the tree roots). first_divergence.out is
 its output.
 
 - Steps 01 to 33 are byte-identical in both runs: synthesis through detailed placement.
@@ -27,4 +27,4 @@ max_ff -0.0086 ns (0.0555 to 0.0468), diodes 566 to 567. All gates pass.
 ## Files
 
 compare.txt, summary_diff.txt, repro.log and deps.txt are copies from the rebuild folder (also in
-docs/evidence/repro_19ns_2026-10-12); s1513.sh and s1513.out are the step comparison.
+docs/evidence/repro_19ns_2026-10-12); first_divergence.sh and first_divergence.out are the step comparison.

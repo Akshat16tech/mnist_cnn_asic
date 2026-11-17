@@ -30,6 +30,6 @@ Read-only audit of the signed-off database p63_19ns_eco (GDS sha256 eb52d9123cbb
 
 ## Mistakes during the audit (kept in the scripts)
 
-- The first log classifier matched only the first 160 characters of a line, so messages with long paths stayed unclassified (fixed in s1580.sh).
+- The first log classifier matched only the first 160 characters of a line, so messages with long paths stayed unclassified (fixed in audit_density_and_logs.sh).
 - The first inventory listed only W- waiver IDs and reported the 44 unconstrained endpoints and the empty recovery/removal check as new; LIM-14 and W-RSTSYNC already covered both.
 - The first density step stopped because three files in the deck folder mention density (one belongs to gf180mcu).

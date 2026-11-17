@@ -31,10 +31,10 @@ The rejected version (lint_fix_moved_lines_rejected.patch) deleted the 12 timesc
 
 ## RTL simulation
 
-tb/test_top, test_real_mnist, Verilator (the Makefile default), N_IMAGES=3, run on the patched clone and on an unedited clone of 246fc72 (scripts/s1729.sh): both pass 7 of 7 tests, and the image lines (result and cycle count) are identical (sim/fix.*.txt, sim/base.*.txt, full logs in sim/).
+tb/test_top, test_real_mnist, Verilator (the Makefile default), N_IMAGES=3, run on the patched clone and on an unedited clone of 246fc72 (scripts/rtl_sim_vs_control.sh): both pass 7 of 7 tests, and the image lines (result and cycle count) are identical (sim/fix.*.txt, sim/base.*.txt, full logs in sim/).
 
 ## Found on the way, not fixed here
 
-- tb/test_top/Makefile puts Verilator flags (--timing, --timescale) in EXTRA_ARGS, so SIM=icarus stops at iverilog option parsing (sim/s1727_icarus_makefile_flags.log).
+- tb/test_top/Makefile puts Verilator flags (--timing, --timescale) in EXTRA_ARGS, so SIM=icarus stops at iverilog option parsing (sim/rtl_sim_3_images_icarus_makefile_flags.log).
 - tb/test_top/run_500.log reports 65,773 cycles for images 0 to 2; the current RTL reports 68,866. The tracked log comes from an older RTL.
-- The first simulation attempt (s1727) failed 4 tests on the MNIST data file, which is not tracked and was missing from the fresh clone (sim/s1727_verilator_missing_data.log); s1729 links the data in.
+- The first simulation attempt (rtl_sim_3_images) failed 4 tests on the MNIST data file, which is not tracked and was missing from the fresh clone (sim/rtl_sim_3_images_verilator_missing_data.log); rtl_sim_vs_control links the data in.

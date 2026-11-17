@@ -4,7 +4,7 @@ Evidence for D-076. Two single-key changes of pnr/openlane/config_ring_c40_h10.j
 
 clkcmp_2026-10-26/ and clkcmp_2026-10-27/ hold the arrival at every flop and SRAM clock pin at max_ss and min_ff, the SRAM clock pin slews and report_clock_skew for each run, made by scripts/clock_cmp_v1.sh with the D-067 measurement script. summary.tsv in each is the table D-076 quotes; the 10-27 folder also holds the three hold-margin runs of D-077, which share p90's tree.
 
-clk22_decomp/ is the walk of p90's SRAM clock nets back to their drivers (scripts/s105.py), the source of the clknet_5_21 and clknet_5_0 findings.
+clk22_decomp/ is the walk of p90's SRAM clock nets back to their drivers (scripts/clock_decomposition.py), the source of the clknet_5_21 and clknet_5_0 findings.
 
 metrics/ has final/metrics.json of p89_19ns_ring_c40h10, p90_19ns_ring_c40h10_ant, p111_19ns_ring_c40h10_ctsss and p111_19ns_ring_c40h10_cd50_ant, and the CTS-0018 and RSZ-0032 lines of each.
 

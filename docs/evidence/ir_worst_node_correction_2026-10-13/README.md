@@ -17,6 +17,6 @@ What the tool output says (extract.txt, re-read from the committed files):
 
 Nothing else in that README changes: power, budget use, EM usage and the decision stand.
 
-How it was found: the L13 IR-map script first gated on the README location and stopped (l13_gate/s1566.sh and
-l13_log.txt); gated on ir_report.out it passed (l13_gate/s1568.sh and l13b_log.txt). Lesson: gate on the file closest to
+How it was found: the L13 IR-map script first gated on the README location and stopped (l13_gate/ir_map_readme_gate.sh and
+l13_log.txt); gated on ir_report.out it passed (l13_gate/ir_map.sh and l13b_log.txt). Lesson: gate on the file closest to
 the tool output, not on prose written from it.

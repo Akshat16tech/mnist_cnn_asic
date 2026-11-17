@@ -8,7 +8,7 @@ syn/constraints.sdc, which is the 19 ns SDC). Database: p63_19ns_eco (Phase 2 RT
 The baseline's log parser was not kept. parse_macro.py is new and was checked first: run on the committed baseline logs
 it reproduces the committed per_macro.csv and macro_nets.csv byte for byte and the summary totals (parser_check/).
 The first version failed that check (net names lost their escapes; totals summed unrounded values) and was fixed
-before any new number was produced (parser_check/s1490.sh, s1490.out).
+before any new number was produced (parser_check/check_parser.sh, check_parser.out).
 
 ## Net length on the 11 macros' signal pins (groups_before_after.txt; distinct nets, routed length)
 
