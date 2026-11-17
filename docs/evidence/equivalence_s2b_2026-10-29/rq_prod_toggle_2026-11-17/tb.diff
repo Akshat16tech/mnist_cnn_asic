@@ -1,0 +1,4 @@
+155c155
+<   initial begin wait (done === 1'b1); @(posedge clk); #(T - TS); rx_dump(1); $dumpfile("end.vcd"); $dumpvars(0, tb.dut); end
+---
+>   initial begin $dumpfile("rq.vcd"); $dumpvars(0, tb.dut.u_fsm.rq_prod_r); end
