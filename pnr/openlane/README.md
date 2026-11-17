@@ -4,4 +4,4 @@ config.json is the signoff configuration: 19 ns clock, die 2200 x 2200 um. It pr
 
 pin_order_p4trial.cfg is the pin file config.json names in FP_PIN_ORDER_CFG. It puts every pin on the west edge.
 
-The 30 ns floorplan configuration config_w11_die2200_fn.json, and the scripts that read it, were removed in 66589d3; they are in tag signoff-19ns-2026-10-15. The other die-size, floorplan and resizer trial configurations, all at 30 ns, are in archive/pnr_configs/.
+The 30 ns floorplan configuration config_w11_die2200_fn.json, and the scripts that read it, were removed in 66589d3; they are in tag signoff-19ns-2026-10-15. The other die-size, floorplan and resizer trial configurations are in archive/pnr_configs/, one line each in archive/README.md.
