@@ -1,0 +1,429 @@
+OpenROAD ad808fd83c0766ab5e0401381d56d485e92b2845 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+CHECK check_setup begin
+Warning: There are 44 unconstrained endpoints.
+  s_bresp[0]
+  s_bresp[1]
+  s_rdata[10]
+  s_rdata[11]
+  s_rdata[12]
+  s_rdata[13]
+  s_rdata[14]
+  s_rdata[15]
+  s_rdata[16]
+  s_rdata[17]
+  s_rdata[18]
+  s_rdata[19]
+  s_rdata[20]
+  s_rdata[21]
+  s_rdata[22]
+  s_rdata[23]
+  s_rdata[24]
+  s_rdata[25]
+  s_rdata[26]
+  s_rdata[27]
+  s_rdata[28]
+  s_rdata[29]
+  s_rdata[30]
+  s_rdata[31]
+  s_rdata[4]
+  s_rdata[5]
+  s_rdata[6]
+  s_rdata[7]
+  s_rdata[8]
+  s_rdata[9]
+  s_rresp[0]
+  s_rresp[1]
+  _29161_/D
+  u_feat_buf.g_sram[0].u_sram/wmask0[0]
+  u_feat_buf.g_sram[1].u_sram/wmask0[0]
+  u_feat_buf.g_sram[2].u_sram/wmask0[0]
+  u_feat_buf.g_sram[3].u_sram/wmask0[0]
+  u_feat_buf.g_sram[4].u_sram/wmask0[0]
+  u_feat_buf.g_sram[5].u_sram/wmask0[0]
+  u_feat_buf.g_sram[6].u_sram/wmask0[0]
+  u_feat_buf.g_sram[7].u_sram/wmask0[0]
+  u_img_buf.u_sram/wmask0[0]
+  u_weight_buf.g_sram[0].u_sram/wmask0[0]
+  u_weight_buf.g_sram[1].u_sram/wmask0[0]
+CHECK check_setup end
+HOLD u_feat_buf.g_sram[0].u_sram/din0[0] 0.6294
+HOLD u_feat_buf.g_sram[0].u_sram/din0[1] 0.7378
+HOLD u_feat_buf.g_sram[0].u_sram/din0[2] 0.6496
+HOLD u_feat_buf.g_sram[0].u_sram/din0[3] 0.7132
+HOLD u_feat_buf.g_sram[0].u_sram/din0[4] 0.6827
+HOLD u_feat_buf.g_sram[0].u_sram/din0[5] 0.6324
+HOLD u_feat_buf.g_sram[0].u_sram/din0[6] 0.7211
+HOLD u_feat_buf.g_sram[0].u_sram/din0[7] 0.6631
+HOLD u_feat_buf.g_sram[0].u_sram/addr0[0] 0.8661
+HOLD u_feat_buf.g_sram[0].u_sram/addr0[1] 0.8615
+HOLD u_feat_buf.g_sram[0].u_sram/addr0[2] 0.9121
+HOLD u_feat_buf.g_sram[0].u_sram/addr0[3] 0.8310
+HOLD u_feat_buf.g_sram[0].u_sram/addr0[4] 0.7388
+HOLD u_feat_buf.g_sram[0].u_sram/addr0[5] 0.7360
+HOLD u_feat_buf.g_sram[0].u_sram/addr0[6] 0.7371
+HOLD u_feat_buf.g_sram[0].u_sram/addr0[7] 0.7729
+HOLD u_feat_buf.g_sram[0].u_sram/addr0[8] 0.7486
+HOLD u_feat_buf.g_sram[0].u_sram/addr0[9] 0.7415
+HOLD u_feat_buf.g_sram[0].u_sram/addr1[0] 0.7129
+HOLD u_feat_buf.g_sram[0].u_sram/addr1[1] 0.7759
+HOLD u_feat_buf.g_sram[0].u_sram/addr1[2] 0.6142
+HOLD u_feat_buf.g_sram[0].u_sram/addr1[3] 0.8529
+HOLD u_feat_buf.g_sram[0].u_sram/addr1[4] 0.8357
+HOLD u_feat_buf.g_sram[0].u_sram/addr1[5] 0.7919
+HOLD u_feat_buf.g_sram[0].u_sram/addr1[6] 0.8229
+HOLD u_feat_buf.g_sram[0].u_sram/addr1[7] 0.8080
+HOLD u_feat_buf.g_sram[0].u_sram/addr1[8] 0.8357
+HOLD u_feat_buf.g_sram[0].u_sram/addr1[9] 0.8239
+HOLD u_feat_buf.g_sram[0].u_sram/csb0 0.7447
+HOLD u_feat_buf.g_sram[0].u_sram/csb1 0.4696
+HOLD u_feat_buf.g_sram[0].u_sram/web0 0.7445
+HOLD u_feat_buf.g_sram[0].u_sram/clk0 none
+HOLD u_feat_buf.g_sram[0].u_sram/clk1 none
+HOLD u_feat_buf.g_sram[0].u_sram/wmask0[0] none
+HOLD u_feat_buf.g_sram[1].u_sram/din0[0] 0.6152
+HOLD u_feat_buf.g_sram[1].u_sram/din0[1] 0.7074
+HOLD u_feat_buf.g_sram[1].u_sram/din0[2] 0.6237
+HOLD u_feat_buf.g_sram[1].u_sram/din0[3] 0.6781
+HOLD u_feat_buf.g_sram[1].u_sram/din0[4] 0.6597
+HOLD u_feat_buf.g_sram[1].u_sram/din0[5] 0.6266
+HOLD u_feat_buf.g_sram[1].u_sram/din0[6] 0.6899
+HOLD u_feat_buf.g_sram[1].u_sram/din0[7] 0.6376
+HOLD u_feat_buf.g_sram[1].u_sram/addr0[0] 0.7893
+HOLD u_feat_buf.g_sram[1].u_sram/addr0[1] 0.7721
+HOLD u_feat_buf.g_sram[1].u_sram/addr0[2] 0.8278
+HOLD u_feat_buf.g_sram[1].u_sram/addr0[3] 0.7796
+HOLD u_feat_buf.g_sram[1].u_sram/addr0[4] 0.6660
+HOLD u_feat_buf.g_sram[1].u_sram/addr0[5] 0.6507
+HOLD u_feat_buf.g_sram[1].u_sram/addr0[6] 0.6660
+HOLD u_feat_buf.g_sram[1].u_sram/addr0[7] 0.7007
+HOLD u_feat_buf.g_sram[1].u_sram/addr0[8] 0.6759
+HOLD u_feat_buf.g_sram[1].u_sram/addr0[9] 0.6716
+HOLD u_feat_buf.g_sram[1].u_sram/addr1[0] 0.6996
+HOLD u_feat_buf.g_sram[1].u_sram/addr1[1] 0.7130
+HOLD u_feat_buf.g_sram[1].u_sram/addr1[2] 0.6883
+HOLD u_feat_buf.g_sram[1].u_sram/addr1[3] 0.7940
+HOLD u_feat_buf.g_sram[1].u_sram/addr1[4] 0.7899
+HOLD u_feat_buf.g_sram[1].u_sram/addr1[5] 0.7363
+HOLD u_feat_buf.g_sram[1].u_sram/addr1[6] 0.7629
+HOLD u_feat_buf.g_sram[1].u_sram/addr1[7] 0.7662
+HOLD u_feat_buf.g_sram[1].u_sram/addr1[8] 0.7773
+HOLD u_feat_buf.g_sram[1].u_sram/addr1[9] 0.7713
+HOLD u_feat_buf.g_sram[1].u_sram/csb0 0.5873
+HOLD u_feat_buf.g_sram[1].u_sram/csb1 0.5207
+HOLD u_feat_buf.g_sram[1].u_sram/web0 0.5873
+HOLD u_feat_buf.g_sram[1].u_sram/clk0 none
+HOLD u_feat_buf.g_sram[1].u_sram/clk1 none
+HOLD u_feat_buf.g_sram[1].u_sram/wmask0[0] none
+HOLD u_feat_buf.g_sram[2].u_sram/din0[0] 0.5065
+HOLD u_feat_buf.g_sram[2].u_sram/din0[1] 0.5879
+HOLD u_feat_buf.g_sram[2].u_sram/din0[2] 0.5669
+HOLD u_feat_buf.g_sram[2].u_sram/din0[3] 0.5405
+HOLD u_feat_buf.g_sram[2].u_sram/din0[4] 0.5365
+HOLD u_feat_buf.g_sram[2].u_sram/din0[5] 0.5348
+HOLD u_feat_buf.g_sram[2].u_sram/din0[6] 0.5364
+HOLD u_feat_buf.g_sram[2].u_sram/din0[7] 0.5114
+HOLD u_feat_buf.g_sram[2].u_sram/addr0[0] 0.4529
+HOLD u_feat_buf.g_sram[2].u_sram/addr0[1] 0.4353
+HOLD u_feat_buf.g_sram[2].u_sram/addr0[2] 0.4826
+HOLD u_feat_buf.g_sram[2].u_sram/addr0[3] 0.4560
+HOLD u_feat_buf.g_sram[2].u_sram/addr0[4] 0.3684
+HOLD u_feat_buf.g_sram[2].u_sram/addr0[5] 0.3678
+HOLD u_feat_buf.g_sram[2].u_sram/addr0[6] 0.3839
+HOLD u_feat_buf.g_sram[2].u_sram/addr0[7] 0.3907
+HOLD u_feat_buf.g_sram[2].u_sram/addr0[8] 0.3835
+HOLD u_feat_buf.g_sram[2].u_sram/addr0[9] 0.3879
+HOLD u_feat_buf.g_sram[2].u_sram/addr1[0] 0.7336
+HOLD u_feat_buf.g_sram[2].u_sram/addr1[1] 0.7306
+HOLD u_feat_buf.g_sram[2].u_sram/addr1[2] 0.8595
+HOLD u_feat_buf.g_sram[2].u_sram/addr1[3] 0.6739
+HOLD u_feat_buf.g_sram[2].u_sram/addr1[4] 0.6670
+HOLD u_feat_buf.g_sram[2].u_sram/addr1[5] 0.7512
+HOLD u_feat_buf.g_sram[2].u_sram/addr1[6] 0.6433
+HOLD u_feat_buf.g_sram[2].u_sram/addr1[7] 0.6522
+HOLD u_feat_buf.g_sram[2].u_sram/addr1[8] 0.6574
+HOLD u_feat_buf.g_sram[2].u_sram/addr1[9] 0.6765
+HOLD u_feat_buf.g_sram[2].u_sram/csb0 0.4400
+HOLD u_feat_buf.g_sram[2].u_sram/csb1 0.5849
+HOLD u_feat_buf.g_sram[2].u_sram/web0 0.4400
+HOLD u_feat_buf.g_sram[2].u_sram/clk0 none
+HOLD u_feat_buf.g_sram[2].u_sram/clk1 none
+HOLD u_feat_buf.g_sram[2].u_sram/wmask0[0] none
+HOLD u_feat_buf.g_sram[3].u_sram/din0[0] 0.6364
+HOLD u_feat_buf.g_sram[3].u_sram/din0[1] 0.7594
+HOLD u_feat_buf.g_sram[3].u_sram/din0[2] 0.5830
+HOLD u_feat_buf.g_sram[3].u_sram/din0[3] 0.6711
+HOLD u_feat_buf.g_sram[3].u_sram/din0[4] 0.7039
+HOLD u_feat_buf.g_sram[3].u_sram/din0[5] 0.6445
+HOLD u_feat_buf.g_sram[3].u_sram/din0[6] 0.7215
+HOLD u_feat_buf.g_sram[3].u_sram/din0[7] 0.6679
+HOLD u_feat_buf.g_sram[3].u_sram/addr0[0] 0.4887
+HOLD u_feat_buf.g_sram[3].u_sram/addr0[1] 0.5296
+HOLD u_feat_buf.g_sram[3].u_sram/addr0[2] 0.5418
+HOLD u_feat_buf.g_sram[3].u_sram/addr0[3] 0.5551
+HOLD u_feat_buf.g_sram[3].u_sram/addr0[4] 0.4539
+HOLD u_feat_buf.g_sram[3].u_sram/addr0[5] 0.4544
+HOLD u_feat_buf.g_sram[3].u_sram/addr0[6] 0.4698
+HOLD u_feat_buf.g_sram[3].u_sram/addr0[7] 0.4499
+HOLD u_feat_buf.g_sram[3].u_sram/addr0[8] 0.4647
+HOLD u_feat_buf.g_sram[3].u_sram/addr0[9] 0.4642
+HOLD u_feat_buf.g_sram[3].u_sram/addr1[0] 0.5691
+HOLD u_feat_buf.g_sram[3].u_sram/addr1[1] 0.5668
+HOLD u_feat_buf.g_sram[3].u_sram/addr1[2] 0.6952
+HOLD u_feat_buf.g_sram[3].u_sram/addr1[3] 0.6199
+HOLD u_feat_buf.g_sram[3].u_sram/addr1[4] 0.6198
+HOLD u_feat_buf.g_sram[3].u_sram/addr1[5] 0.7083
+HOLD u_feat_buf.g_sram[3].u_sram/addr1[6] 0.5989
+HOLD u_feat_buf.g_sram[3].u_sram/addr1[7] 0.6114
+HOLD u_feat_buf.g_sram[3].u_sram/addr1[8] 0.6209
+HOLD u_feat_buf.g_sram[3].u_sram/addr1[9] 0.6584
+HOLD u_feat_buf.g_sram[3].u_sram/csb0 0.5428
+HOLD u_feat_buf.g_sram[3].u_sram/csb1 0.5358
+HOLD u_feat_buf.g_sram[3].u_sram/web0 0.5428
+HOLD u_feat_buf.g_sram[3].u_sram/clk0 none
+HOLD u_feat_buf.g_sram[3].u_sram/clk1 none
+HOLD u_feat_buf.g_sram[3].u_sram/wmask0[0] none
+HOLD u_feat_buf.g_sram[4].u_sram/din0[0] 0.6288
+HOLD u_feat_buf.g_sram[4].u_sram/din0[1] 0.6721
+HOLD u_feat_buf.g_sram[4].u_sram/din0[2] 0.6524
+HOLD u_feat_buf.g_sram[4].u_sram/din0[3] 0.6228
+HOLD u_feat_buf.g_sram[4].u_sram/din0[4] 0.5915
+HOLD u_feat_buf.g_sram[4].u_sram/din0[5] 0.6781
+HOLD u_feat_buf.g_sram[4].u_sram/din0[6] 0.6475
+HOLD u_feat_buf.g_sram[4].u_sram/din0[7] 0.6354
+HOLD u_feat_buf.g_sram[4].u_sram/addr0[0] 0.8364
+HOLD u_feat_buf.g_sram[4].u_sram/addr0[1] 0.8768
+HOLD u_feat_buf.g_sram[4].u_sram/addr0[2] 0.8545
+HOLD u_feat_buf.g_sram[4].u_sram/addr0[3] 0.7658
+HOLD u_feat_buf.g_sram[4].u_sram/addr0[4] 0.8046
+HOLD u_feat_buf.g_sram[4].u_sram/addr0[5] 0.7484
+HOLD u_feat_buf.g_sram[4].u_sram/addr0[6] 0.7622
+HOLD u_feat_buf.g_sram[4].u_sram/addr0[7] 0.7897
+HOLD u_feat_buf.g_sram[4].u_sram/addr0[8] 0.7396
+HOLD u_feat_buf.g_sram[4].u_sram/addr0[9] 0.7522
+HOLD u_feat_buf.g_sram[4].u_sram/addr1[0] 0.6524
+HOLD u_feat_buf.g_sram[4].u_sram/addr1[1] 0.5897
+HOLD u_feat_buf.g_sram[4].u_sram/addr1[2] 0.4356
+HOLD u_feat_buf.g_sram[4].u_sram/addr1[3] 0.6341
+HOLD u_feat_buf.g_sram[4].u_sram/addr1[4] 0.6095
+HOLD u_feat_buf.g_sram[4].u_sram/addr1[5] 0.6507
+HOLD u_feat_buf.g_sram[4].u_sram/addr1[6] 0.5934
+HOLD u_feat_buf.g_sram[4].u_sram/addr1[7] 0.6220
+HOLD u_feat_buf.g_sram[4].u_sram/addr1[8] 0.6066
+HOLD u_feat_buf.g_sram[4].u_sram/addr1[9] 0.6055
+HOLD u_feat_buf.g_sram[4].u_sram/csb0 0.5627
+HOLD u_feat_buf.g_sram[4].u_sram/csb1 0.3607
+HOLD u_feat_buf.g_sram[4].u_sram/web0 0.5626
+HOLD u_feat_buf.g_sram[4].u_sram/clk0 none
+HOLD u_feat_buf.g_sram[4].u_sram/clk1 none
+HOLD u_feat_buf.g_sram[4].u_sram/wmask0[0] none
+HOLD u_feat_buf.g_sram[5].u_sram/din0[0] 0.6150
+HOLD u_feat_buf.g_sram[5].u_sram/din0[1] 0.6548
+HOLD u_feat_buf.g_sram[5].u_sram/din0[2] 0.6422
+HOLD u_feat_buf.g_sram[5].u_sram/din0[3] 0.6137
+HOLD u_feat_buf.g_sram[5].u_sram/din0[4] 0.5859
+HOLD u_feat_buf.g_sram[5].u_sram/din0[5] 0.6595
+HOLD u_feat_buf.g_sram[5].u_sram/din0[6] 0.6458
+HOLD u_feat_buf.g_sram[5].u_sram/din0[7] 0.6368
+HOLD u_feat_buf.g_sram[5].u_sram/addr0[0] 0.7784
+HOLD u_feat_buf.g_sram[5].u_sram/addr0[1] 0.8213
+HOLD u_feat_buf.g_sram[5].u_sram/addr0[2] 0.7832
+HOLD u_feat_buf.g_sram[5].u_sram/addr0[3] 0.7039
+HOLD u_feat_buf.g_sram[5].u_sram/addr0[4] 0.7317
+HOLD u_feat_buf.g_sram[5].u_sram/addr0[5] 0.6758
+HOLD u_feat_buf.g_sram[5].u_sram/addr0[6] 0.6872
+HOLD u_feat_buf.g_sram[5].u_sram/addr0[7] 0.7169
+HOLD u_feat_buf.g_sram[5].u_sram/addr0[8] 0.6685
+HOLD u_feat_buf.g_sram[5].u_sram/addr0[9] 0.6869
+HOLD u_feat_buf.g_sram[5].u_sram/addr1[0] 0.5711
+HOLD u_feat_buf.g_sram[5].u_sram/addr1[1] 0.5636
+HOLD u_feat_buf.g_sram[5].u_sram/addr1[2] 0.5014
+HOLD u_feat_buf.g_sram[5].u_sram/addr1[3] 0.5736
+HOLD u_feat_buf.g_sram[5].u_sram/addr1[4] 0.5574
+HOLD u_feat_buf.g_sram[5].u_sram/addr1[5] 0.5878
+HOLD u_feat_buf.g_sram[5].u_sram/addr1[6] 0.5320
+HOLD u_feat_buf.g_sram[5].u_sram/addr1[7] 0.5623
+HOLD u_feat_buf.g_sram[5].u_sram/addr1[8] 0.5466
+HOLD u_feat_buf.g_sram[5].u_sram/addr1[9] 0.5568
+HOLD u_feat_buf.g_sram[5].u_sram/csb0 0.5049
+HOLD u_feat_buf.g_sram[5].u_sram/csb1 0.4441
+HOLD u_feat_buf.g_sram[5].u_sram/web0 0.5050
+HOLD u_feat_buf.g_sram[5].u_sram/clk0 none
+HOLD u_feat_buf.g_sram[5].u_sram/clk1 none
+HOLD u_feat_buf.g_sram[5].u_sram/wmask0[0] none
+HOLD u_feat_buf.g_sram[6].u_sram/din0[0] 0.7739
+HOLD u_feat_buf.g_sram[6].u_sram/din0[1] 0.8069
+HOLD u_feat_buf.g_sram[6].u_sram/din0[2] 0.8121
+HOLD u_feat_buf.g_sram[6].u_sram/din0[3] 0.7675
+HOLD u_feat_buf.g_sram[6].u_sram/din0[4] 0.7457
+HOLD u_feat_buf.g_sram[6].u_sram/din0[5] 0.7911
+HOLD u_feat_buf.g_sram[6].u_sram/din0[6] 0.8293
+HOLD u_feat_buf.g_sram[6].u_sram/din0[7] 0.8013
+HOLD u_feat_buf.g_sram[6].u_sram/addr0[0] 0.7156
+HOLD u_feat_buf.g_sram[6].u_sram/addr0[1] 0.7819
+HOLD u_feat_buf.g_sram[6].u_sram/addr0[2] 0.7103
+HOLD u_feat_buf.g_sram[6].u_sram/addr0[3] 0.6838
+HOLD u_feat_buf.g_sram[6].u_sram/addr0[4] 0.7006
+HOLD u_feat_buf.g_sram[6].u_sram/addr0[5] 0.6532
+HOLD u_feat_buf.g_sram[6].u_sram/addr0[6] 0.6688
+HOLD u_feat_buf.g_sram[6].u_sram/addr0[7] 0.6751
+HOLD u_feat_buf.g_sram[6].u_sram/addr0[8] 0.6416
+HOLD u_feat_buf.g_sram[6].u_sram/addr0[9] 0.6717
+HOLD u_feat_buf.g_sram[6].u_sram/addr1[0] 0.7341
+HOLD u_feat_buf.g_sram[6].u_sram/addr1[1] 0.7393
+HOLD u_feat_buf.g_sram[6].u_sram/addr1[2] 0.8373
+HOLD u_feat_buf.g_sram[6].u_sram/addr1[3] 0.5798
+HOLD u_feat_buf.g_sram[6].u_sram/addr1[4] 0.5722
+HOLD u_feat_buf.g_sram[6].u_sram/addr1[5] 0.7516
+HOLD u_feat_buf.g_sram[6].u_sram/addr1[6] 0.5419
+HOLD u_feat_buf.g_sram[6].u_sram/addr1[7] 0.5675
+HOLD u_feat_buf.g_sram[6].u_sram/addr1[8] 0.5624
+HOLD u_feat_buf.g_sram[6].u_sram/addr1[9] 0.5843
+HOLD u_feat_buf.g_sram[6].u_sram/csb0 0.6251
+HOLD u_feat_buf.g_sram[6].u_sram/csb1 0.5911
+HOLD u_feat_buf.g_sram[6].u_sram/web0 0.6251
+HOLD u_feat_buf.g_sram[6].u_sram/clk0 none
+HOLD u_feat_buf.g_sram[6].u_sram/clk1 none
+HOLD u_feat_buf.g_sram[6].u_sram/wmask0[0] none
+HOLD u_feat_buf.g_sram[7].u_sram/din0[0] 0.9651
+HOLD u_feat_buf.g_sram[7].u_sram/din0[1] 1.0486
+HOLD u_feat_buf.g_sram[7].u_sram/din0[2] 1.0232
+HOLD u_feat_buf.g_sram[7].u_sram/din0[3] 0.9632
+HOLD u_feat_buf.g_sram[7].u_sram/din0[4] 0.9607
+HOLD u_feat_buf.g_sram[7].u_sram/din0[5] 1.0165
+HOLD u_feat_buf.g_sram[7].u_sram/din0[6] 0.9169
+HOLD u_feat_buf.g_sram[7].u_sram/din0[7] 1.0207
+HOLD u_feat_buf.g_sram[7].u_sram/addr0[0] 0.9072
+HOLD u_feat_buf.g_sram[7].u_sram/addr0[1] 0.9636
+HOLD u_feat_buf.g_sram[7].u_sram/addr0[2] 0.8047
+HOLD u_feat_buf.g_sram[7].u_sram/addr0[3] 0.8491
+HOLD u_feat_buf.g_sram[7].u_sram/addr0[4] 0.8602
+HOLD u_feat_buf.g_sram[7].u_sram/addr0[5] 0.8143
+HOLD u_feat_buf.g_sram[7].u_sram/addr0[6] 0.8273
+HOLD u_feat_buf.g_sram[7].u_sram/addr0[7] 0.8303
+HOLD u_feat_buf.g_sram[7].u_sram/addr0[8] 0.7836
+HOLD u_feat_buf.g_sram[7].u_sram/addr0[9] 0.8125
+HOLD u_feat_buf.g_sram[7].u_sram/addr1[0] 0.6043
+HOLD u_feat_buf.g_sram[7].u_sram/addr1[1] 0.6084
+HOLD u_feat_buf.g_sram[7].u_sram/addr1[2] 0.7070
+HOLD u_feat_buf.g_sram[7].u_sram/addr1[3] 0.5661
+HOLD u_feat_buf.g_sram[7].u_sram/addr1[4] 0.5752
+HOLD u_feat_buf.g_sram[7].u_sram/addr1[5] 0.7499
+HOLD u_feat_buf.g_sram[7].u_sram/addr1[6] 0.5348
+HOLD u_feat_buf.g_sram[7].u_sram/addr1[7] 0.5480
+HOLD u_feat_buf.g_sram[7].u_sram/addr1[8] 0.5582
+HOLD u_feat_buf.g_sram[7].u_sram/addr1[9] 0.5981
+HOLD u_feat_buf.g_sram[7].u_sram/csb0 0.8018
+HOLD u_feat_buf.g_sram[7].u_sram/csb1 0.5838
+HOLD u_feat_buf.g_sram[7].u_sram/web0 0.8019
+HOLD u_feat_buf.g_sram[7].u_sram/clk0 none
+HOLD u_feat_buf.g_sram[7].u_sram/clk1 none
+HOLD u_feat_buf.g_sram[7].u_sram/wmask0[0] none
+HOLD u_img_buf.u_sram/din0[0] 0.2167
+HOLD u_img_buf.u_sram/din0[1] 0.2114
+HOLD u_img_buf.u_sram/din0[2] 0.2065
+HOLD u_img_buf.u_sram/din0[3] 0.4774
+HOLD u_img_buf.u_sram/din0[4] 0.4458
+HOLD u_img_buf.u_sram/din0[5] 0.5036
+HOLD u_img_buf.u_sram/din0[6] 0.4862
+HOLD u_img_buf.u_sram/din0[7] 0.4867
+HOLD u_img_buf.u_sram/addr0[0] 0.2712
+HOLD u_img_buf.u_sram/addr0[1] 0.2044
+HOLD u_img_buf.u_sram/addr0[2] 0.2022
+HOLD u_img_buf.u_sram/addr0[3] 0.5664
+HOLD u_img_buf.u_sram/addr0[4] 0.4806
+HOLD u_img_buf.u_sram/addr0[5] 0.4854
+HOLD u_img_buf.u_sram/addr0[6] 0.4705
+HOLD u_img_buf.u_sram/addr0[7] 0.4690
+HOLD u_img_buf.u_sram/addr0[8] 0.2136
+HOLD u_img_buf.u_sram/addr0[9] 0.2142
+HOLD u_img_buf.u_sram/addr1[0] 0.2958
+HOLD u_img_buf.u_sram/addr1[1] 0.3102
+HOLD u_img_buf.u_sram/addr1[2] 0.3022
+HOLD u_img_buf.u_sram/addr1[3] 0.4292
+HOLD u_img_buf.u_sram/addr1[4] 0.4721
+HOLD u_img_buf.u_sram/addr1[5] 0.4464
+HOLD u_img_buf.u_sram/addr1[6] 0.4375
+HOLD u_img_buf.u_sram/addr1[7] 0.4424
+HOLD u_img_buf.u_sram/addr1[8] 0.4739
+HOLD u_img_buf.u_sram/addr1[9] 0.5467
+HOLD u_img_buf.u_sram/csb0 0.3062
+HOLD u_img_buf.u_sram/csb1 0.2036
+HOLD u_img_buf.u_sram/web0 0.3061
+HOLD u_img_buf.u_sram/clk0 none
+HOLD u_img_buf.u_sram/clk1 none
+HOLD u_img_buf.u_sram/wmask0[0] none
+HOLD u_weight_buf.g_sram[0].u_sram/din0[0] 0.5843
+HOLD u_weight_buf.g_sram[0].u_sram/din0[1] 0.6623
+HOLD u_weight_buf.g_sram[0].u_sram/din0[2] 0.7544
+HOLD u_weight_buf.g_sram[0].u_sram/din0[3] 0.6914
+HOLD u_weight_buf.g_sram[0].u_sram/din0[4] 0.6971
+HOLD u_weight_buf.g_sram[0].u_sram/din0[5] 0.7648
+HOLD u_weight_buf.g_sram[0].u_sram/din0[6] 0.7231
+HOLD u_weight_buf.g_sram[0].u_sram/din0[7] 0.7527
+HOLD u_weight_buf.g_sram[0].u_sram/addr0[0] 0.7913
+HOLD u_weight_buf.g_sram[0].u_sram/addr0[1] 0.8336
+HOLD u_weight_buf.g_sram[0].u_sram/addr0[2] 0.7152
+HOLD u_weight_buf.g_sram[0].u_sram/addr0[3] 0.5181
+HOLD u_weight_buf.g_sram[0].u_sram/addr0[4] 0.6999
+HOLD u_weight_buf.g_sram[0].u_sram/addr0[5] 0.6613
+HOLD u_weight_buf.g_sram[0].u_sram/addr0[6] 0.9258
+HOLD u_weight_buf.g_sram[0].u_sram/addr0[7] 0.5929
+HOLD u_weight_buf.g_sram[0].u_sram/addr0[8] 0.7434
+HOLD u_weight_buf.g_sram[0].u_sram/addr0[9] 0.7512
+HOLD u_weight_buf.g_sram[0].u_sram/addr1[0] 0.2610
+HOLD u_weight_buf.g_sram[0].u_sram/addr1[1] 0.3104
+HOLD u_weight_buf.g_sram[0].u_sram/addr1[2] 0.2718
+HOLD u_weight_buf.g_sram[0].u_sram/addr1[3] 0.3490
+HOLD u_weight_buf.g_sram[0].u_sram/addr1[4] 0.4066
+HOLD u_weight_buf.g_sram[0].u_sram/addr1[5] 0.4251
+HOLD u_weight_buf.g_sram[0].u_sram/addr1[6] 0.3414
+HOLD u_weight_buf.g_sram[0].u_sram/addr1[7] 0.4336
+HOLD u_weight_buf.g_sram[0].u_sram/addr1[8] 0.4312
+HOLD u_weight_buf.g_sram[0].u_sram/addr1[9] 0.4082
+HOLD u_weight_buf.g_sram[0].u_sram/csb0 0.4768
+HOLD u_weight_buf.g_sram[0].u_sram/csb1 0.2782
+HOLD u_weight_buf.g_sram[0].u_sram/web0 0.4768
+HOLD u_weight_buf.g_sram[0].u_sram/clk0 none
+HOLD u_weight_buf.g_sram[0].u_sram/clk1 none
+HOLD u_weight_buf.g_sram[0].u_sram/wmask0[0] none
+HOLD u_weight_buf.g_sram[1].u_sram/din0[0] 0.6397
+HOLD u_weight_buf.g_sram[1].u_sram/din0[1] 0.7052
+HOLD u_weight_buf.g_sram[1].u_sram/din0[2] 0.7899
+HOLD u_weight_buf.g_sram[1].u_sram/din0[3] 0.7493
+HOLD u_weight_buf.g_sram[1].u_sram/din0[4] 0.7777
+HOLD u_weight_buf.g_sram[1].u_sram/din0[5] 0.8162
+HOLD u_weight_buf.g_sram[1].u_sram/din0[6] 0.8054
+HOLD u_weight_buf.g_sram[1].u_sram/din0[7] 0.8318
+HOLD u_weight_buf.g_sram[1].u_sram/addr0[0] 0.7994
+HOLD u_weight_buf.g_sram[1].u_sram/addr0[1] 0.8288
+HOLD u_weight_buf.g_sram[1].u_sram/addr0[2] 0.7352
+HOLD u_weight_buf.g_sram[1].u_sram/addr0[3] 0.4399
+HOLD u_weight_buf.g_sram[1].u_sram/addr0[4] 0.6087
+HOLD u_weight_buf.g_sram[1].u_sram/addr0[5] 0.5511
+HOLD u_weight_buf.g_sram[1].u_sram/addr0[6] 0.8364
+HOLD u_weight_buf.g_sram[1].u_sram/addr0[7] 0.6027
+HOLD u_weight_buf.g_sram[1].u_sram/addr0[8] 0.6802
+HOLD u_weight_buf.g_sram[1].u_sram/addr0[9] 0.6324
+HOLD u_weight_buf.g_sram[1].u_sram/addr1[0] 0.2867
+HOLD u_weight_buf.g_sram[1].u_sram/addr1[1] 0.3282
+HOLD u_weight_buf.g_sram[1].u_sram/addr1[2] 0.2907
+HOLD u_weight_buf.g_sram[1].u_sram/addr1[3] 0.4704
+HOLD u_weight_buf.g_sram[1].u_sram/addr1[4] 0.4923
+HOLD u_weight_buf.g_sram[1].u_sram/addr1[5] 0.4549
+HOLD u_weight_buf.g_sram[1].u_sram/addr1[6] 0.4636
+HOLD u_weight_buf.g_sram[1].u_sram/addr1[7] 0.5166
+HOLD u_weight_buf.g_sram[1].u_sram/addr1[8] 0.4892
+HOLD u_weight_buf.g_sram[1].u_sram/addr1[9] 0.4607
+HOLD u_weight_buf.g_sram[1].u_sram/csb0 0.6166
+HOLD u_weight_buf.g_sram[1].u_sram/csb1 0.1703
+HOLD u_weight_buf.g_sram[1].u_sram/web0 0.6164
+HOLD u_weight_buf.g_sram[1].u_sram/clk0 none
+HOLD u_weight_buf.g_sram[1].u_sram/clk1 none
+HOLD u_weight_buf.g_sram[1].u_sram/wmask0[0] none
+CHECK sram_input_pins 374
