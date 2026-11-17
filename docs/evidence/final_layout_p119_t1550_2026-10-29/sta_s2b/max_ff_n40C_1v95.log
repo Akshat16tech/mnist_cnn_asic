@@ -1,0 +1,23 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+[WARNING STA-0450] virtual clock vclk_host can not be propagated.
+RESULT srams 11
+RESULT pins addr 220
+RESULT pins din 88
+RESULT pins ctl 44
+RESULT pins dout 176
+worst slack 4.4578
+[ERROR STA-0562] report_tns -max is not a known keyword or flag.
+RESULT err report_tns -max: STA-0562
+worst slack 0.0643
+[ERROR STA-0562] report_tns -min is not a known keyword or flag.
+RESULT err report_tns -min: STA-0562
+RESULT to_addr max 12.1138
+RESULT to_addr min 0.2235
+RESULT to_din max 12.9415
+RESULT to_din min 0.2278
+RESULT to_ctl max 12.3377
+RESULT to_ctl min 0.1916
+RESULT from_dout max 5.2469
+RESULT from_dout min 8.0526

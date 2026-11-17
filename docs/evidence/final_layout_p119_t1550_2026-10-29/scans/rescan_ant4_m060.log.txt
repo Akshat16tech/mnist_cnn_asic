@@ -1,0 +1,40 @@
+flow STA step: pnr/openlane/runs/p119_final_t1550_ant4/11-openroad-stapostpnr
+SDC /home/ak_4682/mnist_cnn_asic/syn/constraints_t1550.sdc sha 7d0387b302947613; max_transition line: 4:# set_max_transition and set_max_fanout. 57:set_max_transition 0.75 [current_design] 
+== max_ss_100C_1v60: rc 0 13 s; at 0.75 here 220 flow 220 match; at 0.60 236; errors 0
+== nom_ss_100C_1v60: rc 0 9 s; at 0.75 here 220 flow 220 match; at 0.60 230; errors 0
+== min_ss_100C_1v60: rc 0 8 s; at 0.75 here 220 flow 220 match; at 0.60 230; errors 0
+== max_tt_025C_1v80: rc 0 11 s; at 0.75 here 220 flow 220 match; at 0.60 220; errors 0
+== nom_tt_025C_1v80: rc 0 10 s; at 0.75 here 220 flow 220 match; at 0.60 220; errors 0
+== min_tt_025C_1v80: rc 0 8 s; at 0.75 here 220 flow 220 match; at 0.60 220; errors 0
+== max_ff_n40C_1v95: rc 0 9 s; at 0.75 here 181 flow 181 match; at 0.60 181; errors 0
+== nom_ff_n40C_1v95: rc 0 8 s; at 0.75 here 171 flow 171 match; at 0.60 171; errors 0
+== min_ff_n40C_1v95: rc 0 10 s; at 0.75 here 167 flow 167 match; at 0.60 167; errors 0
+  max_ff_n40C_1v95: 0 rows to fix (0 SRAM clock pins), 181 address rows left to W-SLEW
+  max_ss_100C_1v60: 16 rows to fix (0 SRAM clock pins), 220 address rows left to W-SLEW
+  max_tt_025C_1v80: 0 rows to fix (0 SRAM clock pins), 220 address rows left to W-SLEW
+  min_ff_n40C_1v95: 0 rows to fix (0 SRAM clock pins), 167 address rows left to W-SLEW
+  min_ss_100C_1v60: 10 rows to fix (0 SRAM clock pins), 220 address rows left to W-SLEW
+  min_tt_025C_1v80: 0 rows to fix (0 SRAM clock pins), 220 address rows left to W-SLEW
+  nom_ff_n40C_1v95: 0 rows to fix (0 SRAM clock pins), 171 address rows left to W-SLEW
+  nom_ss_100C_1v60: 10 rows to fix (0 SRAM clock pins), 220 address rows left to W-SLEW
+  nom_tt_025C_1v80: 0 rows to fix (0 SRAM clock pins), 220 address rows left to W-SLEW
+/home/ak_4682/scan_p119_t1550_ant4_m060/run/99-openroad-stapostpnr: 9 corners; rows 16 (net 16); 0 added from --add, 0 duplicates skipped -> /home/ak_4682/runlogs/p119_final_t1550_ant4_m060.tsv
+== list (address pins left out by slewfix):
+kind	inst	pin	worst_slew_ns	limit_ns	corner
+net	eco_s2	A	0.660000	0.600000	max_ss_100C_1v60
+net	eco_s8	A	0.650000	0.600000	max_ss_100C_1v60
+net	_22415_	A	0.640000	0.600000	max_ss_100C_1v60
+net	_22409_	B1	0.640000	0.600000	max_ss_100C_1v60
+net	_22410_	A1	0.640000	0.600000	max_ss_100C_1v60
+net	_22414_	A2	0.640000	0.600000	max_ss_100C_1v60
+net	_22407_	Y	0.640000	0.600000	max_ss_100C_1v60
+net	eco_s1	A	0.630000	0.600000	max_ss_100C_1v60
+net	_25087_	A2	0.630000	0.600000	max_ss_100C_1v60
+net	_25088_	A	0.630000	0.600000	max_ss_100C_1v60
+net	_25081_	A1	0.630000	0.600000	max_ss_100C_1v60
+net	_25080_	B1	0.630000	0.600000	max_ss_100C_1v60
+net	_25078_	Y	0.630000	0.600000	max_ss_100C_1v60
+net	eco_s11	A	0.620000	0.600000	max_ss_100C_1v60
+net	eco_s44	A	0.610000	0.600000	max_ss_100C_1v60
+net	eco_s10	A	0.600000	0.600000	max_ss_100C_1v60
+== kinds:      16 net 

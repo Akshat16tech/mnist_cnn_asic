@@ -1,0 +1,13 @@
+flow STA step: pnr/openlane/runs/p119_final_t1550/56-openroad-stapostpnr
+SDC /home/ak_4682/mnist_cnn_asic/syn/constraints_t1550.sdc sha 7d0387b302947613; max_transition line: 4:# set_max_transition and set_max_fanout. 57:set_max_transition 0.75 [current_design] 
+== max_ss_100C_1v60: rc 0 7 s; at 0.75 here 238 flow 238 match; at 0.60 289; errors 0
+== nom_ss_100C_1v60: rc 0 6 s; at 0.75 here 224 flow 224 match; at 0.60 273; errors 0
+== min_ss_100C_1v60: rc 0 5 s; at 0.75 here 222 flow 222 match; at 0.60 245; errors 0
+== max_tt_025C_1v80: rc 0 6 s; at 0.75 here 220 flow 220 match; at 0.60 235; errors 0
+== nom_tt_025C_1v80: rc 0 5 s; at 0.75 here 220 flow 220 match; at 0.60 220; errors 0
+== min_tt_025C_1v80: rc 0 5 s; at 0.75 here 220 flow 220 match; at 0.60 220; errors 0
+== max_ff_n40C_1v95: rc 0 7 s; at 0.75 here 176 flow 176 match; at 0.60 182; errors 0
+== nom_ff_n40C_1v95: rc 0 5 s; at 0.75 here 170 flow 170 match; at 0.60 170; errors 0
+== min_ff_n40C_1v95: rc 0 5 s; at 0.75 here 166 flow 166 match; at 0.60 166; errors 0
+  max_ff_n40C_1v95: 6 rows to fix, 176 address rows left to W-SLEW
+STOP: max_ss_100C_1v60: SRAM clock pin u_feat_buf.g_sram[4].u_sram/clk0 at 0.62 ns over 0.6; needs a clock buffer, not this list
