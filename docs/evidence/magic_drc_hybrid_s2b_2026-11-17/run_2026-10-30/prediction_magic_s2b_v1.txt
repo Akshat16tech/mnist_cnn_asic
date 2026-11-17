@@ -1,0 +1,4 @@
+Hybrid Magic DRC on p119_final_t1550_s2b, prediction written before launch (2026-10-30 evening)
+Script scripts/magic_drc_hybrid.sh 633af95c78dc451e + scripts/magic/drc_hybrid.tcl d7df3cafdcc82c08, watcher mem_watch_v1.sh 071112f3bab16908.
+"control: tap cell from full mag view"; "result: COUNT: 0" (route DRC 0 and KLayout DRC 0 on s2b; p63/eco2 hybrid was 0).
+Runtime 10 to 40 min. Peak group RSS 1 to 3 GB, swap 0 MB, C: free stays about 18 GB; watcher never stops it.
