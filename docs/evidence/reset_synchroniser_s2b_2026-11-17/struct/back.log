@@ -1,0 +1,14 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+BACK _29161_/SET_B net _00062_ driver _14607_/Y sky130_fd_sc_hd__inv_2
+BACK _14607_/A net net1 driver input1/X sky130_fd_sc_hd__buf_4
+BACK input1/A net rst has no cell driver (top-level port net), 2 pins
+  LOAD ANTENNA_input1_A/DIODE sky130_fd_sc_hd__diode_2
+  LOAD input1/A sky130_fd_sc_hd__buf_4
+BACK _29162_/SET_B net _00063_ driver _28687_/Y sky130_fd_sc_hd__inv_2
+BACK _28687_/A net net1 driver input1/X sky130_fd_sc_hd__buf_4
+BACK input1/A net rst has no cell driver (top-level port net), 2 pins
+  LOAD ANTENNA_input1_A/DIODE sky130_fd_sc_hd__diode_2
+  LOAD input1/A sky130_fd_sc_hd__buf_4
+PORT rst rst direction input

@@ -1,0 +1,12 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+RR enabled
+ASYNC count 2
+ASYNC _29161_/SET_B sky130_fd_sc_hd__dfstp_1 removal -3.1478 recovery 11.8054
+ASYNC _29162_/SET_B sky130_fd_sc_hd__dfstp_2 removal -3.1477 recovery 11.7996
+NEGMIN count 2
+NEGMIN _29161_/SET_B -3.1478
+NEGMIN _29162_/SET_B -3.1477
+NEGMAX count 0
+Error: rstsync.tcl, 29 invalid command name "all_fanout"

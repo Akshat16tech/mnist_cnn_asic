@@ -1,0 +1,36 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+[ERROR STA-0100] unsupported object type Port.
+ERR rstport: STA-0100
+ERR rstfanout: invalid command name "all_fanout"
+CONN _29161_/D net net3188 pins 2 driver _29161__3188/LO output sky130_fd_sc_hd__conb_1
+  PIN _29161_/D input sky130_fd_sc_hd__dfstp_1
+  PIN _29161__3188/LO output sky130_fd_sc_hd__conb_1
+CONN _29161_/Q net u_rst_sync.sync_ff[0] pins 2 driver _29161_/Q output sky130_fd_sc_hd__dfstp_1
+  PIN _29161_/Q output sky130_fd_sc_hd__dfstp_1
+  PIN hold148/A input sky130_fd_sc_hd__dlygate4sd3_1
+CONN _29161_/CLK net clknet_leaf_59_clk pins 4 driver clkbuf_leaf_59_clk/X output sky130_fd_sc_hd__clkbuf_8
+  PIN clkload38/A input sky130_fd_sc_hd__clkinv_8
+  PIN _29162_/CLK input sky130_fd_sc_hd__dfstp_2
+  PIN _29161_/CLK input sky130_fd_sc_hd__dfstp_1
+  PIN clkbuf_leaf_59_clk/X output sky130_fd_sc_hd__clkbuf_8
+CONN _29161_/SET_B net _00062_ pins 2 driver _14607_/Y output sky130_fd_sc_hd__inv_2
+  PIN _29161_/SET_B input sky130_fd_sc_hd__dfstp_1
+  PIN _14607_/Y output sky130_fd_sc_hd__inv_2
+CONN _29162_/D net net3379 pins 2 driver hold148/X output sky130_fd_sc_hd__dlygate4sd3_1
+  PIN _29162_/D input sky130_fd_sc_hd__dfstp_2
+  PIN hold148/X output sky130_fd_sc_hd__dlygate4sd3_1
+CONN _29162_/Q net rst_synced pins 3 driver _29162_/Q output sky130_fd_sc_hd__dfstp_2
+  PIN fanout3077/A input sky130_fd_sc_hd__buf_12
+  PIN _15920_/A input sky130_fd_sc_hd__nor2_1
+  PIN _29162_/Q output sky130_fd_sc_hd__dfstp_2
+CONN _29162_/CLK net clknet_leaf_59_clk pins 4 driver clkbuf_leaf_59_clk/X output sky130_fd_sc_hd__clkbuf_8
+  PIN clkload38/A input sky130_fd_sc_hd__clkinv_8
+  PIN _29162_/CLK input sky130_fd_sc_hd__dfstp_2
+  PIN _29161_/CLK input sky130_fd_sc_hd__dfstp_1
+  PIN clkbuf_leaf_59_clk/X output sky130_fd_sc_hd__clkbuf_8
+CONN _29162_/SET_B net _00063_ pins 2 driver _28687_/Y output sky130_fd_sc_hd__inv_2
+  PIN _29162_/SET_B input sky130_fd_sc_hd__dfstp_2
+  PIN _28687_/Y output sky130_fd_sc_hd__inv_2
+ERR syncq: invalid command name "all_fanout"
