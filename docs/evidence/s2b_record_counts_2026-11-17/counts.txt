@@ -1,0 +1,43 @@
+$ stat -c '%y' pnr/openlane/runs/p119_final_t1550/resolved.json
+2026-10-28 19:36:49.465191300 +0530
+
+$ git log -1 --format='%h %ad %s' --date=iso -- rtl
+0c99b5e 2026-10-27 14:26:34 +0530 rtl: register w_block compares, remove dead PRELOAD guard
+
+$ git rev-parse HEAD:rtl
+568846fc4e874b8c52d70a17780250d0d8a90523
+
+$ grep -c -E '^\s*sky130_fd_sc_hd__(e?df[a-z]*|sdf[a-z]*|dlx[a-z]*)_[0-9]+ ' pnr/openlane/runs/p119_final_t1550/06-yosys-synthesis/mnist_cnn_top.nl.v
+2753
+
+$ grep -c -E '^\s*sky130_fd_sc_hd__(e?df[a-z]*|sdf[a-z]*|dlx[a-z]*)_[0-9]+ ' pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v
+2753
+
+$ for f in pnr/openlane/runs/p119_final_t1550/36-openroad-resizertimingpostcts/mnist_cnn_top.nl.v pnr/openlane/runs/p119_final_t1550/43-openroad-resizertimingpostgrt/mnist_cnn_top.nl.v pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v; do echo $(grep -c -E '^\s*sky130_\S+\s+hold[0-9]+ ' $f) $f; done
+2387 pnr/openlane/runs/p119_final_t1550/36-openroad-resizertimingpostcts/mnist_cnn_top.nl.v
+2810 pnr/openlane/runs/p119_final_t1550/43-openroad-resizertimingpostgrt/mnist_cnn_top.nl.v
+2810 pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v
+
+$ grep -o -E '^\s*sky130_\S+\s+hold[0-9]+ ' pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v | awk '{print $1}' | sort | uniq -c
+      4 sky130_fd_sc_hd__buf_2
+      5 sky130_fd_sc_hd__buf_4
+      1 sky130_fd_sc_hd__buf_6
+     15 sky130_fd_sc_hd__clkbuf_4
+      6 sky130_fd_sc_hd__clkbuf_8
+   2779 sky130_fd_sc_hd__dlygate4sd3_1
+
+$ grep -o -E ' sky130_(fd|ef)_sc_hd__(decap|fill|tapvpwrvgnd|diode)_[0-9]+ ' pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def | sort | uniq -c
+  68489  sky130_ef_sc_hd__decap_12 
+   9712  sky130_fd_sc_hd__decap_3 
+   5577  sky130_fd_sc_hd__decap_4 
+  14554  sky130_fd_sc_hd__decap_6 
+   5125  sky130_fd_sc_hd__decap_8 
+    615  sky130_fd_sc_hd__diode_2 
+  22218  sky130_fd_sc_hd__fill_1 
+   3702  sky130_fd_sc_hd__fill_2 
+  22782  sky130_fd_sc_hd__tapvpwrvgnd_1 
+
+$ sha256sum pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def | cut -c1-16
+23871c2910780f15
+be593eb9765b4790
+
