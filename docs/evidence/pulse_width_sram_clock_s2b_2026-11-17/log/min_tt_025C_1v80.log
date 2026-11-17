@@ -1,0 +1,34 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+BEGIN checks
+                                      Required    Actual
+Pin                                      Width     Width     Slack
+------------------------------------------------------------------
+u_feat_buf.g_sram[5].u_sram/clk1 (high)    0.9405    7.6783    6.7378 (MET)
+
+END checks
+BEGIN violators
+END violators
+CLKPIN u_feat_buf.g_sram[0].u_sram/clk0 1.629932 9.321683 1.474701 9.171999
+CLKPIN u_feat_buf.g_sram[1].u_sram/clk0 1.620885 9.312679 1.466514 9.163852
+CLKPIN u_feat_buf.g_sram[2].u_sram/clk0 1.796528 9.500178 1.625430 9.333495
+CLKPIN u_feat_buf.g_sram[3].u_sram/clk0 1.753933 9.487415 1.586892 9.321949
+CLKPIN u_feat_buf.g_sram[4].u_sram/clk0 1.833857 9.541625 1.659204 9.370995
+CLKPIN u_feat_buf.g_sram[5].u_sram/clk0 1.814828 9.519251 1.641987 9.350751
+CLKPIN u_feat_buf.g_sram[6].u_sram/clk0 1.604949 9.296794 1.452097 9.149481
+CLKPIN u_feat_buf.g_sram[7].u_sram/clk0 1.546082 9.262049 1.398836 9.118043
+CLKPIN u_img_buf.u_sram/clk0 1.723372 9.438957 1.559241 9.278106
+CLKPIN u_weight_buf.g_sram[0].u_sram/clk0 1.602066 9.294236 1.449488 9.147166
+CLKPIN u_weight_buf.g_sram[1].u_sram/clk0 1.511306 9.232055 1.367372 9.090907
+CLKPIN u_feat_buf.g_sram[0].u_sram/clk1 1.595732 9.288377 1.443757 9.141865
+CLKPIN u_feat_buf.g_sram[1].u_sram/clk1 1.554546 9.258078 1.406494 9.114451
+CLKPIN u_feat_buf.g_sram[2].u_sram/clk1 1.467350 9.199722 1.327603 9.061653
+CLKPIN u_feat_buf.g_sram[3].u_sram/clk1 1.700981 9.426270 1.538983 9.266627
+CLKPIN u_feat_buf.g_sram[4].u_sram/clk1 1.806111 9.487487 1.634101 9.322012
+CLKPIN u_feat_buf.g_sram[5].u_sram/clk1 1.785309 9.463636 1.615280 9.300433
+CLKPIN u_feat_buf.g_sram[6].u_sram/clk1 1.464379 9.194194 1.324915 9.056652
+CLKPIN u_feat_buf.g_sram[7].u_sram/clk1 1.646991 9.376352 1.490135 9.221461
+CLKPIN u_img_buf.u_sram/clk1 1.647010 9.376372 1.490152 9.221478
+CLKPIN u_weight_buf.g_sram[0].u_sram/clk1 1.754292 9.452319 1.587216 9.290196
+CLKPIN u_weight_buf.g_sram[1].u_sram/clk1 1.806188 9.487556 1.634170 9.322076

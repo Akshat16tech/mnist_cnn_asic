@@ -1,0 +1,10 @@
+corner             worst pulse-width pin              required  actual    slack     SRAM clk fall-rise 
+max_ss_100C_1v60   u_feat_buf.g_sram[5].u_sram/clk1 high 0.9405    7.5361    6.5956    -0.2138 to -0.1125
+min_ss_100C_1v60   u_feat_buf.g_sram[5].u_sram/clk1 high 0.9405    7.5816    6.6411    -0.1683 to -0.0742
+nom_ss_100C_1v60   u_feat_buf.g_sram[5].u_sram/clk1 high 0.9405    7.5580    6.6175    -0.1919 to -0.0939
+max_tt_025C_1v80   u_feat_buf.g_sram[5].u_sram/clk1 high 0.9405    7.6699    6.7294    -0.0800 to -0.0020
+min_tt_025C_1v80   u_feat_buf.g_sram[5].u_sram/clk1 high 0.9405    7.6783    6.7378    -0.0717 to -0.0165
+nom_tt_025C_1v80   u_feat_buf.g_sram[5].u_sram/clk1 high 0.9405    7.6710    6.7305    -0.0789 to -0.0159
+max_ff_n40C_1v95   u_feat_buf.g_sram[3].u_sram/clk0 low 0.9405    7.6730    6.7325    +0.0029 to +0.0770
+min_ff_n40C_1v95   u_feat_buf.g_sram[3].u_sram/clk0 low 0.9405    7.7035    6.7630    -0.0047 to +0.0465
+nom_ff_n40C_1v95   u_feat_buf.g_sram[3].u_sram/clk0 low 0.9405    7.6935    6.7530    -0.0049 to +0.0565
