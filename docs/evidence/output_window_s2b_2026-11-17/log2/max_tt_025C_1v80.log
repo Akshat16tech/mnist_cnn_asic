@@ -1,0 +1,37 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+BEGIN max
+max_delay/setup group vclk_host
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+s_rvalid (output)                      16.8434    2.8839   13.9594 (MET)
+s_awready (output)                     16.8434    2.8067   14.0367 (MET)
+s_wready (output)                      16.8434    2.7823   14.0611 (MET)
+s_bvalid (output)                      16.8434    2.7470   14.0964 (MET)
+s_arready (output)                     16.8434    2.7255   14.1179 (MET)
+s_rdata[0] (output)                    16.8434    2.5693   14.2741 (MET)
+s_rdata[1] (output)                    16.8434    2.5419   14.3015 (MET)
+s_rdata[3] (output)                    16.8434    2.5109   14.3325 (MET)
+s_rdata[2] (output)                    16.8434    2.4835   14.3599 (MET)
+
+END max
+BEGIN min
+min_delay/hold group vclk_host
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+s_rdata[2] (output)                     1.9690    2.2456    0.2766 (MET)
+s_rdata[3] (output)                     1.9690    2.2599    0.2909 (MET)
+s_rdata[1] (output)                     1.9690    2.2756    0.3066 (MET)
+s_rdata[0] (output)                     1.9690    2.2905    0.3215 (MET)
+s_arready (output)                      1.9690    2.4046    0.4356 (MET)
+s_bvalid (output)                       1.9690    2.4410    0.4720 (MET)
+s_wready (output)                       1.9690    2.4763    0.5073 (MET)
+s_awready (output)                      1.9690    2.4947    0.5257 (MET)
+s_rvalid (output)                       1.9690    2.5666    0.5976 (MET)
+
+END min
