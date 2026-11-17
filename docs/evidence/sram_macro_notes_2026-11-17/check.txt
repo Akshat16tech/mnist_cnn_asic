@@ -1,0 +1,14 @@
+sha256 7cd70c91074a336d3ca9182237be49e1f3339fba293381fd8153f7e2e95b2a89
+internal_power groups 6
+rise/fall_power values:
+     12 values("9.389093e+00")
+when conditions:
+      1 when : "!csb0 & !web0"
+      1 when : "!csb0 & web0"
+      1 when : "csb0 & !web0"
+      1 when : "csb0 & web0"
+      1 when : "!csb1"
+      1 when : "csb1"
+period and pulse width:
+      2 values("0.9405")
+      2 values("1.881")
