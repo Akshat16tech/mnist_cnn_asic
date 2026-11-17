@@ -1,0 +1,11 @@
+claim,file,status
+SDF gate-level simulation 8 of 8 at 15.5 ns with a 12 ns canary,~/gls_s2b_2026-11-03/runs.log; ~/gls_s2b_2026-11-03/s2b/result.csv,"file found: 8 MATCH, x_reads 0, 0 timing violations; canary at 12 ns 71,046 violations, digit x"
+4-state Icarus RTL run,~/rtl_icarus_2026-11-03; ~/rtl_icarus_2026-11-03_i340; ~/rtl_icarus_2026-11-03_i449; ~/rtl_icarus_2026-11-03_i460,"file found: images 0, 340, 449, 460 MATCH, x_reads 0, SHADOW MISMATCH 0"
+"Reset in the middle of FC1, then a full inference, 4-state",no file,"open, to be run in stage 4"
+"Deposit runs on the 488 never-written flops, all 0s and all 1s",~/gls_dv_2026-11-04; ~/gls_dvn_2026-11-04,"file found: both MATCH, 0 timing violations; 472 hold the deposit, 16 (SRAM read-data capture registers _29770_ to _29785_) are X after release"
+Reset synchroniser analysis,~/sta_async_s2b_2026-11-03; ~/sta_async_s2b_2026-11-04,"file found for recovery and removal STA only: removal -1.1417 to -3.1478 ns on the SET_B pins of _29161_ and _29162_, recovery +10.04 to +11.81 ns; the argument that this is safe is not yet written"
+Static IR drop 1.79 mV,~/ir_s2b_2026-10-30/default/ir_edge.log,"file found: worst 1.79e-03 V, average 8.45e-04 V, 1.95 V supply, edge-fed sources"
+PDN stripe-end difference between runs,~/pdnlen_2026-11-04/result_v1.txt; pnr/openlane/runs/pdncheck_t1550_20261104; pnr/openlane/runs/pdnlen_t1550_n16; ~/probe43_2026-11-04; ~/probe43b_2026-11-04,"file found: stripe ends B,B in the equal-length run, A,A in the run of record"
+Clean rebuild expected to match at tier 2,~/pdnlen_2026-11-04/prediction_v1.txt,"file found: any B means tier 2; result B,B"
+Clean rebuild GDS XOR windows at the two stripe groups,no file,open: to be written as a prediction file before the rebuild
+Hybrid Magic DRC 0 on the s2b layout,~/magic_s2b_2026-10-30,"file found: COUNT 0 on the s2b DEF, Magic 8.3.489; rerun and canaries in magic_drc_hybrid_s2b_2026-11-17 and magic_drc_gds_s2b_2026-11-17"
