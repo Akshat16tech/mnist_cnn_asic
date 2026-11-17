@@ -12,3 +12,8 @@ Magic 8.3 revision 489.
 The 2026-11-17 run was started under /usr/bin/time -v through scripts/run/run_guarded.sh (time_v.txt).
 An earlier start the same day without the timer was stopped and is not used.
 views/ and the .mag outputs are not committed; their sha256 are in EXTERNAL.txt.
+
+## Planted-fault check, 2026-11-17
+
+A copy of the s2b final DEF with one added net, canary_m1, a met1 wire from x 962.09 to 963.93 um at y 1026.16 um, 0.21 um above a routed met1 wire at y 1025.95 um (0.07 um edge gap at 0.14 um width). planted_def.diff shows the change.
+Same script and Magic version. Result COUNT 24, all Metal1 spacing < 0.14um (met1.2), every box inside x 961.945 to 964.060 um, y 1025.950 to 1026.080 um. Exit status 0, 9:50.74, 697,952 kB.
