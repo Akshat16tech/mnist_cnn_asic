@@ -1,0 +1,1 @@
+for f in /home/ak_4682/s309_sram_2026-11-17/slew/*_*_*.tcl; do c=$(basename $f .tcl); prlimit --as=4500000000 timeout 1800 openroad -no_init -no_splash -exit $f < /dev/null > /home/ak_4682/s309_sram_2026-11-17/slew/$c.log 2>&1; echo "$c rc $?"; done

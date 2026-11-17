@@ -1,0 +1,10 @@
+setup from SRAM dout, max_ss, by multiple of the SS estimate: x1 +1.8718 x2 +1.0904 x3 +0.3089 x5 -1.2539 x10 -5.1612
+slope per unit multiple: 0.7814 0.7815 0.7814 0.7815 mean 0.7814
+break-even 3.3953 x SS estimate = 6.5530 x TT; dout arc at break-even 2.6531 ns
+SRAM path becomes the design worst (other paths +0.7534) at 2.4312 x SS = 4.6922 x TT
+SS arcs +10% / +20%: +1.7937 / +1.7155
+lowest hold into an SRAM pin over 9 corners +0.1401 (min_ff_n40C_1v95, to_ctl); fails when the real SRAM hold reaches +0.1054 ns
+ff_tt     hold into ctl +0.1916, design worst hold +0.0643
+ff_p0.05  hold into ctl +0.1203, design worst hold +0.0643
+ff_p0.10  hold into ctl +0.0703, design worst hold +0.0643
+ff_p0.15  hold into ctl +0.0203, design worst hold +0.0203

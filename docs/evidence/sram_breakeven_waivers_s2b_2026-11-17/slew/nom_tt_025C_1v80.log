@@ -1,0 +1,56 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+SLEW addr_pins 220 over_0.04 45 over_0.077 0 min 0.0357 max 0.0432
+BEGIN viol
+max slew
+
+Pin                                      Limit      Slew     Slack
+------------------------------------------------------------------
+u_weight_buf.g_sram[1].u_sram/addr1[5]    0.0400    0.0432   -0.0032 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[3]    0.0400    0.0430   -0.0030 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[3]    0.0400    0.0428   -0.0028 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[5]    0.0400    0.0427   -0.0027 (VIOLATED)
+u_feat_buf.g_sram[0].u_sram/addr1[0]    0.0400    0.0424   -0.0024 (VIOLATED)
+u_feat_buf.g_sram[4].u_sram/addr1[1]    0.0400    0.0423   -0.0023 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[3]    0.0400    0.0423   -0.0023 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr0[7]    0.0400    0.0422   -0.0022 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[9]    0.0400    0.0422   -0.0022 (VIOLATED)
+u_weight_buf.g_sram[0].u_sram/addr1[6]    0.0400    0.0422   -0.0022 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[7]    0.0400    0.0421   -0.0021 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[9]    0.0400    0.0421   -0.0021 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[2]    0.0400    0.0421   -0.0021 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[6]    0.0400    0.0419   -0.0019 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[2]    0.0400    0.0419   -0.0019 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[4]    0.0400    0.0418   -0.0018 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[3]    0.0400    0.0418   -0.0018 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[4]    0.0400    0.0418   -0.0018 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[7]    0.0400    0.0418   -0.0018 (VIOLATED)
+u_weight_buf.g_sram[1].u_sram/addr0[6]    0.0400    0.0417   -0.0017 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[0]    0.0400    0.0416   -0.0016 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[8]    0.0400    0.0415   -0.0015 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[1]    0.0400    0.0415   -0.0015 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr0[0]    0.0400    0.0413   -0.0013 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[7]    0.0400    0.0412   -0.0012 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[6]    0.0400    0.0412   -0.0012 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[8]    0.0400    0.0411   -0.0011 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[9]    0.0400    0.0411   -0.0011 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr0[5]    0.0400    0.0410   -0.0010 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[3]    0.0400    0.0408   -0.0008 (VIOLATED)
+u_img_buf.u_sram/addr0[1]               0.0400    0.0406   -0.0006 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[4]    0.0400    0.0406   -0.0006 (VIOLATED)
+u_feat_buf.g_sram[7].u_sram/addr0[1]    0.0400    0.0406   -0.0006 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[9]    0.0400    0.0405   -0.0005 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[5]    0.0400    0.0403   -0.0003 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[6]    0.0400    0.0403   -0.0003 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[2]    0.0400    0.0403   -0.0003 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr0[4]    0.0400    0.0402   -0.0002 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[0]    0.0400    0.0401   -0.0001 (VIOLATED)
+u_feat_buf.g_sram[5].u_sram/addr1[1]    0.0400    0.0401   -0.0001 (VIOLATED)
+u_feat_buf.g_sram[2].u_sram/addr1[8]    0.0400    0.0401   -0.0001 (VIOLATED)
+u_feat_buf.g_sram[6].u_sram/addr1[4]    0.0400    0.0401   -0.0001 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr0[3]    0.0400    0.0400   -0.0000 (VIOLATED)
+u_img_buf.u_sram/addr0[2]               0.0400    0.0400   -0.0000 (VIOLATED)
+u_feat_buf.g_sram[1].u_sram/addr1[1]    0.0400    0.0400   -0.0000 (VIOLATED)
+
+END viol
