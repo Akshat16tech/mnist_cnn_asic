@@ -1,0 +1,77 @@
+[WARNING STA-0450] virtual clock vclk_host can not be propagated.
+BEGIN_VECTORLESS
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           7.704451e-03 5.472836e-04 2.247400e-08 8.251757e-03  16.9%
+Combinational        3.706230e-03 4.098068e-03 9.674412e-08 7.804396e-03  16.0%
+Clock                2.319431e-03 3.450984e-03 1.162340e-07 5.770532e-03  11.9%
+Macro                2.665291e-02 0.000000e+00 2.093740e-04 2.686229e-02  55.2%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                4.038300e-02 8.096334e-03 2.094696e-04 4.868880e-02 100.0%
+                            82.9%        16.6%         0.4%
+END_VECTORLESS
+Annotated 85304 pin activities.
+annotation report not available: invalid command name "report_activity_annotation"
+unknown outputs 1255
+MASTER sky130_fd_sc_hd__buf_12 32
+MASTER sky130_fd_sc_hd__buf_4 31
+MASTER sky130_fd_sc_hd__buf_6 48
+MASTER sky130_fd_sc_hd__buf_8 1
+MASTER sky130_fd_sc_hd__clkbuf_1 280
+MASTER sky130_fd_sc_hd__clkbuf_16 1
+MASTER sky130_fd_sc_hd__clkbuf_2 83
+MASTER sky130_fd_sc_hd__clkbuf_8 35
+MASTER sky130_fd_sc_hd__dfxtp_1 280
+MASTER sky130_fd_sc_hd__dfxtp_2 4
+MASTER sky130_fd_sc_hd__dfxtp_4 4
+MASTER sky130_fd_sc_hd__dlygate4sd3_1 280
+MASTER sky130_sram_1kbyte_1rw1r_8x1024_8 176
+NAME _28692_/X
+NAME _28693_/X
+NAME _28694_/X
+NAME _28695_/X
+NAME _28696_/X
+NAME _28697_/X
+NAME _28698_/X
+NAME _28699_/X
+NAME _28700_/X
+NAME _28701_/X
+BRACKET as_run
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           7.101377e-03 6.532538e-05 2.263963e-08 7.166725e-03  17.3%
+Combinational        6.893766e-04 9.947217e-04 9.231057e-08 1.684191e-03   4.1%
+Clock                2.319431e-03 3.450984e-03 1.162340e-07 5.770532e-03  13.9%
+Macro                2.665291e-02 0.000000e+00 2.093740e-04 2.686229e-02  64.8%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                3.676296e-02 4.511019e-03 2.094680e-04 4.148344e-02 100.0%
+                            88.6%        10.9%         0.5%
+BRACKET zero
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           7.101377e-03 6.532538e-05 2.263963e-08 7.166725e-03  17.3%
+Combinational        6.893766e-04 9.947217e-04 9.231057e-08 1.684191e-03   4.1%
+Clock                2.319431e-03 3.450984e-03 1.162340e-07 5.770532e-03  13.9%
+Macro                2.665291e-02 0.000000e+00 2.093740e-04 2.686229e-02  64.8%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                3.676296e-02 4.511019e-03 2.094680e-04 4.148344e-02 100.0%
+                            88.6%        10.9%         0.5%
+BRACKET half
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           7.101377e-03 6.532538e-05 2.263963e-08 7.166725e-03  17.3%
+Combinational        6.893766e-04 9.947217e-04 9.231057e-08 1.684191e-03   4.1%
+Clock                2.319431e-03 3.450984e-03 1.162340e-07 5.770532e-03  13.9%
+Macro                2.665291e-02 0.000000e+00 2.093740e-04 2.686229e-02  64.8%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                3.676296e-02 4.511019e-03 2.094680e-04 4.148344e-02 100.0%
+                            88.6%        10.9%         0.5%
+TCL DONE

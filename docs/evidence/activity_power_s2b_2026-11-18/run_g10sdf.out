@@ -1,0 +1,53 @@
+2026-11-18 09:51:56 conv1 start
+conv1 RESULT image=0 digit=7 expected=7 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000111
+VCDWIN start 40000 length 2000 VCDWIN start at clock 6285, time 97410000 VCDWIN dump on at clock 46285, time 717410000 VCDWIN dump off at clock 48285, time 748410000 
+scope tb removed: True
+3764485 timestamps, span 31000000, want 31000000 ps, dumpoff lines dropped 862961
+signals 862960, with x/z inside the window 13028
+     2000 wire1617.buf0_out_X
+     2000 wire1610.buf0_out_X
+conv1 power rc 0 done 1 Annotated 85304 pin activities. STA-1452 0
+2026-11-18 10:12:40 load start
+load RESULT image=0 digit=7 expected=7 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000111
+VCDWIN start 100 length 1800 VCDWIN start at clock 6285, time 97410000 VCDWIN dump on at clock 6385, time 98960000 VCDWIN dump off at clock 8185, time 126860000 
+scope tb removed: True
+2280733 timestamps, span 27900000, want 27900000 ps, dumpoff lines dropped 862961
+signals 862960, with x/z inside the window 12291
+     1800 wire1617.buf0_out_X
+     1800 wire1610.buf0_out_X
+load power rc 0 done 1 Annotated 85304 pin activities. STA-1452 0
+2026-11-18 10:46:03 pool1 start
+pool1 RESULT image=0 digit=7 expected=7 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000111
+VCDWIN start 99000 length 2000 VCDWIN start at clock 6285, time 97410000 VCDWIN dump on at clock 105285, time 1631910000 VCDWIN dump off at clock 107285, time 1662910000 
+scope tb removed: True
+3135150 timestamps, span 31000000, want 31000000 ps, dumpoff lines dropped 862961
+signals 862960, with x/z inside the window 12142
+     2019 _15003_.and0_out_X
+     2004 _14997_.and0_out_X
+pool1 power rc 0 done 1 Annotated 85304 pin activities. STA-1452 0
+2026-11-18 11:09:16 conv2 start
+conv2 RESULT image=0 digit=7 expected=7 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000111
+VCDWIN start 200000 length 2000 VCDWIN start at clock 6285, time 97410000 VCDWIN dump on at clock 206285, time 3197410000 VCDWIN dump off at clock 208285, time 3228410000 
+scope tb removed: True
+3367279 timestamps, span 31000000, want 31000000 ps, dumpoff lines dropped 862961
+signals 862960, with x/z inside the window 12999
+     2008 _15019_.mux_2to10_out_X
+     2000 wire1617.buf0_out_X
+conv2 power rc 0 done 1 Annotated 85304 pin activities. STA-1452 0
+2026-11-18 11:37:37 fc1 start
+fc1 RESULT image=0 digit=7 expected=7 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000111
+VCDWIN start 330000 length 5000 VCDWIN start at clock 6285, time 97410000 VCDWIN dump on at clock 336285, time 5212410000 VCDWIN dump off at clock 341285, time 5289910000 
+scope tb removed: True
+8127916 timestamps, span 77500000, want 77500000 ps, dumpoff lines dropped 862961
+signals 862960, with x/z inside the window 12622
+     5001 _15019_.mux_2to10_out_X
+     5000 wire1617.buf0_out_X
+fc1 power rc 0 done 1 Annotated 85304 pin activities. STA-1452 0
+phase (clocks) | total mW | macro | sequential | clock | combinational | switching | energy uJ
+load (2449) | 40.356 | 26.862 | 7.111 | 5.771 | 0.612 | 3.873 | 1.532
+conv1 (95992) | 41.483 | 26.862 | 7.167 | 5.771 | 1.684 | 4.511 | 61.722
+pool1 (7020) | 41.299 | 26.862 | 7.090 | 5.771 | 1.576 | 4.409 | 4.494
+conv2 (217316) | 41.027 | 26.862 | 7.148 | 5.771 | 1.247 | 4.259 | 138.196
+fc1 (24850) | 41.099 | 26.862 | 7.174 | 5.771 | 1.293 | 4.316 | 15.830
+start to done 347627 clocks = 5.3882 ms; energy 221.77 uJ per inference; average 41.159 mW
+2026-11-18 12:58:40 all done
