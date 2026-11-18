@@ -1,0 +1,28 @@
+      1 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+      1 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+      1 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+      1 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+      1 ABC: Warning: Detected 2 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+      1   cell sky130_fd_sc_hd__dfbbn_2 (noninv, pins=6, area=35.03) is a direct match for cell type $_DFFSR_NNN_.
+      1   cell sky130_fd_sc_hd__dfrtp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN0_.
+      1   cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+      1   mapped 2 $_DFF_PN1_ cells to \sky130_fd_sc_hd__dfstp_2 cells.
+      1     \sky130_fd_sc_hd__dfbbn_2 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+      1     \sky130_fd_sc_hd__dfrtp_2 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+      4             "sky130_fd_sc_hd__dfstp_2": 2,
+      2      sky130_fd_sc_hd__dfstp_2        2
+      1     \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+      1     unmapped dff cell: $_DFF_N_
+      1     unmapped dff cell: $_DFF_NN0_
+      1     unmapped dff cell: $_DFF_NN1_
+      1     unmapped dff cell: $_DFF_NP0_
+      1     unmapped dff cell: $_DFF_NP1_
+      1     unmapped dff cell: $_DFF_PP0_
+      1     unmapped dff cell: $_DFF_PP1_
+      1     unmapped dff cell: $_DFFSR_NNP_
+      1     unmapped dff cell: $_DFFSR_NPN_
+      1     unmapped dff cell: $_DFFSR_NPP_
+      1     unmapped dff cell: $_DFFSR_PNN_
+      1     unmapped dff cell: $_DFFSR_PNP_
+      1     unmapped dff cell: $_DFFSR_PPN_
+      1     unmapped dff cell: $_DFFSR_PPP_
