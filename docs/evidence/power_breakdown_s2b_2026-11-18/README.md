@@ -1,0 +1,5 @@
+# Power by block and clock level on s2b
+
+inst.tcl reports the power of every instance for the conv1 window of activity_power_s2b_2026-11-18 at nom_tt (inst.log.gz). group_power.py sums the instances into groups (groups.txt): SRAMs and tie cells by master, clock tree cells by the level in their CTS name, inserted cells by name prefix, and the rest by the RTL prefix of their output net. The groups add to 41.4837 mW against the 41.483 mW window total.
+
+The 11 SRAMs take 26.8623 mW (64.8%). The clock tree takes 5.3736 mW, 3.5603 mW of it at the leaf level and 1.2259 mW at level 5; with the 111 clock load cells it is 5.7075 mW. Named blocks take 5.7862 mW: u_conv 2.2869, u_fsm 1.8878, u_conv.u_mac_array 0.9849, u_fc.u_mac 0.2566, u_axi 0.1832 and u_fc 0.1640 mW, nearly all of it internal power of their flops. Flops whose output net has no RTL name take 1.3908 mW and other unnamed logic 1.0462 mW. Inserted cells take 0.6906 mW, 0.4312 mW of it in fanout buffers and 0.0649 mW in the 2,810 hold cells.
