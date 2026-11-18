@@ -1,0 +1,11 @@
+Gate 13 prediction for the s2b rebuild, written before launch (from the 2026-11-04 PDN stripe-end finding).
+Source of record: GDS 1fcb24d6, final netlist 23871c29, step-43 odb 766918bb6af7921f, branch stage2-axireg.
+PDN: GDS XOR differences on PDN shapes only inside these four windows, any layer met1 to met5 and any via layer, drawing and pin datatypes:
+  x 1445.18-1448.18 um, y 551.92-552.42 um
+  x 1445.18-1448.18 um, y 1520.22-1520.72 um
+  x 1365.18-1368.18 um, y 551.92-552.42 um
+  x 1365.18-1368.18 um, y 1520.22-1520.72 um
+If the rebuild lands on A,A (stripe from y 552.070 at x 1446.68 and 1366.68) these are 0. Any other PDN difference stops the verdict until explained.
+Routing: differences may appear where detailed routing re-decides; reported as count, bounding box and layers, not a failure in themselves.
+Midpoint: tier 1 if the step-43 odb sha is 766918bb6af7921f or the step-43 DEF is byte-identical to the 10-29 DEF; otherwise tier 2 expected (4 Nov probes all landed B on at least one group).
+Final rule: cec UNSAT against a0bf2e08; 2,753 flops and 11 SRAMs; setup and hold >= 0 at 9 corners (change against +0.7534 / +0.0643 ns reported); Magic and KLayout DRC, LVS and antenna 0; max slew (std cells), cap and fanout 0; SRAM address pins 0 of 220 over 0.077 ns at max_ss. GDS XOR 0 = pass; rule met = accept with note; otherwise fail.
