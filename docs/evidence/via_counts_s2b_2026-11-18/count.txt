@@ -1,0 +1,31 @@
+via definitions in DEF: 11
+nets by class: {'power': 4, 'signal': 23775, 'clock': 300}
+class | cut layer | via instances | cuts
+clock | mcon | 3479 | 3479
+clock | via | 4237 | 4237
+clock | via2 | 127 | 127
+clock | via3 | 31 | 31
+power | via | 15289 | 137601
+power | via2 | 15289 | 107023
+power | via3 | 15289 | 107023
+power | via4 | 2648 | 2648
+signal | mcon | 81496 | 81496
+signal | via | 94360 | 94360
+signal | via2 | 5828 | 5828
+signal | via3 | 1292 | 1292
+signal | via4 | 12 | 12
+total mcon | 84975 | 84975
+total via | 113886 | 236198
+total via2 | 21244 | 112978
+total via3 | 16612 | 108346
+total via4 | 2660 | 2660
+components: 176836 {'diode': 615, 'decap': 103457, 'fill': 25920, 'tap': 22782, 'other': 24062}
+  sky130_ef_sc_hd__decap_12 68489
+  sky130_fd_sc_hd__decap_3 9712
+  sky130_fd_sc_hd__decap_4 5577
+  sky130_fd_sc_hd__decap_6 14554
+  sky130_fd_sc_hd__decap_8 5125
+  sky130_fd_sc_hd__diode_2 615
+  sky130_fd_sc_hd__fill_1 22218
+  sky130_fd_sc_hd__fill_2 3702
+  sky130_fd_sc_hd__tapvpwrvgnd_1 22782
