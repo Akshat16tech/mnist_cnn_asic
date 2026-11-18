@@ -1,0 +1,17 @@
+== propagated clock lines, signoff max_ss
+     18                                   0.000000   15.500000   clock network delay (propagated)
+      1 %OL_CREATE_REPORT unpropagated.rpt
+      4 Propagated: no
+      1 Warning: corner.tcl line 44, virtual clock vclk_host can not be propagated.
+== already exists or STA-1140 lines per corner, signoff sta.log
+max_ff_n40C_1v95 0
+max_ss_100C_1v60 0
+max_tt_025C_1v80 0
+min_ff_n40C_1v95 0
+min_ss_100C_1v60 0
+min_tt_025C_1v80 0
+nom_ff_n40C_1v95 0
+nom_ss_100C_1v60 0
+nom_tt_025C_1v80 0
+== timing exceptions in syn/constraints_t1550.sdc
+36:set_false_path -from [get_ports rst]
