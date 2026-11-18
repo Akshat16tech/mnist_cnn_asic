@@ -1,0 +1,13 @@
+chain into _28790_/A (net net3044):
+  fanout3044 clkbuf_8 A=net3076 X=net3044
+  fanout3076 buf_12 A=net3078 X=net3076
+  wire3078 buf_12 A=net3077 X=net3078
+  fanout3077 buf_12 A=rst_synced X=net3077
+  _29162_ dfstp_2 CLK=clknet_leaf_59_clk D=net3379 SET_B=_00063_ Q=rst_synced
+  clkbuf_leaf_59_clk clkbuf_8 A=clknet_5_10__leaf_clk X=clknet_leaf_59_clk
+  clkbuf_5_10__f_clk clkbuf_16 A=clknet_4_5_0_clk X=clknet_5_10__leaf_clk
+  clkbuf_4_5_0_clk clkbuf_8 A=clknet_3_2_0_clk X=clknet_4_5_0_clk
+  clkbuf_3_2_0_clk clkbuf_8 A=clknet_2_1_0_clk X=clknet_3_2_0_clk
+  clkbuf_2_1_0_clk clkbuf_8 A=clknet_1_0_0_clk X=clknet_2_1_0_clk
+  clkbuf_1_0_0_clk clkbuf_8 A=clknet_0_clk X=clknet_1_0_0_clk
+  clkbuf_0_clk clkbuf_16 A=clk X=clknet_0_clk

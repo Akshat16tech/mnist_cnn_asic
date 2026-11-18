@@ -1,0 +1,7 @@
+_29279_ dfxtp_4 CLK=clknet_leaf_88_clk D=_00359_ Q=u_fsm.rq_x_r[4]
+_29726_ dfxtp_4 CLK=clknet_leaf_43_clk D=_00806_ Q=u_fsm.rq_prod_r[49]
+chain into _29726_/D (net _00806_):
+  _28790_ nor3_1 A=net3044 B=net56 C=_05446_ Y=_00806_
+  fanout3044 clkbuf_8 A=net3076 X=net3044
+  fanout3076 buf_12 A=net3078 X=net3076
+  wire3078 buf_12 A=net3077 X=net3078
