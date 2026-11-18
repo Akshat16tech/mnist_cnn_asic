@@ -1,0 +1,24 @@
+hold cells with a path 2810 | unique endpoints 2280 | min slack 0.1842
+== by step and slack band
+  2055  post-CTS | < 0.50
+   335  post-GRT | < 0.50
+   317  post-CTS | < 1.00
+    87  post-GRT | < 1.00
+    12  post-CTS | < 2.00
+     3  post-CTS | < 0.25
+     1  post-GRT | < 0.25
+== by start and endpoint class
+  2697  flop | flop D
+    89  input port | flop D
+    18  flop | sram din0
+     5  flop | sram addr0
+     1  flop | sram web0
+== by capturing block
+  1283  u_conv
+   640  u_fsm
+   540  unnamed
+   167  u_axi
+   154  u_fc
+    24  u_img_buf
+     1  u_feat_buf
+     1  u_weight_buf
