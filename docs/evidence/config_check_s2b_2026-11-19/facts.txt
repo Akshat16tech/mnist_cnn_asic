@@ -1,0 +1,139 @@
+== p119_final_t1550: resolved keys 331, config keys 96, not resolved 6 ['_COMMENT_OUTPUT_CAP_LOAD', '_COMMENT_FP_SIZING', '_COMMENT_GRT_RESIZER_HOLD_SLACK_MARGIN', '_COMMENT_WIRE_LENGTH_THRESHOLD', '_COMMENT_RSZ_CORNERS', '_COMMENT_RING_VARIANT']
+   DRT_THREADS None
+   ERROR_ON_DISCONNECTED_PINS True
+   ERROR_ON_ILLEGAL_OVERLAPS True
+   ERROR_ON_KLAYOUT_DRC True
+   ERROR_ON_LINTER_ERRORS True
+   ERROR_ON_LINTER_TIMING_CONSTRUCTS True
+   ERROR_ON_LINTER_WARNINGS False
+   ERROR_ON_LONG_WIRE False
+   ERROR_ON_LVS_ERROR True
+   ERROR_ON_MAGIC_DRC True
+   ERROR_ON_NL_ASSIGN_STATEMENTS True
+   ERROR_ON_PDN_VIOLATIONS True
+   ERROR_ON_SYNTH_CHECKS True
+   ERROR_ON_TR_DRC True
+   ERROR_ON_UNMAPPED_CELLS True
+   ERROR_ON_XOR_ERROR True
+   KLAYOUT_DRC_THREADS None
+   KLAYOUT_XOR_THREADS 1
+   LINTER_ERROR_ON_LATCH True
+   RUN_ANTENNA_REPAIR True
+   RUN_CTS True
+   RUN_DRT True
+   RUN_EQY False
+   RUN_FILL_INSERTION True
+   RUN_HEURISTIC_DIODE_INSERTION False
+   RUN_IRDROP_REPORT True
+   RUN_KLAYOUT_DRC True
+   RUN_KLAYOUT_STREAMOUT True
+   RUN_KLAYOUT_XOR True
+   RUN_LINTER True
+   RUN_LVS True
+   RUN_MAGIC_DRC False
+   RUN_MAGIC_STREAMOUT True
+   RUN_MAGIC_WRITE_LEF True
+   RUN_MCSTA True
+   RUN_POST_CTS_RESIZER_TIMING True
+   RUN_POST_GPL_DESIGN_REPAIR True
+   RUN_POST_GRT_DESIGN_REPAIR True
+   RUN_POST_GRT_RESIZER_TIMING True
+   RUN_SPEF_EXTRACTION True
+   RUN_TAP_ENDCAP_INSERTION True
+   STA_THREADS None
+   LIB {'*_tt_025C_1v80': ['sky130_fd_sc_hd__tt_025C_1v80.lib'], '*_ss_100C_1v60': ['sky130_fd_sc_hd__ss_100C_1v60.lib'], '*_ff_n40C_1v95': ['sky130_fd_sc_hd__ff_n40C_1v95.lib']}
+   MACRO lib sky130_sram_1kbyte_1rw1r_8x1024_8 {'*': ['sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib']}
+   warning.log lines 96, distinct 24
+     33 [STA-N] virtual clock vclk_host can not be propagated.
+     31 [STA-N] /home/ak_N/OpenLane/pdks/volare/skyN/versions/NfeNbNafbNdNcafNfNaf/skyNA/libs.ref/skyN_sram_macros/lib/skyN_sram_Nkbyte_NrwNr_NxN_N_TT_NpNV_NC
+      6 [DRT-N] LEFN_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer viaN
+      3 [GRT-N] No global routing found for nets.
+      2 [RSZ-N] max wire length less than Nu increases wire delays.
+      2 [DRT-N] LEFN_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+      2 [DRT-N] LEFN_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+      1 Cell 'skyN_sram_Nkbyte_NrwNr_NxN_N' has (N) input pin(s) without antenna gate information. They might not be connected to a gate.
+      1 Cell 'skyN_sram_Nkbyte_NrwNr_NxN_N' has (N) output pin(s) without antenna diffusion information. They might not be driven.
+      1 'GPL_CELL_PADDING' is set to N. This step may cause overlap failures.
+      1 N Threshold-surpassing long wires found.
+      1 'VSRC_LOC_FILES' was not given a value, which may make the results of IR drop analysis inaccurate. If you are not integrating a top-level chip for man
+      1 Cell 'mnist_cnn_top' has (N) output pin(s) without antenna diffusion information. They might not be driven.
+      1 Max Slew violations found in the following corners:
+      1 * max_ff_nNC_NvN
+      1 * max_ss_NC_NvN
+      1 * max_tt_NC_NvN
+      1 * min_ff_nNC_NvN
+      1 * min_ss_NC_NvN
+      1 * min_tt_NC_NvN
+      1 * nom_ff_nNC_NvN
+      1 * nom_ss_NC_NvN
+      1 * nom_tt_NC_NvN
+      1 magic__drc_error__count not reported. Magic.DRC may have been skipped.
+== p119_final_t1550_s2b: resolved keys 331, config keys 96, not resolved 6 ['_COMMENT_OUTPUT_CAP_LOAD', '_COMMENT_FP_SIZING', '_COMMENT_GRT_RESIZER_HOLD_SLACK_MARGIN', '_COMMENT_WIRE_LENGTH_THRESHOLD', '_COMMENT_RSZ_CORNERS', '_COMMENT_RING_VARIANT']
+   DRT_THREADS None
+   ERROR_ON_DISCONNECTED_PINS True
+   ERROR_ON_ILLEGAL_OVERLAPS True
+   ERROR_ON_KLAYOUT_DRC True
+   ERROR_ON_LINTER_ERRORS True
+   ERROR_ON_LINTER_TIMING_CONSTRUCTS True
+   ERROR_ON_LINTER_WARNINGS False
+   ERROR_ON_LONG_WIRE False
+   ERROR_ON_LVS_ERROR True
+   ERROR_ON_MAGIC_DRC True
+   ERROR_ON_NL_ASSIGN_STATEMENTS True
+   ERROR_ON_PDN_VIOLATIONS True
+   ERROR_ON_SYNTH_CHECKS True
+   ERROR_ON_TR_DRC True
+   ERROR_ON_UNMAPPED_CELLS True
+   ERROR_ON_XOR_ERROR True
+   KLAYOUT_DRC_THREADS None
+   KLAYOUT_XOR_THREADS 1
+   LINTER_ERROR_ON_LATCH True
+   RUN_ANTENNA_REPAIR True
+   RUN_CTS True
+   RUN_DRT True
+   RUN_EQY False
+   RUN_FILL_INSERTION True
+   RUN_HEURISTIC_DIODE_INSERTION False
+   RUN_IRDROP_REPORT True
+   RUN_KLAYOUT_DRC True
+   RUN_KLAYOUT_STREAMOUT True
+   RUN_KLAYOUT_XOR True
+   RUN_LINTER True
+   RUN_LVS True
+   RUN_MAGIC_DRC False
+   RUN_MAGIC_STREAMOUT True
+   RUN_MAGIC_WRITE_LEF True
+   RUN_MCSTA True
+   RUN_POST_CTS_RESIZER_TIMING True
+   RUN_POST_GPL_DESIGN_REPAIR True
+   RUN_POST_GRT_DESIGN_REPAIR True
+   RUN_POST_GRT_RESIZER_TIMING True
+   RUN_SPEF_EXTRACTION True
+   RUN_TAP_ENDCAP_INSERTION True
+   STA_THREADS None
+   LIB {'*_tt_025C_1v80': ['sky130_fd_sc_hd__tt_025C_1v80.lib'], '*_ss_100C_1v60': ['sky130_fd_sc_hd__ss_100C_1v60.lib'], '*_ff_n40C_1v95': ['sky130_fd_sc_hd__ff_n40C_1v95.lib']}
+   MACRO lib sky130_sram_1kbyte_1rw1r_8x1024_8 {'*': ['sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib']}
+   warning.log lines 17, distinct 13
+      3 [STA-N] /home/ak_N/OpenLane/pdks/volare/skyN/versions/NfeNbNafbNdNcafNfNaf/skyNA/libs.ref/skyN_sram_macros/lib/skyN_sram_Nkbyte_NrwNr_NxN_N_TT_NpNV_NC
+      3 [STA-N] virtual clock vclk_host can not be propagated.
+      1 N Threshold-surpassing long wires found.
+      1 'VSRC_LOC_FILES' was not given a value, which may make the results of IR drop analysis inaccurate. If you are not integrating a top-level chip for man
+      1 Cell 'mnist_cnn_top' has (N) output pin(s) without antenna diffusion information. They might not be driven.
+      1 Max Slew violations found in the following corners:
+      1 * max_ss_NC_NvN
+      1 * max_tt_NC_NvN
+      1 * min_ss_NC_NvN
+      1 * min_tt_NC_NvN
+      1 * nom_ss_NC_NvN
+      1 * nom_tt_NC_NvN
+      1 magic__drc_error__count not reported. Magic.DRC may have been skipped.
+== max slew violations per corner (flow STA, s2b)
+   max_ff_n40C_1v95 total 0 sram_addr 0 other 0 worst None
+   max_ss_100C_1v60 total 220 sram_addr 220 other 0 worst -0.028946
+   max_tt_025C_1v80 total 60 sram_addr 60 other 0 worst -0.005128
+   min_ff_n40C_1v95 total 0 sram_addr 0 other 0 worst None
+   min_ss_100C_1v60 total 220 sram_addr 220 other 0 worst -0.02569
+   min_tt_025C_1v80 total 27 sram_addr 27 other 0 worst -0.001654
+   nom_ff_n40C_1v95 total 0 sram_addr 0 other 0 worst None
+   nom_ss_100C_1v60 total 220 sram_addr 220 other 0 worst -0.027252
+   nom_tt_025C_1v80 total 45 sram_addr 45 other 0 worst -0.003207
