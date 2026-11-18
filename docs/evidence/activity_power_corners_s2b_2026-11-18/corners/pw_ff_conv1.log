@@ -1,0 +1,30 @@
+[WARNING STA-0450] virtual clock vclk_host can not be propagated.
+BEGIN_VECTORLESS
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           8.929552e-03 6.141285e-04 4.309192e-08 9.543722e-03  18.5%
+Combinational        4.138798e-03 4.539112e-03 2.993806e-07 8.678208e-03  16.8%
+Clock                2.639178e-03 3.878344e-03 1.461567e-07 6.517669e-03  12.6%
+Macro                2.665291e-02 0.000000e+00 2.093740e-04 2.686229e-02  52.1%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                4.236037e-02 9.031593e-03 2.097350e-04 5.160170e-02 100.0%
+                            82.1%        17.5%         0.4%
+END_VECTORLESS
+Annotated 85304 pin activities.
+annotation report not available: invalid command name "report_activity_annotation"
+BEGIN_VCD
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           8.248342e-03 7.282548e-05 4.267500e-08 8.321211e-03  19.1%
+Combinational        7.476907e-04 1.117848e-03 2.893287e-07 1.865828e-03   4.3%
+Clock                2.639175e-03 3.878344e-03 1.461567e-07 6.517665e-03  15.0%
+Macro                2.665291e-02 0.000000e+00 2.093740e-04 2.686229e-02  61.7%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                3.828779e-02 5.069010e-03 2.097241e-04 4.356652e-02 100.0%
+                            87.9%        11.6%         0.5%
+END_VCD
+TCL DONE

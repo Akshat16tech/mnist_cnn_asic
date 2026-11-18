@@ -1,0 +1,10 @@
+ss load rc 0 3 | VCD        total 37.714 mW | macro 26.862 | sequential 5.536 | clock 4.701 | combinational 0.614 | switching 3.147
+ss conv1 rc 0 3 | VCD        total 38.641 mW | macro 26.862 | sequential 5.583 | clock 4.701 | combinational 1.494 | switching 3.673
+ss pool1 rc 0 3 | VCD        total 38.507 mW | macro 26.862 | sequential 5.519 | clock 4.701 | combinational 1.424 | switching 3.601
+ss conv2 rc 0 3 | VCD        total 38.271 mW | macro 26.862 | sequential 5.567 | clock 4.701 | combinational 1.140 | switching 3.469
+ss fc1 rc 0 3 | VCD        total 38.330 mW | macro 26.862 | sequential 5.588 | clock 4.701 | combinational 1.179 | switching 3.515
+ff load rc 0 2 | VCD        total 42.317 mW | macro 26.862 | sequential 8.259 | clock 6.518 | combinational 0.679 | switching 4.342
+ff conv1 rc 0 2 | VCD        total 43.567 mW | macro 26.862 | sequential 8.321 | clock 6.518 | combinational 1.866 | switching 5.069
+ff pool1 rc 0 2 | VCD        total 43.365 mW | macro 26.862 | sequential 8.235 | clock 6.518 | combinational 1.750 | switching 4.923
+ff conv2 rc 0 2 | VCD        total 43.063 mW | macro 26.862 | sequential 8.299 | clock 6.518 | combinational 1.383 | switching 4.778
+ff fc1 rc 0 2 | VCD        total 43.142 mW | macro 26.862 | sequential 8.328 | clock 6.518 | combinational 1.434 | switching 4.831
