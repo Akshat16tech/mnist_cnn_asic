@@ -6,3 +6,7 @@ SRAM clock pins (22): fall arrival minus 7.75 ns minus rise arrival, all corners
 report_check_types printed no minimum period section; the libraries used define no min_period (grep counts in the commit of this folder).
 table.txt: per corner the worst pulse-width pin and slack, and the range of fall minus rise at the SRAM clock pins. clkpins.txt: every pin at max_ss and max_ff.
 The falling-edge SRAM read paths are timed with these arrivals because the clock is propagated, so duty_cycle_s2b_2026-11-17 already includes this difference.
+
+## Correction, 17 Nov
+
+This note said that no library defines a minimum period. That is wrong. The SRAM liberties carry one as timing_type minimum_period: 1.881 ns at TT, 3.630330 ns in the SS estimate library and 1.166220 ns in the FF estimate library. The SS estimate pulse width of 1.815165 ns leaves +5.7209 ns. Scripts and logs are in docs/evidence/sram_breakeven_waivers_s2b_2026-11-17 (commit abeadd9).
