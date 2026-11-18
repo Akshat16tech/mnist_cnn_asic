@@ -1,0 +1,54 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+G base target -1.0869 worst -1.0869
+G skip _19347_ sky130_fd_sc_hd__nor2_8 dw 5060 room 3680
+G skip _21267_ sky130_fd_sc_hd__a21oi_4 dw 4140 room 2300
+G skip _21468_ sky130_fd_sc_hd__nand2_4 dw 2760 room 920
+G skip _21468_ sky130_fd_sc_hd__nand2_8 dw 5980 room 920
+G skip _21484_ sky130_fd_sc_hd__a21oi_4 dw 2760 room 0
+G skip fanout2934 sky130_fd_sc_hd__buf_12 dw 4600 room 460
+G skip fanout2934 sky130_fd_sc_hd__buf_16 dw 7360 room 460
+G skip fanout2934 sky130_fd_sc_hd__buf_6 dw 1380 room 460
+G skip fanout2934 sky130_fd_sc_hd__buf_8 dw 2760 room 460
+G skip fanout2936 sky130_fd_sc_hd__buf_16 dw 7360 room 5060
+G skip fanout2937 sky130_fd_sc_hd__buf_12 dw 3220 room 460
+G skip fanout2937 sky130_fd_sc_hd__buf_16 dw 5980 room 460
+G skip fanout2937 sky130_fd_sc_hd__buf_8 dw 1380 room 460
+G skip max_cap140 sky130_fd_sc_hd__clkbuf_16 dw 7360 room 1840
+G skip max_cap140 sky130_fd_sc_hd__clkbuf_8 dw 3220 room 1840
+G skip max_cap141 sky130_fd_sc_hd__clkbuf_16 dw 7360 room 3220
+G round 1 fanout2936 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_12 dw 4600 room 5060 target -0.8110 worst -0.8458
+G skip _19347_ sky130_fd_sc_hd__nor2_8 dw 5060 room 3680
+G skip _21267_ sky130_fd_sc_hd__a21oi_4 dw 4140 room 2300
+G skip _21468_ sky130_fd_sc_hd__nand2_4 dw 2760 room 920
+G skip _21468_ sky130_fd_sc_hd__nand2_8 dw 5980 room 920
+G skip _21484_ sky130_fd_sc_hd__a21oi_4 dw 2760 room 0
+G skip fanout2934 sky130_fd_sc_hd__buf_12 dw 4600 room 460
+G skip fanout2934 sky130_fd_sc_hd__buf_16 dw 7360 room 460
+G skip fanout2934 sky130_fd_sc_hd__buf_6 dw 1380 room 460
+G skip fanout2934 sky130_fd_sc_hd__buf_8 dw 2760 room 460
+G skip fanout2937 sky130_fd_sc_hd__buf_12 dw 3220 room 460
+G skip fanout2937 sky130_fd_sc_hd__buf_16 dw 5980 room 460
+G skip fanout2937 sky130_fd_sc_hd__buf_8 dw 1380 room 460
+G skip max_cap140 sky130_fd_sc_hd__clkbuf_16 dw 7360 room 1840
+G skip max_cap140 sky130_fd_sc_hd__clkbuf_8 dw 3220 room 1840
+G skip max_cap141 sky130_fd_sc_hd__clkbuf_16 dw 7360 room 3220
+G round 2 _21267_ sky130_fd_sc_hd__a21oi_1 -> sky130_fd_sc_hd__a21oi_2 dw 1380 room 2300 target -0.7469 worst -0.8070
+G skip _19347_ sky130_fd_sc_hd__nor2_8 dw 5060 room 3680
+G skip _21468_ sky130_fd_sc_hd__nand2_4 dw 2760 room 920
+G skip _21468_ sky130_fd_sc_hd__nand2_8 dw 5980 room 920
+G skip _21484_ sky130_fd_sc_hd__a21oi_4 dw 2760 room 0
+G skip fanout2934 sky130_fd_sc_hd__buf_12 dw 4600 room 460
+G skip fanout2934 sky130_fd_sc_hd__buf_16 dw 7360 room 460
+G skip fanout2934 sky130_fd_sc_hd__buf_6 dw 1380 room 460
+G skip fanout2934 sky130_fd_sc_hd__buf_8 dw 2760 room 460
+G skip fanout2937 sky130_fd_sc_hd__buf_12 dw 3220 room 460
+G skip fanout2937 sky130_fd_sc_hd__buf_16 dw 5980 room 460
+G skip fanout2937 sky130_fd_sc_hd__buf_8 dw 1380 room 460
+G skip max_cap140 sky130_fd_sc_hd__clkbuf_16 dw 7360 room 1840
+G skip max_cap140 sky130_fd_sc_hd__clkbuf_8 dw 3220 room 1840
+G skip max_cap141 sky130_fd_sc_hd__clkbuf_16 dw 7360 room 3220
+G round 3 fanout2935 sky130_fd_sc_hd__clkbuf_4 -> sky130_fd_sc_hd__clkbuf_16 dw 6440 room 9660 target -0.5182 worst -0.6950
+tns -5.2490
+worst slack -0.2849

@@ -1,0 +1,25 @@
+set ::env(CURRENT_DEF) mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/09-odb-cellfrequencytables/mnist_cnn_top.def
+set ::env(RCX_LEF) OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc
+set ::env(SAVE_SPEF) s338_eco_2026-11-18/rcx2/ctl/max/mnist_cnn_top.max.spef
+== 23:00:27 ctl max
+rc=0 23:00:42
+set ::env(CURRENT_DEF) s338_eco_2026-11-18/out2/eco.def
+set ::env(RCX_LEF) OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc
+set ::env(SAVE_SPEF) s338_eco_2026-11-18/rcx2/eco/max/mnist_cnn_top.max.spef
+== 23:00:42 eco max
+rc=0 23:00:57
+set ::env(CURRENT_DEF) s338_eco_2026-11-18/out2/eco.def
+set ::env(RCX_LEF) OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc
+set ::env(SAVE_SPEF) s338_eco_2026-11-18/rcx2/eco/nom/mnist_cnn_top.nom.spef
+== 23:00:57 eco nom
+rc=0 23:01:11
+set ::env(CURRENT_DEF) s338_eco_2026-11-18/out2/eco.def
+set ::env(RCX_LEF) OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc
+set ::env(SAVE_SPEF) s338_eco_2026-11-18/rcx2/eco/min/mnist_cnn_top.min.spef
+== 23:01:11 eco min
+rc=0 23:01:29
+ctl max against record, differing lines: 0
+f415d09f4e6fc940
+ee0dbdf1b35d12d2
+b7a5659e4bfb4155
+b2a7b7ed0669c251
