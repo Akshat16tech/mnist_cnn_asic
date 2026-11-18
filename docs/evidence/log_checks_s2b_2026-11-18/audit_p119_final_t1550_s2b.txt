@@ -1,0 +1,21 @@
+run        : /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b
+config     : resolved.json
+flow       : Classic
+openlane   : 2.3.10
+design     : mnist_cnn_top
+checkers   : 18 registered, 6 shown
+metrics    : 289 keys merged from state_out.json chain
+
+step_id                    verdict              would_fire           masked  reached  arming_var                arming_value  scope_globs  threshold  observed_bare  worst_in_scope  worst_out_scope  corner_out        note                                                                                      
+-------------------------  -------------------  -------------------  ------  -------  ------------------------  ------------  -----------  ---------  -------------  --------------  ---------------  ----------------  ------------------------------------------------------------------------------------------
+Checker.HoldViolations     GATES-CORNER-SCOPED  no                   -       yes      -                         -             *            0          0              0               -                -                 HOLD_VIOLATION_CORNERS: ['*'] -> 9 of 9 corners                                           
+Checker.SetupViolations    GATES-CORNER-SCOPED  no                   -       yes      -                         -             *            0          0              0               -                -                 TIMING_VIOLATION_CORNERS: ['*'] -> 9 of 9 corners                                         
+Checker.LintWarnings       REPORTS-ONLY         no (threshold None)  -       no       ERROR_ON_LINTER_WARNINGS  False         -            0          0              -               -                -                 ERROR_ON_LINTER_WARNINGS resolved False -> checker disarmed                               
+Checker.MaxCapViolations   REPORTS-ONLY         no (threshold None)  -       yes      -                         -                          0          0              -               0                max_ff_n40C_1v95  MAX_CAP_VIOLATION_CORNERS=[''] matches NO corners (checker.py:447) -> gate off everywhere 
+Checker.MaxSlewViolations  REPORTS-ONLY         no (threshold None)  -       yes      -                         -                          0          220            -               220              max_ss_100C_1v60  MAX_SLEW_VIOLATION_CORNERS=[''] matches NO corners (checker.py:447) -> gate off everywhere
+Checker.WireLength         REPORTS-ONLY         no (threshold None)  -       yes      ERROR_ON_LONG_WIRE        False         -            1000       2006.59        -               -                -                 ERROR_ON_LONG_WIRE resolved False -> checker disarmed                                     
+
+verdict counts: GATES=12, GATES-CORNER-SCOPED=2, REPORTS-ONLY=4
+NONZERO BEHIND A REAL DISARM: Checker.MaxSlewViolations, Checker.WireLength
+
+wrote /home/ak_4682/s333_2026-11-18/audit_p119_final_t1550_s2b.csv
