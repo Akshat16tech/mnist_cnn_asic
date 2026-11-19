@@ -33,4 +33,6 @@ si.sh ran first with read_spef -coupling_reduction_factor (h.log is the option c
 
 The scaled SPEF files are not committed; their sha256 and the record max SPEF are in inputs.sha256.
 
+lists.txt gives the nets one by one (coupling_list.py, which reuses the SPEF and DEF parsing of coupling.py). The root net clk is 2006.6 um long with coupling over total 0.177, and it is the longest clock net. The 32 level-5 nets clknet_5_*__leaf_clk range from 0.119 to 0.598. The 10 longest signal nets run from net5735 at 1415.7 um to net1187 at 1338.3 um, with ratios from 0.386 to 0.803. 91 nets are routed over 1000 um and 6 of them are clock nets. None of these has a measured crosstalk delay. The s2b DEF has no NONDEFAULTRULES section, so no clock net is routed with a wider width or extra spacing.
+
 Tools: OpenROAD ad808fd83c07, open_pdks 0fe599b2.
