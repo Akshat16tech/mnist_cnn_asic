@@ -1,0 +1,101 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+SETS flops 2753 srams 11 inputs 47 outputs 41
+PG all max 1 2.4578 s_araddr[1] _31727_/D
+PG all max 2 2.6780 s_awvalid _29201_/D
+PG all min 1 0.0643 _29361_/Q _29364_/D
+PG all min 2 0.0784 _31687_/Q _29277_/D
+PG reg2reg max 1 8.2010 _29279_/Q _29726_/D
+PG reg2reg max 2 8.2011 _29279_/Q _29723_/D
+PG reg2reg min 1 0.0643 _29361_/Q _29364_/D
+PG reg2reg min 2 0.0784 _31687_/Q _29277_/D
+PG reg2sram max 1 10.1530 _30192_/Q u_feat_buf.g_sram[0].u_sram/addr1[6]
+PG reg2sram max 2 10.2140 _30192_/Q u_feat_buf.g_sram[2].u_sram/addr1[2]
+PG reg2sram min 1 0.1703 _29122_/Q u_weight_buf.g_sram[1].u_sram/csb1
+PG reg2sram min 2 0.2022 _29247_/Q u_img_buf.u_sram/addr0[2]
+PG sram2reg max 1 4.4007 u_feat_buf.g_sram[3].u_sram/dout1[6] _29784_/D
+PG sram2reg max 2 4.4107 u_feat_buf.g_sram[3].u_sram/dout1[1] _29779_/D
+PG sram2reg min 1 6.8987 u_weight_buf.g_sram[1].u_sram/dout1[0] _29762_/D
+PG sram2reg min 2 6.9050 u_weight_buf.g_sram[1].u_sram/dout1[1] _29763_/D
+PG in2reg max 1 2.4578 s_araddr[1] _31727_/D
+PG in2reg max 2 2.6780 s_awvalid _29201_/D
+PG in2reg min 1 0.4072 s_araddr[0] _31728_/D
+PG in2reg min 2 0.4178 s_araddr[0] _31726_/D
+PG in2sram max 0 none
+PG in2sram min 0 none
+PG reg2out max 1 4.9409 _29258_/Q s_rvalid
+PG reg2out max 2 5.0029 _29201_/Q s_awready
+PG reg2out min 1 1.3459 _31728_/Q s_rdata[2]
+PG reg2out min 2 1.3553 _31729_/Q s_rdata[3]
+PG sram2out max 0 none
+PG sram2out min 0 none
+STAGE done
+Startpoint: s_araddr[1] (input port clocked by vclk_host)
+Endpoint: _31727_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock vclk_host (rise edge)
+   3.2996    3.2996   clock network delay (ideal)
+   6.0000    9.2996 ^ input external delay
+   0.0175    9.3171 ^ s_araddr[1] (in)
+   0.3899    9.7070 ^ hold116/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.0536    9.7606 ^ input3/X (sky130_fd_sc_hd__clkbuf_1)
+   0.3928   10.1535 ^ hold117/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.0374   10.1909 v _28672_/Y (sky130_fd_sc_hd__nor2_1)
+   0.3992   10.5901 v hold118/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.1351   10.7252 v wire3183/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1451   10.8703 v _28678_/X (sky130_fd_sc_hd__and3_1)
+   0.3821   11.2524 v hold119/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.1213   11.3737 v _28680_/X (sky130_fd_sc_hd__o21a_1)
+   0.3823   11.7559 v hold120/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.0003   11.7563 v _31727_/D (sky130_fd_sc_hd__dfxtp_1)
+            11.7563   data arrival time
+
+  13.5000   13.5000   clock clk (rise edge)
+   1.2855   14.7855   clock network delay (propagated)
+  -0.5000   14.2855   clock uncertainty
+   0.0000   14.2855   clock reconvergence pessimism
+            14.2855 ^ _31727_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.0714   14.2141   library setup time
+            14.2141   data required time
+-------------------------------------------------------------
+            14.2141   data required time
+           -11.7563   data arrival time
+-------------------------------------------------------------
+             2.4578   slack (MET)
+
+
+Startpoint: _29361_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _29364_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   1.1769    1.1769   clock network delay (propagated)
+   0.0000    1.1769 ^ _29361_/CLK (sky130_fd_sc_hd__dfxtp_2)
+   0.2409    1.4178 ^ _29361_/Q (sky130_fd_sc_hd__dfxtp_2)
+   0.1740    1.5918 ^ _16612_/X (sky130_fd_sc_hd__and3_2)
+   0.0854    1.6772 ^ _16689_/X (sky130_fd_sc_hd__o211a_1)
+   0.0002    1.6774 ^ _29364_/D (sky130_fd_sc_hd__dfxtp_1)
+             1.6774   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   1.4106    1.4106   clock network delay (propagated)
+   0.2500    1.6606   clock uncertainty
+  -0.0318    1.6288   clock reconvergence pessimism
+             1.6288 ^ _29364_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.0158    1.6130   library hold time
+             1.6130   data required time
+-------------------------------------------------------------
+             1.6130   data required time
+            -1.6774   data arrival time
+-------------------------------------------------------------
+             0.0643   slack (MET)
+
+

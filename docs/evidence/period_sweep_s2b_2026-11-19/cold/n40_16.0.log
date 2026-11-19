@@ -1,0 +1,33 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+SETS flops 2753 srams 11 inputs 47 outputs 41
+PG all max 1 -0.5869 _29279_/Q _29723_/D
+PG all max 2 -0.5836 _29279_/Q _29726_/D
+PG all min 1 -0.2849 s_araddr[0] _31728_/D
+PG all min 2 -0.2573 s_araddr[0] _31726_/D
+PG reg2reg max 1 -0.5869 _29279_/Q _29723_/D
+PG reg2reg max 2 -0.5836 _29279_/Q _29726_/D
+PG reg2reg min 1 0.8136 _31696_/Q _31430_/D
+PG reg2reg min 2 0.8263 _30425_/Q _30426_/D
+PG reg2sram max 1 6.5207 _30192_/Q u_feat_buf.g_sram[0].u_sram/addr1[6]
+PG reg2sram max 2 6.5750 _30192_/Q u_feat_buf.g_sram[2].u_sram/addr1[2]
+PG reg2sram min 1 0.9836 _29122_/Q u_weight_buf.g_sram[1].u_sram/csb1
+PG reg2sram min 2 1.0620 _31293_/Q u_img_buf.u_sram/csb1
+PG sram2reg max 1 1.6383 u_feat_buf.g_sram[3].u_sram/dout1[1] _29779_/D
+PG sram2reg max 2 1.6935 u_feat_buf.g_sram[3].u_sram/dout1[6] _29784_/D
+PG sram2reg min 1 8.4974 u_weight_buf.g_sram[1].u_sram/dout1[0] _29762_/D
+PG sram2reg min 2 8.5203 u_weight_buf.g_sram[1].u_sram/dout1[1] _29763_/D
+PG in2reg max 1 2.0929 s_araddr[1] _31727_/D
+PG in2reg max 2 2.3520 s_awvalid _29201_/D
+PG in2reg min 1 -0.2849 s_araddr[0] _31728_/D
+PG in2reg min 2 -0.2573 s_araddr[0] _31726_/D
+PG in2sram max 0 none
+PG in2sram min 0 none
+PG reg2out max 1 3.5353 _29258_/Q s_rvalid
+PG reg2out max 2 3.6658 _29201_/Q s_awready
+PG reg2out min 1 4.2000 _31728_/Q s_rdata[2]
+PG reg2out min 2 4.2221 _31729_/Q s_rdata[3]
+PG sram2out max 0 none
+PG sram2out min 0 none
+STAGE done
