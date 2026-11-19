@@ -23,3 +23,5 @@ PR=$(python3 -c "import json;print(json.load(open('$RUN/resolved.json'))['PDK_RO
 TAP=$(grep -B1 '^HYBRID tap view' "$OUT/magic.log" | head -1); CNT=$(grep -oE 'COUNT: [0-9]+' "$OUT/reports/drc_violations.magic.rpt" | head -1)
 case "$TAP" in */sky130_fd_sc_hd/mag) echo "control: tap cell from full mag view";; *) echo "INVALID: tap view '$TAP'"; exit 3;; esac
 echo "result: $CNT"
+N=${CNT#COUNT: }
+if [ -z "$N" ] || [ "$N" -gt 0 ]; then exit 4; fi
