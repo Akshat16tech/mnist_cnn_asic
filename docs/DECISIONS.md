@@ -195,8 +195,9 @@ set (the accuracy report generated 2026-07-27).
 report was never regenerated. Re-measured on 2026-09-24 with the golden model,
 which matches the RTL bit for bit, on the current weights: 9,903/10,000, 99.03%,
 97 misses. The first 500 images reproduce the RTL regression exactly (497, misses
-340, 449, 460). The FP32 figure from the same report was not re-measured, because
-model/quantize.py rewrites the weight files when it runs.
+340, 449, 460). The FP32 figure was re-measured on 2026-10-28 without running
+model/quantize.py, which rewrites the weight files: 9,903/10,000, 99.03 %, the same as INT8
+(docs/evidence/accuracy_fp32_10k_2026-10-28).
 
 Evidence: docs/evidence/accuracy_int8_10k_2026-09-24/summary.txt. The old report
 is docs/history/accuracy_report_2026-07-27.txt.

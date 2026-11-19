@@ -74,8 +74,9 @@ comparison uses full_golden_model.py.
 | Can the accuracy test fail? | One fc2 weight byte changed in the RTL stream (75 to -66) turns image 1 from 2 into 6 | DEBUG_JOURNAL.md D-055, docs/evidence/tb_accuracy_canary_2026-10-03 |
 
 The 99.02 % in the July accuracy report described weights that changed on 2026-08-05
-(DECISIONS.md REF-05). The FP32 accuracy was not measured again, because running
-quantize.py rewrites the weight files.
+(DECISIONS.md REF-05). FP32 on the current weights was measured on 2026-10-28 with a
+script that does not run quantize.py: 99.03 %, the same as INT8, with 7 images where
+the two differ (docs/evidence/accuracy_fp32_10k_2026-10-28).
 
 ## After any change to the weights
 

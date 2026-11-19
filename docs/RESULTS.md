@@ -72,7 +72,8 @@ signoff above covers the result.
 The three misses on the first 500 images (340, 449, 460) are errors of the quantized model, reproduced exactly by the
 RTL and the netlist. A planted timing fault (max_ss SDF at 12 ns) gives 6510 timing violations, so the checks fire
 (docs/evidence/sdf_gls_cvc_19ns_2026-10-09). The SDF runs do not annotate the SRAM macros (behavioural model) or the
-dfstp_1 recovery and removal checks. FP32 accuracy was not measured on the current weights.
+dfstp_1 recovery and removal checks. FP32 on the current weights is 99.03 %, the same as INT8
+(docs/evidence/accuracy_fp32_10k_2026-10-28).
 
 ## Equivalence (docs/evidence/netlist_equiv_19ns_2026-10-09)
 
