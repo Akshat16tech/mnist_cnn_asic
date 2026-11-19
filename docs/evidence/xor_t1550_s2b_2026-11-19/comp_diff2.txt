@@ -1,0 +1,65 @@
+A 7631e145bc172186 /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/final/def/mnist_cnn_top.def
+B be593eb9765b4790 /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def
+t1550 step43 766918bb6af7921f /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/43-openroad-resizertimingpostgrt/mnist_cnn_top.odb   ECO in.odb 766918bb6af7921f
+units 1000 1000 components 176977 176836
+only in A 1193 by master
+    550 sky130_ef_sc_hd__decap_12
+    188 sky130_fd_sc_hd__fill_1
+    126 sky130_fd_sc_hd__decap_4
+    101 sky130_fd_sc_hd__decap_6
+    79 sky130_fd_sc_hd__fill_2
+    76 sky130_fd_sc_hd__decap_8
+    73 sky130_fd_sc_hd__decap_3
+only in B 1052 by master
+    213 sky130_ef_sc_hd__decap_12
+    189 sky130_fd_sc_hd__buf_12
+    184 sky130_fd_sc_hd__fill_1
+    147 sky130_fd_sc_hd__decap_8
+    125 sky130_fd_sc_hd__diode_2
+    78 sky130_fd_sc_hd__decap_3
+    46 sky130_fd_sc_hd__decap_4
+    36 sky130_fd_sc_hd__fill_2
+    29 sky130_fd_sc_hd__decap_6
+    5 sky130_fd_sc_hd__clkbuf_16
+orient pairs 11616
+    5779 FN>N
+    5745 S>FS
+    25 S>N
+    24 FS>N
+    22 FN>FS
+    21 N>FS
+orient-only by master 11414
+    1890 sky130_fd_sc_hd__dlygate4sd3_1
+    748 sky130_fd_sc_hd__dfxtp_1
+    465 sky130_fd_sc_hd__a22o_1
+    410 sky130_fd_sc_hd__clkbuf_4
+    388 sky130_fd_sc_hd__o211a_1
+    367 sky130_fd_sc_hd__nand2_1
+    348 sky130_fd_sc_hd__buf_4
+    278 sky130_fd_sc_hd__or2_1
+    271 sky130_fd_sc_hd__diode_2
+    262 sky130_fd_sc_hd__clkbuf_8
+    259 sky130_fd_sc_hd__and3_1
+    242 sky130_fd_sc_hd__nor2_1
+master pairs 477
+    86 sky130_fd_sc_hd__buf_6>sky130_fd_sc_hd__buf_12
+    74 sky130_ef_sc_hd__decap_12>sky130_fd_sc_hd__decap_8
+    64 sky130_fd_sc_hd__buf_1>sky130_fd_sc_hd__buf_12
+    43 sky130_ef_sc_hd__decap_12>sky130_fd_sc_hd__decap_4
+    23 sky130_fd_sc_hd__clkbuf_2>sky130_fd_sc_hd__buf_12
+    20 sky130_ef_sc_hd__decap_12>sky130_fd_sc_hd__fill_1
+    15 sky130_ef_sc_hd__decap_12>sky130_fd_sc_hd__decap_6
+    12 sky130_fd_sc_hd__decap_3>sky130_fd_sc_hd__fill_1
+    12 sky130_ef_sc_hd__decap_12>sky130_fd_sc_hd__decap_3
+    10 sky130_fd_sc_hd__buf_4>sky130_fd_sc_hd__buf_12
+    10 sky130_fd_sc_hd__decap_6>sky130_fd_sc_hd__decap_4
+    9 sky130_fd_sc_hd__decap_8>sky130_fd_sc_hd__fill_1
+    9 sky130_ef_sc_hd__decap_12>sky130_fd_sc_hd__fill_2
+    8 sky130_fd_sc_hd__decap_8>sky130_fd_sc_hd__decap_6
+    7 sky130_fd_sc_hd__buf_12>sky130_fd_sc_hd__buf_16
+    7 sky130_fd_sc_hd__decap_4>sky130_fd_sc_hd__fill_2
+    6 sky130_fd_sc_hd__decap_8>sky130_ef_sc_hd__decap_12
+    6 sky130_fd_sc_hd__clkbuf_4>sky130_fd_sc_hd__buf_12
+    5 sky130_fd_sc_hd__decap_4>sky130_fd_sc_hd__decap_3
+    4 sky130_fd_sc_hd__fill_1>sky130_fd_sc_hd__decap_4
+rc=0

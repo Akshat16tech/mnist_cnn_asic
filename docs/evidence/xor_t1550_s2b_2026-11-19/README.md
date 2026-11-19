@@ -1,0 +1,17 @@
+# XOR of p119_final_t1550 against s2b
+
+KLayout XOR of the two final GDS files, run with OpenLane's xor.drc on one thread (run_xor.sh). No ignore list was passed. The s2b ECO started from the step-43 odb of p119_final_t1550 (766918bb6af7921f, same bytes as the ECO in.odb), so this is the layout before and after the ECO and its resumed signoff.
+
+Inputs and their sha256 are in inputs.sha256. GDS p119_final_t1550 6fbe93dffe87fd80, GDS s2b 1fcb24d6a591cd39, DEF p119_final_t1550 7631e145bc172186, DEF s2b be593eb9765b4790. xor_full.xml (617,036,717 bytes) and defdiff_runs.txt are not committed; their sha256 are in inputs.sha256.
+
+Result: 1,672,855 XOR items on 24 layers (bylayer.txt, layer names from sky130A.lyp in layers.txt). Layers used only inside cells (licon1, poly, diff, implants, well pins, areaid.diode, boundary) hold 854,586 items (51.09 %). li1, mcon, met1 and via, shared by cells and routing, hold 707,793 (42.31 %). met2 to met5 and their vias hold 110,476 (6.60 %). licon1 alone is 565,952.
+
+Cells (comp_diff.py, comp_diff2.py on the two final DEFs, 1000 units per um). 176,977 components in p119_final_t1550 and 176,836 in s2b. The 1,193 only in p119_final_t1550 are all fill and decap. The 1,052 only in s2b are 733 fill and decap, 189 buf_12, 5 clkbuf_16 (eco_s65 to eco_s69) and 125 diode_2. Of the cells in both, 12,004 changed: 11,414 in orientation only, 477 changed master, 246 moved (median 3.22 um, largest 11.38 um, 241 within 10 um), none changed placement status. Of the top 20 master pairs, 196 are buffer upsizes and 234 are fill or decap width changes; 47 swaps are not in that list.
+
+The orientation changes are one way: 5,779 FN to N and 5,745 S to FS, plus 92 cells that changed row. The flow mirrors cells after each legalization (optimize_mirroring in OpenLane's common/dpl.tcl), and its step 43 log reports 11,571 mirrored instances (dpl_mirror.txt). The ECO's antenna_post_route.tcl calls detailed_placement after the master swaps (line 54) with no mirroring pass, which puts every movable cell back in row orientation. eco.def already shows this before fill: 1,316 FN and 1,313 S left, the same as the final s2b DEF. In s2b these are 1,313 FN and 1,312 S decap_3 cells, one per row (1,313 N rows, 1,312 FS rows), and 4 SRAMs (orient.txt). p119_final_t1550 has 7,117 FN and 7,083 S. A flipped cell moves its pins and its nets are rerouted. That fits the share of items on cell and li1/met1 layers; the XOR items were not mapped to cells.
+
+Routing (drt_totals.txt). The ECO's last detailed route has 1,260,074 um of wire and 190,862 vias against 1,225,395 um and 186,449 vias in p119_final_t1550: plus 34,679 um (2.83 %) and 4,413 vias (2.37 %). met1 grew 24,248 um, met2 10,852 um, met3 5,612 um; met4 lost 5,910 um and met5 122 um. The route fields in the s2b metrics.json are carried over from p119_final_t1550 and do not describe s2b. The DEF diff counts 21,182 changed nets, 194 nets only in s2b and none only in p119_final_t1550; the script that wrote defdiff_runs.txt is not recorded here.
+
+Not separated: how much of the routing change comes from the orientation reset and how much from the 319 added cells. That needs the ECO rerun with mirroring after detailed_placement, on a copy. Layer 81/14 and the SRAM bitcell layers have no items in bylayer.txt; whether xor.drc compares them was not checked.
+
+Tools: OpenLane 2.3.10, OpenROAD ad808fd83c07, KLayout 0.29.8, open_pdks 0fe599b2.
