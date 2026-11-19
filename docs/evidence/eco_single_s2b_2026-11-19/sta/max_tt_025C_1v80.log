@@ -1,0 +1,56 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+SETS flops 2753 srams 11 inputs 47 outputs 41
+PG all max 1 3.7417 s_araddr[1] _31727_/D
+PG all max 2 4.0142 s_awvalid _29201_/D
+PG all min 1 0.2639 s_araddr[0] _31728_/D
+PG all min 2 0.2762 s_araddr[0] _31726_/D
+PG reg2reg max 1 7.6557 _29279_/Q _29726_/D
+PG reg2reg max 2 7.6570 _29279_/Q _29723_/D
+PG reg2reg min 1 0.2894 _29361_/Q _29364_/D
+PG reg2reg min 2 0.3000 _31713_/Q _29303_/D
+PG reg2sram max 1 10.7286 _30192_/Q u_feat_buf.g_sram[0].u_sram/addr1[6]
+PG reg2sram max 2 10.7892 _30192_/Q u_feat_buf.g_sram[2].u_sram/addr1[2]
+PG reg2sram min 1 0.3973 _29122_/Q u_weight_buf.g_sram[1].u_sram/csb1
+PG reg2sram min 2 0.4109 _31293_/Q u_img_buf.u_sram/csb1
+PG sram2reg max 1 4.4645 u_feat_buf.g_sram[3].u_sram/dout1[1] _29779_/D
+PG sram2reg max 2 4.4702 u_feat_buf.g_sram[3].u_sram/dout1[6] _29784_/D
+PG sram2reg min 1 8.0457 u_weight_buf.g_sram[1].u_sram/dout1[0] _29762_/D
+PG sram2reg min 2 8.0582 u_weight_buf.g_sram[1].u_sram/dout1[1] _29763_/D
+PG in2reg max 1 3.7417 s_araddr[1] _31727_/D
+PG in2reg max 2 4.0142 s_awvalid _29201_/D
+PG in2reg min 1 0.2639 s_araddr[0] _31728_/D
+PG in2reg min 2 0.2762 s_araddr[0] _31726_/D
+PG in2sram max 0 none
+PG in2sram min 0 none
+PG reg2out max 1 6.0330 _29258_/Q s_rvalid
+PG reg2out max 2 6.1103 _29201_/Q s_awready
+PG reg2out min 1 2.0405 _31728_/Q s_rdata[2]
+PG reg2out min 2 2.0547 _31729_/Q s_rdata[3]
+PG sram2out max 0 none
+PG sram2out min 0 none
+STAGE done
+	Command being timed: "prlimit --as=7000000000 timeout 1800 openroad -no_splash -exit max_tt_025C_1v80.tcl"
+	User time (seconds): 13.44
+	System time (seconds): 0.32
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 457432
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 103640
+	Voluntary context switches: 8
+	Involuntary context switches: 77
+	Swaps: 0
+	File system inputs: 25128
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
