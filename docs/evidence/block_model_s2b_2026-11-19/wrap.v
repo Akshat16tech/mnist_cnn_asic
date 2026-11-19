@@ -1,0 +1,21 @@
+module wrap (clk, rst, s_arready, s_arvalid, s_awready, s_awvalid, s_bready, s_bvalid, s_rready, s_rvalid, s_wready, s_wvalid, s_araddr, s_awaddr, s_bresp, s_rdata, s_rresp, s_wdata);
+  input clk;
+  input rst;
+  output s_arready;
+  input s_arvalid;
+  output s_awready;
+  input s_awvalid;
+  input s_bready;
+  output s_bvalid;
+  input s_rready;
+  output s_rvalid;
+  output s_wready;
+  input s_wvalid;
+  input [3:0] s_araddr;
+  input [3:0] s_awaddr;
+  output [1:0] s_bresp;
+  output [31:0] s_rdata;
+  output [1:0] s_rresp;
+  input [31:0] s_wdata;
+  mnist_cnn_top u0 (.clk(clk), .rst(rst), .s_arready(s_arready), .s_arvalid(s_arvalid), .s_awready(s_awready), .s_awvalid(s_awvalid), .s_bready(s_bready), .s_bvalid(s_bvalid), .s_rready(s_rready), .s_rvalid(s_rvalid), .s_wready(s_wready), .s_wvalid(s_wvalid), .s_araddr(s_araddr), .s_awaddr(s_awaddr), .s_bresp(s_bresp), .s_rdata(s_rdata), .s_rresp(s_rresp), .s_wdata(s_wdata));
+endmodule
