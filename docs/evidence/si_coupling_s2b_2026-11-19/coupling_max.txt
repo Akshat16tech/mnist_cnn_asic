@@ -1,0 +1,7 @@
+nets in SPEF 24075 nets in DEF 24075 matched 24075
+group                          nets  median     p90     max worst net (coupling/total, total pF, wire um)
+all signal nets               24075   0.448   0.619   0.894 net4395 0.894 0.0001 0.5
+clock (clknet_*)                299   0.427   0.517   0.633 clknet_leaf_64_clk 0.633 0.0155 86.0
+routed over 1000 um              91   0.588   0.766   0.823 net5710 0.823 0.2051 1031.9
+SRAM address (addr0/addr1)      220   0.045   0.137   0.406 net5686 0.406 0.0044 27.0
+SRAM write data (din0)           80   0.095   0.701   0.871 net3101 0.871 0.1225 524.7
