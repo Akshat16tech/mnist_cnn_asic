@@ -423,10 +423,10 @@ retraction above. The measuring apparatus in this repo has been wrong more often
 than the RTL, but not always, and the cost of assuming otherwise is that the one
 true signal gets filed as noise.
 
-### D-009: 2026-08-12, CLOSED (answered by canonical_v4_restore below), `canonical_v3_postfix` differs from `canonical_v2` by a rigid +90 nm origin shift, and by eleven other config keys nobody intended to change
+### D-009: 2026-08-12, CLOSED (answered in D-012), `canonical_v3_postfix` differs from `canonical_v2` by a rigid +90 nm origin shift, and by eleven other config keys nobody intended to change
 
 Two separate findings. The first explains the GDS diff and is closed. The second is
-worse than the first and is why this entry stayed open until canonical_v4_restore.
+worse than the first and is why this entry stayed open until D-012.
 
 **Finding 1: the layer XOR is a rigid translation, not a layout change.**
 
@@ -661,7 +661,7 @@ consequence*, since `bias_rom.v`'s presence in `VERILOG_FILES` and the absence o
 `bias_rom_bb.v` are both directly checkable. *Not measured:* the actual area and timing
 cost of Finding A, which is exactly what Phase 1 must establish first.
 
-### D-011: 2026-08-12, CLOSED (timing closed on the final layout), Phase 1A's premise is wrong: the dividers are not on the critical path, `chan_cnt * chan_stride` is
+### D-011: 2026-08-12, CLOSED (setup and hold met at 9 corners on the final layout, docs/evidence/sta_est_9corner_s2b_2026-10-30), Phase 1A's premise is wrong: the dividers are not on the critical path, `chan_cnt * chan_stride` is
 
 **Analysis only. No RTL was changed.** This is the pre-change baseline Phase 1A was
 supposed to have and did not.
@@ -1015,7 +1015,7 @@ attribution.
    driven by a testbench or an off-chip master. The hold result follows from that choice,
    so the choice should be made deliberately and written down, not inherited.
 
-### D-013: 2026-08-13, CLOSED (hold met at all 9 corners on the final layout, worst +0.0643 ns at max_ff), realistic I/O delays cleared all 55 ss-corner hold violations; 7 residuals relocated to tt/ff
+### D-013: 2026-08-13, CLOSED (hold met at all 9 corners on the final layout, worst +0.0643 ns at max_ff, docs/evidence/sta_est_9corner_s2b_2026-10-30), realistic I/O delays cleared all 55 ss-corner hold violations; 7 residuals relocated to tt/ff
 
 `canonical_v5_iodelay` tests D-012's follow-up 1. One SDC change, nothing else:
 `set_input_delay` split to `-max 6.0 / -min 0.3`, `set_output_delay` to
@@ -1479,7 +1479,7 @@ constraint is not an instruction to the tool, and the DEF shows the tool acting
 accordingly. `set_dont_touch` on all 12 instances added to `syn/constraints.sdc`;
 status stays OPEN until a re-run confirms the cells hold their RTL sizes.
 
-### D-019: 2026-08-14, SUPERSEDED (the die uses the OpenRAM macro LEF sizes), macro area density assumption is unsourced and ~6.8x optimistic
+### D-019: 2026-08-14, SUPERSEDED (each SRAM is the PDK macro LEF, 455.3 x 446.46 um, set through MACROS in pnr/openlane/config_final_t1550.json), macro area density assumption is unsourced and ~6.8x optimistic
 
 `scripts/gen_macro_lef.py:3` asserts "Density target 0.4 bits/um2 (OpenRAM sky130
 reference range 0.3-0.5)". No citation exists in the repo. `grep -rni "openram"`
