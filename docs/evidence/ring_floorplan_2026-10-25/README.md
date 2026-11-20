@@ -1,8 +1,8 @@
 # Ring floorplan for Stage 2: c40 with a 10 um macro halo and the antenna ECO (2026-10-25)
 
-Five runs and one post-route ECO decided the Stage 2 floorplan. All use the AXI-fixed RTL (03f732f) at 19 ns with the
+Five runs and one post-route ECO decided the Stage 2 floorplan. All use the AXI-fixed RTL (875d372) at 19 ns with the
 SDCs in syn/. The configs are pnr/openlane/config_ring_c40.json and config_ring_c40_h10.json (1838905), and
-archive/pnr_configs/config_ring_c40_p87.json and pnr/openlane/config_ring_c60.json (f5743bf) for the p87 runs.
+archive/pnr_configs/config_ring_c40_p87.json and pnr/openlane/config_ring_c60.json (4a9ba60) for the p87 runs.
 
 | run | layout | setup max_ss | hold min_ff | max-cap max_ss | antenna nets | DRT iterations | PDN-0110 |
 |---|---|---|---|---|---|---|---|

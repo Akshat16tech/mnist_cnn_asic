@@ -68,7 +68,7 @@ AXI4-Lite, 4-bit byte address, 32-bit data. Responses are always OKAY.
 | 0x8 | pixel data, stored at the address last written to 0xC | bits 3:0 result digit |
 | 0xC | pixel address, 10 bits | 0 |
 
-Channel behaviour since commit 67654a1 (DECISIONS.md DEC-13): AW and W are accepted in
+Channel behaviour since commit d06d506 (DECISIONS.md DEC-13): AW and W are accepted in
 any order and a write takes effect when both have arrived and the B channel is free;
 one read is outstanding at a time, so ARREADY stays low while RVALID is high. The
 signed-off layout has the slave from before that commit, which needs AW and W in the
@@ -89,7 +89,7 @@ Bring-up sequence:
 
 ## Time per image
 
-Measured on the RTL before commit 67654a1, with the testbench host
+Measured on the RTL before commit d06d506, with the testbench host
 (docs/evidence/cycles_per_image_2026-09-27, docs/evidence/layer_cycles_2026-10-02). On
 the RTL with that fix, the 500-image run of 2026-10-22 gives the same poll counts: 68,866
 for every image, 80,561 in test_slow_host and 88,864 in test_stalled_host. Image-load

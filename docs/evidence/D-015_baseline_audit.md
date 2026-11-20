@@ -134,7 +134,7 @@ Finding it requires resolving every violating pin back to its net through the ru
 | `MAGIC_ZEROIZE_ORIGIN` | true | false |
 | `VERILOG_DEFINES` | null | `WEIGHT_HEX_PATH=…` |
 
-`CLOCK_PERIOD` is 30 in both. The ten keys restored by `727d9f9` are **not** in this diff — that
+`CLOCK_PERIOD` is 30 in both. The ten keys restored by `8e1f0ce` are **not** in this diff — that
 commit restored them *to `canonical_v2`'s values*, so they are equal across this pair by
 construction.
 
@@ -160,7 +160,7 @@ empty — yet report different results:**
 | `baseline_v3b` | 2026-08-10 23:11 | −0.534630 | 877 |
 | `canonical_v3_postfix` | 2026-08-12 17:00 | +1.757169 | 883 |
 
-`bc8e8b9` ("0E: one canonical SDC at 30 ns; remove three exceptions that never applied") landed
+`3e42e4f` ("0E: one canonical SDC at 30 ns; remove three exceptions that never applied") landed
 2026-08-12 13:16, between the two runs.
 
 **Config is not a complete description of a run in this repo.** The SDC and RTL move independently of
@@ -204,18 +204,18 @@ confirmed and the fourth is withdrawn** on further evidence (see item 4).
    two documents cannot both be quoted as current.
 
 4. **~~The provenance commit anchors disagree.~~ WITHDRAWN 2026-08-14.** An earlier draft of this
-   entry claimed `submission/PROVENANCE.txt` (`git_commit: 764eb899…`) and `docs/CANONICAL_COMMIT`
-   (`9d6e994e…`) were competing provenance anchors. **That claim is wrong.** Both SHAs resolve to
+   entry claimed `submission/PROVENANCE.txt` (`git_commit: 40a4e478…`) and `docs/CANONICAL_COMMIT`
+   (`e252541f…`) were competing provenance anchors. **That claim is wrong.** Both SHAs resolve to
    real commits and each correctly records a *different* event:
 
-   - `9d6e994e` — 2026-08-02 23:42:52, *"First valid canonical PnR run (canonical_v2)… setup WNS
+   - `e252541f` — 2026-08-02 23:42:52, *"First valid canonical PnR run (canonical_v2)… setup WNS
      +4.909ns"*. This is the commit at which `check_sources.sh` last passed the signoff gate, which
      is exactly what `docs/CANONICAL_COMMIT` is defined to hold. Its quoted +4.909 ns matches
      `canonical_v2`'s measured 4.908737.
-   - `764eb899` — 2026-08-03 00:05:02, the DRV analysis commit. This was `HEAD` when
+   - `40a4e478` — 2026-08-03 00:05:02, the DRV analysis commit. This was `HEAD` when
      `promote_to_submission.sh` ran, which is what that script records by design.
      `submission/PROVENANCE.txt` gives `promoted_at: 2026-08-04T20:22:59+05:30`, and commit
-     `86d1a4b` *"submission: promote from canonical_v2"* is timestamped 2026-08-04 20:22:59 — the
+     `53e4411` *"submission: promote from canonical_v2"* is timestamped 2026-08-04 20:22:59 — the
      same second. The promotion output was therefore committed one commit *after* the SHA it
      records, which is the correct and expected ordering.
 

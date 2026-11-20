@@ -76,12 +76,12 @@ neither to the transform that caused it. That link is inferred, not proven.
 Fanout is constrained with `set_max_fanout` and the resulting tree is reported
 as evidence that it worked.
 
-**Closed 2026-09-23.** Commit `6049f54` removed the three `u_cbsbuf_*` instances
+**Closed 2026-09-23.** Commit `4d243e7` removed the three `u_cbsbuf_*` instances
 together with the eight reset buffers. `conv_bank_sel_w` now drives its three
 consumers directly and the fanout is left to `set_max_fanout 16`
 (the `set_max_fanout` line of `syn/constraints.sdc`) plus `repair_design`. The duplicate-comparator half of
 this entry is not closed here: whether `is_conv2_state` still has a redundant cone
-is settled by commit 6a61a3e, which exports decoded FSM outputs instead.
+is settled by commit a425fd3, which exports decoded FSM outputs instead.
 
 Referenced from: `rtl/control/fsm_controller.v`
 
@@ -153,7 +153,7 @@ unprotected in every run that exists.
 **What changed.** The buffers are gone (see REF-01). Fanout is handled by
 constraint, which is where it belonged.
 
-**Closed 2026-09-23.** Commit `6049f54` deleted every hand-instantiated buffer
+**Closed 2026-09-23.** Commit `4d243e7` deleted every hand-instantiated buffer
 from `rtl/top/mnist_cnn_top.v`. Three counts in this entry did not agree, so for
 the record: the DEF above came from a run whose RTL held twelve buffers, including
 `u_rstbuf_featbuf`, which no longer exists; HEAD held eleven at the time of
@@ -321,7 +321,7 @@ tradeoff.
 The 272,625 um2 in the table above is labelled combinational; the current netlist's combinational area is 267,224 um2 against 56,803 um2 for the ROM alone, so that figure most likely counted all combinational logic in the design, not the ROM.
 
 **Closed 2026-09-26.** Weights moved out of logic into two `sky130_sram_1kbyte_1rw1r_8x1024_8`
-macros on branch `weights-sram` (add1528 onward), so the design has 11 macros. The host streams
+macros on branch `weights-sram` (50b73ae onward), so the design has 11 macros. The host streams
 all 14,344 weight bytes over AXI-Lite for every image, four bytes per 32-bit write at address
 0x4, into a 2,048-byte circular window over the absolute weight address, with bank = address
 bit 10. The loader writes a byte only when it lies within 2,048 of the lowest address still
@@ -365,11 +365,11 @@ bytes would be 13 refills of a 1 KB bank, so the two banks form the 2,048-byte w
 above.
 
 Both engines have unit tests on the new interfaces against the real buffers: tb/test_fc 4/4
-(ec4b952) and tb/test_conv 5/5 (c1d66dd). See DEC-10.
+(c6aba7f) and tb/test_conv 5/5 (4128902). See DEC-10.
 
-**Result 2026-09-26.** On the final RTL (d4b43f6) the 500-image regression scores 497/500 with the
+**Result 2026-09-26.** On the final RTL (1316691) the 500-image regression scores 497/500 with the
 same misses (340, 449 and 460) and agrees with the Python INT8 model on all 500 images
-(docs/evidence/weights_sram_exit_2026-09-26/summary.txt). The first 500-image run, on add1528, gave the
+(docs/evidence/weights_sram_exit_2026-09-26/summary.txt). The first 500-image run, on 50b73ae, gave the
 same result but logged 1,501 SRAM warnings for a same-cycle write and read of one word:
 weight_buffer read both banks every cycle, and the loader's writes at offset 0 met the idle read
 address. Master's 500-image run logged none. Each bank now deselects its read port in the one cycle
@@ -379,7 +379,7 @@ loader stall on the same condition was rejected because it deadlocks at reset, w
 address and the first byte are both 0.
 
 Resynthesis reproduces every netlist bit for bit, but removing comments and simulation-only code
-(b70025a) moved the netlist from 22,164 to 22,661 cells, so cell counts cannot attribute an RTL change
+(02fdd24) moved the netlist from 22,164 to 22,661 cells, so cell counts cannot attribute an RTL change
 smaller than that. The final netlist (027c3a48, 22,929 cells, 11 SRAM) replaces a44935c1; the floorplan
 numbers above were measured on a44935c1.
 
@@ -530,7 +530,7 @@ Referenced from: `rtl/control/fsm_controller.v`
 
 Yosys re-encodes six state registers to one-hot: u_fsm.state, u_fsm.sub,
 u_conv.state, u_conv.num_channels_r, u_fc.state and pool_total. I pinned them to
-their RTL encoding with `(* fsm_encoding = "none" *)` in 04a8c57, hoping
+their RTL encoding with `(* fsm_encoding = "none" *)` in a5cf9bd, hoping
 equivalence checking could then pair the state registers by name. The kill rule,
 written before the run: more than 1% more cells, or any loss of worst slack, and
 the pin comes out.
@@ -538,7 +538,7 @@ the pin comes out.
 An A/B against 2361f43, synthesized the same way: the pin cost 601 cells (+2.0%)
 and 8,328 um2 (+2.6%), and post-repair setup WNS at TT fell from +13.27 ns to
 +11.12 ns (unplaced, no wire RC). Both halves of the rule fired, so the pin was
-reverted in 2d81b63. The rejected alternative was keeping it for formal
+reverted in 8d0ed0f. The rejected alternative was keeping it for formal
 convenience; LIM-05 describes how equivalence checking is handled without it.
 
 Evidence: docs/evidence/fsm_encoding_ab_2026-09-23.txt.
@@ -554,7 +554,7 @@ Branch wip/onehot-fsm-0813 (0d8b4af) was the same idea, recovered from a stash o
 test_conv drives conv_engine.act_in, a port gone since a499c2e (2026-07-08).
 test_fc drives fc_layer.requant_shift, gone since b939795 (2026-08-01). Both
 failed in reset_dut before checking anything, and broken Makefiles hid that for
-weeks. They moved to docs/history/stale_tb_2026-09/ in 5442cf5.
+weeks. They moved to docs/history/stale_tb_2026-09/ in 927f2a0.
 
 Rejected: rewriting them now. The weights move from the ROM port into SRAM next,
 and conv's preload state goes with it, so tests written today would target ports
@@ -565,9 +565,9 @@ Every tb/* now runs after any RTL or testbench change, and a testbench that prin
 no result counts as a failure.
 
 **Closed 2026-09-26.** Both engines have unit tests again, on the SRAM-weight interfaces and
-against the real SRAM buffers rather than behavioral models. tb/test_fc (ec4b952) checks FC1 at
+against the real SRAM buffers rather than behavioral models. tb/test_fc (c6aba7f) checks FC1 at
 base 1224 with 400 taps, FC2 at base 14024 with 32, a neuron that crosses absolute address 2048,
-and two neurons back to back: 4/4, 413 clocks for 400 taps. tb/test_conv (c1d66dd) checks conv1
+and two neurons back to back: 4/4, 413 clocks for 400 taps. tb/test_conv (4128902) checks conv1
 at the first and last positions, conv2 over 8 channels at the first position and with filter
 bases 936 to 1152 that cross into weight bank 1, and conv2 then conv1 back to back: 5/5, 60
 clocks per conv1 start and 438 per conv2 start. Every accumulator matches bias plus the signed
@@ -580,7 +580,7 @@ dot product computed in Python.
 The ledger has no column for the netlist sha256, and its rows are never edited,
 so adding one would rewrite every row. Each synthesis run instead adds one row to
 forensics/netlist_sha256.csv (run, netlist path, sha256, RTL commit), keyed by
-the ledger's run names (2b19476). Its first rows show the A/B baseline and the
+the ledger's run names (86153de). Its first rows show the A/B baseline and the
 current netlist are bit-identical (cb9a875a...), so synthesis of this design is
 deterministic.
 
@@ -602,7 +602,7 @@ The left column has three gaps: 62.18 um from bank 0 to bank 6, 62.18 um from ba
 to bank 7, and 225.38 um from bank 7 to bank 3 (floorplan_analysis_2026-09-25/pin_map.txt).
 Each 62.18 um gap leaves about 22 um for cells after two 20 um halos; the even-spacing
 sweep point measures whether those two slots add congestion. With CORE_AREA 30.36
-32.64 2169.82 2170.56 (d63dda5), the macros sit 0 to 2.34 um inside the core edges they
+32.64 2169.82 2170.56 (9f1c176), the macros sit 0 to 2.34 um inside the core edges they
 face and the image buffer 0.56 um from the right edge, all on the 2.72 um row grid
 (docs/evidence/core_top_row_2026-09-25.txt).
 
@@ -633,7 +633,7 @@ s_wdata and s_rdata each spread over all four edges (pin_map.txt). Kill signal: 
 density 40 still leaves more than 10,000 overflow outside the macro footprints (24,204
 at the baseline), the next suspect is the
 high-fanout nets. The "weight banks by the MACs" arrangement is dropped: those
-macros do not exist while DEC-02 is deferred (552ef5e).
+macros do not exist while DEC-02 is deferred (cd84b51).
 
 Rejected: letting the macro placer choose positions for the control run. It would
 tie macro positions to the netlist and hide the one variable the sweep is built to
@@ -652,7 +652,7 @@ would break all three.
 Now the AW and W channels each have a holding register, so either can arrive
 first; a write commits only when the B channel is free; and ARREADY stays low while
 RVALID is high. The weight-port stall still holds off writes to 0x4 while the
-loader is full. Commit 67654a1.
+loader is full. Commit d06d506.
 
 Checks: four new tests in tb/test_axi (AW before W, W before AW, a second write
 waiting for B, a read held off while R is pending) fail on the old RTL and pass on
@@ -898,11 +898,11 @@ MAGIC_MACRO_STD_CELL_SOURCE changes from macro to PDK. In macro mode Magic place
 
 ## LIM-13  Weight banks placed N; Magic stream-out back to macro mode (supersedes the PDK part of LIM-12)
 
-Run so_6345dd7 used PDK mode. Its KLayout XOR found 16,146,282 differences, all inside the 11 SRAM macros (cp1m and cfom mask layers, licon1, labels, pins, boundary, via): PDK mode redraws the SRAM interiors from Magic's own reading instead of copying the vendor GDS. Macro mode copies the vendor bytes but offsets any flipped instance by one macro dimension per flipped axis: FN moved +455.30 um in x (docs/evidence/magic_macro_mode_2026-09-27), S moved +455.30 um in x and +446.46 um in y (docs/evidence/magic_orientation_S_2026-09-27). N instances are exact. The two weight banks are therefore N at unchanged coordinates, with macro mode (commit 52aa1d4). Cost: their ports face the core edge instead of the logic, so the weight read routes are longer; run 5 STA measures it. Rejected: waiving XOR, and patching instance transforms in the GDS after stream-out. KLAYOUT_XOR_THREADS is 1 after a 10.7 GB XOR peak in run 4. MAGIC_DRC_USE_GDS stays false as in LIM-12.
+Run so_6345dd7 used PDK mode. Its KLayout XOR found 16,146,282 differences, all inside the 11 SRAM macros (cp1m and cfom mask layers, licon1, labels, pins, boundary, via): PDK mode redraws the SRAM interiors from Magic's own reading instead of copying the vendor GDS. Macro mode copies the vendor bytes but offsets any flipped instance by one macro dimension per flipped axis: FN moved +455.30 um in x (docs/evidence/magic_macro_mode_2026-09-27), S moved +455.30 um in x and +446.46 um in y (docs/evidence/magic_orientation_S_2026-09-27). N instances are exact. The two weight banks are therefore N at unchanged coordinates, with macro mode (commit f04cfae). Cost: their ports face the core edge instead of the logic, so the weight read routes are longer; run 5 STA measures it. Rejected: waiving XOR, and patching instance transforms in the GDS after stream-out. KLAYOUT_XOR_THREADS is 1 after a 10.7 GB XOR peak in run 4. MAGIC_DRC_USE_GDS stays false as in LIM-12.
 
 Closed 2026-09-27: run so_2064a48 with the weight banks at N in macro mode has KLayout XOR 0 and all 11 SRAMs at their DEF positions in the GDS (docs/evidence/orientation_N_run5_2026-09-27).
 
-LIM-13 correction (2026-09-27): 16,146,282 above, and in the message of commit 52aa1d4, is the XOR count after 47 of 51 layers. The final total in run so_6345dd7 is 16,770,631 (so_6345dd7.flow.out). The conclusion is unchanged.
+LIM-13 correction (2026-09-27): 16,146,282 above, and in the message of commit f04cfae, is the XOR count after 47 of 51 layers. The final total in run so_6345dd7 is 16,770,631 (so_6345dd7.flow.out). The conclusion is unchanged.
 
 ## LIM-14  The 44 unconstrained endpoints are tie-cell driven; no SDC change
 
@@ -954,5 +954,5 @@ Run so_3660582 (all 9 corners, LIM-23) met setup and hold at every corner, clear
 
 ## Known tool issues (pinned or worked around)
 
-- Magic version. OpenLane 2.3.10 requires Magic below 8.3.606. From 8.3.606 Magic parses the FIXED_BBOX property in lambda, so the flow's scripts (read.tcl line 79, mag_gds.tcl lines 47 and 54) double the macro bounding box and the die boundary: flipped macros land in the wrong place in the Magic GDS and the prBoundary is twice the die (D-050, D-062). Fixed upstream in LibreLane 3.0.0 (PR #887, commit b44bfb4). This repo pins Magic 8.3.489, the version OpenLane 2.3.10 itself pins, and scripts/run_flow.sh refuses any other version (88dfdf9).
+- Magic version. OpenLane 2.3.10 requires Magic below 8.3.606. From 8.3.606 Magic parses the FIXED_BBOX property in lambda, so the flow's scripts (read.tcl line 79, mag_gds.tcl lines 47 and 54) double the macro bounding box and the die boundary: flipped macros land in the wrong place in the Magic GDS and the prBoundary is twice the die (D-050, D-062). Fixed upstream in LibreLane 3.0.0 (PR #887, commit b44bfb4). This repo pins Magic 8.3.489, the version OpenLane 2.3.10 itself pins, and scripts/run_flow.sh refuses any other version (f367f58).
 - ioplace_parser 0.4.0. The published 0.4.0 wheel declares antlr4-python3-runtime >=4.9.0,<4.10.0 but ships a parser generated by ANTLR 4.10.1; under the declared runtime the import fails (TypeError: ord() expected string of length 1, but int found), which stops the custom IO placement step of OpenLane 2.3.10. Workaround here: antlr4-python3-runtime 4.13.2 placed first on PYTHONPATH for flow runs only. Not reported upstream as of 2026-10-06; draft report in docs/upstream/ioplace_parser_0.4.0_antlr.md.

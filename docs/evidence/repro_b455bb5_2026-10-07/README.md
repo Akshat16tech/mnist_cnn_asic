@@ -21,7 +21,7 @@ Not measured on this floorplan: hold at the 9 corners, IR drop and EM, metal den
 
 ## Why p4trial_r2's own signoff is not used
 
-p4trial_r2 started at 11:05 on 2026-10-06 with Magic 8.3 revision 621, before the Magic pin (88dfdf9, 15:37 the same day). Its XOR found 15,035,709 differences, its KLayout DRC log stops without a total and LVS never ran. repro1 uses the same resolved configuration (331 keys, 0 differing) with Magic 8.3.489 and gives XOR 0: confirmed by repro1 (root cause D-062, 88dfdf9), not a new finding.
+p4trial_r2 started at 11:05 on 2026-10-06 with Magic 8.3 revision 621, before the Magic pin (f367f58, 15:37 the same day). Its XOR found 15,035,709 differences, its KLayout DRC log stops without a total and LVS never ran. repro1 uses the same resolved configuration (331 keys, 0 differing) with Magic 8.3.489 and gives XOR 0: confirmed by repro1 (root cause D-062, f367f58), not a new finding.
 
 ## Faults in the chain, corrected here
 
@@ -38,4 +38,4 @@ p4trial_r2 started at 11:05 on 2026-10-06 with Magic 8.3 revision 621, before th
 
 ## Method
 
-A fresh clone of b455bb5 was run with the p4trial_r2 environment (rc_calibration.env, the antlr4 4.13.2 fix for ioplace_parser, nice 10) through scripts/run_flow.sh, which applies the Magic pin. The hybrid Magic DRC ran from master at 92814e5, where scripts/magic_drc_hybrid.sh sources the pin, on repro1's final DEF.
+A fresh clone of b455bb5 was run with the p4trial_r2 environment (rc_calibration.env, the antlr4 4.13.2 fix for ioplace_parser, nice 10) through scripts/run_flow.sh, which applies the Magic pin. The hybrid Magic DRC ran from master at 73f5020, where scripts/magic_drc_hybrid.sh sources the pin, on repro1's final DEF.

@@ -2,7 +2,7 @@
 
 `bash scripts/reproduce_19ns.sh WORKDIR` clones the HEAD of the checkout it runs from into WORKDIR, runs the full flow at 19 ns, applies the post-route ECO, runs signoff and compares the result with the committed p63_19ns_eco evidence. The header of the script lists the stages and the environment variables. WORKDIR must not exist, and the run takes hours.
 
-Run it from the signoff tag, not from the current branch. The branch has the AXI slave fix (67654a1, DECISIONS.md DEC-13), which changes the netlist, so the flow on the branch HEAD cannot match the signed-off layout:
+Run it from the signoff tag, not from the current branch. The branch has the AXI slave fix (d06d506, DECISIONS.md DEC-13), which changes the netlist, so the flow on the branch HEAD cannot match the signed-off layout:
 
 ```bash
 git worktree add ../mnist_19ns signoff-19ns-2026-10-15

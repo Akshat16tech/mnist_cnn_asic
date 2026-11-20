@@ -15,6 +15,6 @@ netlist log; sha256 of both in MANIFEST.sha256.
 ## 2. Netlist digits against the RTL
 gls_subset48_eco2_2026-10-01 compares the netlist with the Python golden model. digits.csv adds
 the RTL digit for the same 48 images from the 500-image RTL regression
-weights_sram_exit_2026-09-26/src/regression_500_d4b43f6.log. rtl/ is unchanged between d4b43f6
+weights_sram_exit_2026-09-26/src/regression_500_d4b43f6.log. rtl/ is unchanged between 1316691
 and ef854d9, the RTL of the signed-off netlist. 48 of 48 equal, including 3, 5 and 9 on images
 340, 449 and 460.

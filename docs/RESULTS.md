@@ -4,7 +4,7 @@ Signed-off design: p63_19ns_eco, clock 19 ns (52.6 MHz), signed off on 2026-10-0
 from a tracked evidence folder named in its section. The previous version of this page (2026-09-26, 30 ns) is in git
 history: git show 5c03d27:docs/RESULTS.md.
 
-The layout was signed off on the RTL before the AXI fix (commit 67654a1). That fix makes the slave accept
+The layout was signed off on the RTL before the AXI fix (commit d06d506). That fix makes the slave accept
 the address and the data in separate cycles, hold a write until the previous response is taken, and refuse a new read
 while one is pending. It passes 4 new split-channel tests and all 50 MNIST images in RTL simulation, and synthesizes to
 2,753 flip-flops (+38) and 196,651 um2 (+0.58 %). It has not been through place and route; until the next signoff,
@@ -64,8 +64,8 @@ signoff above covers the result.
 | Model | Images | Correct vs label | Digit equals INT8 golden |
 |---|---|---|---|
 | INT8 golden model (Python, bit-exact with the RTL) | 10,000 | 9,903 (99.03 %) | reference |
-| RTL f0d3e00 (cocotb, Icarus) | 500 | 497 (99.40 %) | 500 of 500 |
-| RTL with the AXI fix 67654a1 (cocotb, Verilator; docs/evidence/regression_500_2026-10-22.log) | 500 | 497 (99.40 %) | 500 of 500 |
+| RTL 3419679 (cocotb, Icarus) | 500 | 497 (99.40 %) | 500 of 500 |
+| RTL with the AXI fix d06d506 (cocotb, Verilator; docs/evidence/regression_500_2026-10-22.log) | 500 | 497 (99.40 %) | 500 of 500 |
 | Gate level p63_19ns_eco, unit delay | 500 | 497 (99.40 %) | 500 of 500 |
 | Gate level p63_19ns_eco, SDF at max_ss and min_ff | 4 (0, 340, 449, 460) | - | 4 of 4 at both corners, 0 X reads, 0 timing-check violations |
 

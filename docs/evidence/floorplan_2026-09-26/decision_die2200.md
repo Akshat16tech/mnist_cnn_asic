@@ -1,6 +1,6 @@
 # Floorplan decision: die 2,200, ring layout
 
-Date: 2026-09-26. Netlist: 027c3a48 (final RTL d4b43f6, merged to master in 877d835), 22,929 cells, 11 SRAM macros.
+Date: 2026-09-26. Netlist: 027c3a48 (final RTL 1316691, merged to master in 0b9196e), 22,929 cells, 11 SRAM macros.
 Flow: OpenLane 2.3.10, sky130A, density 40, TT corner, run to STA after global routing and antenna repair.
 Sources: src/chain8.log (2,200 ring) and src/chain9.log (2,100 ring, 2,100 grid); earlier die sweep in src/sweep5_chain.log.
 
@@ -8,7 +8,7 @@ Name check: the chosen layout is the **ring** at 2,200. No grid layout was run a
 
 ## Decision
 
-Die 2,200 x 2,200 um, ring layout: eight feature banks on the left, top and bottom edges, the image buffer and both weight banks in a right column (weight banks FN, read-port pins toward the core), standard cells in the centre. Config: `pnr/openlane/config_w11_die2200_fn.json` (38b63d5), macros 50 um inside the core, smallest macro gap 72.32 um.
+Die 2,200 x 2,200 um, ring layout: eight feature banks on the left, top and bottom edges, the image buffer and both weight banks in a right column (weight banks FN, read-port pins toward the core), standard cells in the centre. Config: `pnr/openlane/config_w11_die2200_fn.json` (6073d62), macros 50 um inside the core, smallest macro gap 72.32 um.
 
 ## The three candidates
 

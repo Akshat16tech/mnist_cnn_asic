@@ -12,7 +12,7 @@ Found 2026-09-26 on the chosen floorplan (die 2,200 ring, run p3_die2200_7178e6d
 - Per step (nom_tt): 15,523 after global placement, 220 after CTS and after hold repair (every addr0 and addr1 pin), 228 after post-GRT repair.
 - Both design repair steps end with Remaining 0 (post-GPL: 1,794 buffers in 1,252 nets; post-GRT: 65 buffers in 232 nets), while STA on the same design reports the violations.
 - Drivers of the violating pins were inserted by design repair itself: load_slew 127, wire 101; 137 of them clkbuf_1. SRAM pin capacitance is 6.89 fF on every pin.
-- Not the repair corner: chain 11 (8e8feb4) added nom_tt_025C_1v80 to RSZ_CORNERS (reached step 40's env) and every number was identical to chain 10.
+- Not the repair corner: chain 11 (b4c3bea) added nom_tt_025C_1v80 to RSZ_CORNERS (reached step 40's env) and every number was identical to chain 10.
 - Not hold repair: its endpoints are flops.
 
 ## Not measured

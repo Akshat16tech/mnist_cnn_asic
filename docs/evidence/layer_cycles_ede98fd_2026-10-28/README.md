@@ -1,9 +1,9 @@
-# Clocks per controller state on RTL ede98fd (2026-10-28)
+# Clocks per controller state on RTL 0c99b5e (2026-10-28)
 
 test_layer_cycles (tb/test_top, Verilator) on image 0, back-to-back host. Compared with
 docs/evidence/layer_cycles_2026-10-02, which ran the RTL before the AXI fix.
 
-| state | 2026-10-02 | ede98fd | weight wait (ede98fd) |
+| state | 2026-10-02 | 0c99b5e | weight wait (0c99b5e) |
 |---|---|---|---|
 | LOAD | 2,144 | 2,449 | 2,449 |
 | CONV1 | 95,992 | 95,992 | 0 |

@@ -15,8 +15,8 @@ noise at 99.02% INT8 baseline [re-measured: 99.03% on the current weights, see D
 via `cd tb/test_top && make`.
 
 ### D-007: canonical_v2 replaces both historical runs
-Fresh PnR on commit `1080aeb` (BUG-004-fixed RTL) + committed config
-(`a6c2fbb`). Result: setup WNS +4.909 ns, hold WNS +0.0918 ns, antenna 1/1,
+Fresh PnR on commit `91ba5b2` (BUG-004-fixed RTL) + committed config
+(`86767a7`). Result: setup WNS +4.909 ns, hold WNS +0.0918 ns, antenna 1/1,
 82,636 instances, 1.75 mm² die -- matches `antenna_fix_attempt`'s PPA
 almost exactly. The pooling correctness fix cost nothing in PPA.
 LVS/Magic DRC/KLayout DRC/route DRC all 0. This is the first canonical
@@ -65,9 +65,9 @@ The `ADDR-MAPPED` and `SORTED` diagnostics that would have settled it (lines
 **Bug 3: the log predates every relevant fix.** Decisive, and it makes bugs 1 and
 2 moot. Every one of the 10 images in that run predicts 5: images labelled
 7, 2, 1, 0, 4, 9, 6, 3, 8 included, and only image 6 "passes", because its label
-happens to be 5. That is the AXI-handshake signature of `4fe712a` / `180a1eb` /
-`43ef146`. The run also predates the stale-`weights_all.hex` fix (`1c1f4ca`) and
-the `feature_buffer` 4096→8192 fix (`ee6f716`). Same image, same testbench,
+happens to be 5. That is the AXI-handshake signature of `eb7460a` / `f075bc5` /
+`bf06978`. The run also predates the stale-`weights_all.hex` fix (`e78f847`) and
+the `feature_buffer` 4096→8192 fix (`8e107cd`). Same image, same testbench,
 same cycle count, opposite result:
 
 | Source | Image 0 | Cycles |
@@ -83,18 +83,18 @@ that the thing it was competing to explain does not currently exist as a
 reproducible defect.
 
 **Collateral: mtime is not provenance here.** `sim_pool1.log` is stamped
-2026-08-10 22:10, three minutes *after* `ee6f716`, yet holds pre-fix content,
+2026-08-10 22:10, three minutes *after* `8e107cd`, yet holds pre-fix content,
 much of `logs/` shares that exact timestamp from a bulk restamp. Date a log by its
 content, not its mtime.
 
 **Contrast: `docs/evidence/mismatch_extract.txt` passes the same audit.** Checked
 with the identical method and it holds up. CONV1 `0/5408` bit-exact against a
 golden recomputed live from `dut.u_weight_rom.rom` / `dut.u_bias_rom.mem`, which is
-impossible under `43ef146` or `1c1f4ca`; its monitor at
+impossible under `bf06978` or `e78f847`; its monitor at
 `tb/test_top/test_single_image_trace.py:268-273` is both state-gated
 (`if state == ST_CONV1`) and address-keyed, so neither Bug 1 nor Bug 2 applies; and
 it lacks the `POOL1 HW-vs-GOLDEN` line added by the current uncommitted working-tree
-edit, bounding it to at-or-after `ee6f716`. The every-image-predicts-5 test is
+edit, bounding it to at-or-after `8e107cd`. The every-image-predicts-5 test is
 structurally inapplicable to it: `TESTS=1`, one image, zero `predicted=` lines.
 **CONV1 0/5408 is citable.** Its companion figure `CONV2 421/1936` is real but
 *unattributed*: line 652 builds the CONV2 golden from `golden_pool1`, the software
@@ -119,7 +119,7 @@ postdates the fixes you already made.
     No rule to make target '.../rtl/mac/mac_unit_dbg.v', needed by 'sim_build/Vtop.mk'
 
 `rtl/mac/mac_unit_dbg.v` was deleted from the tree and from git tracking (last
-present at `1080aeb`) but three build files still named it: root `Makefile` lines
+present at `91ba5b2`) but three build files still named it: root `Makefile` lines
 24 and 41, and `tb/test_top/Makefile:9`. So both `cd tb/test_top && make` and
 `make compile_top` were dead, including the exact reproduction recipe D-005 cites
 for 497/500. The three dead references were removed; a clean rebuild then ran to
@@ -261,7 +261,7 @@ passing is the point: the suite discriminates rather than failing loudly on ever
 
 **The fault corrupted only 61 of 1352 POOL1 windows: 4.5%.** A defect that narrow is
 invisible to argmax, which is exactly why this test had to exist. The injection was
-reverted and `rtl/` verified clean against `c74c612` before committing; the faulted
+reverted and `rtl/` verified clean against `c50c5ee` before committing; the faulted
 `sim_build` was cleared so no stale binary can reproduce those failures.
 
 **Stimulus adequacy is asserted, not assumed.** POOL1 window-max position histogram for
@@ -312,7 +312,7 @@ stops mid detailed-route at "70% with 9060 violations". The 32 in both files was
 residue from `run_sweep.sh`'s `sed`, not a considered setting.
 
 **Carry this caveat:** `baseline_v3b`, also 30 ns and also v1, reports setup WNS −0.535 /
-hold WNS −0.160. It differs from canonical_v2 by using real macro views (`a2b9443`). 30 ns
+hold WNS −0.160. It differs from canonical_v2 by using real macro views (`378a5d4`). 30 ns
 closes on canonical_v2's macro views and does *not* close on baseline_v3b's. Never quote a
 closure claim without naming the run.
 
@@ -332,10 +332,10 @@ correcting it moved none of the three. They are quantization noise, not fallout 
 capture bug.
 
 **Provenance.**
-- RTL as compiled: `c74c612` (`rtl/` byte-identical; the `fc_layer` fix itself is `dabdae9`)
+- RTL as compiled: `c50c5ee` (`rtl/` byte-identical; the `fc_layer` fix itself is `d164941`)
 - Log: `docs/evidence/regression_500_postfix_2026-08-12.log` (sha256 `96f9df2584914513…`)
 - 500 images, 12.3 h wall (`44323.79 s`), `tb/test_top`, `TESTCASE=test_real_mnist_images`
-- The `bc8e8b9` SDC change postdates this run but cannot affect it: an SDC constrains
+- The `3e42e4f` SDC change postdates this run but cannot affect it: an SDC constrains
   PnR and STA, not simulation.
 
 **`TESTS=1 PASS=0 FAIL=1` and exit 2 are the expected result, not a broken run.**
@@ -347,7 +347,7 @@ cannot fail, and 497/500 is currently reported by an assertion nobody expects to
 **What this does and does not license.**
 - The 497/500 figure is numerically unchanged, so it is *still true*, but it must be
   re-sourced. `docs/SIGNOFF_MANIFEST.md` cites `/tmp/pool_fix_check.log`, a path outside
-  the repo, from a pre-`dabdae9` run. Regenerate it against this log (item 0D).
+  the repo, from a pre-`d164941` run. Regenerate it against this log (item 0D).
 - `docs/PROVENANCE.md`'s functional-verification section needs the same re-sourcing.
 - Bit-exactness against the golden model (CONV1 0/5408, CONV2 0/1936, POOL2 0/400,
   FC1 0/32, FC2 0/10) is proven on **image 0 only**. 497/500 is an argmax result and,
@@ -405,7 +405,7 @@ not evidence:
   `config.json` verified clean against HEAD.
 
 **Both gates then passed and `canonical_v3_postfix` was launched**: the first PnR run on
-post-`dabdae9` RTL, and the run that unblocks 0D.
+post-`d164941` RTL, and the run that unblocks 0D.
 
 **Score for the two days: four broken checkers, two real defects.**
 
@@ -438,7 +438,7 @@ actually changed cannot produce that: a rigid whole-layout translation with no
 residual is a coordinate-frame difference, not a physical difference.
 
 *Root cause.* `MAGIC_ZEROIZE_ORIGIN: true` has been set in `config.json` continuously
-since the initial commit `d35cf1a` (present at HEAD, line 62). Under `canonical_v2`'s
+since the initial commit `3c47263` (present at HEAD, line 62). Under `canonical_v2`'s
 `FP_SIZING: "relative"` the die origin was already at zero, so zeroizing was a no-op
 and the key had no observable effect for the entire life of the project. `config.json`
 now sets `FP_SIZING: "absolute"` with `DIE_AREA: "0 0 1500 1500"` and
@@ -479,9 +479,9 @@ The alias table is in the installed OpenLane, not in this repo:
 Both migrations reproduce `canonical_v2/resolved.json` exactly.
 
 Scanning every revision of `pnr/openlane/config.json` in order, all three keys were
-present from `d35cf1a` (2026-06-10) through `a6c2fbb` (2026-08-02), and `a6c2fbb` is
-the config D-007 names as the one `canonical_v2` was run from. `e1e0ba8` then dropped
-`FP_IO_MODE` and `GLB_RESIZER_TIMING_OPTIMIZATIONS`; `dc4fbbd` dropped
+present from `3c47263` (2026-06-10) through `86767a7` (2026-08-02), and `86767a7` is
+the config D-007 names as the one `canonical_v2` was run from. `100db97` then dropped
+`FP_IO_MODE` and `GLB_RESIZER_TIMING_OPTIMIZATIONS`; `693bf8a` dropped
 `CTS_SINK_CLUSTERING_SIZE`. Both commits are 2026-08-05 remediation-era cleanups.
 `canonical_v2` is reproducible from a committed config. Its provenance stands.
 
@@ -504,7 +504,7 @@ the config D-007 names as the one `canonical_v2` was run from. `e1e0ba8` then dr
 | `MACRO_PLACEMENT_CFG` | `macro_placement.cfg` | `macro_placement_v2.cfg` |
 
 Only two of these were deliberate: `DESIGN_REPAIR_REMOVE_BUFFERS: false` is the
-documented `f984c49` fix protecting the manual fanout buffers, and
+documented `5fad772` fix protecting the manual fanout buffers, and
 `macro_placement_v2.cfg` accompanies the real macro views. The other ten are
 **silent reversions to OpenLane defaults**, caused by deleting keys from `config.json`
 during the 2026-08-05 cleanups without recording that deletion changes behaviour. A
@@ -513,7 +513,7 @@ deleted key is not a neutral act; it hands the value to whatever the tool's defa
 not cosmetic: they change the netlist and the floorplan.
 
 *Therefore:* `canonical_v3_postfix` is **not** a controlled comparison against
-`canonical_v2`. It confounds the `dabdae9` `fc_layer` fix with ten unintended config
+`canonical_v2`. It confounds the `d164941` `fc_layer` fix with ten unintended config
 changes, so **no PPA or timing delta between the two runs is attributable to the RTL
 fix**, and none should be quoted as such. This supersedes any such comparison made
 before today.
@@ -830,14 +830,14 @@ flip-flop, 29 input port, and **every violating path is an AXI slave port**:
 `s_awaddr[3]` (7 paths), `s_araddr[1]` (4), `s_wdata[2,3,5,6,7,8,9]`, `s_wvalid`. Not one
 internal path fails hold in any run.
 
-The cause is the 0E SDC merge. `canonical_v2` ran against the SDC at `a6c2fbb`:
+The cause is the 0E SDC merge. `canonical_v2` ran against the SDC at `86767a7`:
 
 ```tcl
 set_input_delay  2.0 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
 set_output_delay 2.0 -clock clk [all_outputs]
 ```
 
-The current SDC (`bc8e8b9`) adds a line that did not exist then:
+The current SDC (`3e42e4f`) adds a line that did not exist then:
 
 ```tcl
 set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin Y [all_inputs]
@@ -888,10 +888,10 @@ three independent things at once**:
 1. the ten restored config keys (now equal: no longer a variable),
 2. the **macro views** (`macro_views_v2` + `macro_gds_v2` + `macro_placement_v2.cfg`
    versus v2's originals), and
-3. the **SDC** (`bc8e8b9` with `set_driving_cell`, versus `a6c2fbb` without),
+3. the **SDC** (`3e42e4f` with `set_driving_cell`, versus `86767a7` without),
 
-plus the two deliberately-kept deltas `DESIGN_REPAIR_REMOVE_BUFFERS: false` (`f984c49`)
-and the RTL itself (`dabdae9`'s `fc_layer` fix, which v2 predates).
+plus the two deliberately-kept deltas `DESIGN_REPAIR_REMOVE_BUFFERS: false` (`5fad772`)
+and the RTL itself (`d164941`'s `fc_layer` fix, which v2 predates).
 
 So the strict reading of Result 1 is narrower than "the restore reproduced v2": it is
 "restoring the ten keys recovered setup margin from +1.7572 to +4.7245 **on the current
@@ -969,7 +969,7 @@ responsible**: every one is identical. Diode count actually went *down* slightly
 with a different routing solution.
 
 By elimination, the cause is the remaining v4-vs-v2 deltas from Finding 5: the **macro
-views / macro placement**, the SDC, and the `dabdae9` RTL, all of which change placement
+views / macro placement**, the SDC, and the `d164941` RTL, all of which change placement
 and therefore routing topology. Antenna side-area ratio is a pure routing-geometry
 outcome. *Confidence: high on the exclusions* (direct config comparison); *medium on the
 attribution*, which is elimination plus mechanism, not a controlled experiment. The
@@ -1003,7 +1003,7 @@ consequences and belongs in its own run.
 
 *Confidence: high.* All figures read directly from each run's
 `*stapostpnr*/summary.rpt`, `max_ss_100C_1v60/{max,min}.rpt`, and `resolved.json`; the SDC
-comparison is `git show a6c2fbb:syn/constraints.sdc` against the working tree.
+comparison is `git show 86767a7:syn/constraints.sdc` against the working tree.
 *Falsifier for Result 2:* a run on the current config with `set_driving_cell` removed (or
 with `-min`/`-max` input delays) that still shows I/O hold violations would refute the SDC
 attribution.
@@ -1153,7 +1153,7 @@ sky130 default `TIMING_VIOLATION_CORNERS = ["*tt*"]`, so its 7 residuals split:
 violations, because every one was in an `ss` corner the filter ignored. `canonical_v5_iodelay`
 exits **2** with **7**, because 3 of them happen to land in a gating corner. The gate was
 never measuring how bad hold was: only *where* it was. The Group A widening to
-`["*tt*","*ss*","*ff*"]` (commit `31341c7`) removes this; v5 predates it and could not
+`["*tt*","*ss*","*ff*"]` (commit `ef4e8fb`) removes this; v5 predates it and could not
 benefit.
 
 `Checker.MaxSlewViolations` warned at all eight corners and did **not** gate, confirming the
@@ -1164,7 +1164,7 @@ benefit.
 there is **no `final/` directory**: no GDS, no `metrics.csv`, no DRC / LVS / XOR / antenna
 results for this run. The step-55 STA is unaffected and everything in D-013 and D-013-A
 stands; there is simply no physical result to cite for v5. Anyone wanting v5's GDS must
-re-run it, and after `31341c7` that re-run will gate on `ss` and `ff` too.
+re-run it, and after `ef4e8fb` that re-run will gate on `ss` and `ff` too.
 
 **Measurement hazard: two ways the exit code lied, both mine.**
 
@@ -1287,7 +1287,7 @@ not the post-CTS `0.1`.
 Each is a single-key change and belongs in its own run: the lesson D-009, D-011 and D-012
 have each already taught at cost.
 
-**Do not start either run before deciding what "done" means.** After commit `31341c7`
+**Do not start either run before deciding what "done" means.** After commit `ef4e8fb`
 widened `TIMING_VIOLATION_CORNERS` to `["*tt*","*ss*","*ff*"]`, all seven residuals gate, so
 any re-run that does not clear every one of them fails the flow and produces no `final/`
 (the D-013-B outcome, harder). The widening is correct and should stay; it just means the
@@ -1298,7 +1298,7 @@ next run has to actually fix hold rather than relocate it.
 #### D-013-D: `RSZ_CORNERS` is structurally incapable of fixing this; a verified null result
 
 `canonical_v6_rszcorners` set `RSZ_CORNERS` to the `max_*` triplet: one variable, commit
-`00b6c65`. It failed the same way (`OPENLANE EXIT=2`, gated on hold, no `final/`), and the
+`13b90e5`. It failed the same way (`OPENLANE EXIT=2`, gated on hold, no `final/`), and the
 informative part is that it failed **identically**.
 
 **The manipulation demonstrably took effect.** Both resizer steps received the retargeted
@@ -1372,12 +1372,12 @@ difference each time was reading back the actual value rather than trusting the 
 | Item | Status | Evidence |
 |---|---|---|
 | **0A** Pooling pipeline | **CLOSED** | Gate already met; D-008 also showed the apparent POOL1 defect was three measurement bugs, not RTL. |
-| **0B** Make the test suite capable of failing | **CLOSED** | `20f7b5b`. Five stage sweeps in `tb/test_top/test_single_image_trace.py` converted from logging to asserts. Demonstrated **both ways**: clean → `TESTS=1 PASS=1`, sweeps `0/5408`, `0/1936`, `0/400`, `0/32`+`0/32`, `0/10`; injected CONV1 fault → `MAKE EXIT=2`, `PASS=0 FAIL=1`, `AssertionError: CONV1: 1/5408 … First: (59, 7, 0, 7, 3, 1, 0)`. |
+| **0B** Make the test suite capable of failing | **CLOSED** | `d72678f`. Five stage sweeps in `tb/test_top/test_single_image_trace.py` converted from logging to asserts. Demonstrated **both ways**: clean → `TESTS=1 PASS=1`, sweeps `0/5408`, `0/1936`, `0/400`, `0/32`+`0/32`, `0/10`; injected CONV1 fault → `MAKE EXIT=2`, `PASS=0 FAIL=1`, `AssertionError: CONV1: 1/5408 … First: (59, 7, 0, 7, 3, 1, 0)`. |
 | **0C** False `CONFIRMED:` claims in RTL | **SUPERSEDED** | Unchanged in this pass. |
-| **0D** Signoff manifest | **CLOSED** | `e3d582d`. `gen_signoff.py` extended with fanout/slew/cap/disconnected-pin (all four verified present in `canonical_v4_restore/final/metrics.csv` first), per-corner DRV table, and per-corner setup/hold **violation counts**. Manifest regenerated against `canonical_v4_restore` with zero `NOT FOUND` placeholders. |
-| **0E** Provenance chain | **CLOSED** | One canonical SDC at 30 ns (`bc8e8b9`); D-009 established `canonical_v2` *is* reproducible from a committed config, retracting the suspicion that it was not. |
-| **0F** Repo hygiene | **CLOSED** | `rtl/conv/conv_engine.v.bak` deleted (`c361d51`): a stale duplicate `conv_engine` predating `dabdae9`, exactly the glob hazard repo-notes.md warns about. |
-| **0G** Validate the checkers | **CLOSED** | `flow_guard --check-modules` made a gate that can pass (`ba856ac`); `--check-keys` added (`31341c7`), introspecting 330 OpenLane variables / 117 aliases, shown to fail on the old config and on an injected `FP_IO_MODE`, and to pass on the current one. |
+| **0D** Signoff manifest | **CLOSED** | `45823eb`. `gen_signoff.py` extended with fanout/slew/cap/disconnected-pin (all four verified present in `canonical_v4_restore/final/metrics.csv` first), per-corner DRV table, and per-corner setup/hold **violation counts**. Manifest regenerated against `canonical_v4_restore` with zero `NOT FOUND` placeholders. |
+| **0E** Provenance chain | **CLOSED** | One canonical SDC at 30 ns (`3e42e4f`); D-009 established `canonical_v2` *is* reproducible from a committed config, retracting the suspicion that it was not. |
+| **0F** Repo hygiene | **CLOSED** | `rtl/conv/conv_engine.v.bak` deleted (`a5f1954`): a stale duplicate `conv_engine` predating `d164941`, exactly the glob hazard repo-notes.md warns about. |
+| **0G** Validate the checkers | **CLOSED** | `flow_guard --check-modules` made a gate that can pass (`fbec134`); `--check-keys` added (`ef4e8fb`), introspecting 330 OpenLane variables / 117 aliases, shown to fail on the old config and on an injected `FP_IO_MODE`, and to pass on the current one. |
 | **0H** Restore the broken build paths | **CLOSED** | `cd tb/test_top && make MODULE=test_single_image_trace` runs end-to-end and reports `PASS`: exercised repeatedly under 0B. |
 
 **Two findings from 0D worth carrying forward, because both were silent:**
@@ -1520,7 +1520,7 @@ explicit documented derating.
 
 ### D-020: 2026-08-19, CLOSED, the three macros contained no transistors; replaced with real PDK SRAM
 
-Transcribed from commit `9e03001`, which carried the finding in its message and
+Transcribed from commit `8320b76`, which carried the finding in its message and
 never reached this file. Numbers below marked (c) are from that commit; (v) were
 re-verified 2026-08-27 against `pnr/openlane/runs/grt_probe_03/final/metrics.json`
 and `sky130_sram_1kbyte_1rw1r_8x1024_8.lef`.
@@ -1567,7 +1567,7 @@ the primary sources; the interpretation is not corroborated.
 
 ### D-021: 2026-08-21, the commit subject overstates what the artifacts show
 
-Commit `38e2113` is titled "findings document, GRT_ADJUSTMENT root cause, four
+Commit `fcc0720` is titled "findings document, GRT_ADJUSTMENT root cause, four
 hypotheses refuted". It has **no message body**, and the findings document it
 names has never been located: it is not `docs/FINDINGS.md` (absent), and this
 journal ended at D-019. What the commit actually contains, read 2026-08-27:
@@ -1807,7 +1807,7 @@ image_buffer = 9, which is the current count.**
 **The `0x1FFF` sentinel is not the obstacle.** `act_wr_addr <= 13'h1FFF` is set at
 ST_LOAD and at both CONV entries; the write path pre-increments before the first
 real write, so 0x1FFF+1 wraps to 0. At 12 bits, 0xFFF+1 wraps identically. What
-broke when depth went to 4096 at commit `ee6f716` was **capacity**: 4096 < 5,408,
+broke when depth went to 4096 at commit `8e107cd` was **capacity**: 4096 < 5,408,
 so the last 1,312 CONV1 entries overwrote the first 1,312 and POOL1 read
 corrupted data. Unrelated to the sentinel.
 
@@ -2004,7 +2004,7 @@ Symptom: none in the reports; found by auditing the SDC line by line. The SDC ap
 
 ## D-037: 22% of standard-cell area was hold buffers from one global margin, 2026-09-29
 
-Symptom: 11,722 repair buffers in run 8; 8,543 of them hold buffers, 85,528 um2, 21.9% of standard-cell area. 2,066 were inserted at the CTS-stage repair and 6,477 at the global-route repair, where GRT_RESIZER_HOLD_SLACK_MARGIN was 0.8 ns against an OpenLane default of 0.05. First hypothesis (mine): 0.8 stood in for the fast corner that was not analysed then. Wrong: commit 013c252 set it for 27 input-port hold violations (worst -0.466 ns at max_tt in so_6cb33c4), when hold repair did not cover max_tt. Since run 8 hold repair runs at max_ss, max_tt, nom_tt and min_ff; run 8's input-port hold worst is +0.821 ns with 44 hold cells on input paths. Fix: margin 0.2 ns in run 10 (2.5 times the measured global-route to RCX hold shift of 0.076 ns at tt; OCV is now in the SDC). Evidence: docs/evidence/n3_n5_n7_hold_2026-09-29/hold_and_fanout_rootcause.txt.
+Symptom: 11,722 repair buffers in run 8; 8,543 of them hold buffers, 85,528 um2, 21.9% of standard-cell area. 2,066 were inserted at the CTS-stage repair and 6,477 at the global-route repair, where GRT_RESIZER_HOLD_SLACK_MARGIN was 0.8 ns against an OpenLane default of 0.05. First hypothesis (mine): 0.8 stood in for the fast corner that was not analysed then. Wrong: commit c6e2163 set it for 27 input-port hold violations (worst -0.466 ns at max_tt in so_6cb33c4), when hold repair did not cover max_tt. Since run 8 hold repair runs at max_ss, max_tt, nom_tt and min_ff; run 8's input-port hold worst is +0.821 ns with 44 hold cells on input paths. Fix: margin 0.2 ns in run 10 (2.5 times the measured global-route to RCX hold shift of 0.076 ns at tt; OCV is now in the SDC). Evidence: docs/evidence/n3_n5_n7_hold_2026-09-29/hold_and_fanout_rootcause.txt.
 
 ## D-038: the antenna checker could not see 290 nets into the SRAMs, 2026-09-29
 
@@ -2020,7 +2020,7 @@ Symptom: run 8 reports worst-case IR drop 0.164 mV (0.01%) on VDD at nom_tt for 
 
 ## D-041: the post-route ECO needed two passes and a workaround for a swapMaster crash, 2026-09-30
 
-Symptom: run 10 (so_ef854d9) ended with 41 antenna nets and 50 pins. OpenLane 2.3.10 has no post-route antenna step (D-034). First ECO: 3 slow-corner slew drivers upsized to x2 plus the antenna repair; antenna went 41 to 1 to 0 with 546 diodes and all signoff checks clean (chain so_ef854d9_eco, kept as the fallback). A margin analysis followed: standalone OpenSTA on both final databases at the 3 ss RC corners reproduced the flow exactly. Second (margin) ECO: 22 swaps, antenna 2 to 0 in two loops, 547 diodes. Tool problem found on the way: in OpenROAD ad808fd, swapMaster crashes unless Liberty is read before read_db, and it crashes in the incremental global-route callback, so the script legalizes the swapped cells and runs a full global route (14 s) instead. Result (so_ef854d9_eco2): route DRC, KLayout DRC, hybrid Magic DRC, LVS and XOR 0; antenna 0 nets; worst setup +1.446 ns (max_ss), worst hold +0.089 ns (max_ff), TNS 0 at 9 corners with full OCV derate; 0 standard-cell slew, cap or fanout violations; 58,624 instances (+102, the added diodes); wire length +2.76 %; power 22.813 mW against 22.768 mW. Evidence: docs/evidence/signoff_run10_eco_2026-09-30 (scripts/eco at ac0d10c).
+Symptom: run 10 (so_ef854d9) ended with 41 antenna nets and 50 pins. OpenLane 2.3.10 has no post-route antenna step (D-034). First ECO: 3 slow-corner slew drivers upsized to x2 plus the antenna repair; antenna went 41 to 1 to 0 with 546 diodes and all signoff checks clean (chain so_ef854d9_eco, kept as the fallback). A margin analysis followed: standalone OpenSTA on both final databases at the 3 ss RC corners reproduced the flow exactly. Second (margin) ECO: 22 swaps, antenna 2 to 0 in two loops, 547 diodes. Tool problem found on the way: in OpenROAD ad808fd, swapMaster crashes unless Liberty is read before read_db, and it crashes in the incremental global-route callback, so the script legalizes the swapped cells and runs a full global route (14 s) instead. Result (so_ef854d9_eco2): route DRC, KLayout DRC, hybrid Magic DRC, LVS and XOR 0; antenna 0 nets; worst setup +1.446 ns (max_ss), worst hold +0.089 ns (max_ff), TNS 0 at 9 corners with full OCV derate; 0 standard-cell slew, cap or fanout violations; 58,624 instances (+102, the added diodes); wire length +2.76 %; power 22.813 mW against 22.768 mW. Evidence: docs/evidence/signoff_run10_eco_2026-09-30 (scripts/eco at fd2af44).
 
 ## D-042: D-040 closed: IR drop re-measured with two supply models, 2026-09-30
 
@@ -2028,31 +2028,31 @@ Symptom: D-040. The flow's IR figure (0.162 mV at nom_tt on the signoff database
 
 ## D-043: gate-level runs stopped because Windows went to sleep, not because the netlist hung, 2026-10-01
 
-Symptom: an earlier gate-level run of image 0 on the signoff netlist stopped partway, with a START line and no END line. The same netlist and test, rerun, finished with exit status 0 after 971 s wall and 3,506,340 ns simulated, with simulated time rising steadily to the end: the netlist does not hang (docs/evidence/gls_1img_eco2_2026-09-30). The logs of that first run do not record why it stopped. The cause was seen on the next stop: on 2026-10-01 at 00:56:56 Windows suspended mid-run (event 187, Application API) and stopped a multi-day gate-level simulation. Fix: scripts/run. run_guarded.sh refuses to launch unless Windows reports AC power and the AC lid action is do-nothing, and holds the machine awake for the run's life; power_watch.sh stops each shard at its next finished image when AC is lost or charge is low, so the run resumes from its result files without losing an image. Limit: an explicit sleep request still suspends the machine. Evidence: scripts/run/README.md (e6ad39f).
+Symptom: an earlier gate-level run of image 0 on the signoff netlist stopped partway, with a START line and no END line. The same netlist and test, rerun, finished with exit status 0 after 971 s wall and 3,506,340 ns simulated, with simulated time rising steadily to the end: the netlist does not hang (docs/evidence/gls_1img_eco2_2026-09-30). The logs of that first run do not record why it stopped. The cause was seen on the next stop: on 2026-10-01 at 00:56:56 Windows suspended mid-run (event 187, Application API) and stopped a multi-day gate-level simulation. Fix: scripts/run. run_guarded.sh refuses to launch unless Windows reports AC power and the AC lid action is do-nothing, and holds the machine awake for the run's life; power_watch.sh stops each shard at its next finished image when AC is lost or charge is low, so the run resumes from its result files without losing an image. Limit: an explicit sleep request still suspends the machine. Evidence: scripts/run/README.md (ea301e6).
 
 ## D-044: two wrong readings of the gate-level results, 2026-10-01
 
-Symptom 1: the one-image run's SRAM read trace differed from the RTL trace in one line at 3,506,211 ns, and the first write-up read it as RTL reading weight bank 0 and the netlist bank 1. Wrong: both raw logs contain both bank reads at that time, and in each log one of the two lines is cut off and merged with cocotb's end-of-image message (netlist log line 797,889, RTL log line 797,890). Both simulations read both banks at address 199; the traces are equal, 797,895 lines each. Symptom 2: the 48-image gate-level subset was checked against the Python golden model only, while the claim to make is netlist equals RTL. The RTL digits for the same images come from the 500-image RTL regression regression_500_d4b43f6.log; rtl/ is unchanged from d4b43f6 to ef854d9, the RTL of the signed-off netlist. 48 of 48 equal, including 3, 5 and 9 on images 340, 449 and 460, which the golden model itself gets wrong (D-003). Both corrections are new evidence; the original files are kept. Evidence: docs/evidence/gls_rtl_crosscheck_2026-10-01 (f1bf562), docs/evidence/gls_subset48_eco2_2026-10-01.
+Symptom 1: the one-image run's SRAM read trace differed from the RTL trace in one line at 3,506,211 ns, and the first write-up read it as RTL reading weight bank 0 and the netlist bank 1. Wrong: both raw logs contain both bank reads at that time, and in each log one of the two lines is cut off and merged with cocotb's end-of-image message (netlist log line 797,889, RTL log line 797,890). Both simulations read both banks at address 199; the traces are equal, 797,895 lines each. Symptom 2: the 48-image gate-level subset was checked against the Python golden model only, while the claim to make is netlist equals RTL. The RTL digits for the same images come from the 500-image RTL regression regression_500_d4b43f6.log; rtl/ is unchanged from 1316691 to ef854d9, the RTL of the signed-off netlist. 48 of 48 equal, including 3, 5 and 9 on images 340, 449 and 460, which the golden model itself gets wrong (D-003). Both corrections are new evidence; the original files are kept. Evidence: docs/evidence/gls_rtl_crosscheck_2026-10-01 (efb8323), docs/evidence/gls_subset48_eco2_2026-10-01.
 
 ## D-045: "zero delay" was the wrong name for the gate-level cell models, 2026-10-02
 
-Symptom: the gate-level evidence called the runs zero delay. tb/test_top/Makefile.gls compiles the cell models with -DFUNCTIONAL -DUNIT_DELAY=#1. In sky130_fd_sc_hd.v (open_pdks 0fe599b2) UNIT_DELAY appears 116 times, all on sequential primitives (90 udp_dff, 26 udp_dlatch), timescale 1 ns. So combinational cells switch at zero delay and flip-flop and latch outputs change 1 ns after their edge, against a 10 ns testbench clock, with no SDF. The results stand: 48 of 48 images equal to RTL. A real-delay (SDF) gate-level run is still to do. Evidence: docs/evidence/gls_cell_models_2026-10-02 (d77fa18).
+Symptom: the gate-level evidence called the runs zero delay. tb/test_top/Makefile.gls compiles the cell models with -DFUNCTIONAL -DUNIT_DELAY=#1. In sky130_fd_sc_hd.v (open_pdks 0fe599b2) UNIT_DELAY appears 116 times, all on sequential primitives (90 udp_dff, 26 udp_dlatch), timescale 1 ns. So combinational cells switch at zero delay and flip-flop and latch outputs change 1 ns after their edge, against a 10 ns testbench clock, with no SDF. The results stand: 48 of 48 images equal to RTL. A real-delay (SDF) gate-level run is still to do. Evidence: docs/evidence/gls_cell_models_2026-10-02 (e57fd62).
 
 ## D-046: a flat SPICE run of the whole SRAM macro does not fit on this laptop, 2026-10-01
 
-Symptom: the SRAM ships only a TT Liberty file (LIM-01), so the plan was to measure SS and FF arcs in SPICE. ngspice-36 on the macro's PDK netlist (14,076 lines, 9,457 subcircuit instances, flattened), tt, 1.8 V, .tran 5p 45n, three saved vectors, under a 3,000,000 kB address-space cap: it ran 11,887 s and stopped with "malloc: Internal Error: can't allocate 6627 bytes", with no measurement. Resident memory grew from about 669 MB at 2 min to 2,980,588 kB, growing with simulated time although only three vectors were saved. Found afterwards in the deck: .tran 5p caps the time step at 5 ps over the whole run, two write cycles precede the read, and the .meas edge counts would likely not have triggered even on a finished run. Next deck: edge counts that match the clock, a larger step, stored data by .ic, a single read, and a cost probe before any full run. Evidence: docs/evidence/sram_spice_feasibility_2026-10-01 (0ad7360).
+Symptom: the SRAM ships only a TT Liberty file (LIM-01), so the plan was to measure SS and FF arcs in SPICE. ngspice-36 on the macro's PDK netlist (14,076 lines, 9,457 subcircuit instances, flattened), tt, 1.8 V, .tran 5p 45n, three saved vectors, under a 3,000,000 kB address-space cap: it ran 11,887 s and stopped with "malloc: Internal Error: can't allocate 6627 bytes", with no measurement. Resident memory grew from about 669 MB at 2 min to 2,980,588 kB, growing with simulated time although only three vectors were saved. Found afterwards in the deck: .tran 5p caps the time step at 5 ps over the whole run, two write cycles precede the read, and the .meas edge counts would likely not have triggered even on a finished run. Next deck: edge counts that match the clock, a larger step, stored data by .ic, a single read, and a cost probe before any full run. Evidence: docs/evidence/sram_spice_feasibility_2026-10-01 (b7e1229).
 
 ## D-047: one placement run is not a timing measurement, 2026-10-01
 
-Symptom: the same synthesized netlist (byte-identical in every run) at a 20 ns clock, timed after global-route repair at ss_100C_1v60, gives worst setup -2.857 / -2.446 / -2.647 ns at placement density 39 / 40 / 41 %, TNS -15.199 / -12.545 / -12.888 ns. Only placement differs. Mean -2.650 ns, range 0.411 ns, standard deviation 0.206 ns; in all three the five worst endpoints are among the conv image-address flops _27194_ to _27199_. Density 40 is the best of the three, so comparing one run of a changed design against -2.446 ns would be biased against the change. Rule from here: an RTL change is timed as the mean over the same three densities against -2.650 ns and counts as a gain only above 0.411 ns, and the image-address flops must leave the five worst endpoints. A tree that removes one unused wire gives an identical netlist and the identical -2.446 ns: for a given netlist the flow is deterministic. Evidence: branch phase2-addr, docs/evidence/phase2_noise_20ns_2026-10-01 (3cb0379).
+Symptom: the same synthesized netlist (byte-identical in every run) at a 20 ns clock, timed after global-route repair at ss_100C_1v60, gives worst setup -2.857 / -2.446 / -2.647 ns at placement density 39 / 40 / 41 %, TNS -15.199 / -12.545 / -12.888 ns. Only placement differs. Mean -2.650 ns, range 0.411 ns, standard deviation 0.206 ns; in all three the five worst endpoints are among the conv image-address flops _27194_ to _27199_. Density 40 is the best of the three, so comparing one run of a changed design against -2.446 ns would be biased against the change. Rule from here: an RTL change is timed as the mean over the same three densities against -2.650 ns and counts as a gain only above 0.411 ns, and the image-address flops must leave the five worst endpoints. A tree that removes one unused wire gives an identical netlist and the identical -2.446 ns: for a given netlist the flow is deterministic. Evidence: branch phase2-addr, docs/evidence/phase2_noise_20ns_2026-10-01 (b68db04).
 
 ## D-048: the signoff checkers were tested with planted faults, 2026-10-02
 
-Symptom: none; a clean DRC, LVS or STA report proves nothing until the same check is shown to fail on a known fault. Three faults planted in copies of the signoff database, each run through the unchanged signoff check. DRC: a met1 spacing violation at x 9.93 to 11.07 um, y 10.07 to 10.17 um in copies of the GDS and DEF; KLayout reports 1 m1.2 there and 0 elsewhere (816 s), hybrid Magic 2 met1.2 there and 0 elsewhere (678 s). LVS: input A of X_34984_ (and3_1) moved from net3060 to a new net in a copy of the extracted SPICE; Netgen reports "Netlists do not match", 30,805 nets against 30,804, and names both nets (48 s), where the real database matches uniquely. STA: the clock period cut from 30.0 to 27.0 ns in a copy of the SDC; worst setup -1.5535 ns against 1.4465 ns, exactly 3.0 ns lower, on the same path _42633_ to _42816_, with hold and the minimum period (28.55 ns) unchanged. Problem found while building the DRC fault: the prBoundary shape (235/4) covers the whole die and blocked the "planting area is empty" check. Evidence: docs/evidence/drc_canary_2026-10-01 (d77fa18), lvs_canary_2026-10-02 (aedadf7), sta_canary_2026-10-02 (5b33a1c).
+Symptom: none; a clean DRC, LVS or STA report proves nothing until the same check is shown to fail on a known fault. Three faults planted in copies of the signoff database, each run through the unchanged signoff check. DRC: a met1 spacing violation at x 9.93 to 11.07 um, y 10.07 to 10.17 um in copies of the GDS and DEF; KLayout reports 1 m1.2 there and 0 elsewhere (816 s), hybrid Magic 2 met1.2 there and 0 elsewhere (678 s). LVS: input A of X_34984_ (and3_1) moved from net3060 to a new net in a copy of the extracted SPICE; Netgen reports "Netlists do not match", 30,805 nets against 30,804, and names both nets (48 s), where the real database matches uniquely. STA: the clock period cut from 30.0 to 27.0 ns in a copy of the SDC; worst setup -1.5535 ns against 1.4465 ns, exactly 3.0 ns lower, on the same path _42633_ to _42816_, with hold and the minimum period (28.55 ns) unchanged. Problem found while building the DRC fault: the prBoundary shape (235/4) covers the whole die and blocked the "planting area is empty" check. Evidence: docs/evidence/drc_canary_2026-10-01 (e57fd62), lvs_canary_2026-10-02 (2547e2a), sta_canary_2026-10-02 (d2a2e97).
 
 ## D-049: TNS 0 measured, not assumed, 2026-10-02
 
-Symptom: the standalone timing table showed the flow's TNS and called the standalone TNS 0 by definition, because every worst slack is positive. A column that can only print 0 proves nothing. The committed per-corner scripts, rerun with total and worst negative slack and report_tns, give setup and hold TNS 0.0000 at all 9 corners with worst slacks equal to the committed table to 4 decimals, and setup TNS -4.8226 ns on the 27.0 ns clock fault of D-048. Scope: the same OpenSTA engine, database, SPEF and SDC as the flow through its own script, so this shows the numbers reproduce; it is not a second-tool signoff. Evidence: docs/evidence/sta_tns_2026-10-02 (34cce43).
+Symptom: the standalone timing table showed the flow's TNS and called the standalone TNS 0 by definition, because every worst slack is positive. A column that can only print 0 proves nothing. The committed per-corner scripts, rerun with total and worst negative slack and report_tns, give setup and hold TNS 0.0000 at all 9 corners with worst slacks equal to the committed table to 4 decimals, and setup TNS -4.8226 ns on the 27.0 ns clock fault of D-048. Scope: the same OpenSTA engine, database, SPEF and SDC as the flow through its own script, so this shows the numbers reproduce; it is not a second-tool signoff. Evidence: docs/evidence/sta_tns_2026-10-02 (a4f2f55).
 
 ## D-050: the Magic GDS boundary was twice the die because of a unit mismatch, 2026-10-02
 
@@ -2174,7 +2174,7 @@ OpenLane 2.3.10 runs synthesis as `yosys -y <script.py>`. On the signoff laptop 
 
 Measured: all 24 synthesis logs on disk, including the reproduction runs r19 and repro1, start with Yosys 0.46 (git sha1 e97731b9); a `-y` probe through the wrapper prints the same banner; the image tag resolves to digest sha256:37c3bd4ea0534a276cb2deb88d601044857bad2807b9bc5b36efe9d02c62624e.
 
-Decision: the wrapper is tracked as scripts/tools/yosys_docker_wrapper.sh and pinned by digest (c6b36d6). reproduce_19ns.sh stops before the flow unless `yosys -y` reports 0.46, records both routes in deps.txt and fails if the synthesis log does not show 0.46. The committed deps.txt files stay as recorded; docs/REPRODUCE.md says which line is wrong and why.
+Decision: the wrapper is tracked as scripts/tools/yosys_docker_wrapper.sh and pinned by digest (ecf5863). reproduce_19ns.sh stops before the flow unless `yosys -y` reports 0.46, records both routes in deps.txt and fails if the synthesis log does not show 0.46. The committed deps.txt files stay as recorded; docs/REPRODUCE.md says which line is wrong and why.
 
 Evidence: docs/evidence/yosys_route_2026-10-14.
 
@@ -2196,30 +2196,30 @@ Evidence: docs/evidence/clock_latency_hold_19ns_2026-10-14.
 
 tb/test_pool/test_pool.py sorted every feature_buffer write by the FSM state in the same cycle. The requantizer writes land two cycles after the FSM issues them (the three-stage requantizer in fsm_controller.v), so the last conv1 writes, addresses 5406 and 5407, arrive with the FSM already in state 3 (POOL1), and the last conv2 writes, 1934 and 1935, in state 5 (POOL2). The monitor dropped them, and the conv1 and conv2 checks reported mismatches on exactly those addresses.
 
-The RTL was right: the same writes are in the buffer, and test_top matches the golden digit on all 50 images. The fix is in the test. A write is filed under the last conv state if it lands within 16 cycles after that state. test_pool 5/5 after the change (1ed941e).
+The RTL was right: the same writes are in the buffer, and test_top matches the golden digit on all 50 images. The fix is in the test. A write is filed under the last conv state if it lands within 16 cycles after that state. test_pool 5/5 after the change (71ba355).
 
 ## D-069: the AXI4-Lite slave needed address and data in the same cycle, 2026-10-22
 
 A review of rtl/axi/axi_lite_slave.v against the AXI4-Lite channel rules found three gaps. A write completed only when AWVALID and WVALID were high together; a new write was not held back while BVALID waited for BREADY; and ARREADY could rise while RVALID was still high. The testbenches always drive address and data in the same cycle, so no test had failed.
 
-I wrote the four tests first (AW before W, W before AW, a second write waiting for B, a read held off while R is pending), and all four failed on the old RTL. The fix (67654a1) gives AW and W their own holding registers, commits a write only when B is free, and keeps ARREADY low while RVALID is high. test_axi 8/8, and test_top 50 of 50 before and after. Synthesis goes from 2,715 to 2,753 flip-flops. The signed-off layout still has the old slave (DECISIONS.md DEC-13, WAIVERS.md W-AXI).
+I wrote the four tests first (AW before W, W before AW, a second write waiting for B, a read held off while R is pending), and all four failed on the old RTL. The fix (d06d506) gives AW and W their own holding registers, commits a write only when B is free, and keeps ARREADY low while RVALID is high. test_axi 8/8, and test_top 50 of 50 before and after. Synthesis goes from 2,715 to 2,753 flip-flops. The signed-off layout still has the old slave (DECISIONS.md DEC-13, WAIVERS.md W-AXI).
 
 ## D-070: CI failed at checkout inside the OpenLane image, 2026-10-22
 
 The synthesis workflow ran the whole job inside the openlane2 image. GitHub's runner starts its own Node inside the job container for actions such as checkout, and in this image that failed at once: `exec /__e/node24/bin/node: no such file or directory`. No step after checkout ran.
 
-The workflow now runs on the runner itself. Checkout, cache and artifact upload run there, and volare and OpenLane run in the pinned image through `docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp`, with the PDK in /home/runner/pdk (4e04c56). A local run of the same commands passed first; GitHub run 39658578253 then passed with 2,753 flip-flops and RESULT PASS.
+The workflow now runs on the runner itself. Checkout, cache and artifact upload run there, and volare and OpenLane run in the pinned image through `docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp`, with the PDK in /home/runner/pdk (904d216). A local run of the same commands passed first; GitHub run 39658578253 then passed with 2,753 flip-flops and RESULT PASS.
 
 
 ## D-071: Input hold at the slow corner padded the AXI write decode, 2026-10-23
 
-p82_19ns_iomodel (a4311f2) moved the AXI input delays onto the clock tree: -min 0.3 + 0.954 = 1.254 ns, -max 6.0 + 3.459 = 9.459 ns, from the insertion measured on p81. It passed DRC, LVS and XOR with setup +0.403 ns at max_ss (p81 +0.617) and 828 hold buffers (p81 767). The worst setup path, s_awaddr[1] to _29537_, still carried 4 dlygate4sd3_1 cells: 4.76 ns of the 11.12 ns after the input delay.
+p82_19ns_iomodel (c5ac69a) moved the AXI input delays onto the clock tree: -min 0.3 + 0.954 = 1.254 ns, -max 6.0 + 3.459 = 9.459 ns, from the insertion measured on p81. It passed DRC, LVS and XOR with setup +0.403 ns at max_ss (p81 +0.617) and 828 hold buffers (p81 767). The worst setup path, s_awaddr[1] to _29537_, still carried 4 dlygate4sd3_1 cells: 4.76 ns of the 11.12 ns after the input delay.
 
 STA on p82's final odb and SPEF shows what each cell was for. Without its delay cells the s_awaddr[1] branch through hold2515 and hold61 has +0.279 ns hold slack at min_ff and -0.802 ns at max_ss. s_wdata[29] to _29537_ through hold146 is -0.815 ns at max_ss without padding, and the worst hold path in the design at max_ss, s_awvalid to _29545_, is +0.354 ns with hold64 and -0.726 ns without it. Only hold147 fixes a fast-corner path, the feedback of _29537_ onto itself (+0.050 ns at min_ff without it). One -min input delay serves every corner, while the capture flops get their clock 2.5 to 3.5 ns late at ss, so short input paths fail hold there and the padding lands on the setup-critical path at the corner where each cell costs about 1 ns.
 
-The slave let s_awaddr, s_wdata and s_bready reach wr_go and the register decode in the cycle the handshake finished. A write now takes effect from aw_addr_q and w_data_q the cycle after both halves are held and B is empty (03f732f). The AXI inputs reach only the hold registers, the readies, s_bvalid and the read-channel registers. Each write now ends one clock later; image 0 is done after 69,526 status polls, 68,866 before. test_axi 8/8, test_pool 5/5, test_real_mnist 6 passed and 1 skipped with 50 of 50, test_coverage_gaps 3/3 and test_layer_cycles 1/1 pass on the new slave; the 500-image run gives 497/500 with the same misses on 340, 449 and 460, and 500/500 equal to the INT8 model (docs/evidence/regression_500_2026-10-24.log).
+The slave let s_awaddr, s_wdata and s_bready reach wr_go and the register decode in the cycle the handshake finished. A write now takes effect from aw_addr_q and w_data_q the cycle after both halves are held and B is empty (875d372). The AXI inputs reach only the hold registers, the readies, s_bvalid and the read-channel registers. Each write now ends one clock later; image 0 is done after 69,526 status polls, 68,866 before. test_axi 8/8, test_pool 5/5, test_real_mnist 6 passed and 1 skipped with 50 of 50, test_coverage_gaps 3/3 and test_layer_cycles 1/1 pass on the new slave; the 500-image run gives 497/500 with the same misses on 340, 449 and 460, and 500/500 equal to the INT8 model (docs/evidence/regression_500_2026-10-24.log).
 
-p83_19ns_axireg (03f732f, same SDC) passes DRC, LVS and XOR with setup +1.865 ns at max_ss and hold +0.107 ns at max_ff. The worst setup path is now flop to flop, _29106_ to _29184_, and its 3 delay cells are hold fixes: hold3189 and hold130 sit on the feedback of _29106_ and _29184_ onto themselves, which have +0.176 and +0.048 ns at min_ff without them, under the 0.2 ns margin; hold129 is one of 3 cells on s_wdata[30] to _29184_, -0.886 ns at max_ss without them. The worst hold path at max_ss is now s_araddr[0] to _31718_, a pin-to-register path. Hold buffers went from 828 to 896; where the extra ones sit was not counted. The ECO for the 226 max-slew violations and 31 antenna nets has not been run on this layout.
+p83_19ns_axireg (875d372, same SDC) passes DRC, LVS and XOR with setup +1.865 ns at max_ss and hold +0.107 ns at max_ff. The worst setup path is now flop to flop, _29106_ to _29184_, and its 3 delay cells are hold fixes: hold3189 and hold130 sit on the feedback of _29106_ and _29184_ onto themselves, which have +0.176 and +0.048 ns at min_ff without them, under the 0.2 ns margin; hold129 is one of 3 cells on s_wdata[30] to _29184_, -0.886 ns at max_ss without them. The worst hold path at max_ss is now s_araddr[0] to _31718_, a pin-to-register path. Hold buffers went from 828 to 896; where the extra ones sit was not counted. The ECO for the 226 max-slew violations and 31 antenna nets has not been run on this layout.
 
 ## D-072: Ring floorplan with a 10 um macro halo and a post-route antenna ECO, 2026-10-25
 

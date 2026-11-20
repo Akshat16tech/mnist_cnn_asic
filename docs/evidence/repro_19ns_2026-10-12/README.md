@@ -1,6 +1,6 @@
 # One-command reproduction of the 19 ns signoff database (2026-10-12)
 
-`bash scripts/reproduce_19ns.sh ~/scratch/repro19`, run from the repo at 77bbe95, cloned that commit, recorded the tools
+`bash scripts/reproduce_19ns.sh ~/scratch/repro19`, run from the repo at e6cd21f, cloned that commit, recorded the tools
 (deps.txt), ran the full flow at 19 ns (59 min), applied the strike 2b post-route ECO from scripts/eco/strike2b
 (26 min; 217 swaps; antenna 24, 1, 0 after the route and two repair loops; 567 diodes), ran signoff from the ECO state
 (33 min), hybrid Magic DRC (11 min) and the 11 STA runs (9 corners with the SS/FF SRAM estimate libraries, 2 TT

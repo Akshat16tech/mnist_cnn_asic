@@ -1,6 +1,6 @@
 # Where the 19 ns rebuild first differs from the reference run (2026-10-12)
 
-The one-command rebuild (docs/evidence/repro_19ns_2026-10-12, run r19 of 77bbe95) used the same RTL, the same 331-key
+The one-command rebuild (docs/evidence/repro_19ns_2026-10-12, run r19 of e6cd21f) used the same RTL, the same 331-key
 configuration and the same constraints as the reference full flow p51_19ns: after removing the two tree roots only
 PNR_SDC_FILE and SIGNOFF_SDC_FILE differ, and those files are identical without comments. first_divergence.sh compared both runs
 step by step (74 steps each, same names and order): the metrics in each step's state_out.json and the hashes of the

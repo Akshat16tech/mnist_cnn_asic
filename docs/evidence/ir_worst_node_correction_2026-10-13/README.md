@@ -1,6 +1,6 @@
 # Correction: location of the worst static IR-drop node at 19 ns (2026-10-13)
 
-This corrects one sentence of docs/evidence/ir_em_19ns_2026-10-08/README.md (commit 41b0ad6, line 43). That file is
+This corrects one sentence of docs/evidence/ir_em_19ns_2026-10-08/README.md (commit 66ed889, line 43). That file is
 evidence and is not edited; this folder and its ledger row supersede the location it gives.
 
 What line 43 says: the worst node "is now at (796.26, 1112.48) um (clkbuf_5_21__f_clk, default)", in the paragraph

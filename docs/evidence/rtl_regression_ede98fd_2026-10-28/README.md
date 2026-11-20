@@ -1,9 +1,9 @@
-# RTL regression on 500 MNIST images, RTL ede98fd (2026-10-27 and 2026-10-28)
+# RTL regression on 500 MNIST images, RTL 0c99b5e (2026-10-27 and 2026-10-28)
 
-The RTL with the AXI fix and the w_block register (ede98fd; no rtl/ change since, checked against HEAD).
+The RTL with the AXI fix and the w_block register (0c99b5e; no rtl/ change since, checked against HEAD).
 Verilator, cocotb 2.0.1, tb/test_top.
 
-- Images 0 to 494: test_real_mnist_images with N_IMAGES=500 in the worktree at 15dc04d (same RTL), 2026-10-27
+- Images 0 to 494: test_real_mnist_images with N_IMAGES=500 in the worktree at dc21d38 (same RTL), 2026-10-27
   14:42 to 21:01. The 6 h make timeout killed it during image 495, so that run has no TESTS= line
   (regress500_ede98fd.log.gz).
 - Images 495 to 499: test_gls_list with IMG_LIST=495,...,499 on the same RTL build, 2026-10-28,

@@ -2,7 +2,7 @@
 
 Base run p51_19ns (19 ns point of the period sweep, Phase 2 RTL, adopted floorplan). Every strike starts from the same
 database, the input of detailed routing (43-openroad-resizertimingpostgrt), and uses the committed ECO scripts
-scripts/eco/antenna_post_route.sh and .tcl (ac0d10c). Strikes 2 and 2b source insert.tcl just before legalization.
+scripts/eco/antenna_post_route.sh and .tcl (fd2af44). Strikes 2 and 2b source insert.tcl just before legalization.
 After the edit: full global route, full detailed route, antenna repair loops, signoff from Odb.RemoveRoutingObstructions
 with the 19 ns SDC, hybrid Magic DRC, and 9-corner STA with the SS/FF SRAM estimate libraries plus two TT controls.
 eco_tool_diffs.txt shows every line changed against the committed scripts and the signoff chain.

@@ -2,7 +2,7 @@
 
 counts.sh reads the run folders p119_final_t1550 and p119_final_t1550_s2b and the repo, and changes nothing. counts.txt is its output, with each command above its result.
 
-The run's resolved.json is dated 2026-10-28 19:36. The last commit that touches rtl/ is 0c99b5e (27 Oct), rtl/ tree 568846fc. rtl_and_sdc_of_record.txt shows that this tree is the one recorded as ede98fd, and names the two SDC files the run read.
+The run's resolved.json is dated 2026-10-28 19:36. The last commit that touches rtl/ is 0c99b5e (27 Oct), rtl/ tree 568846fc. rtl_and_sdc_of_record.txt shows that this tree is the one recorded as 0c99b5e, and names the two SDC files the run read.
 
 The synthesis netlist and the final netlist both have 2,753 flops.
 

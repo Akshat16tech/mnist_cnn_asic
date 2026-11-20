@@ -1,6 +1,6 @@
 # Phase 2 baseline (before the address-generation rewrite)
 
-Built on 2026-10-01 at commit bf8aaf0 from committed files only; no tool was run.
+Built on 2026-10-01 at commit 8f69b0e from committed files only; no tool was run.
 
 ## Area per module (hierarchical synthesis, plain synth + abc on the TT library)
 
