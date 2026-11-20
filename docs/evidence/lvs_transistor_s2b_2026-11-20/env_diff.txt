@@ -1,0 +1,6 @@
+74c74
+< set ::env(MAGIC_EXT_USE_GDS) 0
+---
+> set ::env(MAGIC_EXT_USE_GDS) 1
+81a82
+> set ::env(MAGIC_EXT_ABSTRACT_CELLS) {^sky130_sram_1kbyte_1rw1r_8x1024_8$ ^sky130_fd_sc_hd__conb_1$ ^sky130_fd_sc_hd__diode_2$}

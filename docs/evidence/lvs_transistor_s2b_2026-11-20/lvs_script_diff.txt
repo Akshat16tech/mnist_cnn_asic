@@ -1,0 +1,14 @@
+1c1
+< set circuit1 [readnet spice /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/21-magic-spiceextraction/mnist_cnn_top.spice]
+---
+> set circuit1 [readnet spice /home/ak_4682/s_lvsgds489b_2026-11-20/mnist_cnn_top.spice]
+11,12c11,12
+< puts "Reading SPICE netlist file '/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice'..."
+< readnet spice /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice $circuit2
+---
+> puts "Reading SPICE netlist file '/home/ak_4682/s_lvsgds489b_2026-11-20/lvs_cells.spice'..."
+> readnet spice /home/ak_4682/s_lvsgds489b_2026-11-20/lvs_cells.spice $circuit2
+14c14
+< lvs "$circuit1 mnist_cnn_top" "$circuit2 mnist_cnn_top" /home/ak_4682/.local/lib/python3.10/site-packages/openlane/scripts/netgen/setup.tcl /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/23-netgen-lvs/reports/lvs.netgen.rpt -blackbox -json
+---
+> lvs "$circuit1 mnist_cnn_top" "$circuit2 mnist_cnn_top" /home/ak_4682/.local/lib/python3.10/site-packages/openlane/scripts/netgen/setup.tcl /home/ak_4682/s_lvsgds489b_2026-11-20/lvs/reports/lvs.netgen.rpt -blackbox -json
