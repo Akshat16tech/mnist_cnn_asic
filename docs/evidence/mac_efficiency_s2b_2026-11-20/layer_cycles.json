@@ -1,0 +1,56 @@
+[
+ {
+  "image": 0,
+  "label": 7,
+  "digit": 7,
+  "start_to_done_clocks": 347627,
+  "clocks_per_state": {
+   "LOAD": 2449,
+   "CONV1": 95992,
+   "POOL1": 5414,
+   "CONV2": 217316,
+   "POOL2": 1606,
+   "FC1": 24369,
+   "FC2": 470,
+   "ARGMAX": 11
+  },
+  "fc_sub_start_wait_clocks": {
+   "FC1": 11121,
+   "FC2": 10
+  },
+  "transitions": [
+   [
+    0,
+    "LOAD"
+   ],
+   [
+    2449,
+    "CONV1"
+   ],
+   [
+    98441,
+    "POOL1"
+   ],
+   [
+    103855,
+    "CONV2"
+   ],
+   [
+    321171,
+    "POOL2"
+   ],
+   [
+    322777,
+    "FC1"
+   ],
+   [
+    347146,
+    "FC2"
+   ],
+   [
+    347616,
+    "ARGMAX"
+   ]
+  ]
+ }
+]
