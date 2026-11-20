@@ -1,0 +1,45 @@
+== run3_sdf_max_ss_100C_1v60_12_canary
+RESULT image=0 digit=x expected=7 MISMATCH polls=69527 x_reads=1 time_ns=4247095000 rdata=0000000000000000000000000000xxxx
+65000 force _29394_.Q=0 D=0 rst=1
+77000 released _29394_.Q=0 D=0 rst=1
+violations 71046 rss 192148 kB
+== run3_sdf_max_ss_100C_1v60_15.5_i0
+RESULT image=0 digit=7 expected=7 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000111
+84000 force _29394_.Q=0 D=0 rst=1
+100000 released _29394_.Q=0 D=0 rst=1
+violations 0 rss 192084 kB
+== run3_sdf_max_ss_100C_1v60_15.5_i340
+RESULT image=340 digit=3 expected=3 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000011
+84000 force _29394_.Q=0 D=0 rst=1
+100000 released _29394_.Q=0 D=0 rst=1
+violations 0 rss 192056 kB
+== run3_sdf_max_ss_100C_1v60_15.5_i449
+RESULT image=449 digit=5 expected=5 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000101
+84000 force _29394_.Q=0 D=0 rst=1
+100000 released _29394_.Q=0 D=0 rst=1
+violations 0 rss 192056 kB
+== run3_sdf_max_ss_100C_1v60_15.5_i460
+RESULT image=460 digit=9 expected=9 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000001001
+84000 force _29394_.Q=0 D=0 rst=1
+100000 released _29394_.Q=0 D=0 rst=1
+violations 0 rss 192140 kB
+== run3_sdf_min_ff_n40C_1v95_15.5_i0
+RESULT image=0 digit=7 expected=7 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000111
+84000 force _29394_.Q=0 D=0 rst=1
+100000 released _29394_.Q=0 D=0 rst=1
+violations 0 rss 190492 kB
+== run3_sdf_min_ff_n40C_1v95_15.5_i340
+RESULT image=340 digit=3 expected=3 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000011
+84000 force _29394_.Q=0 D=0 rst=1
+100000 released _29394_.Q=0 D=0 rst=1
+violations 0 rss 190608 kB
+== run3_sdf_min_ff_n40C_1v95_15.5_i449
+RESULT image=449 digit=5 expected=5 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000101
+84000 force _29394_.Q=0 D=0 rst=1
+100000 released _29394_.Q=0 D=0 rst=1
+violations 0 rss 190188 kB
+== run3_sdf_min_ff_n40C_1v95_15.5_i460
+RESULT image=460 digit=9 expected=9 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000001001
+84000 force _29394_.Q=0 D=0 rst=1
+100000 released _29394_.Q=0 D=0 rst=1
+violations 0 rss 190612 kB
