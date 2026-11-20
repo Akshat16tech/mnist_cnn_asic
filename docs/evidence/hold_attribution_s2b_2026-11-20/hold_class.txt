@@ -1,0 +1,29 @@
+hold paths 2810
+by class
+   2697  flop to flop
+     89  port to flop
+     24  flop to sram
+by endpoint group (top 15)
+   1283  u_conv
+    640  u_fsm
+    167  u_axi
+    154  u_fc
+     61  conv_out_3_w
+     59  conv_out_2_w
+     53  conv_out_1_w
+     52  conv_out_0_w
+     46  ld_word
+     43  unnamed flop
+     32  fc_out_acc_w
+     24  sram u_img_buf.u_sram
+     21  pool_wr_addr_r
+     14  fc_rom_addr_w
+     12  fc_act_rd_addr_w
+by cell type and area (um2)
+   2779  sky130_fd_sc_hd__dlygate4sd3_1      27816.7
+     15  sky130_fd_sc_hd__clkbuf_4             112.6
+      6  sky130_fd_sc_hd__clkbuf_8              82.6
+      5  sky130_fd_sc_hd__buf_4                 37.5
+      4  sky130_fd_sc_hd__buf_2                 20.0
+      1  sky130_fd_sc_hd__buf_6                 11.3
+total hold cell area um2 28080.7
