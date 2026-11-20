@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# power_watch.sh PGID LOG CSV=PATTERN [CSV=PATTERN ...]
+# power_watch.sh PGID LOG [CSV=PATTERN ...]  (no CSV: only the critical stop applies)
 # Watches Windows power while a sharded run (process group PGID) works.
 # AC lost, or charge below LOW: warn at once (log + wall), then stop each shard as soon as
 # its CSV gains a row (its current image finished). A shard is stopped by TERM (KILL after
@@ -8,10 +8,11 @@
 # Env: POLL (30 s), LOW (30 %), CRIT (15 %), GRACE (30 s), WALL (1 = also wall the warning),
 #      POWER_CMD (test hook; must print "True|False PERCENT").
 set -u
-if [ $# -lt 3 ]; then echo "usage: power_watch.sh PGID LOG CSV=PATTERN [CSV=PATTERN ...]"; exit 2; fi
+if [ $# -lt 2 ]; then echo "usage: power_watch.sh PGID LOG [CSV=PATTERN ...]"; exit 2; fi
 PG=$1; LOG=$2; shift 2
 POLL=${POLL:-30}; LOW=${LOW:-30}; CRIT=${CRIT:-15}; GRACE=${GRACE:-30}; WALL=${WALL:-1}
 PSH=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
+if [ -z "${POWER_CMD:-}" ] && [ ! -x "$PSH" ]; then echo "$(date '+%F %T') no WSL power watch ($PSH not found)" >> "$LOG"; exit 0; fi
 power() {
   if [ -n "${POWER_CMD:-}" ]; then bash -c "$POWER_CMD"
   else "$PSH" -NoProfile -Command "\$b=Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus; \$w=Get-CimInstance Win32_Battery; '' + \$b.PowerOnline + ' ' + \$w.EstimatedChargeRemaining" 2>/dev/null

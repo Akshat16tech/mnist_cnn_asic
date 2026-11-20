@@ -6,6 +6,7 @@
 # runs the command in its own process group, starts WATCHER as "bash WATCHER PGID LOGFILE",
 # waits for the group to end, then releases the keep-awake. Everything is logged to LOGDIR/guard_NAME.log.
 # Windows %TEMP% is read from cmd.exe unless W (WSL path) and WW (Windows path) are set.
+# Without /mnt/c/Windows (not WSL) it runs the command directly and logs that the guard is off.
 # Limit: system-required blocks idle sleep, not an explicit sleep request (Start > Sleep).
 set -u
 if [ $# -lt 5 ] || [ "$4" != "--" ]; then
@@ -17,6 +18,13 @@ mkdir -p "$L"
 PS=${PS:-/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe}
 P=${P:-/mnt/c/Windows/System32/powercfg.exe}
 CMD=${CMD:-/mnt/c/Windows/System32/cmd.exe}
+if [ ! -x "$PS" ]; then
+  echo "$(date '+%F %T') no WSL power guard ($PS not found): running without the AC, lid and keep-awake checks" >> "$L/guard_$NAME.log"
+  echo "no WSL power guard: running directly"
+  setsid "$@" > "$L/run_$NAME.out" 2>&1 < /dev/null &
+  PG=$!; echo "$PG" > "$L/pgid_$NAME"; wait "$PG"; rc=$?
+  echo "$(date '+%F %T') group $PG ended rc $rc" >> "$L/guard_$NAME.log"; exit $rc
+fi
 WW=${WW:-$(cd /mnt/c && "$CMD" /c 'echo %TEMP%' 2>/dev/null | tr -d '\r')}
 W=${W:-$(wslpath -u "$WW" 2>/dev/null)}
 G="$L/guard_$NAME.log"
