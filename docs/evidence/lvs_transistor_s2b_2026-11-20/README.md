@@ -18,6 +18,10 @@ Top level: 24,468 devices and 24,320 nets on both sides. Circuits match uniquely
 
 Canary: canary2.py renames net3571 to canary_open on one pin of Xhold340 (sky130_fd_sc_hd__dlygate4sd3_1) in a copy of the extracted netlist. The same LVS on that copy gives 24,321 nets against 24,320, MISMATCH, and Top level cell failed pin matching.
 
+## Device count against step 23
+
+The flow's LVS (step 23) reports 24,471 devices on each side; this run reports 24,468. In step 23 Netgen merges parallel instances at the top level (Merged 152365 parallel devices, report line 6247), which leaves fill_1 (22218->1), tapvpwrvgnd_1 (22782->1) and fill_2 (3702->1) as one device each (lines 6254 to 6262). In this run Netgen flattens the same three cells as unmatched subcells (lvs.netgen.rpt lines 6735 to 6737), so they drop out of the count. The other 247 classes have the same instance counts in both runs.
+
 ## Runs
 
 lvs4.sh ran the extraction and stopped before Netgen: run_guarded.sh refused to start it because the laptop was on battery (lvs4.log, REFUSED line). lvs4b.sh ran Netgen and the canary on the same extraction, 11:27:38 to 11:29:48 on 20 Nov 2026.
