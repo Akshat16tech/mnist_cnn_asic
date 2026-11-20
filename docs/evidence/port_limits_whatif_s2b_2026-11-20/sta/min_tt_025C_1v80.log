@@ -1,0 +1,41 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+A06 guard vclk_host input ports 45
+[WARNING STA-0450] virtual clock vclk_host can not be propagated.
+worst slack 4.5716
+worst slack 0.2596
+BEGIN cap
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+wire153/X                               0.20    0.25   -0.05 (VIOLATED)
+wire113/X                               0.20    0.24   -0.04 (VIOLATED)
+wire150/X                               0.20    0.24   -0.04 (VIOLATED)
+wire146/X                               0.20    0.23   -0.03 (VIOLATED)
+clkbuf_5_21__f_clk/X                    0.20    0.23   -0.03 (VIOLATED)
+clk                                     0.20    0.23   -0.03 (VIOLATED)
+wire1182/X                              0.20    0.22   -0.02 (VIOLATED)
+wire151/X                               0.20    0.22   -0.02 (VIOLATED)
+wire1187/X                              0.20    0.22   -0.02 (VIOLATED)
+wire159/X                               0.20    0.22   -0.02 (VIOLATED)
+max_length1171/X                        0.20    0.22   -0.02 (VIOLATED)
+wire114/X                               0.20    0.22   -0.02 (VIOLATED)
+wire108/X                               0.20    0.22   -0.02 (VIOLATED)
+max_length1173/X                        0.20    0.21   -0.01 (VIOLATED)
+wire2442/X                              0.20    0.21   -0.01 (VIOLATED)
+max_length1183/X                        0.20    0.21   -0.01 (VIOLATED)
+wire106/X                               0.20    0.21   -0.01 (VIOLATED)
+max_length1198/X                        0.20    0.21   -0.01 (VIOLATED)
+max_length1166/X                        0.20    0.21   -0.01 (VIOLATED)
+max_length1176/X                        0.20    0.21   -0.01 (VIOLATED)
+wire2443/X                              0.20    0.21   -0.01 (VIOLATED)
+max_length1196/X                        0.20    0.21   -0.01 (VIOLATED)
+wire149/X                               0.20    0.21   -0.01 (VIOLATED)
+max_length1193/X                        0.20    0.21   -0.01 (VIOLATED)
+clkbuf_5_23__f_clk/X                    0.20    0.20   -0.00 (VIOLATED)
+wire116/X                               0.20    0.20   -0.00 (VIOLATED)
+clkbuf_5_10__f_clk/X                    0.20    0.20   -0.00 (VIOLATED)
+
+END cap
