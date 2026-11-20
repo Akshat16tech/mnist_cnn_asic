@@ -1,0 +1,7 @@
+stage | step | setup ws | setup start -> end | hold ws | hold start -> end
+global placement, before repair | p119_final_t1550/30-openroad-stamidpnr | -66.8158 | _29162_ -> _30240_ | -1.8653 | s_wdata[15] -> _29178_
+after CTS | p119_final_t1550/35-openroad-stamidpnr-1 | +4.3063 | u_feat_buf.g_sram[3].u_sram -> _29783_ | -0.6925 | s_arvalid -> _29256_
+after CTS resizer (hold repair) | p119_final_t1550/37-openroad-stamidpnr-2 | +3.7731 | s_araddr[1] -> _31727_ | +0.2651 | s_araddr[0] -> _31728_
+after GRT resizer | p119_final_t1550/44-openroad-stamidpnr-3 | +3.6435 | s_araddr[1] -> _31727_ | +0.3293 | _29253_ -> u_img_buf.u_sram
+post-route, before ECO | p119_final_t1550/56-openroad-stapostpnr/nom_tt_025C_1v80 | +3.6044 | s_araddr[1] -> _31727_ | +0.2917 | _31716_ -> _30352_
+s2b signoff (ECO) | p119_final_t1550_s2b/11-openroad-stapostpnr/nom_tt_025C_1v80 | +3.6474 | s_araddr[1] -> _31727_ | +0.2793 | _31713_ -> _29303_
