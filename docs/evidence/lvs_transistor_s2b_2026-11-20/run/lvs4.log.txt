@@ -1,0 +1,44 @@
+magic pin: /home/ak_4682/tools/magic-8.3.489/bin/magic 8.3.489
+start Fri Nov 20 10:42:42 AM IST 2026
+magic /home/ak_4682/tools/magic-8.3.489/bin/magic 8.3.489
+== env diff
+74c74
+< set ::env(MAGIC_EXT_USE_GDS) 0
+---
+> set ::env(MAGIC_EXT_USE_GDS) 1
+81a82
+> set ::env(MAGIC_EXT_ABSTRACT_CELLS) {^sky130_sram_1kbyte_1rw1r_8x1024_8$ ^sky130_fd_sc_hd__conb_1$ ^sky130_fd_sc_hd__diode_2$}
+== extraction
+Magic 8.3 revision 489 - Compiled on Tue Oct  6 02:01:43 PM IST 2026.
+sky130_sram_1kbyte_1rw1r_8x1024_8 matched with the expression '^sky130_sram_1kbyte_1rw1r_8x1024_8$'
+sky130_fd_sc_hd__conb_1 matched with the expression '^sky130_fd_sc_hd__conb_1$'
+sky130_fd_sc_hd__diode_2 matched with the expression '^sky130_fd_sc_hd__diode_2$'
+-rw-r--r-- 1 ak_4682 ak_4682 10446043 Nov 20 11:06 /home/ak_4682/s_lvsgds489b_2026-11-20/mnist_cnn_top.spice
+special_nfet lines renamed 209 cells black-boxed 2 ['sky130_fd_sc_hd__conb_1', 'sky130_fd_sc_hd__diode_2']
+== lvs script diff
+1c1
+< set circuit1 [readnet spice /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/21-magic-spiceextracti
+---
+> set circuit1 [readnet spice /home/ak_4682/s_lvsgds489b_2026-11-20/mnist_cnn_top.spice]
+11,12c11,12
+< puts "Reading SPICE netlist file '/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf83109
+< readnet spice /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs
+---
+> puts "Reading SPICE netlist file '/home/ak_4682/s_lvsgds489b_2026-11-20/lvs_cells.spice'..."
+> readnet spice /home/ak_4682/s_lvsgds489b_2026-11-20/lvs_cells.spice $circuit2
+14c14
+< lvs "$circuit1 mnist_cnn_top" "$circuit2 mnist_cnn_top" /home/ak_4682/.local/lib/python3.10/site-packages/openlane/scr
+---
+> lvs "$circuit1 mnist_cnn_top" "$circuit2 mnist_cnn_top" /home/ak_4682/.local/lib/python3.10/site-packages/openlane/scr
+REFUSED: needs ac=Online and lid_ac=0x00000000 (ac=Offline lid_ac=0x00000000)
+== lvs
+grep: /home/ak_4682/runlogs/run_lvs489b_lvs.out: No such file or directory
+== failed cells
+grep: /home/ak_4682/s_lvsgds489b_2026-11-20/lvs/reports/lvs.netgen.rpt: No such file or directory
+0
+before Xhold340 net3571 u_conv.wbank_1\[13\]\[7\] VDD VSS VSS VDD sky130_fd_sc_hd__dlygate4sd3_1
+after  Xhold340 canary_open u_conv.wbank_1\[13\]\[7\] VDD VSS VSS VDD sky130_fd_sc_hd__dlygate4sd3_1
+patched True
+grep: /home/ak_4682/runlogs/run_lvs489b_lvs.out: No such file or directory
+canary skipped: lvs did not match or no plant
+end Fri Nov 20 11:07:21 AM IST 2026

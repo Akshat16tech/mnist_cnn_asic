@@ -26,4 +26,4 @@ The extraction warnings are port pairs shorted inside the OpenRAM cells (GND and
 
 ## Files
 
-lvs4.sh, lvs4b.sh, lvs_cells.py and canary2.py are the scripts as run. env_diff.txt and lvs_script_diff.txt show what differs from the flow's step 21 and step 23 inputs. logs/ holds the two chain logs, the Netgen logs of both runs and the canary patch. lvs.netgen.rpt.gz is the main report. large_files.sha256 lists the extracted netlist, the canary netlist and lvs_cells.spice, which are not kept here.
+lvs4.sh, lvs4b.sh, lvs_cells.py and canary2.py are the scripts as run. env_diff.txt and lvs_script_diff.txt show what differs from the flow's step 21 and step 23 inputs. run/ holds the two chain logs, the Netgen logs of both runs and the canary patch. lvs.netgen.rpt.gz is the main report. large_files.sha256 lists the extracted netlist, the canary netlist and lvs_cells.spice, which are not kept here.
