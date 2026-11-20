@@ -30,4 +30,4 @@ nsd and nsdm. Both KLayout decks call GDS layer 93/44 nsdm (sky130A.lydrc line 1
 
 ## Diode count
 
-antenna_diodes_count in final/metrics.json is 443. 42-openroad-repairantennas of p119_final_t1550 wrote it, and no later step updates it, including all 20 steps of the s2b signoff run. The layout has more diodes: 490 diode_2 cells after 43-openroad-resizertimingpostgrt of p119_final_t1550, and 615 in the final DEF of s2b, all named ANTENNA. 615 is the count of record. diode_counts.txt has the counts and the commands.
+antenna_diodes_count in final/metrics.json is 443. 42-openroad-repairantennas of p119_final_t1550 wrote it, and no later step updates it, including all 20 steps of the s2b signoff run. The layout has more diodes: 490 diode_2 cells in the DEF that step 42 itself writes (its 1-diodeinsertion substep), and in every later DEF of p119_final_t1550, and 615 in the final DEF of s2b, all named ANTENNA. 615 is the count of record. diode_counts.txt has the counts and the commands.
