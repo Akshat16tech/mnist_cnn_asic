@@ -423,10 +423,10 @@ retraction above. The measuring apparatus in this repo has been wrong more often
 than the RTL, but not always, and the cost of assuming otherwise is that the one
 true signal gets filed as noise.
 
-### D-009: 2026-08-12, OPEN, `canonical_v3_postfix` differs from `canonical_v2` by a rigid +90 nm origin shift, and by eleven other config keys nobody intended to change
+### D-009: 2026-08-12, CLOSED (answered by canonical_v4_restore below), `canonical_v3_postfix` differs from `canonical_v2` by a rigid +90 nm origin shift, and by eleven other config keys nobody intended to change
 
 Two separate findings. The first explains the GDS diff and is closed. The second is
-worse than the first and is why this entry stays OPEN.
+worse than the first and is why this entry stayed open until canonical_v4_restore.
 
 **Finding 1: the layer XOR is a rigid translation, not a layout change.**
 
@@ -564,7 +564,7 @@ hold-clean result this project has.
 neutral. It raises the priority of restoring the drifted keys, which remains the next
 run and is still **not done**.
 
-### D-010: 2026-08-12, OPEN, the 455 lint warnings are 441 generated-file noise and 14 real ones; two have physical consequences
+### D-010: 2026-08-12, CLOSED (fixes and the remaining warnings in docs/evidence/lint_fix_2026-10-15), the 455 lint warnings are 441 generated-file noise and 14 real ones; two have physical consequences
 
 **Nothing was fixed under this entry.** This is a measurement record only. `bias_rom`
 in particular is a Phase 1 item and is to be **measured before it is changed**, see
@@ -661,7 +661,7 @@ consequence*, since `bias_rom.v`'s presence in `VERILOG_FILES` and the absence o
 `bias_rom_bb.v` are both directly checkable. *Not measured:* the actual area and timing
 cost of Finding A, which is exactly what Phase 1 must establish first.
 
-### D-011: 2026-08-12, OPEN, Phase 1A's premise is wrong: the dividers are not on the critical path, `chan_cnt * chan_stride` is
+### D-011: 2026-08-12, CLOSED (timing closed on the final layout), Phase 1A's premise is wrong: the dividers are not on the critical path, `chan_cnt * chan_stride` is
 
 **Analysis only. No RTL was changed.** This is the pre-change baseline Phase 1A was
 supposed to have and did not.
@@ -1015,7 +1015,7 @@ attribution.
    driven by a testbench or an off-chip master. The hold result follows from that choice,
    so the choice should be made deliberately and written down, not inherited.
 
-### D-013: 2026-08-13, OPEN, realistic I/O delays cleared all 55 ss-corner hold violations; 7 residuals relocated to tt/ff
+### D-013: 2026-08-13, CLOSED (hold met at all 9 corners on the final layout, worst +0.0643 ns at max_ff), realistic I/O delays cleared all 55 ss-corner hold violations; 7 residuals relocated to tt/ff
 
 `canonical_v5_iodelay` tests D-012's follow-up 1. One SDC change, nothing else:
 `set_input_delay` split to `-max 6.0 / -min 0.3`, `set_output_delay` to
@@ -1054,7 +1054,7 @@ outcome.
 
 ---
 
-#### OPEN ITEM D-013-A: the residual 7 hold violations in tt/ff
+#### D-013-A, closed with D-013: the residual 7 hold violations in tt/ff
 
 **This design is not hold-clean overall.** The violations did not disappear; they
 **relocated out of the ss corners and shrank by an order of magnitude**: worst
@@ -1437,7 +1437,7 @@ registered at each of the three img_rd_en/img_rd_addr sites, which would recreat
 a sync-drift bug between the three copies). Post-fix: `logs/0B_assert_check.log`
 reports CONV2 0/1936, and Roadmap v3:133 cites the same.
 
-### D-018: 2026-08-14, OPEN, the manual buffer trees were re-sized by the resizer; DESIGN_REPAIR_REMOVE_BUFFERS is not sizing protection
+### D-018: 2026-08-14, OPEN (not re-checked on the final layout), the manual buffer trees were re-sized by the resizer; DESIGN_REPAIR_REMOVE_BUFFERS is not sizing protection
 
 `RESET_TREE.md` and the STEP 7 comments in `mnist_cnn_top.v` document a
 deliberately hand-sized reset tree (buf_16 for conv, buf_4 elsewhere) and a
@@ -1479,7 +1479,7 @@ constraint is not an instruction to the tool, and the DEF shows the tool acting
 accordingly. `set_dont_touch` on all 12 instances added to `syn/constraints.sdc`;
 status stays OPEN until a re-run confirms the cells hold their RTL sizes.
 
-### D-019: 2026-08-14, OPEN, macro area density assumption is unsourced and ~6.8x optimistic
+### D-019: 2026-08-14, SUPERSEDED (the die uses the OpenRAM macro LEF sizes), macro area density assumption is unsourced and ~6.8x optimistic
 
 `scripts/gen_macro_lef.py:3` asserts "Density target 0.4 bits/um2 (OpenRAM sky130
 reference range 0.3-0.5)". No citation exists in the repo. `grep -rni "openram"`
@@ -1513,7 +1513,7 @@ to bound where that trend stops. Neither closes 6.8x.
 `output_path` `pnr/openlane/weight_rom_macro` does not exist) and carries
 `num_words = 53760` against the actual weight_rom depth of 14344.
 
-**Status.** OPEN. All three macro areas derive from this constant, so die area,
+**Status.** Superseded, see the heading. All three macro areas derive from this constant, so die area,
 utilization, and every PPA figure downstream of the floorplan are affected. Closing
 it requires either a real OpenRAM run (installed at ~/OpenRAM, never invoked) or an
 explicit documented derating.
@@ -1594,7 +1594,7 @@ experiment.
 commit subject is not a finding: it asserts a conclusion with no traceable
 evidence, which is the failure mode D-015 documented for `PROVENANCE.md`.
 
-### D-022: 2026-08-26, OPEN, the sram line refuses global routing; the cause is macro spacing, not memory
+### D-022: 2026-08-26, CLOSED (D-027), the sram line refuses global routing; the cause is macro spacing, not memory
 
 **Symptom, four independent observations.**
 
@@ -1645,7 +1645,7 @@ activates both banks on one instance.
 784 x 8 = 6,272 flops against 2,511 current sequential cells is a 3.5x clock-tree
 sink increase, and macro count was never the variable. Spacing was.
 
-**Status.** OPEN. `GRT_MACRO_EXTENSION` stays at 0 so channel width is the only
+**Status.** Closed by D-027. `GRT_MACRO_EXTENSION` stays at 0 so channel width is the only
 variable under test. Whether 245 um clears GRT-0118 is unverified.
 
 ### D-023: 2026-08-27, the canonical line is retired, and three gates were found unwired
@@ -1887,7 +1887,7 @@ edge) or met4 (top and bottom). This is consistent with the LEF shipping neither
 `sky130_sram_1kbyte_1rw1r_8x1024_8.lef`. It is a property of a PDK part, not of
 this design.
 
-**Status.** Global routing: CLOSED, zero overflow. Detailed routing: OPEN,
+**Status.** Global routing: CLOSED, zero overflow. Detailed routing: open then, route DRC 0 on the final layout;
 bounded to macro pin access, not congestion. Evidence:
 `docs/evidence/grt_zero_overflow_perimeter.txt`,
 `docs/evidence/macro_placement_perimeter_PASSING.cfg`.
@@ -2014,7 +2014,7 @@ Symptom: the flow's warnings say the SRAM LEF has 34 input pins without antenna 
 
 Symptom: run 8 had 10 / 2 / 2 non-SRAM slew violations at max / nom / min ss. Raising the resizer slew margins from 5/10 to 20/20 (LIM-24) gave 5 / 8 / 5 in run 9: fewer at max_ss, more at the other two. The violators were 2 nets across all ss corners, driven by weak multi-input cells (nor4_1 at 0.822 ns, a2111oi_1 at 0.750 ns) with 2 to 3 loads each: they met the pre-route target and crossed 0.75 ns after detailed routing, where no repair runs. Run 9 also had one fanout net at 17 (12 logic loads plus 5 antenna diodes). Fix for run 10: PnR-only max transition 0.6 ns and max fanout 10, signoff limits unchanged at 0.75 ns and 16. Both slews are inside the Liberty's 1.5 ns limit, so timing numbers were valid either way. Evidence: docs/evidence/signoff_run9_2026-09-29.
 
-## D-040: OPEN: reported IR drop assumes an ideal supply on every top strap, 2026-09-29
+## D-040: closed in D-042: reported IR drop assumes an ideal supply on every top strap, 2026-09-29
 
 Symptom: run 8 reports worst-case IR drop 0.164 mV (0.01%) on VDD at nom_tt for a design drawing about 23 mW. OpenLane's irdrop.tcl runs with VSRC_LOC_FILES unset, so OpenROAD places voltage sources across the top power layer, as if a chip-level grid fed every strap; it uses the nominal SPEF and default switching activity. The number is valid only for that assumption. Open: repeat on run 10 with sources only at the core edge, and with electromigration enabled (the tech LEF has DC and AC current-density limits; analyze_power_grid has -enable_em).
 
