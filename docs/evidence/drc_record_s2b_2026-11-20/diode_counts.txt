@@ -1,0 +1,8 @@
+# diode_2 cells per DEF and the antenna_diodes_count metric, 2026-11-20
+ pnr/openlane/runs/p119_final_t1550/42-openroad-repairantennas/*.def
+490 pnr/openlane/runs/p119_final_t1550/43-openroad-resizertimingpostgrt/mnist_cnn_top.def
+490 pnr/openlane/runs/p119_final_t1550/final/def/mnist_cnn_top.def
+615 pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def
+# command: grep -c 'sky130_fd_sc_hd__diode_2' DEF
+metric final/metrics.json: 443
+metric 42-openroad-repairantennas state_out.json: 443
