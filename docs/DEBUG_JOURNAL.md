@@ -15,7 +15,7 @@ noise at 99.02% INT8 baseline [re-measured: 99.03% on the current weights, see D
 via `cd tb/test_top && make`.
 
 ### D-007: canonical_v2 replaces both historical runs
-Fresh PnR on commit `91ba5b2` (BUG-004-fixed RTL) + committed config
+Fresh PnR on commit `91ba5b2` (BUG-004-fixed RTL; BUG-004 is the max-pool path error that commit 91ba5b2 corrected) + committed config
 (`86767a7`). Result: setup WNS +4.909 ns, hold WNS +0.0918 ns, antenna 1/1,
 82,636 instances, 1.75 mm² die -- matches `antenna_fix_attempt`'s PPA
 almost exactly. The pooling correctness fix cost nothing in PPA.
@@ -2274,3 +2274,16 @@ ctsss built the same 297 clock buffers as p89_19ns_ring_c40h10. At max_ss the wh
 cd50 built 423 clock buffers. After the ECO the SRAM pin spread at max_ss fell from 0.7618 to 0.5227 ns and setup skew from 1.3702 to 1.2940 ns, and hold at max_ss rose from +0.1278 to +0.3774 ns, but min_ff stayed at +0.1396 against +0.1402, so the worst hold did not move. It also brought six max-fanout violations, all on level-5 clock buffers (clkbuf_5_*__f_clk) driving 18 to 21 loads against 16, a worst SRAM clock pin slew of 0.7773 ns, over the 0.75 ns signoff limit, and 1.5 % more standard-cell area (297,190 against 292,735 um2).
 
 Neither run meets the plan's exits, and Stage 2 keeps the p90 CTS settings. The worst SRAM clock pin on p90 is feature 4 clk0 at 0.6697 ns; clknet_5_21 drives feature 4 and 5 clk0 directly and clknet_5_0 feature 0 and 1. The vendor Liberty characterises SRAM inputs only up to 0.04 ns, and all 56 of its tables are flat along that axis (dout1 from clk1 is 0.363, 0.392 and 0.508 ns by load only; din0 setup is 0.103 and hold -0.056 ns everywhere), so clock slew at these pins changes no SRAM timing in STA. The real limit is that the model has no slew sensitivity at all, which LIM-15 already states for the address pins.
+
+## D-077: Hold repair margins on the p90 tree, GRT hold margin set to 0.15, 2026-10-27
+
+Three runs changed only the resizer hold margins of p90_19ns_ring_c40h10_ant and kept its clock tree. Clock arrivals and netlist hold-cell counts are in docs/evidence/cts_sram_leaves_2026-10-27/clkcmp_2026-10-27/summary.tsv; worst hold and setup are from each run's final/metrics.json.
+
+| Run | PL hold margin | GRT hold margin | Hold cells in netlist | Worst hold (ns) | Worst setup (ns) |
+|---|---|---|---|---|---|
+| p90_19ns_ring_c40h10_ant | 0.1 | 0.2 | 3268 | 0.1278 | 2.2569 |
+| p112_19ns_ring_c40h10_pl000_ant | 0 | 0.2 | 3272 | 0.0112 | 2.3316 |
+| p112_19ns_ring_c40h10_pl005_ant | 0.05 | 0.2 | 3199 | 0.1443 | 2.3051 |
+| p113_19ns_ring_c40h10_grt010_ant | 0.1 | 0.1 | 2397 | 0.0544 | 2.2995 |
+
+The PL margin moved the hold-cell count by at most 73. The GRT margin is the lever: at 0.1 the netlist had 871 fewer hold cells than p90. At 0.1, p114_19ns_ring_c40h10_grt010_ant then failed hold at the ff corners after the antenna ECO (nom_ff -0.0087, min_ff -0.0083, max_ff -0.0062 ns), while p90 at 0.2 kept +0.1402 at min_ff. config_final_t1550.json uses 0.15, between the two, and its comment on that key records the same numbers.
