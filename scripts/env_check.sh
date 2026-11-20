@@ -13,5 +13,7 @@ chk verilator 5.048 "$(verilator --version 2>/dev/null | awk '{print $2}')"
 chk sby 0.65 "$(sby --version 2>/dev/null | sed 's/^SBY v//')"
 chk python3 3.10.12 "$(python3 -V 2>&1 | awk '{print $2}')"
 chk pdk 0fe599b2 "$(ls -d $HOME/OpenLane/pdks/volare/sky130/versions/0fe599b2* 2>/dev/null | head -1 | xargs -r basename | cut -c1-8)"
+chk openlane2_image 37c3bd4e "$(docker image inspect ghcr.io/efabless/openlane2:2.3.10 --format '{{range .RepoDigests}}{{.}} {{end}}' 2>/dev/null | grep -o -m1 'sha256:37c3bd4e' | cut -d: -f2)"
+chk yosys_wrapper openlane2 "$(grep -o -m1 'efabless/openlane2' $(command -v yosys) 2>/dev/null | cut -d/ -f2)"
 python3 $here/scripts/check_python_env.py $here/requirements.lock > /dev/null 2>&1 && echo "ok   python packages (requirements.lock)" || { echo "FAIL python packages: run scripts/check_python_env.py"; fail=1; }
 exit $fail
