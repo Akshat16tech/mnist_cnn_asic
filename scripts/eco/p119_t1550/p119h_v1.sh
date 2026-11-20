@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # p119h: ECO pass 5 strike 2b of the 15.5 ns layout (p63 structure), 10-29. Usage: bash p119h_v1.sh
 # Same as p119g_v2.sh (strike 1: pass-4 list + 193 address driver swaps) plus a buf_12 next to each of the 121 address pins
 # above 0.070 ns in the strike-1 slews (make_eco_lists.py list --band 0.070 -> list_2b.tsv, inserted by scripts/eco/insert.tcl

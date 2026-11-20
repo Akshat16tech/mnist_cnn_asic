@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # One-command reproduction of the signed-off 19 ns database (p63_19ns_eco) from a fresh clone of this repo.
 # Usage: bash scripts/reproduce_19ns.sh WORKDIR   (WORKDIR must not exist; takes hours, so start it with setsid nohup)
 # Stages: clone HEAD; record tools; full flow at 19 ns; post-route ECO (217 swaps, 93 address-pin buffers,
@@ -19,7 +20,7 @@ P=19; TAG=r19; ETAG=r19_eco; CL=$W/mnist_cnn_asic; EV=docs/evidence/eco_19ns_202
 PDKD=${REPRO_PDK_DIR:-${PDK_ROOT:-$HOME/OpenLane/pdks}/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A}
 ECO_LIB=$PDKD/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
 [ -s "$ECO_LIB" ] || fail "missing $ECO_LIB (set PDK_ROOT or REPRO_PDK_DIR)"
-for d in "$W"; do [ -d "$d" ] || continue; F=$(df -BG --output=avail "$d" | tail -n 1 | tr -dc 0-9); [ "$F" -ge 20 ] || fail "$F GB free on $d (need 20)"; done
+d=$W; if [ -d "$d" ]; then F=$(df -BG --output=avail "$d" | tail -n 1 | tr -dc 0-9); [ "$F" -ge 20 ] || fail "$F GB free on $d (need 20)"; fi
 log "START clone of $SRC at $(git -C "$SRC" rev-parse --short HEAD) into $CL"
 git clone -q --no-hardlinks "$SRC" "$CL" || fail "git clone"
 H=$(git -C "$CL" rev-parse HEAD); [ "$H" = "$(git -C "$SRC" rev-parse HEAD)" ] || fail "clone HEAD differs from the source HEAD"
