@@ -19,7 +19,7 @@ P=19; TAG=r19; ETAG=r19_eco; CL=$W/mnist_cnn_asic; EV=docs/evidence/eco_19ns_202
 PDKD=${REPRO_PDK_DIR:-${PDK_ROOT:-$HOME/OpenLane/pdks}/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A}
 ECO_LIB=$PDKD/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
 [ -s "$ECO_LIB" ] || fail "missing $ECO_LIB (set PDK_ROOT or REPRO_PDK_DIR)"
-for d in "$W" /mnt/d; do [ -d "$d" ] || continue; F=$(df -BG --output=avail "$d" | tail -n 1 | tr -dc 0-9); [ "$F" -ge 20 ] || fail "$F GB free on $d (need 20)"; done
+for d in "$W"; do [ -d "$d" ] || continue; F=$(df -BG --output=avail "$d" | tail -n 1 | tr -dc 0-9); [ "$F" -ge 20 ] || fail "$F GB free on $d (need 20)"; done
 log "START clone of $SRC at $(git -C "$SRC" rev-parse --short HEAD) into $CL"
 git clone -q --no-hardlinks "$SRC" "$CL" || fail "git clone"
 H=$(git -C "$CL" rev-parse HEAD); [ "$H" = "$(git -C "$SRC" rev-parse HEAD)" ] || fail "clone HEAD differs from the source HEAD"
@@ -60,8 +60,9 @@ log "START signoff $ETAG from the ECO state"; fl $ETAG --from Odb.RemoveRoutingO
 RD=$CL/pnr/openlane/runs/$ETAG; [ $src = 0 ] && [ -s "$RD/final/metrics.json" ] || fail "signoff rc $src (flow.out)"
 CK=$(grep -h -E '^create_clock' "$RD"/final/sdc/*.sdc | head -n 1); log "final SDC clock: $CK"
 case "$CK" in *"-period $P "*|*"-period $P.0"*) ;; *) fail "final SDC period is not $P";; esac
-log "START hybrid Magic DRC"; ( cd "$CL" && bash scripts/magic_drc_hybrid.sh "$RD" "$W/mdrc" ) > "$W/mdrc.out" 2>&1 < /dev/null
+log "START hybrid Magic DRC"; ( cd "$CL" && bash scripts/magic_drc_hybrid.sh "$RD" "$W/mdrc" ) > "$W/mdrc.out" 2>&1 < /dev/null; mrc=$?
 log "hybrid Magic DRC: $(grep -E '^(control|result|INVALID)' "$W/mdrc.out" | tr '\n' ' ')"
+[ "$mrc" = 0 ] || fail "hybrid Magic DRC rc $mrc: nonzero or missing count (mdrc.out)"
 CPD=docs/evidence/clock_period_eco2_2026-09-30; LIBD=$CL/docs/evidence/sram_corner_est_sta_2026-10-06/lib; B=sky130_sram_1kbyte_1rw1r_8x1024_8
 CORNERS="min_ss_100C_1v60 nom_ss_100C_1v60 max_ss_100C_1v60 min_tt_025C_1v80 nom_tt_025C_1v80 max_tt_025C_1v80 min_ff_n40C_1v95 nom_ff_n40C_1v95 max_ff_n40C_1v95"
 RUNS=""; for c in $CORNERS; do case $c in *ss_*) RUNS="$RUNS $c:$c:SS";; *ff_*) RUNS="$RUNS $c:$c:FF";; *) RUNS="$RUNS $c:$c:TT";; esac; done

@@ -3,6 +3,8 @@ import torchvision
 import torchvision.transforms as transforms
 import numpy as np
 import json
+import os
+import sys
 
 MEAN, STD = 0.1307, 0.3081
 
@@ -30,6 +32,8 @@ def quantize_image(img_normalized, input_scale):
     return np.clip(np.round(img_normalized / input_scale), -128, 127).astype(np.int32)
 
 def recompute_mult_constants(input_scale, report_path='../accuracy_report.json'):
+    if not os.path.exists(report_path):
+        sys.exit(f"{report_path} not found: run quantize.py first (both from model/)")
     with open(report_path) as f:
         report = json.load(f)
     ws = report['weight_scales']
