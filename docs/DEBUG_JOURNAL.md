@@ -1437,7 +1437,7 @@ registered at each of the three img_rd_en/img_rd_addr sites, which would recreat
 a sync-drift bug between the three copies). Post-fix: `logs/0B_assert_check.log`
 reports CONV2 0/1936, and Roadmap v3:133 cites the same.
 
-### D-018: 2026-08-14, OPEN (not re-checked on the final layout), the manual buffer trees were re-sized by the resizer; DESIGN_REPAIR_REMOVE_BUFFERS is not sizing protection
+### D-018: 2026-08-14, SUPERSEDED (the hand buffers were removed from the RTL and the flow builds the reset tree; none are left in the final netlist), the manual buffer trees were re-sized by the resizer; DESIGN_REPAIR_REMOVE_BUFFERS is not sizing protection
 
 `RESET_TREE.md` and the STEP 7 comments in `mnist_cnn_top.v` document a
 deliberately hand-sized reset tree (buf_16 for conv, buf_4 elsewhere) and a
@@ -1477,7 +1477,7 @@ which is close to one driver with triple fanout.
 was never constrained. The sharper statement: a documented intent with no SDC
 constraint is not an instruction to the tool, and the DEF shows the tool acting
 accordingly. `set_dont_touch` on all 12 instances added to `syn/constraints.sdc`;
-status stays OPEN until a re-run confirms the cells hold their RTL sizes.
+status stayed open until the hand buffers left the RTL.
 
 ### D-019: 2026-08-14, SUPERSEDED (each SRAM is the PDK macro LEF, 455.3 x 446.46 um, set through MACROS in pnr/openlane/config_final_t1550.json), macro area density assumption is unsourced and ~6.8x optimistic
 
