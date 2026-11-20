@@ -4,6 +4,7 @@
 # v3 (from v2): in tier 2 a count line different from 10-29 is a warning, not a stop.
 # Usage: bash scripts/eco/p119_t1550/replay_s2b.sh FLOW_RUN_DIR ECO_OUT_DIR NEW_TAG LIBS_REF
 #   LIBS_REF: sky130A/libs.ref of open_pdks 0fe599b2 (volare). REPLAY_CHECK_ONLY=1 stops after the checks.
+#   scripts/env_check.sh runs first (tools, PDK, requirements.lock); REPLAY_SKIP_ENV_CHECK=1 skips it.
 #   REPLAY_ORIG_DEF / REPLAY_ORIG_GUIDE: the 10-29 step-43 mnist_cnn_top.def and after_grt.guide (sha-checked);
 #   without them the DEF and guide are not compared. REPLAY_ROOT overrides the repo root (tests).
 # Midpoint tiers (ECO input = detailed-routing state_in odb, the step-43 output):
@@ -18,6 +19,10 @@
 #   3 ECO failed; 7 tier 1 and ECO summary differs from 10-29; 6 resume has no final metrics.
 set -u
 say() { echo "replay: $*"; }
+ER=$(cd "$(dirname "$0")/../../.." && pwd)
+if [ "${REPLAY_SKIP_ENV_CHECK:-0}" != 1 ]; then
+  bash "$ER/scripts/env_check.sh" > /dev/null 2>&1 || { say "scripts/env_check.sh failed: a tool, the PDK or a Python package differs from the s2b record (run it to see which; REPLAY_SKIP_ENV_CHECK=1 skips)"; exit 2; }
+fi
 [ $# -eq 4 ] || { echo "usage: replay_s2b.sh FLOW_RUN_DIR ECO_OUT_DIR NEW_TAG LIBS_REF"; exit 2; }
 RUN=$(readlink -f "$1"); OUT=$(readlink -f -m "$2"); TAG=$3; CK=${OUT}_check
 TT=$(readlink -f -m "$4")/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
