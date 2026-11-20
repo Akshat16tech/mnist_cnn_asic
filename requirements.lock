@@ -1,0 +1,13 @@
+# Python packages imported by this repo, pinned to the versions installed on the build machine on 2026-11-20 (Python 3.10.12).
+# Tool binaries (OpenROAD, Yosys, Magic, KLayout, Netgen, OSS-CVC) are listed in docs/REPRODUCE.md, not here.
+# Check an environment with: python3 scripts/check_python_env.py requirements.lock
+cocotb==2.0.1
+numpy==2.2.6
+matplotlib==3.10.8
+pytest==9.0.3
+openlane==2.3.10
+klayout==0.29.12
+# antlr4-python3-runtime 4.13.2 is installed into the work folder by scripts/reproduce_19ns.sh, not into this environment.
+# Model training and the golden model only. CPU wheels: https://download.pytorch.org/whl/cpu
+torch==2.12.0+cpu
+torchvision==0.27.0+cpu

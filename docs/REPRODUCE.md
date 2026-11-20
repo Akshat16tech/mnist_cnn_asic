@@ -15,6 +15,7 @@ The script checks that the clone's HEAD equals the checkout's HEAD and stops if 
 ## Tools the script expects
 
 - OpenLane 2.3.10 (Python package) with open_pdks 0fe599b2 under volare (`PDK_ROOT`), or the sky130A folder in `REPRO_PDK_DIR`.
+- Python 3.10 with the packages pinned in requirements.lock; `python3 scripts/check_python_env.py requirements.lock` lists any that differ and exits 1.
 - Magic 8.3.489, enforced by `scripts/magic_pin.sh`.
 - Docker with the openlane2 2.3.10 image, for synthesis (next section).
 
