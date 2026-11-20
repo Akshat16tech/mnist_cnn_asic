@@ -12,6 +12,8 @@ correction is a new row that says what it corrects.
 | qor_changes.csv | One-line change notes per run for docs/qor.csv (scripts/qor_table.py) |
 | metric_keys.txt | Metric key list used by run_ledger.py |
 | checker_audit.py | Audits the flow's checker verdicts per corner (docs/history/FINDINGS.md, section 4) |
+| hold_recount.py | Counts hold buffers from each run's final netlist and from the RSZ-0032 lines of the post-CTS and post-GRT repair steps; the ledger's hold_buf_count only counts the last repair step |
+| hold_buf_recount.csv | Output of hold_recount.py, one row per run |
 
 The run folders that ledger.csv names under ~/scratch were deleted on 2026-10-22 after a
 verified compressed copy (153,390 entries) was made on the author's backup drive, with

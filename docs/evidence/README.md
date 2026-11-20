@@ -4,6 +4,8 @@ Each folder holds one check, named by topic and date. Its README or summary.txt 
 
 Scripts named sNNNN carry my run number, so each log points back to the command that produced it. Files listed under external/ were too large for git; they sit in a backup archive and the manifests still list their hashes. Older run records, the floorplan sweep and earlier experiments are in tag signoff-19ns-2026-10-15. RENAMES.md lists the files renamed on 2026-09-24.
 
+Stage 1 is the work up to the 19 ns signed-off layout and the repo cleanup after it (branch stage1-cleanup). Stage 2 is the 15.5 ns work on the ring floorplan, config_ring_c40_h10.json, through the frozen s2b layout (branches stage2-axireg, stage2-iomodel and stage2-rtl25). Folder and journal entries use these two names.
+
 Correction, 2026-10-21: the gate-level runs in gls500_19ns_2026-10-12, accuracy_table_19ns_2026-10-12 and power_activity_19ns_2026-10-08 are labelled zero-delay. They used unit-delay cell models (tb/test_top/Makefile.gls line 7). Their numbers do not change; the ledger row of that date has the details.
 
 ## Folders
