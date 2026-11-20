@@ -260,6 +260,10 @@ def export_weights(model, scales):
 
 
 def main():
+    import os, sys
+    if '--overwrite' not in sys.argv and os.path.exists('../weights/scale_factors.txt'):
+        sys.exit('quantize.py rewrites the committed files in ../weights (npy, hex, scale_factors.txt); '
+                 'run it from model/ with --overwrite to do that')
     print("=" * 60)
     print("quantize.py  INT8 PTQ + accuracy measurement")
     print("Calibration set: 1,000 images (training set, indices 0-999)")
