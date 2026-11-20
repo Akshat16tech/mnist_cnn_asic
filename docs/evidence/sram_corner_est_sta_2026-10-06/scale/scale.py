@@ -1,4 +1,5 @@
 import re, sys, hashlib
+if len(sys.argv) != 8: sys.exit("usage: scale.py SRC_LIB DST_LIB FACTOR TAG VOLT TEMP BASIS")
 src, dst, f, tag, volt, temp, basis = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4], sys.argv[5], sys.argv[6], sys.argv[7]
 t = open(src).read()
 TBL = re.compile(r'\b(cell_rise|cell_fall|rise_transition|fall_transition|rise_constraint|fall_constraint)\s*\(([^)]*)\)\s*\{(.*?)\}', re.S)

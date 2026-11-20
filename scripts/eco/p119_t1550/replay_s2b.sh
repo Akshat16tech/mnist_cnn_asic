@@ -98,4 +98,4 @@ RUN_FLOW_CONFIG=$ROOT/pnr/openlane/config_final_t1550.json bash scripts/run_flow
 F=pnr/openlane/runs/$TAG/final/metrics.json
 say "resume rc $rc final $([ -s "$F" ] && echo yes || echo no)"
 [ -s "$F" ] || exit 6
-say done
+say "done"
