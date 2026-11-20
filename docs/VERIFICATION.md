@@ -107,3 +107,17 @@ proved by a register cut, not by simulation (DECISIONS.md LIM-05).
   count, the SRAM count, lint and the Yosys version. It does not run these tests.
 
 EQY and its PDK model helper are installed by scripts/install_formal_tools.sh.
+
+## Rerun rules
+
+What each kind of change forces before the layout can be called signed off again. The last column is the record for the s2b post-route ECO, which is a row 4 change.
+
+| # | change | checks it forces | s2b record |
+|---|---|---|---|
+| 1 | RTL | lint; RTL regression against the INT8 model; RTL-to-synthesis equivalence; then rows 2 and 3 | RTL unchanged by the ECO |
+| 2 | synthesis rerun, same RTL | RTL-to-synthesis equivalence; then row 3 | synthesis unchanged by the ECO |
+| 3 | place and route rerun, same synthesis netlist | synthesis-to-final equivalence; STA at 9 corners with the SRAM estimate libraries; SDF gate-level simulation; Magic and KLayout DRC; LVS; antenna; static IR and EM | |
+| 4 | post-route ECO (resize, buffer, diode) | everything in row 3: cells and routes change | equivalence_s2b_2026-10-29; sta_est_9corner_s2b_2026-10-30; gls_sdf_s2b_2026-11-03; magic_drc_hybrid_s2b_2026-11-17, magic_drc_gds_s2b_2026-11-17, drc_klayout_full_s2b_2026-11-19; lvs_scope_s2b_2026-11-19, lvs_transistor_s2b_2026-11-20; drc_record_s2b_2026-11-20, sram_antenna_s2b_2026-11-19; ir_em_s2b_2026-10-30, em_limits_s2b_2026-11-19 |
+| 5 | metal-only ECO, no cell change | LVS; DRC; antenna; synthesis-to-final equivalence; STA at 9 corners (parasitics change) | not used |
+| 6 | SDC only | STA at 9 corners; check_timing | not used on the SDC of record; what-if SDCs are separate runs |
+| 7 | library or corner model | STA at 9 corners; regenerate SDF and rerun gate-level simulation | not used |
