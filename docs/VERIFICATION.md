@@ -121,3 +121,21 @@ What each kind of change forces before the layout can be called signed off again
 | 5 | metal-only ECO, no cell change | LVS; DRC; antenna; synthesis-to-final equivalence; STA at 9 corners (parasitics change) | not used |
 | 6 | SDC only | STA at 9 corners; check_timing | not used on the SDC of record; what-if SDCs are separate runs |
 | 7 | library or corner model | STA at 9 corners; regenerate SDF and rerun gate-level simulation | not used |
+
+## Verification plan
+
+The RTL of record last changed on 2026-10-27. "Current" means the check ran on that RTL or on a netlist built from it.
+
+| feature | check | runs on | current | record |
+|---|---|---|---|---|
+| whole inference: conv1, pool, conv2, fc1, fc2, requantizer | 500 images, digit and INT8 equality | RTL | yes | rtl_regression_sharded_2026-11-20, rtl_regression_ede98fd_2026-10-28 |
+| back-to-back images after one reset | 10 images, no stale read | RTL | yes | back_to_back_rtl_2026-11-19 |
+| model accuracy and quantization cost | FP32 and INT8 on 10,000 images | model, RTL on 500 | yes | accuracy_fp32_10k_2026-10-28 |
+| testbench catches a wrong result | accuracy canary | RTL testbench | older RTL, testbench unchanged | tb_accuracy_canary_2026-10-03 |
+| lint | Verilator lint | RTL | no, rerun needed | lint_fix_2026-10-15 |
+| code and FSM coverage | cocotb coverage | RTL | no, rerun needed | coverage_2026-10-02 |
+| synthesis matches RTL | register-cut equivalence, 6,074 of 6,092 proven | synthesis netlist | yes | equivalence_s2b_2026-10-29 |
+| final netlist matches synthesis | miter UNSAT with a SAT canary | final netlist | yes | equivalence_s2b_2026-10-29 |
+| function with layout timing | SDF simulation, 4 images at max_ss and min_ff | final netlist | yes | gls_sdf_s2b_2026-11-03 |
+| AXI4-Lite protocol | protocol monitor, formal properties | RTL | not done | |
+| internal assertions, X checks, scoreboards | bind-file assertions, X monitor, layer scoreboards | RTL | not done | |
