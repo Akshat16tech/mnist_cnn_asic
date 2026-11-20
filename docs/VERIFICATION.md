@@ -132,7 +132,7 @@ The RTL of record last changed on 2026-10-27. "Current" means the check ran on t
 | back-to-back images after one reset | 10 images, no stale read | RTL | yes | back_to_back_rtl_2026-11-19 |
 | model accuracy and quantization cost | FP32 and INT8 on 10,000 images | model, RTL on 500 | yes | accuracy_fp32_10k_2026-10-28 |
 | testbench catches a wrong result | accuracy canary | RTL testbench | older RTL, testbench unchanged | tb_accuracy_canary_2026-10-03 |
-| lint | Verilator lint | RTL | no, rerun needed | lint_fix_2026-10-15 |
+| lint | Verilator lint, flow step of the s2b run | RTL | yes, 0 warnings and 0 errors | lint_s2b_2026-11-20, lint_fix_2026-10-15 |
 | code and FSM coverage | cocotb coverage | RTL | no, rerun needed | coverage_2026-10-02 |
 | synthesis matches RTL | register-cut equivalence, 6,074 of 6,092 proven | synthesis netlist | yes | equivalence_s2b_2026-10-29 |
 | final netlist matches synthesis | miter UNSAT with a SAT canary | final netlist | yes | equivalence_s2b_2026-10-29 |
