@@ -1,0 +1,94 @@
+== signoff checks (reference p63 -> reproduction)
+  klayout__drc_error__count: 0 -> 0 ok
+  magic__drc_error__count: not in the reference, skipped
+  design__lvs_error__count: 0 -> 0 ok
+  design__xor_difference__count: 0 -> 0 ok
+  route__drc_errors: 0 -> 0 ok
+  antenna__violating__nets: 0 -> 0 ok
+  design__max_cap_violation__count: 0 -> 0 ok
+  design__max_fanout_violation__count: 0 -> 0 ok
+== flow STA worst slack by corner, ns (reference -> reproduction; gate: reproduction >= 0)
+  setup max_ff_n40C_1v95: 6.791831289616228 -> 6.801433386783172 (delta +0.0096) ok
+  hold max_ff_n40C_1v95: 0.05545686289378085 -> 0.04682898645849836 (delta -0.0086) ok
+  setup max_ss_100C_1v60: 2.9341827575920107 -> 2.8480703046529783 (delta -0.0861) ok
+  hold max_ss_100C_1v60: 0.703722877667075 -> 0.7908045553340167 (delta +0.0871) ok
+  setup max_tt_025C_1v80: 5.931667769303198 -> 5.967573271113473 (delta +0.0359) ok
+  hold max_tt_025C_1v80: 0.24004199307687107 -> 0.26133540515758563 (delta +0.0213) ok
+  setup min_ff_n40C_1v95: 6.896976518449298 -> 6.917036916803992 (delta +0.0201) ok
+  hold min_ff_n40C_1v95: 0.11164636198223221 -> 0.11625956082462484 (delta +0.0046) ok
+  setup min_ss_100C_1v60: 3.027844727312009 -> 3.0421959146234028 (delta +0.0144) ok
+  hold min_ss_100C_1v60: 0.7492513488377464 -> 0.811836398862732 (delta +0.0626) ok
+  setup min_tt_025C_1v80: 6.019934054970919 -> 6.0456708017664536 (delta +0.0257) ok
+  hold min_tt_025C_1v80: 0.2837372639374349 -> 0.321817692714461 (delta +0.0381) ok
+  setup nom_ff_n40C_1v95: 6.842052451600104 -> 6.860545214999691 (delta +0.0185) ok
+  hold nom_ff_n40C_1v95: 0.1010257461836915 -> 0.0932840497917277 (delta -0.0077) ok
+  setup nom_ss_100C_1v60: 3.0156269446250716 -> 3.032584047493566 (delta +0.0170) ok
+  hold nom_ss_100C_1v60: 0.7429426173441932 -> 0.8155030215275582 (delta +0.0726) ok
+  setup nom_tt_025C_1v80: 5.965016205370837 -> 5.996890265220076 (delta +0.0319) ok
+  hold nom_tt_025C_1v80: 0.27646863358964313 -> 0.3125910729850645 (delta +0.0361) ok
+== SRAM address pins above 0.077 ns: 0 of 220, worst 0.073884 ok
+== estimate-library STA: 11 logs, 11 with RESULT lines; RESULT lines differing from p63: 44
+  ctl_max_ff_TT.log: RESULT setup_all 6.791831 {u_feat_buf.g_sram[4].u_sram/dout1[3]} _29071_/D -> RESULT setup_all 6.801434 {u_feat_buf.g_sram[4].u_sram/dout1[4]} _29072_/D
+  ctl_max_ff_TT.log: RESULT hold_all 0.055457 _29020_/Q _29022_/D -> RESULT hold_all 0.046829 _29020_/Q _29022_/D
+  ctl_max_ff_TT.log: RESULT setup_from_sram 6.791831 {u_feat_buf.g_sram[4].u_sram/dout1[3]} _29071_/D -> RESULT setup_from_sram 6.801434 {u_feat_buf.g_sram[4].u_sram/dout1[4]} _29072_/D
+  ctl_max_ff_TT.log: RESULT hold_to_sram 0.067124 _29040_/Q {u_feat_buf.g_sram[2].u_sram/din0[4]} -> RESULT hold_to_sram 0.114199 _29040_/Q {u_feat_buf.g_sram[2].u_sram/din0[4]}
+  ctl_max_ss_TT.log: RESULT setup_all 2.934183 _28760_/Q _29002_/D -> RESULT setup_all 2.848070 _28760_/Q _29002_/D
+  ctl_max_ss_TT.log: RESULT hold_all 0.703723 _29040_/Q {u_feat_buf.g_sram[2].u_sram/din0[4]} -> RESULT hold_all 0.790805 _29040_/Q {u_feat_buf.g_sram[2].u_sram/din0[4]}
+  ctl_max_ss_TT.log: RESULT setup_from_sram 3.468045 {u_feat_buf.g_sram[4].u_sram/dout1[7]} _29075_/D -> RESULT setup_from_sram 3.508845 {u_feat_buf.g_sram[4].u_sram/dout1[7]} _29075_/D
+  ctl_max_ss_TT.log: RESULT hold_to_sram 0.703723 _29040_/Q {u_feat_buf.g_sram[2].u_sram/din0[4]} -> RESULT hold_to_sram 0.790805 _29040_/Q {u_feat_buf.g_sram[2].u_sram/din0[4]}
+  max_ff_n40C_1v95.log: RESULT setup_all 6.949065 {u_feat_buf.g_sram[4].u_sram/dout1[3]} _29071_/D -> RESULT setup_all 6.969901 {u_feat_buf.g_sram[4].u_sram/dout1[3]} _29071_/D
+  max_ff_n40C_1v95.log: RESULT hold_all 0.045843 _29040_/Q {u_feat_buf.g_sram[2].u_sram/din0[4]} -> RESULT hold_all 0.046829 _29020_/Q _29022_/D
+  max_ff_n40C_1v95.log: RESULT setup_from_sram 6.949065 {u_feat_buf.g_sram[4].u_sram/dout1[3]} _29071_/D -> RESULT setup_from_sram 6.969901 {u_feat_buf.g_sram[4].u_sram/dout1[3]} _29071_/D
+  max_ff_n40C_1v95.log: RESULT hold_to_sram 0.045843 _29040_/Q {u_feat_buf.g_sram[2].u_sram/din0[4]} -> RESULT hold_to_sram 0.092919 _29040_/Q {u_feat_buf.g_sram[2].u_sram/din0[4]}
+  max_ss_100C_1v60.log: RESULT setup_all 2.934183 _28760_/Q _29002_/D -> RESULT setup_all 2.848070 _28760_/Q _29002_/D
+  max_ss_100C_1v60.log: RESULT hold_all 0.755803 _29040_/Q {u_feat_buf.g_sram[2].u_sram/din0[4]} -> RESULT hold_all 0.842884 _29040_/Q {u_feat_buf.g_sram[2].u_sram/din0[4]}
+  max_ss_100C_1v60.log: RESULT setup_from_sram 3.085189 {u_feat_buf.g_sram[4].u_sram/dout1[7]} _29075_/D -> RESULT setup_from_sram 3.125990 {u_feat_buf.g_sram[4].u_sram/dout1[7]} _29075_/D
+== numeric metrics: 291 in the reference, 96 differ, 6 missing here
+  route__drc_errors__iter:5: 37.0 -> 0.0 (100.000 %)
+  timing__hold_r2r__ws__corner:max_ff_n40C_1v95: 0.055457 -> 0.046829 (15.558 %)
+  timing__hold_r2r__ws: 0.055457 -> 0.046829 (15.558 %)
+  timing__hold__ws__corner:max_ff_n40C_1v95: 0.05545686289378085 -> 0.04682898645849836 (15.558 %)
+  timing__hold__ws: 0.05545686289378085 -> 0.04682898645849836 (15.558 %)
+  timing__hold_r2r__ws__corner:min_tt_025C_1v80: 0.283737 -> 0.321818 (13.421 %)
+  timing__hold__ws__corner:min_tt_025C_1v80: 0.2837372639374349 -> 0.321817692714461 (13.421 %)
+  timing__hold__ws__corner:nom_tt_025C_1v80: 0.27646863358964313 -> 0.3125910729850645 (13.066 %)
+  timing__hold_r2r__ws__corner:nom_tt_025C_1v80: 0.276469 -> 0.312591 (13.065 %)
+  timing__hold_r2r__ws__corner:max_ss_100C_1v60: 0.703723 -> 0.790805 (12.374 %)
+  timing__hold__ws__corner:max_ss_100C_1v60: 0.703722877667075 -> 0.7908045553340167 (12.374 %)
+  timing__hold__ws__corner:nom_ss_100C_1v60: 0.7429426173441932 -> 0.8155030215275582 (9.767 %)
+  timing__hold_r2r__ws__corner:nom_ss_100C_1v60: 0.742943 -> 0.815503 (9.767 %)
+  timing__hold__ws__corner:max_tt_025C_1v80: 0.24004199307687107 -> 0.26133540515758563 (8.871 %)
+  timing__hold_r2r__ws__corner:max_tt_025C_1v80: 0.240042 -> 0.261335 (8.871 %)
+  timing__hold__ws__corner:min_ss_100C_1v60: 0.7492513488377464 -> 0.811836398862732 (8.353 %)
+  timing__hold_r2r__ws__corner:min_ss_100C_1v60: 0.749251 -> 0.811836 (8.353 %)
+  timing__hold_r2r__ws__corner:nom_ff_n40C_1v95: 0.101026 -> 0.093284 (7.663 %)
+  timing__hold__ws__corner:nom_ff_n40C_1v95: 0.1010257461836915 -> 0.0932840497917277 (7.663 %)
+  design__max_slew_violation__count__corner:min_tt_025C_1v80: 85.0 -> 80.0 (5.882 %)
+== bands, one-sided (reproduction may be better than the reference, not worse): setup -0.1 ns, hold -0.010 ns, hold floor 0.030 ns
+  setup max_ff_n40C_1v95: 6.791831289616228 -> 6.801433386783172 ok
+  hold max_ff_n40C_1v95: 0.05545686289378085 -> 0.04682898645849836 ok
+  setup max_ss_100C_1v60: 2.9341827575920107 -> 2.8480703046529783 ok
+  hold max_ss_100C_1v60: 0.703722877667075 -> 0.7908045553340167 ok
+  setup max_tt_025C_1v80: 5.931667769303198 -> 5.967573271113473 ok
+  hold max_tt_025C_1v80: 0.24004199307687107 -> 0.26133540515758563 ok
+  setup min_ff_n40C_1v95: 6.896976518449298 -> 6.917036916803992 ok
+  hold min_ff_n40C_1v95: 0.11164636198223221 -> 0.11625956082462484 ok
+  setup min_ss_100C_1v60: 3.027844727312009 -> 3.0421959146234028 ok
+  hold min_ss_100C_1v60: 0.7492513488377464 -> 0.811836398862732 ok
+  setup min_tt_025C_1v80: 6.019934054970919 -> 6.0456708017664536 ok
+  hold min_tt_025C_1v80: 0.2837372639374349 -> 0.321817692714461 ok
+  setup nom_ff_n40C_1v95: 6.842052451600104 -> 6.860545214999691 ok
+  hold nom_ff_n40C_1v95: 0.1010257461836915 -> 0.0932840497917277 ok
+  setup nom_ss_100C_1v60: 3.0156269446250716 -> 3.032584047493566 ok
+  hold nom_ss_100C_1v60: 0.7429426173441932 -> 0.8155030215275582 ok
+  setup nom_tt_025C_1v80: 5.965016205370837 -> 5.996890265220076 ok
+  hold nom_tt_025C_1v80: 0.27646863358964313 -> 0.3125910729850645 ok
+== max slew count at the ss corners (gate: exactly 220)
+  design__max_slew_violation__count__corner:max_ss_100C_1v60: 220 ok
+  design__max_slew_violation__count__corner:min_ss_100C_1v60: 220 ok
+  design__max_slew_violation__count__corner:nom_ss_100C_1v60: 220 ok
+== db and spef origin of 11 STA Tcl files (gate: both from runs/r19_eco/final/)
+== hybrid Magic DRC result: result: COUNT: 0 ok
+== gates failing: none
+== metrics over 1 % (timing keys excluded): ['clock__skew__worst_hold__corner:max_ff_n40C_1v95', 'clock__skew__worst_hold__corner:max_ss_100C_1v60', 'clock__skew__worst_hold__corner:min_ss_100C_1v60', 'clock__skew__worst_hold__corner:min_tt_025C_1v80', 'clock__skew__worst_hold__corner:nom_ss_100C_1v60', 'clock__skew__worst_setup__corner:max_ss_100C_1v60', 'clock__skew__worst_setup__corner:min_ss_100C_1v60', 'clock__skew__worst_setup__corner:min_tt_025C_1v80', 'clock__skew__worst_setup__corner:nom_ss_100C_1v60', 'design__instance__displacement__mean', 'design__max_slew_violation__count__corner:min_tt_025C_1v80', 'design__max_slew_violation__count__corner:nom_tt_025C_1v80', 'route__drc_errors__iter:1', 'route__drc_errors__iter:2', 'route__drc_errors__iter:5']; missing: ['route__drc_errors__iter:6', 'route__drc_errors__iter:7', 'route__drc_errors__iter:8', 'route__wirelength__iter:6', 'route__wirelength__iter:7', 'route__wirelength__iter:8']
+REPRO RESULT REVIEW
