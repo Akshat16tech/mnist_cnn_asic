@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Exits 1 when a tool differs from the versions the s2b record was made with. Run from anywhere in the repo.
+set -u
+here=$(cd "$(dirname "$0")/.." && pwd); fail=0
+chk() { got=$(printf '%s' "$3" | tr -d '[:space:]'); if [ "$got" = "$2" ]; then echo "ok   $1 $got"; else echo "FAIL $1 want $2 got $got"; fail=1; fi; }
+chk openroad ad808fd83c0766ab5e0401381d56d485e92b2845 "$(openroad -version 2>/dev/null | head -1)"
+chk yosys 0.65+57 "$(yosys -V 2>/dev/null | awk '{print $2}')"
+chk magic 8.3.489 "$( . $here/scripts/magic_pin.sh >/dev/null 2>&1; magic --version 2>/dev/null)"
+chk klayout 0.29.8 "$(klayout -v 2>/dev/null | awk '{print $2}')"
+chk netgen 1.5.322 "$(echo quit | DISPLAY= timeout 20 netgen -noconsole 2>&1 | grep -o -m1 'Netgen [0-9.]*' | cut -d' ' -f2)"
+chk iverilog 11.0 "$(iverilog -V 2>/dev/null | head -1 | awk '{print $4}')"
+chk verilator 5.048 "$(verilator --version 2>/dev/null | awk '{print $2}')"
+chk sby 0.65 "$(sby --version 2>/dev/null | sed 's/^SBY v//')"
+chk python3 3.10.12 "$(python3 -V 2>&1 | awk '{print $2}')"
+chk pdk 0fe599b2 "$(ls -d $HOME/OpenLane/pdks/volare/sky130/versions/0fe599b2* 2>/dev/null | head -1 | xargs -r basename | cut -c1-8)"
+python3 $here/scripts/check_python_env.py $here/requirements.lock > /dev/null 2>&1 && echo "ok   python packages (requirements.lock)" || { echo "FAIL python packages: run scripts/check_python_env.py"; fail=1; }
+exit $fail
