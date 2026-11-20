@@ -1,0 +1,62 @@
+OpenROAD ad808fd83c0766ab5e0401381d56d485e92b2845 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+BEGIN worst5
+[ERROR STA-0563] report_checks -group_path_count is not a known keyword or flag.
+Startpoint: s_araddr[1] (input port clocked by vclk_host)
+Endpoint: _31727_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: s_awvalid (input port clocked by vclk_host)
+Endpoint: _29201_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: s_araddr[1] (input port clocked by vclk_host)
+Endpoint: _31729_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: s_wvalid (input port clocked by vclk_host)
+Endpoint: _29189_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: s_wvalid (input port clocked by vclk_host)
+Endpoint: _29193_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: s_wvalid (input port clocked by vclk_host)
+Endpoint: _29194_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: s_wvalid (input port clocked by vclk_host)
+Endpoint: _29192_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: s_wvalid (input port clocked by vclk_host)
+Endpoint: _29191_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+END worst5
+BEGIN clk_latency
+clk sources 1
+vclk_host sources 0
+END clk_latency

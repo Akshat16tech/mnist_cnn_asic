@@ -1,0 +1,22 @@
+start Fri Nov 20 12:13:44 PM IST 2026
+openroad /usr/bin/openroad
+stdss /home/ak_4682/OpenLane/pdks/volare/sky130/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib
+sram /home/ak_4682/OpenLane/pdks/volare/sky130/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib
+odb /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/odb/mnist_cnn_top.odb
+spef /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/10-openroad-rcx/max/mnist_cnn_top.max.spef
+ed0ce8b332ab6f4a
+fb02344a16aedc6e
+7d0387b302947613
+max_ss prop worst slack 0.7534
+max_ss prop --
+max_ss prop worst slack 0.1748
+max_ss ideal worst slack -1.8553
+max_ss ideal --
+max_ss ideal worst slack 0.6739
+max_ff prop worst slack 4.4578
+max_ff prop --
+max_ff prop worst slack 0.0643
+max_ff ideal worst slack 3.1808
+max_ff ideal --
+max_ff ideal worst slack 0.0791
+end Fri Nov 20 12:15:21 PM IST 2026

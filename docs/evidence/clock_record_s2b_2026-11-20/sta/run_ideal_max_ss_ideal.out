@@ -1,0 +1,35 @@
+OpenROAD ad808fd83c0766ab5e0401381d56d485e92b2845 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+RUN mode ideal corner max_ss
+BEGIN ws_max
+worst slack -1.8553
+END ws_max
+BEGIN ws_min
+worst slack 0.6739
+END ws_min
+BEGIN tns
+tns -7.4079
+END tns
+BEGIN r2r_max
+max_delay/setup group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_29726_/D (sky130_fd_sc_hd__dfxtp_4)   14.7420   13.7667    0.9753 (MET)
+
+END r2r_max
+BEGIN r2r_min
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+_30426_/D (sky130_fd_sc_hd__dfxtp_2)    0.1746    1.0038    0.8292 (MET)
+
+END r2r_min
