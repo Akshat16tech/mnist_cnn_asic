@@ -137,5 +137,5 @@ The RTL of record last changed on 2026-10-27. "Current" means the check ran on t
 | synthesis matches RTL | register-cut equivalence, 6,074 of 6,092 proven | synthesis netlist | yes | equivalence_s2b_2026-10-29 |
 | final netlist matches synthesis | miter UNSAT with a SAT canary | final netlist | yes | equivalence_s2b_2026-10-29 |
 | function with layout timing | SDF simulation, 4 images at max_ss and min_ff | final netlist | yes | gls_sdf_s2b_2026-11-03 |
-| AXI4-Lite protocol | protocol monitor, formal properties | RTL | not done | |
+| AXI4-Lite protocol | protocol monitor and scoreboard, 3 random seeds, 2 RTL mutants caught; formal properties not done | RTL | monitor yes, formal no | axi_protocol_monitor_2026-11-21 |
 | internal assertions, X checks, scoreboards | bind-file assertions, X monitor, layer scoreboards | RTL | not done | |

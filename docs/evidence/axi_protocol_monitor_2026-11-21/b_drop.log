@@ -1,0 +1,69 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/home/ak_4682/s_axiprot_2026-11-21'
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s axi_lite_slave -g2012 -f sim_build/cmds.f  /home/ak_4682/s_axiprot_2026-11-21/mut/b_drop.v
+/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f results.xml
+COCOTB_TEST_MODULES=test_axi_protocol COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=axi_lite_slave TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.10.14 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795244505
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ak_4682/.local/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_axi_protocol.test_random_traffic_seed1 (1/4)
+ 15195.00ns INFO     cocotb.axi_lite_slave              seed 1: 1517 cycles, 181 writes, 119 reads issued; accepted 181 writes, 119 AR; 104 B and 119 R handshakes; 77 protocol and 0 scoreboard faults
+ 15195.00ns WARNING  .._seed1.test_random_traffic_seed1 ['cycle 7: B dropped or changed before BREADY', 'cycle 45: B dropped or changed before BREADY', 'cycle 60: B dropped or changed before BREADY', 'cycle 66: B dropped or changed before BREADY', 'cycle 78: B dropped or changed before BREADY']
+                                                        assert not ['cycle 7: B dropped or changed before BREADY', 'cycle 45: B dropped or changed before BREADY', 'cycle 60: B dropped o...d before BREADY', 'cycle 78: B dropped or changed before BREADY', 'cycle 114: B dropped or changed before BREADY', ...]
+                                                        Traceback (most recent call last):
+                                                          File "/home/ak_4682/s_axiprot_2026-11-21/test_axi_protocol.py", line 175, in test_random_traffic_seed1
+                                                            await _traffic(dut, 1, 300)
+                                                          File "/home/ak_4682/s_axiprot_2026-11-21/test_axi_protocol.py", line 168, in _traffic
+                                                            assert not bad, bad[:5]
+                                                        AssertionError: ['cycle 7: B dropped or changed before BREADY', 'cycle 45: B dropped or changed before BREADY', 'cycle 60: B dropped or changed before BREADY', 'cycle 66: B dropped or changed before BREADY', 'cycle 78: B dropped or changed before BREADY']
+                                                        assert not ['cycle 7: B dropped or changed before BREADY', 'cycle 45: B dropped or changed before BREADY', 'cycle 60: B dropped o...d before BREADY', 'cycle 78: B dropped or changed before BREADY', 'cycle 114: B dropped or changed before BREADY', ...]
+ 15195.00ns WARNING  cocotb.regression                  test_axi_protocol.test_random_traffic_seed1 failed
+ 15195.00ns INFO     cocotb.regression                  running test_axi_protocol.test_random_traffic_seed2 (2/4)
+ 29840.00ns INFO     cocotb.axi_lite_slave              seed 2: 1462 cycles, 168 writes, 132 reads issued; accepted 168 writes, 132 AR; 94 B and 132 R handshakes; 74 protocol and 0 scoreboard faults
+ 29840.00ns WARNING  .._seed2.test_random_traffic_seed2 ['cycle 18: B dropped or changed before BREADY', 'cycle 28: B dropped or changed before BREADY', 'cycle 48: B dropped or changed before BREADY', 'cycle 53: B dropped or changed before BREADY', 'cycle 93: B dropped or changed before BREADY']
+                                                        assert not ['cycle 18: B dropped or changed before BREADY', 'cycle 28: B dropped or changed before BREADY', 'cycle 48: B dropped ...d before BREADY', 'cycle 93: B dropped or changed before BREADY', 'cycle 115: B dropped or changed before BREADY', ...]
+                                                        Traceback (most recent call last):
+                                                          File "/home/ak_4682/s_axiprot_2026-11-21/test_axi_protocol.py", line 180, in test_random_traffic_seed2
+                                                            await _traffic(dut, 2, 300)
+                                                          File "/home/ak_4682/s_axiprot_2026-11-21/test_axi_protocol.py", line 168, in _traffic
+                                                            assert not bad, bad[:5]
+                                                        AssertionError: ['cycle 18: B dropped or changed before BREADY', 'cycle 28: B dropped or changed before BREADY', 'cycle 48: B dropped or changed before BREADY', 'cycle 53: B dropped or changed before BREADY', 'cycle 93: B dropped or changed before BREADY']
+                                                        assert not ['cycle 18: B dropped or changed before BREADY', 'cycle 28: B dropped or changed before BREADY', 'cycle 48: B dropped ...d before BREADY', 'cycle 93: B dropped or changed before BREADY', 'cycle 115: B dropped or changed before BREADY', ...]
+ 29840.00ns WARNING  cocotb.regression                  test_axi_protocol.test_random_traffic_seed2 failed
+ 29840.00ns INFO     cocotb.regression                  running test_axi_protocol.test_random_traffic_seed3 (3/4)
+ 44945.00ns INFO     cocotb.axi_lite_slave              seed 3: 1508 cycles, 177 writes, 123 reads issued; accepted 177 writes, 123 AR; 102 B and 123 R handshakes; 75 protocol and 0 scoreboard faults
+ 44945.00ns WARNING  .._seed3.test_random_traffic_seed3 ['cycle 7: B dropped or changed before BREADY', 'cycle 21: B dropped or changed before BREADY', 'cycle 41: B dropped or changed before BREADY', 'cycle 74: B dropped or changed before BREADY', 'cycle 102: B dropped or changed before BREADY']
+                                                        assert not ['cycle 7: B dropped or changed before BREADY', 'cycle 21: B dropped or changed before BREADY', 'cycle 41: B dropped o... before BREADY', 'cycle 102: B dropped or changed before BREADY', 'cycle 105: B dropped or changed before BREADY', ...]
+                                                        Traceback (most recent call last):
+                                                          File "/home/ak_4682/s_axiprot_2026-11-21/test_axi_protocol.py", line 185, in test_random_traffic_seed3
+                                                            await _traffic(dut, 3, 300)
+                                                          File "/home/ak_4682/s_axiprot_2026-11-21/test_axi_protocol.py", line 168, in _traffic
+                                                            assert not bad, bad[:5]
+                                                        AssertionError: ['cycle 7: B dropped or changed before BREADY', 'cycle 21: B dropped or changed before BREADY', 'cycle 41: B dropped or changed before BREADY', 'cycle 74: B dropped or changed before BREADY', 'cycle 102: B dropped or changed before BREADY']
+                                                        assert not ['cycle 7: B dropped or changed before BREADY', 'cycle 21: B dropped or changed before BREADY', 'cycle 41: B dropped o... before BREADY', 'cycle 102: B dropped or changed before BREADY', 'cycle 105: B dropped or changed before BREADY', ...]
+ 44945.00ns WARNING  cocotb.regression                  test_axi_protocol.test_random_traffic_seed3 failed
+ 44945.00ns INFO     cocotb.regression                  running test_axi_protocol.test_monitor_catches_violations (4/4)
+                                                            Planted faults in synthetic traces; each must be reported.
+ 44945.00ns INFO     cocotb.axi_lite_slave              5 planted faults reported, clean trace passes
+ 44945.00ns INFO     cocotb.regression                  test_axi_protocol.test_monitor_catches_violations passed
+ 44945.00ns INFO     cocotb.regression                  ***********************************************************************************************************
+                                                        ** TEST                                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************************
+                                                        ** test_axi_protocol.test_random_traffic_seed1         FAIL       15195.00           1.11      13666.27  **
+                                                        ** test_axi_protocol.test_random_traffic_seed2         FAIL       14645.00           1.09      13487.48  **
+                                                        ** test_axi_protocol.test_random_traffic_seed3         FAIL       15105.00           2.00       7566.25  **
+                                                        ** test_axi_protocol.test_monitor_catches_violations   PASS           0.00           0.00          0.00  **
+                                                        ***********************************************************************************************************
+                                                        ** TESTS=4 PASS=1 FAIL=3 SKIP=0                                   44945.00           4.23      10629.03  **
+                                                        ***********************************************************************************************************
+make[1]: *** [/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:67: results.xml] Error 3
+make[1]: Leaving directory '/home/ak_4682/s_axiprot_2026-11-21'
+make: *** [/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2

@@ -1,0 +1,8 @@
+107c107
+<         if (s_bvalid && s_bready)
+---
+>         if (s_bvalid)
+136c136
+<         s_arready <= s_arvalid && !s_arready && !s_rvalid;
+---
+>         s_arready <= s_arvalid && ~s_arready;

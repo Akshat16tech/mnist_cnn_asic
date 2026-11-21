@@ -1,0 +1,40 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/home/ak_4682/s_axiprot_2026-11-21'
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s axi_lite_slave -g2012 -f sim_build/cmds.f  /home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v
+/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f results.xml
+COCOTB_TEST_MODULES=test_axi_protocol COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=axi_lite_slave TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.10.14 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795244497
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ak_4682/.local/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_axi_protocol.test_random_traffic_seed1 (1/4)
+ 15195.00ns INFO     cocotb.axi_lite_slave              seed 1: 1517 cycles, 181 writes, 119 reads issued; accepted 181 writes, 119 AR; 181 B and 119 R handshakes; 0 protocol and 0 scoreboard faults
+ 15195.00ns INFO     cocotb.regression                  test_axi_protocol.test_random_traffic_seed1 passed
+ 15195.00ns INFO     cocotb.regression                  running test_axi_protocol.test_random_traffic_seed2 (2/4)
+ 29840.00ns INFO     cocotb.axi_lite_slave              seed 2: 1462 cycles, 168 writes, 132 reads issued; accepted 168 writes, 132 AR; 168 B and 132 R handshakes; 0 protocol and 0 scoreboard faults
+ 29840.00ns INFO     cocotb.regression                  test_axi_protocol.test_random_traffic_seed2 passed
+ 29840.00ns INFO     cocotb.regression                  running test_axi_protocol.test_random_traffic_seed3 (3/4)
+ 44945.00ns INFO     cocotb.axi_lite_slave              seed 3: 1508 cycles, 177 writes, 123 reads issued; accepted 177 writes, 123 AR; 177 B and 123 R handshakes; 0 protocol and 0 scoreboard faults
+ 44945.00ns INFO     cocotb.regression                  test_axi_protocol.test_random_traffic_seed3 passed
+ 44945.00ns INFO     cocotb.regression                  running test_axi_protocol.test_monitor_catches_violations (4/4)
+                                                            Planted faults in synthetic traces; each must be reported.
+ 44945.00ns INFO     cocotb.axi_lite_slave              5 planted faults reported, clean trace passes
+ 44945.00ns INFO     cocotb.regression                  test_axi_protocol.test_monitor_catches_violations passed
+ 44945.00ns INFO     cocotb.regression                  ***********************************************************************************************************
+                                                        ** TEST                                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************************
+                                                        ** test_axi_protocol.test_random_traffic_seed1         PASS       15195.00           1.47      10303.83  **
+                                                        ** test_axi_protocol.test_random_traffic_seed2         PASS       14645.00           1.74       8399.30  **
+                                                        ** test_axi_protocol.test_random_traffic_seed3         PASS       15105.00           1.32      11471.17  **
+                                                        ** test_axi_protocol.test_monitor_catches_violations   PASS           0.00           0.00          0.00  **
+                                                        ***********************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                   44945.00           4.55       9876.01  **
+                                                        ***********************************************************************************************************
+make[1]: Leaving directory '/home/ak_4682/s_axiprot_2026-11-21'
