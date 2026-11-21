@@ -10,15 +10,15 @@ One thing to know before the numbers. After signoff I found that the AXI slave c
 
 | | Value | Source |
 |---|---|---|
-| Die | 2.2 x 2.2 mm, 11 SRAM macros of 1 KB, 51,899 standard cells | final/metrics.json of p63_19ns_eco |
-| Clock | 19 ns (52.6 MHz) at all 9 corners; 18 ns also passes | docs/evidence/period_sweep_2026-10-08 |
-| Worst slack | setup +2.934 ns (max_ss), hold +0.0555 ns (max_ff), TNS 0 | docs/RESULTS.md |
-| Physical checks | route DRC, KLayout DRC, Magic DRC, XOR and antenna all 0; LVS matches | docs/evidence/signoff_audit_2026-10-13 |
-| IR drop | 1.338 mV worst static, 1.49% of a 90 mV budget | docs/evidence/ir_em_19ns_2026-10-08 |
-| Latency | 344,327 clocks, 6.542 ms per image; about 150 images/s with the host transfer | docs/evidence/power_activity_19ns_2026-10-08 |
-| Power | 33.20 mW at TT from switching activity, 217.2 uJ per image | docs/evidence/power_activity_19ns_2026-10-08 |
-| Accuracy | 99.03% on the 10,000 test images (INT8 model); RTL and gate level give the model's digit on the first 500 | docs/evidence/accuracy_table_19ns_2026-10-12 |
-| Equivalence | RTL, synthesis netlist and routed netlist proven equivalent | docs/evidence/netlist_equiv_19ns_2026-10-09 |
+| Die | 2084.08 x 2058.56 um, 11 SRAM macros of 1 KB, 47,448 standard cells | final/metrics.json of p119_final_t1550_s2b |
+| Clock | 15.5 ns (64.5 MHz) at all 9 corners; ss_n40C_1v60, outside that set, fails setup by 1.0869 ns | docs/evidence/corner_set_s2b_2026-11-20 |
+| Worst slack | setup +0.7534 ns (max_ss), hold +0.0643 ns (max_ff), TNS 0 | docs/evidence/corner_set_s2b_2026-11-20 |
+| Physical checks | route DRC, KLayout DRC, Magic DRC, XOR and antenna all 0; LVS matches | docs/evidence/drc_record_s2b_2026-11-20, docs/evidence/lvs_scope_s2b_2026-11-19 |
+| IR drop | 1.79 mV worst static (VDD, edge-fed, ff 1.95 V), 1.99% of a 90 mV budget | docs/evidence/ir_em_s2b_2026-10-30 |
+| Latency | 347,627 clocks, 5.3882 ms per image at 15.5 ns | docs/evidence/activity_power_s2b_2026-11-18 |
+| Power | 41.159 mW average at nom_tt from switching activity, 221.77 uJ per image | docs/evidence/activity_power_s2b_2026-11-18 |
+| Accuracy | 99.03% on the 10,000 test images (INT8 model); RTL gives the model's digit on the first 500, SDF gate level on 4 images at max_ss and min_ff | docs/evidence/accuracy_fp32_10k_2026-10-28, docs/evidence/rtl_regression_sharded_2026-11-20, docs/evidence/gls_sdf_s2b_2026-11-03 |
+| Equivalence | synthesis netlist and routed netlist proven equivalent; RTL to synthesis 6,074 of 6,092 checks proven, 18 timed out, none failed | docs/evidence/equivalence_s2b_2026-10-29 |
 
 ![Layout](docs/figures/img_gds_labelled.png)
 
