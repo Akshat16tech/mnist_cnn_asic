@@ -1,0 +1,48 @@
+rm -f /home/ak_4682/s_v04/sb20.xml
+"make" -f Makefile /home/ak_4682/s_v04/sb20.xml
+make[1]: Entering directory '/home/ak_4682/mnist_cnn_asic/tb/test_scoreboard'
+/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:69: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f /home/ak_4682/s_v04/sb20.xml
+COCOTB_TEST_MODULES=test_scoreboard COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=mnist_cnn_top TOPLEVEL_LANG=verilog \
+         /home/ak_4682/s_v04/sim_build/Vtop  --timing --timescale 1ns/1ps -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -DCOCOTB_SIM -DWEIGHT_HEX_PATH=\"/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex\" -DBIAS_HEX_DIR=\"/home/ak_4682/mnist_cnn_asic/weights/hex\"   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.10.14 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.048 2026-04-26
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795288453
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ak_4682/.local/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_scoreboard.test_scoreboard (1/1)
+     0.00ns WARNING  py.warnings                        /home/ak_4682/mnist_cnn_asic/tb/test_scoreboard/test_scoreboard.py:70: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+3294750.00ns WARNING  py.warnings                        /home/ak_4682/mnist_cnn_asic/tb/test_scoreboard/test_scoreboard.py:44: DeprecationWarning: `logic_array.signed_integer` getter is deprecated. Use `logic_array.to_signed()` instead.
+                                                           cap[NAME[s] + '_acc'].append(fc.out_acc.value.signed_integer)
+3539240.00ns INFO     test                               SB image 0 ok=True digit 7/7 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+7078490.00ns INFO     test                               SB image 1 ok=True digit 2/2 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+10617740.00ns INFO     test                               SB image 2 ok=True digit 1/1 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+14156990.00ns INFO     test                               SB image 3 ok=True digit 0/0 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+17696240.00ns INFO     test                               SB image 4 ok=True digit 4/4 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+21235490.00ns INFO     test                               SB image 5 ok=True digit 1/1 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+24774740.00ns INFO     test                               SB image 6 ok=True digit 4/4 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+28313990.00ns INFO     test                               SB image 7 ok=True digit 9/9 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+31853240.00ns INFO     test                               SB image 8 ok=True digit 5/5 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+35392490.00ns INFO     test                               SB image 9 ok=True digit 9/9 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+38931740.00ns INFO     test                               SB image 10 ok=True digit 0/0 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+42470990.00ns INFO     test                               SB image 11 ok=True digit 6/6 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+46010240.00ns INFO     test                               SB image 12 ok=True digit 9/9 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+49549490.00ns INFO     test                               SB image 13 ok=True digit 0/0 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+53088740.00ns INFO     test                               SB image 14 ok=True digit 1/1 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+56627990.00ns INFO     test                               SB image 15 ok=True digit 5/5 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+60167240.00ns INFO     test                               SB image 16 ok=True digit 9/9 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+63706490.00ns INFO     test                               SB image 17 ok=True digit 7/7 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+67245740.00ns INFO     test                               SB image 18 ok=True digit 3/3 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+70784990.00ns INFO     test                               SB image 19 ok=True digit 4/4 w_loaded 14344 conv1:0/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+70784990.00ns INFO     cocotb.regression                  test_scoreboard.test_scoreboard passed
+70784990.00ns INFO     cocotb.regression                  *****************************************************************************************
+                                                          ** TEST                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                          *****************************************************************************************
+                                                          ** test_scoreboard.test_scoreboard   PASS    70784990.00        2511.28      28186.84  **
+                                                          *****************************************************************************************
+                                                          ** TESTS=1 PASS=1 FAIL=0 SKIP=0              70784990.00        2511.40      28185.49  **
+                                                          *****************************************************************************************
+- :0: Verilog $finish
+make[1]: Leaving directory '/home/ak_4682/mnist_cnn_asic/tb/test_scoreboard'

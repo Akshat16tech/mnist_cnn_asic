@@ -1,0 +1,38 @@
+rm -f /home/ak_4682/s_v04/neg.xml
+"make" -f Makefile /home/ak_4682/s_v04/neg.xml
+make[1]: Entering directory '/home/ak_4682/mnist_cnn_asic/tb/test_scoreboard'
+/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:69: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f /home/ak_4682/s_v04/neg.xml
+COCOTB_TEST_MODULES=test_scoreboard COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=mnist_cnn_top TOPLEVEL_LANG=verilog \
+         /home/ak_4682/s_v04/sim_build/Vtop  --timing --timescale 1ns/1ps -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -DCOCOTB_SIM -DWEIGHT_HEX_PATH=\"/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex\" -DBIAS_HEX_DIR=\"/home/ak_4682/mnist_cnn_asic/weights/hex\"   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.10.14 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.048 2026-04-26
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795288312
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ak_4682/.local/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_scoreboard.test_scoreboard (1/1)
+     0.00ns WARNING  py.warnings                        /home/ak_4682/mnist_cnn_asic/tb/test_scoreboard/test_scoreboard.py:70: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+3294750.00ns WARNING  py.warnings                        /home/ak_4682/mnist_cnn_asic/tb/test_scoreboard/test_scoreboard.py:44: DeprecationWarning: `logic_array.signed_integer` getter is deprecated. Use `logic_array.to_signed()` instead.
+                                                           cap[NAME[s] + '_acc'].append(fc.out_acc.value.signed_integer)
+3539240.00ns INFO     test                               SB image 0 ok=False digit 7/7 w_loaded 14344 conv1:1/5408 conv2:0/1936 pool1:0/1352 pool2:0/400 fc1_acc True fc1_q {'n': 32, 'values_match': True} fc2 True
+3539240.00ns WARNING  .. test_scoreboard.test_scoreboard 1 of 1 images failed the scoreboard
+                                                         assert 1 == 0
+                                                         Traceback (most recent call last):
+                                                           File "/home/ak_4682/mnist_cnn_asic/tb/test_scoreboard/test_scoreboard.py", line 121, in test_scoreboard
+                                                             assert failures == 0, f"{failures} of {len(images)} images failed the scoreboard"
+                                                         AssertionError: 1 of 1 images failed the scoreboard
+                                                         assert 1 == 0
+3539240.00ns WARNING  cocotb.regression                  test_scoreboard.test_scoreboard failed
+3539240.00ns INFO     cocotb.regression                  *****************************************************************************************
+                                                         ** TEST                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         *****************************************************************************************
+                                                         ** test_scoreboard.test_scoreboard   FAIL     3539240.00         132.71      26668.33  **
+                                                         *****************************************************************************************
+                                                         ** TESTS=1 PASS=0 FAIL=1 SKIP=0               3539240.00         132.76      26658.36  **
+                                                         *****************************************************************************************
+- :0: Verilog $finish
+make[1]: *** [/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:70: /home/ak_4682/s_v04/neg.xml] Error 1
+make[1]: Leaving directory '/home/ak_4682/mnist_cnn_asic/tb/test_scoreboard'
+make: *** [/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2
