@@ -138,4 +138,4 @@ The RTL of record last changed on 2026-10-27. "Current" means the check ran on t
 | final netlist matches synthesis | miter UNSAT with a SAT canary | final netlist | yes | equivalence_s2b_2026-10-29 |
 | function with layout timing | SDF simulation, 4 images at max_ss and min_ff | final netlist | yes | gls_sdf_s2b_2026-11-03 |
 | AXI4-Lite protocol | protocol monitor and scoreboard (3 random seeds); SymbiYosys proof by k-induction, depth 20; RTL mutants caught by both | RTL | yes | axi_protocol_monitor_2026-11-21, axi_formal_2026-11-21 |
-| internal assertions, X checks, scoreboards | bind-file assertions, X monitor, layer scoreboards | RTL | not done | |
+| internal assertions, X checks, scoreboards | Icarus 4-state X count and RTL shadow checks (ADDR_SHADOW), 4 images; bind-file assertions and layer scoreboards not done | RTL | X checks yes, assertions and scoreboards no | rtl_xcheck_s2b_2026-11-21 |
