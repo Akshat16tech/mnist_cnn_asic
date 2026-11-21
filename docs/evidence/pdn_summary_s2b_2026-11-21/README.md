@@ -21,3 +21,18 @@ Measured:
 - Grid EM against the tech LEF DC limits (em_limits_s2b_2026-11-19): every segment inside its limit; the tightest is a single-cut via4 at 46.3 %.
 
 Not covered here: dynamic IR from a vector, and EM at the 90 C of the limits with currents at 90 C.
+
+Grid census (pdn_census.tcl on the final odb, pdn_census.log): area of each power layer as a share of the 4,033,536 um2 core, and every power via sorted by where its centre sits: on an SRAM, within the 10 um halo around one, or away.
+
+| Layer | VDD shapes | VSS shapes | Area share of core, both nets |
+|---|---|---|---|
+| met1 rails | 1,308 | 1,307 | 7.024 % |
+| met2 (rail-stack landings) | 7,680 | 7,609 | 0.395 % |
+| met3 (rail-stack landings) | 7,680 | 7,609 | 0.348 % |
+| met4 straps | 186 | 185 | 6.149 % |
+| met5 straps | 57 | 55 | 15.442 % |
+
+- Strap routing cost: the power grid takes 15.442 % of met5, 6.149 % of met4 and 7.024 % of met1 over the core.
+- Rail stacks (met1 to met4, one via of each type per stack): 7,680 on VDD and 7,609 on VSS, all away from the SRAMs.
+- SRAM hookup: 494 met4-to-met5 vias sit on the 11 SRAMs, 242 on VDD and 252 on VSS, about 22 per macro per net; 1,084 VDD and 1,070 VSS met4-to-met5 vias are away from them.
+- Halos: no power via of any kind has its centre inside a 10 um halo; inside an SRAM outline the only power vias are met4 to met5.

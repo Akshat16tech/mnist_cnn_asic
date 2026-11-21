@@ -1,0 +1,31 @@
+core_um2 4033536.0 srams 11
+WIRE VDD met1 shapes 1308 area_um2 141548.7 core_share_pct 3.509
+WIRE VDD met2 shapes 7680 area_um2 8013.3 core_share_pct 0.199
+WIRE VDD met3 shapes 7680 area_um2 7045.6 core_share_pct 0.175
+WIRE VDD met4 shapes 186 area_um2 124681.0 core_share_pct 3.091
+WIRE VDD met5 shapes 57 area_um2 312999.6 core_share_pct 7.760
+WIRE VSS met1 shapes 1307 area_um2 141777.0 core_share_pct 3.515
+WIRE VSS met2 shapes 7609 area_um2 7939.2 core_share_pct 0.197
+WIRE VSS met3 shapes 7609 area_um2 6980.5 core_share_pct 0.173
+WIRE VSS met4 shapes 185 area_um2 123352.8 core_share_pct 3.058
+WIRE VSS met5 shapes 55 area_um2 309861.6 core_share_pct 7.682
+VIA VDD via2_3_3000_330_1_9_320_320 away 2
+VIA VDD via2_3_3000_480_1_9_320_320 away 7678
+VIA VDD via3_4_3000_330_1_7_400_400 away 2
+VIA VDD via3_4_3000_480_1_7_400_400 away 7678
+VIA VDD via4_5_3000_330_1_7_400_400 away 2
+VIA VDD via4_5_3000_480_1_7_400_400 away 7678
+VIA VDD via5_6_1740_3000_1_1_1600_1600 on_sram 242
+VIA VDD via5_6_3000_3000_1_1_1600_1600 away 1084
+VIA VSS via2_3_3000_330_1_9_320_320 away 2
+VIA VSS via2_3_3000_480_1_9_320_320 away 7607
+VIA VSS via3_4_3000_330_1_7_400_400 away 2
+VIA VSS via3_4_3000_480_1_7_400_400 away 7607
+VIA VSS via4_5_3000_330_1_7_400_400 away 2
+VIA VSS via4_5_3000_480_1_7_400_400 away 7607
+VIA VSS via5_6_1740_2340_1_1_1600_1600 on_sram 4
+VIA VSS via5_6_1740_2960_1_1_1600_1600 on_sram 6
+VIA VSS via5_6_1740_3000_1_1_1600_1600 on_sram 242
+VIA VSS via5_6_3000_2460_1_1_1600_1600 away 1
+VIA VSS via5_6_3000_3000_1_1_1600_1600 away 1069
+TCL DONE
