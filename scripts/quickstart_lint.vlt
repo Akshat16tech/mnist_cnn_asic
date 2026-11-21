@@ -1,0 +1,4 @@
+`verilator_config
+// Waivers for the vendor SRAM simulation model only. The 12 RTL files are linted with --Wall and no waivers.
+lint_off -rule BLKSEQ -file "*/rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v"
+lint_off -rule UNUSEDPARAM -file "*/rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v"
