@@ -22,7 +22,7 @@ Layout of record p119_final_t1550_s2b at 15.5 ns. Each row gives the s2b value a
 | W-ANT | Gate areas annotated in the database; check_antennas 0 nets and 0 pins; 339 signal nets have only SRAM gates, 2 of them with a diode | sram_antenna_s2b_2026-11-19 | Closed on the database; a rebuild must run antenna_post_route.tcl |
 | LIM-14 | 44 unconstrained endpoints: 33 tied low, 11 tied high (wmask0 of the 11 SRAMs) | sta_est_9corner_s2b_2026-10-30 | Closed |
 | LIM-02 | KLayout DRC in the flow 0; Magic DRC from the DEF and from the GDS COUNT 0 | drc_record_s2b_2026-11-20 | Closed |
-| LIM-03 | Not re-measured on s2b | - | Not re-measured |
+| LIM-03 | Synchronous deassert from the 2 synchroniser flops: worst setup +2.4644 ns (max_ss, _29162_ to _29737_), worst hold +0.2651 ns (min_ff, _29162_ to _29257_) | lim03_reset_deassert_s2b_2026-11-21 | Closed |
 | LIM-10 / W-LINT | Verilator lint of the RTL of record: 0 warnings, 0 errors | lint_s2b_2026-11-20 | Closed |
 | LIM-11 to LIM-18 (Magic) | Magic DRC from the DEF and from the GDS with SRAM abstracts: COUNT 0 | magic_drc_hybrid_s2b_2026-11-17, magic_drc_gds_s2b_2026-11-17 | Closed |
 | W-ECOMET | s2b final metrics.json keeps the parent's route__net 23,881 and route__wirelength 1,225,395; the s2b DEF has 24,075 nets and 1,260,074.8 um. Diode count not re-read | route_usage_channels_s2b_2026-11-20 | Closed as a reporting rule |
