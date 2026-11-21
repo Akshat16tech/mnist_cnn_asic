@@ -1,0 +1,23 @@
+
+    violation_type: str = NotImplemented
+    match_none_wildcard = ""
+    corner_override: Optional[List[str]] = None
+        wildcards = self.config.get(self.get_corner_variable().name) or self.config.get(
+            self.base_corner_var_name
+        )
+        assert wildcards is not None
+        wildcards = [
+            wildcard
+            for wildcard in wildcards
+            if wildcard is not self.match_none_wildcard
+        ]
+        return wildcards
+class MaxCapViolations(TimingViolations):
+    id = "Checker.MaxCapViolations"
+    name = "Max Cap Violations Checker"
+    long_name = "Maximum Capacitance Violations Checker"
+    violation_type = "max cap"
+
+    metric_name = "design__max_cap_violation__count"
+    corner_override = [""]
+

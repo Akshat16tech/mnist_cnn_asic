@@ -1,0 +1,5 @@
+# Flow configuration against what the s2b run read
+
+config_diff.py compares pnr/openlane/config_final_t1550.json with resolved.json of p119_final_t1550 (result.txt). 96 keys; 10 differ only in form: 8 relative paths (dir:: or pdk_dir::) expanded to absolute paths in PNR_SDC_FILE, SIGNOFF_SDC_FILE, VERILOG_FILES, MAGICRC, EXTRA_VERILOG_MODELS, FP_PDN_CFG, MACROS and FP_PIN_ORDER_CFG, and FP_PDN_VWIDTH and FP_PDN_HWIDTH written as 3.0 against 3; no value differs; 6 _COMMENT_ keys are not read by the flow. Thread counts are unset and use the flow defaults.
+
+MAX_CAP_VIOLATION_CORNERS resolves to [""]. In OpenLane 2.3.10 steps/checker.py (checker_excerpt.txt): match_none_wildcard is "" (line 454), the max cap checker sets corner_override [""] (line 616), and get_corner_wildcards drops that entry (line 493). So the flow's max cap checker matches no corners and gates nothing; its step folder (28-checker-maxcapviolations) holds no log. This is read from the code, not from a log. The max cap counts themselves are measured: 0 at 9 corners in final/metrics.json from the STA steps, and port_limits_whatif_s2b_2026-11-20 checks every pin against its Liberty limit.

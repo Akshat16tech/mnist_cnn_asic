@@ -1,0 +1,17 @@
+config keys 96  differ 10  not read by the flow 6
+DIFF PNR_SDC_FILE dir::../../syn/constraints_pnr_t1550.sdc /home/ak_4682/mnist_cnn_asic/syn/constraints_pnr_t1550.sdc
+DIFF SIGNOFF_SDC_FILE dir::../../syn/constraints_t1550.sdc /home/ak_4682/mnist_cnn_asic/syn/constraints_t1550.sdc
+DIFF VERILOG_FILES ['dir::../../rtl/top/mnist_cnn_top.v', 'dir::../../rtl/conv/conv_engin ['/home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v', '/home/ak_468
+DIFF FP_PDN_VWIDTH 3.0 3
+DIFF FP_PDN_HWIDTH 3.0 3
+DIFF MAGICRC dir::sky130A.magicrc /home/ak_4682/mnist_cnn_asic/pnr/openlane/sky130A.magicrc
+DIFF EXTRA_VERILOG_MODELS ['dir::../../rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v'] ['/home/ak_4682/mnist_cnn_asic/rtl/sram_models/sky130_sram_1kbyte_1rw1
+DIFF FP_PDN_CFG dir::custom_pdn_cfg.tcl /home/ak_4682/mnist_cnn_asic/pnr/openlane/custom_pdn_cfg.tcl
+DIFF MACROS {'sky130_sram_1kbyte_1rw1r_8x1024_8': {'gds': ['pdk_dir::libs.ref/sky1 {'sky130_sram_1kbyte_1rw1r_8x1024_8': {'gds': ['/home/ak_4682/OpenLane
+DIFF FP_PIN_ORDER_CFG dir::pin_order_ring_n.cfg /home/ak_4682/mnist_cnn_asic/pnr/openlane/pin_order_ring_n.cfg
+NOT READ ['_COMMENT_OUTPUT_CAP_LOAD', '_COMMENT_FP_SIZING', '_COMMENT_GRT_RESIZER_HOLD_SLACK_MARGIN', '_COMMENT_WIRE_LENGTH_THRESHOLD', '_COMMENT_RSZ_CORNERS', '_COMMENT_RING_VARIANT']
+MAX_CAP_VIOLATION_CORNERS - -> ['']
+RUN_MAGIC_DRC False -> False
+DRT_THREADS - -> None
+STA_THREADS - -> None
+KLAYOUT_DRC_THREADS - -> None
