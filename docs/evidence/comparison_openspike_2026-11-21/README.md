@@ -1,6 +1,6 @@
 # One comparison point: OpenSpike
 
-OpenSpike (F. Modaresi and M. Guthaus, ISCAS 2023, arXiv 2302.01015) is an open-source spiking neural network accelerator in sky130 with OpenRAM SRAM macros, hardened with OpenLane and taped out. Its figures below are taken from that paper. The s2b figures are from docs/RESULTS.md and the evidence folders it names.
+OpenSpike (F. Modaresi, M. Guthaus and J. K. Eshraghian, arXiv 2302.01015, a preprint that names no venue) is an open-source spiking neural network accelerator in sky130 with OpenRAM SRAM macros, hardened with OpenLane and taped out. Its figures below are taken from that paper. The s2b figures are from docs/RESULTS.md and the evidence folders it names.
 
 | | OpenSpike | s2b |
 |---|---|---|
