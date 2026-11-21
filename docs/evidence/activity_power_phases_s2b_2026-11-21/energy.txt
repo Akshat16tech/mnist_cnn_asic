@@ -1,0 +1,13 @@
+phase clocks mW uJ source
+load 2449 40.356 1.5319 pw_load.log
+conv1 95992 41.483 61.7222 pw_conv1.log
+pool1 5414 41.299 3.4657 pw_pool1.log
+conv2 217316 41.027 138.1957 pw_conv2.log
+pool2 1606 41.239 1.0266 pw_pool2.log
+fc1 24369 41.099 15.5239 pw_fc1.log
+fc2 470 41.313 0.3010 pw_fc2.log
+argmax 11 41.313 0.0070 pw_fc2.log
+clocks 347627
+total_uJ 221.7740
+average_mW 41.1591
+with_standins_uJ 221.7739
