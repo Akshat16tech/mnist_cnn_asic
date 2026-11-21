@@ -28,3 +28,5 @@ p71_16ns,16 ns trial; stopped in OpenROAD.GlobalPlacement
 p2n_before_20ns,"20 ns comparison run with and without the unused wire (docs/evidence/phase2_noise_20ns_2026-10-01, DECISIONS LIM-07)"
 ci_synth,synthesis-only CI check (docs/evidence/ci_synth_proof_2026-10-14)
 ci_synth2,synthesis-only CI check (docs/evidence/ci_synth_proof_2026-10-14)
+p119_final_t1550,"15.5 ns flow run, parent of s2b; the s2b ECO starts from its step 43 (docs/evidence/eco_chain_s2b_2026-11-17)"
+p119_final_t1550_s2b,"layout of record: post-route ECO and resumed signoff on p119_final_t1550; route keys carried from the parent (W-ECOMET), DEF 1,260,074.8 um; hold cells 2,810 (hold_cells_s2b_2026-11-18); IR column is the flow default source model, measured IR in ir_em_s2b_2026-10-30"
