@@ -22,3 +22,19 @@ Every tool the record was built and checked with, its version, what it does here
 | sky130 PDK | open_pdks 0fe599b2afb6708d281543108caf8310912f54af, through volare | cells, SRAM macros, rules | scripts/env_check.sh |
 
 Tools with no pin in the last column are checked only by the version printed here.
+
+## Per evidence folder
+
+docs/tools_by_folder.csv lists every evidence folder with the date it was added and each tool version its own files state; scripts/tools_by_folder.py rebuilds it. 231 folders, 73 state at least one version.
+
+Versions outside the table above:
+- Magic 8.3.621: magic_orientation_S_2026-09-27, prboundary_rootcause_2026-10-02 and floorplan_trial_flipped_srams_2026-10-06, all from before Magic was pinned to 8.3.489 (D-062); the last folder names both versions.
+- Verilator 5.018: ci_synth_proof_2026-10-14, the CI runner, next to 5.048 on this machine.
+
+A folder that states no version was produced with the tools installed on this machine on its date. Magic is 8.3.489 from the pin (D-062) on, and since scripts/env_check.sh any other version of the set stops the run.
+
+## Commit of an evidence folder
+
+    git log --diff-filter=A --format='%h %ad' --date=short -- docs/evidence/FOLDER
+
+prints the commit that added the folder; drop --diff-filter=A to list every commit that changed it.
