@@ -1,6 +1,7 @@
 """Scoreboard on the RTL of record: every layer tensor (conv1, pool1, conv2, pool2), the FC1
 accumulators and requantized outputs, the FC2 logits, the result digit and the weight-stream
 count, each compared with the golden model for the images in SB_IMAGES (default 0)."""
+import collections
 import json
 import os
 import sys
@@ -35,6 +36,15 @@ async def monitor(dut, cap):
         await ReadOnly()
         try:
             s = int(dut.fsm_state.value)
+            try:
+                b = cap['bins']; b[f'state:{s}'] += 1
+                if not cap['prev'] == s:
+                    b[f'trans:{cap["prev"]}->{s}'] += 1; cap['prev'] = s
+                if int(dut.w_block_w.value) == 1: b['stall:w_block'] += 1
+                if int(dut.s_awvalid.value) == 1 and int(dut.s_awready.value) == 1: b[f'axi_w:{int(dut.s_awaddr.value):#x}'] += 1
+                if int(dut.s_arvalid.value) == 1 and int(dut.s_arready.value) == 1: b[f'axi_r:{int(dut.s_araddr.value):#x}'] += 1
+            except Exception:
+                cap['bins']['bin_error'] += 1
             if s in (2, 4):
                 last_conv, since = NAME[s], 0
             else:
@@ -44,6 +54,7 @@ async def monitor(dut, cap):
                 cap[NAME[s] + '_acc'].append(fc.out_acc.value.signed_integer)
             if int(dut.fb_wr_en.value) == 1:
                 a, d = int(dut.fb_wr_addr.value), int(dut.fb_wr_data.value)
+                if d == 127: cap['bins'][f'sat127:{NAME.get(s, "other")}'] += 1
                 if int(dut.pool_wr_en_r.value) == 1:
                     cap['pool'].append((a, d))
                 elif last_conv and since <= trail:
@@ -69,8 +80,9 @@ async def test_scoreboard(dut):
     p = load_params()
     cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
     report, failures = {}, 0
+    total = collections.Counter()
     for idx in images:
-        cap = {'stop': False, 'conv1': {}, 'conv2': {}, 'pool': [], 'fc1_wr': {}, 'fc1_acc': [], 'fc2_acc': []}
+        cap = {'stop': False, 'bins': collections.Counter(), 'prev': -1, 'conv1': {}, 'conv2': {}, 'pool': [], 'fc1_wr': {}, 'fc1_acc': [], 'fc2_acc': []}
         await tp.reset_dut(dut)
         cocotb.start_soon(monitor(dut, cap))
         q = [quantize_pixel(int(v)) for v in tp.load_image(idx)]
@@ -112,10 +124,15 @@ async def test_scoreboard(dut):
         ok = all(r[k]['mismatch'] == 0 and r[k]['got'] == r[k]['expected'] for k in exp) and r['fc1_acc']['match'] and r['fc1_q_written']['n'] == 32 and r['fc1_q_written']['values_match'] \
             and r['fc2_acc']['match'] and digit_rtl == digit and w_loaded == 14344
         failures += 0 if ok else 1
+        total.update(cap['bins']); total[f'digit:{digit_rtl}'] += 1
         report[idx] = r
         cocotb.log.info(f"SB image {idx} ok={ok} digit {digit_rtl}/{digit} w_loaded {w_loaded} " +
                         " ".join(f"{k}:{r[k]['mismatch']}/{r[k]['expected']}" for k in exp) +
                         f" fc1_acc {r['fc1_acc']['match']} fc1_q {r['fc1_q_written']} fc2 {r['fc2_acc']['match']}")
+    want = [f'state:{i}' for i in range(10)] + ['sat127:conv1', 'sat127:conv2', 'sat127:fc1', 'stall:w_block'] \
+        + [f'axi_w:{a:#x}' for a in (0, 4, 8, 12)] + [f'axi_r:{a:#x}' for a in (4, 8)] + [f'digit:{d}' for d in range(10)]
+    report['bins'] = dict(total); report['bins_zero'] = [k for k in want if total[k] == 0]
+    cocotb.log.info(f"BINS {len(total)} bins hit; zero-hit of {len(want)} named: {report['bins_zero']}; bin_error {total['bin_error']}")
     with open(os.environ.get('SB_OUT', 'scoreboard.json'), 'w') as f:
         json.dump(report, f, indent=1)
     assert failures == 0, f"{failures} of {len(images)} images failed the scoreboard"
