@@ -1,0 +1,145 @@
+[INFO ODB-0227] LEF file: /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef, created 14 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/lef/mnist_cnn_top.lef at line 2.
+
+[INFO ODB-0227] LEF file: /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/lef/mnist_cnn_top.lef, created 1 library cells
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+Startpoint: s_araddr[1] (input port clocked by vclk_host)
+Endpoint: u0 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock vclk_host (rise edge)
+   3.2996    3.2996   clock network delay (ideal)
+   6.0000    9.2996 ^ input external delay
+   0.0171    9.3167 ^ s_araddr[1] (in)
+   0.0000    9.3167 ^ u0/s_araddr[1] (mnist_cnn_top)
+             9.3167   data arrival time
+
+  15.5000   15.5000   clock clk (rise edge)
+   0.0000   15.5000   clock source latency
+   0.0000   15.5000 ^ clk (in)
+   0.0000   15.5000 ^ u0/clk (mnist_cnn_top)
+  -0.5000   15.0000   clock uncertainty
+   0.0000   15.0000   clock reconvergence pessimism
+  -1.0579   13.9421   library setup time
+            13.9421   data required time
+-------------------------------------------------------------
+            13.9421   data required time
+            -9.3167   data arrival time
+-------------------------------------------------------------
+             4.6253   slack (MET)
+
+
+Startpoint: s_araddr[0] (input port clocked by vclk_host)
+Endpoint: u0 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock vclk_host (rise edge)
+   0.9155    0.9155   clock network delay (ideal)
+   0.3000    1.2155 v input external delay
+   0.0063    1.2218 v s_araddr[0] (in)
+   0.0000    1.2218 v u0/s_araddr[0] (mnist_cnn_top)
+             1.2218   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk (in)
+   0.0000    0.0000 ^ u0/clk (mnist_cnn_top)
+   0.2500    0.2500   clock uncertainty
+   0.0000    0.2500   clock reconvergence pessimism
+   0.4461    0.6961   library hold time
+             0.6961   data required time
+-------------------------------------------------------------
+             0.6961   data required time
+            -1.2218   data arrival time
+-------------------------------------------------------------
+             0.5256   slack (MET)
+
+
+Startpoint: u0 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: s_rvalid (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk (in)
+   0.0000    0.0000 ^ u0/clk (mnist_cnn_top)
+   2.1366    2.1366 ^ u0/s_rvalid (mnist_cnn_top)
+   0.0000    2.1366 ^ s_rvalid (out)
+             2.1366   data arrival time
+
+  15.5000   15.5000   clock clk (rise edge)
+   0.0000   15.5000   clock network delay (propagated)
+  -0.5000   15.0000   clock uncertainty
+   0.0000   15.0000   clock reconvergence pessimism
+  -6.0000    9.0000   output external delay
+             9.0000   data required time
+-------------------------------------------------------------
+             9.0000   data required time
+            -2.1366   data arrival time
+-------------------------------------------------------------
+             6.8634   slack (MET)
+
+
+Startpoint: u0 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: s_rdata[2] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk (in)
+   0.0000    0.0000 ^ u0/clk (mnist_cnn_top)
+   1.6391    1.6391 v u0/s_rdata[2] (mnist_cnn_top)
+   0.0000    1.6391 v s_rdata[2] (out)
+             1.6391   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   0.2500    0.2500   clock uncertainty
+   0.0000    0.2500   clock reconvergence pessimism
+   0.0000    0.2500   output external delay
+             0.2500   data required time
+-------------------------------------------------------------
+             0.2500   data required time
+            -1.6391   data arrival time
+-------------------------------------------------------------
+             1.3891   slack (MET)
+
+
+	Command being timed: "prlimit --as=3000000000 timeout 900 openroad -no_splash -exit mff.tcl"
+	User time (seconds): 0.48
+	System time (seconds): 0.07
+	Percent of CPU this job got: 110%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 123540
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 17084
+	Voluntary context switches: 13
+	Involuntary context switches: 2
+	Swaps: 0
+	File system inputs: 328
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
