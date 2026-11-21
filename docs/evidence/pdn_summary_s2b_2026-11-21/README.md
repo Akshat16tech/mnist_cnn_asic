@@ -1,0 +1,23 @@
+# Power grid of the s2b layout (2026-11-21)
+
+What the grid is, from the run's resolved configuration (pnr/openlane/runs/p119_final_t1550_s2b/resolved.json) and pnr/openlane/custom_pdn_cfg.tcl, and how it measures, from the s2b IR and EM folders.
+
+Structure:
+
+| Part | Layer | Width (um) | Pitch (um) | Offset (um) | Spacing (um) | Notes |
+|---|---|---|---|---|---|---|
+| Standard-cell rails | met1 | 0.48 | follows the rows | 0 | | add_pdn_stripe -followpins |
+| Vertical straps | met4 | 3 | 40 | 16.32 | 1.7 | VDD first; extend to the core edge |
+| Horizontal straps | met5 | 3 | 40 | 16.65 | 1.7 | VDD first; extend to the core edge |
+| Core ring | | | | | | none (FP_PDN_CORE_RING False) |
+
+- Connections in the standard-cell grid: met1 to met4 and met4 to met5 (add_pdn_connect).
+- Macros: one default macro grid for all 11 SRAMs with a 10 um halo on each side. Each SRAM's vccd1 and vssd1 are tied to VDD and VSS (PDN_MACRO_CONNECTIONS '.*u_sram$ vccd1 vssd1 VDD VSS'), connected met4 to met5 and met1 to met4.
+- Nets: one domain CORE, VDD and VSS only; standard-cell pins VPWR and VPB to VDD, VGND to VSS; ERROR_ON_PDN_VIOLATIONS is True.
+
+Measured:
+- Static IR at ff_n40C_1v95 with default activity (ir_em_s2b_2026-10-30): with sources at the die edge the worst drop is 1.79 mV on VDD and 1.73 mV on VSS (average 0.845 and 0.859); with sources on the straps it is 0.284 and 0.320 mV. Both nets are fully connected (CPG VDD OK, CPG VSS OK).
+- IR budget (ir_budget_s2b_2026-11-19): static 3.52 mV against a 30 mV share (11.7 %), the dynamic estimate at 43.2 % of its share.
+- Grid EM against the tech LEF DC limits (em_limits_s2b_2026-11-19): every segment inside its limit; the tightest is a single-cut via4 at 46.3 %.
+
+Not covered here: dynamic IR from a vector, and EM at the 90 C of the limits with currents at 90 C.
