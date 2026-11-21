@@ -57,3 +57,20 @@ The rebuild is not bit-identical: steps 01-33 match the signed-off run and the f
 The image lints with its own Verilator, not the one on the signoff machine; `versions.txt` in that evidence folder gives both, and both report the same warnings and no errors on this RTL.
 
 scripts/env_check.sh compares the installed tools, the PDK version and the Python packages with those of the s2b record and exits 1 on any difference.
+
+## Rebuilding the s2b layout of record
+
+The layout of record, p119_final_t1550_s2b at 15.5 ns, is rebuilt in two stages: the flow with pnr/openlane/config_final_t1550.json, then the s2b post-route ECO and the resumed signoff with scripts/eco/p119_t1550/replay_s2b.sh. The rebuild that was checked is docs/evidence/rebuild_compare_s2b_2026-11-18 (its run script is r31_run.sh there). In outline:
+
+```bash
+git clone --branch stage2-axireg ~/mnist_cnn_asic ~/r31
+cd ~/r31
+RUN_FLOW_CONFIG=$PWD/pnr/openlane/config_final_t1550.json bash scripts/run_flow.sh r31_flow
+O=~/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/43-openroad-resizertimingpostgrt
+REPLAY_ORIG_DEF=$O/mnist_cnn_top.def REPLAY_ORIG_GUIDE=$O/after_grt.guide \
+  bash scripts/eco/p119_t1550/replay_s2b.sh pnr/openlane/runs/r31_flow ~/r31_eco r31_s2b LIBS_REF
+```
+
+LIBS_REF is the sky130A/libs.ref folder of open_pdks 0fe599b2. replay_s2b.sh runs scripts/env_check.sh first. REPLAY_ORIG_DEF and REPLAY_ORIG_GUIDE are optional; without them the step-43 DEF and guide are not compared. Exit codes: 0 done, 2 usage, paths or manifest, 4 a name row differs, 5 tier 1 with a different count line, 7 a different ECO summary.
+
+Result of the checked rebuild: the final netlist, powered netlist, odb, DEF, SDC and nom_tt timing library are byte-identical to the record; the nom SPEF and the nom_tt SDF differ only in their date line; the GDS differs in the two-letter prefix that the stream-out gives the 156 SRAM sub-cells and in its dates; 288 of 289 metrics are equal, the exception being the average VSS drop at nom_tt.
