@@ -1,0 +1,49 @@
+nets=24075 macros=11 rows=2625 die=2084.08 x 2058.56
+wl li1            0.0 um  step 0.340
+wl met1      524119.1 um  step 0.340
+wl met2      571936.2 um  step 0.460
+wl met3      108195.2 um  step 0.680
+wl met4       53925.5 um  step 0.920
+wl met5        1898.9 um  step 3.400
+wl_total 1260074.8 um  ref 1225395.0  diff 2.830 %
+macro side neighbour gap_um rows_in_gap median_row_width_um
+u_feat_buf.g_sram[0].u_sram S die 75.97 -
+u_feat_buf.g_sram[0].u_sram W die 70.38 -
+u_feat_buf.g_sram[1].u_sram S u_feat_buf.g_sram[0].u_sram 37.70 6 -
+u_weight_buf.g_sram[0].u_sram W u_feat_buf.g_sram[0].u_sram 40.12 158 19.78
+u_feat_buf.g_sram[1].u_sram W die 70.38 -
+u_feat_buf.g_sram[2].u_sram S u_feat_buf.g_sram[1].u_sram 43.14 8 -
+u_feat_buf.g_sram[5].u_sram W u_feat_buf.g_sram[1].u_sram 1032.34 165 1012.00
+u_feat_buf.g_sram[2].u_sram W die 70.38 -
+u_feat_buf.g_sram[3].u_sram S u_feat_buf.g_sram[2].u_sram 34.98 5 -
+u_feat_buf.g_sram[6].u_sram W u_feat_buf.g_sram[2].u_sram 1032.34 165 1012.00
+u_feat_buf.g_sram[3].u_sram N die 80.93 -
+u_feat_buf.g_sram[3].u_sram W die 70.38 -
+u_img_buf.u_sram W u_feat_buf.g_sram[3].u_sram 535.54 165 515.20
+u_feat_buf.g_sram[4].u_sram E die 70.76 -
+u_feat_buf.g_sram[4].u_sram S die 75.97 -
+u_feat_buf.g_sram[5].u_sram S u_feat_buf.g_sram[4].u_sram 37.70 6 -
+u_weight_buf.g_sram[1].u_sram E u_feat_buf.g_sram[4].u_sram 41.50 158 21.16
+u_feat_buf.g_sram[5].u_sram E die 70.76 -
+u_feat_buf.g_sram[6].u_sram S u_feat_buf.g_sram[5].u_sram 43.14 8 -
+u_feat_buf.g_sram[6].u_sram E die 70.76 -
+u_feat_buf.g_sram[7].u_sram S u_feat_buf.g_sram[6].u_sram 34.98 5 -
+u_feat_buf.g_sram[7].u_sram E die 70.76 -
+u_feat_buf.g_sram[7].u_sram N die 80.93 -
+u_img_buf.u_sram E u_feat_buf.g_sram[7].u_sram 41.50 165 21.16
+u_img_buf.u_sram N die 80.93 -
+u_weight_buf.g_sram[1].u_sram N u_img_buf.u_sram 989.70 356 -
+u_weight_buf.g_sram[0].u_sram N die 1517.09 -
+u_weight_buf.g_sram[0].u_sram S die 95.01 -
+u_weight_buf.g_sram[1].u_sram W u_weight_buf.g_sram[0].u_sram 40.12 165 19.78
+u_weight_buf.g_sram[1].u_sram S die 95.01 -
+
+layer mean_pct p99_pct max_pct
+met1 4.09 35.13 42.85
+met2 6.04 50.59 61.85
+met3 1.69 31.17 54.48
+met4 1.14 18.56 43.22
+met5 0.15 0.00 43.79
+all 2.18 20.41 31.70
+
+peak_rss_mb 90

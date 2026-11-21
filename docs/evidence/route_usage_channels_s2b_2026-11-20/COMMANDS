@@ -1,0 +1,3 @@
+LEF=$PDK_ROOT/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef
+python3 a13.py pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def $LEF out2 1225395 > run_s2b.log
+python3 a13.py pnr/openlane/runs/p119_final_t1550/final/def/mnist_cnn_top.def $LEF out_parent 1225395 > run_parent.log

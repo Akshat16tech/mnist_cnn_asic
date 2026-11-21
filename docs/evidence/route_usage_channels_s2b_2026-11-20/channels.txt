@@ -1,0 +1,31 @@
+macro side neighbour gap_um rows_in_gap median_row_width_um
+u_feat_buf.g_sram[0].u_sram S die 75.97 -
+u_feat_buf.g_sram[0].u_sram W die 70.38 -
+u_feat_buf.g_sram[1].u_sram S u_feat_buf.g_sram[0].u_sram 37.70 6 -
+u_weight_buf.g_sram[0].u_sram W u_feat_buf.g_sram[0].u_sram 40.12 158 19.78
+u_feat_buf.g_sram[1].u_sram W die 70.38 -
+u_feat_buf.g_sram[2].u_sram S u_feat_buf.g_sram[1].u_sram 43.14 8 -
+u_feat_buf.g_sram[5].u_sram W u_feat_buf.g_sram[1].u_sram 1032.34 165 1012.00
+u_feat_buf.g_sram[2].u_sram W die 70.38 -
+u_feat_buf.g_sram[3].u_sram S u_feat_buf.g_sram[2].u_sram 34.98 5 -
+u_feat_buf.g_sram[6].u_sram W u_feat_buf.g_sram[2].u_sram 1032.34 165 1012.00
+u_feat_buf.g_sram[3].u_sram N die 80.93 -
+u_feat_buf.g_sram[3].u_sram W die 70.38 -
+u_img_buf.u_sram W u_feat_buf.g_sram[3].u_sram 535.54 165 515.20
+u_feat_buf.g_sram[4].u_sram E die 70.76 -
+u_feat_buf.g_sram[4].u_sram S die 75.97 -
+u_feat_buf.g_sram[5].u_sram S u_feat_buf.g_sram[4].u_sram 37.70 6 -
+u_weight_buf.g_sram[1].u_sram E u_feat_buf.g_sram[4].u_sram 41.50 158 21.16
+u_feat_buf.g_sram[5].u_sram E die 70.76 -
+u_feat_buf.g_sram[6].u_sram S u_feat_buf.g_sram[5].u_sram 43.14 8 -
+u_feat_buf.g_sram[6].u_sram E die 70.76 -
+u_feat_buf.g_sram[7].u_sram S u_feat_buf.g_sram[6].u_sram 34.98 5 -
+u_feat_buf.g_sram[7].u_sram E die 70.76 -
+u_feat_buf.g_sram[7].u_sram N die 80.93 -
+u_img_buf.u_sram E u_feat_buf.g_sram[7].u_sram 41.50 165 21.16
+u_img_buf.u_sram N die 80.93 -
+u_weight_buf.g_sram[1].u_sram N u_img_buf.u_sram 989.70 356 -
+u_weight_buf.g_sram[0].u_sram N die 1517.09 -
+u_weight_buf.g_sram[0].u_sram S die 95.01 -
+u_weight_buf.g_sram[1].u_sram W u_weight_buf.g_sram[0].u_sram 40.12 165 19.78
+u_weight_buf.g_sram[1].u_sram S die 95.01 -
