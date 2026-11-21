@@ -33,6 +33,16 @@ The FSM enters CONV1 once w_loaded reaches 1,224, starts each FC1 neuron once w_
 3. Write the 3,586 weight words to 0x4 in order. The stall above paces the host.
 4. Poll 0x4 until bit 0 is 1, then read the class from 0x8.
 
+## Misuse
+
+Measured on the RTL of record (docs/evidence/directed_tests_s2b_2026-11-21):
+
+| Host action | What the block does |
+|---|---|
+| Write 1 to 0x0 while busy | ctrl_start clears w_loaded and the done bit, but the controller only accepts start in IDLE and keeps running; busy stays 1 and done does not come within 700,000 clocks (about twice a normal run). Only a reset recovers; the next run after reset is correct. |
+| Write 0 to 0x0 | Nothing: STATUS stays 0 and the controller stays in IDLE. |
+| Reset during a run | STATUS and RESULT read 0 after reset; the next run is correct. |
+
 ## Port timing
 
 From the SDC of record, syn/constraints_t1550.sdc. All values in ns unless stated.
