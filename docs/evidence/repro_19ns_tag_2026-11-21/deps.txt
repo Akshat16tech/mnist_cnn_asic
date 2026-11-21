@@ -1,0 +1,15 @@
+clone /home/ak_4682/repro_19ns_tag_2026-11-21/mnist_cnn_asic HEAD c327fa0297871526acc268291ec5afd58ac9fe4c
+openroad /usr/bin/openroad 970e6bd63d4be864
+yosys /usr/local/bin/yosys a4be6f5448183e0b
+klayout /usr/bin/klayout 4d24e22eb3009e97
+netgen /usr/local/bin/netgen a8e3d885bb8e22ed
+python3 /usr/bin/python3 a2f33a6e00698927
+openroad version: ad808fd83c0766ab5e0401381d56d485e92b2845 
+yosys -V (native route): Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+yosys -y (synthesis route): Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41
+openlane 2.3.10
+antlr4 4.13.2 from /home/ak_4682/repro_19ns_tag_2026-11-21/pyfix
+PDK_ROOT /home/ak_4682/OpenLane/pdks; PDK dir /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A
+PDK tree libs.ref/sky130_fd_sc_hd/lib 421098bdddb5e566
+PDK tree libs.ref/sky130_sram_macros 84a9e40b5b6b37d0
+PDK tree libs.tech/openlane 26df97183514597e

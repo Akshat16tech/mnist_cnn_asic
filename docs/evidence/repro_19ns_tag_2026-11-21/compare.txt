@@ -1,0 +1,36 @@
+== signoff checks (reference p63 -> reproduction)
+  klayout__drc_error__count: 0 -> 0 ok
+  magic__drc_error__count: not in the reference, skipped
+  design__lvs_error__count: 0 -> 0 ok
+  design__xor_difference__count: 0 -> 0 ok
+  route__drc_errors: 0 -> 0 ok
+  antenna__violating__nets: 0 -> 0 ok
+  design__max_cap_violation__count: 0 -> 0 ok
+  design__max_fanout_violation__count: 0 -> 0 ok
+== flow STA worst slack by corner, ns (reference -> reproduction; gate: reproduction >= 0)
+  setup max_ff_n40C_1v95: 6.791831289616228 -> 6.791831289616228 (delta +0.0000) ok
+  hold max_ff_n40C_1v95: 0.05545686289378085 -> 0.05545686289378085 (delta +0.0000) ok
+  setup max_ss_100C_1v60: 2.9341827575920107 -> 2.9341827575920107 (delta +0.0000) ok
+  hold max_ss_100C_1v60: 0.703722877667075 -> 0.703722877667075 (delta +0.0000) ok
+  setup max_tt_025C_1v80: 5.931667769303198 -> 5.931667769303198 (delta +0.0000) ok
+  hold max_tt_025C_1v80: 0.24004199307687107 -> 0.24004199307687107 (delta +0.0000) ok
+  setup min_ff_n40C_1v95: 6.896976518449298 -> 6.896976518449298 (delta +0.0000) ok
+  hold min_ff_n40C_1v95: 0.11164636198223221 -> 0.11164636198223221 (delta +0.0000) ok
+  setup min_ss_100C_1v60: 3.027844727312009 -> 3.027844727312009 (delta +0.0000) ok
+  hold min_ss_100C_1v60: 0.7492513488377464 -> 0.7492513488377464 (delta +0.0000) ok
+  setup min_tt_025C_1v80: 6.019934054970919 -> 6.019934054970919 (delta +0.0000) ok
+  hold min_tt_025C_1v80: 0.2837372639374349 -> 0.2837372639374349 (delta +0.0000) ok
+  setup nom_ff_n40C_1v95: 6.842052451600104 -> 6.842052451600104 (delta +0.0000) ok
+  hold nom_ff_n40C_1v95: 0.1010257461836915 -> 0.1010257461836915 (delta +0.0000) ok
+  setup nom_ss_100C_1v60: 3.0156269446250716 -> 3.0156269446250716 (delta +0.0000) ok
+  hold nom_ss_100C_1v60: 0.7429426173441932 -> 0.7429426173441932 (delta +0.0000) ok
+  setup nom_tt_025C_1v80: 5.965016205370837 -> 5.965016205370837 (delta +0.0000) ok
+  hold nom_tt_025C_1v80: 0.27646863358964313 -> 0.27646863358964313 (delta +0.0000) ok
+== SRAM address pins above 0.077 ns: 0 of 220, worst 0.073899 ok
+== estimate-library STA: 11 logs, 11 with RESULT lines; RESULT lines differing from p63: 0
+== numeric metrics: 291 in the reference, 2 differ, 0 missing here
+  design__lint_warning__count: 443.0 -> 0.0 (100.000 %)
+  design_powergrid__drop__average__net:VSS__corner:nom_tt_025C_1v80: 1.45453e-06 -> 1.45149e-06 (0.209 %)
+== gates failing: none
+== metrics over 1 % (timing keys excluded): ['design__lint_warning__count']; missing: none
+REPRO VERDICT REVIEW

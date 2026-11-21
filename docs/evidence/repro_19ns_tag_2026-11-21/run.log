@@ -1,0 +1,88 @@
+2026-11-21 11:04:29 START clone of /home/ak_4682/mnist_19ns at c327fa0 into /home/ak_4682/repro_19ns_tag_2026-11-21/mnist_cnn_asic
+Note: switching to 'c327fa0297871526acc268291ec5afd58ac9fe4c'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+2026-11-21 11:04:56 tools recorded in deps.txt (15 lines)
+2026-11-21 11:04:56 START full flow r19
+magic pin: /home/ak_4682/tools/magic-8.3.489/bin/magic 8.3.489
+2026-11-21 12:52:40 synthesis ran Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41
+2026-11-21 12:52:40 END full flow
+2026-11-21 12:52:40 START ECO (strike 2b inputs from scripts/eco/strike2b)
+input /home/ak_4682/repro_19ns_tag_2026-11-21/mnist_cnn_asic/pnr/openlane/runs/r19/43-openroad-resizertimingpostgrt/mnist_cnn_top.odb (sha aa8907d72ba0c077); diode sky130_fd_sc_hd__diode_2; margin 25
+ECO: liberty read before read_db: sky130_fd_sc_hd__tt_025C_1v80.lib
+ECO: SRAM gate area annotated on 34 input pins
+ECO: incremental GRT not available (off: swapMaster crashes in the incremental GRT callback, docs/DEBUG_JOURNAL.md D-041); full GRT after the swap
+ECO: strike2 clk1 u_feat_buf.g_sram\[4\].u_sram driver clkbuf_5_5__f_clk buffer eco2_c0 at midpoint
+ECO: strike2 inserted addr 93 clk1 1
+ECO: strike2 net2620: diodes 26 mux4 8; groups 4 sizes 10 10 10 4; driver fanout now 6
+ECO: strike2 inserts done; floating power pins 0
+ECO: swaps done (217 cells, incremental GRT 0)
+ECO: diodes at start 491; floating power pins 0
+ECO: drt1 secs 1389 drc_lines 0
+ECO: antenna after drt1: 22
+ECO: loop1 secs 300 drc_lines 0
+ECO: antenna after loop 1: 2 (diodes 563)
+ECO: loop2 secs 258 drc_lines 0
+ECO: antenna after loop 2: 0 (diodes 566)
+ECO: final floating power pins: 0
+ECO: done antenna 0
+state: /home/ak_4682/repro_19ns_tag_2026-11-21/eco/state_eco.json
+2026-11-21 13:28:13 swap lines 217 (p63: 217)
+2026-11-21 13:28:13 START signoff r19_eco from the ECO state
+2026-11-21 14:07:15 final SDC clock: create_clock -name clk -period 19.0000 [get_ports {clk}]
+2026-11-21 14:07:15 START hybrid Magic DRC
+2026-11-21 14:20:00 hybrid Magic DRC: control: tap cell from full mag view result: COUNT: 0 
+2026-11-21 14:20:00 START 11 STA runs
+2026-11-21 14:21:55 STA done: 11 of 11 logs have results
+2026-11-21 14:21:55 summary.txt lines differing from p63: 0
+2026-11-21 14:21:55 END stages; comparing with p63 (outputs in /home/ak_4682/repro_19ns_tag_2026-11-21)
+== signoff checks (reference p63 -> reproduction)
+  klayout__drc_error__count: 0 -> 0 ok
+  magic__drc_error__count: not in the reference, skipped
+  design__lvs_error__count: 0 -> 0 ok
+  design__xor_difference__count: 0 -> 0 ok
+  route__drc_errors: 0 -> 0 ok
+  antenna__violating__nets: 0 -> 0 ok
+  design__max_cap_violation__count: 0 -> 0 ok
+  design__max_fanout_violation__count: 0 -> 0 ok
+== flow STA worst slack by corner, ns (reference -> reproduction; gate: reproduction >= 0)
+  setup max_ff_n40C_1v95: 6.791831289616228 -> 6.791831289616228 (delta +0.0000) ok
+  hold max_ff_n40C_1v95: 0.05545686289378085 -> 0.05545686289378085 (delta +0.0000) ok
+  setup max_ss_100C_1v60: 2.9341827575920107 -> 2.9341827575920107 (delta +0.0000) ok
+  hold max_ss_100C_1v60: 0.703722877667075 -> 0.703722877667075 (delta +0.0000) ok
+  setup max_tt_025C_1v80: 5.931667769303198 -> 5.931667769303198 (delta +0.0000) ok
+  hold max_tt_025C_1v80: 0.24004199307687107 -> 0.24004199307687107 (delta +0.0000) ok
+  setup min_ff_n40C_1v95: 6.896976518449298 -> 6.896976518449298 (delta +0.0000) ok
+  hold min_ff_n40C_1v95: 0.11164636198223221 -> 0.11164636198223221 (delta +0.0000) ok
+  setup min_ss_100C_1v60: 3.027844727312009 -> 3.027844727312009 (delta +0.0000) ok
+  hold min_ss_100C_1v60: 0.7492513488377464 -> 0.7492513488377464 (delta +0.0000) ok
+  setup min_tt_025C_1v80: 6.019934054970919 -> 6.019934054970919 (delta +0.0000) ok
+  hold min_tt_025C_1v80: 0.2837372639374349 -> 0.2837372639374349 (delta +0.0000) ok
+  setup nom_ff_n40C_1v95: 6.842052451600104 -> 6.842052451600104 (delta +0.0000) ok
+  hold nom_ff_n40C_1v95: 0.1010257461836915 -> 0.1010257461836915 (delta +0.0000) ok
+  setup nom_ss_100C_1v60: 3.0156269446250716 -> 3.0156269446250716 (delta +0.0000) ok
+  hold nom_ss_100C_1v60: 0.7429426173441932 -> 0.7429426173441932 (delta +0.0000) ok
+  setup nom_tt_025C_1v80: 5.965016205370837 -> 5.965016205370837 (delta +0.0000) ok
+  hold nom_tt_025C_1v80: 0.27646863358964313 -> 0.27646863358964313 (delta +0.0000) ok
+== SRAM address pins above 0.077 ns: 0 of 220, worst 0.073899 ok
+== estimate-library STA: 11 logs, 11 with RESULT lines; RESULT lines differing from p63: 0
+== numeric metrics: 291 in the reference, 2 differ, 0 missing here
+  design__lint_warning__count: 443.0 -> 0.0 (100.000 %)
+  design_powergrid__drop__average__net:VSS__corner:nom_tt_025C_1v80: 1.45453e-06 -> 1.45149e-06 (0.209 %)
+== gates failing: none
+== metrics over 1 % (timing keys excluded): ['design__lint_warning__count']; missing: none
+REPRO VERDICT REVIEW
