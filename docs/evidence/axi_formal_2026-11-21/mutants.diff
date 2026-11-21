@@ -1,0 +1,12 @@
+107c107
+<         if (s_bvalid && s_bready)
+---
+>         if (s_bvalid)
+136c136
+<         s_arready <= s_arvalid && !s_arready && !s_rvalid;
+---
+>         s_arready <= s_arvalid && ~s_arready;
+143c143
+<                 4'h8: s_rdata <= {28'h0, result_class};
+---
+>                 4'h8: s_rdata <= {27'h0, result_class, 1'b0};

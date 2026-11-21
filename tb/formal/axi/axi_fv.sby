@@ -1,0 +1,26 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 20
+cover: mode cover
+cover: depth 20
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal axi_lite_slave.v
+read -formal axi_lite_slave_fv.sv
+hierarchy -top axi_lite_slave_fv
+proc
+flatten
+connect -set f_aw_hold dut.aw_hold
+connect -set f_w_hold dut.w_hold
+prep -top axi_lite_slave_fv
+
+[files]
+axi_lite_slave.v ../../../rtl/axi/axi_lite_slave.v
+axi_lite_slave_fv.sv
