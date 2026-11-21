@@ -1,0 +1,7 @@
+param keys: conv1_b conv1_w conv2_b conv2_w fc1_b fc1_w fc2_b fc2_w
+hex == conv1|conv2|fc1|fc2 (C order): True
+fc2 region: last 320 entries, order C
+clean golden digits: [7, 2, 1] labels: [7, 2, 1]
+fault: fc2_w[2][28] 75 -> -66 (delta 141), hex line 14117 4b -> be
+expected: 1 of 3 images flip: image 1 golden 2 -> RTL 6; the others still agree
+expected assert list: [(1, 2, 2, 6)]

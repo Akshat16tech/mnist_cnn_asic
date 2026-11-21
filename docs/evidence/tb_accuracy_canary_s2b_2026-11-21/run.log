@@ -1,0 +1,65 @@
+rm -f /home/ak_4682/s_canary_2026-11-21/results.xml
+"make" -f Makefile /home/ak_4682/s_canary_2026-11-21/results.xml
+make[1]: Entering directory '/home/ak_4682/mnist_cnn_asic/tb/test_top'
+mkdir -p /home/ak_4682/s_canary_2026-11-21/sim_build
+/usr/local/bin/verilator -cc --exe -Mdir /home/ak_4682/s_canary_2026-11-21/sim_build --top-module mnist_cnn_top --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -L/home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -lcocotbvpi_verilator" --timing --timescale 1ns/1ps -Wno-WIDTHEXPAND -DCOCOTB_SIM -DWEIGHT_HEX_PATH=\"/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex\" -DBIAS_HEX_DIR=\"/home/ak_4682/mnist_cnn_asic/weights/hex\" /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/mac/mac_unit.v /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/mac/mac_array.v /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/control/rst_sync.v /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/conv/conv_engine.v /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/memory/weight_buffer.v /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/memory/feature_buffer.v /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/memory/image_buffer.v /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/memory/bias_rom.v /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/fc/fc_layer.v /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/control/fsm_controller.v /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/axi/axi_lite_slave.v /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/top/mnist_cnn_top.v /home/ak_4682/.local/lib/python3.10/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.048 2026-04-26 rev v5.048-56-gc233a3905
+- Verilator: Built from 0.563 MB sources in 14 modules, into 1.164 MB in 6 C++ files needing 0.001 MB
+- Verilator: Walltime 0.303 s (elab=0.039, cvt=0.196, bld=0.000); cpu 0.327 s on 1 threads; allocated 28.395 MB
+make -C /home/ak_4682/s_canary_2026-11-21/sim_build  -f Vtop.mk
+make[2]: Entering directory '/home/ak_4682/s_canary_2026-11-21/sim_build'
+ccache g++  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -Os  -c -o verilator.o /home/ak_4682/.local/lib/python3.10/site-packages/cocotb/share/lib/verilator/verilator.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated.o /usr/local/share/verilator/include/verilated.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated_dpi.o /usr/local/share/verilator/include/verilated_dpi.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated_vpi.o /usr/local/share/verilator/include/verilated_vpi.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated_timing.o /usr/local/share/verilator/include/verilated_timing.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated_threads.o /usr/local/share/verilator/include/verilated_threads.cpp
+python3 /usr/local/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__Dpi.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o Vtop__ALL.o Vtop__ALL.cpp
+g++    verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_timing.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -L/home/ak_4682/.local/lib/python3.10/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic   -o Vtop
+rm Vtop__ALL.verilator_deplist.tmp
+make[2]: Leaving directory '/home/ak_4682/s_canary_2026-11-21/sim_build'
+/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:69: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f /home/ak_4682/s_canary_2026-11-21/results.xml
+COCOTB_TEST_MODULES=canary_wsel,test_real_mnist COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_real_mnist_images COCOTB_TOPLEVEL=mnist_cnn_top TOPLEVEL_LANG=verilog \
+         /home/ak_4682/s_canary_2026-11-21/sim_build/Vtop  --timing --timescale 1ns/1ps -Wno-WIDTHEXPAND -DCOCOTB_SIM -DWEIGHT_HEX_PATH=\"/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex\" -DBIAS_HEX_DIR=\"/home/ak_4682/mnist_cnn_asic/weights/hex\"   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.10.14 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.048 2026-04-26
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795251314
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ak_4682/.local/lib/python3.10/site-packages/cocotb
+     0.00ns WARNING  py.warnings                        /home/ak_4682/.local/lib/python3.10/site-packages/cocotb/_init.py:283: UserWarning: No tests were discovered in module: canary_wsel
+                                                          cocotb._regression_manager.discover_tests(*modules)
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_real_mnist.test_real_mnist_images (1/1)
+     0.00ns WARNING  py.warnings                        /home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py:143: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+3539240.00ns INFO     test                               Image 0: RTL_output=7 at cycle=69526
+3539240.00ns INFO     test                               Image 0: MATCH  true=7 rtl=7
+7078490.00ns INFO     test                               Image 1: RTL_output=6 at cycle=69526
+7078490.00ns ERROR    test                               Image 1: RTL 6 != Python INT8 2
+7078490.00ns ERROR    test                               Image 1: MISMATCH  true=2 rtl=6
+10617740.00ns INFO     test                               Image 2: RTL_output=1 at cycle=69526
+10617740.00ns INFO     test                               Image 2: MATCH  true=1 rtl=1
+10617840.00ns INFO     test                               RESULT: 2/3 correct
+10617840.00ns ERROR    test                               Mismatches: [(1, 2, 6)]
+10617840.00ns INFO     test                               RTL vs Python INT8: 2/3 agree; accuracy vs labels 2/3
+10617840.00ns WARNING  ..st_images.test_real_mnist_images RTL disagrees with the Python INT8 model on 1 image(s) (idx, label, py, rtl): [(1, 2, 2, 6)]
+                                                          assert not [(1, 2, 2, 6)]
+                                                          Traceback (most recent call last):
+                                                            File "/home/ak_4682/mnist_cnn_asic/tb/test_top/test_real_mnist.py", line 176, in test_real_mnist_images
+                                                              assert not diverged, f"RTL disagrees with the Python INT8 model on {len(diverged)} image(s) (idx, label, py, rtl): {diverged}"
+                                                          AssertionError: RTL disagrees with the Python INT8 model on 1 image(s) (idx, label, py, rtl): [(1, 2, 2, 6)]
+                                                          assert not [(1, 2, 2, 6)]
+10617840.00ns WARNING  cocotb.regression                  test_real_mnist.test_real_mnist_images failed
+10617840.00ns INFO     cocotb.regression                  ************************************************************************************************
+                                                          ** TEST                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                          ************************************************************************************************
+                                                          ** test_real_mnist.test_real_mnist_images   FAIL    10617840.00         104.82     101299.18  **
+                                                          ************************************************************************************************
+                                                          ** TESTS=1 PASS=0 FAIL=1 SKIP=0                     10617840.00         104.85     101266.90  **
+                                                          ************************************************************************************************
+- :0: Verilog $finish
+make[1]: *** [/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:70: /home/ak_4682/s_canary_2026-11-21/results.xml] Error 1
+make[1]: Leaving directory '/home/ak_4682/mnist_cnn_asic/tb/test_top'
+make: *** [/home/ak_4682/.local/lib/python3.10/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2
