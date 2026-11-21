@@ -16,3 +16,10 @@ Result (run.log):
 The two differing metrics:
 - design__lint_warning__count: 443 in p63, 0 here. 443 is the count lint_fix_2026-10-15 records before its change: 442 TIMESCALEMOD on OpenLane's generated stubs and 1 UNUSEDSIGNAL on rq_prod_r[22:0]. That change turned the timescale line of the 12 RTL files into a comment and waived the unused bits in place, with no line moved and the netlist unchanged. The clone has 0 timescale lines in those 12 files and the lint_off pair in rtl/control/fsm_controller.v, so 0 is the expected count. Accepted with this note.
 - VSS average drop at nom_tt_025C_1v80: 1.45453e-06 to 1.45149e-06 V, 0.209 %, under the 1 % metric gate.
+
+Waivers in rtl/control/fsm_controller.v behind the count of 0. The tag and the RTL of record carry the same four, each closed by a lint_on (line numbers of the RTL of record; the tag's are 11 higher after line 155):
+- Lines 152 to 155, WIDTHEXPAND on c1_base and c2_base: inside `ifdef ADDR_SHADOW (lines 151 to 156), read only by the SHADOW MISMATCH check at line 251. The flow lint does not define ADDR_SHADOW.
+- Lines 184 to 186, UNUSEDSIGNAL on scaled_full [63:0]: the requantize function that holds it is inside `ifdef ADDR_SHADOW (lines 177 to 199), and only scaled_full[31:0] is read (line 193).
+- Line 219, UNUSEDSIGNAL on rq_prod_r [54:0]: [22:0] is never read, as lint_fix_2026-10-15 records; the reason is in the line's comment.
+- Lines 283 to 292, UNUSEDSIGNAL on pool_base and pool_quad_off [15:0]: only [12:0] of each is read, in pool_read_addr (line 293).
+Only the rq_prod_r waiver states its reason in the code; the other three reasons are read from the code here.
