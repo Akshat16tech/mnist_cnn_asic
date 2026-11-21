@@ -32,3 +32,18 @@ The FSM enters CONV1 once w_loaded reaches 1,224, starts each FC1 neuron once w_
 2. Write 1 to 0x0. Start clears w_loaded, the unpack state and the done bit, so weights written before start are lost.
 3. Write the 3,586 weight words to 0x4 in order. The stall above paces the host.
 4. Poll 0x4 until bit 0 is 1, then read the class from 0x8.
+
+## Port timing
+
+From the SDC of record, syn/constraints_t1550.sdc. All values in ns unless stated.
+
+| Item | Value |
+|---|---|
+| clk | period 15.5; uncertainty 0.5 setup, 0.25 hold; clock transition 0.15; input transition on the clk port 0.15 |
+| vclk_host | virtual host clock, period 15.5; source latency 0.9155 early, 3.2996 late |
+| AXI inputs: s_awaddr, s_awvalid, s_wdata, s_wvalid, s_bready, s_araddr, s_arvalid, s_rready | input delay 6.0 max, 0.3 min, against vclk_host |
+| All outputs | output delay 6.0 max, 0.0 min, against clk; load 0.05 pF |
+| rst | input delay 6.0 max, 0.3 min, against clk; false path from the port |
+| Other limits | inputs driven by sky130_fd_sc_hd__inv_2; max transition 0.75; max fanout 16; timing derate 0.95 early, 1.05 late |
+
+The vclk_host latencies are the s2b flop clock arrival range, early at min_ff and late at max_ss (cold_host_model_s2b_2026-11-20), so the host is modelled as a flop on a clock tree like this block's. Against that model the lowest output hold slack is 0.1588 ns at max_ff_n40C_1v95 (output_window_s2b_2026-11-17). rst is synchronised inside the block (reset_synchroniser_s2b_2026-11-17).
