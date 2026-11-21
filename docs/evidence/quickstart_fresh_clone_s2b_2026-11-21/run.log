@@ -1,0 +1,16 @@
+clone rc=0
+clone head=3c6d3d0 files=4383 mnist_present=0
+t10k-images-idx3-ubyte.gz: OK
+t10k-images-idx3-ubyte: OK
+t10k-labels-idx1-ubyte.gz: OK
+t10k-labels-idx1-ubyte: OK
+MNIST test set checked in /home/ak_4682/s_r17/clone/tb/test_top/data/MNIST/raw
+get_mnist rc=0 secs=7
+PASS env (tools match the signoff record)
+PASS lint (1 s)
+PASS axi_formal (12 s)
+PASS axi_protocol (5 s)
+PASS one_image (53 s)
+quickstart: all checks passed
+quickstart rc=0 secs=73
+clone dirty after run=0
