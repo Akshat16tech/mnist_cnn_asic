@@ -4,6 +4,32 @@ One register for every signoff item that is waived, bounded or limited. Each row
 
 Classes: BLOCKER stops tapeout. MAJOR is a real silicon risk that is bounded but not closed. MINOR is bounded with margin or is a method note. DECISION rows are settings with a recorded reason, listed so nothing is untracked.
 
+## Re-measured on s2b (gate 12)
+
+Layout of record p119_final_t1550_s2b at 15.5 ns. Each row gives the s2b value and its evidence folder under docs/evidence, or says that it was not re-measured. The register below this table records p63_19ns_eco and older runs and is kept as it was.
+
+| ID | s2b value | Evidence | Status on s2b |
+|---|---|---|---|
+| LIM-01 | SS and FF corners time the SRAMs with the estimate libraries. Lowest hold into an SRAM input 0.1401 ns (csb, min_ff), lowest setup into one 7.1302 ns (address, max_ss), lowest setup from dout 1.8718 ns (max_ss); dout setup falls to +1.0904 ns with the SS estimate arcs doubled | sta_est_9corner_s2b_2026-10-30, sram_breakeven_waivers_s2b_2026-11-17 | Open, MAJOR |
+| LIM-15 / W-SLEW | 220 address pins over the 0.04 ns table at the ss corners, 60 / 45 / 27 at max / nom / min tt, 0 at ff; worst 0.0689 ns (max_ss); 0 over the 0.077 ns target at all 9 corners | sram_breakeven_waivers_s2b_2026-11-17 | Open, MINOR |
+| LIM-05 / LIM-09 | Synthesis to final netlist: miter UNSATISFIABLE, canary SAT. RTL to synthesis: 6,074 of 6,092 checks proven, 18 timed out, none SAT | equivalence_s2b_2026-10-29 | Open, 18 checks unproven |
+| W-IR | Static at ff 1.95 V: 1.79 mV VDD and 1.73 mV VSS with edge sources, 0.284 and 0.320 mV with strap sources; 3.52 mV of a 30 mV static budget. EM worst: via4 with one cut at 46.3 % of the tech LEF limit | ir_em_s2b_2026-10-30, ir_budget_s2b_2026-11-19, em_limits_s2b_2026-11-19 | Open, MAJOR |
+| W-AXI | s2b is built from the RTL of record, which contains the AXI fix; that RTL matches the INT8 model on 500 of 500 images | s2b_record_counts_2026-11-17, rtl_regression_sharded_2026-11-20 | Closed by s2b |
+| W-RSTSYNC | 2 asynchronous pins, SET_B of _29161_ and _29162_. With the rst false path removed: removal -1.1417 ns (min_ff) to -3.1478 ns (max_ss), recovery +10.04 to +11.81 ns | reset_synchroniser_s2b_2026-11-17 | Waived, as before |
+| W-DRV | Pins other than SRAM address pins over 0.75 ns: 0 at all 9 corners | sram_breakeven_waivers_s2b_2026-11-17 | Closed |
+| W-TIEANT | 32 outputs without antenna data in the block LEF, the same 32 tie-driven bits | lef_pins_s2b_2026-11-19 | Closed |
+| W-LONGWIRE | Not re-measured on the s2b DEF. The flow metric (2,006.59 um longest) is carried from the parent run (W-ECOMET) | - | Not re-measured |
+| W-ANT | Gate areas annotated in the database; check_antennas 0 nets and 0 pins; 339 signal nets have only SRAM gates, 2 of them with a diode | sram_antenna_s2b_2026-11-19 | Closed on the database; a rebuild must run antenna_post_route.tcl |
+| LIM-14 | 44 unconstrained endpoints: 33 tied low, 11 tied high (wmask0 of the 11 SRAMs) | sta_est_9corner_s2b_2026-10-30 | Closed |
+| LIM-02 | KLayout DRC in the flow 0; Magic DRC from the DEF and from the GDS COUNT 0 | drc_record_s2b_2026-11-20 | Closed |
+| LIM-03 | Not re-measured on s2b | - | Not re-measured |
+| LIM-10 / W-LINT | Verilator lint of the RTL of record: 0 warnings, 0 errors | lint_s2b_2026-11-20 | Closed |
+| LIM-11 to LIM-18 (Magic) | Magic DRC from the DEF and from the GDS with SRAM abstracts: COUNT 0 | magic_drc_hybrid_s2b_2026-11-17, magic_drc_gds_s2b_2026-11-17 | Closed |
+| W-ECOMET | s2b final metrics.json keeps the parent's route__net 23,881 and route__wirelength 1,225,395; the s2b DEF has 24,075 nets and 1,260,074.8 um. Diode count not re-read | route_usage_channels_s2b_2026-11-20 | Closed as a reporting rule |
+| W-DENSITY | Maximum-density deck: 0 items; no fill, minimum density not checked | density_s2b_2026-11-19 | Open, MINOR |
+
+LIM-06 and LIM-07 do not depend on the layout and are unchanged.
+
 Status as of 2026-10-13. Signoff database: p63_19ns_eco at 19 ns (the p51_19ns flow run plus the post-route ECO in docs/evidence/eco_19ns_2026-10-08). Timing numbers come from standalone OpenSTA at all 9 corners with full OCV derate, the SS and FF corners with the SRAM estimate libraries: worst setup +2.934 ns (max_ss), worst hold +0.0458 ns (max_ff); the flow with the TT SRAM library reports +0.0555 ns (docs/evidence/signoff_audit_2026-10-13). Rows that quote so_ef854d9_eco2 refer to the earlier signoff database at 30 ns (setup +1.446 ns at max_ss, hold +0.089 ns at max_ff). W-AXI was added on 2026-10-22. Dated history for each LIM row is in its DECISIONS.md entry, not here.
 
 ## Open or bounded risks
