@@ -1,0 +1,50 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+
+-- Executing script file `partition.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: combined.il
+
+2. Executing INSBUF pass (insert buffer cells for connected wires).
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180900: \_29255_.dff0.D -> \ANTENNA_1.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180901: \_24909_.C -> \ANTENNA_10.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180902: \_15018_.B1 -> \ANTENNA_100.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180903: \ANTENNA_100.DIODE -> \ANTENNA_101.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180904: \ANTENNA_101.DIODE -> \ANTENNA_102.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180905: \ANTENNA_102.DIODE -> \ANTENNA_103.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180906: \ANTENNA_103.DIODE -> \ANTENNA_104.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180907: \ANTENNA_104.DIODE -> \ANTENNA_105.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180908: \ANTENNA_105.DIODE -> \ANTENNA_106.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180909: \ANTENNA_106.DIODE -> \ANTENNA_107.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180910: \ANTENNA_107.DIODE -> \ANTENNA_108.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180911: \ANTENNA_108.DIODE -> \ANTENNA_109.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180912: \_27502_.B -> \ANTENNA_11.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180913: \ANTENNA_109.DIODE -> \ANTENNA_110.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180914: \_15003_.B2 -> \ANTENNA_111.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180915: \_15003_.B1 -> \ANTENNA_112.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180916: \ANTENNA_112.DIODE -> \ANTENNA_113.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180917: \_14997_.B1 -> \ANTENNA_114.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180918: \ANTENNA_114.DIODE -> \ANTENNA_115.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180919: \ANTENNA_115.DIODE -> \ANTENNA_116.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180920: \ANTENNA_116.DIODE -> \ANTENNA_117.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180921: \ANTENNA_117.DIODE -> \ANTENNA_118.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180922: \ANTENNA_118.DIODE -> \ANTENNA_119.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180923: \_28675_.C -> \ANTENNA_12.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180924: \_14988_.B1 -> \ANTENNA_120.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180925: \eco2_a2_n -> \ANTENNA_121.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180926: \ANTENNA_121.DIODE -> \ANTENNA_122.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180927: \ANTENNA_122.DIODE -> \ANTENNA_123.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180928: \eco2_a1_n -> \ANTENNA_124.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180929: \eco2_a0_n -> \ANTENNA_125.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180930: \_15082_.B -> \ANTENNA_126.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180931: \_15078_.B -> \ANTENNA_127.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180932: \_17398_.D -> \ANTENNA_128.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180933: \_15757_.A3 -> \ANTENNA_129.DIODE
+Add gate.mnist_cnn_top/$auto$insbuf.cc:97:execute$180934: \ANTENNA_12.DIODE -> \ANTENNA_13.DIODE
+Add gate.mni

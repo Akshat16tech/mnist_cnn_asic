@@ -1,0 +1,41 @@
+== 10:54:20 
+source /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v (module mnist_cnn_top) -> gold_top
+  SRAM output pins open        11
+  SRAMs cut                    11
+  dropped decap                103457
+  dropped diode                615
+  dropped fill                 25920
+  dropped tapvpwrvgnd          22782
+  flops cut                    2753
+  kept                         21298
+  new ports 8382
+source /home/ak_4682/s_a30/v2/gate_benign.v (module mnist_cnn_top) -> gate_top
+  SRAM output pins open        11
+  SRAMs cut                    11
+  dropped decap                103457
+  dropped diode                615
+  dropped fill                 25920
+  dropped tapvpwrvgnd          22782
+  flops cut                    2753
+  kept                         21298
+  new ports 8382
+canary: gate_planted.v, _14935_ mux2_1 A0 and A1 swapped
+source gate_canary.v (module mnist_cnn_top) -> canary_top
+  SRAM output pins open        11
+  SRAMs cut                    11
+  dropped decap                103457
+  dropped diode                615
+  dropped fill                 25920
+  dropped tapvpwrvgnd          22782
+  flops cut                    2753
+  kept                         21298
+  new ports 8382
+flop and SRAM instance names identical in all three
+== 10:54:26 miter gold vs gate
+Warning: Async reset value `\SET' is not constant!
+abc rc=0
+UNSATISFIABLE  Time =     2.39 sec
+== 10:55:54 miter gold vs canary
+Warning: Async reset value `\SET' is not constant!
+abc rc=0
+SATISFIABLE (output = 0) Time =     0.02 sec
