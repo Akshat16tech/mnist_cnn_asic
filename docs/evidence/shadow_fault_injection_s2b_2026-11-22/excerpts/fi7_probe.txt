@@ -1,0 +1,9 @@
+module fi_probe;
+  integer cyc;
+  initial cyc = 0;
+  always @(posedge tb.clk) begin
+    cyc = cyc + 1;
+    if (cyc == 150000) begin force tb.dut.u_conv.off_img = 0; $display("FI force 7 at %0d", cyc); end
+    if (cyc == 160000) begin release tb.dut.u_conv.off_img; $display("FI release 7 at %0d", cyc); end
+  end
+endmodule

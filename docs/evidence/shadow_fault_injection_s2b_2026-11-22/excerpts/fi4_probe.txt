@@ -1,0 +1,9 @@
+module fi_probe;
+  integer cyc;
+  initial cyc = 0;
+  always @(posedge tb.clk) begin
+    cyc = cyc + 1;
+    if (cyc == 20000) begin force tb.dut.u_fsm.act_wr_data = 8'd99; $display("FI force 4 at %0d", cyc); end
+    if (cyc == 22000) begin release tb.dut.u_fsm.act_wr_data; $display("FI release 4 at %0d", cyc); end
+  end
+endmodule

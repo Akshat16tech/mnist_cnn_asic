@@ -1,0 +1,9 @@
+module fi_probe;
+  integer cyc;
+  initial cyc = 0;
+  always @(posedge tb.clk) begin
+    cyc = cyc + 1;
+    if (cyc == 150000) begin force tb.dut.u_conv.chan_base_addr = 13'd3; $display("FI force 6 at %0d", cyc); end
+    if (cyc == 152000) begin release tb.dut.u_conv.chan_base_addr; $display("FI release 6 at %0d", cyc); end
+  end
+endmodule

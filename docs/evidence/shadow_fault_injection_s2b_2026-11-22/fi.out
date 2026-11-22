@@ -1,0 +1,10 @@
+FI1 target=tb.dut.u_fsm.base_r expect=[ctrl base] first=[ctrl base t=310008000 state=2] lines=1 forced=1 
+FI2 target=tb.dut.u_fsm.rq_x expect=[requant conv lane] first=[requant conv lane 0] lines=1 forced=1 
+FI3 target=tb.dut.u_fsm.rq_x expect=[requant fc1] first=[requant fc1] lines=1 forced=1 
+FI4 target=tb.dut.u_fsm.act_wr_data expect=[requant pipe] first=[requant pipe t=310364000 en=1] lines=1 forced=1 
+FI5 target=tb.dut.u_conv.chan_wrom_off expect=[conv wrom] first=[conv wrom t=2325008000 chan=6] lines=1 forced=1 
+FI6 target=tb.dut.u_conv.chan_base_addr expect=[conv base] first=[conv base t=2325659000 chan=7] lines=1 forced=1 
+FI7 target=tb.dut.u_conv.off_img expect=[conv prefetch] first=[conv prefetch t=2325643000 ch] lines=1 forced=1 
+FI8 target=tb.dut.w_full_r expect=[w_block] first=[w_block at 310008000: w_loade] lines=39 forced=1 RESULT image=340 digit=3 expected=3    MATCH pol
+FI9 target=tb.dut.pool_wr_en_r expect=[write collision] first=[write collision t=310364000 a] lines=1 forced=1 
+2026-11-22 02:26:34 fi done

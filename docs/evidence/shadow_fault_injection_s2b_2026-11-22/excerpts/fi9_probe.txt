@@ -1,0 +1,9 @@
+module fi_probe;
+  integer cyc;
+  initial cyc = 0;
+  always @(posedge tb.clk) begin
+    cyc = cyc + 1;
+    if (cyc == 20000) begin force tb.dut.pool_wr_en_r = 1'b1; $display("FI force 9 at %0d", cyc); end
+    if (cyc == 22000) begin release tb.dut.pool_wr_en_r; $display("FI release 9 at %0d", cyc); end
+  end
+endmodule

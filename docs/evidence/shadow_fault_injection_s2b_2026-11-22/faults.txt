@@ -1,0 +1,9 @@
+1 tb.dut.u_fsm.base_r 13'd7 20000 20100 ctrl base
+2 tb.dut.u_fsm.rq_x 1000000 20000 22000 requant conv lane
+3 tb.dut.u_fsm.rq_x 1000000 335000 345000 requant fc1
+4 tb.dut.u_fsm.act_wr_data 8'd99 20000 22000 requant pipe
+5 tb.dut.u_conv.chan_wrom_off 16'd5 150000 152000 conv wrom
+6 tb.dut.u_conv.chan_base_addr 13'd3 150000 152000 conv base
+7 tb.dut.u_conv.off_img 0 150000 160000 conv prefetch
+8 tb.dut.w_full_r 1'b0 20000 20100 w_block
+9 tb.dut.pool_wr_en_r 1'b1 20000 22000 write collision
