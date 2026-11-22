@@ -1,0 +1,3 @@
+`verilator_config
+// SHADOW_CANARY=1 builds with this file so the canary in test_real_mnist.py can force w_full_r.
+forceable -module "mnist_cnn_top" -var "w_full_r"

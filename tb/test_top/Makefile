@@ -29,6 +29,15 @@ EXTRA_ARGS += --timing
 EXTRA_ARGS += --timescale 1ns/1ps -Wno-WIDTHEXPAND
 EXTRA_ARGS += -DCOCOTB_SIM
 
+# Shadow checkers (ADDR_SHADOW) are on by default; SHADOW=0 builds without them.
+SHADOW ?= 1
+ifeq ($(SHADOW),1)
+EXTRA_ARGS += -DADDR_SHADOW
+endif
+ifeq ($(SHADOW_CANARY),1)
+EXTRA_ARGS += $(shell pwd)/shadow_canary.vlt
+endif
+
 include $(shell pwd)/../hex_paths.mk
 EXTRA_ARGS += $(HEX_DEFINES)
 include $(shell cocotb-config --makefiles)/Makefile.sim

@@ -138,11 +138,30 @@ async def run_real_inference(dut, pixels, image_id, host=None, count=False):
             return digit
     assert False, f"Image {image_id}: TIMEOUT, status_done never asserted"
 
+async def _shadow_canary(dut):
+    """SHADOW_CANARY=1: when w_full_r next rises after reset, hold it at 0 for 100 clocks (the w_block
+    fault). The shadow checker must print SHADOW MISMATCH and the CI script must fail."""
+    from cocotb.handle import Force, Release
+    from cocotb.triggers import RisingEdge
+    while not dut.w_full_r.value == 0:
+        await RisingEdge(dut.clk)
+    while not dut.w_full_r.value == 1:
+        await RisingEdge(dut.clk)
+    cocotb.log.info("SHADOW_CANARY w_full_r high, forcing 0 for 100 clocks")
+    dut.w_full_r.value = Force(0)
+    for _ in range(100):
+        await RisingEdge(dut.clk)
+    dut.w_full_r.value = Release()
+    cocotb.log.info("SHADOW_CANARY released w_full_r")
+
+
 @cocotb.test()
 async def test_real_mnist_images(dut):
     cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
     await reset_dut(dut)
 
+    if os.environ.get("SHADOW_CANARY") == "1":
+        cocotb.start_soon(_shadow_canary(dut))
     imgs, labels = load_mnist(N_IMAGES)
     correct = 0
     mismatches = []
