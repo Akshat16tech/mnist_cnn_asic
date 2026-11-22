@@ -133,9 +133,11 @@ The RTL of record last changed on 2026-10-27. "Current" means the check ran on t
 | model accuracy and quantization cost | FP32 and INT8 on 10,000 images | model, RTL on 500 | yes | accuracy_fp32_10k_2026-10-28 |
 | testbench catches a wrong result | accuracy canary | RTL testbench | yes, rerun on the RTL of record | tb_accuracy_canary_2026-10-03, tb_accuracy_canary_s2b_2026-11-21 |
 | lint | Verilator lint, flow step of the s2b run | RTL | yes, 0 warnings and 0 errors | lint_s2b_2026-11-20, lint_fix_2026-10-15 |
-| code and FSM coverage | cocotb coverage | RTL | no, rerun needed | coverage_2026-10-02 |
-| synthesis matches RTL | register-cut equivalence, 6,074 of 6,092 proven | synthesis netlist | yes | equivalence_s2b_2026-10-29 |
+| code coverage | Verilator line and toggle coverage, 5 images: 922 of 1,086 lines fully covered (84.00 %); the 29 lines under 10 hits explained; FSM arcs not extracted | RTL | yes | coverage_s2b_2026-11-22, coverage_2026-10-02 (earlier RTL) |
+| synthesis matches RTL | register-cut equivalence; 6,086 of 6,092 proven after a case split on the multiplier constant; open: rq_prod_r[28] to [33] at 27743 | synthesis netlist | yes, 6 open | equivalence_s2b_2026-10-29, equiv_casesplit_s2b_2026-11-22 |
 | final netlist matches synthesis | miter UNSAT with a SAT canary | final netlist | yes | equivalence_s2b_2026-10-29 |
 | function with layout timing | SDF simulation, 4 images at max_ss and min_ff | final netlist | yes | gls_sdf_s2b_2026-11-03 |
 | AXI4-Lite protocol | protocol monitor and scoreboard (3 random seeds); SymbiYosys proof by k-induction, depth 20; RTL mutants caught by both | RTL | yes | axi_protocol_monitor_2026-11-21, axi_formal_2026-11-21 |
-| internal assertions, X checks, scoreboards | Icarus 4-state X count and RTL shadow checks (ADDR_SHADOW), 4 images; bind-file assertions and layer scoreboards not done | RTL | X checks yes, assertions and scoreboards no | rtl_xcheck_s2b_2026-11-21 |
+| host timing | randomized host, 50 images: AW/W skew, BREADY and RREADY stalls, weight-stream gaps and stalls, random polling and resets | RTL | yes | random_host_skew_s2b_2026-11-22 |
+| metal-only ECO keeps the function | flop-cut miter on two edited copies of the final netlist: pin swap UNSAT, planted mux swap SAT | final netlist | yes | eco_equiv_planted_s2b_2026-11-22 |
+| internal assertions, X checks, scoreboards | Icarus 4-state X count, 4 images; bind-file assertions on state, w_loaded, clip range, AXI holds, buffer collision and read before write, with canaries for all but the AXI read hold; layer scoreboard (conv1, pool1, conv2, pool2, FC1, FC2) on 20 images; shadow checkers on in tb/test_top with a failing canary; 9 of 9 injected faults caught | RTL | yes | rtl_xcheck_s2b_2026-11-21, assertions_s2b_2026-11-22, buffer_assertions_s2b_2026-11-22, scoreboard_s2b_2026-11-22, shadow_fault_injection_s2b_2026-11-22, shadow_regression_s2b_2026-11-22 |
