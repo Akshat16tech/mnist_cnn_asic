@@ -8,6 +8,8 @@
 # Windows %TEMP% is read from cmd.exe unless W (WSL path) and WW (Windows path) are set.
 # Without /mnt/c/Windows (not WSL) it runs the command directly and logs that the guard is off.
 # Limit: system-required blocks idle sleep, not an explicit sleep request (Start > Sleep).
+# Optional caps: GUARD_MAX_S kills the group after that many seconds; GUARD_MAX_MB kills it when
+# the files or folders in GUARD_WATCH (default the run output) pass that many MB. Both log LIMIT.
 set -u
 if [ $# -lt 5 ] || [ "$4" != "--" ]; then
   echo "usage: run_guarded.sh NAME LOGDIR WATCHER -- command [args...]"; exit 2
@@ -54,5 +56,11 @@ PG=$!; echo "$PG" > "$L/pgid_$NAME"; log "launched pgid $PG: $*"
 n=0; until kill -0 -- -"$PG" 2>/dev/null; do n=$((n+1)); [ $n -gt 50 ] && { log "group $PG never appeared"; exit 3; }; sleep 0.2; done
 setsid nohup bash "$WATCH" "$PG" "$L/watch_$NAME.log" > /dev/null 2>&1 < /dev/null &
 log "watcher started on group $PG"
-while kill -0 -- -"$PG" 2>/dev/null; do sleep 20; done
+MAXS=${GUARD_MAX_S:-0}; MAXMB=${GUARD_MAX_MB:-0}; WF=${GUARD_WATCH:-$L/run_$NAME.out}; t0=$(date +%s)
+stop() { log "LIMIT $1: killing group $PG"; kill -TERM -- -"$PG" 2>/dev/null; sleep 10; kill -KILL -- -"$PG" 2>/dev/null; }
+while kill -0 -- -"$PG" 2>/dev/null; do
+  sleep 20
+  if [ "$MAXS" -gt 0 ] && [ $(( $(date +%s) - t0 )) -gt "$MAXS" ]; then stop "wall time over $MAXS s"; fi
+  if [ "$MAXMB" -gt 0 ]; then sz=$(du -sm $WF 2>/dev/null | awk '{s+=$1} END{print s+0}'); [ "$sz" -gt "$MAXMB" ] && stop "$WF at $sz MB, cap $MAXMB MB"; fi
+done
 rm -f "$F"; log "group $PG ended; keep-awake flag removed"
