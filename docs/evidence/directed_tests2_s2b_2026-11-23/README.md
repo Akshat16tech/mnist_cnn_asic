@@ -18,6 +18,6 @@ normal image):
 - saturation: all pixels 255 gives 6, all 0 gives 1; golden 6 and 1.
 - boundary_pixels: digit 8, golden 8.
 - small_margin: images 62, 259, 211 (margins 1,009, 1,518, 1,750) give 9, 6, 5, equal to golden.
-- reset_during_load: reset while weights load, then a full run: 3,586 accepted, digit 2.
+- reset_during_load: reset after 200 of 784 pixel writes, then a full run: 3,586 accepted, digit 2.
 
 Every run ends in state 9 with w_loaded 14,344 except the first short_stream phase.
