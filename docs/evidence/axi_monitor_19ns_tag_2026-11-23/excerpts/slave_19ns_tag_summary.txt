@@ -1,0 +1,18 @@
+     0.00ns INFO     cocotb.regression                  running test_axi_protocol.test_random_traffic_seed1 (1/4)
+                                                          File "/home/ak_4682/s_v01/old/test_axi_protocol.py", line 175, in test_random_traffic_seed1
+                                                          File "/home/ak_4682/s_v01/old/test_axi_protocol.py", line 168, in _traffic
+                                                        AssertionError: ['cycle 949: R dropped or changed before RREADY']
+ 15065.00ns INFO     cocotb.regression                  running test_axi_protocol.test_random_traffic_seed2 (2/4)
+                                                          File "/home/ak_4682/s_v01/old/test_axi_protocol.py", line 180, in test_random_traffic_seed2
+                                                          File "/home/ak_4682/s_v01/old/test_axi_protocol.py", line 169, in _traffic
+                                                        AssertionError: ['pixel writes [49, 11, 105, 226, 24] expected [242, 179, 200, 65, 49, 84, 176, 67, 74, 205, 72, 0, 205, 66, 252, 11, ... 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 6, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]']
+ 29530.00ns INFO     cocotb.regression                  running test_axi_protocol.test_random_traffic_seed3 (3/4)
+                                                          File "/home/ak_4682/s_v01/old/test_axi_protocol.py", line 185, in test_random_traffic_seed3
+                                                          File "/home/ak_4682/s_v01/old/test_axi_protocol.py", line 169, in _traffic
+                                                        AssertionError: ['pixel writes [21, 254, 168, 133, 108, 90, 87, 83, 164, 241] expected [147, 50, 99, 21, 217, 254, 168, 60, 157, 15, 1... 56641924, 1261624749, 3167399752, 3261886482, 3757317984, 2296590744, 1361081352, 3735671365, 4237118297, 237717433]']
+ 44535.00ns INFO     cocotb.regression                  running test_axi_protocol.test_monitor_catches_violations (4/4)
+                                                        ** test_axi_protocol.test_random_traffic_seed1         FAIL       15065.00           0.53      28215.77  **
+                                                        ** test_axi_protocol.test_random_traffic_seed2         FAIL       14465.00           0.53      27322.09  **
+                                                        ** test_axi_protocol.test_random_traffic_seed3         FAIL       15005.00           0.56      26972.06  **
+                                                        ** test_axi_protocol.test_monitor_catches_violations   PASS           0.00           0.00          0.00  **
+                                                        ** TESTS=4 PASS=1 FAIL=3 SKIP=0                                   44535.00           1.63      27302.79  **
