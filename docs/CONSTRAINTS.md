@@ -1,14 +1,15 @@
 # Timing constraints
 
-Two files, one design: `syn/constraints.sdc` (signoff STA) and `syn/constraints_pnr.sdc` (placement, CTS, routing and resizer). They are identical except for two PnR-only limits (max transition and max fanout, under Design rules). Every active line is below with the reason it exists and the measured number behind it. Apart from the `assert_nonempty` guard, which is plain Tcl, the files use only standard SDC commands; in Innovus or ICC2 they would be loaded per analysis view instead of through OpenLane's corner list.
+The layout of record, p119_final_t1550_s2b, uses two files: `syn/constraints_t1550.sdc` (signoff STA) and `syn/constraints_pnr_t1550.sdc` (placement, CTS, routing and resizer). They are identical except for two PnR-only limits (max transition and max fanout, under Design rules). Each is a copy of `syn/constraints.sdc` or `syn/constraints_pnr.sdc` with only the two create_clock periods changed to 15.5 ns. The comment lines inside the files were not edited with the period, so some still say 19 ns; the active lines are the ones below. The 19 ns layout p63_19ns_eco used `syn/constraints.sdc` and `syn/constraints_pnr.sdc` at 19 ns.
 
 ## Clock
 
 | Line | Value | Reason | Evidence |
 |---|---|---|---|
-| create_clock clk | 19 ns | Period sweep on the RTL of 2026-10-08: 18, 19 and 20 ns all pass. Input paths are the worst group at 18 and 19 ns; register to register alone would allow about 15.4 to 15.9 ns. 19 ns was chosen because the post-route ECO is closed there (setup +2.934 ns at max_ss after the ECO). The SRAM slow-corner Liberty is an estimate scaled from TT (LIM-01) | docs/evidence/period_sweep_2026-10-08; docs/evidence/eco_19ns_2026-10-08 |
-| set_clock_uncertainty -setup | 0.5 ns | After CTS the clock is propagated, so skew is real and the uncertainty covers only source jitter and unmodelled effects. No clock source is characterised (no PLL on chip; the clock comes from a pin), so 0.5 ns is an allowance, not a measurement | This file |
-| set_clock_uncertainty -hold | 0.25 ns | Same, for hold | This file |
+| create_clock clk | 15.5 ns | Period sweep on s2b from 15.5 to 13.5 ns: worst setup falls 1.0000 ns per ns of period at every corner and hold does not move. Worst setup reaches 0 at 14.7466 ns at max_ss (register to register); at the other corners the input group limits, between 11.04 and 14.61 ns | docs/evidence/period_sweep_s2b_2026-11-19, docs/RESULTS.md |
+| create_clock vclk_host | 15.5 ns, no pin | The AXI host is clocked by its own copy of clk. Its source latency is the s2b-lineage clock insertion: -early 0.9155 ns (earliest flop clock, min_ff) and -late 3.2996 ns (latest, max_ss), so the AXI input delays are launched from a clock that arrives like the core's | D-077; vclk_host_s2b_2026-11-17 re-measured 0.9259 / 3.3646 ns on s2b |
+| set_clock_uncertainty -setup | 0.5 ns | After CTS the clock is propagated, so skew is real and the uncertainty covers only source jitter and unmodelled effects. No clock source is characterised (no PLL on chip; the clock comes from a pin), so 0.5 ns is an allowance, not a measurement | clock_uncertainty_basis_2026-11-19 |
+| set_clock_uncertainty -hold | 0.25 ns | Same, for hold | clock_uncertainty_basis_2026-11-19 |
 | set_clock_transition | 0.15 ns | Ideal-clock edge rate before CTS; ignored once the clock is propagated | OpenROAD propagates after CTS (cts.tcl, rcx.tcl) |
 | set_input_transition on clk | 0.15 ns | The clk pin is driven by a clock source, not a logic cell; the old inv_2 model gave 1.05 ns at the clock root | LIM-20 |
 
@@ -18,12 +19,14 @@ Known gap: before CTS the same 0.5 ns uncertainty stands in for skew, but the me
 
 | Line | Value | Reason | Evidence |
 |---|---|---|---|
-| set_input_delay -max on AXI inputs | 9.459 ns | 6.0 ns budget for an AXI-Lite host on the same clock (20% of the old 30 ns period, kept when the period moved to 19 ns) plus 3.459 ns, the latest flop clock insertion at max_ss on p81_19ns_base. The host is taken to sit on this clock tree, so it launches as late as the chip's own flops (D-071) | This file; D-071; docs/evidence/period_sweep_2026-10-08 |
-| set_input_delay -min on AXI inputs | 1.254 ns | The host holds data 0.3 ns after its clock edge, plus 0.954 ns, the earliest flop clock insertion at min_ff on p81_19ns_base. One -min value serves every corner, so at max_ss, where the capture clocks arrive 2.5 to 3.5 ns late, input hold is pessimistic and short pin-to-register paths take delay cells. Since 875d372 the AXI inputs reach only registers, which keeps those cells off the long paths (D-071) | D-071; runs p82_19ns_iomodel and p83_19ns_axireg |
+| set_input_delay -max on AXI inputs, against vclk_host | 6.0 ns | A cross-block budget for an AXI-Lite host on the same clock, kept from the 30 ns design. With vclk_host carrying the clock insertion, this gives the same input slacks at all 9 corners as adding the insertion to the delay on clk | D-077 |
+| set_input_delay -min on AXI inputs, against vclk_host | 0.3 ns | The earliest a synchronous host output can change after its clock edge | DEBUG_JOURNAL D-012 |
 | set_output_delay -max / -min | 6.0 / 0.0 ns | The same 6.0 ns budget for the host capturing outputs; 0.0 means no hold requirement at the host | This file |
-| set_input_delay on rst, then set_false_path -from rst | 6.0 / 0.3 ns, false path | rst is asynchronous. Its assertion reaches only the 2 set pins of the 2-flop reset synchronizer; release is synchronized. The input delay keeps rst from being reported as an unconstrained input; the false path removes the untimeable asynchronous arc | docs/evidence/reset_sync_n1_2026-09-29 |
-| set_driving_cell inv_2 on all inputs except clk | sky130_fd_sc_hd__inv_2 | A weak on-chip driver as a stand-in for the host's output; matches SYNTH_DRIVING_CELL | config.json |
-| set_load on outputs | 0.05 pF (50 fF) | Output load for STA. Synthesis (ABC) assumes 17.65 fF; STA uses the heavier value, so it is the pessimistic side | config.json comment on OUTPUT_CAP_LOAD |
+| set_input_delay on rst, then set_false_path -from rst | 6.0 / 0.3 ns, false path | rst is asynchronous. Its assertion reaches only the 2 set pins of the 2-flop reset synchronizer; release is synchronized and timed (LIM-03). The input delay keeps rst from being reported as an unconstrained input; the false path removes the asynchronous arc | W-RSTSYNC, lim03_reset_deassert_s2b_2026-11-21 |
+| set_driving_cell inv_2 on all inputs except clk | sky130_fd_sc_hd__inv_2 | A weak on-chip driver as a stand-in for the host's output; matches SYNTH_DRIVING_CELL | config_final_t1550.json |
+| set_load on outputs | 0.05 pF (50 fF) | Output load for STA. Synthesis (ABC) assumes 17.65 fF; STA uses the heavier value, so it is the pessimistic side | config_final_t1550.notes.md (OUTPUT_CAP_LOAD) |
+
+A written host model with its own I/O delays per corner, and a what-if run of these constraints with it at 9 corners, are in io_budget_host_s2b_2026-11-17 and sta_host_duty_s2b_2026-11-19: all 108 slacks positive. The SDC of record is unchanged.
 
 ## Design rules
 
@@ -53,7 +56,7 @@ A flat 5% derate is the simplest OCV model. PrimeTime and Tempus sign off with A
 
 - One clock domain, so no generated clocks, clock groups or CDC exceptions.
 - No multicycle paths and no false paths other than rst.
-- No explicit clock source latency; the clock is taken as ideal at the pin.
+- No source latency on clk itself; only vclk_host carries one, to model the host's clock.
 - No case analysis or mode constraints: the design has one functional mode and no scan (DFT is not inserted).
 
 ## History
@@ -62,5 +65,7 @@ A flat 5% derate is the simplest OCV model. PrimeTime and Tempus sign off with A
 - DEC-03: the single 2.0 ns input delay was split into -max 6.0 and -min 0.3; the effect on hold is in DEC-03 and DEBUG_JOURNAL D-013.
 - DEC-01: the period moved from 30 ns to 19 ns on 2026-10-08.
 - docs/history/SDC_HISTORY.md holds the full text of both files as they stood before their comments were shortened on 2026-10-08, with sha256 before and after. Only comments changed then.
-- The AXI slave fix after signoff (d06d506, DEC-13) added no top-level port, so these files did not change with it.
-- c5ac69a (2026-10-22) added the measured clock insertion to the AXI input delays in both SDC files: -max 6.0 to 9.459 ns, -min 0.3 to 1.254 ns (D-071). The signed-off p63_19ns_eco used 6.0 / 0.3.
+- The AXI slave fix after signoff (DEC-13) added no top-level port, so these files did not change with it.
+- On 2026-10-22 a commit added the measured clock insertion to the AXI input delays in both SDC files: -max 6.0 to 9.459 ns, -min 0.3 to 1.254 ns (D-071). The signed-off p63_19ns_eco used 6.0 / 0.3.
+- The 15.5 ns files (constraints_t1550.sdc, constraints_pnr_t1550.sdc) are copies of the 19 ns files with only the two create_clock periods changed; they are the SDC of record for p119_final_t1550_s2b.
+- The vclk_host form replaced the 9.459 / 1.254 ns input delays on clk with 6.0 / 0.3 ns against a virtual host clock carrying the insertion as source latency, with the same slacks at all 9 corners (D-077).

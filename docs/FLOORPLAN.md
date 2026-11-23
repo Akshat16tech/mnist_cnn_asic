@@ -1,89 +1,48 @@
 # Floorplan
 
-The floorplan of the signed-off database p63_19ns_eco, from pnr/openlane/config.json at
-tag signoff-19ns-2026-10-15 and the run's final/metrics.json. Innovus equivalents:
-floorPlan, placeInstance with fixed macros, addHaloToBlock, editPin; ICC2:
-initialize_floorplan, set_fixed_objects, create_keepout_margin, place_pins.
+The floorplan of the layout of record, p119_final_t1550_s2b, from pnr/openlane/config_final_t1550.json. The 19 ns layout p63_19ns_eco used a different floorplan (a 3 x 4 macro grid on a 2,200 um die); its description is kept in docs/history/FLOORPLAN_19ns.md. Innovus equivalents: floorPlan, placeInstance with fixed macros, addHaloToBlock, editPin; ICC2: initialize_floorplan, set_fixed_objects, create_keepout_margin, place_pins.
 
 ## Size
 
-Die 2,200 x 2,200 um, core (30.36, 32.64) to (2,169.36, 2,167.84), core area
-4,567,190 um2. The die came from measurement, not from a density target. With the
-weights in two SRAM banks, the smallest die routed best: global-route demand 183,820
-at 2,200 um against 198,214 at 2,600 um, overflow 0 at every size tried. Below 2,200
-um demand rose about 1 % and the power grid and antenna results got worse
-(docs/evidence/floorplan_2026-09-26/decision_die2200.md).
+Die 2084.08 x 2058.56 um, core (30.36, 32.64) to (2053.44, 2026.40). Sizing is absolute: DIE_AREA and CORE_AREA set the size, so FP_CORE_UTIL has no effect. Standard cells use 16.3 % of the core (D-072). Placement density target 40 %, tap-cell distance 13 um.
 
 ## Macros
 
-11 SRAM macros (sky130_sram_1kbyte_1rw1r_8x1024_8, 455.3 x 446.46 um), 2,236,010 um2,
-49.0 % of the core. Each has a 20 um halo. They sit in three columns of four rows;
-lower-left corners in um:
+11 SRAM macros (sky130_sram_1kbyte_1rw1r_8x1024_8, 455.3 x 446.46 um) in a ring on the core edges, with the logic in the middle. Macro halo 10 um horizontal and 10.69 um vertical. Lower-left corners in um:
 
-| Row (y) | x 608.12 | x 1,135.74 | x 1,663.82 |
+| Macro | x | y | Orientation |
 |---|---|---|---|
-| 1,670.08 | weight bank 1, N | feature bank 3, FN | feature bank 7, N |
-| 1,136.96 | weight bank 0, N | feature bank 2, N | feature bank 6, N |
-| 612 | image buffer, FS | feature bank 1, FS | feature bank 5, FS |
-| 84.32 | empty | feature bank 0, S | feature bank 4, FS |
+| feature bank 0 | 70.38 | 75.97 | N |
+| feature bank 1 | 70.38 | 560.13 | N |
+| feature bank 2 | 70.38 | 1,049.73 | N |
+| feature bank 3 | 70.38 | 1,531.17 | FS |
+| feature bank 4 | 1,558.02 | 75.97 | FN |
+| feature bank 5 | 1,558.02 | 560.13 | FN |
+| feature bank 6 | 1,558.02 | 1,049.73 | FN |
+| feature bank 7 | 1,558.02 | 1,531.17 | S |
+| image buffer | 1,061.22 | 1,531.17 | FS |
+| weight bank 0 | 565.80 | 95.01 | N |
+| weight bank 1 | 1,061.22 | 95.01 | N |
 
-The strip from the core edge at x 30.36 to the first column at x 608.12 is left for
-logic, next to the pins.
-
-Standard cells take 297,356 um2, 12.8 % of the core area outside the macros, after the
-post-route ECO. Placement density target 40 %, tap-cell distance 13 um.
-
-## Why this arrangement
-
-Before 2026-10-06 the macros formed a ring on the core edges with the logic in the
-middle, all at orientation N, and the pins were spread over four sides. That ring took
-global-route overflow from 301,158 to 0 on the earlier nine-macro design (DEBUG_JOURNAL
-D-027).
-
-The trial of 2026-10-06 (D-061) moved the macros into columns, flipped or rotated six
-of them, and put every IO pin on the west edge. It was run against a kill threshold of a
-20 % cut in feature-buffer write-data wiring:
-
-- din distinct-net length 49,569 to 33,093 um (-33.2 %; the placement model predicted
-  -49.2 %)
-- all macro signal nets -26.6 %; IO nets +338 um
-- after routing, before the ECO: max_ss setup 2.263 ns against 1.671 ns for the ring,
-  antenna 33 nets against 41, no corner negative
-
-It was adopted the same day (D-063). The cost: SRAM address-pin slew got worse (worst
-0.43 ns at max_ss against 0.34 ns), and the post-route ECO repairs it (RESULTS.md).
-
-The flipped macros first landed one macro height or width off in the Magic GDS. The
-cause was Magic 8.3.606 and later reading FIXED_BBOX in lambda where OpenLane 2.3.10
-writes internal units; Magic is pinned to 8.3.489, and the KLayout XOR of the two GDS
-files is 0 (D-062).
+Feature banks 0 to 3 form the west column and 4 to 7 the east column. The image buffer sits in the top row and the two weight banks in the bottom row. scripts/floorplan/make_ring_variant.py writes these positions; the weight row and the image row are placed clear of the macro-halo strap lines (D-072).
 
 ## Pins
 
-pin_order_p4trial.cfg puts every pin on the west edge (`#W` then `.*`);
-FP_PPL_MODE random_equidistant spreads them along that edge.
+pin_order_ring_n.cfg puts every pin on the north edge (`#N` then `.*`); FP_PPL_MODE random_equidistant spreads them along it. The clk pin sorts first, so it sits at the north-west corner and the root clock net is 2,006.57 um long (longwire_s2b_2026-11-24). Moving clk above the CTS root buffer cut that net to 1,001.2 um but moved the mean flop clock arrival by about 0.01 ns at most, so it was not adopted (D-074).
+
+## Why the ring
+
+Narrowing the die on the 3 x 4 grid made each step worse: at 1,900 um hold failed by 0.0276 ns at max_ss on 2 AXI input paths and 40 SRAM dout1 pins were over max-cap; at 1,650 um placement failed (macros and halos took 84.7 % of the core). The ring with 40 um channels passed at 19 ns with setup +0.9236 ns and hold +0.1133 ns, and cleared the input hold that failed on the grid. With a 20 um halo, a 40 um channel had no standard-cell rows and the dout1 buffers ended up far from their pins; a 10 um halo took max-cap from 38 pins to 0 at all 9 corners and cut detailed-routing iterations from 11 to 6, at the cost of 52 antenna nets against 45. A post-route antenna ECO clears them (D-072).
+
+A repeat run of the same configuration on the same machine gave byte-identical netlist, DEF and SPEF through step 57 and 288 of 289 identical final metrics, so the differences between floorplan runs are from their inputs, not run noise (D-073).
 
 ## Power grid and routing
 
-met1 rails 0.48 um; met4 vertical and met5 horizontal straps, 3.0 um wide at a 40 um
-pitch; the SRAM power pins (vccd1, vssd1) connect to VDD and VSS. Static IR drop is
-1.338 mV worst against a 90 mV budget (WAIVERS.md W-IR).
+met1 rails 0.48 um; met4 vertical and met5 horizontal straps, 3.0 um wide at a 40 um pitch, from custom_pdn_cfg.tcl; the SRAM power pins connect to VDD and VSS. Static IR drop is 1.79 mV worst on VDD with edge sources at ff 1.95 V (ir_em_s2b_2026-10-30). Worst EM is via4 with one cut at 46.3 % of the tech LEF limit.
 
-GRT_LAYER_ADJUSTMENTS is 0.99 on li1 and 0.3 on met1 to met5, the PDK defaults
-restored during the floorplan phase. GRT_ADJUSTMENT is not set; the per-layer list
-overrides it (DECISIONS.md LIM-04).
-
-## How it got here
-
-docs/history/CLOSURE_DIARY.md records the floorplan phase of 2026-09-24 to 2026-09-26:
-the global-route probe that left 35,759 overflow on the nine-macro design, the
-experiments, and the die-size choice. FINDINGS (docs/history/FINDINGS.md) is the
-routing investigation before it. The weights in logic were the root cause of the
-routing failure (D-030, DECISIONS.md DEC-02).
+GRT_LAYER_ADJUSTMENTS is 0.99 on li1 and 0.3 on met1 to met5, the PDK defaults. GRT_ADJUSTMENT is not set; the per-layer list overrides it (DECISIONS.md LIM-04).
 
 ## Open
 
-- The macro move and the IO move of D-061 ran together, so their shares are estimated,
-  not measured.
-- The floorplan has not been run on the RTL with the AXI fix (DECISIONS.md DEC-13).
-- The die 2,800 probe has no kept log; no number is quoted for it.
+- The die of record is smaller than every die trial in docs/qor.csv; no run was made below it (die_size_record_2026-11-20).
+- The weight and image rows still leave some met4 straps without a via to met5 where a strap ends near a macro edge (PDN-0110 warnings); every VDD and VSS shape is connected (D-072).
