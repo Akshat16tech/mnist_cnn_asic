@@ -1,0 +1,9 @@
+78,79c78,79
+< extract no capacitance
+< extract no coupling
+---
+> extract do capacitance
+> extract do coupling
+88a89,90
+> ext2spice cthresh 0
+> ext2spice hierarchy off
