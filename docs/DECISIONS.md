@@ -684,6 +684,153 @@ evidence folders keep their original text because their manifests are hashed.
 
 ---
 
+## DEC-14  Layout, RTL and SDC of record are frozen
+
+The layout of record is p119_final_t1550_s2b at 15.5 ns, tag `signoff-15p5ns-s2b`.
+The synthesis netlist is sha16 a0bf2e0802fbd65d, the final netlist 23871c2910780f15
+and the GDS 1fcb24d6a591cd39 (final_layout_p119_t1550_2026-10-29). That layout, the
+RTL it was built from and the two SDC files (syn/constraints_t1550.sdc,
+syn/constraints_pnr_t1550.sdc) do not change in this version.
+
+What can still change: testbenches, CI, scripts, documents, and what-if analyses that
+live in their own files (a what-if SDC, an ECO tried in memory, a scratch copy of a
+netlist). Nothing that would change the GDS, the netlist or the SDC of record.
+
+What waits: every new place-and-route run (floorplan, CTS, hold repair, fill, period
+sweeps with seeds) and every RTL change (clock gating, host-interface guards, DFT).
+Those belong to the next version.
+
+Rejected: keep moving the layout while the analyses ran. Every analysis on s2b would
+have needed redoing after each run, and reviews of older layouts were already quoting
+numbers that no longer applied.
+
+---
+
+## DEC-15  No tape-out in this version
+
+This version is a signed-off block, not a chip. It has no pad ring, no seal ring, no
+metal fill and no Caravel wrapper, and it has not been through a shuttle precheck.
+The README lists these as limits, not as open signoff items.
+
+Rejected: a Caravel shuttle now. It needs the wrapper, top-level STA, fill, density
+and the precheck, and all of them change the layout (DEC-14).
+
+---
+
+## DEC-16  Performance, energy and area of record
+
+At 15.5 ns one image takes 347,627 clocks: 5.3882 ms, 185.6 images per second. Energy
+is 221.77 uJ per image at nom_tt from switching activity, 41.159 mW average, on a
+4.2902 mm2 die (comparison_openspike_2026-11-21, activity_power_s2b_2026-11-18). The
+period comes from timing (DEC-20), not from a throughput target.
+
+---
+
+## DEC-17  The SDC of record does not take the what-if fixes
+
+Several what-if SDCs were run on s2b: a host model with its own I/O delays per corner,
+the vclk_host latency measured on the s2b tree (0.9259 and 3.3646 ns against 0.9155 and
+3.2996 ns in the SDC), 45 and 55 % clock duty, a cold host model, and set_max_capacitance
+0.2. All 108 slacks of the host and duty run are positive, with worst setup and hold
+equal to the 9-corner record (sta_host_duty_s2b_2026-11-19, port_limits_whatif_s2b_2026-11-20).
+
+None of them goes into the SDC of record while the layout is frozen (DEC-14). The next
+place-and-route run starts from the corrected SDC.
+
+---
+
+## DEC-18  Board-level assumptions
+
+The host drives clk and rst and talks AXI4-Lite on the same clock. The design has one
+clock domain and no CDC; the SDC models the host as vclk_host, a copy of clk with the
+measured clock insertion as source latency. rst is active high and asynchronous at the
+pin, and is released on chip through a 2-flop synchronizer (LIM-03). One supply, 1.8 V
+nominal, timed from 1.60 to 1.95 V. A host on another clock needs a synchronizer
+outside this block.
+
+---
+
+## DEC-19  Checks run on s2b, and checks only stated
+
+| Check | State | Evidence |
+|---|---|---|
+| Setup and hold, 9 corners | run | sta_est_9corner_s2b_2026-10-30 |
+| Cold-slow and hot-fast corners | run | corner_set_s2b_2026-11-20 |
+| DRC: route, KLayout, Magic | run | drc_record_s2b_2026-11-20 |
+| LVS at transistor level for standard cells | run | lvs_transistor_s2b_2026-11-20 |
+| Static IR and EM | run | ir_em_s2b_2026-10-30, em_signal_clock_s2b_2026-11-22 |
+| Equivalence, RTL to routed netlist | run, 6 of 6,092 points open | equiv_casesplit_s2b_2026-11-22 |
+| SDF gate-level simulation | run, 50 images at max_ss | gls_sdf_50img_s2b_2026-11-23 |
+| Dynamic IR | hand estimate only | decap_droop_s2b_2026-11-19 |
+| Crosstalk timing | coupling bracket only | si_coupling_s2b_2026-11-19 |
+| Metal density and fill | not run, no fill | density_s2b_2026-11-19 |
+| SRAM timing at SS and FF | estimate libraries | LIM-01 |
+| DFT, scan, ATPG, MBIST | not in this version | DEC-14 |
+| Chip-level precheck | no tape-out | DEC-15 |
+| Rebuild on a second machine | one machine only | D-073 |
+
+---
+
+## DEC-20  Clock period 15.5 ns
+
+On the layout of record, max_ss reaches 0 setup at 14.7466 ns on a register-to-register
+path. The other 8 corners are limited by input paths, at 11.04 to 14.61 ns. The
+half-cycle SRAM read does not set the limit at any corner (period_sweep_s2b_2026-11-19).
+
+Flow runs before any ECO gave max_ss setup of +0.4476 ns at 15.25 ns, +0.9491 ns at
+15.5 ns and +0.9050 ns at 15.75 ns. Two runs at the same constraints differ by about
+0.25 to 0.30 ns (period_choice_facts_2026-11-20). 15.5 ns leaves +0.7534 ns after the
+post-route ECO.
+
+Rejected: 15.25 ns. It met setup and hold, but on one seed, and its margin sits inside
+the run-to-run spread.
+
+---
+
+## DEC-21  The 9 corners, and cold-slow specified at 16.6 ns
+
+Signoff uses the flow's 9 corners: min, nom and max RC at ss_100C_1v60, tt_025C_1v80
+and ff_n40C_1v95. Two more corners were checked on s2b (corner_set_s2b_2026-11-20).
+Hot-fast ff_100C_1v95 passes, setup +4.4011 ns and hold +0.0862 ns. Cold-slow
+ss_n40C_1v60 fails setup by 1.0869 ns at 15.5 ns, TNS -11.3688 ns, from six launch
+registers in the requantizer that all end at one flop. Its setup reaches 0 at
+16.5869 ns, and its hold is +0.8136 ns with the host latency measured on the cold
+tree (cold_host_model_s2b_2026-11-20).
+
+Decision: 15.5 ns over the 9 corners, and 16.6 ns at -40 C and 1.60 V.
+
+Rejected: a hand buffer ECO. Tried in memory, it closes three of the six registers
+and leaves the rest negative (cold_setup_eco_trials_s2b_2026-11-20). A resizer repair
+at the cold corner and a two-cycle requantizer both change the layout or the RTL, so
+they wait for the next version.
+
+---
+
+## DEC-22  Die 2084.08 x 2058.56 um, SRAMs in a ring
+
+The die of record is the ring floorplan from D-072, at 16.3 % standard-cell
+utilization. It is smaller than every die trial in docs/qor.csv, and no run was
+made below it. D-025 ruled out 1700 um by arithmetic only: routing demand falls 43 %
+but capacity falls 74 % (die_size_record_2026-11-20). With eleven 455.3 x 446.46 um
+macros, the macros set the die, not the logic (FLOORPLAN.md).
+
+---
+
+## DEC-23  Five MAC units: four conv lanes and one FC MAC
+
+conv_engine holds a 4-lane mac_array, and fc_layer one mac_unit; each is a 4-stage
+pipelined INT8 x INT8 + INT32 MAC. One image is 201,184 MACs in 347,627 clocks, 0.579
+MAC per clock, 11.6 % of the 5 units. The two convolutions take 90.1 % of the clocks,
+CONV2 alone 62.5 %. FC1 does 0.525 MAC per clock and spends 11,121 clocks waiting
+for weight bytes, so more FC MACs would wait on the host, not compute
+(mac_efficiency_s2b_2026-11-20).
+
+Rejected: more conv lanes. They would shorten CONV1 and CONV2 but add area and load on
+the shared requantizer (DEC-08). The dataflow change that would keep them busy belongs
+to the next version.
+
+---
+
 ## LIM-01  The SRAM is timed with TT data at every corner
 
 `sky130_sram_macros` ships exactly one Liberty file for the macro,
