@@ -1,0 +1,12 @@
+V09FIX2 seed=1 rc=0 TESTS=1 PASS=1 FAIL=0 shadow=0 addr_shadow_lines=2 xinit_lines=2 randinit_lines=1
+2026-11-23 16:47:37 V09FIX2 seed=1 rc=0 TESTS=1 PASS=1 FAIL=0 shadow=0 RANDINIT RESULT 20/20 seedarg_lines=1
+2026-11-23 16:47:40 V09FIX2 seed=2 rc=2 TESTS=1 PASS=0 FAIL=1 shadow=3  seedarg_lines=1
+STOP at seed 2
+70785095.00ns INFO     test                               RANDINIT RESULT 20/20 agree with the INT8 model
+SHADOW MISMATCH write collision t=0 addr=4588
+- /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/top/mnist_cnn_top.v:464: Verilog $finish
+SHADOW MISMATCH ctrl base t=0 state=11 pixel=136 col=17 new=4663 old=146
+- /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/control/fsm_controller.v:253: Verilog $finish
+SHADOW MISMATCH requant pipe t=0 en=1/1 addr=4588/7695 bank=0/0 data=210/114
+- /home/ak_4682/mnist_cnn_asic/tb/test_top/../../rtl/control/fsm_controller.v:614: Verilog $finish
+- :0: Verilog $finish

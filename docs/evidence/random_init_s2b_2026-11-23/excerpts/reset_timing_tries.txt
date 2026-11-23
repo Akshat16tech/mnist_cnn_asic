@@ -1,0 +1,6 @@
+clock starting high, reset after (test_real_mnist, seed 1):
+SHADOW MISMATCH ctrl base t=0 state=5 pixel=683 col=21 new=5512 old=735
+SHADOW MISMATCH requant pipe t=0 en=0/1 addr=1058/3295 bank=0/0 data=49/109
+rst driven high at t=0, clock starting low (seed 1):
+SHADOW MISMATCH ctrl base t=5000 state=5 pixel=683 col=21 new=5512 old=735
+SHADOW MISMATCH requant pipe t=5000 en=0/1 addr=1058/3295 bank=0/0 data=49/109
