@@ -1,0 +1,30 @@
+== guard_v11c_smoke.log
+2026-11-23 22:05:31 windows temp: C:\Users\AKSHAT\AppData\Local\Temp (/mnt/c/Users/AKSHAT/AppData/Local/Temp)
+2026-11-23 22:05:32 guard: ac=Online lid_ac=0x00000000
+2026-11-23 22:05:34 keep-awake ON confirmed (Windows log /mnt/c/Users/AKSHAT/AppData/Local/Temp/keepawake_v11c_smoke.log)
+2026-11-23 22:05:34 launched pgid 43544: bash /home/ak_4682/s_v11b/v11c.sh
+2026-11-23 22:05:34 watcher started on group 43544
+2026-11-23 22:20:35 group 43544 ended; keep-awake flag removed
+== guard_v11c_a.log
+2026-11-23 23:20:03 windows temp: C:\Users\AKSHAT\AppData\Local\Temp (/mnt/c/Users/AKSHAT/AppData/Local/Temp)
+2026-11-23 23:20:04 guard: ac=Online lid_ac=0x00000000
+2026-11-23 23:20:05 keep-awake ON confirmed (Windows log /mnt/c/Users/AKSHAT/AppData/Local/Temp/keepawake_v11c_a.log)
+2026-11-23 23:20:05 launched pgid 50495: bash /home/ak_4682/s_v11b/v11c.sh
+2026-11-23 23:20:05 watcher started on group 50495
+2026-11-24 07:20:17 LIMIT wall time over 28800 s: killing group 50495
+2026-11-24 07:20:27 group 50495 ended; keep-awake flag removed
+== guard_v11c_b.log
+2026-11-23 23:20:23 windows temp: C:\Users\AKSHAT\AppData\Local\Temp (/mnt/c/Users/AKSHAT/AppData/Local/Temp)
+2026-11-23 23:20:24 guard: ac=Online lid_ac=0x00000000
+2026-11-23 23:20:25 keep-awake ON confirmed (Windows log /mnt/c/Users/AKSHAT/AppData/Local/Temp/keepawake_v11c_b.log)
+2026-11-23 23:20:25 launched pgid 51110: bash /home/ak_4682/s_v11b/v11c.sh
+2026-11-23 23:20:25 watcher started on group 51110
+2026-11-24 07:20:37 LIMIT wall time over 28800 s: killing group 51110
+2026-11-24 07:20:47 group 51110 ended; keep-awake flag removed
+== guard_v11c_rest.log
+2026-11-24 09:20:09 windows temp: C:\Users\AKSHAT\AppData\Local\Temp (/mnt/c/Users/AKSHAT/AppData/Local/Temp)
+2026-11-24 09:20:10 guard: ac=Online lid_ac=0x00000000
+2026-11-24 09:20:13 keep-awake ON confirmed (Windows log /mnt/c/Users/AKSHAT/AppData/Local/Temp/keepawake_v11c_rest.log)
+2026-11-24 09:20:13 launched pgid 160662: bash -c CORNER=min_ff_n40C_1v95 FIRST=23 LAST=25 bash /home/ak_4682/s_v11b/v11c.sh && CORNER=min_ff_n40C_1v95 FIRST=47 LAST=50 bash /home/ak_4682/s_v11b/v11c.sh
+2026-11-24 09:20:13 watcher started on group 160662
+2026-11-24 11:27:56 group 160662 ended; keep-awake flag removed
