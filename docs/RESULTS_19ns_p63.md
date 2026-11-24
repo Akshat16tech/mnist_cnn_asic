@@ -1,5 +1,7 @@
 # Results
 
+History page. The layout of record is p119_final_t1550_s2b at 15.5 ns, in docs/RESULTS.md. This 19 ns layout has the AXI slave from before DEC-13, which hangs a host that sends address and data in different cycles; its numbers are the earlier signoff and are kept as history.
+
 Signed-off design: p63_19ns_eco, clock 19 ns (52.6 MHz), signed off on 2026-10-08. Every number on this page comes
 from a tracked evidence folder named in its section. The previous version of this page (2026-09-26, 30 ns) is in git
 history: git show 5c03d27:docs/RESULTS.md.
@@ -82,7 +84,7 @@ Synthesis netlist against the signed-off netlist, cut at the same 2,715 flops an
 
 ## Power and energy (docs/evidence/power_activity_19ns_2026-10-08)
 
-Activity-based, nom_tt, from a gate-level simulation of image 0: 33.20 mW average, 217.2 uJ per inference over
+Activity-based, nom_tt, from a unit-delay gate-level simulation of image 0 (REF-06): 33.20 mW average, 217.2 uJ per inference over
 344,327 clocks (6.542 ms, start to done). With the host transfer before start (6.662 ms) about 221 uJ per image.
 The 11 SRAM macros draw 21.953 mW (66.1 %) in every phase; flip-flop clock pins and the clock tree add 31.2 %; logic
 switching is 0.35 to 0.99 mW. There is no clock gating in this design. The flow metric power__total (36.6 mW) is the

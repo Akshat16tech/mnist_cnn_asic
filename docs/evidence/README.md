@@ -8,6 +8,8 @@ Stage 1 is the work up to the 19 ns signed-off layout and the repo cleanup after
 
 Correction, 2026-10-21: the gate-level runs in gls500_19ns_2026-10-12, accuracy_table_19ns_2026-10-12 and power_activity_19ns_2026-10-08 are labelled zero-delay. They used unit-delay cell models (tb/test_top/Makefile.gls line 7). Their numbers do not change; the ledger row of that date has the details.
 
+Superseded, 2026-11-24: final_layout_p119_t1550_2026-10-29 records the ant4 layout at 15.5 ns, which left the SRAM address slew open; the layout of record is p119_final_t1550_s2b (final_layout_p119_t1550_s2b_2026-10-30). The folders on p63_19ns_eco record the 19 ns signoff on the RTL before the AXI fix (DEC-13). Their files are unchanged, because their manifests are hashed.
+
 ## Folders
 
 | Date | Folder | What it shows |
