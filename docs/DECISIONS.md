@@ -759,7 +759,7 @@ outside this block.
 | DRC: route, KLayout, Magic | run | drc_record_s2b_2026-11-20 |
 | LVS at transistor level for standard cells | run | lvs_transistor_s2b_2026-11-20 |
 | Static IR and EM | run | ir_em_s2b_2026-10-30, em_signal_clock_s2b_2026-11-22 |
-| Equivalence, RTL to routed netlist | run, 6 of 6,092 points open | equiv_casesplit_s2b_2026-11-22 |
+| Equivalence, RTL to routed netlist | run, 6,092 of 6,092 points | equiv_casesplit2_1454_1462_s2b_2026-11-24 |
 | SDF gate-level simulation | run, 50 images at max_ss | gls_sdf_50img_s2b_2026-11-23 |
 | Dynamic IR | hand estimate only | decap_droop_s2b_2026-11-19 |
 | Crosstalk timing | coupling bracket only | si_coupling_s2b_2026-11-19 |

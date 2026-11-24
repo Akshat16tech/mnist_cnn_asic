@@ -16,7 +16,7 @@ a few seconds from a clone; it reads files only.
 | 99.03 % on 10,000 images, FP32 and INT8 | accuracy_fp32_10k_2026-10-28/summary.txt | `FP32 correct 9903 / 10000 = 99.03 %` and `INT8 golden correct 9903 / 10000` | fp32_eval_v1.py |
 | 2,810 hold cells | hold_attribution_s2b_2026-11-20/hold_class.txt | `hold paths 2810` | hold_class.py on the final netlist |
 | SDF gate-level simulation, 50 of 50 at max_ss | gls_sdf_50img_s2b_2026-11-23/run_smoke.out and run_full.out | 1 and 49 lines with ` MATCH ` | v11b.sh and run_gls3.sh, OSS-CVC, about 22 min per image |
-| Equivalence, 6,086 of 6,092 checks proven | equiv_casesplit_s2b_2026-11-22/README.md | `6,086 of 6,092 checks are proven` | case_split.py, Yosys and ABC, 552 to 974 s per check |
+| Equivalence, 6,092 of 6,092 checks proven | equiv_casesplit2_1454_1462_s2b_2026-11-24/README.md | `With check 1452, all 6,092 RTL-to-synthesis checks are proven.` | case_split2.py, Yosys and ABC |
 
 Six of these folders carry a MANIFEST.sha256; the block checks those first, so an
 edited result file shows up as a failed hash before its line is read.
@@ -37,7 +37,7 @@ k power activity_power_s2b_2026-11-18/run_g10sdf.out 'start to done 347627 clock
 k fp32 accuracy_fp32_10k_2026-10-28/summary.txt 'FP32 correct 9903 / 10000 = 99.03 %'
 k int8 accuracy_fp32_10k_2026-10-28/summary.txt 'INT8 golden correct 9903 / 10000'
 k hold_cells hold_attribution_s2b_2026-11-20/hold_class.txt 'hold paths 2810'
-k equivalence equiv_casesplit_s2b_2026-11-22/README.md '6,086 of 6,092 checks are proven'
+k equivalence equiv_casesplit2_1454_1462_s2b_2026-11-24/README.md 'all 6,092 RTL-to-synthesis checks are proven'
 n=$(( $(grep -c ' MATCH ' gls_sdf_50img_s2b_2026-11-23/run_smoke.out) + $(grep -c ' MATCH ' gls_sdf_50img_s2b_2026-11-23/run_full.out) ))
 if test "$n" = 50; then echo "PASS gls 50 MATCH"; else echo "FAIL gls $n MATCH"; fi
 ```

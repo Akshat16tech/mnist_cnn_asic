@@ -134,7 +134,7 @@ The RTL of record last changed on 2026-10-27. "Current" means the check ran on t
 | testbench catches a wrong result | accuracy canary | RTL testbench | yes, rerun on the RTL of record | tb_accuracy_canary_2026-10-03, tb_accuracy_canary_s2b_2026-11-21 |
 | lint | Verilator lint, flow step of the s2b run | RTL | yes, 0 warnings and 0 errors | lint_s2b_2026-11-20, lint_fix_2026-10-15 |
 | code coverage | Verilator line and toggle coverage, 5 images: 922 of 1,086 lines fully covered (84.00 %); the 29 lines under 10 hits explained; FSM arcs not extracted | RTL | yes | coverage_s2b_2026-11-22, coverage_2026-10-02 (earlier RTL) |
-| synthesis matches RTL | register-cut equivalence; 6,086 of 6,092 proven after a case split on the multiplier constant; open: rq_prod_r[28] to [33] at 27743 | synthesis netlist | yes, 6 open | equivalence_s2b_2026-10-29, equiv_casesplit_s2b_2026-11-22 |
+| synthesis matches RTL | register-cut equivalence; 6,092 of 6,092 proven: a case split on the multiplier constant, then a split on bits 27 and 28 of rq_x_r for rq_prod_r[28] to [33] at 27743 | synthesis netlist | yes | equivalence_s2b_2026-10-29, equiv_casesplit_s2b_2026-11-22, equiv_casesplit2_1452_s2b_2026-11-24, equiv_casesplit2_1454_1462_s2b_2026-11-24 |
 | final netlist matches synthesis | miter UNSAT with a SAT canary | final netlist | yes | equivalence_s2b_2026-10-29 |
 | function with layout timing | SDF simulation, 4 images at max_ss and min_ff | final netlist | yes | gls_sdf_s2b_2026-11-03 |
 | AXI4-Lite protocol | protocol monitor and scoreboard (3 random seeds); SymbiYosys proof by k-induction, depth 20; RTL mutants caught by both | RTL | yes | axi_protocol_monitor_2026-11-21, axi_formal_2026-11-21 |
