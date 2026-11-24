@@ -808,11 +808,29 @@ they wait for the next version.
 
 ## DEC-22  Die 2084.08 x 2058.56 um, SRAMs in a ring
 
-The die of record is the ring floorplan from D-072, at 16.3 % standard-cell
-utilization. It is smaller than every die trial in docs/qor.csv, and no run was
-made below it. D-025 ruled out 1700 um by arithmetic only: routing demand falls 43 %
-but capacity falls 74 % (die_size_record_2026-11-20). With eleven 455.3 x 446.46 um
+The die work started on the 3 x 4 macro grid with 40 um channels, and every narrower
+die was worse than the one before (D-072, at 19 ns). At 1,900 um setup was +1.1005 ns
+but hold failed by 0.0276 ns at max_ss on 2 AXI input paths, with 40 max-cap pins on
+SRAM dout1. At 1,750 um hold failed by 0.053 ns with 39 max-cap pins. At 1,650 um it
+did not place: macros and halos took 84.7 % of the core. Die width and channel width
+moved together on those runs, so they are not a clean width curve.
+
+The ring puts the 11 SRAMs on the die edges, the logic in the middle and all pins on
+the north edge. With 40 um channels it passed setup +0.9236 ns and hold +0.1133 ns,
+clearing the input hold that failed on the grid, but kept 44 max-cap pins on dout1:
+with a 20 um halo a 40 um channel has no standard-cell rows. A 10 um halo gave max-cap
+0 at all 9 corners, at the cost of 52 antenna nets against 45, which the post-route
+antenna ECO took to 0 (ring_floorplan_2026-10-25). Standard cells use 16.3 % of the core.
+
+The earlier die trials at 30 ns in docs/qor.csv point the same way: at 2,100 um the
+ring and the grid both met timing, with 22 and 28 antenna nets. The die of record is
+smaller than every one of those trials and no run went below it; D-025 ruled out
+1,700 um by arithmetic only (die_size_record_2026-11-20). With eleven 455.3 x 446.46 um
 macros, the macros set the die, not the logic (FLOORPLAN.md).
+
+Rejected: the 3 x 4 grid on a narrower die, which failed hold on AXI inputs at 1,900 um
+and did not place at 1,650 um; and the ring with 60 um channels, which cleared max-cap
+but cost 0.867 ns of data delay on the same or4 cone.
 
 ---
 

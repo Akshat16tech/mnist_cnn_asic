@@ -57,3 +57,17 @@ From the SDC of record, syn/constraints_t1550.sdc. All values in ns unless state
 | Other limits | inputs driven by sky130_fd_sc_hd__inv_2; max transition 0.75; max fanout 16; timing derate 0.95 early, 1.05 late |
 
 The vclk_host latencies are the s2b flop clock arrival range, early at min_ff and late at max_ss (cold_host_model_s2b_2026-11-20), so the host is modelled as a flop on a clock tree like this block's. Against that model the lowest output hold slack is 0.1588 ns at max_ff_n40C_1v95 (output_window_s2b_2026-11-17). rst is synchronised inside the block (reset_synchroniser_s2b_2026-11-17).
+
+## Clock, reset and supply
+
+The host and the block run on one clock. clk comes from the host, and the AXI4-Lite
+ports are timed against vclk_host, a copy of clk (Port timing above). There is no CDC
+inside the block, so a host on another clock needs a synchronizer outside it.
+
+rst is active high and asynchronous at the pin. It drives only the SET_B pins of the
+two flops in u_rst_sync, which both go to 1; rst_synced falls on the second clock edge
+after rst is released, and it is the only reset the rest of the block sees
+(reset_synchroniser_s2b_2026-11-17). The minimum rst pulse width is not specified.
+
+One supply, 1.8 V nominal, timed from 1.60 to 1.95 V at the 9 corners. At -40 C and
+1.60 V the period is 16.6 ns (DEC-21).
