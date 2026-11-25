@@ -1,6 +1,6 @@
 # Floorplan
 
-The floorplan of the layout of record, p119_final_t1550_s2b, from pnr/openlane/config_final_t1550.json. The 19 ns layout p63_19ns_eco used a different floorplan (a 3 x 4 macro grid on a 2,200 um die); its description is kept in docs/history/FLOORPLAN_19ns.md. Innovus equivalents: floorPlan, placeInstance with fixed macros, addHaloToBlock, editPin; ICC2: initialize_floorplan, set_fixed_objects, create_keepout_margin, place_pins.
+The floorplan of the layout of record, p119_final_t1550_s2b, from pnr/openlane/config_final_t1550.json. The 19 ns layout p63_19ns_eco used a different floorplan (a 3 x 4 macro grid on a 2,200 um die); its description is kept in docs/history/FLOORPLAN_19ns.md.
 
 ## Size
 

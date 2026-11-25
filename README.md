@@ -103,7 +103,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 10. 2,810 hold-fix cells, 9.5 % of the standard-cell area.
 11. The earlier 19 ns layout (tag signoff-19ns-2026-10-15) has the old AXI slave that drops a write when AW and W arrive in different cycles. The layout of record has the fix.
 
-What I would do differently, and the next version, are in docs/NEXT.md.
+What I would do differently, and the next version, are in docs/NEXT.md. How each step compares with a commercial signoff flow is in docs/OPEN_SOURCE_LIMITS.md.
 
 ## Reproduce
 
