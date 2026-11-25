@@ -1,0 +1,14 @@
+no_synth.cells entries 199; drc_exclude.cells entries 53
+dfxtp_1 synthesis 0 step43_def 2344 final 2344
+a22o_1 synthesis 0 step43_def 836 final 836
+buf_16 synthesis 0 step43_def 0 final 7
+4:sky130_fd_sc_hd__buf_16
+102:# Default DRC Exclude List
+103-set ::env(DRC_EXCLUDE_CELL_LIST) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/openlane/$::env(STD_CELL_LIBRARY)/drc_exclu
+ECO: slew net net5731 driver wire150 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[0].u_sram/din0[3] (0.640000 ns at max_ss_100C_1v60 (was eco_s35/A))
+ECO: slew net net5732 driver wire151 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[0].u_sram/din0[4] (0.630000 ns at max_ss_100C_1v60 (was eco_s20/A))
+ECO: slew net net1181 driver max_length1181 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[7].u_sram/din0[4] (0.630000 ns at max_ss_100C_1v60 (was eco_s32/A))
+ECO: slew net net1182 driver wire1182 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[4].u_sram/din0[4] (0.630000 ns at max_ss_100C_1v60 (was eco_s0/A))
+ECO: slew net net5702 driver wire108 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[4].u_sram/din0[1] (0.610000 ns at max_ss_100C_1v60 (was eco_s29/A))
+ECO: slew net net1166 driver max_length1166 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[7].u_sram/din0[7] (0.610000 ns at max_ss_100C_1v60 (was eco_s3/A))
+ECO: slew net net5735 driver wire159 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[0].u_sram/din0[7] (0.600000 ns at max_ss_100C_1v60 (was eco_s4/A))
