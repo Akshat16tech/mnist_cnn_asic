@@ -84,7 +84,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 - Magic's GDS put the die boundary at twice the real size because from 8.3.606 Magic reads the FIXED_BBOX property in lambda and the flow's scripts double it. Magic is pinned to 8.3.489 (D-050, D-062).
 - test_pool failed 3 of its 5 tests after the requantizer was pipelined. Its monitor filed writes by FSM state and lost the last two writes of each conv layer, which land after the state changes. The RTL was right; I fixed the monitor.
 - The AXI slave dropped a write when AW and W came in different cycles, and a new read could overwrite a pending one. The fix adds 38 flops and is in the layout of record; the protocol monitor passes on it and fails on the old slave.
-- The CI synthesis check had never passed on GitHub: GitHub's Node runtime cannot start inside the OpenLane image. Checkout now runs on the host and the tools run in the image.
+- The CI synthesis check had never passed on GitHub: GitHub's Node runtime cannot start inside the OpenLane image. The workflow now checks out on the host and runs the tools in the image; it has not run on GitHub since, because the repo is kept local.
 
 ## Work worth a closer look
 

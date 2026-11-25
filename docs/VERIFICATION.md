@@ -103,8 +103,12 @@ proved by a register cut, not by simulation (DECISIONS.md LIM-05).
 - A testbench that prints no TESTS= line counts as a failure, not a skip.
 - make deletes results.xml when it starts, so never run two simulations in one folder
   at once; two concurrent gate-level runs once wrote into one log.
-- CI (.github/workflows/synth.yml) synthesizes on every push and checks the flip-flop
-  count, the SRAM count, lint and the Yosys version. It does not run these tests.
+- CI has three workflows, each run on push and pull request. synth.yml synthesizes in the
+  OpenLane image and checks 2,753 flip-flops, 11 SRAM macros, 0 lint errors and Yosys 0.46.
+  unit_tests.yml builds Icarus and Verilator and runs scripts/ci/run_unit_tests.sh, which
+  fails a testbench on any SHADOW MISMATCH. formal.yml runs the AXI4-Lite proof, its cover
+  and a mutant that must fail (the AXI4-Lite row of the table below). The repo is kept
+  local, so none of the three has run on GitHub on the current commits.
 
 EQY and its PDK model helper are installed by scripts/install_formal_tools.sh.
 
