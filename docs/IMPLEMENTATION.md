@@ -39,7 +39,7 @@ halos and the power grid are in FLOORPLAN.md, the SDC values in CONSTRAINTS.md.
 | Repair | DESIGN_REPAIR_REMOVE_BUFFERS, RSZ_DONT_TOUCH_LIST | False, empty | No hand-placed cells are left to protect | REF-03 |
 | Clock tree | CTS_SINK_CLUSTERING_SIZE, CTS_SINK_CLUSTERING_MAX_DIAMETER | 13, 100 um | 0 clock-net fanout violations, skew 0.769 ns | LIM-21 |
 | Clock tree | CTS_MAX_SLEW | 0.5 ns | SRAM clock pins reached 0.84 ns with no target | LIM-20 |
-| Routing | GRT_LAYER_ADJUSTMENTS | 0.99, then 0.3 on met1 to met5 | PDK default restored; GRT_ADJUSTMENT is overridden by this list | LIM-04 |
+| Routing | GRT_LAYER_ADJUSTMENTS | 0.99, then 0.3 on met1 to met5 | my setting; the PDK list is 0.99 then 0 on met1 to met5, and GRT_ADJUSTMENT is overridden by this list | LIM-04 |
 | Antenna | RUN_ANTENNA_REPAIR, GRT_ANTENNA_MARGIN, GRT_ANTENNA_ITERS, RUN_HEURISTIC_DIODE_INSERTION | on, 25 %, 5, off | Heuristic diodes left 1,761 violating nets; repair with margin | LIM-08, LIM-16 |
 | Timing | STA_CORNERS, TIMING_VIOLATION_CORNERS | all 9, * | Every corner analysed and gated | LIM-23 |
 | Signoff | RUN_MAGIC_DRC | False | The flow's Magic DRC either reports false nwell.4 errors or runs out of memory; the hybrid Magic DRC is run instead | LIM-17, LIM-18 |

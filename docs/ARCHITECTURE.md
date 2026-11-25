@@ -89,39 +89,39 @@ Bring-up sequence:
 
 ## Time per image
 
-Measured on the RTL before commit d06d506, with the testbench host
-(docs/evidence/cycles_per_image_2026-09-27, docs/evidence/layer_cycles_2026-10-02). On
-the RTL with that fix, the 500-image run of 2026-10-22 gives the same poll counts: 68,866
-for every image, 80,561 in test_slow_host and 88,864 in test_stalled_host. Image-load
-clocks were not measured again.
+Measured on the RTL of record at 15.5 ns (mac_efficiency_s2b_2026-11-20,
+fsm_phase_clocks_s2b_2026-11-21). The host polls the status register 69,527 times on every
+image. Image-load clocks come from the earlier measurement
+(docs/evidence/cycles_per_image_2026-09-27) and were not measured again.
 
 | Phase | Clocks |
 |---|---|
 | Reset | 10 |
 | Image load (784 x 2 writes, 4 clocks each) | 6,272 |
 | Start | 4 |
-| Compute, start to done | 344,327 |
+| Compute, start to done | 347,627 |
 | Result read | 4 |
 
 | State | Clocks | Share of compute |
 |---|---|---|
-| LOAD (waiting for conv weights) | 2,144 | 0.62 % |
-| conv1 | 95,992 | 27.88 % |
-| pool1 | 5,414 | 1.57 % |
-| conv2 | 217,316 | 63.11 % |
-| pool2 | 1,606 | 0.47 % |
-| fc1 (8,126 of them waiting for weights) | 21,374 | 6.21 % |
+| LOAD (waiting for conv weights) | 2,449 | 0.70 % |
+| conv1 | 95,992 | 27.61 % |
+| pool1 | 5,414 | 1.56 % |
+| conv2 | 217,316 | 62.51 % |
+| pool2 | 1,606 | 0.46 % |
+| fc1 (11,121 of them waiting for weights) | 24,369 | 7.01 % |
 | fc2 | 470 | 0.14 % |
 | argmax | 11 | |
 
-Compute alone is 6.542 ms at 19 ns. With image load and result read the whole image
-takes 350,625 clocks, 6.66 ms, about 150 images per second; that total counts compute
-by status polling (5 clocks per poll), so it is 8 clocks above the exact sum of the table. All 14,344 weight bytes are
-streamed again for every image because the two weight banks hold 2 KB; the stream runs
-alongside compute and costs 15,465 clocks (+4.61 %) against the earlier design with the
-weights in logic. The host has to sustain about 2.15 MB/s at 19 ns; slower hosts
-lengthen compute (80,561 and 88,864 status polls in test_slow_host and
-test_stalled_host, against 68,866).
+Compute alone is 5.3882 ms at 15.5 ns, 185.6 images per second. With reset, image load,
+start and result read the table adds up to 353,917 clocks, 5.486 ms, about 182 images per
+second. All 14,344 weight bytes are streamed again for every image because the two weight
+banks hold 2 KB; the stream runs alongside compute, and the host has to sustain about
+2.662 MB/s at 15.5 ns. A slower host lengthens LOAD and fc1, which is where the 11,121
+waiting clocks go.
+
+The same table at 19 ns, on the RTL before the AXI fix (344,327 compute clocks, 6.542 ms),
+is in docs/evidence/cycles_per_image_2026-09-27 and docs/evidence/layer_cycles_2026-10-02.
 
 ## Debug access and DFT
 

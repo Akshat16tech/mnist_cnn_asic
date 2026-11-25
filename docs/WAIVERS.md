@@ -30,7 +30,7 @@ Layout of record p119_final_t1550_s2b at 15.5 ns. Each row gives the s2b value a
 
 LIM-06 and LIM-07 do not depend on the layout and are unchanged.
 
-Status as of 2026-10-13. Signoff database: p63_19ns_eco at 19 ns (the p51_19ns flow run plus the post-route ECO in docs/evidence/eco_19ns_2026-10-08). Timing numbers come from standalone OpenSTA at all 9 corners with full OCV derate, the SS and FF corners with the SRAM estimate libraries: worst setup +2.934 ns (max_ss), worst hold +0.0458 ns (max_ff); the flow with the TT SRAM library reports +0.0555 ns (docs/evidence/signoff_audit_2026-10-13). Rows that quote so_ef854d9_eco2 refer to the earlier signoff database at 30 ns (setup +1.446 ns at max_ss, hold +0.089 ns at max_ff). W-AXI was added on 2026-10-22. Dated history for each LIM row is in its DECISIONS.md entry, not here.
+The register below is the 19 ns record, kept as history; the table above gives each row's status on s2b. Status as of 2026-10-13. Signoff database: p63_19ns_eco at 19 ns (the p51_19ns flow run plus the post-route ECO in docs/evidence/eco_19ns_2026-10-08). Timing numbers come from standalone OpenSTA at all 9 corners with full OCV derate, the SS and FF corners with the SRAM estimate libraries: worst setup +2.934 ns (max_ss), worst hold +0.0458 ns (max_ff); the flow with the TT SRAM library reports +0.0555 ns (docs/evidence/signoff_audit_2026-10-13). Rows that quote so_ef854d9_eco2 refer to the earlier signoff database at 30 ns (setup +1.446 ns at max_ss, hold +0.089 ns at max_ff). W-AXI was added on 2026-10-22. Dated history for each LIM row is in its DECISIONS.md entry, not here.
 
 ## Open or bounded risks
 
