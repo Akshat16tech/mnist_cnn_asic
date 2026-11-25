@@ -938,12 +938,13 @@ paths, worst path through `rst_conv` has `+23.325 ns` slack, and `rst_synced` is
 never a start point. The false path correctly kills only the asynchronous arc
 from the `rst` port through the synchronizer.
 
-A recovery and removal check also does not apply here. `sky130_fd_sc_hd` has no
-reset flop. Synthesis mapped 2,510 `dfxtp_2` and 2 `dfstp_2`, and `dfxtp_2` has
-no reset pin, so every synchronous reset became a mux on the data path.
-`rst_conv` appears at 123 sites as `.A` / `.B` / `.B1` into and2, nor2 and a21o
-cells. Recovery and removal apply to asynchronous set and reset pins, and there
-are none. (Cell counts are for the netlist of that time.)
+Recovery and removal apply to asynchronous set and reset pins, and only the 2
+synchronizer flops have one (SET_B, timed separately under W-RSTSYNC).
+`sky130_fd_sc_hd` has no synchronous-reset flop. Synthesis mapped 2,510
+`dfxtp_2` and 2 `dfstp_2`; `dfxtp_2` has no reset pin, so every synchronous
+reset became a mux on the data path. `rst_conv` appears at 123 sites as `.A` /
+`.B` / `.B1` into and2, nor2 and a21o cells. (Cell counts are for the netlist of
+that time.)
 
 What is left unconstrained is the shape of the reset tree. The hand-placed
 buffers are gone (REF-01, REF-03); the resizer builds the tree under
