@@ -28,7 +28,7 @@ What it does not cover is listed, worst first, under Known limits below.
 4. docs/DECISIONS.md, the short decision table, then the decisions, retractions (REF) and limits (LIM) in full.
 5. docs/WAIVERS.md, what is open or bounded, with the bound.
 
-For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTATION, VERIFICATION, MODEL, REPRODUCE, TOOLS, OPEN_SOURCE_LIMITS, NEXT and GLOSSARY under docs/. The working records are DEBUG_JOURNAL.md, PROBLEMS_SOLVED.md and docs/evidence, one folder per measurement; pages for the earlier 19 ns layout are RESULTS_19ns_p63.md and docs/history.
+For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTATION, VERIFICATION, MODEL, REPRODUCE, TOOLS, OPEN_SOURCE_LIMITS, NEXT, BRINGUP and GLOSSARY under docs/. The working records are DEBUG_JOURNAL.md, PROBLEMS_SOLVED.md and docs/evidence, one folder per measurement; pages for the earlier 19 ns layout are RESULTS_19ns_p63.md and docs/history.
 
 ## Numbers
 

@@ -70,16 +70,14 @@ AXI4-Lite, 4-bit byte address, 32-bit data. Responses are always OKAY.
 
 Channel behaviour since commit d06d506 (DECISIONS.md DEC-13): AW and W are accepted in
 any order and a write takes effect when both have arrived and the B channel is free;
-one read is outstanding at a time, so ARREADY stays low while RVALID is high. The
-signed-off layout has the slave from before that commit, which needs AW and W in the
-same cycle (WAIVERS.md W-AXI).
+one read is outstanding at a time, so ARREADY stays low while RVALID is high. The layout of record has this slave; the earlier 19 ns layout has the one from before that commit, which needs AW and W in the same cycle (WAIVERS.md W-AXI).
 
 Bring-up sequence:
 
 1. 1.8 V core supply; the signoff corners cover 1.60 to 1.95 V. The block needs a
    harness that provides a clock pin, a reset pin and an AXI4-Lite master.
-2. Clock period 19 ns or longer (52.6 MHz or less).
-3. Hold rst high for at least 10 clocks. Release passes through the synchronizer, so
+2. Clock period 15.5 ns or longer (64.5 MHz or less), and 16.6 ns or longer at -40 C and 1.60 V; duty cycle between 45 and 55 %. The full bench plan is in docs/BRINGUP.md.
+3. Hold rst high for at least 10 clocks with the clock running. Release passes through the synchronizer, so
    the design leaves reset 2 clocks after rst falls.
 4. Read 0x4 and expect 0.
 5. For each of the 784 pixels, write the address to 0xC and then the signed 8-bit
