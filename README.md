@@ -20,6 +20,16 @@ Signed off here means all of the following, each with its evidence folder under 
 
 What it does not cover is listed, worst first, under Known limits below.
 
+## Read in this order
+
+1. This page.
+2. docs/RESULTS.md, the signoff checklist and every result, each with its evidence folder.
+3. docs/VERIFY.md, the file and line behind each headline number, and a block that checks them in seconds.
+4. docs/DECISIONS.md, the short decision table, then the decisions, retractions (REF) and limits (LIM) in full.
+5. docs/WAIVERS.md, what is open or bounded, with the bound.
+
+For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTATION, VERIFICATION, MODEL, REPRODUCE, TOOLS, OPEN_SOURCE_LIMITS, NEXT and GLOSSARY under docs/. The working records are DEBUG_JOURNAL.md, PROBLEMS_SOLVED.md and docs/evidence, one folder per measurement; pages for the earlier 19 ns layout are RESULTS_19ns_p63.md and docs/history.
+
 ## Numbers
 
 | | Value | Source |
@@ -108,9 +118,9 @@ What I would do differently, and the next version, are in docs/NEXT.md. How each
 ## Reproduce
 
 ```
-bash scripts/env_check.sh                              # tool versions must match
-make -C tb/test_top                                    # 50 MNIST images on the RTL
-# the layout of record is rebuilt in two stages (flow, then the post-route ECO); see docs/REPRODUCE.md
+bash scripts/env_check.sh            # tool and PDK versions must match the record
+bash scripts/get_mnist.sh            # MNIST test set, sha256-checked
+bash scripts/quickstart.sh /tmp/qs   # lint, AXI proof, AXI test and one image on the RTL, under a minute
 ```
 
-Details in docs/REPRODUCE.md. The earlier 19 ns layout is rebuilt from tag `signoff-19ns-2026-10-15` with `bash scripts/reproduce_19ns.sh WORKDIR`.
+docs/VERIFY.md checks every headline number against its record in a few seconds. Rebuilding the layout of record takes hours and runs in two stages, the flow and then the post-route ECO (docs/REPRODUCE.md); in the checked rebuild the netlists, ODB, DEF and SDC are byte-identical, the GDS differs only in dates and Magic's cell-name prefix, and 288 of 289 metrics are equal (rebuild_compare_s2b_2026-11-18). The earlier 19 ns layout is rebuilt from tag `signoff-19ns-2026-10-15` with `bash scripts/reproduce_19ns.sh WORKDIR`.
