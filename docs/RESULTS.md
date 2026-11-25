@@ -11,7 +11,7 @@ INT8 CNN: conv 3x3x1x8, max pool, conv 3x3x8x16, max pool, FC 400x32, FC 32x10, 
 | Check | Corner | Result |
 |---|---|---|
 | Route DRC, KLayout DRC (flow deck), XOR, antenna | - | 0 |
-| LVS | - | circuits match uniquely, 24,471 devices and 24,320 nets on each side (lvs_scope_s2b_2026-11-19) |
+| LVS | - | circuits match uniquely, 24,471 devices and 24,320 nets on each side (lvs_scope_s2b_2026-11-19); transistor level from the GDS, SRAMs, tie cells and diodes by pins: 24,468 devices and 24,320 nets match, a one-net canary is caught (lvs_transistor_s2b_2026-11-20) |
 | Magic DRC from the DEF and from the GDS | - | 0 |
 | Full KLayout deck, nothing excluded | - | 79,522 items, all inside OpenRAM cells (drc_klayout_full_s2b_2026-11-19) |
 | Setup | 9 corners | worst +0.7534 ns (max_ss), TNS 0 |
@@ -66,13 +66,18 @@ Values below 13.5 ns are extrapolated and assume the same path stays worst in it
 |---|---|---|---|
 | INT8 golden model (accuracy_fp32_10k_2026-10-28) | 10,000 | 9,903 (99.03 %) | reference |
 | RTL of record, Verilator and cocotb (rtl_regression_sharded_2026-11-20) | 500 | 497 | 500 of 500 |
+| RTL of record, images 500 to 9,999 (rtl_regression_10k_s2b_2026-11-24) | 9,500 | 9,406 | 9,500 of 9,500 |
+| RTL of record, both runs together | 10,000 | 9,903 (99.03 %) | 10,000 of 10,000 |
+| RTL of record, layer scoreboard on every feature-buffer write, FC1, FC2 (scoreboard_500_s2b_2026-11-23) | 500 | - | 500 of 500, 0 mismatches in any layer |
+| s2b final netlist, SDF at max_ss (gls_sdf_50img_s2b_2026-11-23) | 50 (1 to 50) | - | 50 of 50, 0 X reads, 0 timing violations |
+| s2b final netlist, SDF at min_ff (gls_sdf_minff_50img_s2b_2026-11-24) | 50 (1 to 50) | - | 50 of 50, 0 X reads, 0 timing violations |
 | s2b final netlist, SDF at max_ss and min_ff (gls_sdf_s2b_2026-11-03) | 4 (0, 340, 449, 460) | - | 4 of 4 at both corners, 0 X reads, 0 timing violations |
 
 The three label misses (340, 449, 460) are errors of the INT8 model. With a 12 ns clock the SDF set-up gives 71,046 timing violations, so the checks can fail.
 
 ## Equivalence (equivalence_s2b_2026-10-29)
 
-Synthesis netlist against the final s2b netlist, cut at the flops: the miter is UNSATISFIABLE, and a canary with one gate changed is not. RTL against the synthesis netlist: 6,074 of 6,092 checks proven, 18 timed out, none SAT.
+Synthesis netlist against the final s2b netlist, cut at the flops: the miter is UNSATISFIABLE, and a canary with one gate changed is not. RTL against the synthesis netlist: 6,074 of 6,092 checks proven, 18 timed out, none SAT. A case split on the requantizer multiplier constant then proved 12 of the 18 (equiv_casesplit_s2b_2026-11-22), leaving 6: the D inputs of rq_prod_r[28] to [33] at multiplier 27743, each stopped at 3,600 s. A second split, on bits 27 and 28 of rq_x_r with the multiplier fixed at 27743, proved all 6, 24 of 24 sub-cases UNSAT (equiv_casesplit2_1452_s2b_2026-11-24, equiv_casesplit2_1454_1462_s2b_2026-11-24), so 6,092 of 6,092 are proven.
 
 ## Power and energy (activity_power_s2b_2026-11-18, activity_power_corners_s2b_2026-11-18)
 
@@ -96,7 +101,6 @@ Static at ff 1.95 V, default activity: 1.79 mV on VDD and 1.73 mV on VSS with ed
 - ss_n40C_1v60 is outside the 9-corner set and fails setup by 1.0869 ns at 15.5 ns.
 - 220 SRAM address pins are over the vendor 0.04 ns slew table at the ss corners (W-SLEW).
 - No crosstalk analysis. Scaling all coupling capacitance by 2 gives setup -0.7838 ns at max_ss (si_coupling_s2b_2026-11-19).
-- Gate-level timing simulation covers 4 images.
-- RTL to synthesis equivalence leaves 18 checks unproven.
+- Gate-level timing simulation covers 50 images at max_ss and the same 50 at min_ff.
 - 2,810 hold-fix cells.
 - No DFT, no clock gating, no metal fill.
