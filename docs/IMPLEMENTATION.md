@@ -82,3 +82,16 @@ OpenROAD on the routed database (scripts/eco/):
 
 The ECO took three attempts at 19 ns; the third is signed off
 (docs/evidence/eco_19ns_2026-10-08, where they are called strike 1, 2 and 2b).
+
+## PD details
+
+Measured on the s2b layout; numbers are in pd_details_s2b_2026-11-26 unless another folder is named.
+
+- SRAM clock pins. CTS treated each of the 22 SRAM clock pins as an ordinary sink, so the clock delay inside the macro is not part of the balance. Insertion at the sinks runs from 2.7072 to 3.3938 ns at max_ss, and all three targets D-076 set for the SRAM clock leaves were missed (clock_record_s2b_2026-11-20).
+- The half-cycle read, both ways. Into the SRAM the worst setup is 7.1302 ns and the worst hold 0.1401 ns (sta_est_9corner_s2b_2026-10-30). Out of the 176 dout pins the worst setup is 2.2497 ns at max_ss with the TT SRAM library and 1.8718 ns with the SS estimate library; the worst hold is 8.0362 ns at min_ff, because that hold check sits half a cycle from the launch (inferred).
+- Synchronous reset. rst_synced drives a 12-level tree of 236 nets, at most 15 loads per net, into 1,775 logic-gate inputs: the reset is folded into each flop's D logic. Through it the worst hold is +0.2651 ns at min_ff and the worst setup +2.4644 ns at max_ss. 488 flops still read X at the end of every gate-level run, and every image matches.
+- Macro power. The DEF ties every SRAM's vccd1 and vssd1 to VDD and VSS by global connect. The SRAM power pins form a met3 and met4 ring; the grid reaches each macro only through met5 straps, 11 or 12 per net per macro with 22 to 24 met4-to-met5 vias, and the core met4 straps stop in the 10 um halo at all 11 macros.
+- Over the macros. The SRAM LEF obstructs met1 and met2 over the whole macro and met3 and met4 over about 97 % of it. met5 has no obstruction, so the met5 straps are the only metal that crosses an SRAM.
+- Cells kept out. Synthesis leaves out the 199 cells of the PDK's no_synth list and the 53 of its drc_exclude list, and every OpenROAD step in the flow applies drc_exclude as dont_use. The resizer used dfxtp_1 (2,344) and a22o_1 (836), which are banned for synthesis only. The post-route ECO runs outside the flow without that list and placed 7 buf_16 (W-DONTUSE).
+- Useful skew. Neither run's resolved configuration sets a skew or useful-skew option, and CTS ran without skew targets (clock_record_s2b_2026-11-20).
+- Spare cells. There are none. A block headed for tape-out would carry spare gates for metal-only fixes; this version has no tape-out (DEC-15).
