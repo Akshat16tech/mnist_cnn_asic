@@ -69,12 +69,25 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 
 ## Problems I found on the way
 
-- Global routing ran optimistic until run 9. GRT_ADJUSTMENT was 0.05, and raising it to 0.3 changed nothing on the metal layers, because the PDK's per-layer adjustments override it. Setting the layer adjustments directly fixed it.
-- OpenLane's checkers skipped corners whose names did not match their pattern, so violations at those corners were never reported. forensics/checker_audit.py now checks every corner. The max-cap checker still matches no corner with its default setting.
-- Magic's GDS put the die boundary at twice the real size because of a unit mismatch between the flow and Magic. Magic is pinned to 8.3.489 (D-050, D-062).
+- Global routing ran optimistic until run 9. GRT_ADJUSTMENT was 0.05, and raising it to 0.3 changed nothing on the metal layers, because the PDK's per-layer adjustments override it. Setting GRT_LAYER_ADJUSTMENTS to 0.3 on met1 to met5 is what reaches the metal layers (LIM-04).
+- OpenLane's checkers skipped corners whose names did not match their pattern, so violations at those corners were never reported: runs with 24 and 21 hold violations passed while runs with 3 failed. forensics/checker_audit.py now checks every corner. The max-cap checker still matches no corner with its default setting.
+- Magic's GDS put the die boundary at twice the real size because from 8.3.606 Magic reads the FIXED_BBOX property in lambda and the flow's scripts double it. Magic is pinned to 8.3.489 (D-050, D-062).
 - test_pool failed 3 of its 5 tests after the requantizer was pipelined. Its monitor filed writes by FSM state and lost the last two writes of each conv layer, which land after the state changes. The RTL was right; I fixed the monitor.
 - The AXI slave dropped a write when AW and W came in different cycles, and a new read could overwrite a pending one. The fix adds 38 flops and is in the layout of record; the protocol monitor passes on it and fails on the old slave.
 - The CI synthesis check had never passed on GitHub: GitHub's Node runtime cannot start inside the OpenLane image. Checkout now runs on the host and the tools run in the image.
+
+## Work worth a closer look
+
+- Keeping every weight in SRAM would take 24 macros, 4.878 mm2, against a 4.580 mm2 core, so the design uses 11 and streams the weights (DEC-02).
+- On the 200 largest nets, Magic's capacitance over OpenRCX's has a median of 1.0312 at nom (magic_vs_rcx_cap_s2b_2026-11-23).
+- The same config run twice wrote byte-identical netlist, DEF, ODB, SDC and SPEF through step 57, and 288 of 289 final metrics match. The Magic GDS differs only in a two-letter prefix on 156 cells inside the SRAM (D-073).
+- Synthesis ran Yosys 0.46 in the image while the record said 0.65. All 24 synthesis logs on disk show 0.46, and the wrapper is now tracked (D-066).
+- Setup out of the SRAM fails only when the TT clock-to-dout is multiplied by 6.5530 (sram_breakeven_waivers_s2b_2026-11-17).
+- Each check is shown able to fail. A one-gate change makes equivalence SAT, a one-net change breaks LVS, a planted met1 shape gives Magic DRC 24, a 12 ns clock gives 71,046 SDF timing violations, and 9 of 9 injected faults are caught.
+- The ECO replay stops with rc 4 if any instance name differs from the record (scripts/eco/p119_t1550/README.md).
+- On 2026-08-05 the RTL ran weights from an older quantization. The export script that wrote them is gone, and a hash check of the weight files catches the same mistake (MODEL.md).
+- Coverage was closed with real test images that saturate each layer, picked with the golden model (D-053).
+- Six retracted claims are kept with their corrections as REF-01 to REF-06 in docs/DECISIONS.md.
 
 ## Known limits, worst first
 
@@ -89,6 +102,8 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 9. This is a block: no pads, no metal fill (minimum density not checked), no scan or other DFT, no tape-out.
 10. 2,810 hold-fix cells, 9.5 % of the standard-cell area.
 11. The earlier 19 ns layout (tag signoff-19ns-2026-10-15) has the old AXI slave that drops a write when AW and W arrive in different cycles. The layout of record has the fix.
+
+What I would do differently, and the next version, are in docs/NEXT.md.
 
 ## Reproduce
 
