@@ -6,23 +6,34 @@ Layout of record: p119_final_t1550_s2b, clock 15.5 ns (64.5 MHz), built from the
 
 INT8 CNN: conv 3x3x1x8, max pool, conv 3x3x8x16, max pool, FC 400x32, FC 32x10, argmax; 14,344 weights. Five MAC units, an AXI4-Lite port (docs/HOST_INTERFACE.md), one clock, eleven sky130_sram_1kbyte_1rw1r_8x1024_8 macros: eight feature banks, the image buffer and two weight banks. Die 2084.08 x 2058.56 um with the macros in a ring, 47,448 standard cells (final/metrics.json). OpenLane 2.3.10, sky130A, open_pdks 0fe599b2.
 
-## Signoff (drc_record_s2b_2026-11-20, sta_est_9corner_s2b_2026-10-30)
+## Signoff checklist
 
-| Check | Corner | Result |
-|---|---|---|
-| Route DRC, KLayout DRC (flow deck), XOR, antenna | - | 0 |
-| LVS | - | circuits match uniquely, 24,471 devices and 24,320 nets on each side (lvs_scope_s2b_2026-11-19); transistor level from the GDS, SRAMs, tie cells and diodes by pins: 24,468 devices and 24,320 nets match, a one-net canary is caught (lvs_transistor_s2b_2026-11-20) |
-| Magic DRC from the DEF and from the GDS | - | 0 |
-| Full KLayout deck, nothing excluded | - | 79,522 items, all inside OpenRAM cells (drc_klayout_full_s2b_2026-11-19) |
-| Setup | 9 corners | worst +0.7534 ns (max_ss), TNS 0 |
-| Hold | 9 corners | worst +0.0643 ns (max_ff), TNS 0 |
-| Max cap, max fanout | 9 corners | 0 |
-| Min pulse width | 9 corners | 0 violations, worst slack 6.5956 ns (pulse_width_sram_clock_s2b_2026-11-17) |
-| Max slew | ss | 220, all SRAM address pins over the vendor 0.04 ns table; worst 0.0689 ns, none over the 0.077 ns target (sram_breakeven_waivers_s2b_2026-11-17, W-SLEW) |
-| Static IR | ff 1.95 V | 1.79 mV worst on VDD with edge sources, 1.99 % of 90 mV (ir_em_s2b_2026-10-30) |
-| Unconstrained endpoints | 9 corners | 44: 33 tied low, 11 tied high (wmask0 of the 11 SRAMs) |
-| Hold-fix cells | - | 2,810 (hold_cells_s2b_2026-11-18) |
-| Metal density | - | 0 items on the maximum-density deck; no fill, so minimum density is not checked (density_s2b_2026-11-19) |
+One row per check on p119_final_t1550_s2b. Limit is what the check has to meet; Waiver
+names the row in WAIVERS.md that covers anything the result leaves open.
+
+| Check | Tool and deck | Limit | Result | Waiver | Evidence |
+|---|---|---|---|---|---|
+| Detailed-route DRC | OpenROAD detailed router | 0 | 0 after 6 iterations | LIM-02 | drc_record_s2b_2026-11-20 |
+| KLayout DRC in the flow | KLayout 0.29.8, sky130A_mr.drc | 0 | 0 | - | drc_record_s2b_2026-11-20 |
+| KLayout full deck, nothing excluded | sky130A.lydrc | 0 outside the SRAM macros | 79,522 items, all inside OpenRAM cells | LIM-11 to LIM-18 | drc_klayout_full_s2b_2026-11-19 |
+| Magic DRC from the DEF and from the GDS | Magic 8.3.489, SRAMs as LEF abstracts | 0 | COUNT 0; a planted met1 shape gives 24 | LIM-11 to LIM-18 | magic_drc_hybrid_s2b_2026-11-17, magic_drc_gds_s2b_2026-11-17 |
+| XOR, Magic against KLayout stream-out | flow | 0 | 0 | - | drc_record_s2b_2026-11-20 |
+| Antenna | OpenROAD check_antennas, SRAM gate area annotated | 0 | 0 nets, 0 pins, 615 diodes | W-ANT | drc_record_s2b_2026-11-20 |
+| Maximum and minimum metal density | KLayout | 0 | maximum 0; minimum not run, no fill | W-DENSITY | density_s2b_2026-11-19 |
+| LVS | Magic 8.3.489 extraction from the GDS, Netgen 1.5.322 | match | 24,468 devices and 24,320 nets match; a one-net canary is caught | SRAMs, tie cells and diodes by pins | lvs_transistor_s2b_2026-11-20 |
+| Setup | OpenSTA in OpenROAD, 9 corners, propagated clock, derate 0.95 / 1.05 with CRPR, 0.5 ns uncertainty | 0 | +0.7534 ns at max_ss, TNS 0 | LIM-01 | sta_est_9corner_s2b_2026-10-30 |
+| Hold | same, 0.25 ns uncertainty | 0 | +0.0643 ns at max_ff, TNS 0 | LIM-01 | sta_est_9corner_s2b_2026-10-30 |
+| Max slew, standard-cell pins | Liberty, 9 corners | 0.75 ns | 0 pins over | W-DRV | sram_breakeven_waivers_s2b_2026-11-17 |
+| Max slew, SRAM address pins | SRAM Liberty table 0.04 ns, target 0.077 ns | 0.077 ns | 220 over 0.04 ns at ss, 0 over 0.077 ns, worst 0.0689 ns | LIM-15 / W-SLEW | sram_breakeven_waivers_s2b_2026-11-17 |
+| Max cap, max fanout | Liberty, 9 corners | 0 | 0 | - | sta_est_9corner_s2b_2026-10-30 |
+| Min pulse width | OpenSTA, 9 corners | 0 | worst slack 6.5956 ns | - | pulse_width_sram_clock_s2b_2026-11-17 |
+| Unconstrained endpoints | check_timing | 0 outside tie cells | 44, all tie cells | LIM-14 | sta_est_9corner_s2b_2026-10-30 |
+| Reset recovery and removal | OpenSTA | timed | not timed: rst is a false path to the 2 SET_B pins of the synchroniser | W-RSTSYNC | reset_synchroniser_s2b_2026-11-17 |
+| Static IR | OpenROAD PSM, ff 1.95 V, edge sources | 90 mV | 1.79 mV on VDD | W-IR | ir_em_s2b_2026-10-30 |
+| EM, power grid and signal nets | OpenROAD PSM; RMS bound per net | under the limit | via4 46.3 %; 0 of 24,031 nets over 0.854 mA | - | ir_em_s2b_2026-10-30, em_signal_clock_s2b_2026-11-22 |
+| Equivalence, synthesis to routed netlist | Yosys and ABC, flop-cut miter | UNSAT | UNSAT, one-gate canary SAT | - | equivalence_s2b_2026-10-29 |
+| Equivalence, RTL to synthesis | Yosys and ABC, case split | all checks proven | 6,092 of 6,092 | LIM-05 / LIM-09 | equiv_casesplit2_1454_1462_s2b_2026-11-24 |
+| Gate-level simulation with SDF | OSS-CVC, signoff SDF | digit equals the INT8 model | 50 of 50 at max_ss and at min_ff, 0 X, 0 timing violations | - | gls_sdf_50img_s2b_2026-11-23, gls_sdf_minff_50img_s2b_2026-11-24 |
 
 ## Timing per corner (sta_est_9corner_s2b_2026-10-30, corner_set_s2b_2026-11-20)
 
