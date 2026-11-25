@@ -725,7 +725,7 @@ numbers that no longer applied.
 
 ## DEC-15  No tape-out in this version
 
-This version is a signed-off block, not a chip. It has no pad ring, no seal ring, no
+This version is a signed-off block. It has no pad ring, no seal ring, no
 metal fill and no Caravel wrapper, and it has not been through a shuttle precheck.
 The README lists these as limits, not as open signoff items.
 
@@ -739,7 +739,7 @@ and the precheck, and all of them change the layout (DEC-14).
 At 15.5 ns one image takes 347,627 clocks: 5.3882 ms, 185.6 images per second. Energy
 is 221.77 uJ per image at nom_tt from switching activity, 41.159 mW average, on a
 4.2902 mm2 die (comparison_openspike_2026-11-21, activity_power_s2b_2026-11-18). The
-period comes from timing (DEC-20), not from a throughput target.
+period comes from timing (DEC-20); there was no throughput target.
 
 ---
 
@@ -843,7 +843,7 @@ The earlier die trials at 30 ns in docs/qor.csv point the same way: at 2,100 um 
 ring and the grid both met timing, with 22 and 28 antenna nets. The die of record is
 smaller than every one of those trials and no run went below it; D-025 ruled out
 1,700 um by arithmetic only (die_size_record_2026-11-20). With eleven 455.3 x 446.46 um
-macros, the macros set the die, not the logic (FLOORPLAN.md).
+macros, the die size follows from the macros (FLOORPLAN.md).
 
 Rejected: the 3 x 4 grid on a narrower die, which failed hold on AXI inputs at 1,900 um
 and did not place at 1,650 um; and the ring with 60 um channels, which cleared max-cap

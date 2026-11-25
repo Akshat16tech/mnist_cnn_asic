@@ -8,11 +8,11 @@ I took it from RTL to a signed-off layout with open-source tools only: OpenLane 
 
 The layout of record is p119_final_t1550_s2b, tag `signoff-15p5ns-s2b`: 15.5 ns clock (64.5 MHz), 11 SRAM macros of 1 KB, die 2084.08 x 2058.56 um. RTL, layout and SDC are frozen.
 
-The period comes from timing, not from a throughput target: max_ss reaches zero setup at 14.7466 ns, and 15.5 ns keeps the margin above the 0.25 to 0.30 ns spread between runs (DEC-20). At 15.5 ns one image takes 5.3882 ms, 185.6 images per second, and 221.77 uJ (DEC-16).
+The period is set by timing: max_ss reaches zero setup at 14.7466 ns, and 15.5 ns keeps the margin above the 0.25 to 0.30 ns spread between runs (DEC-20). At 15.5 ns one image takes 5.3882 ms, 185.6 images per second, and 221.77 uJ (DEC-16).
 
 Signed off here means all of the following, each with its evidence folder under docs/evidence:
 
-- Setup and hold met at the 9 PDK corners with propagated clocks and OCV derate: worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0. The SRAM timing at the SS and FF corners comes from estimate libraries, not characterization.
+- Setup and hold met at the 9 PDK corners with propagated clocks and OCV derate: worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0. The SRAM timing at the SS and FF corners comes from estimate libraries; the SRAM was never characterized at those corners.
 - Route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna all 0. LVS matches at transistor level for the standard cells, with the SRAMs, tie cells and diodes matched by pins.
 - Static IR 1.79 mV worst, 1.99 % of a 90 mV budget.
 - The RTL gives the INT8 model's digit on all 10,000 test images, and the routed netlist with signoff SDF gives the right digit on 50 images at max_ss and the same 50 at min_ff, with no X and no timing violation.
@@ -78,15 +78,15 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 
 ## Known limits, worst first
 
-1. SRAM timing at the SS and FF corners comes from estimate libraries (the TT library scaled by 1.93 and 0.62), not characterization. The tightest SRAM path is setup from dout at +1.8718 ns at max_ss; with the SS estimate arcs doubled it is still +1.0904 ns (LIM-01).
+1. SRAM timing at the SS and FF corners comes from estimate libraries (the TT library scaled by 1.93 and 0.62); the SRAM was never characterized at SS or FF. The tightest SRAM path is setup from dout at +1.8718 ns at max_ss; with the SS estimate arcs doubled it is still +1.0904 ns (LIM-01).
 2. The cold corner ss_n40C_1v60 is outside the 9 and fails setup by 1.0869 ns at 15.5 ns; at that corner the design is specified at 16.6 ns.
 3. No crosstalk-aware timing. Doubling all coupling capacitance takes setup to -0.7838 ns at max_ss (si_coupling_s2b_2026-11-19).
 4. No dynamic IR analysis. Static IR is 1.79 mV; a hand estimate gives 25.92 mV per clock edge if the 4.427 nF of decap alone supplied the charge (decap_droop_s2b_2026-11-19).
 5. All 220 SRAM address pins exceed the vendor's 0.04 ns slew table (worst 0.0689 ns). The tables are flat across slew, so this is waived with a bound (W-SLEW in docs/WAIVERS.md).
 6. The clock pin sits at the north-edge corner, so the root net is about 2,000 um; moving it above the root buffer moved the mean flop clock arrival by about 0.01 ns at most (D-074). SRAM clock-pin slew is 0.5164 ns against a 0.35 ns target that was never given to the flow (clock_record_s2b_2026-11-20).
 7. No clock gating. The 11 SRAMs draw 26.6529 mW of clock energy whatever the chip select, 55.2 % of the vectorless total.
-8. One clock and one supply. The AXI host must run on the same clock; there is no CDC. The input delay is a fixed 6.0 ns against a virtual host clock.
-9. A block, not a chip: no pads, no metal fill (minimum density not checked), no scan or other DFT, no tape-out.
+8. One clock and one supply. The AXI host must run on the same clock; there is no CDC. The input delay is a fixed 6.0 ns against a virtual host clock. The block has no clock source of its own: the 0.10 ns of jitter inside the 0.5 ns setup uncertainty is assumed, not measured (clock_uncertainty_basis_2026-11-19).
+9. This is a block: no pads, no metal fill (minimum density not checked), no scan or other DFT, no tape-out.
 10. 2,810 hold-fix cells, 9.5 % of the standard-cell area.
 11. The earlier 19 ns layout (tag signoff-19ns-2026-10-15) has the old AXI slave that drops a write when AW and W arrive in different cycles. The layout of record has the fix.
 
