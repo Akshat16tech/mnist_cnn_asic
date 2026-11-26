@@ -34,7 +34,7 @@ For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTAT
 
 | | Value | Source |
 |---|---|---|
-| Die | 2084.08 x 2058.56 um, 11 SRAM macros, 47,448 standard cells, 16.3 % standard-cell utilization | RESULTS.md, D-072 |
+| Die | 2084.08 x 2058.56 um, 11 SRAM macros, 47,448 standard cells, 16.4 % standard-cell utilization | RESULTS.md, D-072 |
 | Clock | 15.5 ns at 9 corners; worst setup reaches 0 at 14.7466 ns (max_ss, reg to reg) | corner_set_s2b_2026-11-20, period_sweep_s2b_2026-11-19 |
 | Worst slack | setup +0.7534 ns (max_ss), hold +0.0643 ns (max_ff), TNS 0 | sta_est_9corner_s2b_2026-10-30 |
 | Physical checks | route, KLayout and Magic DRC, XOR, antenna 0 (615 diodes); LVS 24,468 devices and 24,320 nets match | drc_record_s2b_2026-11-20, lvs_transistor_s2b_2026-11-20 |

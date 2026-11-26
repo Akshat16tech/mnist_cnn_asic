@@ -96,6 +96,7 @@ REF-06). A synthesis-netlist run takes about 29 minutes per image
 Timing simulation with SDF covers 50 images at max_ss and 50 at min_ff, with 0 mismatches and 0 timing-check violations; the SRAM model has no timing checks
 (RESULTS.md, known limits). Equivalence of the synthesis netlist to the RTL is
 proved by a register cut, not by simulation (DECISIONS.md LIM-05).
+Yosys re-encoded six state registers to one-hot during synthesis (u_fsm.state, u_fsm.sub, u_conv.state, u_fc.state, and the counters pool_total and u_conv.num_channels_r), so in gate-level simulation those registers do not hold the RTL state values.
 
 ## Rules
 
