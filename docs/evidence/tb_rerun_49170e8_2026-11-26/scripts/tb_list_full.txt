@@ -1,0 +1,12 @@
+test_mac_trace test_mac_unit MODULE=test_mac_trace
+test_mac_unit test_mac_unit MODULE=test_mac_unit
+test_axi test_axi MODULE=test_axi
+test_weight_buffer test_weight_buffer X=0
+test_conv test_conv X=0
+test_fc test_fc X=0
+test_pool test_pool X=0
+test_real_mnist test_top N_IMAGES=50
+test_coverage_gaps test_top MODULE=test_coverage_gaps
+test_layer_cycles test_top MODULE=test_layer_cycles
+test_scoreboard test_scoreboard X=0
+test_assert test_assert X=0

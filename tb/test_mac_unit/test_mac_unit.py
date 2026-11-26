@@ -11,7 +11,7 @@
 # ============================================================
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import RisingEdge, ClockCycles
+from cocotb.triggers import RisingEdge, ClockCycles, ReadOnly
 
 
 def signed8(x):
@@ -132,6 +132,7 @@ async def test_mac_unit_9tap_sequence(dut):
     dut.activation.value = 0
     for _ in range(6):
         await RisingEdge(dut.clk)
+        await ReadOnly()
         golden.step(weight=0, act=0, valid_in=0, clear=0, bias=0)
         rtl_acc = signed32(int(dut.accumulator.value))
         rtl_valid = int(dut.valid_out.value)

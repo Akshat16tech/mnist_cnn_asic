@@ -1,0 +1,8 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1795688354" />
+    <testcase name="test_mac_unit_9tap_sequence" classname="test_mac_unit" file="/home/ak_4682/s_tb/tb/test_mac_unit/test_mac_unit.py" lineno="93" time="0.002964496612548828" sim_time_ns="140.0" ratio_time="47225.55573427698">
+      <failure error_type="AssertionError" error_msg="MISMATCH: golden_acc=-27382 rtl_acc=-27391&#10;assert -27391 == -27382&#10; +  where -27382 = &lt;test_mac_unit.GoldenMac object at 0x77b62e62aa10&gt;.accumulator" />
+    </testcase>
+  </testsuite>
+</testsuites>

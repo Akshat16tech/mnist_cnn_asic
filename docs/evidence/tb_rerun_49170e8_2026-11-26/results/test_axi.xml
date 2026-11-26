@@ -1,0 +1,13 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1795688622" />
+    <testcase name="test_write_start" classname="test_axi" file="/home/ak_4682/s_tb/tb/test_axi/test_axi.py" lineno="52" time="0.006771564483642578" sim_time_ns="90.0" ratio_time="13290.872473769452" />
+    <testcase name="test_read_status" classname="test_axi" file="/home/ak_4682/s_tb/tb/test_axi/test_axi.py" lineno="63" time="0.0031774044036865234" sim_time_ns="90.0" ratio_time="28325.006378029564" />
+    <testcase name="test_read_result" classname="test_axi" file="/home/ak_4682/s_tb/tb/test_axi/test_axi.py" lineno="77" time="0.0024871826171875" sim_time_ns="90.0" ratio_time="36185.52147239264" />
+    <testcase name="test_bvalid_bready_backpressure" classname="test_axi" file="/home/ak_4682/s_tb/tb/test_axi/test_axi.py" lineno="89" time="0.0027425289154052734" sim_time_ns="120.0" ratio_time="43755.236025384685" />
+    <testcase name="test_aw_before_w" classname="test_axi" file="/home/ak_4682/s_tb/tb/test_axi/test_axi.py" lineno="177" time="0.005048274993896484" sim_time_ns="170.0" ratio_time="33674.86917918202" />
+    <testcase name="test_w_before_aw" classname="test_axi" file="/home/ak_4682/s_tb/tb/test_axi/test_axi.py" lineno="188" time="0.005620718002319336" sim_time_ns="170.0" ratio_time="30245.246235418876" />
+    <testcase name="test_second_write_waits_for_b" classname="test_axi" file="/home/ak_4682/s_tb/tb/test_axi/test_axi.py" lineno="199" time="0.009379148483276367" sim_time_ns="230.0" ratio_time="24522.48201530288" />
+    <testcase name="test_read_not_overwritten_while_r_pending" classname="test_axi" file="/home/ak_4682/s_tb/tb/test_axi/test_axi.py" lineno="216" time="0.005446672439575195" sim_time_ns="165.0000000000001" ratio_time="30293.725541694046" />
+  </testsuite>
+</testsuites>
