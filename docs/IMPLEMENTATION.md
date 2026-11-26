@@ -35,7 +35,7 @@ halos and the power grid are in FLOORPLAN.md, the SDC values in CONSTRAINTS.md.
 | Repair | RSZ_CORNERS | max_ss, max_tt, nom_tt, min_ff | The resizer had only seen tt corners; ss slews went unrepaired | LIM-23 |
 | Repair | DESIGN_REPAIR_MAX_SLEW_PCT, GRT_DESIGN_REPAIR_MAX_SLEW_PCT | 20, 20 | Post-route slew exceeded the pre-route estimate by up to 16 % | LIM-24 |
 | Repair | DESIGN_REPAIR_MAX_WIRE_LENGTH, GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH | 1000 um | At 0 no wire-length buffering ran and long nets missed slew | LIM-15 |
-| Repair | PL_RESIZER_HOLD_SLACK_MARGIN, GRT_RESIZER_HOLD_SLACK_MARGIN | 0.1, 0.2 ns | 0.8 ns had added 6,477 hold buffers | D-037 |
+| Repair | PL_RESIZER_HOLD_SLACK_MARGIN, GRT_RESIZER_HOLD_SLACK_MARGIN | 0.1, 0.15 ns | 0.8 ns had added 6,477 hold buffers; 0.1 at global route failed hold at ff after the antenna ECO | D-037, D-077 |
 | Repair | DESIGN_REPAIR_REMOVE_BUFFERS, RSZ_DONT_TOUCH_LIST | False, empty | No hand-placed cells are left to protect | REF-03 |
 | Clock tree | CTS_SINK_CLUSTERING_SIZE, CTS_SINK_CLUSTERING_MAX_DIAMETER | 13, 100 um | 0 clock-net fanout violations, skew 0.769 ns | LIM-21 |
 | Clock tree | CTS_MAX_SLEW | 0.5 ns | SRAM clock pins reached 0.84 ns with no target | LIM-20 |

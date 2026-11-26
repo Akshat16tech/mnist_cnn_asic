@@ -9,7 +9,7 @@
 
 ## Four more weeks, ranked by what they buy
 
-1. Clock gating on the SRAM clock pins and on enable flops. The SRAMs draw 26.6529 mW of clock energy whatever the chip select, 55.2 % of the vectorless total, and 2,607 of 2,758 enable flops are clocked every cycle (lowpower_case_s2b_2026-11-22). Needs an RTL change.
+1. Clock gating on the SRAM clock pins and on enable flops. The SRAMs draw 26.862 mW whatever the chip select, 55.2 % of the vectorless total, 26.6529 mW of it clock-pin energy (lowpower_case_s2b_2026-11-22), and 2,607 of 2,758 enable flops are clocked every cycle (lowpower_case_s2b_2026-11-22). Needs an RTL change.
 2. An address register per SRAM bank, placed next to its macros. Today 121 address buffers come from a post-route ECO; the register would make the 0.077 ns slew target a placement result instead (final_layout_p119_t1550_s2b_2026-10-30). Needs an RTL change and a new layout.
 3. Hold repair on the corrected constraints. 2,390 of the 2,810 hold cells protect paths that end between 0.25 and 0.5 ns of hold slack, which is the 0.25 ns hold uncertainty (hold_attribution_s2b_2026-11-20). A new layout run with the measured uncertainty is the test.
 4. A conv dataflow that keeps weights in place. The two conv layers take 90.1 % of the clocks at 0.579 MAC per clock over 5 MACs (DEC-23). Needs an RTL change.

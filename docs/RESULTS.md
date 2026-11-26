@@ -28,12 +28,12 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 | Max cap, max fanout | Liberty, 9 corners | 0 | 0 | - | sta_est_9corner_s2b_2026-10-30 |
 | Min pulse width | OpenSTA, 9 corners | 0 | worst slack 6.5956 ns | - | pulse_width_sram_clock_s2b_2026-11-17 |
 | Unconstrained endpoints | check_timing | 0 outside tie cells | 44, all tie cells | LIM-14 | sta_est_9corner_s2b_2026-10-30 |
-| Reset recovery and removal | OpenSTA | timed | not timed: rst is a false path to the 2 SET_B pins of the synchroniser | W-RSTSYNC | reset_synchroniser_s2b_2026-11-17 |
+| Reset recovery and removal | OpenSTA | timed | not timed in signoff: rst is a false path to the 2 SET_B pins of the synchroniser; measured without it, removal -1.1417 to -3.1478 ns, recovery +10.04 to +11.81 ns | W-RSTSYNC | reset_synchroniser_s2b_2026-11-17 |
 | Static IR | OpenROAD PSM, ff 1.95 V, edge sources | 90 mV | 1.79 mV on VDD | W-IR | ir_em_s2b_2026-10-30 |
 | EM, power grid and signal nets | OpenROAD PSM; RMS bound per net | under the limit | via4 46.3 %; 0 of 24,031 nets over 0.854 mA | - | ir_em_s2b_2026-10-30, em_signal_clock_s2b_2026-11-22 |
 | Equivalence, synthesis to routed netlist | Yosys and ABC, flop-cut miter | UNSAT | UNSAT, one-gate canary SAT | - | equivalence_s2b_2026-10-29 |
 | Equivalence, RTL to synthesis | Yosys and ABC, case split | all checks proven | 6,092 of 6,092 | LIM-05 / LIM-09 | equiv_casesplit2_1454_1462_s2b_2026-11-24 |
-| Gate-level simulation with SDF | OSS-CVC, signoff SDF | digit equals the INT8 model | 50 of 50 at max_ss and at min_ff, 0 X, 0 timing violations | - | gls_sdf_50img_s2b_2026-11-23, gls_sdf_minff_50img_s2b_2026-11-24 |
+| Gate-level simulation with SDF | OSS-CVC, signoff SDF | digit equals the INT8 model | 50 of 50 at max_ss and at min_ff, 0 X reads, 0 timing violations | - | gls_sdf_50img_s2b_2026-11-23, gls_sdf_minff_50img_s2b_2026-11-24 |
 
 ## Timing per corner (sta_est_9corner_s2b_2026-10-30, corner_set_s2b_2026-11-20)
 

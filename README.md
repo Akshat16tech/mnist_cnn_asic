@@ -15,7 +15,7 @@ Signed off here means all of the following, each with its evidence folder under 
 - Setup and hold met at the 9 PDK corners with propagated clocks and OCV derate: worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0. The SRAM timing at the SS and FF corners comes from estimate libraries; the SRAM was never characterized at those corners.
 - Route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna all 0. LVS matches at transistor level for the standard cells, with the SRAMs, tie cells and diodes matched by pins.
 - Static IR 1.79 mV worst, 1.99 % of a 90 mV budget.
-- The RTL gives the INT8 model's digit on all 10,000 test images, and the routed netlist with signoff SDF gives the right digit on 50 images at max_ss and the same 50 at min_ff, with no X and no timing violation.
+- The RTL gives the INT8 model's digit on all 10,000 test images, and the routed netlist with signoff SDF gives the right digit on 50 images at max_ss and the same 50 at min_ff, with 0 X reads by the host and no timing violation.
 - Synthesis and routed netlists are proven equivalent; RTL to synthesis is proven for all 6,092 checks.
 
 What it does not cover is listed, worst first, under Known limits below.
@@ -46,7 +46,7 @@ For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTAT
 
 ![s2b layout with the 11 SRAMs labelled](docs/figures/img_gds_labelled_s2b.png)
 
-The SRAMs sit on the die edges with the logic in the middle and all pins on the north edge.
+The SRAMs sit on the die edges with the logic in the middle and all 88 signal pins on the north edge.
 
 ## How it works
 
@@ -72,7 +72,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 ## How it was checked
 
 - 10,000-image RTL regression against the Python INT8 model, 10,000 of 10,000 equal (rtl_regression_10k_s2b_2026-11-24); layer-by-layer scoreboard on 500 images, 0 mismatches in any layer.
-- SDF gate-level simulation of the routed netlist on 50 images at max_ss and the same 50 at min_ff, 100 of 100 matches, 0 X, 0 timing violations; at a 12 ns clock the same set-up reports 71,046 violations, so the check can fail.
+- SDF gate-level simulation of the routed netlist on 50 images at max_ss and the same 50 at min_ff, 100 of 100 matches, 0 X reads, 0 timing violations; at a 12 ns clock the same set-up reports 71,046 violations, so the check can fail.
 - Equivalence: synthesis to routed netlist UNSAT with a one-gate canary that is SAT; RTL to synthesis 6,092 of 6,092 checks proven; the last 6, bits 28 to 33 of one multiplier product at one constant, needed a second case split.
 - Bound assertions with canaries, shadow checkers that fail CI on a mismatch, 9 of 9 injected faults caught, a randomized host with AXI timing skew on 50 images, a 4-state X check on 50 images, random power-up state, 13 directed host tests, and 84.00 % line coverage with every low-hit line explained (docs/VERIFICATION.md).
 - Every headline number above can be checked against the file the tool wrote, in a few seconds, with the block in docs/VERIFY.md.
@@ -80,7 +80,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 ## Problems I found on the way
 
 - Global routing ran optimistic until run 9. GRT_ADJUSTMENT was 0.05, and raising it to 0.3 changed nothing on the metal layers, because the PDK's per-layer adjustments override it. Setting GRT_LAYER_ADJUSTMENTS to 0.3 on met1 to met5 is what reaches the metal layers (LIM-04).
-- OpenLane's checkers skipped corners whose names did not match their pattern, so violations at those corners were never reported: runs with 24 and 21 hold violations passed while runs with 3 failed. forensics/checker_audit.py now checks every corner. The max-cap checker still matches no corner with its default setting.
+- OpenLane's checkers skipped corners whose names did not match their pattern, so violations at those corners were never reported: runs with 24 and 21 hold violations passed while runs with 3 failed. forensics/checker_audit.py now checks every corner. The max-cap and max-slew checkers still match no corner with their default setting.
 - Magic's GDS put the die boundary at twice the real size because from 8.3.606 Magic reads the FIXED_BBOX property in lambda and the flow's scripts double it. Magic is pinned to 8.3.489 (D-050, D-062).
 - test_pool failed 3 of its 5 tests after the requantizer was pipelined. Its monitor filed writes by FSM state and lost the last two writes of each conv layer, which land after the state changes. The RTL was right; I fixed the monitor.
 - The AXI slave dropped a write when AW and W came in different cycles, and a new read could overwrite a pending one. The fix adds 38 flops and is in the layout of record; the protocol monitor passes on it and fails on the old slave.
@@ -88,7 +88,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 
 ## Work worth a closer look
 
-- Keeping every weight in SRAM would take 24 macros, 4.878 mm2, against a 4.580 mm2 core, so the design uses 11 and streams the weights (DEC-02).
+- Keeping every weight in SRAM would take 24 macros, 4.879 mm2, more than the whole 4.034 mm2 core of the layout of record, so the design uses 11 and streams the weights (DEC-02).
 - On the 200 largest nets, Magic's capacitance over OpenRCX's has a median of 1.0312 at nom (magic_vs_rcx_cap_s2b_2026-11-23).
 - The same config run twice wrote byte-identical netlist, DEF, ODB, SDC and SPEF through step 57, and 288 of 289 final metrics match. The Magic GDS differs only in a two-letter prefix on 156 cells inside the SRAM (D-073).
 - Synthesis ran Yosys 0.46 in the image while the record said 0.65. All 24 synthesis logs on disk show 0.46, and the wrapper is now tracked (D-066).
@@ -107,7 +107,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 4. No dynamic IR analysis. Static IR is 1.79 mV; a hand estimate gives 25.92 mV per clock edge if the 4.427 nF of decap alone supplied the charge (decap_droop_s2b_2026-11-19).
 5. All 220 SRAM address pins exceed the vendor's 0.04 ns slew table (worst 0.0689 ns). The tables are flat across slew, so this is waived with a bound (W-SLEW in docs/WAIVERS.md).
 6. The clock pin sits at the north-edge corner, so the root net is about 2,000 um; moving it above the root buffer moved the mean flop clock arrival by about 0.01 ns at most (D-074). SRAM clock-pin slew is 0.5164 ns against a 0.35 ns target that was never given to the flow (clock_record_s2b_2026-11-20).
-7. No clock gating. The 11 SRAMs draw 26.6529 mW of clock energy whatever the chip select, 55.2 % of the vectorless total.
+7. No clock gating. The 11 SRAMs draw 26.862 mW whatever the chip select, 55.2 % of the vectorless total, 26.6529 mW of it clock-pin energy (lowpower_case_s2b_2026-11-22).
 8. One clock and one supply. The AXI host must run on the same clock; there is no CDC. The input delay is a fixed 6.0 ns against a virtual host clock. The block has no clock source of its own: the 0.10 ns of jitter inside the 0.5 ns setup uncertainty is assumed, not measured (clock_uncertainty_basis_2026-11-19).
 9. This is a block: no pads, no metal fill (minimum density not checked), no scan or other DFT, no tape-out.
 10. 2,810 hold-fix cells, 9.5 % of the standard-cell area.
