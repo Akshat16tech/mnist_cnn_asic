@@ -9,7 +9,7 @@ Run p119_final_t1550_s2b holds steps 02 to 23, antenna check to LVS (excerpts/st
 | OpenSTA | 2.6.0 | sta (11-openroad-stapostpnr) | SDF header, excerpts/banner_search.txt |
 | Magic | 8.3 revision 489 | magic (3 steps) | excerpts/banner_search.txt |
 | Netgen | 1.5.322 | netgen (23-netgen-lvs) | excerpts/log_banners.tsv |
-| KLayout | openlane: on the host; no version line in the run logs | klayout (19), python3 (14), ruby (17) | excerpts/host_versions.txt |
+| KLayout | 0.29.8 on the host (klayout -v, read on 2026-11-26); no version line in the run logs | klayout (19), python3 (14), ruby (17) | excerpts/host_versions.txt |
 
 The synthesis banner is the clang++ 17.0.6 build of the image (excerpts/image_versions.txt); the host's own Yosys is 0.65+57 (excerpts/native_yosys.txt). When synthesis ran, /usr/local/bin/yosys was the file kept here as wrappers/usr_local_bin_yosys (sha256 a4be6f54, dated 2026-06-19), which runs ghcr.io/efabless/openlane2:2.3.10. That tag resolves to image sha256:4af990095a90 with RepoDigest sha256:37c3bd4e (excerpts/image_inspect.txt), the digest that scripts/tools/yosys_docker_wrapper.sh pins.
 
