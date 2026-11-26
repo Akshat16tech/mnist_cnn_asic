@@ -93,7 +93,7 @@ Runs recorded as zero-delay before 2026-10-21 used the same setting (DECISIONS.m
 REF-06). A synthesis-netlist run takes about 29 minutes per image
 (docs/evidence/gls_2d81b63/gls_10img_results.txt).
 
-Timing simulation with SDF covers 4 images; the SRAM model has no timing checks
+Timing simulation with SDF covers 50 images at max_ss and 50 at min_ff, with 0 mismatches and 0 timing-check violations; the SRAM model has no timing checks
 (RESULTS.md, known limits). Equivalence of the synthesis netlist to the RTL is
 proved by a register cut, not by simulation (DECISIONS.md LIM-05).
 
@@ -140,7 +140,7 @@ The RTL of record last changed on 2026-10-27. "Current" means the check ran on t
 | code coverage | Verilator line and toggle coverage, 5 images: 922 of 1,086 lines fully covered (84.00 %); the 29 lines under 10 hits explained; FSM arcs not extracted | RTL | yes | coverage_s2b_2026-11-22, coverage_2026-10-02 (earlier RTL) |
 | synthesis matches RTL | register-cut equivalence; 6,092 of 6,092 proven: a case split on the multiplier constant, then a split on bits 27 and 28 of rq_x_r for rq_prod_r[28] to [33] at 27743 | synthesis netlist | yes | equivalence_s2b_2026-10-29, equiv_casesplit_s2b_2026-11-22, equiv_casesplit2_1452_s2b_2026-11-24, equiv_casesplit2_1454_1462_s2b_2026-11-24 |
 | final netlist matches synthesis | miter UNSAT with a SAT canary | final netlist | yes | equivalence_s2b_2026-10-29 |
-| function with layout timing | SDF simulation, 4 images at max_ss and min_ff | final netlist | yes | gls_sdf_s2b_2026-11-03 |
+| function with layout timing | SDF simulation, 50 images each at max_ss and min_ff; CVC applies 61,464 of 61,558 interconnect delays (94 port-to-first-cell wires skipped, largest 0.118 ns on clk, common to every flop) | final netlist | yes | gls_sdf_s2b_2026-11-03, gls_sdf_50img_s2b_2026-11-23, gls_sdf_minff_50img_s2b_2026-11-24 |
 | AXI4-Lite protocol | protocol monitor and scoreboard (3 random seeds); SymbiYosys proof by k-induction, depth 20; RTL mutants caught by both | RTL | yes | axi_protocol_monitor_2026-11-21, axi_formal_2026-11-21 |
 | host timing | randomized host, 50 images: AW/W skew, BREADY and RREADY stalls, weight-stream gaps and stalls, random polling and resets | RTL | yes | random_host_skew_s2b_2026-11-22 |
 | metal-only ECO keeps the function | flop-cut miter on two edited copies of the final netlist: pin swap UNSAT, planted mux swap SAT | final netlist | yes | eco_equiv_planted_s2b_2026-11-22 |

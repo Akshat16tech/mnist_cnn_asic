@@ -12,7 +12,7 @@ Facts from rtl/axi/axi_lite_slave.v and rtl/top/mnist_cnn_top.v on the RTL of re
 | 0xC | bits [9:0] pixel address | 0 |
 | other | accepted, no effect | 0 |
 
-BRESP and RRESP are always OKAY. Write data bits [31:10] are read only for 0x4.
+BRESP and RRESP are always OKAY. Read data bits [31:4] are always 0. These 28 bits and the two response fields are 32 of the 41 output bits, each driven by its own tie cell, so the block abstract carries no antenna diffusion on them and OpenLane's antenna-property check reports 32 output pins that might not be driven. Write data bits [31:10] are read only for 0x4.
 
 ## Handshake
 
