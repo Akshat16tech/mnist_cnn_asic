@@ -212,7 +212,7 @@ is docs/history/accuracy_report_2026-07-27.txt.
 | Cold-slow corner | specified at 16.6 ns | buffer ECO: closes 3 of 6 launch registers | setup reaches 0 at 16.5869 ns | DEC-21 |
 | Host I/O model | split min and max delays on vclk_host, latency measured on the tree | moving the what-if host model into the SDC of record while frozen | all 108 what-if slacks positive, output hold 0.1588 ns | DEC-03, DEC-17 |
 | SRAM read on the half cycle | kept, no deliberate clock skew | skewing the SRAM clock | sram2reg 1.8718 ns at 15.5 ns, limit 11.7564 ns | D-065, period_sweep_s2b_2026-11-19 |
-| Floorplan | 11 SRAMs in a ring, 10 um halo | 3 x 4 grid: hold failed at 1,900 um, no placement at 1,650 um | max-cap 0 at 9 corners, 16.3 % utilization | DEC-22 |
+| Floorplan | 11 SRAMs in a ring, 10 um halo | 3 x 4 grid: hold failed at 1,900 um, no placement at 1,650 um | max-cap 0 at 9 corners, 16.4 % standard-cell utilization | DEC-22 |
 | Clock pin over the CTS root | not adopted | moving clk to slot 43: root net 2,010 to 1,001 um but flop clock arrival moved at most 0.0106 ns, one new max-cap pin | pin order kept | D-074 |
 | CTS settings for SRAM clock leaves | p90 settings kept | CTS_CORNERS ss only: hold at max_ss fell to +0.0423 ns; cluster diameter 50: 6 max-fanout pins and 0.7773 ns SRAM clock slew | clock tree unchanged | D-076 |
 | GRT hold margin | 0.15 | 0.1 failed hold at ff after the antenna ECO; 0.2 kept 871 more hold cells | 2,810 hold cells on s2b | D-077 |
