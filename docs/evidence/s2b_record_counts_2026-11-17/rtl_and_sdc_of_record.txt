@@ -3,3 +3,4 @@ ede98fd is the hash the same commit had before the 17 Nov history rewrite; its t
 The syn/ tree is 7b58eb37736c89f6010b0aa2e82be68d572707b6 in both.
 After 0c99b5e and before the 28 Oct run, two commits changed syn/ only: dc21d38 (27 Oct 15:01, constraints.sdc and constraints_pnr.sdc) and 2192666 (27 Oct 18:49, adds the t1525, t1550 and t1575 SDC files).
 The run used syn/constraints_pnr_t1550.sdc (blob 90cedfb6) for PnR and syn/constraints_t1550.sdc (blob c41475ce) for signoff (resolved.json PNR_SDC_FILE and SIGNOFF_SDC_FILE); both blobs are the same in 2192666 and 1cc2665.
+Commit bb728eb changed only the file mode of rtl/README.md and syn/README.md (100755 to 100644). From it on, the rtl/ tree is c83a9d492fced5fbf6941ebc9bda9ee66f15ebb4, and git diff 0c99b5e HEAD -- rtl shows no design file changed.
