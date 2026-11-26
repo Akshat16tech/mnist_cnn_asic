@@ -1,0 +1,48 @@
+== run_v11u_smoke.out
+2026-11-25 23:14:47 img 0 expected 7: RESULT image=0 digit=7 expected=7 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000111 violations=0
+all images passed
+== guard_v11u_smoke.log
+2026-11-25 23:12:47 watcher started on group 7931
+2026-11-25 23:14:47 group 7931 ended; keep-awake flag removed
+== run_v11u_a.out
+2026-11-25 23:30:20 img 1 expected 2: RESULT image=1 digit=2 expected=2 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000010 violations=0
+2026-11-25 23:32:44 img 2 expected 1: RESULT image=2 digit=1 expected=1 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000001 violations=0
+2026-11-25 23:35:25 img 3 expected 0: RESULT image=3 digit=0 expected=0 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000000 violations=0
+== guard_v11u_a.log
+2026-11-25 23:27:40 launched pgid 9336: bash ./v11u.sh
+2026-11-25 23:27:40 watcher started on group 9336
+== run_v11u_a2.out
+2026-11-26 09:09:59 img 36 expected 7: RESULT image=36 digit=7 expected=7 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000111 violations=0
+2026-11-26 09:12:50 img 37 expected 1: RESULT image=37 digit=1 expected=1 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000001 violations=0
+2026-11-26 09:16:32 img 38 expected 2: RESULT image=38 digit=2 expected=2 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000010 violations=0
+== guard_v11u_a2.log
+2026-11-26 09:07:26 launched pgid 4120: bash ./v11u.sh
+2026-11-26 09:07:26 watcher started on group 4120
+== run_v11u_a3.out
+2026-11-26 20:22:30 img 243 expected 7: RESULT image=243 digit=7 expected=7 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000111 violations=0
+2026-11-26 20:26:39 img 244 expected 2: RESULT image=244 digit=2 expected=2 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000010 violations=0
+2026-11-26 20:31:28 img 245 expected 3: RESULT image=245 digit=3 expected=3 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000011 violations=0
+== guard_v11u_a3.log
+2026-11-26 20:17:04 watcher started on group 1911
+2026-11-26 20:47:08 group 1911 ended; keep-awake flag removed
+== run_v11u_b.out
+2026-11-25 23:30:25 img 250 expected 4: RESULT image=250 digit=4 expected=4 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000100 violations=0
+2026-11-25 23:32:49 img 251 expected 1: RESULT image=251 digit=1 expected=1 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000001 violations=0
+2026-11-25 23:35:24 img 252 expected 9: RESULT image=252 digit=9 expected=9 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000001001 violations=0
+== guard_v11u_b.log
+2026-11-25 23:27:47 launched pgid 9929: bash ./v11u.sh
+2026-11-25 23:27:47 watcher started on group 9929
+== run_v11u_b2.out
+2026-11-26 09:10:06 img 285 expected 2: RESULT image=285 digit=2 expected=2 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000010 violations=0
+2026-11-26 09:12:56 img 286 expected 6: RESULT image=286 digit=6 expected=6 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000110 violations=0
+2026-11-26 09:16:32 img 287 expected 4: RESULT image=287 digit=4 expected=4 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000100 violations=0
+== guard_v11u_b2.log
+2026-11-26 09:07:35 launched pgid 4715: bash ./v11u.sh
+2026-11-26 09:07:35 watcher started on group 4715
+== run_v11u_b3.out
+2026-11-26 20:22:37 img 493 expected 3: RESULT image=493 digit=3 expected=3 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000011 violations=0
+2026-11-26 20:26:49 img 494 expected 7: RESULT image=494 digit=7 expected=7 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000111 violations=0
+2026-11-26 20:31:45 img 495 expected 8: RESULT image=495 digit=8 expected=8 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000001000 violations=0
+== guard_v11u_b3.log
+2026-11-26 20:17:04 watcher started on group 1913
+2026-11-26 20:47:07 group 1913 ended; keep-awake flag removed
