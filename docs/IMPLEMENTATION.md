@@ -1,35 +1,44 @@
 # Implementation
 
-How the signed-off database p63_19ns_eco was built: the flow, every setting chosen
-instead of left at its default, and the post-route ECO. pnr/openlane/config.json is the
-same at HEAD and at tag signoff-19ns-2026-10-15. Results are in docs/RESULTS.md.
+How the layout of record p119_final_t1550_s2b was built: the flow, every setting chosen
+instead of left at its default, and the post-route ECO. The flow reads
+pnr/openlane/config_final_t1550.json; what the run read is compared key by key in
+config_provenance_s2b_2026-11-21. Results are in docs/RESULTS.md. The earlier 19 ns layout,
+p63_19ns_eco, is described in docs/RESULTS_19ns_p63.md and rebuilt with
+scripts/reproduce_19ns.sh.
 
 ## Flow
 
 OpenLane 2.3.10, Classic flow, sky130A from open_pdks 0fe599b2, sky130_fd_sc_hd.
-Synthesis runs Yosys 0.46 in the pinned openlane2 image and Magic is pinned to 8.3.489
-(docs/REPRODUCE.md). The run is
+Synthesis runs Yosys 0.46 in the openlane2 image pinned by digest, and Magic is pinned to
+8.3.489 (docs/REPRODUCE.md, tool_versions_s2b_2026-11-26). The run is
 
-1. `scripts/run_flow.sh p51_19ns`: the full flow at 19 ns, with the weight and bias
-   paths, the calibrated pre-route RC from pnr/openlane/rc_calibration.env, and a check
-   that refuses to reuse a run folder.
-2. The post-route ECO on that database (below), then the flow's signoff steps from the
-   ECO state: p63_19ns_eco.
-3. Standalone OpenSTA at all 9 corners and the hybrid Magic DRC (docs/evidence/
-   signoff_audit_2026-10-13).
+1. `RUN_FLOW_CONFIG=pnr/openlane/config_final_t1550.json bash scripts/run_flow.sh <tag>`:
+   the full flow at 15.5 ns, with the weight and bias paths, the calibrated pre-route RC
+   from pnr/openlane/rc_calibration.env, and a check that refuses to reuse a run folder.
+   The run of record is p119_final_t1550.
+2. The post-route ECO on that database (below), replayed by
+   scripts/eco/p119_t1550/replay_s2b.sh, then the flow's signoff steps from the ECO state:
+   p119_final_t1550_s2b.
+3. Standalone OpenSTA at all 9 corners with the SRAM estimate libraries
+   (sta_est_9corner_s2b_2026-10-30) and the hybrid Magic DRC
+   (magic_drc_hybrid_s2b_2026-11-17).
 
-scripts/reproduce_19ns.sh does all three from the tag.
+docs/REPRODUCE.md gives the rebuild commands. In the checked rebuild from a fresh clone the
+netlists, ODB, DEF and SDC are byte-identical and 288 of 289 metrics are equal
+(rebuild_compare_s2b_2026-11-18).
 
 ## Settings, by stage
 
-config.json sets 95 values. The table lists those with a measured reason; die, macros,
-halos and the power grid are in FLOORPLAN.md, the SDC values in CONSTRAINTS.md.
+config_final_t1550.json has 96 keys, 6 of them comments the flow does not read
+(config_provenance_s2b_2026-11-21). The table lists the settings with a measured reason;
+die, macros, halos and the power grid are in FLOORPLAN.md, the SDC values in CONSTRAINTS.md.
 
 | Stage | Setting | Value | Why | Entry |
 |---|---|---|---|---|
-| Constraints | PNR_SDC_FILE, SIGNOFF_SDC_FILE | syn/constraints_pnr.sdc, syn/constraints.sdc | PnR runs with tighter slew and fanout limits than signoff | CONSTRAINTS.md |
+| Constraints | PNR_SDC_FILE, SIGNOFF_SDC_FILE | syn/constraints_pnr_t1550.sdc, syn/constraints_t1550.sdc | PnR runs with tighter slew and fanout limits than signoff (0.6 ns and 10 against 0.75 ns and 16) | CONSTRAINTS.md |
 | Synthesis | SYNTH_STRATEGY | DELAY 3 | Restored after a config drift to AREA 0 | D-009, D-012 |
-| Floorplan | DIE_AREA, CORE_AREA, MACROS, FP_PIN_ORDER_CFG | 2,200 um die, 11 placed SRAMs, all pins west | Measured, not targeted | FLOORPLAN.md |
+| Floorplan | DIE_AREA, CORE_AREA, MACROS, FP_PIN_ORDER_CFG | die 2084.08 x 2058.56 um, core (30.36, 32.64) to (2053.44, 2026.40), 11 placed SRAMs in a ring, all signal pins north (pin_order_ring_n.cfg) | Measured, not targeted | FLOORPLAN.md, D-072 |
 | Floorplan | FP_TAPCELL_DIST | 13 | PDK default restored from 7, which made 62 % of all instances tap cells | D-024, D-029 |
 | Placement | PL_TARGET_DENSITY_PCT | 40 | Chosen in the floorplan sweep | docs/history/CLOSURE_DIARY.md |
 | Repair | RSZ_CORNERS | max_ss, max_tt, nom_tt, min_ff | The resizer had only seen tt corners; ss slews went unrepaired | LIM-23 |
@@ -41,7 +50,7 @@ halos and the power grid are in FLOORPLAN.md, the SDC values in CONSTRAINTS.md.
 | Clock tree | CTS_MAX_SLEW | 0.5 ns | SRAM clock pins reached 0.84 ns with no target | LIM-20 |
 | Routing | GRT_LAYER_ADJUSTMENTS | 0.99, then 0.3 on met1 to met5 | my setting; the PDK list is 0.99 then 0 on met1 to met5, and GRT_ADJUSTMENT is overridden by this list | LIM-04 |
 | Antenna | RUN_ANTENNA_REPAIR, GRT_ANTENNA_MARGIN, GRT_ANTENNA_ITERS, RUN_HEURISTIC_DIODE_INSERTION | on, 25 %, 5, off | Heuristic diodes left 1,761 violating nets; repair with margin | LIM-08, LIM-16 |
-| Timing | STA_CORNERS, TIMING_VIOLATION_CORNERS | all 9, * | Every corner analysed and gated | LIM-23 |
+| Timing | STA_CORNERS, TIMING_VIOLATION_CORNERS | all 9, * | Every corner analysed; setup and hold gated at every corner, while the max-slew and max-cap checkers gate none (WAIVERS.md W-SLEW) | LIM-23 |
 | Signoff | RUN_MAGIC_DRC | False | The flow's Magic DRC either reports false nwell.4 errors or runs out of memory; the hybrid Magic DRC is run instead | LIM-17, LIM-18 |
 | Signoff | MAGIC_DRC_USE_GDS, MAGIC_MACRO_STD_CELL_SOURCE | False, macro | SRAM abstracts in Magic DRC; KLayout DRC reads the full GDS | LIM-12, LIM-13 |
 | Signoff | MAGIC_CAPTURE_ERRORS | False | Vendor SRAM GDS messages checked by an allowlist instead | LIM-11 |
@@ -65,8 +74,8 @@ were never measured on their own:
   been compared.
 - SYNTH_HIERARCHY_MODE = flatten: standard for this flow; not compared with a
   hierarchical run.
-- MAX_FANOUT_CONSTRAINT = 16: the PnR SDC's set_max_fanout 10 is what the run used
-  (the step SDCs of p51_19ns all carry 10), so this value has no effect in PnR.
+- MAX_FANOUT_CONSTRAINT = 16: syn/constraints_pnr_t1550.sdc sets set_max_fanout 10, which
+  is what PnR uses, so this value has no effect there.
 
 ## Post-route ECO
 
@@ -76,12 +85,15 @@ OpenROAD on the routed database (scripts/eco/):
 - antenna_post_route.tcl: repair_antennas and an incremental detailed route, with
   -save_guide_updates and a global_connect after each repair (LIM-22). It also annotates
   the SRAM input gate areas that the vendor LEF lacks (WAIVERS.md W-ANT).
-- post_route_insert.tcl with the inputs in scripts/eco/eco_19ns: 217 drive-strength swaps,
-  93 buffers on SRAM address pins, one clk1 buffer and one net split, then an
-  incremental route.
-
-The ECO took three attempts at 19 ns; the third is signed off
-(docs/evidence/eco_19ns_2026-10-08, where they are called strike 1, 2 and 2b).
+- scripts/eco/p119_t1550 replays the recorded lists on the routed database of
+  p119_final_t1550. Passes 1 to 4 buffer SRAM pins over the slew limits (pass 4 has 95
+  buffers, among them all 64 feature-SRAM din0 pins); strike 1 upsizes 193 address
+  drivers to buf_12; strike 2b adds 121 address buffers and splits one net. Each pass
+  ends with antenna repair.
+- Result: route DRC 0, antenna 0 with 615 diodes, 0 of 220 SRAM address pins over
+  0.077 ns (worst 0.0689 ns), 47,448 standard cells (final_layout_p119_t1550_s2b_2026-10-30,
+  eco_chain_s2b_2026-11-17). The replay stops with rc 4 if any instance name differs from
+  the record (scripts/eco/p119_t1550/README.md).
 
 ## PD details
 
