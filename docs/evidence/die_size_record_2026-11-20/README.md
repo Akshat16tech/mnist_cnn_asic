@@ -1,6 +1,6 @@
 # Die size record
 
-The die of record is 2084.08 x 2058.56 um, the ring floorplan at 16.3 % standard-cell utilization (D-072). The earlier die trials in docs/qor.csv, all at a 30 ns clock (qor_die_rows.csv):
+The die of record is 2084.08 x 2058.56 um, the ring floorplan at 16.4 % standard-cell utilization in s2b (16.3 % in the ring trial, D-072). The earlier die trials in docs/qor.csv, all at a 30 ns clock (qor_die_rows.csv):
 
 | Run | Die (um) | Cells | Std-cell util | Setup WS (ns) | Hold WS (ns) | Antenna nets |
 |---|---|---|---|---|---|---|

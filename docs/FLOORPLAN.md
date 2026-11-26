@@ -4,7 +4,7 @@ The floorplan of the layout of record, p119_final_t1550_s2b, from pnr/openlane/c
 
 ## Size
 
-Die 2084.08 x 2058.56 um, core (30.36, 32.64) to (2053.44, 2026.40). Sizing is absolute: DIE_AREA and CORE_AREA set the size, so FP_CORE_UTIL has no effect. Standard cells use 16.3 % of the core (D-072). Placement density target 40 %, tap-cell distance 13 um.
+Die 2084.08 x 2058.56 um, core (30.36, 32.64) to (2053.44, 2026.40). Sizing is absolute: DIE_AREA and CORE_AREA set the size, so FP_CORE_UTIL has no effect. Standard cells use 16.4 % of the core in s2b (16.3 % in the ring trial, D-072). Placement density target 40 %, tap-cell distance 13 um.
 
 ## Macros
 
