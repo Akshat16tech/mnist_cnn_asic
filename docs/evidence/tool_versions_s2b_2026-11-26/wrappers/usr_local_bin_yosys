@@ -1,0 +1,10 @@
+#!/bin/bash
+if [ "$1" = "-y" ]; then
+    docker run --rm \
+        -u $(id -u):$(id -g) \
+        -v /home/ak_4682:/home/ak_4682 \
+        ghcr.io/efabless/openlane2:2.3.10 \
+        yosys "$@"
+else
+    exec /usr/local/bin/yosys.orig "$@"
+fi

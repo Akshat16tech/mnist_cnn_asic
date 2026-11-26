@@ -1,0 +1,15 @@
+image ghcr.io/efabless/openlane2:2.3.10 id sha256:4af990095a90 created 1970-01-01T00:00:01Z
+== openroad -version
+edf00dff99f6c40d67a30c0e22a8191c5d2ed9d6 
+== yosys -V
+Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+== magic --version
+8.3.489
+== klayout -v
+KLayout 0.29.4
+== echo quit | netgen -batch 2>&1 | grep -m1 -i netgen
+Netgen 1.5.278 compiled on Sun Sep 29 13:29:03 UTC 2024
+== openlane --version 2>&1 | head -3
+OpenLane v2.3.10
+
+Copyright ©2020-2023 Efabless Corporation and other contributors.

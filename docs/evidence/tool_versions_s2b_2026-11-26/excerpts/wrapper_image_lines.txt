@@ -1,0 +1,5 @@
+/usr/local/bin/yosys:3:    docker run --rm \
+scripts/tools/yosys_docker_wrapper.sh:4:# openlane2 2.3.10 image, pinned by digest so a re-pushed tag cannot change the tool. Every other call runs the
+scripts/tools/yosys_docker_wrapper.sh:7:#   install -m 755 scripts/tools/yosys_docker_wrapper.sh /usr/local/bin/yosys
+scripts/tools/yosys_docker_wrapper.sh:11:IMAGE=ghcr.io/efabless/openlane2@sha256:37c3bd4ea0534a276cb2deb88d601044857bad2807b9bc5b36efe9d02c62624e
+scripts/tools/yosys_docker_wrapper.sh:15:    exec docker run --rm -u "$(id -u):$(id -g)" "${M[@]}" "$IMAGE" yosys "$@"
