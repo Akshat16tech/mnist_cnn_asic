@@ -14,7 +14,7 @@ Signed off here means all of the following, each with its evidence folder under 
 
 - Setup and hold met at the 9 PDK corners with propagated clocks and OCV derate: worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0. The SRAM timing at the SS and FF corners comes from estimate libraries; the SRAM was never characterized at those corners.
 - Route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna all 0. LVS matches at transistor level for the standard cells, with the SRAMs, tie cells and diodes matched by pins.
-- Static IR 1.79 mV worst, 1.99 % of a 90 mV budget.
+- Static IR 3.52 mV (1.79 mV VDD drop plus 1.73 mV VSS bounce), 11.7 % of the 30 mV static share of a 90 mV budget.
 - The RTL gives the INT8 model's digit on all 10,000 test images, and the routed netlist with signoff SDF gives the right digit on 50 images at max_ss and the same 50 at min_ff, with 0 X reads by the host and no timing violation.
 - Synthesis and routed netlists are proven equivalent; RTL to synthesis is proven for all 6,092 checks.
 

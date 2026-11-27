@@ -29,7 +29,7 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 | Min pulse width | OpenSTA, 9 corners | 0 | worst slack 6.5956 ns | - | pulse_width_sram_clock_s2b_2026-11-17 |
 | Unconstrained endpoints | check_timing | 0 outside tie cells | 44, all tie cells | LIM-14 | sta_est_9corner_s2b_2026-10-30 |
 | Reset recovery and removal | OpenSTA | timed | not timed in signoff: rst is a false path to the 2 SET_B pins of the synchroniser; measured without it, removal -1.1417 to -3.1478 ns, recovery +10.04 to +11.81 ns | W-RSTSYNC | reset_synchroniser_s2b_2026-11-17 |
-| Static IR | OpenROAD PSM, ff 1.95 V, met5 strap-end sources | 90 mV | 1.79 mV on VDD | W-IR | ir_em_s2b_2026-10-30 |
+| Static IR | OpenROAD PSM, ff 1.95 V, met5 strap-end sources | 30 mV static share of a 90 mV budget, VDD drop plus VSS bounce | 3.52 mV (1.79 VDD, 1.73 VSS) | W-IR | ir_em_s2b_2026-10-30, ir_budget_s2b_2026-11-19 |
 | EM, power grid and signal nets | OpenROAD PSM; RMS bound per net | under the limit | via4 46.3 %; 0 of 24,031 nets over 0.854 mA | - | ir_em_s2b_2026-10-30, em_signal_clock_s2b_2026-11-22 |
 | Equivalence, synthesis to routed netlist | Yosys and ABC, flop-cut miter | UNSAT | UNSAT, one-gate canary SAT | - | equivalence_s2b_2026-10-29 |
 | Equivalence, RTL to synthesis | Yosys and ABC, case split | all checks proven | 6,092 of 6,092 | LIM-05 / LIM-09 | equiv_casesplit2_1454_1462_s2b_2026-11-24 |
@@ -104,7 +104,7 @@ The 11 SRAMs take 26.862 mW in every window; in the conv1 window that is 64.8 % 
 
 ## IR drop and EM (ir_em_s2b_2026-10-30, em_limits_s2b_2026-11-19, ir_layout_compare_s2b_2026-11-21)
 
-Static at ff 1.95 V, default activity: 1.79 mV on VDD and 1.73 mV on VSS with edge sources, 0.284 and 0.320 mV with sources on the straps. EM against the tech LEF limits: via4 with one cut at 46.3 %, met4 wire 8.7 %, met1 rail 8.4 %.
+Static at ff 1.95 V, default activity: 1.79 mV on VDD and 1.73 mV on VSS with sources at the met5 strap ends, 0.284 and 0.320 mV with sources along the straps at a 12-track pitch. EM against the tech LEF limits: via4 with one cut at 46.3 %, met4 wire 8.7 %, met1 rail 8.4 %.
 
 ## Limits
 
