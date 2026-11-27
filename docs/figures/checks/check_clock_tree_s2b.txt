@@ -1,0 +1,31 @@
+INFO cts report: inserted 299 created 299 sinks 2775 sinks(0099) 2886 leaf 236 path 6..7 max level 5
+PASS both tree files complete: END buffers 410 sinks 2775 / END buffers 415 sinks 2787
+PASS cts tree: 299 clkbuf cells = CTS-0004 299 = CTS-0018 299; 111 clkload; 410 cells in all
+PASS cts tree: 111 dummy loads (output unconnected) = clkload cells = CTS-0099 2886 - CTS-0006 2775
+PASS cts tree sinks 2775 = CTS-0006 2775: CLK 2753 (expected 2753), SRAM clk0+clk1 22 (expected 22)
+PASS cts tree buffers on a sink path {6: 20, 7: 2755}, CTS-0012/0013 6..7
+PASS cts tree leaf-named buffers 236 = CTS-0100 236
+INFO cts tree: 14 non-leaf buffers also drive sinks directly: clkbuf_5_0__f_clk clkbuf_5_10__f_clk clkbuf_5_11__f_clk clkbuf_5_16__f_clk clkbuf_5_1__f_clk clkbuf_5_21__f_clk clkbuf_5_23__f_clk clkbuf_5_27__f_clk clkbuf_5_28__f_clk clkbuf_5_29__f_clk clkbuf_5_2__f_clk clkbuf_5_31__f_clk clkbuf_5_5__f_clk clkbuf_5_8__f_clk
+PASS cts tree highest H-tree level in buffer names 5 = CTS-0017 5
+INFO CTS-0016 fanout distribution not compared
+PASS final tree: 5 cells only in final ['eco_s65', 'eco_s66', 'eco_s67', 'eco_s68', 'eco_s69'], 0 only in cts
+PASS final tree: same-name cells with a changed master 0 []
+INFO final tree: 30 same-name cells moved, largest 8.740 um (clkload29)
+PASS final tree real sinks 2775, same sink set as cts tree; DIODE inputs on clock nets 12
+PASS eco_s65 clkbuf_16 level 7 at 2029.52 118.32, input clknet_5_21__leaf_clk, drives ['u_feat_buf.g_sram[4].u_sram/clk0']; pin side E, buffer side E, 16.7 um from the pin; buffers on path 6 -> 7; pin was on clknet_5_21__leaf_clk
+PASS eco_s66 clkbuf_16 level 7 at 2029.52 602.48, input clknet_5_21__leaf_clk, drives ['u_feat_buf.g_sram[5].u_sram/clk0']; pin side E, buffer side E, 16.7 um from the pin; buffers on path 6 -> 7; pin was on clknet_5_21__leaf_clk
+PASS eco_s67 clkbuf_16 level 7 at 51.52 1092.08, input clknet_5_2__leaf_clk, drives ['u_feat_buf.g_sram[2].u_sram/clk0']; pin side W, buffer side W, 19.4 um from the pin; buffers on path 6 -> 7; pin was on clknet_5_2__leaf_clk
+PASS eco_s68 clkbuf_16 level 7 at 541.88 1584.40, input clknet_5_10__leaf_clk, drives ['u_feat_buf.g_sram[3].u_sram/clk1']; pin side E, buffer side E, 16.9 um from the pin; buffers on path 6 -> 7; pin was on clknet_5_10__leaf_clk
+PASS eco_s69 clkbuf_16 level 7 at 54.28 1938.00, input clknet_5_10__leaf_clk, drives ['u_feat_buf.g_sram[3].u_sram/clk0']; pin side W, buffer side W, 16.8 um from the pin; buffers on path 6 -> 7; pin was on clknet_5_10__leaf_clk
+PASS final tree: sinks whose path depth changed 5 (expected 5, one per eco cell)
+PASS figure stdout TREE cells 415 clkbuf 299 clkload 111 eco 5 sinks 2775, expected (415, 299, 111, 5, 2775)
+PASS figure eco marks ['eco_s65', 'eco_s66', 'eco_s67', 'eco_s68', 'eco_s69'] at the odb positions
+== inputs
+md5 584e3f71adf208b70e9a19551942de8c pnr/openlane/runs/p119_final_t1550/34-openroad-cts/cts.rpt
+md5 a6a82f87f145235000bd853ea19c8e0c pnr/openlane/runs/p119_final_t1550/34-openroad-cts/openroad-cts.log
+md5 27414102bb71645d8691007e14a7188e /home/ak_4682/s_w10/ctree_cts.txt
+md5 574334c4311d865ccd5c066344b246cd /home/ak_4682/s_w10/ctree_final.txt
+md5 11fa7007902d451ee2a77519ad61b256 /home/ak_4682/s_w10/odb_dump_s2b.txt
+md5 6f48c11ec46f6034a4bfe966f57a89cd /home/ak_4682/s_w10/figs_v3/clock_tree_fig_r2.stdout
+md5 d32f4097c21b6e928ef41097edf7e27c check_clock_tree.py
+RESULT PASS pass 18 fail 0

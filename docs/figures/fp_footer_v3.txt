@@ -1,0 +1,3 @@
+Macro origins and orientations from final/def. Pin positions come from the SRAM LEF (sky130_sram_1kbyte_1rw1r_8x1024_8, 455.3 x 446.46 um) placed by each macro's orientation, and each bar spans the pins of one group on one side. Port 0 is read/write and port 1 is read only. Each address bus sits on two sides, 7 pins on one and 3 on the next.
+The dashed outline is the 10 um PDN halo (FP_PDN_HORIZONTAL_HALO and FP_PDN_VERTICAL_HALO, step 20 config). The die is the DEF DIEAREA and the core is the extent of the placement rows. Pin sides agree with the final ODB pin by pin (check_floorplan).
+Run pnr/openlane/runs/p119_final_t1550_s2b, file final/def/mnist_cnn_top.def; geometry only, no corner.

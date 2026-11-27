@@ -1,3 +1,15 @@
+# Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
+
+Made with matplotlib from the run files named per row. Each figure has a check script that rebuilds its numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/.
+
+| id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
+|---|---|---|---|---|---|---|
+| S1 | fig_clock_tree_s2b.png | 46986a61a8832e48 | clock tree of the final database: 299 CTS buffers, 111 dummy loads and the 5 ECO clkbuf_16 at SRAM clock pins | p119_final_t1550 step 34 (CTS) and p119_final_t1550_s2b final/odb | clock_tree_fig.py (e4057162552d4b52), clock_tree_dump.tcl (1ca82bd7bd81ee3a), odb_dump.tcl (ad9cfb492aa53e70) | checks/check_clock_tree_s2b.txt, check_clock_tree.py (18 pass, 0 fail) |
+| S2 | fig_slack_setup_s2b.png | c320a673e92e8242 | setup slack of all 3,102 endpoints at 9 corners | p119_final_t1550_s2b step 09 ODB, step 10 SPEF, final SDC | slack_corners_v3.py (3ac664d3d35eb70d) | checks/check_slack_s2b.txt, check_slack.py and check_slack_sta.tcl (189 pass, 0 fail) |
+| S3 | fig_slack_hold_s2b.png | 7bd4c993e70632a2 | hold slack of all 3,102 endpoints at 9 corners, with the count above 1.5 ns per corner | as S2 | as S2 | as S2 |
+| S4 | fig_floorplan_s2b.png | bed4e5a8a9946cde | the 11 SRAMs with origin, orientation and pin sides per group, the 10 um PDN halo, die and core | p119_final_t1550_s2b final/def, the SRAM LEF, step 20 config | floorplan_v3.py (1c663c58e53684b4) | checks/check_floorplan_s2b.txt, check_floorplan.py (169 pass, 0 fail) |
+
+
 # Figures: layout images of the 19 ns signoff database (F2)
 
 Every image here is rendered from `pnr/openlane/runs/p63_19ns_eco/final/gds/mnist_cnn_top.gds` (sha256 first 16 `eb52d9123cbb14a0`), the p63_19ns_eco final GDS, with the layer colours of `$PDK_ROOT/sky130A/libs.tech/klayout/tech/sky130A.lyp` (sha256 first 16 `7caca63445153c26`), KLayout 0.29.8 headless (`-zz`). Paths are relative to the repo tree that produced run p63_19ns_eco; $PDK_ROOT is a volare install of open_pdks 0fe599b2afb6708d281543108caf8310912f54af; <outdir> is the scratch folder the script wrote to. Labels and coordinates come from `pnr/openlane/runs/p63_19ns_eco/final/def/mnist_cnn_top.def` (sha256 first 16 `417bf6d73f46efb8`). Scripts: render.py (sha 0c0287563b85c818), survey.py (sha 7d411be5f2114da6), figures.py (sha 25498524e3923d57), next to the images.

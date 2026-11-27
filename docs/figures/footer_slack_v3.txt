@@ -1,0 +1,3 @@
+Each corner has 3,102 endpoints (2,752 flop D pins, 341 SRAM input pins, 9 outputs). Not timed: _29161_ (u_rst_sync.sync_ff[0], D tied low). Tie-cell outputs are unconstrained (LIM-14).
+Full-endpoint OpenSTA on the step-09 ODB, the step-10 SPEF and the signoff SDC with propagated clocks. The same endpoints and slacks come out of final/odb and final/spef, and the worst slack equals final/metrics.json at all 9 corners (check_slack). The orange line marks the worst endpoint; the box counts the endpoints drawn and those off the axis.
+Run pnr/openlane/runs/p119_final_t1550_s2b: 09-odb-cellfrequencytables/mnist_cnn_top.odb, 10-openroad-rcx/<min|nom|max>/mnist_cnn_top.<rc>.spef, final/sdc/mnist_cnn_top.sdc; corner named in each panel.

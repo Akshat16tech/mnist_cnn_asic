@@ -1,0 +1,247 @@
+PASS max_ss_100C_1v60 sta rc 0 errors 0
+PASS max_tt_025C_1v80 sta rc 0 errors 0
+PASS max_ff_n40C_1v95 sta rc 0 errors 0
+PASS nom_ss_100C_1v60 sta rc 0 errors 0
+PASS nom_tt_025C_1v80 sta rc 0 errors 0
+PASS nom_ff_n40C_1v95 sta rc 0 errors 0
+PASS min_ss_100C_1v60 sta rc 0 errors 0
+PASS min_tt_025C_1v80 sta rc 0 errors 0
+PASS min_ff_n40C_1v95 sta rc 0 errors 0
+PASS max_ss_100C_1v60 setup endpoints independent 3102 figure 3102 expected 3102
+PASS max_ss_100C_1v60 setup same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS max_ss_100C_1v60 setup worst 0.753381 metrics.json 0.7533813786061572
+PASS max_ss_100C_1v60 setup drawn 3102 + off-axis 0 = 3102 (below 0: 0, top 14.4282 ns)
+INFO max_ss_100C_1v60 setup title should read: worst 0.7534 ns
+PASS max_ss_100C_1v60 setup figure stdout (3102, 0.7534) vs worst 0.7534
+PASS max_ss_100C_1v60 setup classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS max_ss_100C_1v60 setup re-timed paths 3 of 3
+PASS max_ss_100C_1v60 setup worst#1 _29726_/D endpoint 0.753381 report_checks -to 0.753381 figure rank match True
+PASS max_ss_100C_1v60 setup worst#2 _29723_/D endpoint 0.756406 report_checks -to 0.756406 figure rank match True
+PASS max_ss_100C_1v60 setup worst#3 _29724_/D endpoint 0.767722 report_checks -to 0.767722 figure rank match True
+PASS max_tt_025C_1v80 setup endpoints independent 3102 figure 3102 expected 3102
+PASS max_tt_025C_1v80 setup same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS max_tt_025C_1v80 setup worst 3.741652 metrics.json 3.7416524271307874
+PASS max_tt_025C_1v80 setup drawn 3102 + off-axis 0 = 3102 (below 0: 0, top 14.4282 ns)
+INFO max_tt_025C_1v80 setup title should read: worst 3.7417 ns
+PASS max_tt_025C_1v80 setup figure stdout (3102, 3.7417) vs worst 3.7417
+PASS max_tt_025C_1v80 setup classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS max_tt_025C_1v80 setup re-timed paths 3 of 3
+PASS max_tt_025C_1v80 setup worst#1 _31727_/D endpoint 3.741652 report_checks -to 3.741652 figure rank match True
+PASS max_tt_025C_1v80 setup worst#2 _29201_/D endpoint 4.014175 report_checks -to 4.014175 figure rank match True
+PASS max_tt_025C_1v80 setup worst#3 _29189_/D endpoint 4.212365 report_checks -to 4.212365 figure rank match True
+PASS max_ff_n40C_1v95 setup endpoints independent 3102 figure 3102 expected 3102
+PASS max_ff_n40C_1v95 setup same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS max_ff_n40C_1v95 setup worst 4.457823 metrics.json 4.457822681612786
+PASS max_ff_n40C_1v95 setup drawn 3102 + off-axis 0 = 3102 (below 0: 0, top 14.4282 ns)
+INFO max_ff_n40C_1v95 setup title should read: worst 4.4578 ns
+PASS max_ff_n40C_1v95 setup figure stdout (3102, 4.4578) vs worst 4.4578
+PASS max_ff_n40C_1v95 setup classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS max_ff_n40C_1v95 setup re-timed paths 3 of 3
+PASS max_ff_n40C_1v95 setup worst#1 _31727_/D endpoint 4.457823 report_checks -to 4.457823 figure rank match True
+PASS max_ff_n40C_1v95 setup worst#2 _29201_/D endpoint 4.678031 report_checks -to 4.678031 figure rank match True
+PASS max_ff_n40C_1v95 setup worst#3 _29189_/D endpoint 4.769898 report_checks -to 4.769898 figure rank match True
+PASS nom_ss_100C_1v60 setup endpoints independent 3102 figure 3102 expected 3102
+PASS nom_ss_100C_1v60 setup same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS nom_ss_100C_1v60 setup worst 0.996776 metrics.json 0.9967760232676107
+PASS nom_ss_100C_1v60 setup drawn 3102 + off-axis 0 = 3102 (below 0: 0, top 14.4282 ns)
+INFO nom_ss_100C_1v60 setup title should read: worst 0.9968 ns
+PASS nom_ss_100C_1v60 setup figure stdout (3102, 0.9968) vs worst 0.9968
+PASS nom_ss_100C_1v60 setup classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS nom_ss_100C_1v60 setup re-timed paths 3 of 3
+PASS nom_ss_100C_1v60 setup worst#1 _31727_/D endpoint 0.996776 report_checks -to 0.996776 figure rank match True
+PASS nom_ss_100C_1v60 setup worst#2 _29726_/D endpoint 1.143505 report_checks -to 1.143505 figure rank match True
+PASS nom_ss_100C_1v60 setup worst#3 _29723_/D endpoint 1.146439 report_checks -to 1.146439 figure rank match True
+PASS nom_tt_025C_1v80 setup endpoints independent 3102 figure 3102 expected 3102
+PASS nom_tt_025C_1v80 setup same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS nom_tt_025C_1v80 setup worst 3.647394 metrics.json 3.64739360149587
+PASS nom_tt_025C_1v80 setup drawn 3102 + off-axis 0 = 3102 (below 0: 0, top 14.4282 ns)
+INFO nom_tt_025C_1v80 setup title should read: worst 3.6474 ns
+PASS nom_tt_025C_1v80 setup figure stdout (3102, 3.6474) vs worst 3.6474
+PASS nom_tt_025C_1v80 setup classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS nom_tt_025C_1v80 setup re-timed paths 3 of 3
+PASS nom_tt_025C_1v80 setup worst#1 _31727_/D endpoint 3.647394 report_checks -to 3.647394 figure rank match True
+PASS nom_tt_025C_1v80 setup worst#2 _29201_/D endpoint 3.932656 report_checks -to 3.932656 figure rank match True
+PASS nom_tt_025C_1v80 setup worst#3 _29189_/D endpoint 4.152879 report_checks -to 4.152879 figure rank match True
+PASS nom_ff_n40C_1v95 setup endpoints independent 3102 figure 3102 expected 3102
+PASS nom_ff_n40C_1v95 setup same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS nom_ff_n40C_1v95 setup worst 4.383574 metrics.json 4.383573628161208
+PASS nom_ff_n40C_1v95 setup drawn 3102 + off-axis 0 = 3102 (below 0: 0, top 14.4282 ns)
+INFO nom_ff_n40C_1v95 setup title should read: worst 4.3836 ns
+PASS nom_ff_n40C_1v95 setup figure stdout (3102, 4.3836) vs worst 4.3836
+PASS nom_ff_n40C_1v95 setup classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS nom_ff_n40C_1v95 setup re-timed paths 3 of 3
+PASS nom_ff_n40C_1v95 setup worst#1 _31727_/D endpoint 4.383574 report_checks -to 4.383574 figure rank match True
+PASS nom_ff_n40C_1v95 setup worst#2 _29201_/D endpoint 4.615521 report_checks -to 4.615521 figure rank match True
+PASS nom_ff_n40C_1v95 setup worst#3 _29189_/D endpoint 4.722891 report_checks -to 4.722891 figure rank match True
+PASS min_ss_100C_1v60 setup endpoints independent 3102 figure 3102 expected 3102
+PASS min_ss_100C_1v60 setup same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS min_ss_100C_1v60 setup worst 0.888900 metrics.json 0.8888996457167206
+PASS min_ss_100C_1v60 setup drawn 3102 + off-axis 0 = 3102 (below 0: 0, top 14.4282 ns)
+INFO min_ss_100C_1v60 setup title should read: worst 0.8889 ns
+PASS min_ss_100C_1v60 setup figure stdout (3102, 0.8889) vs worst 0.8889
+PASS min_ss_100C_1v60 setup classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS min_ss_100C_1v60 setup re-timed paths 3 of 3
+PASS min_ss_100C_1v60 setup worst#1 _31727_/D endpoint 0.888900 report_checks -to 0.888900 figure rank match True
+PASS min_ss_100C_1v60 setup worst#2 _29726_/D endpoint 1.497078 report_checks -to 1.497078 figure rank match True
+PASS min_ss_100C_1v60 setup worst#3 _29723_/D endpoint 1.500295 report_checks -to 1.500295 figure rank match True
+PASS min_tt_025C_1v80 setup endpoints independent 3102 figure 3102 expected 3102
+PASS min_tt_025C_1v80 setup same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS min_tt_025C_1v80 setup worst 3.572164 metrics.json 3.5721639990412113
+PASS min_tt_025C_1v80 setup drawn 3102 + off-axis 0 = 3102 (below 0: 0, top 14.4282 ns)
+INFO min_tt_025C_1v80 setup title should read: worst 3.5722 ns
+PASS min_tt_025C_1v80 setup figure stdout (3102, 3.5722) vs worst 3.5722
+PASS min_tt_025C_1v80 setup classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS min_tt_025C_1v80 setup re-timed paths 3 of 3
+PASS min_tt_025C_1v80 setup worst#1 _31727_/D endpoint 3.572164 report_checks -to 3.572164 figure rank match True
+PASS min_tt_025C_1v80 setup worst#2 _29201_/D endpoint 3.869999 report_checks -to 3.869999 figure rank match True
+PASS min_tt_025C_1v80 setup worst#3 _29189_/D endpoint 4.123937 report_checks -to 4.123937 figure rank match True
+PASS min_ff_n40C_1v95 setup endpoints independent 3102 figure 3102 expected 3102
+PASS min_ff_n40C_1v95 setup same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS min_ff_n40C_1v95 setup worst 4.326746 metrics.json 4.326746194904764
+PASS min_ff_n40C_1v95 setup drawn 3102 + off-axis 0 = 3102 (below 0: 0, top 14.4282 ns)
+INFO min_ff_n40C_1v95 setup title should read: worst 4.3267 ns
+PASS min_ff_n40C_1v95 setup figure stdout (3102, 4.3267) vs worst 4.3267
+PASS min_ff_n40C_1v95 setup classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS min_ff_n40C_1v95 setup re-timed paths 3 of 3
+PASS min_ff_n40C_1v95 setup worst#1 _31727_/D endpoint 4.326746 report_checks -to 4.326746 figure rank match True
+PASS min_ff_n40C_1v95 setup worst#2 _29201_/D endpoint 4.567012 report_checks -to 4.567012 figure rank match True
+PASS min_ff_n40C_1v95 setup worst#3 _29189_/D endpoint 4.697075 report_checks -to 4.697075 figure rank match True
+PASS max_ss_100C_1v60 hold endpoints independent 3102 figure 3102 expected 3102
+PASS max_ss_100C_1v60 hold same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS max_ss_100C_1v60 hold worst 0.174819 metrics.json 0.17481949715999393
+PASS max_ss_100C_1v60 hold drawn 1249 + off-axis 1853 = 3102 (below 0: 0, top 1.5000 ns)
+INFO max_ss_100C_1v60 hold figure text should read: 1853 of 3,102 above 1.5 ns, not drawn
+INFO max_ss_100C_1v60 hold title should read: worst 0.1748 ns
+PASS max_ss_100C_1v60 hold figure stdout (3102, 0.1748) vs worst 0.1748
+PASS max_ss_100C_1v60 hold classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS max_ss_100C_1v60 hold re-timed paths 3 of 3
+PASS max_ss_100C_1v60 hold worst#1 _31728_/D endpoint 0.174819 report_checks -to 0.174819 figure rank match True
+PASS max_ss_100C_1v60 hold worst#2 _31726_/D endpoint 0.183314 report_checks -to 0.183314 figure rank match True
+PASS max_ss_100C_1v60 hold worst#3 _31142_/D endpoint 0.294841 report_checks -to 0.294841 figure rank match True
+PASS max_tt_025C_1v80 hold endpoints independent 3102 figure 3102 expected 3102
+PASS max_tt_025C_1v80 hold same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS max_tt_025C_1v80 hold worst 0.263888 metrics.json 0.26388803000799693
+PASS max_tt_025C_1v80 hold drawn 3073 + off-axis 29 = 3102 (below 0: 0, top 1.5000 ns)
+INFO max_tt_025C_1v80 hold figure text should read: 29 of 3,102 above 1.5 ns, not drawn
+INFO max_tt_025C_1v80 hold title should read: worst 0.2639 ns
+PASS max_tt_025C_1v80 hold figure stdout (3102, 0.2639) vs worst 0.2639
+PASS max_tt_025C_1v80 hold classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS max_tt_025C_1v80 hold re-timed paths 3 of 3
+PASS max_tt_025C_1v80 hold worst#1 _31728_/D endpoint 0.263888 report_checks -to 0.263888 figure rank match True
+PASS max_tt_025C_1v80 hold worst#2 _31726_/D endpoint 0.276182 report_checks -to 0.276182 figure rank match True
+PASS max_tt_025C_1v80 hold worst#3 _29364_/D endpoint 0.289369 report_checks -to 0.289369 figure rank match True
+PASS max_ff_n40C_1v95 hold endpoints independent 3102 figure 3102 expected 3102
+PASS max_ff_n40C_1v95 hold same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS max_ff_n40C_1v95 hold worst 0.064342 metrics.json 0.0643420890334498
+PASS max_ff_n40C_1v95 hold drawn 3091 + off-axis 11 = 3102 (below 0: 0, top 1.5000 ns)
+INFO max_ff_n40C_1v95 hold figure text should read: 11 of 3,102 above 1.5 ns, not drawn
+INFO max_ff_n40C_1v95 hold title should read: worst 0.0643 ns
+PASS max_ff_n40C_1v95 hold figure stdout (3102, 0.0643) vs worst 0.0643
+PASS max_ff_n40C_1v95 hold classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS max_ff_n40C_1v95 hold re-timed paths 3 of 3
+PASS max_ff_n40C_1v95 hold worst#1 _29364_/D endpoint 0.064342 report_checks -to 0.064342 figure rank match True
+PASS max_ff_n40C_1v95 hold worst#2 _29277_/D endpoint 0.078391 report_checks -to 0.078391 figure rank match True
+PASS max_ff_n40C_1v95 hold worst#3 _29303_/D endpoint 0.085175 report_checks -to 0.085175 figure rank match True
+PASS nom_ss_100C_1v60 hold endpoints independent 3102 figure 3102 expected 3102
+PASS nom_ss_100C_1v60 hold same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS nom_ss_100C_1v60 hold worst 0.323592 metrics.json 0.3235924952918216
+PASS nom_ss_100C_1v60 hold drawn 1303 + off-axis 1799 = 3102 (below 0: 0, top 1.5000 ns)
+INFO nom_ss_100C_1v60 hold figure text should read: 1799 of 3,102 above 1.5 ns, not drawn
+INFO nom_ss_100C_1v60 hold title should read: worst 0.3236 ns
+PASS nom_ss_100C_1v60 hold figure stdout (3102, 0.3236) vs worst 0.3236
+PASS nom_ss_100C_1v60 hold classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS nom_ss_100C_1v60 hold re-timed paths 3 of 3
+PASS nom_ss_100C_1v60 hold worst#1 _31728_/D endpoint 0.323592 report_checks -to 0.323592 figure rank match True
+PASS nom_ss_100C_1v60 hold worst#2 _31726_/D endpoint 0.329043 report_checks -to 0.329043 figure rank match True
+PASS nom_ss_100C_1v60 hold worst#3 _31142_/D endpoint 0.436581 report_checks -to 0.436581 figure rank match True
+PASS nom_tt_025C_1v80 hold endpoints independent 3102 figure 3102 expected 3102
+PASS nom_tt_025C_1v80 hold same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS nom_tt_025C_1v80 hold worst 0.279284 metrics.json 0.2792839372151098
+PASS nom_tt_025C_1v80 hold drawn 3078 + off-axis 24 = 3102 (below 0: 0, top 1.5000 ns)
+INFO nom_tt_025C_1v80 hold figure text should read: 24 of 3,102 above 1.5 ns, not drawn
+INFO nom_tt_025C_1v80 hold title should read: worst 0.2793 ns
+PASS nom_tt_025C_1v80 hold figure stdout (3102, 0.2793) vs worst 0.2793
+PASS nom_tt_025C_1v80 hold classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS nom_tt_025C_1v80 hold re-timed paths 3 of 3
+PASS nom_tt_025C_1v80 hold worst#1 _29303_/D endpoint 0.279284 report_checks -to 0.279284 figure rank match True
+PASS nom_tt_025C_1v80 hold worst#2 _30352_/D endpoint 0.287122 report_checks -to 0.287122 figure rank match True
+PASS nom_tt_025C_1v80 hold worst#3 _30426_/D endpoint 0.292727 report_checks -to 0.292727 figure rank match True
+PASS nom_ff_n40C_1v95 hold endpoints independent 3102 figure 3102 expected 3102
+PASS nom_ff_n40C_1v95 hold same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS nom_ff_n40C_1v95 hold worst 0.070515 metrics.json 0.07051548433647352
+PASS nom_ff_n40C_1v95 hold drawn 3094 + off-axis 8 = 3102 (below 0: 0, top 1.5000 ns)
+INFO nom_ff_n40C_1v95 hold figure text should read: 8 of 3,102 above 1.5 ns, not drawn
+INFO nom_ff_n40C_1v95 hold title should read: worst 0.0705 ns
+PASS nom_ff_n40C_1v95 hold figure stdout (3102, 0.0705) vs worst 0.0705
+PASS nom_ff_n40C_1v95 hold classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS nom_ff_n40C_1v95 hold re-timed paths 3 of 3
+PASS nom_ff_n40C_1v95 hold worst#1 _29303_/D endpoint 0.070515 report_checks -to 0.070515 figure rank match True
+PASS nom_ff_n40C_1v95 hold worst#2 _29364_/D endpoint 0.080154 report_checks -to 0.080154 figure rank match True
+PASS nom_ff_n40C_1v95 hold worst#3 _30352_/D endpoint 0.082076 report_checks -to 0.082076 figure rank match True
+PASS min_ss_100C_1v60 hold endpoints independent 3102 figure 3102 expected 3102
+PASS min_ss_100C_1v60 hold same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS min_ss_100C_1v60 hold worst 0.441878 metrics.json 0.44187765808216295
+PASS min_ss_100C_1v60 hold drawn 1365 + off-axis 1737 = 3102 (below 0: 0, top 1.5000 ns)
+INFO min_ss_100C_1v60 hold figure text should read: 1737 of 3,102 above 1.5 ns, not drawn
+INFO min_ss_100C_1v60 hold title should read: worst 0.4419 ns
+PASS min_ss_100C_1v60 hold figure stdout (3102, 0.4419) vs worst 0.4419
+PASS min_ss_100C_1v60 hold classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS min_ss_100C_1v60 hold re-timed paths 3 of 3
+PASS min_ss_100C_1v60 hold worst#1 _31728_/D endpoint 0.441878 report_checks -to 0.441878 figure rank match True
+PASS min_ss_100C_1v60 hold worst#2 _31726_/D endpoint 0.445173 report_checks -to 0.445173 figure rank match True
+PASS min_ss_100C_1v60 hold worst#3 _31142_/D endpoint 0.563026 report_checks -to 0.563026 figure rank match True
+PASS min_tt_025C_1v80 hold endpoints independent 3102 figure 3102 expected 3102
+PASS min_tt_025C_1v80 hold same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS min_tt_025C_1v80 hold worst 0.270945 metrics.json 0.2709452738859217
+PASS min_tt_025C_1v80 hold drawn 3081 + off-axis 21 = 3102 (below 0: 0, top 1.5000 ns)
+INFO min_tt_025C_1v80 hold figure text should read: 21 of 3,102 above 1.5 ns, not drawn
+INFO min_tt_025C_1v80 hold title should read: worst 0.2709 ns
+PASS min_tt_025C_1v80 hold figure stdout (3102, 0.2709) vs worst 0.2709
+PASS min_tt_025C_1v80 hold classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS min_tt_025C_1v80 hold re-timed paths 3 of 3
+PASS min_tt_025C_1v80 hold worst#1 _29303_/D endpoint 0.270945 report_checks -to 0.270945 figure rank match True
+PASS min_tt_025C_1v80 hold worst#2 _30352_/D endpoint 0.280856 report_checks -to 0.280856 figure rank match True
+PASS min_tt_025C_1v80 hold worst#3 _30426_/D endpoint 0.284312 report_checks -to 0.284312 figure rank match True
+PASS min_ff_n40C_1v95 hold endpoints independent 3102 figure 3102 expected 3102
+PASS min_ff_n40C_1v95 hold same endpoint names True, max slack diff 0.000050 ns (figure 4 digits)
+PASS min_ff_n40C_1v95 hold worst 0.064923 metrics.json 0.06492273569175057
+PASS min_ff_n40C_1v95 hold drawn 3094 + off-axis 8 = 3102 (below 0: 0, top 1.5000 ns)
+INFO min_ff_n40C_1v95 hold figure text should read: 8 of 3,102 above 1.5 ns, not drawn
+INFO min_ff_n40C_1v95 hold title should read: worst 0.0649 ns
+PASS min_ff_n40C_1v95 hold figure stdout (3102, 0.0649) vs worst 0.0649
+PASS min_ff_n40C_1v95 hold classes flop 2752 sram 341 out 9 other 0 [] expected 2752,341,9; untimed _29161_ present 0
+PASS min_ff_n40C_1v95 hold re-timed paths 3 of 3
+PASS min_ff_n40C_1v95 hold worst#1 _29303_/D endpoint 0.064923 report_checks -to 0.064923 figure rank match True
+PASS min_ff_n40C_1v95 hold worst#2 _30352_/D endpoint 0.077441 report_checks -to 0.077441 figure rank match True
+PASS min_ff_n40C_1v95 hold worst#3 _30384_/D endpoint 0.081929 report_checks -to 0.081929 figure rank match True
+== inputs md5
+md5 8edab183fe0a9c52a59832d4d7789b60 /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/odb/mnist_cnn_top.odb
+md5 727b523c25a5a72caee79e23adf7e878 /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc
+md5 d9eee15f72980ebba49e6d0eddeb4c17 /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/spef/max/mnist_cnn_top.max.spef
+md5 ea58b5af25b7ae9eff364ff1bbb9f29e /home/ak_4682/OpenLane/pdks/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib
+md5 d7a2b70323c8c801f32524745d0c037c /home/ak_4682/OpenLane/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib
+md5 038a1ce3275fa6a9f216894c8554b0aa /home/ak_4682/OpenLane/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+md5 9a10977ea1c066ba737f02f631f0e8fa /home/ak_4682/OpenLane/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib
+md5 d7f47f4ed8b94744ac15bafc062549d5 /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/spef/nom/mnist_cnn_top.nom.spef
+md5 11b8845d82eabbc910644245e62cb14c /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/spef/min/mnist_cnn_top.min.spef
+md5 f7992ea5421a1f442424951763bf1fd7 /home/ak_4682/s_w10/split/max_ff_n40C_1v95_hold_end.log
+md5 a2d6fefc551f5a32a9b6391336e65544 /home/ak_4682/s_w10/split/max_ff_n40C_1v95_setup_end.log
+md5 32c1da878916641702dd791677b697b9 /home/ak_4682/s_w10/split/max_ss_100C_1v60_hold_end.log
+md5 48373dd7d055bb6f0443c29f950817af /home/ak_4682/s_w10/split/max_ss_100C_1v60_setup_end.log
+md5 22057c94855462a9acfa84950b5ad67c /home/ak_4682/s_w10/split/max_tt_025C_1v80_hold_end.log
+md5 2fb7436510051c95cc459b4bc69930a2 /home/ak_4682/s_w10/split/max_tt_025C_1v80_setup_end.log
+md5 3f356cec4baf28286f36db82e5ddf2d0 /home/ak_4682/s_w10/split/min_ff_n40C_1v95_hold_end.log
+md5 07bd8ad01cf1eee1cef9b994cf9d0774 /home/ak_4682/s_w10/split/min_ff_n40C_1v95_setup_end.log
+md5 c422bcc7f235730c49de784926c54014 /home/ak_4682/s_w10/split/min_ss_100C_1v60_hold_end.log
+md5 64afc403c346e1c585688501d7c4d67b /home/ak_4682/s_w10/split/min_ss_100C_1v60_setup_end.log
+md5 65e59b0d5e283e923d243bfe04fdd9c4 /home/ak_4682/s_w10/split/min_tt_025C_1v80_hold_end.log
+md5 e4876703ef3b9a26cd0959cc444e5188 /home/ak_4682/s_w10/split/min_tt_025C_1v80_setup_end.log
+md5 02b47aaa2ffa756127465e770e43a623 /home/ak_4682/s_w10/split/nom_ff_n40C_1v95_hold_end.log
+md5 d6cd12d8ecdf9f931a37332774a1cb1d /home/ak_4682/s_w10/split/nom_ff_n40C_1v95_setup_end.log
+md5 e1c1649eede5de762ad8a374ce70529e /home/ak_4682/s_w10/split/nom_ss_100C_1v60_hold_end.log
+md5 aa906f9c100f98628abbdae693b8a978 /home/ak_4682/s_w10/split/nom_ss_100C_1v60_setup_end.log
+md5 3f397cfabb1a959406e62d99692b12c9 /home/ak_4682/s_w10/split/nom_tt_025C_1v80_hold_end.log
+md5 03e9a6c86c6d42d93a709285d8f91459 /home/ak_4682/s_w10/split/nom_tt_025C_1v80_setup_end.log
+md5 e18de4af75d41716c0469a70bd2db0bb check_slack.py
+md5 32af196cff44b254bb8e4922fcd6323a check_slack_sta.tcl
+RESULT PASS pass 189 fail 0

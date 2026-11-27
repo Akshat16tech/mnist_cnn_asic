@@ -1,0 +1,193 @@
+PASS die odb [0.0, 0.0, 2084.08, 2058.56] def [0.0, 0.0, 2084.08, 2058.56] um
+PASS core odb [30.36, 32.64, 2053.44, 2026.4], def ROW extent [30.36, 32.64, 2053.44, 2026.4] um (2625 rows)
+PASS PDN halo in run config [10, 10], figure draws 10.0 um
+PASS srams odb 11 def 11 expected 11
+PASS u_feat_buf.g_sram[0].u_sram origin def 70.380 75.970 odb 70.380 75.970, orientation def N odb N, status FIRM
+PASS u_feat_buf.g_sram[0].u_sram figure origin (70.38, 75.97, 'N')
+PASS u_feat_buf.g_sram[0].u_sram 52 pins, lef pin boxes placed by N vs odb pin boxes max diff 0.0000 um, name mismatch []
+PASS u_feat_buf.g_sram[0].u_sram side of every signal pin from odb equals its lef side mapped by N (mismatch 0 [])
+INFO u_feat_buf.g_sram[0].u_sram N pins per side: addr0 {'S': 3, 'W': 7}; addr1 {'E': 7, 'N': 3}; clk0 {'W': 1}; clk1 {'E': 1}; csb0 {'W': 1}; csb1 {'E': 1}; din0 {'S': 8}; dout0 {'S': 8}; dout1 {'N': 8}; web0 {'W': 1}; wmask0 {'S': 1}
+PASS u_feat_buf.g_sram[0].u_sram din0 figure side S odb side S
+PASS u_feat_buf.g_sram[0].u_sram addr0 figure side SW odb side SW
+PASS u_feat_buf.g_sram[0].u_sram addr1 figure side EN odb side EN
+PASS u_feat_buf.g_sram[0].u_sram csb0 figure side W odb side W
+PASS u_feat_buf.g_sram[0].u_sram csb1 figure side E odb side E
+PASS u_feat_buf.g_sram[0].u_sram web0 figure side W odb side W
+PASS u_feat_buf.g_sram[0].u_sram clk0 figure side W odb side W
+PASS u_feat_buf.g_sram[0].u_sram clk1 figure side E odb side E
+PASS u_feat_buf.g_sram[0].u_sram wmask0 figure side S odb side S
+PASS u_feat_buf.g_sram[0].u_sram dout0 figure side S odb side S
+PASS u_feat_buf.g_sram[0].u_sram dout1 figure side N odb side N
+PASS u_feat_buf.g_sram[1].u_sram origin def 70.380 560.130 odb 70.380 560.130, orientation def N odb N, status FIRM
+PASS u_feat_buf.g_sram[1].u_sram figure origin (70.38, 560.13, 'N')
+PASS u_feat_buf.g_sram[1].u_sram 52 pins, lef pin boxes placed by N vs odb pin boxes max diff 0.0000 um, name mismatch []
+PASS u_feat_buf.g_sram[1].u_sram side of every signal pin from odb equals its lef side mapped by N (mismatch 0 [])
+PASS u_feat_buf.g_sram[1].u_sram din0 figure side S odb side S
+PASS u_feat_buf.g_sram[1].u_sram addr0 figure side SW odb side SW
+PASS u_feat_buf.g_sram[1].u_sram addr1 figure side EN odb side EN
+PASS u_feat_buf.g_sram[1].u_sram csb0 figure side W odb side W
+PASS u_feat_buf.g_sram[1].u_sram csb1 figure side E odb side E
+PASS u_feat_buf.g_sram[1].u_sram web0 figure side W odb side W
+PASS u_feat_buf.g_sram[1].u_sram clk0 figure side W odb side W
+PASS u_feat_buf.g_sram[1].u_sram clk1 figure side E odb side E
+PASS u_feat_buf.g_sram[1].u_sram wmask0 figure side S odb side S
+PASS u_feat_buf.g_sram[1].u_sram dout0 figure side S odb side S
+PASS u_feat_buf.g_sram[1].u_sram dout1 figure side N odb side N
+PASS u_feat_buf.g_sram[2].u_sram origin def 70.380 1049.730 odb 70.380 1049.730, orientation def N odb N, status FIRM
+PASS u_feat_buf.g_sram[2].u_sram figure origin (70.38, 1049.73, 'N')
+PASS u_feat_buf.g_sram[2].u_sram 52 pins, lef pin boxes placed by N vs odb pin boxes max diff 0.0000 um, name mismatch []
+PASS u_feat_buf.g_sram[2].u_sram side of every signal pin from odb equals its lef side mapped by N (mismatch 0 [])
+PASS u_feat_buf.g_sram[2].u_sram din0 figure side S odb side S
+PASS u_feat_buf.g_sram[2].u_sram addr0 figure side SW odb side SW
+PASS u_feat_buf.g_sram[2].u_sram addr1 figure side EN odb side EN
+PASS u_feat_buf.g_sram[2].u_sram csb0 figure side W odb side W
+PASS u_feat_buf.g_sram[2].u_sram csb1 figure side E odb side E
+PASS u_feat_buf.g_sram[2].u_sram web0 figure side W odb side W
+PASS u_feat_buf.g_sram[2].u_sram clk0 figure side W odb side W
+PASS u_feat_buf.g_sram[2].u_sram clk1 figure side E odb side E
+PASS u_feat_buf.g_sram[2].u_sram wmask0 figure side S odb side S
+PASS u_feat_buf.g_sram[2].u_sram dout0 figure side S odb side S
+PASS u_feat_buf.g_sram[2].u_sram dout1 figure side N odb side N
+PASS u_feat_buf.g_sram[3].u_sram origin def 70.380 1531.170 odb 70.380 1531.170, orientation def FS odb FS, status FIRM
+PASS u_feat_buf.g_sram[3].u_sram figure origin (70.38, 1531.17, 'FS')
+PASS u_feat_buf.g_sram[3].u_sram 52 pins, lef pin boxes placed by FS vs odb pin boxes max diff 0.0000 um, name mismatch []
+PASS u_feat_buf.g_sram[3].u_sram side of every signal pin from odb equals its lef side mapped by FS (mismatch 0 [])
+INFO u_feat_buf.g_sram[3].u_sram FS pins per side: addr0 {'N': 3, 'W': 7}; addr1 {'E': 7, 'S': 3}; clk0 {'W': 1}; clk1 {'E': 1}; csb0 {'W': 1}; csb1 {'E': 1}; din0 {'N': 8}; dout0 {'N': 8}; dout1 {'S': 8}; web0 {'W': 1}; wmask0 {'N': 1}
+PASS u_feat_buf.g_sram[3].u_sram din0 figure side N odb side N
+PASS u_feat_buf.g_sram[3].u_sram addr0 figure side NW odb side NW
+PASS u_feat_buf.g_sram[3].u_sram addr1 figure side ES odb side ES
+PASS u_feat_buf.g_sram[3].u_sram csb0 figure side W odb side W
+PASS u_feat_buf.g_sram[3].u_sram csb1 figure side E odb side E
+PASS u_feat_buf.g_sram[3].u_sram web0 figure side W odb side W
+PASS u_feat_buf.g_sram[3].u_sram clk0 figure side W odb side W
+PASS u_feat_buf.g_sram[3].u_sram clk1 figure side E odb side E
+PASS u_feat_buf.g_sram[3].u_sram wmask0 figure side N odb side N
+PASS u_feat_buf.g_sram[3].u_sram dout0 figure side N odb side N
+PASS u_feat_buf.g_sram[3].u_sram dout1 figure side S odb side S
+PASS u_feat_buf.g_sram[4].u_sram origin def 1558.020 75.970 odb 1558.020 75.970, orientation def FN odb FN, status FIRM
+PASS u_feat_buf.g_sram[4].u_sram figure origin (1558.02, 75.97, 'FN')
+PASS u_feat_buf.g_sram[4].u_sram 52 pins, lef pin boxes placed by FN vs odb pin boxes max diff 0.0000 um, name mismatch []
+PASS u_feat_buf.g_sram[4].u_sram side of every signal pin from odb equals its lef side mapped by FN (mismatch 0 [])
+INFO u_feat_buf.g_sram[4].u_sram FN pins per side: addr0 {'E': 7, 'S': 3}; addr1 {'N': 3, 'W': 7}; clk0 {'E': 1}; clk1 {'W': 1}; csb0 {'E': 1}; csb1 {'W': 1}; din0 {'S': 8}; dout0 {'S': 8}; dout1 {'N': 8}; web0 {'E': 1}; wmask0 {'S': 1}
+PASS u_feat_buf.g_sram[4].u_sram din0 figure side S odb side S
+PASS u_feat_buf.g_sram[4].u_sram addr0 figure side ES odb side ES
+PASS u_feat_buf.g_sram[4].u_sram addr1 figure side NW odb side NW
+PASS u_feat_buf.g_sram[4].u_sram csb0 figure side E odb side E
+PASS u_feat_buf.g_sram[4].u_sram csb1 figure side W odb side W
+PASS u_feat_buf.g_sram[4].u_sram web0 figure side E odb side E
+PASS u_feat_buf.g_sram[4].u_sram clk0 figure side E odb side E
+PASS u_feat_buf.g_sram[4].u_sram clk1 figure side W odb side W
+PASS u_feat_buf.g_sram[4].u_sram wmask0 figure side S odb side S
+PASS u_feat_buf.g_sram[4].u_sram dout0 figure side S odb side S
+PASS u_feat_buf.g_sram[4].u_sram dout1 figure side N odb side N
+PASS u_feat_buf.g_sram[5].u_sram origin def 1558.020 560.130 odb 1558.020 560.130, orientation def FN odb FN, status FIRM
+PASS u_feat_buf.g_sram[5].u_sram figure origin (1558.02, 560.13, 'FN')
+PASS u_feat_buf.g_sram[5].u_sram 52 pins, lef pin boxes placed by FN vs odb pin boxes max diff 0.0000 um, name mismatch []
+PASS u_feat_buf.g_sram[5].u_sram side of every signal pin from odb equals its lef side mapped by FN (mismatch 0 [])
+PASS u_feat_buf.g_sram[5].u_sram din0 figure side S odb side S
+PASS u_feat_buf.g_sram[5].u_sram addr0 figure side ES odb side ES
+PASS u_feat_buf.g_sram[5].u_sram addr1 figure side NW odb side NW
+PASS u_feat_buf.g_sram[5].u_sram csb0 figure side E odb side E
+PASS u_feat_buf.g_sram[5].u_sram csb1 figure side W odb side W
+PASS u_feat_buf.g_sram[5].u_sram web0 figure side E odb side E
+PASS u_feat_buf.g_sram[5].u_sram clk0 figure side E odb side E
+PASS u_feat_buf.g_sram[5].u_sram clk1 figure side W odb side W
+PASS u_feat_buf.g_sram[5].u_sram wmask0 figure side S odb side S
+PASS u_feat_buf.g_sram[5].u_sram dout0 figure side S odb side S
+PASS u_feat_buf.g_sram[5].u_sram dout1 figure side N odb side N
+PASS u_feat_buf.g_sram[6].u_sram origin def 1558.020 1049.730 odb 1558.020 1049.730, orientation def FN odb FN, status FIRM
+PASS u_feat_buf.g_sram[6].u_sram figure origin (1558.02, 1049.73, 'FN')
+PASS u_feat_buf.g_sram[6].u_sram 52 pins, lef pin boxes placed by FN vs odb pin boxes max diff 0.0000 um, name mismatch []
+PASS u_feat_buf.g_sram[6].u_sram side of every signal pin from odb equals its lef side mapped by FN (mismatch 0 [])
+PASS u_feat_buf.g_sram[6].u_sram din0 figure side S odb side S
+PASS u_feat_buf.g_sram[6].u_sram addr0 figure side ES odb side ES
+PASS u_feat_buf.g_sram[6].u_sram addr1 figure side NW odb side NW
+PASS u_feat_buf.g_sram[6].u_sram csb0 figure side E odb side E
+PASS u_feat_buf.g_sram[6].u_sram csb1 figure side W odb side W
+PASS u_feat_buf.g_sram[6].u_sram web0 figure side E odb side E
+PASS u_feat_buf.g_sram[6].u_sram clk0 figure side E odb side E
+PASS u_feat_buf.g_sram[6].u_sram clk1 figure side W odb side W
+PASS u_feat_buf.g_sram[6].u_sram wmask0 figure side S odb side S
+PASS u_feat_buf.g_sram[6].u_sram dout0 figure side S odb side S
+PASS u_feat_buf.g_sram[6].u_sram dout1 figure side N odb side N
+PASS u_feat_buf.g_sram[7].u_sram origin def 1558.020 1531.170 odb 1558.020 1531.170, orientation def S odb S, status FIRM
+PASS u_feat_buf.g_sram[7].u_sram figure origin (1558.02, 1531.17, 'S')
+PASS u_feat_buf.g_sram[7].u_sram 52 pins, lef pin boxes placed by S vs odb pin boxes max diff 0.0000 um, name mismatch []
+PASS u_feat_buf.g_sram[7].u_sram side of every signal pin from odb equals its lef side mapped by S (mismatch 0 [])
+INFO u_feat_buf.g_sram[7].u_sram S pins per side: addr0 {'E': 7, 'N': 3}; addr1 {'S': 3, 'W': 7}; clk0 {'E': 1}; clk1 {'W': 1}; csb0 {'E': 1}; csb1 {'W': 1}; din0 {'N': 8}; dout0 {'N': 8}; dout1 {'S': 8}; web0 {'E': 1}; wmask0 {'N': 1}
+PASS u_feat_buf.g_sram[7].u_sram din0 figure side N odb side N
+PASS u_feat_buf.g_sram[7].u_sram addr0 figure side EN odb side EN
+PASS u_feat_buf.g_sram[7].u_sram addr1 figure side SW odb side SW
+PASS u_feat_buf.g_sram[7].u_sram csb0 figure side E odb side E
+PASS u_feat_buf.g_sram[7].u_sram csb1 figure side W odb side W
+PASS u_feat_buf.g_sram[7].u_sram web0 figure side E odb side E
+PASS u_feat_buf.g_sram[7].u_sram clk0 figure side E odb side E
+PASS u_feat_buf.g_sram[7].u_sram clk1 figure side W odb side W
+PASS u_feat_buf.g_sram[7].u_sram wmask0 figure side N odb side N
+PASS u_feat_buf.g_sram[7].u_sram dout0 figure side N odb side N
+PASS u_feat_buf.g_sram[7].u_sram dout1 figure side S odb side S
+PASS u_img_buf.u_sram origin def 1061.220 1531.170 odb 1061.220 1531.170, orientation def FS odb FS, status FIRM
+PASS u_img_buf.u_sram figure origin (1061.22, 1531.17, 'FS')
+PASS u_img_buf.u_sram 52 pins, lef pin boxes placed by FS vs odb pin boxes max diff 0.0000 um, name mismatch []
+PASS u_img_buf.u_sram side of every signal pin from odb equals its lef side mapped by FS (mismatch 0 [])
+PASS u_img_buf.u_sram din0 figure side N odb side N
+PASS u_img_buf.u_sram addr0 figure side NW odb side NW
+PASS u_img_buf.u_sram addr1 figure side ES odb side ES
+PASS u_img_buf.u_sram csb0 figure side W odb side W
+PASS u_img_buf.u_sram csb1 figure side E odb side E
+PASS u_img_buf.u_sram web0 figure side W odb side W
+PASS u_img_buf.u_sram clk0 figure side W odb side W
+PASS u_img_buf.u_sram clk1 figure side E odb side E
+PASS u_img_buf.u_sram wmask0 figure side N odb side N
+PASS u_img_buf.u_sram dout0 figure side N odb side N
+PASS u_img_buf.u_sram dout1 figure side S odb side S
+PASS u_weight_buf.g_sram[0].u_sram origin def 565.800 95.010 odb 565.800 95.010, orientation def N odb N, status FIRM
+PASS u_weight_buf.g_sram[0].u_sram figure origin (565.8, 95.01, 'N')
+PASS u_weight_buf.g_sram[0].u_sram 52 pins, lef pin boxes placed by N vs odb pin boxes max diff 0.0000 um, name mismatch []
+PASS u_weight_buf.g_sram[0].u_sram side of every signal pin from odb equals its lef side mapped by N (mismatch 0 [])
+PASS u_weight_buf.g_sram[0].u_sram din0 figure side S odb side S
+PASS u_weight_buf.g_sram[0].u_sram addr0 figure side SW odb side SW
+PASS u_weight_buf.g_sram[0].u_sram addr1 figure side EN odb side EN
+PASS u_weight_buf.g_sram[0].u_sram csb0 figure side W odb side W
+PASS u_weight_buf.g_sram[0].u_sram csb1 figure side E odb side E
+PASS u_weight_buf.g_sram[0].u_sram web0 figure side W odb side W
+PASS u_weight_buf.g_sram[0].u_sram clk0 figure side W odb side W
+PASS u_weight_buf.g_sram[0].u_sram clk1 figure side E odb side E
+PASS u_weight_buf.g_sram[0].u_sram wmask0 figure side S odb side S
+PASS u_weight_buf.g_sram[0].u_sram dout0 figure side S odb side S
+PASS u_weight_buf.g_sram[0].u_sram dout1 figure side N odb side N
+PASS u_weight_buf.g_sram[1].u_sram origin def 1061.220 95.010 odb 1061.220 95.010, orientation def N odb N, status FIRM
+PASS u_weight_buf.g_sram[1].u_sram figure origin (1061.22, 95.01, 'N')
+PASS u_weight_buf.g_sram[1].u_sram 52 pins, lef pin boxes placed by N vs odb pin boxes max diff 0.0000 um, name mismatch []
+PASS u_weight_buf.g_sram[1].u_sram side of every signal pin from odb equals its lef side mapped by N (mismatch 0 [])
+PASS u_weight_buf.g_sram[1].u_sram din0 figure side S odb side S
+PASS u_weight_buf.g_sram[1].u_sram addr0 figure side SW odb side SW
+PASS u_weight_buf.g_sram[1].u_sram addr1 figure side EN odb side EN
+PASS u_weight_buf.g_sram[1].u_sram csb0 figure side W odb side W
+PASS u_weight_buf.g_sram[1].u_sram csb1 figure side E odb side E
+PASS u_weight_buf.g_sram[1].u_sram web0 figure side W odb side W
+PASS u_weight_buf.g_sram[1].u_sram clk0 figure side W odb side W
+PASS u_weight_buf.g_sram[1].u_sram clk1 figure side E odb side E
+PASS u_weight_buf.g_sram[1].u_sram wmask0 figure side S odb side S
+PASS u_weight_buf.g_sram[1].u_sram dout0 figure side S odb side S
+PASS u_weight_buf.g_sram[1].u_sram dout1 figure side N odb side N
+== side per pin group (odb), one column per macro in name order
+INFO addr0    SW SW SW NW ES ES ES EN NW SW SW
+INFO addr1    EN EN EN ES NW NW NW SW ES EN EN
+INFO clk0     W W W W E E E E W W W
+INFO clk1     E E E E W W W W E E E
+INFO csb0     W W W W E E E E W W W
+INFO csb1     E E E E W W W W E E E
+INFO din0     S S S N S S S N N S S
+INFO dout0    S S S N S S S N N S S
+INFO dout1    N N N S N N N S S N N
+INFO web0     W W W W E E E E W W W
+INFO wmask0   S S S N S S S N N S S
+== inputs
+md5 11fa7007902d451ee2a77519ad61b256 /home/ak_4682/s_w10/odb_dump_s2b.txt
+md5 c3fca471c29ab0cd750f9005d7857f4d pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def
+md5 063b9d72fea1157303aa77ba429592b3 /home/ak_4682/OpenLane/pdks/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef
+md5 cc8e2d45843b69821a7ed04259b424b4 pnr/openlane/runs/p119_final_t1550/20-openroad-generatepdn/config.json
+md5 9c982a93a9cfff77c1fc10f4e4f02944 /home/ak_4682/s_w10/figs_v3/fp_v3/stdout.txt
+md5 be6387c752fb5e86c58e5290d9d98748 check_floorplan.py
+RESULT PASS pass 169 fail 0
