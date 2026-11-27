@@ -16,3 +16,5 @@ The error reports of all 4 runs are empty. The EM files give the current in each
 The voltage and EM CSV files (8 files) are not committed. EXTERNAL.txt lists them with their sha256.
 
 Not covered: currents from real switching activity and dynamic drop.
+
+Correction: each source sits at a met5 strap end, not only at the die edge. 106 of the 114 VDD and 104 of the 110 VSS sources are within 30 um of the core edge; 8 VDD and 6 VSS sources lie inside the core. The results above are unchanged.

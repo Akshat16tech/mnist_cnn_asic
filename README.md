@@ -38,7 +38,7 @@ For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTAT
 | Clock | 15.5 ns at 9 corners; worst setup reaches 0 at 14.7466 ns (max_ss, reg to reg) | corner_set_s2b_2026-11-20, period_sweep_s2b_2026-11-19 |
 | Worst slack | setup +0.7534 ns (max_ss), hold +0.0643 ns (max_ff), TNS 0 | sta_est_9corner_s2b_2026-10-30 |
 | Physical checks | route, KLayout and Magic DRC, XOR, antenna 0 (615 diodes); LVS 24,468 devices and 24,320 nets match | drc_record_s2b_2026-11-20, lvs_transistor_s2b_2026-11-20 |
-| IR drop | 1.79 mV worst static on VDD, edge-fed, ff 1.95 V | ir_em_s2b_2026-10-30 |
+| IR drop | 1.79 mV worst static on VDD, sources at the met5 strap ends, ff 1.95 V | ir_em_s2b_2026-10-30 |
 | Latency | 347,627 clocks, 5.3882 ms per image, 185.6 images per second | activity_power_s2b_2026-11-18 |
 | Power | 41.159 mW average at nom_tt from switching activity, 221.77 uJ per image | activity_power_s2b_2026-11-18 |
 | Accuracy | 99.03 % on the 10,000 test images (INT8 model, same as FP32) | accuracy_fp32_10k_2026-10-28 |

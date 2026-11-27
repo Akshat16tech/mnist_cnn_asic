@@ -27,3 +27,5 @@ results.csv holds one row per image, parsed from the RESULT line of each run log
 | run_v11u_b3.out | 7 | 493-499 | 2026-11-26 20:22:37 | 2026-11-26 20:47:04 |
 
 Image 0 is the smoke run of 25 Nov (run_v11u_smoke.out, 2026-11-25 23:14:47). a2 and b2 stopped when Windows restarted at 20:06 on 26 Nov; a3 and b3 resumed from the next image.
+
+Partial folders: images 36 and 285 were stopped at 01:15 on 26 Nov and images 243 and 493 by the Windows restart at 20:06. Each is kept in ~/s_v11u with _killed_ and the stop time in its name, and each was rerun from the start by the next run (a2, b2, a3, b3). Their partial output is not used.

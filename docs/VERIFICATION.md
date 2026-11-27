@@ -71,13 +71,17 @@ without them fails.
 
 ## Last full run
 
-2026-10-21 and 2026-10-22, on the RTL with the AXI fix: test_mac 7/7, test_mac_trace
-1/1, test_axi 8/8, test_weight_buffer 2/2, test_conv 5/5, test_fc 4/4, test_pool 5/5,
-test_real_mnist 6 passed and 1 skipped with 50 of 50 images matching the golden digit,
-test_coverage_gaps 3/3, test_layer_cycles 1/1, and test_gls_list passed on images 0,
-1 and 2. The 500-image run of 2026-10-22 on the same RTL gives 497 of 500, the same three
-misses as before the fix and every digit equal to the golden model
-(docs/evidence/regression_500_2026-10-22.log).
+2026-11-26, every tb Makefile on a fresh clone of 49170e8, one entry at a time
+(docs/evidence/tb_rerun_49170e8_2026-11-26): test_mac 7/7, test_mac_trace 1/1,
+test_mac_unit 1/1, test_axi 8/8, test_weight_buffer 2/2, test_conv 5/5, test_fc 4/4,
+test_pool 5/5, test_real_mnist 6 passed and 1 skipped with 50 of 50 images matching the
+golden digit, test_coverage_gaps 3/3, test_layer_cycles 1/1, test_scoreboard 1/1 and
+test_assert 1/1. test_mac_unit failed as first written: its drain loop read the
+accumulator one cycle early. The fix adds await ReadOnly() to the test; the RTL is
+unchanged. test_gls_list was not part of this rerun; it passed on images 0, 1 and 2 in
+the run of 2026-10-21 and 2026-10-22. The 500-image run of 2026-10-22 on the RTL with the
+AXI fix gives 497 of 500, the same three misses as before the fix and every digit equal
+to the golden model (docs/evidence/regression_500_2026-10-22.log).
 
 ## Gate level
 
