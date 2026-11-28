@@ -1,0 +1,57 @@
+INFO die um [0.0, 0.0, 2084.08, 2058.56] core um [30.36, 32.64, 2053.44, 2026.4] instances 176836
+PASS run tcl FFLIB as stated in the footer
+PASS run tcl SRAMLIB as stated in the footer
+PASS run tcl SPEF as stated in the footer
+PASS run tcl ODB as stated in the footer
+PASS run tcl VDDV as stated in the footer
+PASS run tcl MODE as stated in the footer
+PASS VDD csv sha256 9b77b3554649cd68 equals EXTERNAL.txt
+PASS VDD rows 176836, odb instances 176836, footer 176836
+PASS VDD csv instance set equals odb instance set, no duplicates (176836 unique)
+PASS VDD every csv terminal is an odb terminal of that instance on VDD (bad 0); terminals {'VPWR': 176825, 'vccd1': 11}
+PASS VDD worst 1.9890 mV, PSM log 1.99e-03 V
+PASS VDD worst 1.989 mV equals footer 1.989
+INFO VDD mean drop over csv points 1.0665 mV, PSM log average 1.04e-03 V (not compared: PSM averages grid nodes)
+PASS VDD worst point 1104.69 1177.76 on _15533_ VPWR sky130_fd_sc_hd__a21oi_2 PLACED, inside its bbox True
+PASS VDD sram rows 11 (footer 11), terminals ['vccd1']
+INFO VDD sram terminal drop 0.745 to 1.391 mV
+PASS VDD sources 106: left/right 106, inside 0, top/bottom 0 (footer [106, 0], 0); nearest-edge distance edge group max 46.68 um, inside group min None um; source voltage [1.95]
+PASS VDD split does not depend on the 100 um threshold (gap 46.68 to None um)
+PASS VSS csv sha256 aac96a7ae2356003 equals EXTERNAL.txt
+PASS VSS rows 176836, odb instances 176836, footer 176836
+PASS VSS csv instance set equals odb instance set, no duplicates (176836 unique)
+PASS VSS every csv terminal is an odb terminal of that instance on VSS (bad 0); terminals {'VGND': 176825, 'vssd1': 11}
+PASS VSS worst 2.0010 mV, PSM log 2.00e-03 V
+PASS VSS worst 2.001 mV equals footer 2.001
+INFO VSS mean drop over csv points 1.0824 mV, PSM log average 1.05e-03 V (not compared: PSM averages grid nodes)
+PASS VSS worst point 1110.44 1115.20 on fanout776 VGND sky130_fd_sc_hd__buf_4 PLACED, inside its bbox True
+PASS VSS sram rows 11 (footer 11), terminals ['vssd1']
+INFO VSS sram terminal drop 0.706 to 1.417 mV
+PASS VSS sources 104: left/right 104, inside 0, top/bottom 0 (footer [104, 0], 0); nearest-edge distance edge group max 46.68 um, inside group min None um; source voltage [0.0]
+PASS VSS split does not depend on the 100 um threshold (gap 46.68 to None um)
+PASS srams odb 11 def 11 footer 11
+PASS u_feat_buf.g_sram[0].u_sram def N odb N box from def+lef vs odb max diff 0.0000 um, figure box diff 0.0000 um
+PASS u_feat_buf.g_sram[1].u_sram def N odb N box from def+lef vs odb max diff 0.0000 um, figure box diff 0.0000 um
+PASS u_feat_buf.g_sram[2].u_sram def N odb N box from def+lef vs odb max diff 0.0000 um, figure box diff 0.0000 um
+PASS u_feat_buf.g_sram[3].u_sram def FS odb FS box from def+lef vs odb max diff 0.0000 um, figure box diff 0.0000 um
+PASS u_feat_buf.g_sram[4].u_sram def FN odb FN box from def+lef vs odb max diff 0.0000 um, figure box diff 0.0000 um
+PASS u_feat_buf.g_sram[5].u_sram def FN odb FN box from def+lef vs odb max diff 0.0000 um, figure box diff 0.0000 um
+PASS u_feat_buf.g_sram[6].u_sram def FN odb FN box from def+lef vs odb max diff 0.0000 um, figure box diff 0.0000 um
+PASS u_feat_buf.g_sram[7].u_sram def S odb S box from def+lef vs odb max diff 0.0000 um, figure box diff 0.0000 um
+PASS u_img_buf.u_sram def FS odb FS box from def+lef vs odb max diff 0.0000 um, figure box diff 0.0000 um
+PASS u_weight_buf.g_sram[0].u_sram def N odb N box from def+lef vs odb max diff 0.0000 um, figure box diff 0.0000 um
+PASS u_weight_buf.g_sram[1].u_sram def N odb N box from def+lef vs odb max diff 0.0000 um, figure box diff 0.0000 um
+PASS VDD figure stdout VDD points 176836 worst 1.989
+PASS VSS figure stdout VSS points 176836 worst 2.001
+== inputs
+md5 11fa7007902d451ee2a77519ad61b256 /home/ak_4682/s_w10/odb_dump_s2b.txt
+md5 e33d9895ec5720afd4f98440488ee624 /home/ak_4682/s_w10/ev_ir210b/ir_em_s2b_210_2026-11-28/EXTERNAL.txt
+md5 1a93bc59dc781acd833ce7abeb19719a /home/ak_4682/s_w10/ev_ir210b/ir_em_s2b_210_2026-11-28/ir_edge210_r2.log
+md5 a6d2c46ea148c8fb49d7fc5e1814135a /home/ak_4682/s_w10/ev_ir210b/ir_em_s2b_210_2026-11-28/ir_edge210_r2.tcl
+md5 063b9d72fea1157303aa77ba429592b3 /home/ak_4682/OpenLane/pdks/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef
+md5 c3fca471c29ab0cd750f9005d7857f4d pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def
+md5 5bc5eb8f72126d8f798a52f5687ae9db /home/ak_4682/s_w10/ev_ir210b/ir_em_s2b_210_2026-11-28/vsrc_edge_VDD.loc
+md5 02c97af863ee5c098b980c5fb2f8d43e /home/ak_4682/s_w10/ev_ir210b/ir_em_s2b_210_2026-11-28/vsrc_edge_VSS.loc
+md5 278fb899b51fa27d5ce771b2fb70cca3 /home/ak_4682/s_w10/figs_v7/ir_v7/stdout.txt
+md5 4606f7c97ef46f8db31e97949d077402 check_ir.py
+RESULT PASS pass 40 fail 0

@@ -1,0 +1,86 @@
+UNITS 1000.0 wires 33676 vias 48515 nets [('VDD', 'POWER'), ('VSS', 'GROUND')]
+INTERIOR VDD x 1526.680 y 542.300 core_dist 509.66 on_layers met5
+  SHAPE net VDD layer met5 shape STRIPE width 3.00 rect 1525.180 540.800 2048.180 543.800
+  NEAREST_END met4 8.850 um at 1526.680 551.150 shape STRIPE
+  NEAREST_END met5 1.500 um at 1525.180 542.300 shape STRIPE
+INTERIOR VDD x 1526.680 y 1025.100 core_dist 526.76 on_layers met4,met5
+  SHAPE net VDD layer met5 shape STRIPE width 3.00 rect 1525.180 1023.600 1923.580 1026.600
+  SHAPE net VDD layer met4 shape STRIPE width 3.00 rect 1525.180 551.150 1528.180 1521.490
+  VIA net VDD seg_layer met4 via via5_6_3000_3000_1_1_1600_1600 at 1526.680 1025.100
+  VIA net VDD seg_layer met3 via via4_5_3000_480_1_7_400_400 at 1526.680 1025.440
+  VIA net VDD seg_layer met2 via via3_4_3000_480_1_7_400_400 at 1526.680 1025.440
+  VIA net VDD seg_layer met1 via via2_3_3000_480_1_9_320_320 at 1526.680 1025.440
+  NEAREST_END met4 40.963 um at 1566.680 1016.270 shape STRIPE
+  NEAREST_END met5 1.500 um at 1525.180 1025.100 shape STRIPE
+INTERIOR VDD x 1922.080 y 1025.100 core_dist 131.36 on_layers met5
+  SHAPE net VDD layer met5 shape STRIPE width 3.00 rect 1525.180 1023.600 1923.580 1026.600
+  NEAREST_END met4 9.956 um at 1926.680 1016.270 shape STRIPE
+  NEAREST_END met5 1.500 um at 1923.580 1025.100 shape STRIPE
+INTERIOR VDD x 566.680 y 542.300 core_dist 509.66 on_layers met5
+  SHAPE net VDD layer met5 shape STRIPE width 3.00 rect 45.180 540.800 568.180 543.800
+  NEAREST_END met4 8.850 um at 566.680 551.150 shape STRIPE
+  NEAREST_END met5 1.500 um at 568.180 542.300 shape STRIPE
+INTERIOR VDD x 571.380 y 1511.300 core_dist 515.10 on_layers met5
+  SHAPE net VDD layer met5 shape STRIPE width 3.00 rect 45.180 1509.800 572.880 1512.800
+  NEAREST_END met4 45.029 um at 526.680 1505.870 shape STRIPE
+  NEAREST_END met5 1.500 um at 572.880 1511.300 shape STRIPE
+INTERIOR VDD x 1526.680 y 1511.300 core_dist 515.10 on_layers met4,met5
+  SHAPE net VDD layer met5 shape STRIPE width 3.00 rect 1525.180 1509.800 2052.880 1512.800
+  SHAPE net VDD layer met4 shape STRIPE width 3.00 rect 1525.180 551.150 1528.180 1521.490
+  VIA net VDD seg_layer met4 via via5_6_3000_3000_1_1_1600_1600 at 1526.680 1511.300
+  NEAREST_END met4 10.190 um at 1526.680 1521.490 shape STRIPE
+  NEAREST_END met5 1.500 um at 1525.180 1511.300 shape STRIPE
+INTERIOR VDD x 571.380 y 1025.100 core_dist 541.02 on_layers met5
+  SHAPE net VDD layer met5 shape STRIPE width 3.00 rect 45.180 1023.600 572.880 1026.600
+  NEAREST_END met4 45.564 um at 526.680 1016.270 shape STRIPE
+  NEAREST_END met5 1.500 um at 572.880 1025.100 shape STRIPE
+INTERIOR VDD x 1926.680 y 1025.100 core_dist 126.76 on_layers met4,met5
+  SHAPE net VDD layer met5 shape STRIPE width 3.00 rect 1925.180 1023.600 2052.880 1026.600
+  SHAPE net VDD layer met4 shape STRIPE width 3.00 rect 1925.180 1016.270 1928.180 1039.130
+  VIA net VDD seg_layer met4 via via5_6_3000_3000_1_1_1600_1600 at 1926.680 1025.100
+  VIA net VDD seg_layer met3 via via4_5_3000_480_1_7_400_400 at 1926.680 1025.440
+  VIA net VDD seg_layer met2 via via3_4_3000_480_1_7_400_400 at 1926.680 1025.440
+  VIA net VDD seg_layer met1 via via2_3_3000_480_1_9_320_320 at 1926.680 1025.440
+  NEAREST_END met4 8.830 um at 1926.680 1016.270 shape STRIPE
+  NEAREST_END met5 1.500 um at 1925.180 1025.100 shape STRIPE
+COUNT VDD points 114 interior 8
+INTERIOR VSS x 1526.680 y 1031.900 core_dist 526.76 on_layers met5
+  SHAPE net VSS layer met5 shape STRIPE width 3.00 rect 1525.180 1030.400 1923.580 1033.400
+  NEAREST_END met4 45.437 um at 1571.380 1040.050 shape STRIPE
+  NEAREST_END met5 1.500 um at 1525.180 1031.900 shape STRIPE
+INTERIOR VSS x 1922.080 y 1031.900 core_dist 131.36 on_layers met5
+  SHAPE net VSS layer met5 shape STRIPE width 3.00 rect 1525.180 1030.400 1923.580 1033.400
+  NEAREST_END met4 11.872 um at 1931.380 1039.280 shape STRIPE
+  NEAREST_END met5 1.500 um at 1923.580 1031.900 shape STRIPE
+INTERIOR VSS x 571.380 y 1518.100 core_dist 508.30 on_layers met4,met5
+  SHAPE net VSS layer met5 shape STRIPE width 3.00 rect 45.180 1516.600 572.880 1519.600
+  SHAPE net VSS layer met4 shape STRIPE width 3.00 rect 569.880 551.150 572.880 2026.640
+  VIA net VSS seg_layer met4 via via5_6_3000_3000_1_1_1600_1600 at 571.380 1518.100
+  VIA net VSS seg_layer met3 via via4_5_3000_480_1_7_400_400 at 571.380 1517.760
+  VIA net VSS seg_layer met2 via via3_4_3000_480_1_7_400_400 at 571.380 1517.760
+  VIA net VSS seg_layer met1 via via2_3_3000_480_1_9_320_320 at 571.380 1517.760
+  NEAREST_END met4 40.143 um at 531.380 1521.490 shape STRIPE
+  NEAREST_END met5 1.500 um at 572.880 1518.100 shape STRIPE
+INTERIOR VSS x 1526.680 y 1518.100 core_dist 508.30 on_layers met5
+  SHAPE net VSS layer met5 shape STRIPE width 3.00 rect 1525.180 1516.600 2052.880 1519.600
+  NEAREST_END met4 35.462 um at 1491.380 1521.490 shape STRIPE
+  NEAREST_END met5 1.500 um at 1525.180 1518.100 shape STRIPE
+INTERIOR VSS x 571.380 y 1031.900 core_dist 541.02 on_layers met4,met5
+  SHAPE net VSS layer met5 shape STRIPE width 3.00 rect 45.180 1030.400 572.880 1033.400
+  SHAPE net VSS layer met4 shape STRIPE width 3.00 rect 569.880 551.150 572.880 2026.640
+  VIA net VSS seg_layer met4 via via5_6_3000_3000_1_1_1600_1600 at 571.380 1031.900
+  NEAREST_END met4 40.822 um at 531.380 1040.050 shape STRIPE
+  NEAREST_END met5 1.500 um at 572.880 1031.900 shape STRIPE
+INTERIOR VSS x 1926.680 y 1031.900 core_dist 126.76 on_layers met5
+  SHAPE net VSS layer met5 shape STRIPE width 3.00 rect 1925.180 1030.400 2052.880 1033.400
+  NEAREST_END met4 8.750 um at 1931.380 1039.280 shape STRIPE
+  NEAREST_END met5 1.500 um at 1925.180 1031.900 shape STRIPE
+COUNT VSS points 110 interior 6
+ALL_POINTS_ON VDD met1 12
+ALL_POINTS_ON VDD met4 7
+ALL_POINTS_ON VDD met5 114
+ALL_POINTS_ON VSS met1 12
+ALL_POINTS_ON VSS met2 3
+ALL_POINTS_ON VSS met3 3
+ALL_POINTS_ON VSS met4 54
+ALL_POINTS_ON VSS met5 110

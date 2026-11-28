@@ -38,7 +38,7 @@ A repeat run of the same configuration on the same machine gave byte-identical n
 
 ## Power grid and routing
 
-met1 rails 0.48 um; met4 vertical and met5 horizontal straps, 3.0 um wide at a 40 um pitch, from custom_pdn_cfg.tcl; the SRAM power pins connect to VDD and VSS. Static IR drop is 1.79 mV worst on VDD and 1.73 mV on VSS with sources at the met5 strap ends at ff 1.95 V, 3.52 mV of a 30 mV static share (ir_em_s2b_2026-10-30, ir_budget_s2b_2026-11-19). Worst EM is via4 with one cut at 46.3 % of the tech LEF limit.
+met1 rails 0.48 um; met4 vertical and met5 horizontal straps, 3.0 um wide at a 40 um pitch, from custom_pdn_cfg.tcl; the SRAM power pins connect to VDD and VSS. Static IR drop is 1.99 mV worst on VDD and 2.00 mV on VSS (worst of 3 runs, VSS 1.983 to 2.001 mV, VDD 1.989 mV in all 3) with the 210 sources at the met5 strap ends on the left and right core edges at ff 1.95 V, 3.99 mV of a 30 mV static share (ir_em_s2b_210_2026-11-28, ir_budget_s2b_2026-11-19); the earlier 224-source model gave 3.52 mV. Worst EM, measured on the 224-source model, is via4 with one cut at 46.3 % of the tech LEF limit.
 
 GRT_LAYER_ADJUSTMENTS is 0.99 on li1 and 0.3 on met1 to met5, set in config_final_t1550.json; the PDK list is 0.99 then 0 on every metal, which had global routing assume full track capacity. GRT_ADJUSTMENT is not set; the per-layer list overrides it (DECISIONS.md LIM-04).
 

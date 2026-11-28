@@ -18,4 +18,6 @@ s2b has the largest edge drop of the five: 1.79 mV on VDD, 1.99 % of 90 mV (5 % 
 
 The project budget for static drop in ir_budget_s2b_2026-11-19 is 30 mV; s2b uses 3.52 mV of it (VDD drop plus VSS bounce), 11.7 %.
 
+Note (2026-11-28): the s2b values above come from the 224-source model of ir_em_s2b_2026-10-30. With its 14 sources at met5 strap breaks inside the core left out (ir_em_s2b_210_2026-11-28), s2b gives 1.989 mV on VDD in all 3 runs and 1.983 to 2.001 mV on VSS over 3 runs, 3.99 mV of the 30 mV share at the worst.
+
 Not separated: how much of each change comes from the floorplan, the clock period and the switching power. The power at ff 1.95 V is recorded only for p63_19ns_eco (36.621 mW) and so_ef854d9_eco2 (22.813 mW) in these folders.

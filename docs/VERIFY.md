@@ -11,7 +11,7 @@ a few seconds from a clone; it reads files only.
 | Zero setup at 14.7466 ns, max_ss, reg to reg | period_sweep_s2b_2026-11-19/README.md | `max_ss_100C_1v60 \| reg2reg \| 14.7466` | the sweep SDCs in down/ |
 | 615 antenna diodes | drc_record_s2b_2026-11-20/diode_counts.txt | `615 pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def` | a count of diode cells in the final DEF |
 | LVS, 24,468 devices on both sides | lvs_transistor_s2b_2026-11-20/run/lvs4b.log.txt | `Circuit 1 contains 24468 devices, Circuit 2 contains 24468 devices.` | lvs4b.sh, Magic 8.3.489 extraction and Netgen |
-| Static IR 1.79 mV, strap-end sources, ff 1.95 V | ir_em_s2b_2026-10-30/ir_edge_default.log | `Worstcase IR drop: 1.79e-03 V` | ir_edge_default.tcl, OpenROAD PSM |
+| Static IR 2.00 mV on VSS, 210 core-edge strap-end sources, ff 1.95 V, run 2 of 3 | ir_em_s2b_210_2026-11-28/ir_edge210_r2.log | `Worstcase IR drop: 2.00e-03 V` | ir_edge210_r2.tcl, OpenROAD PSM |
 | 347,627 clocks, 5.3882 ms, 221.77 uJ, 41.159 mW | activity_power_s2b_2026-11-18/run_g10sdf.out | `start to done 347627 clocks = 5.3882 ms; energy 221.77 uJ per inference; average 41.159 mW` | power/energy2.py on the SDF simulation of image 0 |
 | 99.03 % on 10,000 images, FP32 and INT8 | accuracy_fp32_10k_2026-10-28/summary.txt | `FP32 correct 9903 / 10000 = 99.03 %` and `INT8 golden correct 9903 / 10000` | fp32_eval_v1.py |
 | 2,810 hold cells | hold_attribution_s2b_2026-11-20/hold_class.txt | `hold paths 2810` | hold_class.py on the final netlist |

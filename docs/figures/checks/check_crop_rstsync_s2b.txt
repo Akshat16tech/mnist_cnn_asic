@@ -1,0 +1,32 @@
+PASS render log has CROP_RENDERED, window [339.92, 2009.52, 370.32, 2026.96]
+PASS label window equals render window
+PASS labels 3, expected 3
+PASS _29161_ in DEF as sky130_fd_sc_hd__dfstp_1 at 345.920 2015.520 FS, label box 345.920 2015.520 355.580 2018.240 inside the window True
+PASS hold148 in DEF as sky130_fd_sc_hd__dlygate4sd3_1 at 356.040 2015.520 FS, label box 356.040 2015.520 359.720 2018.240 inside the window True
+PASS _29162_ in DEF as sky130_fd_sc_hd__dfstp_2 at 354.660 2018.240 N, label box 354.660 2018.240 364.320 2020.960 inside the window True
+PASS netlist _29161__3188.LO = net3188 (expected net3188)
+PASS netlist _29161_.D = net3188 (expected net3188)
+PASS netlist _29161_.Q = u_rst_sync.sync_ff[0] (expected u_rst_sync.sync_ff[0])
+PASS netlist hold148.A = u_rst_sync.sync_ff[0] (expected u_rst_sync.sync_ff[0])
+PASS netlist hold148.X = net3379 (expected net3379)
+PASS netlist _29162_.D = net3379 (expected net3379)
+PASS netlist _29162_.Q = rst_synced (expected rst_synced)
+PASS netlist _29161_.CLK = clknet_leaf_59_clk (expected clknet_leaf_59_clk)
+PASS netlist _29162_.CLK = clknet_leaf_59_clk (expected clknet_leaf_59_clk)
+PASS netlist _29161_.SET_B = _00062_ (expected _00062_)
+PASS netlist _29162_.SET_B = _00063_ (expected _00063_)
+PASS netlist _14607_.A = net1 (expected net1)
+PASS netlist _14607_.Y = _00062_ (expected _00062_)
+PASS netlist _28687_.A = net1 (expected net1)
+PASS netlist _28687_.Y = _00063_ (expected _00063_)
+PASS render shows exactly the 16 drawing and cut layers 64/20 65/20 65/44 66/20 66/44 67/20 67/44 68/20 68/44 69/20 69/44 70/20 70/44 71/20 71/44 72/20
+PASS areaid.diode 81/23, labels and pins hidden
+PASS key has 16 swatches, each the .lyp fill colour of its layer
+PASS GDS sha256 1fcb24d6a591cd39, record 1fcb24d6a591cd39
+md5 c4b9d8c852ef93cdb65a5721096a2530 /home/ak_4682/s_w10/crops_v2/render_v2.log
+md5 25034f53ac1e424b8ee45792da05fce7 /home/ak_4682/s_w10/crops_v3/rst_label_v3.stdout
+md5 c3fca471c29ab0cd750f9005d7857f4d pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def
+md5 d2fff797dae9c491581f676a78e8985c /home/ak_4682/s_w10/crops_v3/fig_crop_rstsync_s2b.png
+md5 f2709732c7e5ab8226b5c33e66ca091e pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v
+md5 db0ad8bcdf239f12359da676df51fce5 check_crops.py
+RESULT PASS pass 25 fail 0

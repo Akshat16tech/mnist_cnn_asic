@@ -1,0 +1,26 @@
+PASS VDD points and interior (114, 8), expect (114, 8)
+PASS VSS points and interior (110, 6), expect (110, 6)
+PASS VDD points on met5 114 of 114
+PASS VSS points on met5 110 of 110
+PASS interior blocks 14, expect 14
+PASS VDD (1526.680, 542.300) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 8.850 um
+PASS VDD (1526.680, 1025.100) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 40.963 um
+PASS VDD (1922.080, 1025.100) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 9.956 um
+PASS VDD (566.680, 542.300) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 8.850 um
+PASS VDD (571.380, 1511.300) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 45.029 um
+PASS VDD (1526.680, 1511.300) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 10.190 um
+PASS VDD (571.380, 1025.100) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 45.564 um
+PASS VDD (1926.680, 1025.100) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 8.830 um
+PASS VSS (1526.680, 1031.900) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 45.437 um
+PASS VSS (1922.080, 1031.900) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 11.872 um
+PASS VSS (571.380, 1518.100) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 40.143 um
+PASS VSS (1526.680, 1518.100) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 35.462 um
+PASS VSS (571.380, 1031.900) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 40.822 um
+PASS VSS (1926.680, 1031.900) on met5, nearest met5 end 1.500 um (half the 3.00 um strap), nearest met4 end 8.750 um
+PASS interior sources: nearest left or right die edge 157.40 um, footer says 157.4 or more
+md5 7457e5bec38ce725e8b0adce80a757c1 /home/ak_4682/s_w10/chk_ir2/vsrc_layer_s2b.txt
+md5 868518ab2440e4cd7362db98e63f9aac docs/evidence/ir_em_s2b_2026-10-30/vsrc_edge_VDD.loc
+md5 fc515902b2c1d8dab88bf957b974d587 docs/evidence/ir_em_s2b_2026-10-30/vsrc_edge_VSS.loc
+md5 c3fca471c29ab0cd750f9005d7857f4d pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def
+md5 f207f51f977f6fdeea732a9e26848bee /home/ak_4682/s_w10/chk_ir3/check_vsrc_layer.py
+RESULT 20 pass 0 fail

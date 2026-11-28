@@ -1,0 +1,6 @@
+2026-11-28 11:06:30 windows temp: C:\Users\AKSHAT\AppData\Local\Temp (/mnt/c/Users/AKSHAT/AppData/Local/Temp)
+2026-11-28 11:06:32 guard: ac=Online lid_ac=0x00000000
+2026-11-28 11:06:34 keep-awake ON confirmed (Windows log /mnt/c/Users/AKSHAT/AppData/Local/Temp/keepawake_ir210_rep.log)
+2026-11-28 11:06:34 launched pgid 179460: bash -c cd /home/ak_4682/mnist_cnn_asic && for r in r2 r3; do echo "== run $r $(date +%T)"; flock /tmp/pd_core4.lock taskset -c 3 openroad -no_init -no_splash -exit /home/ak_4682/ir_s2b_2026-11-28/edge210_$r/ir_edge210.tcl > /home/ak_4682/ir_s2b_2026-11-28/edge210_$r/psm.log 2>&1; echo "run $r rc $? $(date +%T)"; done
+2026-11-28 11:06:34 watcher started on group 179460
+2026-11-28 11:09:09 group 179460 ended; keep-awake flag removed

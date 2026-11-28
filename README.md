@@ -14,7 +14,7 @@ Signed off here means all of the following, each with its evidence folder under 
 
 - Setup and hold met at the 9 PDK corners with propagated clocks and OCV derate: worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0. The SRAM timing at the SS and FF corners comes from estimate libraries; the SRAM was never characterized at those corners.
 - Route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna all 0. LVS matches at transistor level for the standard cells, with the SRAMs, tie cells and diodes matched by pins.
-- Static IR 3.52 mV (1.79 mV VDD drop plus 1.73 mV VSS bounce), 11.7 % of the 30 mV static share of a 90 mV budget.
+- Static IR 3.99 mV (1.99 mV VDD drop plus 2.00 mV VSS bounce, worst of 3 runs, VSS 1.983 to 2.001 mV, VDD 1.989 mV in all 3), 13.3 % of the 30 mV static share of a 90 mV budget, with the 210 sources at the met5 strap ends on the left and right core edges. The earlier 224-source model, which also fed 14 strap breaks inside the core, gave 3.52 mV.
 - The RTL gives the INT8 model's digit on all 10,000 test images, and the routed netlist with signoff SDF gives the right digit on 50 images at max_ss and the same 50 at min_ff, with 0 X reads by the host and no timing violation.
 - Synthesis and routed netlists are proven equivalent; RTL to synthesis is proven for all 6,092 checks.
 
@@ -38,7 +38,7 @@ For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTAT
 | Clock | 15.5 ns at 9 corners; worst setup reaches 0 at 14.7466 ns (max_ss, reg to reg) | corner_set_s2b_2026-11-20, period_sweep_s2b_2026-11-19 |
 | Worst slack | setup +0.7534 ns (max_ss), hold +0.0643 ns (max_ff), TNS 0 | sta_est_9corner_s2b_2026-10-30 |
 | Physical checks | route, KLayout and Magic DRC, XOR, antenna 0 (615 diodes); LVS 24,468 devices and 24,320 nets match | drc_record_s2b_2026-11-20, lvs_transistor_s2b_2026-11-20 |
-| IR drop | 1.79 mV worst static on VDD, sources at the met5 strap ends, ff 1.95 V | ir_em_s2b_2026-10-30 |
+| IR drop | 2.00 mV worst static, VSS bounce at fanout776 (3 runs, VSS 1.983 to 2.001 mV, VDD 1.989 mV in all 3), 210 sources at the met5 strap ends on the left and right core edges, ff 1.95 V (1.79 mV with the earlier 224-source model) | ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30 |
 | Latency | 347,627 clocks, 5.3882 ms per image, 185.6 images per second | activity_power_s2b_2026-11-18 |
 | Power | 41.159 mW average at nom_tt from switching activity, 221.77 uJ per image | activity_power_s2b_2026-11-18 |
 | Accuracy | 99.03 % on the 10,000 test images (INT8 model, same as FP32) | accuracy_fp32_10k_2026-10-28 |
@@ -104,7 +104,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 1. SRAM timing at the SS and FF corners comes from estimate libraries (the TT library scaled by 1.93 and 0.62); the SRAM was never characterized at SS or FF. The tightest SRAM path is setup from dout at +1.8718 ns at max_ss; with the SS estimate arcs doubled it is still +1.0904 ns (LIM-01).
 2. The cold corner ss_n40C_1v60 is outside the 9 and fails setup by 1.0869 ns at 15.5 ns; at that corner the design is specified at 16.6 ns.
 3. No crosstalk-aware timing. Doubling all coupling capacitance takes setup to -0.7838 ns at max_ss (si_coupling_s2b_2026-11-19).
-4. No dynamic IR analysis. Static IR is 1.79 mV; a hand estimate gives 25.92 mV per clock edge if the 4.427 nF of decap alone supplied the charge (decap_droop_s2b_2026-11-19).
+4. No dynamic IR analysis. Static IR is 2.00 mV worst (VSS, 3 runs, VSS 1.983 to 2.001 mV, VDD 1.989 mV in all 3); a hand estimate gives 25.92 mV per clock edge if the 4.427 nF of decap alone supplied the charge (decap_droop_s2b_2026-11-19).
 5. All 220 SRAM address pins exceed the vendor's 0.04 ns slew table (worst 0.0689 ns). The tables are flat across slew, so this is waived with a bound (W-SLEW in docs/WAIVERS.md).
 6. The clock pin sits at the north-edge corner, so the root net is about 2,000 um; moving it above the root buffer moved the mean flop clock arrival by about 0.01 ns at most (D-074). SRAM clock-pin slew is 0.5164 ns against a 0.35 ns target that was never given to the flow (clock_record_s2b_2026-11-20).
 7. No clock gating. The 11 SRAMs draw 26.862 mW whatever the chip select, 55.2 % of the vectorless total, 26.6529 mW of it clock-pin energy (lowpower_case_s2b_2026-11-22).
