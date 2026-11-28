@@ -1,0 +1,338 @@
+input /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/43-openroad-resizertimingpostgrt/mnist_cnn_top.odb (sha 766918bb6af7921f); diode sky130_fd_sc_hd__diode_2; margin 25
+ECO: liberty read before read_db: sky130_fd_sc_hd__tt_025C_1v80.lib
+ECO: SRAM gate area annotated on 34 input pins
+ECO: split: 0 signal nets above 16 sinks
+ECO: split: 0 buffers inserted
+ECO: slew sram u_feat_buf.g_sram[4].u_sram/din0[4] (0.900000 at max_ss_100C_1v60) on net1182: eco_s0 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[0].u_sram/din0[6] (0.890000 at max_ss_100C_1v60) on net5734: eco_s1 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[4].u_sram/din0[3] (0.860000 at max_ss_100C_1v60) on net1187: eco_s2 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[7].u_sram/din0[7] (0.830000 at max_ss_100C_1v60) on net1166: eco_s3 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[0].u_sram/din0[7] (0.830000 at max_ss_100C_1v60) on net5735: eco_s4 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[5].u_sram/din0[4] (0.830000 at max_ss_100C_1v60) on net1182: eco_s5 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[4].u_sram/din0[2] (0.820000 at max_ss_100C_1v60) on net5703: eco_s6 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[1].u_sram/din0[6] (0.820000 at max_ss_100C_1v60) on net5734: eco_s7 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[7].u_sram/din0[5] (0.810000 at max_ss_100C_1v60) on net1176: eco_s8 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[3].u_sram/din0[5] (0.800000 at max_ss_100C_1v60) on net1178: eco_s9 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[4].u_sram/din0[5] (0.800000 at max_ss_100C_1v60) on net5704: eco_s10 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[0].u_sram/din0[2] (0.790000 at max_ss_100C_1v60) on net5730: eco_s11 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[0].u_sram/din0[1] (0.790000 at max_ss_100C_1v60) on net5729: eco_s12 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[5].u_sram/din0[3] (0.790000 at max_ss_100C_1v60) on net1187: eco_s13 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[1].u_sram/din0[7] (0.770000 at max_ss_100C_1v60) on net5735: eco_s14 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[0].u_sram/din0[0] (0.770000 at max_ss_100C_1v60) on net5728: eco_s15 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[5].u_sram/din0[2] (0.750000 at max_ss_100C_1v60) on net5703: eco_s16 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[4].u_sram/din0[0] (0.740000 at max_ss_100C_1v60) on net5701: eco_s17 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[5].u_sram/din0[5] (0.740000 at max_ss_100C_1v60) on net5704: eco_s18 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[0].u_sram/din0[5] (0.740000 at max_ss_100C_1v60) on net5733: eco_s19 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[0].u_sram/din0[4] (0.740000 at max_ss_100C_1v60) on net5732: eco_s20 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[3].u_sram/din0[3] (0.740000 at max_ss_100C_1v60) on net1188: eco_s21 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[1].u_sram/din0[2] (0.730000 at max_ss_100C_1v60) on net5730: eco_s22 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[1].u_sram/din0[1] (0.720000 at max_ss_100C_1v60) on net5729: eco_s23 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[7].u_sram/din0[6] (0.710000 at max_ss_100C_1v60) on net1171: eco_s24 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[3].u_sram/din0[7] (0.700000 at max_ss_100C_1v60) on net1168: eco_s25 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[1].u_sram/din0[0] (0.700000 at max_ss_100C_1v60) on net5728: eco_s26 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[7].u_sram/din0[0] (0.700000 at max_ss_100C_1v60) on net1201: eco_s27 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[1].u_sram/din0[5] (0.700000 at max_ss_100C_1v60) on net5733: eco_s28 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[4].u_sram/din0[1] (0.690000 at max_ss_100C_1v60) on net5702: eco_s29 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[5].u_sram/din0[0] (0.690000 at max_ss_100C_1v60) on net5701: eco_s30 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[4].u_sram/din0[7] (0.690000 at max_ss_100C_1v60) on net5706: eco_s31 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[7].u_sram/din0[4] (0.680000 at max_ss_100C_1v60) on net1181: eco_s32 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[1].u_sram/din0[4] (0.680000 at max_ss_100C_1v60) on net5732: eco_s33 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[3].u_sram/din0[2] (0.660000 at max_ss_100C_1v60) on net1193: eco_s34 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[0].u_sram/din0[3] (0.660000 at max_ss_100C_1v60) on net5731: eco_s35 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[5].u_sram/csb1 (0.650000 at max_ss_100C_1v60) on _00054_: eco_s36 (sky130_fd_sc_hd__buf_12) at edge L
+ECO: slew sram u_feat_buf.g_sram[4].u_sram/din0[6] (0.650000 at max_ss_100C_1v60) on net5705: eco_s37 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[5].u_sram/din0[7] (0.640000 at max_ss_100C_1v60) on net5706: eco_s38 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[5].u_sram/din0[1] (0.620000 at max_ss_100C_1v60) on net5702: eco_s39 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[1].u_sram/din0[3] (0.620000 at max_ss_100C_1v60) on net5731: eco_s40 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[5].u_sram/din0[6] (0.610000 at max_ss_100C_1v60) on net5705: eco_s41 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[7].u_sram/din0[3] (0.610000 at max_ss_100C_1v60) on net1186: eco_s42 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[3].u_sram/din0[4] (0.810000 at max_ss_100C_1v60) on net1183: eco_s43 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[3].u_sram/din0[6] (0.650000 at max_ss_100C_1v60) on net1173: eco_s44 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[2].u_sram/din0[0] (all_din0 at rule) on net1203: eco_s45 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[2].u_sram/din0[1] (all_din0 at rule) on net1198: eco_s46 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[2].u_sram/din0[2] (all_din0 at rule) on net1193: eco_s47 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[2].u_sram/din0[3] (all_din0 at rule) on net1188: eco_s48 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[2].u_sram/din0[4] (all_din0 at rule) on net1183: eco_s49 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[2].u_sram/din0[5] (all_din0 at rule) on net1178: eco_s50 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[2].u_sram/din0[6] (all_din0 at rule) on net1173: eco_s51 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[2].u_sram/din0[7] (all_din0 at rule) on net1168: eco_s52 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[3].u_sram/din0[0] (all_din0 at rule) on net1203: eco_s53 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[3].u_sram/din0[1] (all_din0 at rule) on net1198: eco_s54 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[6].u_sram/din0[0] (all_din0 at rule) on net1201: eco_s55 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[6].u_sram/din0[1] (all_din0 at rule) on net1196: eco_s56 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[6].u_sram/din0[2] (all_din0 at rule) on net1191: eco_s57 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[6].u_sram/din0[3] (all_din0 at rule) on net1186: eco_s58 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[6].u_sram/din0[4] (all_din0 at rule) on net1181: eco_s59 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[6].u_sram/din0[5] (all_din0 at rule) on net1176: eco_s60 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[6].u_sram/din0[6] (all_din0 at rule) on net1171: eco_s61 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[6].u_sram/din0[7] (all_din0 at rule) on net1166: eco_s62 (sky130_fd_sc_hd__buf_12) at edge B
+ECO: slew sram u_feat_buf.g_sram[7].u_sram/din0[1] (all_din0 at rule) on net1196: eco_s63 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sram u_feat_buf.g_sram[7].u_sram/din0[2] (all_din0 at rule) on net1191: eco_s64 (sky130_fd_sc_hd__buf_12) at edge T
+ECO: slew sramclk u_feat_buf.g_sram[4].u_sram/clk0 (0.620000 at max_ss_100C_1v60) on clknet_5_21__leaf_clk: eco_s65 (sky130_fd_sc_hd__clkbuf_16) at edge R
+ECO: slew sramclk u_feat_buf.g_sram[5].u_sram/clk0 (0.600000 at max_ss_100C_1v60) on clknet_5_21__leaf_clk: eco_s66 (sky130_fd_sc_hd__clkbuf_16) at edge R
+ECO: slew sramclk u_feat_buf.g_sram[2].u_sram/clk0 (diodes=11 at eco) on clknet_5_2__leaf_clk: eco_s67 (sky130_fd_sc_hd__clkbuf_16) at edge L
+ECO: slew sramclk u_feat_buf.g_sram[3].u_sram/clk1 (diodes=3 at eco) on clknet_5_10__leaf_clk: eco_s68 (sky130_fd_sc_hd__clkbuf_16) at edge R
+ECO: slew sramclk u_feat_buf.g_sram[3].u_sram/clk0 (diodes=3 at eco) on clknet_5_10__leaf_clk: eco_s69 (sky130_fd_sc_hd__clkbuf_16) at edge L
+ECO: slew net _05544_ driver _21602_ sky130_fd_sc_hd__a2111oi_1 -> sky130_fd_sc_hd__a2111oi_4 from row _21602_/Y (0.800000 ns at max_ss_100C_1v60)
+ECO: slew net wire421/A: _05544_ already handled
+ECO: slew net _11044_ driver _14622_ sky130_fd_sc_hd__a2111oi_1 -> sky130_fd_sc_hd__a2111oi_4 from row _14622_/Y (0.720000 ns at max_ss_100C_1v60)
+ECO: slew net wire655/A: _11044_ already handled
+ECO: slew net _13236_ driver _17540_ sky130_fd_sc_hd__nor4_1 -> sky130_fd_sc_hd__nor4_4 from row _17540_/Y (0.710000 ns at max_ss_100C_1v60)
+ECO: slew net max_cap25/A: _13236_ already handled
+ECO: slew net max_cap451/A: _13236_ already handled
+ECO: slew net _12570_ driver _16619_ sky130_fd_sc_hd__nor4_1 -> sky130_fd_sc_hd__nor4_4 from row _16619_/Y (0.710000 ns at max_ss_100C_1v60)
+ECO: slew net _16633_/B1: _12570_ already handled
+ECO: slew net wire53/A: _12570_ already handled
+ECO: slew net img_wr_addr_w\[1\] driver _29246_ (sky130_fd_sc_hd__dfxtp_4, no larger size) from row wire3018/A (0.640000 ns at max_ss_100C_1v60): eco_s74 next to the driver, 2 sinks moved
+ECO: slew net _05539_ driver _21596_ sky130_fd_sc_hd__o41ai_1 -> sky130_fd_sc_hd__o41ai_4 from row _21596_/Y (0.630000 ns at max_ss_100C_1v60)
+ECO: slew net wire140/A: _05539_ already handled
+ECO: slew net _15896_/A: img_wr_addr_w\[1\] already handled
+ECO: slew net _29246_/Q: img_wr_addr_w\[1\] already handled
+ECO: slew net _11033_ driver _14611_ sky130_fd_sc_hd__nor2_1 -> sky130_fd_sc_hd__nor2_8 from row _14619_/C (0.610000 ns at max_ss_100C_1v60)
+ECO: slew net _16803_/A2_N: _11033_ already handled
+ECO: slew net max_cap1240/A: _11033_ already handled
+ECO: slew net _14611_/Y: _11033_ already handled
+ECO: slew net _05232_ driver _21264_ sky130_fd_sc_hd__nor4_1 -> sky130_fd_sc_hd__nor4_4 from row _21264_/Y (0.610000 ns at nom_ss_100C_1v60)
+ECO: slew net _21265_/A2: _05232_ already handled
+ECO: slew net max_cap3/A: _05232_ already handled
+ECO: slew net _11879_ driver _15752_ sky130_fd_sc_hd__nor4b_1 -> sky130_fd_sc_hd__nor4b_4 from row _15752_/Y (0.610000 ns at nom_ss_100C_1v60)
+ECO: slew net _26469_/B1: _11879_ already handled
+ECO: slew net max_cap191/A: _11879_ already handled
+ECO: slew net _11365_ driver _15035_ sky130_fd_sc_hd__a2111oi_2 -> sky130_fd_sc_hd__a2111oi_4 from row max_cap72/A (0.600000 ns at max_ss_100C_1v60)
+ECO: slew net _15035_/Y: _11365_ already handled
+ECO: slew net _15070_/A: _11365_ already handled
+ECO: slew net _03494_ driver _19510_ sky130_fd_sc_hd__a211oi_1 -> sky130_fd_sc_hd__a211oi_4 from row _19513_/B1 (0.600000 ns at max_ss_100C_1v60)
+ECO: slew net _19510_/Y: _03494_ already handled
+ECO: slew net _05007_ driver _21036_ sky130_fd_sc_hd__nor3_1 -> sky130_fd_sc_hd__nor3_4 from row _21264_/C (0.680000 ns at min_ss_100C_1v60)
+ECO: slew net max_cap79/A: _05007_ already handled
+ECO: slew net _21036_/Y: _05007_ already handled
+ECO: slew net net5731 driver wire150 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[0].u_sram/din0[3] (0.640000 ns at max_ss_100C_1v60 (was eco_s35/A))
+ECO: slew net net5732 driver wire151 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[0].u_sram/din0[4] (0.630000 ns at max_ss_100C_1v60 (was eco_s20/A))
+ECO: slew net net1181 driver max_length1181 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[7].u_sram/din0[4] (0.630000 ns at max_ss_100C_1v60 (was eco_s32/A))
+ECO: slew net net1182 driver wire1182 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[4].u_sram/din0[4] (0.630000 ns at max_ss_100C_1v60 (was eco_s0/A))
+ECO: slew net _13177_ driver _17433_ sky130_fd_sc_hd__nor4b_1 -> sky130_fd_sc_hd__nor4b_4 from row _17433_/Y (0.630000 ns at nom_ss_100C_1v60)
+ECO: slew net max_cap344/A: _13177_ already handled
+ECO: slew net max_cap9/A: _13177_ already handled
+ECO: slew net _05779_ driver _22415_ sky130_fd_sc_hd__nor3_1 -> sky130_fd_sc_hd__nor3_4 from row _22416_/C1 (0.620000 ns at max_ss_100C_1v60)
+ECO: slew net _22415_/Y: _05779_ already handled
+ECO: slew net _11937_ driver _15892_ sky130_fd_sc_hd__nor4b_1 -> sky130_fd_sc_hd__nor4b_4 from row _15892_/Y (0.620000 ns at nom_ss_100C_1v60)
+ECO: slew net max_cap186/A: _11937_ already handled
+ECO: slew net max_cap765/A: _11937_ already handled
+ECO: slew net net5702 driver wire108 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[4].u_sram/din0[1] (0.610000 ns at max_ss_100C_1v60 (was eco_s29/A))
+ECO: slew net img_wr_addr_w\[2\] driver _29247_ (sky130_fd_sc_hd__dfxtp_4, no larger size) from row wire3017/A (0.610000 ns at max_ss_100C_1v60): eco_s90 next to the driver, 2 sinks moved
+ECO: slew net _08044_ driver _25088_ sky130_fd_sc_hd__nor3_1 -> sky130_fd_sc_hd__nor3_4 from row _25089_/C1 (0.610000 ns at max_ss_100C_1v60)
+ECO: slew net _25088_/Y: _08044_ already handled
+ECO: slew net net1166 driver max_length1166 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[7].u_sram/din0[7] (0.610000 ns at max_ss_100C_1v60 (was eco_s3/A))
+ECO: slew net net5735 driver wire159 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16 from row u_feat_buf.g_sram[0].u_sram/din0[7] (0.600000 ns at max_ss_100C_1v60 (was eco_s4/A))
+ECO: slew net u_feat_buf.rd_addr\[5\] driver _14974_ (sky130_fd_sc_hd__mux2_8, no larger size) from row wire574/A (0.600000 ns at max_ss_100C_1v60): eco_s94 next to the driver, 2 sinks moved
+ECO: slew buffers 95 (sram 65, net 3, sramclk 5, driver swaps 22)
+ECO: strike2 inserted addr 121 clk1 0
+ECO: strike2 net2620: diodes 0 mux4 0; groups 0 sizes ; driver fanout now 10
+ECO: strike2 inserts done; floating power pins 0
+ECO: slew_insert: sfk 216 after insert (addr 121 clk1 0)
+ECO: incremental GRT not available (off: swapMaster crashes in the incremental GRT callback, docs/DEBUG_JOURNAL.md D-041); full GRT after the swap
+ECO: swap load_slew130 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew131 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew132 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew3012 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew3013 sky130_fd_sc_hd__buf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew3014 sky130_fd_sc_hd__buf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew3015 sky130_fd_sc_hd__buf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew3117 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew3132 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew3136 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew3140 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew3146 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew3150 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew3154 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew3160 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew518 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew520 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew523 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew525 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew529 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew531 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew534 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew536 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew540 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew542 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew545 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew547 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew551 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew553 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew556 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew558 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew562 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew564 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew569 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew571 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew576 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew578 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew581 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew583 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew587 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew589 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew592 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew594 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew598 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew600 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew603 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew605 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew609 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew610 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew614 sky130_fd_sc_hd__clkbuf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew615 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew620 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew621 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew625 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew626 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew631 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew633 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew802 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew804 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew807 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew809 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew813 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew815 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew818 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew820 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew824 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew826 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew829 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew831 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew835 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew837 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew84 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew840 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew842 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew846 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew848 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew85 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew851 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew853 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew857 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew859 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew86 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew862 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew864 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew868 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew870 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew873 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew875 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew879 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew884 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew890 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew895 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew901 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew906 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew921 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew927 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew931 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap load_slew935 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire101 sky130_fd_sc_hd__clkbuf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire104 sky130_fd_sc_hd__clkbuf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire105 sky130_fd_sc_hd__clkbuf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire1974 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire1978 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire1981 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire1984 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire1987 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire1990 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire1993 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire1996 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire1998 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire2000 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire3010 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire3011 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire3016 sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire3017 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire3018 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire3019 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire3125 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire3149 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire3153 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire3159 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire517 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire519 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire522 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire524 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire528 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire530 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire533 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire535 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire539 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire541 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire544 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire546 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire550 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire552 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire555 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire557 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire561 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire563 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire568 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire570 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire575 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire577 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire580 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire582 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire586 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire588 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire591 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire593 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire597 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire599 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire604 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire608 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire611 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire616 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire622 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire624 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire627 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire632 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire79 sky130_fd_sc_hd__clkbuf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire80 sky130_fd_sc_hd__clkbuf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire801 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire803 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire806 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire808 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire812 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire814 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire817 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire819 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire82 sky130_fd_sc_hd__clkbuf_4 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire823 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire825 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire828 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire830 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire834 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire836 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire839 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire841 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire845 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire847 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire850 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire852 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire856 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire858 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire861 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire863 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire867 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire869 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire872 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire874 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire923 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire930 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swap wire934 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__buf_12
+ECO: swaps done (193 cells, split buffers 216, incremental GRT 0)
+ECO: diodes at start 490; floating power pins 0
+ECO: drt1 secs 3052 drc_lines 0
+ECO: antenna after drt1: 47
+ECO: loop1 secs 749 drc_lines 0
+ECO: antenna after loop 1: 1 (diodes 614)
+ECO: loop2 secs 574 drc_lines 0
+ECO: antenna after loop 2: 0 (diodes 615)
+ECO: final floating power pins: 0
+ECO: done antenna 0
+state: /home/ak_4682/s_231/r23_native_post/state_eco.json
+next: scripts/run_flow.sh <tag> --from Odb.RemoveRoutingObstructions -i /home/ak_4682/s_231/r23_native_post/state_eco.json   (with rc_calibration.env loaded)

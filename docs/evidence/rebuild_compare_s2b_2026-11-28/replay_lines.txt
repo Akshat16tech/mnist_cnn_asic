@@ -1,0 +1,19 @@
+# replay_s2b.sh log lines of the native replay launched 2026-11-28 06:10:50, copied from the terminal at 10:55; run_r23n_post.out was overwritten at 10:57 by a relaunch that stopped at "exists".
+replay: manifest: 18 files match
+replay: ECO input /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/43-openroad-resizertimingpostgrt/mnist_cnn_top.odb sha 766918bb6af7921f (10-29: 766918bb
+replay: names now:   DN rows 436 missing 0 insts 52390 nets 23885
+replay: names 10-29: DN rows 436 missing 0 insts 52390 nets 23885
+replay: names: all 436 rows match
+replay: DEF header lines differing (to COMPONENTS, ROW/TRACKS left out): 0
+replay: DEF strip list: none (no date or tool line in the 10-29 DEF)
+replay: DEF: byte-identical to the 10-29 step-43 DEF
+replay: guides: identical
+replay: midpoint tier 1: odb sha equal; count line equal
+replay: eco rc 0
+replay: same as 10-29: split: 0 buffers inserted
+replay: same as 10-29: slew buffers 95 (sram 65, net 3, sramclk 5, driver swaps 22)
+replay: same as 10-29: strike2 inserted addr 121 clk1 0
+replay: same as 10-29: slew_insert: sfk 216 after insert (addr 121 clk1 0)
+replay: same as 10-29: swaps done (193 cells, split buffers 216, incremental GRT 0)
+replay: same as 10-29: done antenna 0
+replay: summary lines differing from 10-29: 0

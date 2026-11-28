@@ -1,0 +1,117 @@
+== steps
+step names equal to record steps 19-29
+== final files
+same 18 differ 18 missing 0; new final files 36
+differ ./gds/mnist_cnn_top.gds non-date lines binary
+differ ./klayout_gds/mnist_cnn_top.klayout.gds non-date lines binary
+differ ./mag_gds/mnist_cnn_top.magic.gds non-date lines binary
+differ ./mag/mnist_cnn_top.mag non-date lines 2
+differ ./metrics.csv non-date lines 76
+differ ./metrics.json non-date lines 2
+differ ./sdf/max_ff_n40C_1v95/mnist_cnn_top__max_ff_n40C_1v95.sdf non-date lines 0
+differ ./sdf/max_ss_100C_1v60/mnist_cnn_top__max_ss_100C_1v60.sdf non-date lines 0
+differ ./sdf/max_tt_025C_1v80/mnist_cnn_top__max_tt_025C_1v80.sdf non-date lines 0
+differ ./sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf non-date lines 0
+differ ./sdf/min_ss_100C_1v60/mnist_cnn_top__min_ss_100C_1v60.sdf non-date lines 0
+differ ./sdf/min_tt_025C_1v80/mnist_cnn_top__min_tt_025C_1v80.sdf non-date lines 0
+differ ./sdf/nom_ff_n40C_1v95/mnist_cnn_top__nom_ff_n40C_1v95.sdf non-date lines 0
+differ ./sdf/nom_ss_100C_1v60/mnist_cnn_top__nom_ss_100C_1v60.sdf non-date lines 0
+differ ./sdf/nom_tt_025C_1v80/mnist_cnn_top__nom_tt_025C_1v80.sdf non-date lines 0
+differ ./spef/max/mnist_cnn_top.max.spef non-date lines 0
+differ ./spef/min/mnist_cnn_top.min.spef non-date lines 0
+differ ./spef/nom/mnist_cnn_top.nom.spef non-date lines 0
+== netlist new 23871c2910780f15 record 23871c2910780f15
+-- gds/mnist_cnn_top.gds
+records compared 8601864 differing after date and prefix strip 0 {}
+sram cell prefixes {'UZ': 156} p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds
+sram cell prefixes {'AX': 156} r23n_post2/final/gds/mnist_cnn_top.gds
+-- klayout_gds/mnist_cnn_top.klayout.gds
+records compared 5084290 differing after date and prefix strip 0 {}
+sram cell prefixes {} p119_final_t1550_s2b/final/klayout_gds/mnist_cnn_top.klayout.gds
+sram cell prefixes {} r23n_post2/final/klayout_gds/mnist_cnn_top.klayout.gds
+-- mag_gds/mnist_cnn_top.magic.gds
+records compared 8601864 differing after date and prefix strip 0 {}
+sram cell prefixes {'UZ': 156} p119_final_t1550_s2b/final/mag_gds/mnist_cnn_top.magic.gds
+sram cell prefixes {'AX': 156} r23n_post2/final/mag_gds/mnist_cnn_top.magic.gds
+== metrics 289 differ 1
+  DIFF design_powergrid__drop__average__net:VSS__corner:nom_tt_025C_1v80 rec 3.20151e-06 new 3.23997e-06
+same  antenna__violating__nets rec=0 new=0
+same  antenna__violating__pins rec=0 new=0
+same  design__lvs_device_difference__count rec=0 new=0
+same  design__lvs_error__count rec=0 new=0
+same  design__lvs_net_difference__count rec=0 new=0
+same  design__lvs_property_fail__count rec=0 new=0
+same  design__lvs_unmatched_device__count rec=0 new=0
+same  design__lvs_unmatched_net__count rec=0 new=0
+same  design__lvs_unmatched_pin__count rec=0 new=0
+same  design__max_cap_violation__count rec=0 new=0
+same  design__max_cap_violation__count__corner:max_ff_n40C_1v95 rec=0 new=0
+same  design__max_cap_violation__count__corner:max_ss_100C_1v60 rec=0 new=0
+same  design__max_cap_violation__count__corner:max_tt_025C_1v80 rec=0 new=0
+same  design__max_cap_violation__count__corner:min_ff_n40C_1v95 rec=0 new=0
+same  design__max_cap_violation__count__corner:min_ss_100C_1v60 rec=0 new=0
+same  design__max_cap_violation__count__corner:min_tt_025C_1v80 rec=0 new=0
+same  design__max_cap_violation__count__corner:nom_ff_n40C_1v95 rec=0 new=0
+same  design__max_cap_violation__count__corner:nom_ss_100C_1v60 rec=0 new=0
+same  design__max_cap_violation__count__corner:nom_tt_025C_1v80 rec=0 new=0
+same  design__max_slew_violation__count rec=220 new=220
+same  design__max_slew_violation__count__corner:max_ff_n40C_1v95 rec=0 new=0
+same  design__max_slew_violation__count__corner:max_ss_100C_1v60 rec=220 new=220
+same  design__max_slew_violation__count__corner:max_tt_025C_1v80 rec=60 new=60
+same  design__max_slew_violation__count__corner:min_ff_n40C_1v95 rec=0 new=0
+same  design__max_slew_violation__count__corner:min_ss_100C_1v60 rec=220 new=220
+same  design__max_slew_violation__count__corner:min_tt_025C_1v80 rec=27 new=27
+same  design__max_slew_violation__count__corner:nom_ff_n40C_1v95 rec=0 new=0
+same  design__max_slew_violation__count__corner:nom_ss_100C_1v60 rec=220 new=220
+same  design__max_slew_violation__count__corner:nom_tt_025C_1v80 rec=45 new=45
+same  design__xor_difference__count rec=0 new=0
+same  klayout__drc_error__count rec=0 new=0
+same  magic__illegal_overlap__count rec=0 new=0
+same  power__total rec=0.05268255993723869 new=0.05268255993723869
+same  route__drc_errors rec=0 new=0
+same  route__drc_errors__iter:1 rec=13052 new=13052
+same  route__drc_errors__iter:2 rec=5880 new=5880
+same  route__drc_errors__iter:3 rec=5225 new=5225
+same  route__drc_errors__iter:4 rec=494 new=494
+same  route__drc_errors__iter:5 rec=42 new=42
+same  route__drc_errors__iter:6 rec=0 new=0
+same  timing__hold__tns rec=0 new=0
+same  timing__hold__tns__corner:max_ff_n40C_1v95 rec=0 new=0
+same  timing__hold__tns__corner:max_ss_100C_1v60 rec=0 new=0
+same  timing__hold__tns__corner:max_tt_025C_1v80 rec=0 new=0
+same  timing__hold__tns__corner:min_ff_n40C_1v95 rec=0 new=0
+same  timing__hold__tns__corner:min_ss_100C_1v60 rec=0 new=0
+same  timing__hold__tns__corner:min_tt_025C_1v80 rec=0 new=0
+same  timing__hold__tns__corner:nom_ff_n40C_1v95 rec=0 new=0
+same  timing__hold__tns__corner:nom_ss_100C_1v60 rec=0 new=0
+same  timing__hold__tns__corner:nom_tt_025C_1v80 rec=0 new=0
+same  timing__hold__ws rec=0.0643420890334498 new=0.0643420890334498
+same  timing__hold__ws__corner:max_ff_n40C_1v95 rec=0.0643420890334498 new=0.0643420890334498
+same  timing__hold__ws__corner:max_ss_100C_1v60 rec=0.17481949715999393 new=0.17481949715999393
+same  timing__hold__ws__corner:max_tt_025C_1v80 rec=0.26388803000799693 new=0.26388803000799693
+same  timing__hold__ws__corner:min_ff_n40C_1v95 rec=0.06492273569175057 new=0.06492273569175057
+same  timing__hold__ws__corner:min_ss_100C_1v60 rec=0.44187765808216295 new=0.44187765808216295
+same  timing__hold__ws__corner:min_tt_025C_1v80 rec=0.2709452738859217 new=0.2709452738859217
+same  timing__hold__ws__corner:nom_ff_n40C_1v95 rec=0.07051548433647352 new=0.07051548433647352
+same  timing__hold__ws__corner:nom_ss_100C_1v60 rec=0.3235924952918216 new=0.3235924952918216
+same  timing__hold__ws__corner:nom_tt_025C_1v80 rec=0.2792839372151098 new=0.2792839372151098
+same  timing__setup__tns rec=0 new=0
+same  timing__setup__tns__corner:max_ff_n40C_1v95 rec=0 new=0
+same  timing__setup__tns__corner:max_ss_100C_1v60 rec=0 new=0
+same  timing__setup__tns__corner:max_tt_025C_1v80 rec=0 new=0
+same  timing__setup__tns__corner:min_ff_n40C_1v95 rec=0 new=0
+same  timing__setup__tns__corner:min_ss_100C_1v60 rec=0 new=0
+same  timing__setup__tns__corner:min_tt_025C_1v80 rec=0 new=0
+same  timing__setup__tns__corner:nom_ff_n40C_1v95 rec=0 new=0
+same  timing__setup__tns__corner:nom_ss_100C_1v60 rec=0 new=0
+same  timing__setup__tns__corner:nom_tt_025C_1v80 rec=0 new=0
+same  timing__setup__ws rec=0.7533813786061572 new=0.7533813786061572
+same  timing__setup__ws__corner:max_ff_n40C_1v95 rec=4.457822681612786 new=4.457822681612786
+same  timing__setup__ws__corner:max_ss_100C_1v60 rec=0.7533813786061572 new=0.7533813786061572
+same  timing__setup__ws__corner:max_tt_025C_1v80 rec=3.7416524271307874 new=3.7416524271307874
+same  timing__setup__ws__corner:min_ff_n40C_1v95 rec=4.326746194904764 new=4.326746194904764
+same  timing__setup__ws__corner:min_ss_100C_1v60 rec=0.8888996457167206 new=0.8888996457167206
+same  timing__setup__ws__corner:min_tt_025C_1v80 rec=3.5721639990412113 new=3.5721639990412113
+same  timing__setup__ws__corner:nom_ff_n40C_1v95 rec=4.383573628161208 new=4.383573628161208
+same  timing__setup__ws__corner:nom_ss_100C_1v60 rec=0.9967760232676107 new=0.9967760232676107
+same  timing__setup__ws__corner:nom_tt_025C_1v80 rec=3.64739360149587 new=3.64739360149587
