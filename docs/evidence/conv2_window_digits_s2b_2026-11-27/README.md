@@ -1,6 +1,6 @@
 # Conv2-window power of seven MNIST digits on s2b
 
-Each row is OpenSTA report_power on one 2,000-clock VCD window inside conv2 (dump on at clock 206,285), from an SDF max_ss gate-level run of one MNIST image. Power corner and inputs, as pw_template.tcl loads them:
+Each row is OpenROAD report_power on one 2,000-clock VCD window inside conv2 (dump on at clock 206,285), from an SDF max_ss gate-level run of one MNIST image. Power corner and inputs, as pw_template.tcl loads them:
 
     read_liberty $PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
     read_liberty $PDK/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib
@@ -24,7 +24,7 @@ These are conv2-window powers, not energy per inference. The per-inference figur
 Total: 40.8392 to 41.1739 mW, spread 0.82% over the 7 digits.
 Macro (SRAM): 26.8623 to 26.8623 mW, spread 0.000%. The SRAM liberty charges internal power on every clock edge, so this term is set by the clock, not by the digit.
 Total minus macro: 13.9770 to 14.3116 mW, spread 2.39%. This is the part that depends on the image.
-All 7 pw.log have TCL DONE: True. VCD sha16 lines found: 7 of 7.
+All 7 power logs end with TCL DONE, and vcd_sha.txt has a line for each of the 7 VCDs.
 
 ## Images 1 and 2 give the same window
 

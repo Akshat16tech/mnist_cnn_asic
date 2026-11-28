@@ -102,7 +102,7 @@ From the SDF simulation of image 0, five activity windows weighted by their phas
 
 The 11 SRAMs take 26.862 mW in every window; in the conv1 window that is 64.8 % (power_breakdown_s2b_2026-11-18). The vectorless total on the same inputs is 48.6888 mW. There is no clock gating.
 
-## IR drop and EM (ir_em_s2b_2026-10-30, em_limits_s2b_2026-11-19, ir_layout_compare_s2b_2026-11-21)
+## IR drop and EM (ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30, em_limits_s2b_2026-11-19, ir_layout_compare_s2b_2026-11-21)
 
 Static at ff 1.95 V, default activity, with the 210 sources at the met5 strap ends on the left and right core edges (ir_em_s2b_210_2026-11-28): 1.99 mV on VDD and 2.00 mV on VSS, the worst of 3 runs, VSS 1.983 to 2.001 mV, VDD 1.989 mV in all 3. The earlier 224-source model, which also fed 14 strap breaks inside the core, gave 1.79 and 1.73 mV; sources along the straps at a 12-track pitch give 0.284 and 0.320 mV. EM against the tech LEF limits, measured on the 224-source model: via4 with one cut at 46.3 %, met4 wire 8.7 %, met1 rail 8.4 %.
 
