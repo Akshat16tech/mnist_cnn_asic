@@ -1,0 +1,298 @@
+HEAD e85252b
+23871c2910780f15 pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v
+6ff3320c12428f13 pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc
+7d0387b302947613 syn/constraints_t1550.sdc
+a7b78bbe71e38e75 syn/constraints_pnr_t1550.sdc
+STA logs 44
+run-level logs: 6
+
+#### L3 | grep -rnE '>>>|>>' rtl/
+rtl/fc/fc_layer.v:63:// same multiply and >>>23 shift it uses for conv1 and conv2 (MULT_FC1).
+rtl/control/fsm_controller.v:175:// Simulation reference for the shared requantizer below: x * mult >>> 23 in
+rtl/control/fsm_controller.v:192:        scaled_full = product >>> 23;
+rtl/control/fsm_controller.v:205:// the 64-bit (product >>> 23) truncated to 32 bits.
+count >>> 4 , >> lines 0
+proposed: REVIEW
+
+#### L9 | grep -rnP '(~|\x21)\s*clk|clk\s*[&|^]' rtl/ ; grep -rnE '\.clk[01]\s*\(' rtl/
+rtl/memory/feature_buffer.v:57:            .clk0   (clk),
+rtl/memory/feature_buffer.v:66:            .clk1   (clk),
+rtl/memory/image_buffer.v:39:        .clk0   (clk),
+rtl/memory/image_buffer.v:48:        .clk1   (clk),
+rtl/memory/weight_buffer.v:52:            .clk0   (clk),
+rtl/memory/weight_buffer.v:61:            .clk1   (clk),
+proposed: REVIEW
+
+#### L12 | grep -rnw initial rtl/
+rtl/memory/bias_rom.v:21:initial begin
+count 1
+proposed: REVIEW
+
+#### L17 | grep -rn negedge rtl/
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:110:  always @ (negedge clk0)
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:120:  always @ (negedge clk0)
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:128:  always @ (negedge clk1)
+proposed: REVIEW
+
+#### C1 | grep -il 'not found' <STA logs>
+files with hits 18
+      9 Warning: /home/ak_/mnist_cnn_asic/pnr/openlane/runs/p119_final_t_s2b/08-openroad-fillinsertion/mnist_cnn_top.nl.v line , module sky130_fd_sc_hd__tapvpwr
+      9 Warning: /home/ak_/mnist_cnn_asic/pnr/openlane/runs/p119_final_t_s2b/08-openroad-fillinsertion/mnist_cnn_top.nl.v line , module sky130_fd_sc_hd__fill_2 
+      9 Warning: /home/ak_/mnist_cnn_asic/pnr/openlane/runs/p119_final_t_s2b/08-openroad-fillinsertion/mnist_cnn_top.nl.v line , module sky130_fd_sc_hd__fill_1 
+      9 Warning: /home/ak_/mnist_cnn_asic/pnr/openlane/runs/p119_final_t_s2b/08-openroad-fillinsertion/mnist_cnn_top.nl.v line , module sky130_ef_sc_hd__decap_1
+      9 Warning: /home/ak_/mnist_cnn_asic/pnr/openlane/runs/p119_final_t/53-openroad-fillinsertion/mnist_cnn_top.nl.v line , module sky130_fd_sc_hd__tapvpwrvgnd
+      9 Warning: /home/ak_/mnist_cnn_asic/pnr/openlane/runs/p119_final_t/53-openroad-fillinsertion/mnist_cnn_top.nl.v line , module sky130_fd_sc_hd__fill_2 not 
+      9 Warning: /home/ak_/mnist_cnn_asic/pnr/openlane/runs/p119_final_t/53-openroad-fillinsertion/mnist_cnn_top.nl.v line , module sky130_fd_sc_hd__fill_1 not 
+      9 Warning: /home/ak_/mnist_cnn_asic/pnr/openlane/runs/p119_final_t/53-openroad-fillinsertion/mnist_cnn_top.nl.v line , module sky130_ef_sc_hd__decap_12 no
+proposed: REVIEW
+
+#### C5 | grep -nE 'create_(generated_)?clock' SDCs
+syn/constraints_t1550.sdc:1:# Period-sweep copy of syn/constraints.sdc at 15.5 ns; only the two create_clock periods differ.
+syn/constraints_t1550.sdc:9:create_clock -name clk -period 15.5 [get_ports clk]
+syn/constraints_t1550.sdc:21:create_clock -name vclk_host -period 15.5
+syn/constraints_pnr_t1550.sdc:1:# Period-sweep copy of syn/constraints_pnr.sdc at 15.5 ns; only the two create_clock periods differ.
+syn/constraints_pnr_t1550.sdc:9:create_clock -name clk -period 15.5 [get_ports clk]
+syn/constraints_pnr_t1550.sdc:21:create_clock -name vclk_host -period 15.5
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc:8:create_clock -name clk -period 15.5000 [get_ports {clk}]
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc:13:create_clock -name vclk_host -period 15.5000 
+proposed: REVIEW
+
+#### C6 | grep -n set_clock_groups SDCs
+count 0
+proposed: DONE (no set_clock_groups)
+
+#### C7 | grep -nE 'set_false_path|set_multicycle_path|set_max_delay|set_min_delay|set_disable_timing|set_case_analysis' SDCs
+syn/constraints_t1550.sdc:36:set_false_path -from [get_ports rst]
+syn/constraints_pnr_t1550.sdc:36:set_false_path -from [get_ports rst]
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc:190:set_false_path\
+count syn/constraints_t1550.sdc:1 syn/constraints_pnr_t1550.sdc:1 pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc:1 
+proposed: REVIEW
+
+#### C11 | diff SS PS ; diff PS final/sdc
+SS vs PS diff lines 14
+1,4c1,4
+< # Period-sweep copy of syn/constraints.sdc at 15.5 ns; only the two create_clock periods differ.
+< # constraints.sdc: signoff SDC for mnist_cnn_top (SIGNOFF_SDC_FILE in pnr/openlane/config.json).
+< # syn/constraints_pnr.sdc is the PnR copy (PNR_SDC_FILE). The two differ only in
+< # set_max_transition and set_max_fanout.
+---
+> # Period-sweep copy of syn/constraints_pnr.sdc at 15.5 ns; only the two create_clock periods differ.
+> # constraints_pnr.sdc: PnR SDC for mnist_cnn_top (PNR_SDC_FILE in pnr/openlane/config.json).
+> # syn/constraints.sdc is the signoff copy (SIGNOFF_SDC_FILE). The two differ only in
+> # set_max_transition and set_max_fanout, which are tighter here.
+56,58c56,58
+< # Signoff design-rule limits.
+PS vs final diff lines 352
+1,63c1,289
+< # Period-sweep copy of syn/constraints_pnr.sdc at 15.5 ns; only the two create_clock periods differ.
+< # constraints_pnr.sdc: PnR SDC for mnist_cnn_top (PNR_SDC_FILE in pnr/openlane/config.json).
+< # syn/constraints.sdc is the signoff copy (SIGNOFF_SDC_FILE). The two differ only in
+< # set_max_transition and set_max_fanout, which are tighter here.
+< # Why each value: docs/CONSTRAINTS.md. Full text of this file before 2026-10-08: docs/history/SDC_HISTORY.md.
+< 
+< # Clock: 19 ns, chosen from the period sweep at 18, 19 and 20 ns (docs/evidence/period_sweep_2026-10-08)
+proposed: REVIEW
+
+#### C13 | grep -n set_clock_uncertainty SDCs
+syn/constraints_t1550.sdc:10:set_clock_uncertainty -setup 0.5  [get_clocks clk]
+syn/constraints_t1550.sdc:11:set_clock_uncertainty -hold  0.25 [get_clocks clk]
+syn/constraints_pnr_t1550.sdc:10:set_clock_uncertainty -setup 0.5  [get_clocks clk]
+syn/constraints_pnr_t1550.sdc:11:set_clock_uncertainty -hold  0.25 [get_clocks clk]
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc:10:set_clock_uncertainty -setup 0.5000 clk
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc:11:set_clock_uncertainty -hold 0.2500 clk
+proposed: REVIEW
+
+#### C14 | grep -iE 'unsupported|unknown command|ignor' <STA logs>
+files with hits 18
+     18 [WARNING ORD-0039] .openroad ignored with -python
+proposed: REVIEW
+
+#### C15 | grep create_clock period SS vs PS vs final
+create_clock -name clk -period 15.5
+create_clock -name vclk_host -period 15.5
+create_clock -name clk -period 15.5
+create_clock -name vclk_host -period 15.5
+create_clock -name clk -period 15.5000
+create_clock -name vclk_host -period 15.5000
+syn/constraints_t1550.sdc:8:# and signed off on p63_19ns_eco. CLOCK_PERIOD in pnr/openlane/config.json must match.
+syn/constraints_pnr_t1550.sdc:8:# and signed off on p63_19ns_eco. CLOCK_PERIOD in pnr/openlane/config.json must match.
+proposed: REVIEW
+
+#### C17 | grep -n set_clock_latency SDCs ; set_propagated_clock
+syn/constraints_t1550.sdc:22:set_clock_latency -source -early 0.9155 [get_clocks vclk_host]
+syn/constraints_t1550.sdc:23:set_clock_latency -source -late  3.2996 [get_clocks vclk_host]
+syn/constraints_pnr_t1550.sdc:22:set_clock_latency -source -early 0.9155 [get_clocks vclk_host]
+syn/constraints_pnr_t1550.sdc:23:set_clock_latency -source -late  3.2996 [get_clocks vclk_host]
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc:14:set_clock_latency -source -early 0.9155 [get_clocks {vclk_host}]
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc:15:set_clock_latency -source -late 3.2996 [get_clocks {vclk_host}]
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc:12:set_propagated_clock [get_clocks {clk}]
+latency lines in pnr/final 4
+proposed: REVIEW
+
+#### R1 | metrics keys open|unrouted|disconnect|antenna in final/metrics.json
+  antenna__violating__nets 0
+  antenna__violating__pins 0
+  design__critical_disconnected_pin__count 0
+  design__disconnected_pin__count 88
+  route__drc_errors 0
+  route__drc_errors__iter:1 13052
+  route__drc_errors__iter:2 5880
+  route__drc_errors__iter:3 5225
+  route__drc_errors__iter:4 494
+  route__drc_errors__iter:5 42
+  route__drc_errors__iter:6 0
+proposed: REVIEW
+
+#### E2 | grep -iE 'unknown|not a known|unused|deprecat|ignor' run-level logs and */warning.log
+logs: 10
+      8 'VSRC_LOC_FILES' was not given a value, which may make the results of IR drop analysis inaccurate. If you are not integrating a top-level chip for manufacture, you may igno
+      2 Check for power grid violations (as reported by OpenROAD PSM- you may ignore these if LVS passes) clear.
+proposed: REVIEW
+
+#### X1 | unannotated drivers in: pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/COMMANDS
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/checks.rpt
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/filter_unannotated.log
+-- pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/COMMANDS
+5:openroad -exit -no_splash -metrics ~/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_tt_025C_1v80/filter_unannota
+6:openroad -exit -no_splash -metrics ~/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_ss_100C_1v60/filter_unannota
+7:openroad -exit -no_splash -metrics ~/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_tt_025C_1v80/filter_unannota
+8:openroad -exit -no_splash -metrics ~/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_tt_025C_1v80/filter_unannota
+9-sta -no_splash -exit ~/.local/lib/python3.10/site-packages/openlane/scripts/openroad/sta/corner.tcl
+10-sta -no_splash -exit ~/.local/lib/python3.10/site-packages/openlane/scripts/openroad/sta/corner.tcl
+11-sta -no_splash -exit ~/.local/lib/python3.10/site-packages/openlane/scripts/openroad/sta/corner.tcl
+--
+13:openroad -exit -no_splash -metrics ~/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ss_100C_1v60/filter_unannot
+14-sta -no_splash -exit ~/.local/lib/python3.10/site-packages/openlane/scripts/openroad/sta/corner.tcl
+15:openroad -exit -no_splash -metrics ~/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/filter_unannot
+16:openroad -exit -no_splash -metrics ~/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_ff_n40C_1v95/filter_unannot
+-- pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/checks.rpt
+107:report_parasitic_annotation -report_unannotated
+108-============================================================================
+109:Found 243 unannotated drivers.
+110- _29161__3188/HI
+111- clkload0/X
+112- clkload1/X
+--
+353:Found 0 partially unannotated drivers.
+354-
+355-===========================================================================
+356-max slew violation count 0
+-- pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/filter_unannotated.log
+2:Unannotated report:
+3:['report_parasitic_annotation -report_unannotated\n',
+4- '============================================================================\n',
+5: 'Found 243 unannotated drivers.\n',
+6- ' _29161__3188/HI\n',
+7- ' clkload0/X\n',
+8- ' clkload1/X\n',
+--
+249: 'Found 0 partially unannotated drivers.\n',
+250- '\n']
+251-Reported nets:
+252-['_29161__3188/HI',
+
+#### L19 S4 | disconnected pins report in: pnr/openlane/runs/p119_final_t1550/49-odb-reportdisconnectedpins
+pnr/openlane/runs/p119_final_t1550_s2b/04-odb-reportdisconnectedpins
+COMMANDS
+config.json
+full_disconnected_pins_table.txt
+mnist_cnn_top.def
+mnist_cnn_top.odb
+odb-reportdisconnectedpins.log
+odb-reportdisconnectedpins.process_stats.json
+or_metrics_out.json
+runtime.txt
+state_in.json
+-- pnr/openlane/runs/p119_final_t1550/49-odb-reportdisconnectedpins/odb-reportdisconnectedpins.log lines 2
+[WARNING ORD-0039] .openroad ignored with -python
+Found 88 disconnected pin(s), of which 0 are critical.
+COMMANDS
+config.json
+full_disconnected_pins_table.txt
+mnist_cnn_top.def
+mnist_cnn_top.odb
+odb-reportdisconnectedpins.log
+odb-reportdisconnectedpins.process_stats.json
+or_metrics_out.json
+runtime.txt
+state_in.json
+-- pnr/openlane/runs/p119_final_t1550_s2b/04-odb-reportdisconnectedpins/odb-reportdisconnectedpins.log lines 2
+[WARNING ORD-0039] .openroad ignored with -python
+Found 88 disconnected pin(s), of which 0 are critical.
+
+#### C4 K3 X1 L19 S4 | netlist: SRAM clock driver chains; grouping of the X1 and L19 report names by cell and pin
+instances 176836 driven nets 23962
+SRAM instances 11
+  u_feat_buf.g_sram[0].u_sram clk0: 6 cells back to clk, inverters 0, first clkbuf_16 clkbuf_8 clkbuf_8
+  u_feat_buf.g_sram[0].u_sram clk1: 6 cells back to clk, inverters 0, first clkbuf_16 clkbuf_8 clkbuf_8
+  u_feat_buf.g_sram[1].u_sram clk0: 6 cells back to clk, inverters 0, first clkbuf_16 clkbuf_8 clkbuf_8
+  u_feat_buf.g_sram[1].u_sram clk1: 6 cells back to clk, inverters 0, first clkbuf_16 clkbuf_8 clkbuf_8
+  u_feat_buf.g_sram[2].u_sram clk0: 7 cells back to clk, inverters 0, first clkbuf_16 clkbuf_16 clkbuf_8
+  u_feat_buf.g_sram[2].u_sram clk1: 6 cells back to clk, inverters 0, first clkbuf_16 clkbuf_8 clkbuf_8
+  u_feat_buf.g_sram[3].u_sram clk0: 7 cells back to clk, inverters 0, first clkbuf_16 clkbuf_16 clkbuf_8
+  u_feat_buf.g_sram[3].u_sram clk1: 7 cells back to clk, inverters 0, first clkbuf_16 clkbuf_16 clkbuf_8
+  u_feat_buf.g_sram[4].u_sram clk0: 7 cells back to clk, inverters 0, first clkbuf_16 clkbuf_16 clkbuf_8
+  u_feat_buf.g_sram[4].u_sram clk1: 7 cells back to clk, inverters 0, first clkbuf_8 clkbuf_16 clkbuf_8
+  u_feat_buf.g_sram[5].u_sram clk0: 7 cells back to clk, inverters 0, first clkbuf_16 clkbuf_16 clkbuf_8
+  u_feat_buf.g_sram[5].u_sram clk1: 7 cells back to clk, inverters 0, first clkbuf_8 clkbuf_16 clkbuf_8
+  u_feat_buf.g_sram[6].u_sram clk0: 6 cells back to clk, inverters 0, first clkbuf_16 clkbuf_8 clkbuf_8
+  u_feat_buf.g_sram[6].u_sram clk1: 6 cells back to clk, inverters 0, first clkbuf_16 clkbuf_8 clkbuf_8
+  u_feat_buf.g_sram[7].u_sram clk0: 6 cells back to clk, inverters 0, first clkbuf_16 clkbuf_8 clkbuf_8
+  u_feat_buf.g_sram[7].u_sram clk1: 7 cells back to clk, inverters 0, first clkbuf_8 clkbuf_16 clkbuf_8
+  u_img_buf.u_sram clk0: 7 cells back to clk, inverters 0, first clkbuf_8 clkbuf_16 clkbuf_8
+  u_img_buf.u_sram clk1: 7 cells back to clk, inverters 0, first clkbuf_8 clkbuf_16 clkbuf_8
+  u_weight_buf.g_sram[0].u_sram clk0: 6 cells back to clk, inverters 0, first clkbuf_16 clkbuf_8 clkbuf_8
+  u_weight_buf.g_sram[0].u_sram clk1: 7 cells back to clk, inverters 0, first clkbuf_8 clkbuf_16 clkbuf_8
+  u_weight_buf.g_sram[1].u_sram clk0: 6 cells back to clk, inverters 0, first clkbuf_16 clkbuf_8 clkbuf_8
+  u_weight_buf.g_sram[1].u_sram clk1: 7 cells back to clk, inverters 0, first clkbuf_8 clkbuf_16 clkbuf_8
+== pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/COMMANDS: 25 distinct inst/pin names, 25 not in netlist
+      2 ? sky130_fd_sc_hd
+      1 ? openroad
+      1 ? odbpy
+      1 ? max_ss_100C_1v60
+      1 ? nom_tt_025C_1v80
+      1 ? max_ff_n40C_1v95
+      1 ? min_ff_n40C_1v95
+      1 ? lib
+      1 ? max_tt_025C_1v80
+      1 ? pdks
+      1 ? pnr
+      1 ? mnist_cnn_top
+      1 ? corner
+      1 ? runs
+      1 ? nom_ss_100C_1v60
+== pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/checks.rpt: 214 distinct inst/pin names, 0 not in netlist
+     54 clkbuf_4 X
+     33 conb_1 HI
+     16 clkbuf_8 X
+     11 sky130_sram_1kbyte_1rw1r_8x1024_8 dout0
+     11 conb_1 LO
+     11 sky130_sram_1kbyte_1rw1r_8x1024_8 wmask0
+      9 inv_6 Y
+      8 clkinv_4 Y
+      6 inv_8 Y
+      6 clkinv_2 Y
+      6 clkinvlp_4 Y
+      6 clkbuf_8 A
+      5 bufinv_16 Y
+      5 dlygate4sd3_1 X
+      5 dlygate4sd3_1 A
+== pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/filter_unannotated.log: 166 distinct inst/pin names, 0 not in netlist
+     54 clkbuf_4 X
+     33 conb_1 HI
+     11 sky130_sram_1kbyte_1rw1r_8x1024_8 dout0
+     11 conb_1 LO
+     10 clkbuf_8 X
+      9 inv_6 Y
+      8 clkinv_4 Y
+      6 inv_8 Y
+      6 clkinv_2 Y
+      6 clkinvlp_4 Y
+      5 bufinv_16 Y
+      3 clkinv_8 Y
+      3 clkinv_1 Y
+      1 clkinvlp_2 Y
+== pnr/openlane/runs/p119_final_t1550/49-odb-reportdisconnectedpins/odb-reportdisconnectedpins.log: 0 distinct inst/pin names, 0 not in netlist
+== pnr/openlane/runs/p119_final_t1550_s2b/04-odb-reportdisconnectedpins/odb-reportdisconnectedpins.log: 0 distinct inst/pin names, 0 not in netlist
+
+#### proposed for X1, L19, S4, C4, K3: REVIEW (judged from the lists above)

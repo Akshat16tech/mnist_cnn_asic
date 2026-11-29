@@ -1,0 +1,108 @@
+== inputs
+23871c2910780f15 pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v
+6ff3320c12428f13 pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc
+7d0387b302947613 syn/constraints_t1550.sdc
+a7b78bbe71e38e75 syn/constraints_pnr_t1550.sdc
+be593eb9765b4790 pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def
+2d1631c73dbd8147 pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/checks.rpt
+4b974f1378d89f33 pnr/openlane/runs/p119_final_t1550_s2b/04-odb-reportdisconnectedpins/full_disconnected_pins_table.txt
+== L3 requantizer shift
+183:    reg signed [63:0] product;
+185:    reg signed [63:0] scaled_full;
+191:        product  = x_ext * mult_ext;
+192:        scaled_full = product >>> 23;
+193:        scaled      = scaled_full[31:0];
+204:// writes. |product| < 2^49, so 55 signed bits hold it and bits [54:23] equal
+205:// the 64-bit (product >>> 23) truncated to 32 bits.
+213:// product, stage 2 the clamped byte. The write request (wq_*) travels with it, so the
+== L12 bias_rom.v
+`ifndef BIAS_HEX_DIR
+    `define BIAS_HEX_DIR BIAS_HEX_DIR_must_be_defined_by_the_tool
+`endif
+
+initial begin
+    $readmemh({`BIAS_HEX_DIR, "/conv1_bias.hex"}, mem,   0,   7);
+    $readmemh({`BIAS_HEX_DIR, "/conv2_bias.hex"}, mem,   8,  23);
+    $readmemh({`BIAS_HEX_DIR, "/fc1_bias.hex"},   mem,  24, 55);
+    $readmemh({`BIAS_HEX_DIR, "/fc2_bias.hex"},   mem,  56, 65);
+end
+
+always @(*) begin
+/* verilator lint_off WIDTHTRUNC */
+    data_out = mem[addr];
+== L17 SRAM model edge blocks
+  // Memory Write Block Port 0
+  // Write Operation : When web0 = 0, csb0 = 0
+  always @ (negedge clk0)
+  begin : MEM_WRITE0
+    if ( !csb0_reg && !web0_reg ) begin
+        if (wmask0_reg[0])
+                mem[addr0_reg][7:0] = din0_reg[7:0];
+    end
+  end
+
+  // Memory Read Block Port 0
+  // Read Operation : When web0 = 1, csb0 = 0
+  always @ (negedge clk0)
+  begin : MEM_READ0
+    if (!csb0_reg && web0_reg)
+       dout0 <= #(DELAY) mem[addr0_reg];
+  end
+
+  // Memory Read Block Port 1
+  // Read Operation : When web1 = 1, csb1 = 0
+  always @ (negedge clk1)
+  begin : MEM_READ1
+    if (!csb1_reg)
+       dout1 <= #(DELAY) mem[addr1_reg];
+== C1 STA logs 44, with not found 18, other than physical-only modules 0
+== C7 final SDC exceptions
+190:set_false_path\
+191-    -from [get_ports {rst}]
+192-###############################################################################
+== C11 non-comment lines that differ, signoff vs PnR SDC
+< set_max_transition 0.75 [current_design]
+< set_max_fanout     16   [current_design]
+> set_max_transition 0.6 [current_design]
+> set_max_fanout     10   [current_design]   ;# PnR only (LIM-20, LIM-22, R1): room for up to 6 antenna diodes added after repair; signoff SDC keeps 16
+commands in syn/constraints_pnr_t1550.sdc: set_input_delay 4, assert_nonempty 3, set_timing_derate 2, set_output_delay 2, set_clock_uncertainty 2, set_clock_latency 2, create_clock 2, set_max_transition 1, set_max_fanout 1, set_load 1, set_input_transition 1, set_false_path 1, set_driving_cell 1, set_clock_transition 1, proc 1, 
+commands in pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc: set_input_delay 92, set_output_delay 82, set_driving_cell 46, set_load 41, set_timing_derate 2, set_clock_uncertainty 2, set_clock_latency 2, create_clock 2, set_propagated_clock 1, set_max_transition 1, set_max_fanout 1, set_input_transition 1, set_false_path 1, set_clock_transition 1, current_design 1, 
+== C15 config and resolved
+pnr/openlane/config_final_t1550.json:"PNR_SDC_FILE": "dir::../../syn/constraints_pnr_t1550.sdc"
+pnr/openlane/config_final_t1550.json:"SIGNOFF_SDC_FILE": "dir::../../syn/constraints_t1550.sdc"
+pnr/openlane/config_final_t1550.json:"CLOCK_PORT": "clk"
+pnr/openlane/config_final_t1550.json:"CLOCK_PERIOD": 15.5
+pnr/openlane/runs/p119_final_t1550/resolved.json:"CLOCK_PERIOD": 15.5
+pnr/openlane/runs/p119_final_t1550/resolved.json:"CLOCK_PORT": "clk"
+pnr/openlane/runs/p119_final_t1550/resolved.json:"PNR_SDC_FILE": "~/mnist_cnn_asic/syn/constraints_pnr_t1550.sdc"
+pnr/openlane/runs/p119_final_t1550/resolved.json:"SIGNOFF_SDC_FILE": "~/mnist_cnn_asic/syn/constraints_t1550.sdc"
+== L19 S4 disconnected column
+entries 88, starting with do 88, other 0
+rtl/memory/feature_buffer.v:64:            .dout0  (),   // port 0 is write-only; dout0 intentionally unused
+rtl/memory/image_buffer.v:46:        .dout0  (),   // port 0 is write-only; dout0 intentionally unused
+rtl/memory/weight_buffer.v:59:            .dout0  (),   // port 0 is write-only
+== final SDC limits
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc:288:set_max_transition 0.6000 [current_design]
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc:289:set_max_fanout 10.0000 [current_design]
+syn/constraints_t1550.sdc:4:# set_max_transition and set_max_fanout.
+syn/constraints_t1550.sdc:57:set_max_transition 0.75 [current_design]
+syn/constraints_t1550.sdc:58:set_max_fanout     16   [current_design]
+syn/constraints_pnr_t1550.sdc:4:# set_max_transition and set_max_fanout, which are tighter here.
+syn/constraints_pnr_t1550.sdc:57:set_max_transition 0.6 [current_design]
+syn/constraints_pnr_t1550.sdc:58:set_max_fanout     10   [current_design]   ;# PnR only (LIM-20, LIM-22, R1): room for up to 6 antenna diodes added after repair; signoff SDC keeps 16
+== R1 DEF nets 24075 unrouted with 2+ connections 0
+== X1 unannotated drivers 243 pins on a DEF net 0
+    88 sky130_sram_1kbyte_1rw1r_8x1024_8 dout0
+    54 clkbuf_4 X
+    33 conb_1 HI
+    11 conb_1 LO
+    10 clkbuf_8 X
+     9 inv_6 Y
+     8 clkinv_4 Y
+     6 inv_8 Y
+     6 clkinv_2 Y
+     6 clkinvlp_4 Y
+     5 bufinv_16 Y
+     3 clkinv_1 Y
+     3 clkinv_8 Y
+     1 clkinvlp_2 Y

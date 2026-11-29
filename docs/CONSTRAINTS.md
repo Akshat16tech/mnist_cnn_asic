@@ -59,6 +59,12 @@ A flat 5% derate is the simplest OCV model. PrimeTime and Tempus sign off with A
 - No source latency on clk itself; only vclk_host carries one, to model the host's clock.
 - No case analysis or mode constraints: the design has one functional mode and no scan (DFT is not inserted).
 
+## Which file to quote
+
+`final/sdc/mnist_cnn_top.sdc` in the run folder is the SDC as the flow wrote it after PnR, so it carries the PnR limits: set_max_transition 0.6 and set_max_fanout 10 (lines 288 and 289 in p119_final_t1550_s2b). Signoff STA reads `syn/constraints_t1550.sdc` (SIGNOFF_SDC_FILE), which keeps 0.75 ns and 16. Limits are quoted from the signoff file, not from final/sdc.
+
+The comments at the top of both t1550 SDCs still describe the 19 ns layout: the clock comment says 19 ns and line 8 says the constraints were signed off on p63_19ns_eco. Only the two create_clock periods were changed to 15.5 ns. The SDCs of record are frozen, so the comments stay as they are; this file and the create_clock lines give the values that apply. The reasons for the rst false path and the uncertainty values are in the Inputs and outputs and Clock tables above.
+
 ## History
 
 - REF-02 in docs/DECISIONS.md: the first SDC carried three exceptions that matched no object for a whole run. They were removed, and `assert_nonempty` was added so that cannot happen silently again.
