@@ -1,0 +1,21 @@
+# SDF annotation messages in sim.log of run3_sdf_min_ff_n40C_1v95_15.5_img180_crash1: count, type, code, check, cell
+**2340 SDF errors during $sdf_annotate of "/home/ak_4682/gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf" context scope tb.dut
+
+   704 ERROR 1396 HOLD sky130_sram_1kbyte_1rw1r_8x1024_8
+   704 ERROR 1396 SETUP sky130_sram_1kbyte_1rw1r_8x1024_8
+   352 ERROR 1391 HOLD sky130_sram_1kbyte_1rw1r_8x1024_8
+   352 ERROR 1391 SETUP sky130_sram_1kbyte_1rw1r_8x1024_8
+   176 ERROR 1387 IOPATH sky130_sram_1kbyte_1rw1r_8x1024_8
+    44 ERROR 1396 WIDTH sky130_sram_1kbyte_1rw1r_8x1024_8
+     2 ERROR 1391 RECOVERY sky130_fd_sc_hd__dfstp_1
+     2 ERROR 1391 RECOVERY sky130_fd_sc_hd__dfstp_2
+     2 ERROR 1391 REMOVAL sky130_fd_sc_hd__dfstp_1
+     2 ERROR 1391 REMOVAL sky130_fd_sc_hd__dfstp_2
+    94 WARN 3106 INTERCONNECT -
+    36 WARN 653 - sky130_fd_sc_hd_tied
+    20 WARN 3155 - sky130_fd_sc_hd_tied
+    10 WARN 3153 - sky130_fd_sc_hd_tied
+    10 WARN 3154 - sky130_fd_sc_hd_tied
+     2 WARN 662 - -
+
+ERROR lines 2340, on the SRAM model 2332, other 8

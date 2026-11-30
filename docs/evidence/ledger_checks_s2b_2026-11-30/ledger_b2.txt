@@ -1,0 +1,52 @@
+== Y10 FSM registers found
+      1 Found FSM state register mnist_cnn_top.pool_total.
+      1 Found FSM state register mnist_cnn_top.u_conv.num_channels_r.
+      1 Found FSM state register mnist_cnn_top.u_conv.state.
+      1 Found FSM state register mnist_cnn_top.u_fc.state.
+      1 Found FSM state register mnist_cnn_top.u_fsm.state.
+      1 Found FSM state register mnist_cnn_top.u_fsm.sub.
+      1 Not marking mnist_cnn_top.bload_state as FSM state register:
+      1 Not marking mnist_cnn_top.u_axi.s_bresp as FSM state register:
+      1 Not marking mnist_cnn_top.u_axi.s_rresp as FSM state register:
+      1 Not marking mnist_cnn_top.u_fsm.fc_input_len as FSM state register:
+      1 Not marking mnist_cnn_top.u_fsm.rq_m_r as FSM state register:
+== Y10 FSM recode / encoding
+      1 59.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+      6   mapping auto encoding to `one-hot` for this FSM.
+      1 Recoding FSM `$fsm$\pool_total$4954' from module `\mnist_cnn_top' using `auto' encoding:
+      1 Recoding FSM `$fsm$\u_conv.num_channels_r$4956' from module `\mnist_cnn_top' using `auto' encoding:
+      1 Recoding FSM `$fsm$\u_conv.state$4958' from module `\mnist_cnn_top' using `auto' encoding:
+      1 Recoding FSM `$fsm$\u_fc.state$4969' from module `\mnist_cnn_top' using `auto' encoding:
+      1 Recoding FSM `$fsm$\u_fsm.state$4976' from module `\mnist_cnn_top' using `auto' encoding:
+      1 Recoding FSM `$fsm$\u_fsm.sub$4988' from module `\mnist_cnn_top' using `auto' encoding:
+      6   State encoding:
+== Y10 FSM extract summary
+59.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\pool_total' from module `\mnist_cnn_top'.
+Extracting FSM `\u_conv.num_channels_r' from module `\mnist_cnn_top'.
+Extracting FSM `\u_conv.state' from module `\mnist_cnn_top'.
+Extracting FSM `\u_fc.state' from module `\mnist_cnn_top'.
+Extracting FSM `\u_fsm.state' from module `\mnist_cnn_top'.
+Extracting FSM `\u_fsm.sub' from module `\mnist_cnn_top'.
+  Number of state bits:       2
+  Number of state bits:       3
+  Number of state bits:       9
+  Number of state bits:       5
+  Number of state bits:      10
+  Number of state bits:       4
+== Y1
+      3 Found and reported 0 problems.
+== Y4
+195. Executing SETUNDEF pass (replace undef values with defined constants).
+== Y5
+sky130_ef_sc_hd__decap_12
+sky130_sram_1kbyte_1rw1r_8x1024_8
+== Y6 0
+== K2 0
+== D3 0
+== P17
+design__instance__utilization 0.627607
+design__instance__utilization__stdcell 0.164375
+== E8 seed keys: 0
+== E11 CRLF 0
+== git 440588d

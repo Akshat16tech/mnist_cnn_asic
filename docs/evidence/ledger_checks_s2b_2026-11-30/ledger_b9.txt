@@ -1,0 +1,32 @@
+== ren vs final with the full map.tsv mapping, plus typ vs min and max per triplet
+-- max_ss_100C_1v60: still differing 0, whole file identical: True
+  triplets 258886: typ==max 215290, typ==min 215406, neither 36839
+  largest max-typ 77.0 ps, largest typ-min 77.0 ps
+-- min_ff_n40C_1v95: still differing 0, whole file identical: True
+  triplets 258883: typ==max 223455, typ==min 223565, neither 29871
+  largest max-typ 15.0 ps, largest typ-min 14.0 ps
+== CVC default delay selection in its source
+config.h
+cvc.c
+cvc_wrhelp.h
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/v_acc.c:6511:     if (__mintypmax_sel == DEL_MIN) 
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/v_acc.c:6517:     else if (__mintypmax_sel == DEL_TYP) 
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/v_acc.c:6523:     else if (__mintypmax_sel == DEL_MAX) 
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/v_acc.c:6597:       if (__mintypmax_sel == DEL_MIN) vpideltmp.da[i].real = da[3*i + 0]; 
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/v_acc.c:6598:       else if (__mintypmax_sel == DEL_TYP) vpideltmp.da[i].real = da[3*i + 1]; 
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/v_acc.c:6599:       else if (__mintypmax_sel == DEL_MAX) vpideltmp.da[i].real = da[3*i + 2]; 
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/v_acc.c:6630:     if (__mintypmax_sel == DEL_MIN) vpideltmp.da[0].real = da[0]; 
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/v_acc.c:6631:     else if (__mintypmax_sel == DEL_TYP) vpideltmp.da[0].real = da[1]; 
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/v_acc.c:6632:     else if (__mintypmax_sel == DEL_MAX) vpideltmp.da[0].real = da[2]; 
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/cvc.c:2765: __mintypmax_sel = DEL_TYP;
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/cvc.c:3495:#define CO_TYPDEL 28
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/cvc.c:3674: { CO_MINDEL, "+mindelays" },
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/cvc.c:3675: { CO_TYPDEL , "+typdelays" },
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/cvc.c:3676: { CO_MAXDEL , "+maxdelays" },
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/cvc.c:5083:     __mintypmax_sel = DEL_MIN;
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/cvc.c:5087:    case CO_TYPDEL:
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/cvc.c:5088:     __mintypmax_sel = DEL_TYP;
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/cvc.c:5094:     __mintypmax_sel = DEL_MAX;
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/v_src2.c:4649:     if (__mintypmax_sel == DEL_MIN) ndp2 = minxndp;
+/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/src/v_src2.c:4650:     else if (__mintypmax_sel == DEL_TYP) ndp2 = nomxndp;
+== git 440588d

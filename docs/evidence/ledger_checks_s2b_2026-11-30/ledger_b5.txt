@@ -1,0 +1,21 @@
+== G5 every SDFDIR mention
+/home/ak_4682/s_v11b/run_gls3.sh:11:    sdf:*) c=${m#sdf:}; per=""; case $c in *@*) per=${c#*@}; c=${c%@*} ;; esac; f=$SDFDIR/$c/mnist_cnn_top__$c.sdf; [ -f $f ] || { echo "$m: no $f"; continue; }
+== G14 CVC invocation and delay-mode flags
+12:           echo "\$sdf_annotate(\"$f\", tb.dut);" > $D/sdf_inc.vh; defs=+define+WITHSDF; [ -n "$per" ] && defs="$defs +define+TPERIOD=$per" ;;
+18:  if [ -x $D/cvcsim ]; then
+19:    ( cd $D && /usr/bin/time -v -o sim.time ./cvcsim > sim.log 2>&1 )
+== G14 unequal triplets by SDF construct
+IOPATH 43124 | e.g. (IOPATH B2 X (0.265:0.266:0.266) (0.345:0.346:0.347))
+SETUP 3604 | e.g. (SETUP (negedge D) (posedge CLK) (0.246:0.247:0.247))
+HOLD 3490 | e.g. (HOLD (negedge D) (posedge CLK) (-0.085:-0.085:-0.086))
+INTERCONNECT 19 | e.g. (INTERCONNECT _14995_.X _14996_.B1 (0.072:0.073:0.073) (0.071:0.071:0.071))
+== X2 log files searched: 18, spef warn lines: 0
+== PL6 global placement command
+pnr/openlane/runs/p119_final_t1550/23-openroad-globalplacementskipio
+pnr/openlane/runs/p119_final_t1550/27-openroad-globalplacement
+pnr/openlane/runs/p119_final_t1550/32-odb-manualglobalplacement
+      1 routability_driven
+      1 -timing_driven
+[INFO GPL-0100] Timing-driven: executing resizer for reweighting nets.
+[INFO GPL-0101] Timing-driven: worst slack 5.1e-09
+== git 440588d

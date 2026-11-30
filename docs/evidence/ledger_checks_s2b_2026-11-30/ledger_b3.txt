@@ -1,0 +1,97 @@
+== P2 macro placement status
+     11 + FIXED
+== P3/P19 grid
+die um 2084.08 2058.56 | /0.46 rem 0.28 | /2.72 rem 2.24 | mfg 0.005 rem 0 0
+macro t_buf.g_sram\[0\].u_sram 70.38 75.97 N mfg rem 0 0 site rem 0 2530
+macro t_buf.g_sram\[1\].u_sram 70.38 560.13 N mfg rem 0 0 site rem 0 2530
+macro t_buf.g_sram\[2\].u_sram 70.38 1049.73 N mfg rem 0 0 site rem 0 2530
+macro t_buf.g_sram\[3\].u_sram 70.38 1531.17 FS mfg rem 0 0 site rem 0 2530
+macro t_buf.g_sram\[4\].u_sram 1558.02 75.97 FN mfg rem 0 0 site rem 0 2530
+macro t_buf.g_sram\[5\].u_sram 1558.02 560.13 FN mfg rem 0 0 site rem 0 2530
+macro t_buf.g_sram\[6\].u_sram 1558.02 1049.73 FN mfg rem 0 0 site rem 0 2530
+macro t_buf.g_sram\[7\].u_sram 1558.02 1531.17 S mfg rem 0 0 site rem 0 2530
+macro u_img_buf.u_sram 1061.22 1531.17 FS mfg rem 0 0 site rem 0 2530
+macro t_buf.g_sram\[0\].u_sram 565.8 95.01 N mfg rem 0 0 site rem 0 2530
+macro t_buf.g_sram\[1\].u_sram 1061.22 95.01 N mfg rem 0 0 site rem 0 2530
+== D12 power pins in final DEF
+      1 USE GROUND
+      1 USE POWER
+     88 USE SIGNAL
+== D12/S10 final LEF pins
+pnr/openlane/runs/p119_final_t1550_s2b/final/lef/mnist_cnn_top.lef
+90
+      1 USE GROUND
+      1 USE POWER
+     88 USE SIGNAL
+== S10 DEF pin count 90
+== G13 SDF INTERCONNECT
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdf/max_ss_100C_1v60/mnist_cnn_top__max_ss_100C_1v60.sdf
+61558
+== G5/G14 GLS script SDF and delay option
+1:# One image of the signed-off netlist under OSS-CVC. Args: nosdf | sdf:<corner>[@<period ns>] (several, run in order).
+10:    nosdf) ;;
+11:    sdf:*) c=${m#sdf:}; per=""; case $c in *@*) per=${c#*@}; c=${c%@*} ;; esac; f=$SDFDIR/$c/mnist_cnn_top__$c.sdf; [ -f $f ] || { echo "$m: no $f"; continue
+12:           echo "\$sdf_annotate(\"$f\", tb.dut);" > $D/sdf_inc.vh; defs=+define+WITHSDF; [ -n "$per" ] && defs="$defs +define+TPERIOD=$per" ;;
+== X2 SPEF read warnings in step-11 STA
+== X5/E5/E6/PL1/PL6 resolved config keys
+DESIGN_REPAIR_BUFFER_INPUT_PORTS True
+DESIGN_REPAIR_BUFFER_OUTPUT_PORTS True
+DESIGN_REPAIR_MAX_CAP_PCT 20
+DESIGN_REPAIR_MAX_SLEW_PCT 20
+DESIGN_REPAIR_MAX_WIRE_LENGTH 1000
+DESIGN_REPAIR_REMOVE_BUFFERS False
+DESIGN_REPAIR_TIE_FANOUT True
+DESIGN_REPAIR_TIE_SEPARATION False
+EQY_FORCE_ACCEPT_PDK False
+ERROR_ON_DISCONNECTED_PINS True
+ERROR_ON_ILLEGAL_OVERLAPS True
+ERROR_ON_KLAYOUT_DRC True
+ERROR_ON_LINTER_ERRORS True
+ERROR_ON_LINTER_TIMING_CONSTRUCTS True
+ERROR_ON_LINTER_WARNINGS False
+ERROR_ON_LONG_WIRE False
+ERROR_ON_LVS_ERROR True
+ERROR_ON_MAGIC_DRC True
+ERROR_ON_NL_ASSIGN_STATEMENTS True
+ERROR_ON_PDN_VIOLATIONS True
+ERROR_ON_SYNTH_CHECKS True
+ERROR_ON_TR_DRC True
+ERROR_ON_UNMAPPED_CELLS True
+ERROR_ON_XOR_ERROR True
+GPL_CELL_PADDING 0
+GRT_DESIGN_REPAIR_MAX_CAP_PCT 10
+GRT_DESIGN_REPAIR_MAX_SLEW_PCT 20
+GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH 1000
+GRT_DESIGN_REPAIR_RUN_GRT True
+GRT_RESIZER_ALLOW_SETUP_VIOS False
+GRT_RESIZER_FIX_HOLD_FIRST False
+GRT_RESIZER_GATE_CLONING True
+GRT_RESIZER_HOLD_MAX_BUFFER_PCT 50
+GRT_RESIZER_HOLD_SLACK_MARGIN 0.15
+GRT_RESIZER_RUN_GRT True
+GRT_RESIZER_SETUP_MAX_BUFFER_PCT 50
+GRT_RESIZER_SETUP_SLACK_MARGIN 0.025
+LINTER_ERROR_ON_LATCH True
+LINTER_INCLUDE_PDK_MODELS False
+MAGIC_PDK_SETUP /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/
+PDK sky130A
+PDK_ROOT /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af
+PL_RESIZER_ALLOW_SETUP_VIOS False
+PL_RESIZER_FIX_HOLD_FIRST False
+PL_RESIZER_GATE_CLONING True
+PL_RESIZER_HOLD_MAX_BUFFER_PCT 50
+PL_RESIZER_HOLD_SLACK_MARGIN 0.1
+PL_RESIZER_SETUP_MAX_BUFFER_PCT 50
+PL_RESIZER_SETUP_SLACK_MARGIN 0.05
+PL_ROUTABILITY_DRIVEN True
+PL_ROUTABILITY_OVERFLOW_THRESHOLD None
+RCX_MERGE_VIA_WIRE_RES True
+RCX_RULESETS {'nom_*': '/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A
+RCX_SDC_FILE None
+RUN_ANTENNA_REPAIR True
+RUN_POST_CTS_RESIZER_TIMING True
+RUN_POST_GPL_DESIGN_REPAIR True
+RUN_POST_GRT_DESIGN_REPAIR True
+RUN_POST_GRT_RESIZER_TIMING True
+== E5 PDK hash in docs: README.md THIRD_PARTY.md docs/DEBUG_JOURNAL.md docs/DECISIONS.md docs/IMPLEMENTATION.md docs/REPRODUCE.md docs/RESULTS.md docs/RESULTS_19ns_p63.md docs/TOOLS.md docs/evidence/D-015_baseline_audit.md docs/evidence/block_model_s2b_2026-11-19/README.md docs/evidence/ci_synth_proof_2026-10-14/README.md docs/evidence/decap_census_s2b_2026-11-21/README.md docs/evidence/eco_chain_s2b_2026-11-17/README.md docs/evidence/eco_single_s2b_2026-11-19/README.md docs/evidence/gds_streams_s2b_2026-11-19/README.md docs/evidence/gls_cell_models_2026-10-02/README.md docs/evidence/gls_subset48_eco2_2026-10-01/README.md docs/evidence/ir_p90_2026-10-26/README.md docs/evidence/netlist_equiv_2026-10-03/README.md docs/evidence/pdk_copy_check_2026-09-29/README.md docs/evidence/period_sweep_s2b_2026-11-19/README.md docs/evidence/power_activity_19ns_2026-10-08/README.md docs/evidence/rebuild_compare_s2b_2026-11-28/README.md docs/evidence/repro_19ns_2026-10-12/README.md docs/evidence/si_coupling_s2b_2026-11-19/README.md docs/evidence/signoff_audit_2026-10-13/README.md docs/evidence/sram_liberty_tables_2026-10-01/README.md docs/evidence/via_cuts_19ns_2026-10-15/README.md docs/evidence/xor_t1550_s2b_2026-11-19/README.md docs/figures/FIGURES.md docs/history/FINDINGS.md docs/history/RESULTS_2026-09-24.md docs/history/commit_hashes.md scripts/eco/p119_t1550/README.md 
+== git 440588d

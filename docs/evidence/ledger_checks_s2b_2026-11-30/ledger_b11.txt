@@ -1,0 +1,79 @@
+== guard and watcher scripts
+/home/ak_4682/wt_r11/scripts/run/run_guarded.sh
+/home/ak_4682/wt_r11/scripts/run/power_watch.sh
+/home/ak_4682/mnist_19ns/scripts/run/run_guarded.sh
+/home/ak_4682/mnist_19ns/scripts/run/power_watch.sh
+/home/ak_4682/s_tb/scripts/run/run_guarded.sh
+/home/ak_4682/s_tb/scripts/run/power_watch.sh
+-- /home/ak_4682/wt_r11/scripts/run/run_guarded.sh
+#!/usr/bin/env bash
+# run_guarded.sh NAME LOGDIR WATCHER -- command [args...]
+# Refuses to launch unless Windows is on AC power and the AC lid action is "do nothing";
+# holds a Windows keep-awake (ES_CONTINUOUS|ES_SYSTEM_REQUIRED) for exactly the life of the run,
+# and refuses if the keep-awake does not report ON within 15 s;
+# runs the command in its own process group, starts WATCHER as "bash WATCHER PGID LOGFILE",
+# waits for the group to end, then releases the keep-awake. Everything is logged to LOGDIR/guard_NAME.log.
+# Windows %TEMP% is read from cmd.exe unless W (WSL path) and WW (Windows path) are set.
+# Without /mnt/c/Windows (not WSL) it runs the command directly and logs that the guard is off.
+# Limit: system-required blocks idle sleep, not an explicit sleep request (Start > Sleep).
+# Optional caps: GUARD_MAX_S kills the group after that many seconds; GUARD_MAX_MB kills it when
+# the files or folders in GUARD_WATCH (default the run output) pass that many MB. Both log LIMIT.
+set -u
+if [ $# -lt 5 ] || [ "$4" != "--" ]; then
+  echo "usage: run_guarded.sh NAME LOGDIR WATCHER -- command [args...]"; exit 2
+fi
+NAME=$1; L=$2; WATCH=$3; shift 4
+SELF=$(cd "$(dirname "$0")" && pwd)
+mkdir -p "$L"
+PS=${PS:-/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe}
+P=${P:-/mnt/c/Windows/System32/powercfg.exe}
+CMD=${CMD:-/mnt/c/Windows/System32/cmd.exe}
+if [ ! -x "$PS" ]; then
+  echo "$(date '+%F %T') no WSL power guard ($PS not found): running without the AC, lid and keep-awake checks" >> "$L/guard_$NAME.log"
+  echo "no WSL power guard: running directly"
+-- /home/ak_4682/wt_r11/scripts/run/power_watch.sh
+#!/usr/bin/env bash
+# power_watch.sh PGID LOG [CSV=PATTERN ...]  (no CSV: only the critical stop applies)
+# Watches Windows power while a sharded run (process group PGID) works.
+# AC lost, or charge below LOW: warn at once (log + wall), then stop each shard as soon as
+# its CSV gains a row (its current image finished). A shard is stopped by TERM (KILL after
+# GRACE s) to every process in the group whose command line contains its PATTERN.
+# AC back before that: disarm and continue. On battery below CRIT: stop the whole group now.
+# Env: POLL (30 s), LOW (30 %), CRIT (15 %), GRACE (30 s), WALL (1 = also wall the warning),
+#      POWER_CMD (test hook; must print "True|False PERCENT").
+set -u
+if [ $# -lt 2 ]; then echo "usage: power_watch.sh PGID LOG [CSV=PATTERN ...]"; exit 2; fi
+PG=$1; LOG=$2; shift 2
+POLL=${POLL:-30}; LOW=${LOW:-30}; CRIT=${CRIT:-15}; GRACE=${GRACE:-30}; WALL=${WALL:-1}
+PSH=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
+if [ -z "${POWER_CMD:-}" ] && [ ! -x "$PSH" ]; then echo "$(date '+%F %T') no WSL power watch ($PSH not found)" >> "$LOG"; exit 0; fi
+power() {
+  if [ -n "${POWER_CMD:-}" ]; then bash -c "$POWER_CMD"
+  else "$PSH" -NoProfile -Command "\$b=Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus; \$w=Get-CimInstance Win32_Battery; '' + \$b.PowerOnline + ' ' + \$w.EstimatedChargeRemaining" 2>/de
+  fi | tr -d '\r'
+}
+log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
+say() { log "$*"; if [ "$WALL" = 1 ]; then echo "power_watch: $*" | wall 2>/dev/null; fi; true; }
+rows() { c=$(grep -c '^[0-9]' "$1" 2>/dev/null); echo "${c:-0}"; }
+CSV=(); PAT=(); BASE=(); STOPPED=()
+for a in "$@"; do CSV+=("${a%%=*}"); PAT+=("${a#*=}"); BASE+=(0); STOPPED+=(0); done
+== how the running chunk was launched
+ 386987       01:46  104 201440 ./cvcsim
+ 314849    09:32:33  0.0  3612 bash scripts/run/run_guarded.sh sdf_s1e /home/ak_4682/runlogs scripts/run/power_watch.sh -- bash -c CORNER=max_ss_100C_1v60 FIRST=161 LAST=208 bash /home/ak_4682/s_v11b/
+ 314892    09:32:30  0.0  3620 bash /home/ak_4682/s_v11b/v11c.sh
+ 314894    09:32:30  0.0  3692 bash scripts/run/power_watch.sh 314892 /home/ak_4682/runlogs/watch_sdf_s1e.log
+ 386986       01:46  0.0  1564 /usr/bin/time -v -o sim.time ./cvcsim
+== cores, load, memory
+4
+ 18:58:06 up 2 days,  5:46,  1 user,  load average: 1.08, 1.02, 1.01
+               total        used        free      shared  buff/cache   available
+Mem:            5928         755        2186           4        2986        4999
+Swap:          24576          47       24528
+== per-image time, last 4 sdf rows
+sdf:max_ss_100C_1v60@15.5,2026-11-29 18:07:55,2026-11-29 18:20:40,7,226568,758,201176,0,RESULT image=194 digit=0 expected=0 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000
+sdf:max_ss_100C_1v60@15.5,2026-11-29 18:20:40,2026-11-29 18:32:27,8,226568,699,201292,0,RESULT image=195 digit=3 expected=3 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000
+sdf:max_ss_100C_1v60@15.5,2026-11-29 18:32:27,2026-11-29 18:44:09,13,226496,689,201212,0,RESULT image=196 digit=1 expected=1 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=0000000000000000000000
+sdf:max_ss_100C_1v60@15.5,2026-11-29 18:44:09,2026-11-29 18:56:08,10,226748,709,201312,0,RESULT image=197 digit=6 expected=6 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=0000000000000000000000
+== typ results for images 1 and 100
+== top-level files a copy would need
+arrmon.vh commit_msg_minff_sha.txt commit_msg_minff.txt env_ren.sh expected.txt expected.txt.bak_pre125 expected.txt.bak_pre161 expected.txt.bak_pre51 expected.txt.bak_pre69 expected.txt.bak_pre93 nettype_wire.v pixels_0.hex pixels_100.hex pixels_101.hex pixels_102.hex pixels_103.hex pixels_104.hex pixels_105.hex pixels_106.hex pixels_107.hex pixels_108.hex pixels_109.hex pixels_10.hex pixels_110.hex pixels_111.hex pixels_112.hex pixels_113.hex pixels_114.hex pixels_115.hex pixels_116.hex pixels_117.hex pixels_118.hex pixels_119.hex pixels_11.hex pixels_120.hex pixels_121.hex pixels_122.hex pixels_123.hex pixels_124.hex pixels_125.hex pixels_126.hex pixels_127.hex pixels_128.hex pixels_129.hex pixels_12.hex pixels_130.hex pixels_131.hex pixels_132.hex pixels_133.hex pixels_134.hex pixels_135.hex pixels_136.hex pixels_137.hex pixels_138.hex pixels_139.hex pixels_13.hex pixels_140.hex pixels_141.hex pixels_142.hex pixels_143.hex pixels_144.hex pixels_145.hex pixels_146.hex pixels_147.hex pixels_148.hex pixels_149.hex pixels_14.hex pixels_150.hex pixels_151.hex pixels_152.hex pixels_153.hex pixels_154.hex pixels_155.hex pixels_156.hex pixels_157.hex pixels_158.hex pixels_159.hex pixels_15.hex pixels_160.hex pixels_161.hex pixels_162.hex pixels_163.hex pixels_164.hex pixels_165.hex pixels_166.hex pixels_167.hex pixels_168.hex pixels_169.hex pixels_16.hex pixels_170.hex pixels_171.hex pixels_172.hex pixels_173.hex pixels_174.hex pixels_175.hex pixels_176.hex pixels_177.hex pixels_178.hex pixels_179.hex pixels_17.hex pixels_180.hex pixels_181.hex pixels_182.hex pixels_183.hex pixels_184.hex pixels_185.hex pixels_186.hex pixels_187.hex pixels_188.hex pixels_189.hex pixels_18.hex pixels_190.hex pixels_191.hex pixels_192.hex pixels_193.hex pixels_194.hex pixels_195.hex pixels_196.hex pixels_197.hex pixels_198.hex pixels_199.hex pixels_19.hex pixels_1.hex pixels_200.hex pixels_201.hex pixels_202.hex pixels_203.hex pixels_204.hex pixels_205.hex pixels_206.hex pixels_207.hex pixels_208.hex pixels_20.hex pixels_21.hex pixels_22.hex pixels_23.hex pixels_24.hex pixels_25.hex pixels_26.hex pixels_27.hex pixels_28.hex pixels_29.hex pixels_2.hex pixels_30.hex pixels_31.hex pixels_32.hex pixels_33.hex pixels_340_check.hex pixels_34.hex pixels_35.hex pixels_36.hex pixels_37.hex pixels_38.hex pixels_39.hex pixels_3.hex pixels_40.hex pixels_41.hex pixels_42.hex pixels_43.hex pixels_44.hex pixels_45.hex pixels_46.hex pixels_47.hex pixels_48.hex pixels_49.hex pixels_4.hex pixels_50.hex pixels_51.hex pixels_52.hex pixels_53.hex pixels_54.hex pixels_55.hex pixels_56.hex pixels_57.hex pixels_58.hex pixels_59.hex pixels_5.hex pixels_60.hex pixels_61.hex pixels_62.hex pixels_63.hex pixels_64.hex pixels_65.hex pixels_66.hex pixels_67.hex pixels_68.hex pixels_69.hex pixels_6.hex pixels_70.hex pixels_71.hex pixels_72.hex pixels_73.hex pixels_74.hex pixels_75.hex pixels_76.hex pixels_77.hex pixels_78.hex pixels_79.hex pixels_7.hex pixels_80.hex pixels_81.hex pixels_82.hex pixels_83.hex pixels_84.hex pixels_85.hex pixels_86.hex pixels_87.hex pixels_88.hex pixels_89.hex pixels_8.hex pixels_90.hex pixels_91.hex pixels_92.hex pixels_93.hex pixels_94.hex pixels_95.hex pixels_96.hex pixels_97.hex pixels_98.hex pixels_99.hex pixels_9.hex result.csv run_gls3.sh tb_gls.v v11b.sh v11c.sh verilog.log vw.vh weights_all.hex xcheck.vh 

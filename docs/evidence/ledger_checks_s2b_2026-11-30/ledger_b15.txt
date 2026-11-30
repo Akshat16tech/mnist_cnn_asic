@@ -1,0 +1,24 @@
+== lint rerun: -Wall, timescale mismatch waived for lint, delays ignored
+lint rc 1, lines 5
+-- errors without a code
+%Error: rtl/memory/bias_rom.v:22:16: Can't find definition of variable: 'BIAS_HEX_DIR_must_be_defined_by_the_tool'
+%Error: Exiting due to 1 error(s)
+-- IMPLICIT: 0
+-- MULTIDRIVEN: 0
+-- UNOPTFLAT: 0
+-- LATCH: 0
+-- CASEINCOMPLETE: 0
+-- BLKSEQ: 0
+-- COMBDLY: 0
+-- PINMISSING: 0
+-- UNDRIVEN: 0
+-- WIDTH files
+== R6 parent run: is s2b derived from it
+pnr/openlane/runs/p119_final_t1550_s2b/01-odb-removeroutingobstructions/state_in.json
+pnr/openlane/runs/p119_final_t1550_s2b/01-odb-removeroutingobstructions/state_out.json
+pnr/openlane/runs/p119_final_t1550_s2b/02-openroad-checkantennas-1/state_in.json
+== R6 pin access messages in parent routing logs
+38-openroad-globalrouting/openroad-globalrouting.log: 0
+45-openroad-detailedrouting/openroad-detailedrouting.log: 2
+     10 [WARNING DRT-0349]
+== git 440588d

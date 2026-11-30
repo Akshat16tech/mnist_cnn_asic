@@ -1,0 +1,21 @@
+== G5 SDF path each corner's GLS compiled with
+run3_sdf_max_ss_100C_1v60_15.5_img1: /home/ak_4682/gls_s2b_2026-10-30/s2b/ren/sdf/max_ss_100C_1v60/mnist_cnn_top__max_ss_100C_1v60.sdf sha aad571bccae03e82
+run3_sdf_max_ss_100C_1v60_15.5_img100: /home/ak_4682/gls_s2b_2026-10-30/s2b/ren/sdf/max_ss_100C_1v60/mnist_cnn_top__max_ss_100C_1v60.sdf sha aad571bccae03e82
+final max_ss_100C_1v60 sha c954acbc36cbfe89
+run3_sdf_min_ff_n40C_1v95_15.5_img1: /home/ak_4682/gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf sha 54838c36e977d756
+run3_sdf_min_ff_n40C_1v95_15.5_img100: /home/ak_4682/gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf sha 54838c36e977d756
+final min_ff_n40C_1v95 sha aa975bf40116d1b6
+SDFDIR in env now: ''; in shell rc: 
+== G14 CVC compile flags
+== G14 largest min/typ/max spread per construct (ps)
+-- max_ss_100C_1v60
+INTERCONNECT  unequal     19  max spread 1.0 ps
+IOPATH        unequal  43124  max spread 154.0 ps
+HOLD          unequal   3490  max spread 84.0 ps
+SETUP         unequal   3604  max spread 95.0 ps
+-- min_ff_n40C_1v95
+INTERCONNECT  unequal     12  max spread 1.0 ps
+IOPATH        unequal  35887  max spread 29.0 ps
+HOLD          unequal   2353  max spread 13.0 ps
+SETUP         unequal   2623  max spread 15.0 ps
+== git 440588d

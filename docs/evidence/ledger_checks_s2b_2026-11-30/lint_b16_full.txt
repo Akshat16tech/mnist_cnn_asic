@@ -1,0 +1,81 @@
+%Warning-STMTDLY: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:79:5: Ignoring delay on this statement due to --no-timing
+                                                                          : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+   79 |     #(T_HOLD) dout0 = 8'bx;
+      |     ^
+                  ... For warning description see https://verilator.org/warn/STMTDLY?v=5.048
+                  ... Use "/* verilator lint_off STMTDLY */" and lint_on around source to disable this message.
+%Warning-STMTDLY: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:99:5: Ignoring delay on this statement due to --no-timing
+                                                                          : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+   99 |     #(T_HOLD) dout1 = 8'bx;
+      |     ^
+%Warning-ASSIGNDLY: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:123:17: Ignoring timing control on this assignment/primitive due to --no-timing
+                                                                              : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+  123 |        dout0 <= #(DELAY) mem[addr0_reg];
+      |                 ^
+                    ... For warning description see https://verilator.org/warn/ASSIGNDLY?v=5.048
+                    ... Use "/* verilator lint_off ASSIGNDLY */" and lint_on around source to disable this message.
+%Warning-ASSIGNDLY: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:131:17: Ignoring timing control on this assignment/primitive due to --no-timing
+                                                                              : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+  131 |        dout1 <= #(DELAY) mem[addr1_reg];
+      |                 ^
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:74:14: Blocking assignment '=' in sequential logic process
+                                                                          : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+                                                                          : ... Suggest using delayed assignment '<='
+   74 |     csb0_reg = csb0;
+      |              ^
+                 ... For warning description see https://verilator.org/warn/BLKSEQ?v=5.048
+                 ... Use "/* verilator lint_off BLKSEQ */" and lint_on around source to disable this message.
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:75:14: Blocking assignment '=' in sequential logic process
+                                                                          : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+                                                                          : ... Suggest using delayed assignment '<='
+   75 |     web0_reg = web0;
+      |              ^
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:76:16: Blocking assignment '=' in sequential logic process
+                                                                          : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+                                                                          : ... Suggest using delayed assignment '<='
+   76 |     wmask0_reg = wmask0;
+      |                ^
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:77:15: Blocking assignment '=' in sequential logic process
+                                                                          : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+                                                                          : ... Suggest using delayed assignment '<='
+   77 |     addr0_reg = addr0;
+      |               ^
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:78:14: Blocking assignment '=' in sequential logic process
+                                                                          : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+                                                                          : ... Suggest using delayed assignment '<='
+   78 |     din0_reg = din0;
+      |              ^
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:79:21: Blocking assignment '=' in sequential logic process
+                                                                          : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+                                                                          : ... Suggest using delayed assignment '<='
+   79 |     #(T_HOLD) dout0 = 8'bx;
+      |                     ^
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:95:14: Blocking assignment '=' in sequential logic process
+                                                                          : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+                                                                          : ... Suggest using delayed assignment '<='
+   95 |     csb1_reg = csb1;
+      |              ^
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:96:15: Blocking assignment '=' in sequential logic process
+                                                                          : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+                                                                          : ... Suggest using delayed assignment '<='
+   96 |     addr1_reg = addr1;
+      |               ^
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:99:21: Blocking assignment '=' in sequential logic process
+                                                                          : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+                                                                          : ... Suggest using delayed assignment '<='
+   99 |     #(T_HOLD) dout1 = 8'bx;
+      |                     ^
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:114:37: Blocking assignment '=' in sequential logic process
+                                                                           : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+                                                                           : ... Suggest using delayed assignment '<='
+  114 |                 mem[addr0_reg][7:0] = din0_reg[7:0];
+      |                                     ^
+%Warning-UNUSEDPARAM: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:45:13: Parameter is not used: 'VERBOSE'
+                                                                               : ... note: In instance 'mnist_cnn_top.u_feat_buf.g_sram[7].u_sram'
+   45 |   parameter VERBOSE = 1 ;  
+      |             ^~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.048
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+- V e r i l a t i o n   R e p o r t: Verilator 5.048 2026-04-26 rev v5.048-56-gc233a3905
+- Verilator: Built from 0.708 MB sources in 14 modules, into 0.254 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.650 s (elab=0.082, cvt=0.323, bld=0.000); cpu 0.578 s on 1 threads; allocated 25.645 MB

@@ -1,0 +1,40 @@
+== G14 confirming runs, 2026-11-29
+runner mtm.sh sha 7c9aa024baf527d6
+sdf max_ss_100C_1v60 aad571bccae03e82
+sdf max_ff_n40C_1v95 6309f7826637bc07
+sdf min_ff_n40C_1v95 54838c36e977d756
+env_ren.sh copy: SDFDIR=/home/ak_4682/s_mtm/sdf
+== result.csv
+mode,start,end,compile_s,compile_rss_kB,sim_s,sim_rss_kB,timing_violations,result
+sdf:max_ss_100C_1v60@15.5,2026-11-29 19:02:35,2026-11-29 19:22:31,15,226528,1181,201056,0,RESULT image=1 digit=2 expected=2 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000010
+sdf:max_ss_100C_1v60@15.5,2026-11-29 19:22:31,2026-11-29 19:41:24,12,226488,1121,201088,0,RESULT image=100 digit=6 expected=6 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000110
+sdf:max_ff_n40C_1v95@15.5,2026-11-29 19:41:24,2026-11-29 20:01:32,9,224912,1199,199564,0,RESULT image=1 digit=2 expected=2 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000010
+sdf:max_ff_n40C_1v95@15.5,2026-11-29 20:01:33,2026-11-29 20:21:42,11,225036,1198,199728,0,RESULT image=100 digit=6 expected=6 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000110
+== run_mtm1.out
+2026-11-29 19:22:31 max_ss_100C_1v60 max img 1 expected 2: RESULT image=1 digit=2 expected=2 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000010 violations=0
+2026-11-29 19:41:24 max_ss_100C_1v60 max img 100 expected 6: RESULT image=100 digit=6 expected=6 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000110 violations=0
+2026-11-29 20:01:32 max_ff_n40C_1v95 min img 1 expected 2: RESULT image=1 digit=2 expected=2 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000010 violations=0
+2026-11-29 20:21:42 max_ff_n40C_1v95 min img 100 expected 6: RESULT image=100 digit=6 expected=6 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000110 violations=0
+mtm done
+== guard
+2026-11-29 19:02:31 windows temp: C:\Users\AKSHAT\AppData\Local\Temp (/mnt/c/Users/AKSHAT/AppData/Local/Temp)
+2026-11-29 19:02:32 guard: ac=Online lid_ac=0x00000000
+2026-11-29 19:02:35 keep-awake ON confirmed (Windows log /mnt/c/Users/AKSHAT/AppData/Local/Temp/keepawake_mtm1.log)
+2026-11-29 19:02:35 launched pgid 387401: bash /home/ak_4682/s_mtm/mtm.sh
+2026-11-29 19:02:35 watcher started on group 387401
+2026-11-29 20:21:46 group 387401 ended; keep-awake flag removed
+== compile warning codes per run
+-- run3_sdf_max_ff_n40C_1v95_15.5_img100_min:  94 WARN** [3106]  10 WARN** [3153]  10 WARN** [3154]  20 WARN** [3155]  155 WARN** [531]  36 WARN** [653] 
+-- run3_sdf_max_ff_n40C_1v95_15.5_img1_min:  94 WARN** [3106]  10 WARN** [3153]  10 WARN** [3154]  20 WARN** [3155]  155 WARN** [531]  36 WARN** [653] 
+-- run3_sdf_max_ss_100C_1v60_15.5_img100_max:  94 WARN** [3106]  10 WARN** [3153]  10 WARN** [3154]  20 WARN** [3155]  155 WARN** [531]  36 WARN** [653] 
+-- run3_sdf_max_ss_100C_1v60_15.5_img1_max:  94 WARN** [3106]  10 WARN** [3153]  10 WARN** [3154]  20 WARN** [3155]  155 WARN** [531]  36 WARN** [653] 
+== typ baseline, images 1 and 100
+sdf:max_ss_100C_1v60@15.5,2026-11-22 13:06:46,2026-11-22 13:30:12,31,226440,1375,201160,0,RESULT image=1 digit=2 expected=2 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000010
+sdf:min_ff_n40C_1v95@15.5,2026-11-23 22:05:34,2026-11-23 22:20:17,15,225016,868,199420,0,RESULT image=1 digit=2 expected=2 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000010
+sdf:min_ff_n40C_1v95@15.5,2026-11-28 08:06:49,2026-11-28 08:24:18,12,224972,1037,199516,0,RESULT image=100 digit=6 expected=6 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000110
+sdf:max_ss_100C_1v60@15.5,2026-11-28 08:18:53,2026-11-28 08:37:07,10,226472,1084,201284,0,RESULT image=100 digit=6 expected=6 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000110
+== CVC default
+2765: __mintypmax_sel = DEL_TYP;
+3674: { CO_MINDEL, "+mindelays" },
+3676: { CO_MAXDEL , "+maxdelays" },
+5088:     __mintypmax_sel = DEL_TYP;

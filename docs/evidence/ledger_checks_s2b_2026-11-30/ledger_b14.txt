@@ -1,0 +1,20 @@
+== lint (L4 IMPLICIT and other codes)
+/usr/local/bin/verilator
+Verilator 5.048 2026-04-26 rev v5.048-56-gc233a3905
+lint rc 1
+     11 %Warning-TIMESCALEMOD
+-- IMPLICIT lines
+== P7 nets ending on SRAM input pins
+SRAM instances 11 input pin connections 374 distinct nets 350
+== P12 halo and the X-mask in docs
+docs/DECISIONS.md:215:| Floorplan | 11 SRAMs in a ring, 10 um halo | 3 x 4 grid: hold failed at 1,900 um, no placement at 1,650 um | max-cap 0 at 9 corners, 16.4 % standard-cell ut
+docs/DECISIONS.md:620:Each 62.18 um gap leaves about 22 um for cells after two 20 um halos; the even-spacing
+docs/DECISIONS.md:832:did not place: macros and halos took 84.7 % of the core. Die width and channel width
+docs/DECISIONS.md:838:with a 20 um halo a 40 um channel has no standard-cell rows. A 10 um halo gave max-cap
+docs/FLOORPLAN.md:11:11 SRAM macros (sky130_sram_1kbyte_1rw1r_8x1024_8, 455.3 x 446.46 um) in a ring on the core edges, with the logic in the middle. Macro halo 10 um horizontal an
+docs/FLOORPLAN.md:27:Feature banks 0 to 3 form the west column and 4 to 7 the east column. The image buffer sits in the top row and the two weight banks in the bottom row. scripts/
+docs/history/HARNESS_2026-09-06.md:34:  sim_top/tb_strict, tb_xmask     2026-08-18 10:33   [V]
+== R6 parent run routing logs
+pnr/openlane/runs/p119_final_t1550/ 74
+pnr/openlane/runs/r23_image_flow2/ 74
+== git 440588d

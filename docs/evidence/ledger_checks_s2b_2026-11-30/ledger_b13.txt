@@ -1,0 +1,81 @@
+== L4 RTL files without default_nettype none
+rtl files: 13
+  missing: rtl/axi/axi_lite_slave.v
+  missing: rtl/control/fsm_controller.v
+  missing: rtl/control/rst_sync.v
+  missing: rtl/conv/conv_engine.v
+  missing: rtl/fc/fc_layer.v
+  missing: rtl/mac/mac_array.v
+  missing: rtl/mac/mac_unit.v
+  missing: rtl/memory/bias_rom.v
+  missing: rtl/memory/feature_buffer.v
+  missing: rtl/memory/image_buffer.v
+  missing: rtl/memory/weight_buffer.v
+  missing: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v
+  missing: rtl/top/mnist_cnn_top.v
+== L18 x literals or casez/casex in RTL
+rtl/memory/feature_buffer.v:78:    always @(*) if ((^raw_data) !== 1'bx) xmask_hold = raw_data;
+rtl/memory/feature_buffer.v:79:    always @(posedge clk) rd_data <= ((^raw_data) === 1'bx) ? xmask_hold : raw_data;  // capture flop
+rtl/memory/image_buffer.v:58:    always @(*) if ((^raw_data) !== 1'bx) xmask_hold = raw_data;
+rtl/memory/image_buffer.v:59:    always @(posedge clk) rd_data <= ((^raw_data) === 1'bx) ? xmask_hold : raw_data;  // capture flop
+rtl/memory/weight_buffer.v:73:    always @(*) if ((^raw_data) !== 1'bx) xmask_hold = raw_data;
+rtl/memory/weight_buffer.v:74:    always @(posedge clk) rd_data <= ((^raw_data) === 1'bx) ? xmask_hold : raw_data;  // capture flop
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:79:    #(T_HOLD) dout0 = 8'bx;
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:99:    #(T_HOLD) dout1 = 8'bx;
+count 8
+== G12 testbench drive edge, tb_gls.v
+28:  always begin @(posedge clk); #(T - TS); s_awready = awready; s_wready = wready; s_arready = arready; s_rdata = rdata; end
+32:    @(posedge clk); #TIN; awaddr = a; awvalid = 1; wdata = d; wvalid = 1; bready = 1;
+33:    got = 0; for (k = 0; k < 20 && !got; k = k + 1) begin @(posedge clk); got = s_awready && s_wready; end
+34:    @(posedge clk); #TIN; awvalid = 0; wvalid = 0;
+37:    @(posedge clk); #TIN; araddr = a; arvalid = 1; rready = 1;
+38:    got = 0; for (k = 0; k < 20 && !got; k = k + 1) begin @(posedge clk); got = s_arready; end
+39:    @(posedge clk); v = s_rdata; if (^s_rdata === 1'bx) begin xreads = xreads + 1; $display("%0t X read addr %h rdata %b", $time, a, s_rd
+43:      @(posedge clk); #TIN; awaddr = 4'h4; awvalid = 1; wdata = {wb[i + 3], wb[i + 2], wb[i + 1], wb[i]}; wvalid = 1; bready = 1;
+44:      got = 0; for (k = 0; k < 2000000 && !got; k = k + 1) begin @(posedge clk); got = s_awready && s_wready; end
+46:      @(posedge clk); #TIN; awvalid = 0; wvalid = 0; words = words + 1;
+64:    repeat (8) @(posedge clk); #TIN; rst = 0; repeat (2) @(posedge clk);
+71:      @(posedge clk); axi_read(4'h4, st); done = st[0];
+87:  initial begin force tb.dut._29394_.Q = `FV; repeat (5) @(posedge clk); #(T - TS);
+89:    @(posedge clk); #(T - TS); release tb.dut._29394_.Q; #0.1;
+2848:  initial begin @(negedge rst); @(posedge clk); #(T - TS); xl_dump(-1); end
+== P4 SRAM view paths from resolved.json
+.MACROS.sky130_sram_1kbyte_1rw1r_8x1024_8.gds[0] ane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_8x1024_8.gds
+.MACROS.sky130_sram_1kbyte_1rw1r_8x1024_8.lef[0] ane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef
+.MACROS.sky130_sram_1kbyte_1rw1r_8x1024_8.lib.*[0] are/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib
+.MACROS.sky130_sram_1kbyte_1rw1r_8x1024_8.spice[0] pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/spice/sky130_sram_1kbyte_1rw1r_8x1024_8.spice
+.EXTRA_VERILOG_MODELS[0] /home/ak_4682/mnist_cnn_asic/rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v
+.PDN_MACRO_CONNECTIONS[0] .*u_sram$ vccd1 vssd1 VDD VSS
+lef: /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef
+== P7/V5 antenna data in SRAM LEF
+ANTENNAGATEAREA 0
+ANTENNADIFFAREA 0
+ANTENNAPARTIALMETALAREA 0
+ANTENNAMODEL 0
+== P12 halo
+"FP_PDN_HORIZONTAL_HALO": 10
+"FP_PDN_VERTICAL_HALO": 10
+"GRT_MACRO_EXTENSION": 0
+README.md
+archive/README.md
+docs/DEBUG_JOURNAL.md
+docs/DECISIONS.md
+docs/FLOORPLAN.md
+== K-11 clock NDR or shielding
+"RUN_POST_CTS_RESIZER_TIMING": true
+"CTS_SINK_CLUSTERING_SIZE": 13
+"CTS_SINK_CLUSTERING_MAX_DIAMETER": 100
+"CTS_CLK_MAX_WIRE_LENGTH": 0
+"CTS_DISABLE_POST_PROCESSING": false
+"CTS_DISTANCE_BETWEEN_BUFFERS": 0
+"CTS_CORNERS": null
+"CTS_ROOT_BUFFER": "sky130_fd_sc_hd__clkbuf_16"
+"CTS_CLK_BUFFERS": [
+"CTS_MAX_CAP": null
+"CTS_MAX_SLEW": 0.5
+== R6 pin access warnings in routing logs
+== X6 coupling caps in nom SPEF
+ground caps 131213 coupling caps 480958
+== E9 step dirs without state_out.json
+steps 29, without state 0
+== git 440588d

@@ -1,0 +1,14 @@
+`verilator_config
+// Waivers apply only to the behavioural SRAM model, which is simulation-only:
+// the macro is a black box in synthesis, LVS and STA. The 12 synthesizable RTL
+// files lint clean under -Wall with no waivers.
+// BLKSEQ (lines 74-79, 95, 96, 99, 114): the model updates its array and read
+// data with blocking assignments inside clocked blocks to fix the order of
+// events within one edge.
+lint_off -rule BLKSEQ -file "*rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v"
+// STMTDLY (79, 99) and ASSIGNDLY (123, 131): output delays and the data-hold
+// window (dout goes X after T_HOLD). Lint runs with --no-timing, so it reports them.
+lint_off -rule STMTDLY -file "*rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v"
+lint_off -rule ASSIGNDLY -file "*rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v"
+// UNUSEDPARAM (45): VERBOSE is a debug print switch, off in this build.
+lint_off -rule UNUSEDPARAM -file "*rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v" -match "*VERBOSE*"

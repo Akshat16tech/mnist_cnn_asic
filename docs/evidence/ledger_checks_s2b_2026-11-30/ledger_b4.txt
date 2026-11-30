@@ -1,0 +1,25 @@
+== G5 SDFDIR in run_gls3.sh
+SDFDIR -> 
+max_ss_100C_1v60 used  final c954acbc36cbfe89
+min_ff_n40C_1v95 used  final aa975bf40116d1b6
+== G14 SDF triplets (min:typ:max) in max_ss SDF
+    (IOPATH A Y (0.088:0.088:0.088) (0.069:0.069:0.069))
+    (IOPATH A Y (0.111:0.111:0.111) (0.123:0.123:0.123))
+    (IOPATH A Y (0.139:0.139:0.139) (0.154:0.154:0.154))
+triplets 258886 with min/typ/max not all equal 50237
+== X2 step-11 STA logs and SPEF warnings
+COMMANDS
+config.json
+max_ff_n40C_1v95
+max_ss_100C_1v60
+max_tt_025C_1v80
+min_ff_n40C_1v95
+min_ss_100C_1v60
+min_tt_025C_1v80
+nom_ff_n40C_1v95
+nom_ss_100C_1v60
+nom_tt_025C_1v80
+runtime.txt
+spef warn lines: 0
+== PL6 timing-driven keys
+== git 440588d

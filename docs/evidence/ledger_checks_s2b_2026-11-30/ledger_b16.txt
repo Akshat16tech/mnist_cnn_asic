@@ -1,0 +1,30 @@
+== how the flow defines BIAS_HEX_DIR
+13:// BIAS_HEX_DIR must be passed by the tool (-D / VERILOG_DEFINES), as the
+17:`ifndef BIAS_HEX_DIR
+18:    `define BIAS_HEX_DIR BIAS_HEX_DIR_must_be_defined_by_the_tool
+22:    $readmemh({`BIAS_HEX_DIR, "/conv1_bias.hex"}, mem,   0,   7);
+lint defines: -DWEIGHT_HEX_PATH="/home/ak_4682/mnist_cnn_asic/weights/hex/weights_all.hex" -DBIAS_HEX_DIR="/home/ak_4682/mnist_cnn_asic/weights/hex"
+lint rc 0, lines 81
+     10 %Warning-BLKSEQ
+      2 %Warning-STMTDLY
+      2 %Warning-ASSIGNDLY
+      1 %Warning-UNUSEDPARAM
+-- IMPLICIT: 0
+-- MULTIDRIVEN: 0
+-- UNOPTFLAT: 0
+-- LATCH: 0
+-- CASEINCOMPLETE: 0
+-- BLKSEQ: 10
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:74:14: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:75:14: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:76:16: Blocking assignment '=' in sequential logic process
+-- COMBDLY: 0
+-- PINMISSING: 0
+-- UNDRIVEN: 0
+-- WIDTH by file
+== R6 the 2 matched lines and the DRT-0349 text
+81:[INFO DRT-0165] Start pin access.
+109:[INFO DRT-0166] Complete pin access.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+== git 440588d

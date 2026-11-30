@@ -1,0 +1,64 @@
+== env_ren.sh
+C=/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/build64/cvc64; V=/home/ak_4682/OpenLane/pdks/volare/sky130/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog; NL=/h
+SRAM=/home/ak_4682/mnist_cnn_asic/tb/test_top/sram_quiet.v; LIB=/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v
+SDFDIR=/home/ak_4682/gls_s2b_2026-10-30/s2b/ren/sdf
+== map.tsv head and ren.log
+u_feat_buf.g_sram[0].u_sram	u_feat_buf_g_sram_0__u_sram
+u_feat_buf.g_sram[0].u_sram_3221	u_feat_buf_g_sram_0__u_sram_3221
+u_feat_buf.g_sram[1].u_sram	u_feat_buf_g_sram_1__u_sram
+u_feat_buf.g_sram[1].u_sram_3222	u_feat_buf_g_sram_1__u_sram_3222
+u_feat_buf.g_sram[2].u_sram	u_feat_buf_g_sram_2__u_sram
+u_feat_buf.g_sram[2].u_sram_3223	u_feat_buf_g_sram_2__u_sram_3223
+u_feat_buf.g_sram[3].u_sram	u_feat_buf_g_sram_3__u_sram
+u_feat_buf.g_sram[3].u_sram_3224	u_feat_buf_g_sram_3__u_sram_3224
+map rows 22
+netlist: 22 escaped instance names renamed
+mnist_cnn_top__max_ss_100C_1v60.sdf: 504 references renamed; backslashes left: 0
+mnist_cnn_top__min_ff_n40C_1v95.sdf: 504 references renamed; backslashes left: 0
+mnist_cnn_top__nom_tt_025C_1v80.sdf: 504 references renamed; backslashes left: 0
+== ren vs final after normalising escaped dots
+max_ss_100C_1v60 lines 335846 335846 still differing 450 whole file identical: False
+min_ff_n40C_1v95 lines 335846 335846 still differing 450 whole file identical: False
+== the compiler and its delay options
+C=/home/ak_4682/cvc_build_2026-10-30/open-src-cvc/build64/cvc64
+-rwxr-xr-x 1 ak_4682 ak_4682 7560888 Oct 30 22:50 /home/ak_4682/cvc_build_2026-10-30/open-src-cvc/build64/cvc64
+OSS_CVC_7.00b-x86_64-rhel6x of 07/07/14 (Linux-elf).
+Copyright (c) 1991-2014 Tachyon Design Automation Corp.
+  All Rights reserved.  Licensed software subject to prohibitions and
+  restrictions.  See OSS CVC artistic license included with release.
+Today is Sun Nov 29 16:06:16 2026.
+-- help lines
+-- option strings in the binary
+acc_configure accMinTypMaxDelays same delay for all three - option selects the one value
+accMinTypMax
+__acc_mintypmaxdelays
+accMinTypMaxDelays
+expression primary or mintypmax expression ending ) expected - %s read
++maxdelays
++mindelays
+mintypmax expression error at token [%s]
+__mintypmax_sel
++sdf_annotate
++sdfannotate
++sdf_annotate option not followed by [file][+<optional scope name>] - ignored
++sdf_during_sim
++sdf_during_sim option used so $sdf_annotate variable argument %d ok but won't work with CVC
++sdf_during_sim option used so $sdf_annotate variable file name first argument ok but won't work with CVC
+== what an existing max_ss compile reported
+log: /home/ak_4682/s_v11b/run3_sdf_max_ss_100C_1v60_15.5_img171/compile.log
+**/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v(48706) WARN** [653] $recrem timing check min:typ:max limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v(48706) WARN** [653] $recrem timing check min:typ:max 2nd limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v(48707) WARN** [653] $setuphold timing check min:typ:max limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v(48707) WARN** [653] $setuphold timing check min:typ:max 2nd limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v(48707) WARN** [3155] $setuphold optional delayed reference variable CLK_delayed unsupported - ignored
+**/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v(48707) WARN** [3155] $setuphold optional delayed data variable D_delayed unsupported - ignored
+**/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v(48708) WARN** [653] $setuphold timing check min:typ:max limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v(48708) WARN** [653] $setuphold timing check min:typ:max 2nd limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v(48708) WARN** [3155] $setuphold optional delayed reference variable CLK_delayed unsupported - ignored
+**/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v(48708) WARN** [3155] $setuphold optional delayed data variable D_delayed unsupported - ignored
+**/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v(48709) WARN** [653] $width timing check min:typ:max limit expression needs parentheses under 1364 - unportable
+**/home/ak_4682/cvc_build_2026-10-30/lib/sky130_fd_sc_hd_tied.v(48710) WARN** [653] $width timing check min:typ:max limit expression needs parentheses under 1364 - unportable
+== EXTRA_DEFS or delay flags in the runners
+/home/ak_4682/s_v11b/v11c.sh:6:  RUNTAG=_img$i IMGFILE=pixels_$i.hex EXTRA_DEFS="+define+FV=0 +define+IMGNO=$i +define+EXPECTD=$g" bash ./run_gls3.sh sdf:$C@15.5
+/home/ak_4682/s_v11b/run_gls3.sh:16:  ( cd $D && /usr/bin/time -v -o compile.time $C $defs ${EXTRA_DEFS:-} tb_gls.v $NL $V/primitives.v $SRAM -v $LIB > compile.log 2>&1 )
+== git 440588d

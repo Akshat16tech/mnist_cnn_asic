@@ -1,0 +1,58 @@
+== run_gls3.sh lines 1-25
+# One image of the signed-off netlist under OSS-CVC. Args: nosdf | sdf:<corner>[@<period ns>] (several, run in order).
+# Each run: compile in run_<mode>/, simulate, append a row to result.csv.
+set -u
+cd "$(dirname "$0")"; . ./env_ren.sh
+ulimit -v 4000000
+[ -f result.csv ] || echo "mode,start,end,compile_s,compile_rss_kB,sim_s,sim_rss_kB,timing_violations,result" > result.csv
+for m in "$@"; do
+  D=run3_${m//[:@]/_}${RUNTAG:-}; mkdir -p $D; cp tb_gls.v weights_all.hex nettype_wire.v arrmon.vh xcheck.vh vw.vh $D/; cp ${IMGFILE:-pixels.hex} $D/pixels.hex; defs=""
+  case $m in
+    nosdf) ;;
+    sdf:*) c=${m#sdf:}; per=""; case $c in *@*) per=${c#*@}; c=${c%@*} ;; esac; f=$SDFDIR/$c/mnist_cnn_top__$c.sdf; [ -f $f ] || { echo "$m: no $f"; continue; }
+           echo "\$sdf_annotate(\"$f\", tb.dut);" > $D/sdf_inc.vh; defs=+define+WITHSDF; [ -n "$per" ] && defs="$defs +define+TPERIOD=$per" ;;
+    *) echo "unknown mode $m"; continue ;;
+  esac
+  s=$(date '+%F %T'); t0=$(date +%s)
+  ( cd $D && /usr/bin/time -v -o compile.time $C $defs ${EXTRA_DEFS:-} tb_gls.v $NL $V/primitives.v $SRAM -v $LIB > compile.log 2>&1 )
+  t1=$(date +%s); cr=$(awk -F': ' '/Maximum resident/{print $2}' $D/compile.time)
+  if [ -x $D/cvcsim ]; then
+    ( cd $D && /usr/bin/time -v -o sim.time ./cvcsim > sim.log 2>&1 )
+    sr=$(awk -F': ' '/Maximum resident/{print $2}' $D/sim.time)
+  else sr=NA; echo "$m: compile failed" > $D/sim.log; fi
+  t2=$(date +%s)
+  res=$(grep -m1 '^RESULT' $D/sim.log | tr ',' ';'); tv=$(grep -c 'timing violation' $D/sim.log)
+  echo "$m,$s,$(date '+%F %T'),$((t1 - t0)),${cr:-NA},$((t2 - t1)),$sr,$tv,${res:-none}" >> result.csv
+done
+== how the ren SDF was made
+total 10172
+drwxr-xr-x 3 ak_4682 ak_4682     4096 Oct 30 22:55 .
+drwxr-xr-x 7 ak_4682 ak_4682     4096 Oct 30 23:32 ..
+-rw-r--r-- 1 ak_4682 ak_4682     1314 Oct 30 22:55 map.tsv
+-rw-r--r-- 1 ak_4682 ak_4682 10392401 Oct 30 22:55 mnist_cnn_top.nl.v
+-rw-r--r-- 1 ak_4682 ak_4682      286 Oct 30 22:55 ren.log
+drwxr-xr-x 5 ak_4682 ak_4682     4096 Oct 30 22:55 sdf
+== ren vs final SDF
+-- max_ss_100C_1v60 lines 335846 vs 335846, differing lines 493
+557,558c557,558
+<     (INTERCONNECT _14606_.Y u_img_buf\.u_sram.csb0 (0.022:0.022:0.022) (0.022:0.022:0.022))
+<     (INTERCONNECT _14606_.Y u_img_buf\.u_sram.web0 (0.022:0.022:0.022) (0.022:0.022:0.022))
+---
+>     (INTERCONNECT _14606_.Y u_img_buf_u_sram.csb0 (0.022:0.022:0.022) (0.022:0.022:0.022))
+>     (INTERCONNECT _14606_.Y u_img_buf_u_sram.web0 (0.022:0.022:0.022) (0.022:0.022:0.022))
+1459c1459
+<     (INTERCONNECT _15033_.Y u_img_buf\.u_sram.csb1 (0.057:0.058:0.058) (0.057:0.057:0.057))
+triplets 258886 258886 identical in order: True
+-- min_ff_n40C_1v95 lines 335846 vs 335846, differing lines 493
+557,558c557,558
+<     (INTERCONNECT _14606_.Y u_img_buf\.u_sram.csb0 (0.013:0.013:0.013) (0.013:0.013:0.013))
+<     (INTERCONNECT _14606_.Y u_img_buf\.u_sram.web0 (0.013:0.013:0.013) (0.013:0.013:0.013))
+---
+>     (INTERCONNECT _14606_.Y u_img_buf_u_sram.csb0 (0.013:0.013:0.013) (0.013:0.013:0.013))
+>     (INTERCONNECT _14606_.Y u_img_buf_u_sram.web0 (0.013:0.013:0.013) (0.013:0.013:0.013))
+1459c1459
+<     (INTERCONNECT _15033_.Y u_img_buf\.u_sram.csb1 (0.031:0.031:0.031) (0.031:0.031:0.031))
+triplets 258883 258883 identical in order: True
+== CVC delay options
+cvc: 
+== git 440588d

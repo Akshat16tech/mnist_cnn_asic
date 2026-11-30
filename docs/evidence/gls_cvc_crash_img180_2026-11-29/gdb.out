@@ -1,0 +1,13 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000aafeb7 in MIPD_226_8 ()
+
+== backtrace
+#0  0x0000000000aafeb7 in MIPD_226_8 ()
+#1  0x0000000000000000 in ?? ()
+
+== simtime
+cmds.gdb:8: Error in sourced command file:
+'__simtime' has unknown type; cast it to its declared type
