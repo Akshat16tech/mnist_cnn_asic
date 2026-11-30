@@ -1,0 +1,115 @@
+== git f49b409
+== F2 F3 F4 F5 F9 equivalence evidence: docs/evidence/equivalence_s2b_2026-10-29
+docs/evidence/equiv_casesplit2_1452_s2b_2026-11-24
+docs/evidence/equiv_casesplit2_1454_1462_s2b_2026-11-24
+EXTERNAL.txt MANIFEST.sha256 README.md rq_prod_toggle_2026-11-17 rtl_to_synthesis synthesis_to_final 
+      1 The 55 undecided checks were then run one at a time with ABC iprove at 600 s each (prove_undec.py; prediction_undec17.txt was written before the run). 37 are UNSAT, 18 timed out and none is SA
+      1 Run 16 returned SAT on the gate miter. pairs17.in adds twin rules that pairs16.in lacks: rq_m_r bits that are equal in all three requantizer constants (25890, 27743, 11882) share one flop in t
+      1 cec_s2b.sh cuts both netlists at the flops (cut_netlist.py), builds a Yosys miter and runs ABC iprove on it. The miter is UNSATISFIABLE, so the two netlists are equivalent. A canary copy with 
+      1 cd2045846d9fe3d9055395651d7929649628885e49061301f11a6260bfd5e611  rtl_to_synthesis/cut_fsm.v
+      1 c4dd035d6042fb9f8e6e819687d19c907af6b94bed99f511b49947423c1c79fa  rtl_to_synthesis/out/gold_cut.json
+      1 a78940d40dbe689203cb1cb1ffd4cebe12d7aabc0945f272518b149104d9749b  synthesis_to_final/gold_cut.v
+      1 598905042b999194611dc9f90689f23c5a8d1c6eb7ef217593d5df87558d3341  rtl_to_synthesis/cut_port.v
+      1 587d5cc5e46cb7a847cf8b93f18b9720a22361b6d522cc711e63bcc22ad8bf71  synthesis_to_final/gate_cut.v
+      1 3cb6e0a2af7bbb3956357d22a5e1e751d9cce8d4c9b8b327cd5e828e358b96ac  synthesis_to_final/canary_cut.v
+      1 21afa36d7744a270cd92195ead86acfd0b30c90efd4bc4b0462a6889ffcb0f2c  rtl_to_synthesis/cut_gate.v
+case_split2.py chk1452.tsv excerpts inputs.sha256 logs_1452 map.txt README.md result.tsv 
+      1 TIMEOUT (3,600 s) at multiplier 27743 in equiv_casesplit_s2b_2026-11-22 and UNSAT at 0, 11882
+      1 synthesis is 6,087 of 6,092 checks proven.
+      1 # RTL to synthesis: check 1452 proven by a two-register case split (s2b)
+      1 Result (`result.tsv`, `logs_1452/`): 4 of 4 sub-cases UNSAT in 1,261 to 1,457 s, 5,989 to 5,990
+chk1454.tsv chk1456.tsv chk1458.tsv chk1460.tsv chk1462.tsv guard_lines.txt inputs.sha256 logs_1454 logs_1456 logs_1458 logs_1460 logs_1462 map.txt README.md result_1454.tsv result_1456.tsv result_1458.tsv result_1460.tsv result_1462.tsv time_1454.txt 
+      1 With check 1452, all 6,092 RTL-to-synthesis checks are proven.
+      1 to [33]. Each was TIMEOUT (3,600 s) at multiplier 27743 and UNSAT at 0, 11882 and 25890. Same
+      1 The last five open checks of equiv_casesplit_s2b_2026-11-22, the D inputs of u_fsm.rq_prod_r[29]
+      1 # RTL to synthesis: checks 1454 to 1462 proven by the two-register case split (s2b)
+      1 rq_x_r has 32 bits, so checks 1460 and 1462 split on its top two. No sub-case was SAT or TIMEOUT.
+      1 method and script as equiv_casesplit2_1452_s2b_2026-11-24 (case_split2.py there, hash in
+      1 	Command being timed: "python3 /home/ak_4682/s_e02/case_split2.py /home/ak_4682/equiv_ede98fd_2026-10-28/miter_gate.blif /home/ak_4682/s_e02/chk1454.tsv yosys-abc /home/ak_4682/s_e02/r1454 360
+      1 | Check | Product bit | Split on rq_x_r | UNSAT | Seconds per sub-case | Free inputs |
+      1 2026-11-24 20:42:40 launched pgid 196385: python3 /home/ak_4682/s_e02/case_split2.py /home/ak_4682/equiv_ede98fd_2026-10-28/miter_gate.blif /home/ak_4682/s_e02/chk1462.tsv yosys-abc /home/ak_4
+      1 2026-11-24 20:42:34 launched pgid 196314: python3 /home/ak_4682/s_e02/case_split2.py /home/ak_4682/equiv_ede98fd_2026-10-28/miter_gate.blif /home/ak_4682/s_e02/chk1460.tsv yosys-abc /home/ak_4
+      1 2026-11-24 20:42:29 launched pgid 196252: python3 /home/ak_4682/s_e02/case_split2.py /home/ak_4682/equiv_ede98fd_2026-10-28/miter_gate.blif /home/ak_4682/s_e02/chk1458.tsv yosys-abc /home/ak_4
+      1 2026-11-24 20:42:25 launched pgid 196198: python3 /home/ak_4682/s_e02/case_split2.py /home/ak_4682/equiv_ede98fd_2026-10-28/miter_gate.blif /home/ak_4682/s_e02/chk1456.tsv yosys-abc /home/ak_4
+      1 2026-11-24 18:05:00 launched pgid 193407: /usr/bin/time -v -o /home/ak_4682/s_e02/time_1454.txt python3 /home/ak_4682/s_e02/case_split2.py /home/ak_4682/equiv_ede98fd_2026-10-28/miter_gate.bli
+== F7 how unreset state is modelled
+== S2 S3 LVS setup and black boxes
+lvs dir pnr/openlane/runs/p119_final_t1550/68-netgen-lvs
+COMMANDS config.json _env.tcl lvs_script.lvs netgen-lvs.log netgen-lvs.process_stats.json reports runtime.txt state_in.json state_out.json 
+      4   Class: sky130_sram_1kbyte_1rw1r_8x1024_8 instances:  11
+      2   Class: sky130_fd_sc_hd__tapvpwrvgnd_1 instances: 22782
+      2   Class: sky130_fd_sc_hd__tapvpwrvgnd_1 instances:   1
+      2 Circuit sky130_sram_1kbyte_1rw1r_8x1024_8 contains 0 device instances.
+      2 Circuit sky130_fd_sc_hd__tapvpwrvgnd_1 contains 0 device instances.
+      1 Reading setup file /home/ak_4682/.local/lib/python3.10/site-packages/openlane/scripts/netgen/setup.tcl
+      1 No property value found for device sky130_fd_pr__res_generic_po
+      1 No property value found for device sky130_fd_pr__diode_pw2nd_05v5
+      1 No property topography found for device sky130_fd_pr__special_pfet_01v8_hvt
+      1 No property topography found for device sky130_fd_pr__special_nfet_01v8
+      1 No property topography found for device sky130_fd_pr__pfet_01v8_hvt
+      1 No property topography found for device sky130_fd_pr__nfet_01v8
+      1 No property sd found for device sky130_fd_pr__special_pfet_01v8_hvt
+      1 No property sd found for device sky130_fd_pr__special_nfet_01v8
+      1 No property sd found for device sky130_fd_pr__pfet_01v8_hvt
+      1 No property sd found for device sky130_fd_pr__nfet_01v8
+      1 No property sb found for device sky130_fd_pr__special_pfet_01v8_hvt
+      1 No property sb found for device sky130_fd_pr__special_nfet_01v8
+      1 No property sb found for device sky130_fd_pr__pfet_01v8_hvt
+      1 No property sb found for device sky130_fd_pr__nfet_01v8
+"EXTRA_SPICE_MODELS": null
+"MAGIC_EXT_USE_GDS": false
+"MAGIC_EXT_ABSTRACT_CELLS": null
+"MAGIC_EXT_SHORT_RESISTOR": false
+"MAGIC_EXT_ABSTRACT": false
+"NETGEN_SETUP": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/netgen/sky130A_setup.tcl"
+"LVS_INCLUDE_MARCO_NETLISTS": false
+"LVS_FLATTEN_CELLS": [
+== V2 V3 V6 DRC deck, exclusions, macros
+"RUN_MAGIC_DRC": false
+"RUN_KLAYOUT_DRC": true
+"MAGIC_GDS_POLYGON_SUBCELLS": false
+"MAGIC_INCLUDE_GDS_POINTERS": false
+"MAGIC_DRC_USE_GDS": false
+"KLAYOUT_DRC_RUNSET": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/drc/sky130A_mr.drc"
+"KLAYOUT_DRC_OPTIONS": {
+"KLAYOUT_DRC_THREADS": null
+-- pnr/openlane/runs/p119_final_t1550/64-klayout-drc/klayout-drc.log: 1 violation/error lines
+Writing report database: /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/64-klayout-drc/reports/drc_violations.klayout.xml ..
+Total elapsed: 841.400s  Memory: 2189.00M
+-- pnr/openlane/runs/p119_final_t1550/64-klayout-drc/xml_drc_report_to_json.log: 1 violation/error lines
+%OL_METRIC_I klayout__drc_error__count 0
+-- pnr/openlane/runs/p119_final_t1550_s2b/19-klayout-drc/klayout-drc.log: 1 violation/error lines
+Writing report database: /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/19-klayout-drc/reports/drc_violations.klayout.xml ..
+Total elapsed: 715.040s  Memory: 2219.00M
+-- pnr/openlane/runs/p119_final_t1550_s2b/19-klayout-drc/xml_drc_report_to_json.log: 1 violation/error lines
+%OL_METRIC_I klayout__drc_error__count 0
+== PL7 PL8 PL9 placement and legalization
+-- 23-openroad-globalplacementskipio
+      1 [INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+      1 [INFO GPL-0002] DBU: 1000
+-- 27-openroad-globalplacement
+      1 [INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+      1 [INFO GPL-0002] DBU: 1000
+-- 33-openroad-detailedplacement
+      1 total displacement          0.0 u
+      1 max displacement            0.0 u
+      1 legalized HPWL        1009350.2 u
+      1 [INFO DPL-0023] HPWL delta               -2.1 %
+      1 [INFO DPL-0022] HPWL after           988171.3 u
+      1 [INFO DPL-0021] HPWL before          1009350.2 u
+      1 [INFO DPL-0020] Mirrored 9088 instances
+      1 average displacement        0.0 u
+== PL4 tie cell fanout
+tie cells 44 tie outputs used 44 max fanout (1, '_29161__3188', 'LO') fanout histogram {0: 43, 1: 1}
+== E7 tool versions per run
+p119_final_t1550: "STD_CELL_LIBRARY": "sky130_fd_sc_hd" "PDK_ROOT": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af" "openlane_version": "2.3.10" 
+      4 Magic 8.3
+      5 Yosys 0.46
+      4 Yosys 0.65+57
+p119_final_t1550_s2b: "STD_CELL_LIBRARY": "sky130_fd_sc_hd" "PDK_ROOT": "/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af" "openlane_version": "2.3.10" 
+      4 Magic 8.3
+== L16 async and sync reset in one always block
+rtl/control/rst_sync.v:9:always @(posedge clk or posedge rst_async) begin
+async-reset always blocks above (0 lines = none)
+== K-12 clock net passing through logic
+distinct nets on flop CLK pins 239 driver cell types {'clkbuf': 239}

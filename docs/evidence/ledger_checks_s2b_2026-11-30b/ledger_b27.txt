@@ -1,0 +1,98 @@
+== git f49b409
+== X1 tie split: committed sources
+docs/evidence/ledger_checks_s2b_2026-11-28/README.md:26:| X1 | nets without parasitics in STA | the 243 unannotated drivers of checks.rpt (min_ff), by cell, and whether the pin is on any net of the final DEF | 243 = clkb
+driver	cell	pin_on_a_def_net
+_29161__3188/HI	conb_1	no
+conb rows by pin:      33 HI      11 LO 
+netlist conb_1: only HI connected 11 only LO connected 33 both 0 neither 0
+== F3 F4 F5 F9 equivalence scripts
+docs/evidence/equivalence_s2b_2026-10-29: EXTERNAL.txt MANIFEST.sha256 README.md rq_prod_toggle_2026-11-17 rtl_to_synthesis synthesis_to_final  docs/evidence/equivalence_s2b_2026-10-29/rtl_to_synthesis: abc_fsm.log abc_gate_iprove.log abc_gate.log abc_port.log build14.py canary14.py canary15.py canary.txt cut_netlist.py dry15.log dry15_result.csv dry15.sh dry16.log dry16_result.csv dry16.sh env14.sh env15.sh env16.sh formal_pdk.v fsmchk.py fsm_rep.txt gate_rep.txt hashes.txt long17.sh long18.sh opt.log out pairs16.in pairs17.in pairs.in port_rep.txt prediction_undec17.txt prove_undec.py result16.csv result17.csv rtl.ys rtl_ys.log run14.sh run15.sh run16.log run16.sh run17.log run17.sh sat_fsm.tsv sat_gate.tsv sat_port.tsv stat14.py stat_fsm.txt stat_gate.txt stat_port.txt undec_fsm.tsv undec_gate.tsv undec_port.tsv undec_prove17 undec_prove17.log vac14.py valid14.py yosys_fsm.log yosys_gate.log yosys_port.log  docs/evidence/equivalence_s2b_2026-10-29/synthesis_to_final: abc_canary.log abc_gate.log canary_rep.txt canary.txt cec.log cec_s2b.sh cut_netlist.py gate_rep.txt gold_rep.txt prediction.txt result.csv yosys_canary.log yosys_gate.log 
+-- docs/evidence/equivalence_s2b_2026-10-29/rq_prod_toggle_2026-11-17/rqcount.py
+18:print('bits 23..40 missing a rise or a fall:', z if z else 'none')
+-- docs/evidence/equivalence_s2b_2026-10-29/rq_prod_toggle_2026-11-17/rtl_icarus_v1.sh
+2:# registers behind the 488 gate-run X flops, end.vcd at done); no deposit. Compile line as the 11-03 smoke:
+8:F="rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v rtl/mac/mac_unit.v rtl/mac/mac_array.v rtl/control/rst_sync.v rtl/conv/conv_engine.v rtl/memory/weight_buffer.v r
+-- docs/evidence/equivalence_s2b_2026-10-29/rtl_to_synthesis/build14.py
+1:"""Register-correspondence cut for RTL (Yosys JSON after proc/flatten/memory_map) vs a gate netlist.
+4:  gold_cut.json  RTL with every $dff/$adff and SRAM cell cut into ports (module gold_top)
+5:  miter_top.v    shared state inputs drive both cut circuits; one output per check (chk_NNNNN)
+7:  pairs.tsv      every gate flop and every RTL register bit with its class
+9:The gate side is cut separately with cut_netlist.py (module gate_top), unchanged from the netlist proof.
+11:Classes. Gate flop: fsm (one-hot bit of a re-encoded FSM, driven by a decode of the RTL state),
+12:pair (explicit table or cone rule), name (Q net name equals an alias of an RTL register bit).
+13:RTL bit not paired, looked up in a copy of the RTL after opt -full; opt_dff -sat:
+16:inputs, which can only make the proof harder, never easier; twin (merged with another register there:
+20:An 'inv EXPR' line is an invariant over RTL register values (Verilog expression; a register name means its whole
+21:vector R[n-1:0], R[i] one bit): assumed on the current state (part of valid) and checked on the next state.
+22:Every tie and every FSM assumption has its own check, so a wrong guess fails the proof.
+-- docs/evidence/equivalence_s2b_2026-10-29/rtl_to_synthesis/canary14.py
+2:  port MODE: the first swappable cell found walking back (breadth first, through flops) from an output port bit
+3:  fsm  MODE: the same, starting at the D input of the flop whose Q is QNAME
+4:A swap keeps the pins: and<->or, nand<->nor (2, 3 or 4 inputs, same drive strength), and only to a
+15:drv = {}; ins = {}; where = {}; ctype = {}; flopq = {}
+21:    if ct.startswith('sky130_fd_sc_hd__df'): flopq[norm(pl.get('Q', ''))] = norm(pl.get('D', ''))
+35:start = target if mode == 'port' else flopq[target]
+-- docs/evidence/equivalence_s2b_2026-10-29/rtl_to_synthesis/canary15.py
+2:  port MODE: the first swappable cell found walking back (breadth first, through flops) from an output port bit
+3:  fsm  MODE: the same, starting at the D input of the flop whose Q is QNAME
+4:A swap keeps the pins: and<->or, nand<->nor (2, 3 or 4 inputs, same drive strength), and only to a
+7:  fsmd: only the combinational cone of the flop's D (no walking through flops); SKIP = swappable cells to pass over"""
+16:drv = {}; ins = {}; where = {}; ctype = {}; flopq = {}
+22:    if ct.startswith('sky130_fd_sc_hd__df'): flopq[norm(pl.get('Q', ''))] = norm(pl.get('D', ''))
+36:start = target if mode == 'port' else flopq[target]
+-- docs/evidence/equivalence_s2b_2026-10-29/rtl_to_synthesis/cut_netlist.py
+2:register and SRAM boundaries cut, so two netlists of the same design can be
+3:compared by combinational equivalence with registers matched by instance name.
+5:  flop  I (.CLK(c), .D(d), [.SET_B(s),] .Q(q))  ->  input  ffq_I ; assign q = ffq_I ;
+9:  diode, fill, decap, tap instances (no outputs) -> removed
+10:Usage: cut_netlist.py in.nl.v out.v newtop report.txt"""
+18:SRAM = 'sky130_sram_1kbyte_1rw1r_8x1024_8'
+22:DROP = re.compile(r'^sky130_(fd|ef)_sc_hd__(diode|fill|decap|tapvpwrvgnd)\w*$')
+26:cnt = collections.Counter(); flops = {}; srams = {}
+35:    is_flop, is_sram, is_drop = bool(FLOP.match(ctype)), ctype == SRAM, bool(DROP.match(ctype))
+36:    if not (is_flop or is_sram or is_drop):
+44:    if is_flop:
+45:        cnt['flops cut'] += 1; flops[key] = ctype
+-- docs/evidence/equivalence_s2b_2026-10-29/rtl_to_synthesis/dry15.sh
+7:  echo "== $(date '+%T') miter $1"
+8:  timeout 3600 $YOSYS -q -l yosys_$1.log -p "read_verilog -formal -sv $PDKF; read_json out/gold_cut.json; read_verilog -sv cut_$1.v out/miter_top.v; hierarchy -check -t
+10:  timeout 2400 $ABC -c "read_blif miter_$1.blif; strash; print_stats; &get; &sat -a -C 10000; &put; print_status -s" > abc_$1.log 2>&1; echo "abc &sat -a rc=$?"
+11:  grep -E 'i/o' abc_$1.log | tail -1 | cut -c1-200
+12:  python3 stat14.py abc_$1.log out/checks.tsv $1 > stat_$1.txt; cat stat_$1.txt | cut -c1-400
+15:    timeout 3600 $ABC -c "read_blif miter_$1.blif; strash; iprove" > abc_$1_iprove.log 2>&1; echo "abc iprove rc=$?"
+16:    grep -E 'SATIS|UNDECIDED|[Tt]ime' abc_$1_iprove.log | tail -2 | cut -c1-200
+17:    if grep -q 'UNSATISFIABLE' abc_$1_iprove.log; then v=UNSAT; elif grep -q 'SATISFIABLE' abc_$1_iprove.log; then v=SAT; else v=UNDECIDED; fi
+22:  sha256sum $RTLJ $NL $SYNLOG $PDKF cut_netlist.py build14.py canary14.py stat14.py pairs.in | sed "s#$HOME/##" > hashes.txt
+24:  timeout 1800 $YOSYS -q -l opt.log -p "read_json $RTLJ; hierarchy -top $TOP; opt -full; wreduce; opt -full; opt_dff -sat; opt -full; opt_clean; write_json rtl_opt.jso
+25:    || { echo "opt with opt_dff -sat failed or timed out (rc=$?): rerun without -sat"; timeout 1800 $YOSYS -q -l opt2.log -p "read_json $RTLJ; hierarchy -top $TOP; opt
+26:  echo "== $(date '+%T') cut netlists"
+-- docs/evidence/equivalence_s2b_2026-10-29/rtl_to_synthesis/dry16.sh
+7:  echo "== $(date '+%T') miter $1"
+8:  timeout 3600 $YOSYS -q -l yosys_$1.log -p "read_verilog -formal -sv $PDKF; read_json out/gold_cut.json; read_verilog -sv cut_$1.v out/miter_top.v; hierarchy -check -t
+10:  timeout 2400 $ABC -c "read_blif miter_$1.blif; strash; print_stats; &get; &sat -a -C 10000; &put; print_status -s" > abc_$1.log 2>&1; echo "abc &sat -a rc=$?"
+11:  grep -E 'i/o' abc_$1.log | tail -1 | cut -c1-200
+12:  python3 stat14.py abc_$1.log out/checks.tsv $1 > stat_$1.txt; cat stat_$1.txt | cut -c1-400
+15:    timeout 3600 $ABC -c "read_blif miter_$1.blif; strash; iprove" > abc_$1_iprove.log 2>&1; echo "abc iprove rc=$?"
+16:    grep -E 'SATIS|UNDECIDED|[Tt]ime' abc_$1_iprove.log | tail -2 | cut -c1-200
+17:    if grep -q 'UNSATISFIABLE' abc_$1_iprove.log; then v=UNSAT; elif grep -q 'SATISFIABLE' abc_$1_iprove.log; then v=SAT; else v=UNDECIDED; fi
+22:  sha256sum $RTLJ $NL $SYNLOG $PDKF cut_netlist.py build14.py canary14.py stat14.py pairs.in | sed "s#$HOME/##" > hashes.txt
+24:  timeout 1800 $YOSYS -q -l opt.log -p "read_json $RTLJ; hierarchy -top $TOP; opt -full; wreduce; opt -full; opt_dff -sat; opt -full; opt_clean; write_json rtl_opt.jso
+25:    || { echo "opt with opt_dff -sat failed or timed out (rc=$?): rerun without -sat"; timeout 1800 $YOSYS -q -l opt2.log -p "read_json $RTLJ; hierarchy -top $TOP; opt
+26:  echo "== $(date '+%T') cut netlists"
+== what wrote tmp/ in the parent run
+total 6344
+drwxr-xr-x  2 ak_4682 ak_4682    4096 Oct 28 19:36 .
+drwxr-xr-x 78 ak_4682 ak_4682    4096 Oct 28 20:50 ..
+-rw-r--r--  1 ak_4682 ak_4682 6293499 Oct 28 19:36 0e52676222144c759dec5985380f1e64.lib
+-rw-r--r--  1 ak_4682 ak_4682     673 Oct 28 19:36 a210970fc21d467385e9675968671eea.bb.v
+-rw-r--r--  1 ak_4682 ak_4682    1991 Oct 28 19:36 a210970fc21d467385e9675968671eea.bb.v_yosys.log
+-rw-r--r--  1 ak_4682 ak_4682  123935 Oct 28 19:36 f23688c6140d446d8f8cec6ef5cbd179.bb.v
+-rw-r--r--  1 ak_4682 ak_4682   53971 Oct 28 19:36 f23688c6140d446d8f8cec6ef5cbd179.bb.v_yosys.log
+pnr/openlane/runs/p119_final_t1550/tmp/a210970fc21d467385e9675968671eea.bb.v
+pnr/openlane/runs/p119_final_t1550/tmp/a210970fc21d467385e9675968671eea.bb.v_yosys.log
+pnr/openlane/runs/p119_final_t1550/tmp/f23688c6140d446d8f8cec6ef5cbd179.bb.v
+/* Generated by Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3) */
+
+module sky130_sram_1kbyte_1rw1r_8x1024_8(vccd1, vssd1, clk0, csb0, web0, wmask0, addr0, din0, dout0, clk1, csb1, addr1, dout1);
+  inout vccd1;
+  wire vccd1;

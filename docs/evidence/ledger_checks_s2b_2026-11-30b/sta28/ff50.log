@@ -1,0 +1,113 @@
+OpenSTA 2.6.0 b5f3a02b33 Copyright (c) 2024, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning: /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v line 100946, module sky130_fd_sc_hd__tapvpwrvgnd_1 not found. Creating black box for TAP_TAPCELL_ROW_0_5250.
+Warning: /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v line 137723, module sky130_ef_sc_hd__decap_12 not found. Creating black box for FILLER_0_3.
+Warning: /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v line 137725, module sky130_fd_sc_hd__fill_1 not found. Creating black box for FILLER_0_27.
+Warning: /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v line 138193, module sky130_fd_sc_hd__fill_2 not found. Creating black box for FILLER_0_4393.
+TAG ff50
+== WORST
+worst slack 4.4578
+worst slack 0.0643
+tns 0.0000
+== T3 disabled edges
+_29161_ CLK D constant
+_29161_ CLK D constant
+_29161_ SET_B Q timing_enable_preset_clear_arcs
+_29161__3188/LO _29161_/D constant D=0 LO=0
+_29162_ SET_B Q timing_enable_preset_clear_arcs
+mnist_cnn_top_3189/LO s_bresp[0] constant LO=0 s_bresp[0]=0
+mnist_cnn_top_3190/LO s_bresp[1] constant LO=0 s_bresp[1]=0
+mnist_cnn_top_3191/LO s_rdata[4] constant LO=0 s_rdata[4]=0
+mnist_cnn_top_3192/LO s_rdata[5] constant LO=0 s_rdata[5]=0
+mnist_cnn_top_3193/LO s_rdata[6] constant LO=0 s_rdata[6]=0
+mnist_cnn_top_3194/LO s_rdata[7] constant LO=0 s_rdata[7]=0
+mnist_cnn_top_3195/LO s_rdata[8] constant LO=0 s_rdata[8]=0
+mnist_cnn_top_3196/LO s_rdata[9] constant LO=0 s_rdata[9]=0
+mnist_cnn_top_3197/LO s_rdata[10] constant LO=0 s_rdata[10]=0
+mnist_cnn_top_3198/LO s_rdata[11] constant LO=0 s_rdata[11]=0
+mnist_cnn_top_3199/LO s_rdata[12] constant LO=0 s_rdata[12]=0
+mnist_cnn_top_3200/LO s_rdata[13] constant LO=0 s_rdata[13]=0
+mnist_cnn_top_3201/LO s_rdata[14] constant LO=0 s_rdata[14]=0
+mnist_cnn_top_3202/LO s_rdata[15] constant LO=0 s_rdata[15]=0
+mnist_cnn_top_3203/LO s_rdata[16] constant LO=0 s_rdata[16]=0
+mnist_cnn_top_3204/LO s_rdata[17] constant LO=0 s_rdata[17]=0
+mnist_cnn_top_3205/LO s_rdata[18] constant LO=0 s_rdata[18]=0
+mnist_cnn_top_3206/LO s_rdata[19] constant LO=0 s_rdata[19]=0
+mnist_cnn_top_3207/LO s_rdata[20] constant LO=0 s_rdata[20]=0
+mnist_cnn_top_3208/LO s_rdata[21] constant LO=0 s_rdata[21]=0
+mnist_cnn_top_3209/LO s_rdata[22] constant LO=0 s_rdata[22]=0
+mnist_cnn_top_3210/LO s_rdata[23] constant LO=0 s_rdata[23]=0
+mnist_cnn_top_3211/LO s_rdata[24] constant LO=0 s_rdata[24]=0
+mnist_cnn_top_3212/LO s_rdata[25] constant LO=0 s_rdata[25]=0
+mnist_cnn_top_3213/LO s_rdata[26] constant LO=0 s_rdata[26]=0
+mnist_cnn_top_3214/LO s_rdata[27] constant LO=0 s_rdata[27]=0
+mnist_cnn_top_3215/LO s_rdata[28] constant LO=0 s_rdata[28]=0
+mnist_cnn_top_3216/LO s_rdata[29] constant LO=0 s_rdata[29]=0
+mnist_cnn_top_3217/LO s_rdata[30] constant LO=0 s_rdata[30]=0
+mnist_cnn_top_3218/LO s_rdata[31] constant LO=0 s_rdata[31]=0
+mnist_cnn_top_3219/LO s_rresp[0] constant LO=0 s_rresp[0]=0
+mnist_cnn_top_3220/LO s_rresp[1] constant LO=0 s_rresp[1]=0
+u_feat_buf.g_sram[0].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[0].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[0].u_sram_3221/HI u_feat_buf.g_sram[0].u_sram/wmask0[0] constant wmask0[0]=1 HI=1
+u_feat_buf.g_sram[1].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[1].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[1].u_sram_3222/HI u_feat_buf.g_sram[1].u_sram/wmask0[0] constant wmask0[0]=1 HI=1
+u_feat_buf.g_sram[2].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[2].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[2].u_sram_3223/HI u_feat_buf.g_sram[2].u_sram/wmask0[0] constant wmask0[0]=1 HI=1
+u_feat_buf.g_sram[3].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[3].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[3].u_sram_3224/HI u_feat_buf.g_sram[3].u_sram/wmask0[0] constant wmask0[0]=1 HI=1
+u_feat_buf.g_sram[4].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[4].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[4].u_sram_3225/HI u_feat_buf.g_sram[4].u_sram/wmask0[0] constant wmask0[0]=1 HI=1
+u_feat_buf.g_sram[5].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[5].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[5].u_sram_3226/HI u_feat_buf.g_sram[5].u_sram/wmask0[0] constant wmask0[0]=1 HI=1
+u_feat_buf.g_sram[6].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[6].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[6].u_sram_3227/HI u_feat_buf.g_sram[6].u_sram/wmask0[0] constant wmask0[0]=1 HI=1
+u_feat_buf.g_sram[7].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[7].u_sram clk0 wmask0[0] constant
+u_feat_buf.g_sram[7].u_sram_3228/HI u_feat_buf.g_sram[7].u_sram/wmask0[0] constant wmask0[0]=1 HI=1
+u_img_buf.u_sram clk0 wmask0[0] constant
+u_img_buf.u_sram clk0 wmask0[0] constant
+u_img_buf.u_sram_3229/HI u_img_buf.u_sram/wmask0[0] constant wmask0[0]=1 HI=1
+u_weight_buf.g_sram[0].u_sram clk0 wmask0[0] constant
+u_weight_buf.g_sram[0].u_sram clk0 wmask0[0] constant
+u_weight_buf.g_sram[0].u_sram_3230/HI u_weight_buf.g_sram[0].u_sram/wmask0[0] constant wmask0[0]=1 HI=1
+u_weight_buf.g_sram[1].u_sram clk0 wmask0[0] constant
+u_weight_buf.g_sram[1].u_sram clk0 wmask0[0] constant
+u_weight_buf.g_sram[1].u_sram_3231/HI u_weight_buf.g_sram[1].u_sram/wmask0[0] constant wmask0[0]=1 HI=1
+== T5 T6 pulse width and min period violators
+== T16 path groups
+path_group_names not available: invalid command name "sta::path_group_names"
+== K5 clock skew
+Clock clk
+ 1.4256 source latency _29162_/CLK ^
+-1.0383 target latency _30930_/CLK ^
+ 0.5000 clock uncertainty
+-0.0318 CRPR
+--------------
+ 0.8556 setup skew
+
+Clock vclk_host
+No launch/capture paths found.
+
+Clock clk
+ 1.0383 source latency _30930_/CLK ^
+-1.4101 target latency _30900_/CLK ^
+-0.2500 clock uncertainty
+-0.0318 CRPR
+--------------
+-0.6536 hold skew
+
+Clock vclk_host
+No launch/capture paths found.
+
+== C2 wildcard matches in the SDC

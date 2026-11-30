@@ -1,0 +1,31 @@
+== git f49b409
+== F3 F4 F5 F9 equivalence README lines
+7:cec_s2b.sh cuts both netlists at the flops (cut_netlist.py), builds a Yosys miter and runs ABC iprove on it. The miter is UNSATISFIABLE, so the two netlists are equivalent. A canary copy with instance _22712_ changed from and2_1
+13:Run 16 returned SAT on the gate miter. pairs17.in adds twin rules that pairs16.in lacks: rq_m_r bits that are equal in all three requantizer constants (25890, 27743, 11882) share one flop in the netlist, and rq_prod_r bits abov
+15:The 55 undecided checks were then run one at a time with ABC iprove at 600 s each (prove_undec.py; prediction_undec17.txt was written before the run). 37 are UNSAT, 18 timed out and none is SAT. In all, 6,074 of the 6,092 check
+docs/evidence/equivalence_s2b_2026-10-29/rtl_to_synthesis: abc_fsm.log abc_gate_iprove.log abc_gate.log abc_port.log build14.py canary14.py canary15.py canary.txt cut_netlist.py dry15.log dry15_result.csv dry15.sh dry16.log dry16_result.csv dry16.sh env14.sh env15.sh env16.sh formal_pdk.v fsmchk.py fsm_rep.txt gate_rep.txt hashes.txt long17.sh long18.sh opt.log out pairs16.in pairs17.in pairs.in port_rep.txt prediction_undec17.txt prove_undec.py result16.csv result17.csv rtl.ys rtl_ys.log run14.sh run15.sh run16.log run16.sh run17.log run17.sh sat_fsm.tsv sat_gate.tsv sat_port.tsv stat14.py stat_fsm.txt stat_gate.txt stat_port.txt undec_fsm.tsv undec_gate.tsv undec_port.tsv undec_prove17 undec_prove17.log vac14.py valid14.py yosys_fsm.log yosys_gate.log yosys_port.log  docs/evidence/equivalence_s2b_2026-10-29/synthesis_to_final: abc_canary.log abc_gate.log canary_rep.txt canary.txt cec.log cec_s2b.sh cut_netlist.py gate_rep.txt gold_rep.txt prediction.txt result.csv yosys_canary.log yosys_gate.log 
+== E7 which steps logged which Yosys
+05-yosys-jsonheader 06-yosys-synthesis 
+tmp 
+      5 Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+      4 Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+-- OpenROAD versions
+== PL4 tie cell fanout by token
+tie cells 44 outputs used 44 HI 11 LO 33 loads per output {1: 44} max (1, 'mnist_cnn_top_3220', 'LO')
+== PL7 standard cells inside a 10 um macro halo
+macros 11 cells with origin inside macro + 10 um halo 0 []
+== S2 power pins in LVS
+    490         "VGND",
+    474         "VPWR",
+    245 VPWR                                       |VPWR                                       
+    245 VGND                                       |VGND                                       
+     16         "VPWR"
+      2         "vssd1"
+      2         "VSS",
+      2         "VDD"
+      2         "vccd1",
+      1 VSS                                        |VSS                                        
+Final result: 
+Circuits match uniquely.
+Netlists match uniquely.
+Final result: Circuits match uniquely.

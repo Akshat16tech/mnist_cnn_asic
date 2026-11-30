@@ -1,0 +1,113 @@
+== git f49b409
+digest tool /mnt/c/Users/AKSHAT/OneDrive/mnist_cnn_backup/drafts/log_digest.py sha 3f042bf0e9e886c1
+benign list: docs/evidence/eco_equiv_planted_s2b_2026-11-22/diff_benign.txt
+
+=================== p119_final_t1550: unique warnings and errors
+Traceback (most recent call last):
+  File "/mnt/c/Users/AKSHAT/OneDrive/mnist_cnn_backup/drafts/log_digest.py", line 239, in <module>
+    main()
+  File "/mnt/c/Users/AKSHAT/OneDrive/mnist_cnn_backup/drafts/log_digest.py", line 158, in main
+    allow.append(re.compile(ln))
+  File "/usr/lib/python3.10/re.py", line 251, in compile
+    return _compile(pattern, flags)
+  File "/usr/lib/python3.10/re.py", line 303, in _compile
+    p = sre_compile.compile(pattern, flags)
+  File "/usr/lib/python3.10/sre_compile.py", line 788, in compile
+    p = sre_parse.parse(p, flags)
+  File "/usr/lib/python3.10/sre_parse.py", line 955, in parse
+    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+  File "/usr/lib/python3.10/sre_parse.py", line 444, in _parse_sub
+    itemsappend(_parse(source, state, verbose, nested + 1,
+  File "/usr/lib/python3.10/sre_parse.py", line 843, in _parse
+    raise source.error("missing ), unterminated subpattern",
+re.error: missing ), unterminated subpattern at position 36
+
+=================== p119_final_t1550_s2b: unique warnings and errors
+Traceback (most recent call last):
+  File "/mnt/c/Users/AKSHAT/OneDrive/mnist_cnn_backup/drafts/log_digest.py", line 239, in <module>
+    main()
+  File "/mnt/c/Users/AKSHAT/OneDrive/mnist_cnn_backup/drafts/log_digest.py", line 158, in main
+    allow.append(re.compile(ln))
+  File "/usr/lib/python3.10/re.py", line 251, in compile
+    return _compile(pattern, flags)
+  File "/usr/lib/python3.10/re.py", line 303, in _compile
+    p = sre_compile.compile(pattern, flags)
+  File "/usr/lib/python3.10/sre_compile.py", line 788, in compile
+    p = sre_parse.parse(p, flags)
+  File "/usr/lib/python3.10/sre_parse.py", line 955, in parse
+    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+  File "/usr/lib/python3.10/sre_parse.py", line 444, in _parse_sub
+    itemsappend(_parse(source, state, verbose, nested + 1,
+  File "/usr/lib/python3.10/sre_parse.py", line 843, in _parse
+    raise source.error("missing ), unterminated subpattern",
+re.error: missing ), unterminated subpattern at position 36
+
+=================== final metrics (s2b): non-zero violations, errors, counts
+NONZERO antenna_diodes_count 443
+NONZERO design__disconnected_pin__count 88
+NONZERO design__instance__count 47459
+NONZERO design__instance__count__class:antenna_cell 615
+NONZERO design__instance__count__class:buffer 474
+NONZERO design__instance__count__class:clock_buffer 363
+NONZERO design__instance__count__class:clock_inverter 47
+NONZERO design__instance__count__class:fill_cell 129377
+NONZERO design__instance__count__class:inverter 197
+NONZERO design__instance__count__class:macro 11
+NONZERO design__instance__count__class:multi_input_combinational_cell 14075
+NONZERO design__instance__count__class:sequential_cell 2753
+NONZERO design__instance__count__class:tap_cell 22782
+NONZERO design__instance__count__class:timing_repair_buffer 6142
+NONZERO design__instance__count__hold_buffer 423
+NONZERO design__instance__count__macros 11
+NONZERO design__instance__count__stdcell 47448
+NONZERO design__max_slew_violation__count 220
+NONZERO design__max_slew_violation__count__corner:max_ss_100C_1v60 220
+NONZERO design__max_slew_violation__count__corner:max_tt_025C_1v80 60
+NONZERO design__max_slew_violation__count__corner:min_ss_100C_1v60 220
+NONZERO design__max_slew_violation__count__corner:min_tt_025C_1v80 27
+NONZERO design__max_slew_violation__count__corner:nom_ss_100C_1v60 220
+NONZERO design__max_slew_violation__count__corner:nom_tt_025C_1v80 45
+NONZERO flow__warnings__count 1
+NONZERO route__drc_errors__iter:1 13052
+NONZERO route__drc_errors__iter:2 5880
+NONZERO route__drc_errors__iter:3 5225
+NONZERO route__drc_errors__iter:4 494
+NONZERO route__drc_errors__iter:5 42
+NONZERO timing__unannotated_net__count 243
+NONZERO timing__unannotated_net__count__corner:max_ff_n40C_1v95 243
+NONZERO timing__unannotated_net__count__corner:max_ss_100C_1v60 243
+NONZERO timing__unannotated_net__count__corner:max_tt_025C_1v80 243
+NONZERO timing__unannotated_net__count__corner:min_ff_n40C_1v95 243
+NONZERO timing__unannotated_net__count__corner:min_ss_100C_1v60 243
+NONZERO timing__unannotated_net__count__corner:min_tt_025C_1v80 243
+NONZERO timing__unannotated_net__count__corner:nom_ff_n40C_1v95 243
+NONZERO timing__unannotated_net__count__corner:nom_ss_100C_1v60 243
+NONZERO timing__unannotated_net__count__corner:nom_tt_025C_1v80 243
+timing__hold__ws__corner:max_ff_n40C_1v95 0.0643
+timing__hold__ws__corner:max_ss_100C_1v60 0.1748
+timing__hold__ws__corner:max_tt_025C_1v80 0.2639
+timing__hold__ws__corner:min_ff_n40C_1v95 0.0649
+timing__hold__ws__corner:min_ss_100C_1v60 0.4419
+timing__hold__ws__corner:min_tt_025C_1v80 0.2709
+timing__hold__ws__corner:nom_ff_n40C_1v95 0.0705
+timing__hold__ws__corner:nom_ss_100C_1v60 0.3236
+timing__hold__ws__corner:nom_tt_025C_1v80 0.2793
+timing__setup__ws__corner:max_ff_n40C_1v95 4.4578
+timing__setup__ws__corner:max_ss_100C_1v60 0.7534
+timing__setup__ws__corner:max_tt_025C_1v80 3.7417
+timing__setup__ws__corner:min_ff_n40C_1v95 4.3267
+timing__setup__ws__corner:min_ss_100C_1v60 0.8889
+timing__setup__ws__corner:min_tt_025C_1v80 3.5722
+timing__setup__ws__corner:nom_ff_n40C_1v95 4.3836
+timing__setup__ws__corner:nom_ss_100C_1v60 0.9968
+timing__setup__ws__corner:nom_tt_025C_1v80 3.6474
+
+=================== GLS at 15.5 ns so far
+rows 0, MATCH 0, timing violations total 0
+-- rows that are not MATCH:
+-- nosdf rows not MATCH:
+nosdf,2026-11-23 16:33:02,RESULT image=1 digit=x expected=2 MISMATCH polls=69527 x_reads=1 time_ns=5485831000 rdata=000000000000000000000000
+
+=================== lint and SDF annotation
+lint with waivers: rc 0, warnings 0
+  **2340 SDF errors during $sdf_annotate of "/home/ak_4682/gls_s2b_2026-10-30/s2

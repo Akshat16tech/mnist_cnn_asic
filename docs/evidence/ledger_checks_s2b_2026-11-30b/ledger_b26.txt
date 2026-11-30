@@ -1,0 +1,21 @@
+== git f49b409
+== E7 which step logged which Yosys
+Yosys 0\.46 in: 05-yosys-jsonheader 06-yosys-synthesis 
+Yosys 0\.65 in: tmp 
+      5 Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+      4 Yosys 0.65+57 (git sha1 9d0cdb855, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+== F3 F4 F5 F9 equivalence README lines
+7:cec_s2b.sh cuts both netlists at the flops (cut_netlist.py), builds a Yosys miter and runs ABC iprove on it. The miter is UNSATISFIABLE, so the two netlists are equivalent. A canary copy with instance _22712_ changed from and2_1
+== PL4 tie cell loads by token
+tie outputs 44 HI 11 LO 33 loads per output {1: 44}
+== PL7 standard cells inside a macro + 10 um halo
+macros 11 cells inside macro + halo 0 []
+== S2 power pins in LVS report
+    490         "VGND",
+    474         "VPWR",
+    245 VPWR                                       |VPWR                                       
+    245 VGND                                       |VGND                                       
+     16         "VPWR"
+      2         "vssd1"
+      2         "VSS",
+      2         "VDD"

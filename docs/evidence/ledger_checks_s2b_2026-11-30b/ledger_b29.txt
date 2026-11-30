@@ -1,0 +1,35 @@
+== git f49b409
+== P14 SRAM distance to die edges (um): west, south, east, north
+  u_feat_buf.g_sram\[0\].u_sram      N  70.38 75.97 1558.40 1536.13
+  u_feat_buf.g_sram\[1\].u_sram      N  70.38 560.13 1558.40 1051.97
+  u_feat_buf.g_sram\[2\].u_sram      N  70.38 1049.73 1558.40 562.37
+  u_feat_buf.g_sram\[3\].u_sram      FS  70.38 1531.17 1558.40 80.93
+  u_feat_buf.g_sram\[4\].u_sram      FN  1558.02 75.97 70.76 1536.13
+  u_feat_buf.g_sram\[5\].u_sram      FN  1558.02 560.13 70.76 1051.97
+  u_feat_buf.g_sram\[6\].u_sram      FN  1558.02 1049.73 70.76 562.37
+  u_feat_buf.g_sram\[7\].u_sram      S  1558.02 1531.17 70.76 80.93
+  u_img_buf.u_sram                   FS  1061.22 1531.17 567.56 80.93
+  u_weight_buf.g_sram\[0\].u_sram    N  565.80 95.01 1062.98 1517.09
+  u_weight_buf.g_sram\[1\].u_sram    N  1061.22 95.01 567.56 1517.09
+== P15 signal pins 0 layers Counter() y values []
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+  File "<stdin>", line 18, in <dictcomp>
+ValueError: invalid literal for int() with base 10: 'li1'
+== Y8 Y12 per-module statistics in the synthesis log
+5571:=== mnist_cnn_top ===
+5726:=== mnist_cnn_top ===
+5906:=== mnist_cnn_top ===
+6290:=== mnist_cnn_top ===
+5582:   Number of cells:              15314
+5737:   Number of cells:              15299
+5917:   Number of cells:              20099
+5944:   Chip area for module '\mnist_cnn_top': 58673.772800
+6301:   Number of cells:              17316
+6383:   Chip area for module '\mnist_cnn_top': 200353.404800
+"SYNTH_AUTONAME": false
+"SYNTH_STRATEGY": "DELAY 3"
+"SYNTH_HIERARCHY_MODE": "flatten"
+== K9 clock buffer stages from port clk to each clock pin
+clock pins 2775 not traced to port clk 0
+[('SRAM 6', 10), ('SRAM 7', 12), ('flop 6', 5), ('flop 7', 2748)]

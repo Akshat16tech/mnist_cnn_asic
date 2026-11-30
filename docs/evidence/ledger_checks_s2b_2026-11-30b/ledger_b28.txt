@@ -1,0 +1,37 @@
+== git f49b409
+source SDCs: /home/ak_4682/mnist_cnn_asic/syn/constraints_pnr_t1550.sdc
+/home/ak_4682/mnist_cnn_asic/syn/constraints_t1550.sdc
+-- /home/ak_4682/mnist_cnn_asic/syn/constraints_pnr_t1550.sdc
+group_path lines: 0
+24:set_input_delay -max 6.0 -clock vclk_host [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
+25:set_input_delay -min 0.3 -clock vclk_host [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
+wildcard lines: 2
+-- /home/ak_4682/mnist_cnn_asic/syn/constraints_t1550.sdc
+group_path lines: 0
+24:set_input_delay -max 6.0 -clock vclk_host [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
+25:set_input_delay -min 0.3 -clock vclk_host [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
+wildcard lines: 2
+== STA run summary
+2026-11-30 23:06:43 ss50 rc 0
+2026-11-30 23:08:55 ff50 rc 0
+2026-11-30 23:10:51 ss40 rc 0
+2026-11-30 23:12:59 ss60 rc 0
+2026-11-30 23:15:16 ff40 rc 0
+2026-11-30 23:17:17 ff60 rc 0
+sta28 done
+1bde146c6626e594
+b43f5f054e080cf0
+893cd1ea14c1e0f1
+8a23ac40f91f6a6a
+661032c72b866d43
+ss50: worst slack 0.7534 worst slack 0.1748 tns 0.0000 
+ff50: worst slack 4.4578 worst slack 0.0643 tns 0.0000 
+ss40: worst slack 0.7534 worst slack 0.1748 tns 0.0000 
+ss60: worst slack 0.6997 worst slack 0.1748 tns 0.0000 
+ff40: worst slack 4.4578 worst slack 0.0643 tns 0.0000 
+ff60: worst slack 3.6969 worst slack 0.0643 tns 0.0000 
+== C2 ports expanded from the wildcards in the final SDC
+s_awaddr: 4 distinct bits on input delay lines
+s_wdata: 32 distinct bits on input delay lines
+s_araddr: 4 distinct bits on input delay lines
+ports in the netlist: input [3:0] s_araddr input [3:0] s_awaddr input [31:0] s_wdata 

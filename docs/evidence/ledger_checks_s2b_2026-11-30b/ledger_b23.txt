@@ -1,0 +1,43 @@
+== git f49b409
+== 1,584 VIOLATED lines in s2b: which pins and checks
+792
+      6 checks.rpt
+== fill-insertion netlist warnings and STA-1140 (full text)
+      3 [WARNING STA-N] /home/ak_N/OpenLane/pdks/volare/skyN/versions/0feNb2afbNdNcafNf54af/skyNA/libs.ref/skyN_sram_macros/lib/skyN_sram_1kbyte_1rw1r_8xN_8_TT_1p8V_25C.lib line 1, library skyN_sram_1kbyte_1rw1r_8xN_8_TT_1p8V_25C_lib already exists.
+      1 Writing timing constraints to '/home/ak_N/mnist_cnn_asic/pnr/openlane/runs/pN_final_tN_s2b/08-openroad-fillinsertion/mnist_cnn_top.sdc'…
+      1 Writing powered netlist to '/home/ak_N/mnist_cnn_asic/pnr/openlane/runs/pN_final_tN_s2b/08-openroad-fillinsertion/mnist_cnn_top.pnl.v'…
+      1 Writing OpenROAD database to '/home/ak_N/mnist_cnn_asic/pnr/openlane/runs/pN_final_tN_s2b/08-openroad-fillinsertion/mnist_cnn_top.odb'…
+      1 Writing netlist to '/home/ak_N/mnist_cnn_asic/pnr/openlane/runs/pN_final_tN_s2b/08-openroad-fillinsertion/mnist_cnn_top.nl.v'…
+      1 Writing layout to '/home/ak_N/mnist_cnn_asic/pnr/openlane/runs/pN_final_tN_s2b/08-openroad-fillinsertion/mnist_cnn_top.def'…
+== KLayout skipping lines
+      2 Warning: --- Skipping 235/4… ---
+      2 Warning: --- Skipping 81/14… ---
+== 'The network is combinational' context
+pnr/openlane/runs/p119_final_t1550/06-yosys-synthesis/yosys-synthesis.log
+5982-ABC: Setting driving cell to be "sky130_fd_sc_hd__inv_2/Y".
+5983-ABC: Setting output load to be 17.650000.
+5984-ABC: + source /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/06-yosys-synthesis/DELAY_3.abc 
+5985:ABC: Error: The network is combinational.
+5986-ABC: The cell areas are multiplied by the factor: <num_fanins> ^ (0.90).
+5987-ABC: The cell delays are multiplied by the factor: <num_fanins> ^ (0.20).
+== GRT-0097 nets
+[WARNING GRT-0097] No global routing found for nets.
+%OL_CREATE_REPORT min.rpt
+
+===========================================================================
+report_checks -path_delay min (Hold)
+--
+[WARNING GRT-0097] No global routing found for nets.
+%OL_CREATE_REPORT min.rpt
+
+===========================================================================
+report_checks -path_delay min (Hold)
+--
+[WARNING GRT-0097] No global routing found for nets.
+%OL_CREATE_REPORT min.rpt
+
+== which step reports antenna_diodes_count 443
+pnr/openlane/runs/p119_final_t1550/42-openroad-repairantennas/state_out.json
+pnr/openlane/runs/p119_final_t1550/43-openroad-resizertimingpostgrt/state_out.json
+pnr/openlane/runs/p119_final_t1550/44-openroad-stamidpnr-3/state_out.json
+     33 antenna_diodes_count": 443

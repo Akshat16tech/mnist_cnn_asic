@@ -1,0 +1,83 @@
+== git f49b409, tool sha 3f042bf0e9e886c1
+
+=================== p119_final_t1550: unique warnings and errors
+Log digest: 427 file(s), 5,866,840 lines, 135,781 issue lines in 23 unique patterns (1 error, 1 signal, 21 warning)
+Seen: LVS: circuits match uniquely (x2)
+
+  #  sev      count  stage                    source     example
+  1  ERROR        1  synthesis                generic    The network is combinational.
+  2  SIGNAL  135206  timing                   sta        timing report line with VIOLATED slack
+  3  WARNING    373  Magic DRC / GDS          generic    cell "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+  4  WARNING     33  timing                   STA-0450   virtual clock vclk_host can not be propagated.
+  5  WARNING     32  timing                   generic    There are 44 unconstrained endpoints.
+  6  WARNING     31  timing                   STA-1140   /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.re...
+  7  WARNING     19  OpenROAD app             ORD-0039   .openroad ignored with -python
+  8  WARNING     18  timing                   generic    /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/53-openroad-fillinsertion/mnist_cnn_top.nl....
+  9  WARNING     11  database / LEF-DEF       ODB-0220   WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+ 10  WARNING     10  detailed routing         DRT-0349   LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+ 11  WARNING      9  timing                   generic    /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/53-openroad-fillinsertion/mnist_cnn_top.nl....
+ 12  WARNING      9  timing                   generic    /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/53-openroad-fillinsertion/mnist_cnn_top.nl....
+ 13  WARNING      9  timing                   generic    corner.tcl line 44, virtual clock vclk_host can not be propagated.
+ 14  WARNING      4  Magic DRC / GDS          generic    Calma reading is not undoable!  I hope that's OK.
+ 15  WARNING      3  global routing           GRT-0097   No global routing found for nets.
+ 16  WARNING      2  antenna                  generic    Cell 'sky130_sram_1kbyte_1rw1r_8x1024_8' has (16) output pin(s) without antenna diffusion information. They...
+ 17  WARNING      2  resizing / timing repair RSZ-0065   max wire length less than 4100u increases wire delays.
+ 18  WARNING      2  KLayout DRC              generic    --- Skipping 235/4… ---
+ 19  WARNING      2  LVS                      generic    netgen command 'format' use fully-qualified name '::netgen::format'
+ 20  WARNING      2  LVS                      generic    A case-insensitive file has been read and so the	verilog file must be treated case-insensitive to match.
+ 21  WARNING      1  synthesis                generic    Detected 2 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ 22  WARNING      1  unknown                  generic    check_macro_instances.tcl line 26, virtual clock vclk_host can not be propagated.
+ 23  WARNING      1  antenna                  generic    Cell 'sky130_sram_1kbyte_1rw1r_8x1024_8' has (34) input pin(s) without antenna gate information. They might...
+
+=================== p119_final_t1550_s2b: unique warnings and errors
+Log digest: 218 file(s), 3,687,477 lines, 2,059 issue lines in 16 unique patterns (0 error, 1 signal, 15 warning)
+Seen: LVS: circuits match uniquely (x2)
+
+  #  sev      count  stage                    source     example
+  1  SIGNAL    1584  timing                   sta        timing report line with VIOLATED slack
+  2  WARNING    373  Magic DRC / GDS          generic    cell "sky130_sram_1kbyte_1rw1r_8x1024_8_contact_14" placed on top of itself.  Ignoring the extra one.
+  3  WARNING     18  timing                   generic    There are 44 unconstrained endpoints.
+  4  WARNING     18  timing                   generic    /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/08-openroad-fillinsertion/mnist_cnn_top...
+  5  WARNING     13  OpenROAD app             ORD-0039   .openroad ignored with -python
+  6  WARNING      9  database / LEF-DEF       ODB-0220   WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+  7  WARNING      9  timing                   generic    /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/08-openroad-fillinsertion/mnist_cnn_top...
+  8  WARNING      9  timing                   generic    /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/08-openroad-fillinsertion/mnist_cnn_top...
+  9  WARNING      9  timing                   generic    corner.tcl line 44, virtual clock vclk_host can not be propagated.
+ 10  WARNING      4  Magic DRC / GDS          generic    Calma reading is not undoable!  I hope that's OK.
+ 11  WARNING      3  timing                   STA-1140   /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.re...
+ 12  WARNING      3  timing                   STA-0450   virtual clock vclk_host can not be propagated.
+ 13  WARNING      2  KLayout DRC              generic    --- Skipping 235/4… ---
+ 14  WARNING      2  LVS                      generic    netgen command 'format' use fully-qualified name '::netgen::format'
+ 15  WARNING      2  LVS                      generic    A case-insensitive file has been read and so the	verilog file must be treated case-insensitive to match.
+ 16  WARNING      1  antenna                  generic    Cell 'mnist_cnn_top' has (32) output pin(s) without antenna diffusion information. They might not be driven.
+
+=================== flow warning (metric flow__warnings__count 1)
+
+=================== antenna: 443 diodes metric vs 615 antenna-class instances
+"antenna_diodes_count": 443
+"antenna__violating__nets": 0
+"antenna__violating__pins": 0
+"route__antenna_violation__count": 0
+diode instances in final DEF 615 by cell Counter({'sky130_fd_sc_hd__diode_2': 615}) by name prefix [('ANTENNA', 568), ('ANTENNA_clkbuf_0_clk_A', 1), ('ANTENNA_hold100_A', 1), ('ANTENNA_hold103_A', 1), ('ANTENNA_hold106_A', 1), ('ANTENNA_hold109_A', 1)]
+-- 14-odb-checkmacroantennaproperties: 
+-- 39-openroad-checkantennas: ANT-0002] Found 139 net violations. ANT-0001] Found 165 pin violations. 
+-- 47-openroad-checkantennas-1: ANT-0002] Found 32 net violations. ANT-0001] Found 36 pin violations. 
+-- 61-odb-checkdesignantennaproperties: 
+-- 02-openroad-checkantennas-1: ANT-0002] Found 0 net violations. ANT-0001] Found 0 pin violations. 
+-- 16-odb-checkdesignantennaproperties: 
+
+=================== max slew at tt corners vs waiver W-SLEW
+docs/WAIVERS.md:14:| LIM-15 / W-SLEW | 220 address pins over the 0.04 ns table at the ss corners, 60 / 45 / 27 at max / nom / min tt, 0 at ff; worst 0.0689 ns (max_ss); 0 over the 0.077 ns target at all 9 corners. The fl
+docs/WAIVERS.md:41:| LIM-15 / W-SLEW | SRAM addr0/addr1 input slew exceeds the SRAM Liberty max_transition 0.04 ns on all 220 address pins; the SRAM tables stop at 0.04 ns and are flat across slew (setup 0.103 ns, hold -
+14:| LIM-15 / W-SLEW | 220 address pins over the 0.04 ns table at the ss corners, 60 / 45 / 27 at max / nom / min tt, 0 at ff; worst 0.0689 ns (max_ss); 0 over the 0.077 ns target at all 9 corners. The flow's own max-sle
+19:| W-DONTUSE | 7 buf_16 placed by the post-route ECO slew pass on feature-SRAM din0 drivers (wire150, wire151, max_length1181, wire1182, wire108, max_length1166, wire159), fixing 0.60 to 0.64 ns at max_ss. buf_16 is on
+41:| LIM-15 / W-SLEW | SRAM addr0/addr1 input slew exceeds the SRAM Liberty max_transition 0.04 ns on all 220 address pins; the SRAM tables stop at 0.04 ns and are flat across slew (setup 0.103 ns, hold -0.056 ns at ever
+53:| W-LONGWIRE | Routed wires longer than WIRE_LENGTH_THRESHOLD (1000 um) are reported, not failed (ERROR_ON_LONG_WIRE false) | MINOR | Slow edges or extra delay on long nets | 27 nets above 1000 um on p63_19ns_eco, lon
+
+=================== GLS at 15.5 ns so far
+rows 498, MATCH 496, timing violations total 0
+max_ss_100C_1v60 distinct images MATCH 246
+min_ff_n40C_1v95 distinct images MATCH 249
+-- 15.5 ns rows not MATCH:
+sdf:min_ff_n40C_1v95@15.5,2026-11-29 14:43:30,2026-11-29 15:00:28,0,none
+sdf:min_ff_n40C_1v95@15.5,2026-11-29 20:41:19,2026-11-29 20:58:26,0,none

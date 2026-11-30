@@ -1,0 +1,29 @@
+== git f49b409
+== files with the KLayout skip lines
+pnr/openlane/runs/p119_final_t1550_s2b/17-klayout-xor/klayout-xor.log
+pnr/openlane/runs/p119_final_t1550/62-klayout-xor/klayout-xor.log
+-- pnr/openlane/runs/p119_final_t1550_s2b/17-klayout-xor/klayout-xor.log
+    Elapsed: 0.000s  Memory: 1015.00M
+"^" in: xor.drc:109
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 10.350s  Memory: 1015.00M
+XOR differences: 0
+"output" in: xor.drc:86
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 1015.00M
+Warning: --- Skipping 235/4… ---
+--- Running XOR for layer 236/0 ---
+"input" in: xor.drc:109
+    Polygons (raw): 128123 (flat)  246 (hierarchical)
+    Elapsed: 0.000s  Memory: 1015.00M
+== s2b starting point and its diode count
+"def": "/home/ak_4682/eco_p119_t1550_s2b/eco.def"
+"odb": "/home/ak_4682/eco_p119_t1550_s2b/eco.odb"
+-- parent final DEF diode_2: 490
+-- diodes named by the ECO (not ANTENNA_ prefix) in s2b final
+    568 ANTENNA
+      1 ANTENNA_input2_A
+      1 ANTENNA_input1_A
+      1 ANTENNA_hold97_A
+      1 ANTENNA_hold94_A
+      1 ANTENNA_hold92_A
