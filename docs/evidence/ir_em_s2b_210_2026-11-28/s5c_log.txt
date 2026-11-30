@@ -1,0 +1,67 @@
+BEGIN_POWER
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           8.926446e-03 6.811297e-04 4.309192e-08 9.607619e-03  18.2%
+Combinational        4.152106e-03 5.106532e-03 2.993806e-07 9.258937e-03  17.6%
+Clock                2.641488e-03 4.312083e-03 1.461567e-07 6.953717e-03  13.2%
+Macro                2.665291e-02 0.000000e+00 2.093740e-04 2.686229e-02  51.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                4.237297e-02 1.009974e-02 2.097350e-04 5.268244e-02 100.0%
+                            80.4%        19.2%         0.4%
+END_POWER
+RESULT start edge VDD 13:23:27
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0015] Reading location of sources from: /home/ak_4682/s_w10/tool_s5c/vsrc_edge_VDD.loc.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Supply voltage   : 1.95e+00 V
+Worstcase voltage: 1.95e+00 V
+Average voltage  : 1.95e+00 V
+Average IR drop  : 1.04e-03 V
+Worstcase IR drop: 1.99e-03 V
+Percentage drop  : 0.10 %
+######################################
+########## EM analysis ###############
+Net                : VDD
+Corner             : default
+Maximum current    : 8.22e-04 A
+Average current    : 1.29e-05 A
+Number of resistors: 148194
+######################################
+RESULT end edge VDD 13:24:20
+RESULT start edge VSS 13:24:20
+[INFO PSM-0040] All shapes on net VSS are connected.
+[INFO PSM-0015] Reading location of sources from: /home/ak_4682/s_w10/tool_s5c/vsrc_edge_VSS.loc.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 1.96e-03 V
+Average voltage  : 1.02e-03 V
+Average IR drop  : 1.02e-03 V
+Worstcase IR drop: 1.96e-03 V
+Percentage drop  : 0.10 %
+######################################
+########## EM analysis ###############
+Net                : VSS
+Corner             : default
+Maximum current    : 9.51e-04 A
+Average current    : 1.29e-05 A
+Number of resistors: 147582
+######################################
+RESULT end edge VSS 13:25:13
+SETUP ok
+GUICMDS ::gui::DisplayControlMap ::gui::DisplayControlMap_clear ::gui::DisplayControlMap_del ::gui::DisplayControlMap_empty ::gui::DisplayControlMap_get ::gui::DisplayControlMap_has_key ::gui::DisplayControlMap_set ::gui::DisplayControlMap_size ::gui::add_ruler ::gui::center_at ::gui::check_display_controls ::gui::clear_focus_nets ::gui::clear_highlights ::gui::clear_rulers ::gui::clear_selections ::gui::create_menu_item ::gui::create_toolbar_button ::gui::delete_DisplayControlMap ::gui::delete_ruler ::gui::design_created ::gui::dump_heatmap ::gui::enabled ::gui::fit ::gui::focus_net ::gui::get_heatmap_bool ::gui::get_heatmap_double ::gui::get_heatmap_int ::gui::get_heatmap_string ::gui::get_selection_property ::gui::hide ::gui::hide_widget ::gui::highlight_inst ::gui::highlight_net ::gui::input_dialog ::gui::load_drc ::gui::new_DisplayControlMap ::gui::pause ::gui::remove_focus_net ::gui::remove_menu_item ::gui::remove_toolbar_button ::gui::restore_display_controls ::gui::save_clocktree_image ::gui::save_display_controls ::gui::save_image ::gui::select ::gui::select_at ::gui::select_next ::gui::select_previous ::gui::selection_add_inst ::gui::selection_add_insts ::gui::selection_add_net ::gui::selection_add_nets ::gui::selection_animate ::gui::set_display_controls ::gui::set_heatmap ::gui::set_resolution ::gui::show ::gui::show_widget ::gui::supported ::gui::timing_cone ::gui::trigger_action ::gui::zoom_in ::gui::zoom_out ::gui::zoom_to
+CONTROL Instances/* visible false ok
+CONTROL Nets/* visible false ok
+CONTROL Instances/Macro visible true ok
+HEATMAP Net VSS ok
+HEATMAP Layer met1 ok
+HEATMAP rebuild ok
+CONTROL Heat Maps/IR Drop visible true ok
+DUMP exists 1 bytes 517011
+SAVE plain exists 1 bytes 504666
+SAVE dispopt exists 1 bytes 504666

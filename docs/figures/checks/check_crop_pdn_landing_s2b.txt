@@ -1,0 +1,16 @@
+PASS render shows exactly 70/20 70/44 71/20 71/44 72/20
+PASS render at hierarchy depth 1
+PASS DEF special-net vias in the window equal the label: 21 ([('VDD', 'via2_3_3000_480_1_9_320_320', 566.68, 552.16), ('VDD', 'via2_3_3000_480_1_9_320_320', 566.68, 557.6), ('VDD', 'via3_4_3000_480_1_7_400_400', 566.68, 552.16), ('VDD', 'via3_4_3000_480_1_7_400_400', 566.68, 557.6), ('VDD', 'via4_5_3000_480_1_7_400_400', 566.68, 552.16), ('VDD', 'via4_5_3000_480_1_7_400_400', 566.68, 557.6), ('VDD', 'via5_6_1740_3000_1_1_1600_1600', 571.43, 529.29), ('VSS', 'via2_3_3000_480_1_9_320_320', 548.78, 522.24), ('VSS', 'via2_3_3000_480_1_9_320_320', 548.78, 527.68), ('VSS', 'via2_3_3000_480_1_9_320_320', 548.78, 533.12), ('VSS', 'via2_3_3000_480_1_9_320_320', 571.38, 554.88), ('VSS', 'via3_4_3000_480_1_7_400_400', 548.78, 522.24), ('VSS', 'via3_4_3000_480_1_7_400_400', 548.78, 527.68), ('VSS', 'via3_4_3000_480_1_7_400_400', 548.78, 533.12), ('VSS', 'via3_4_3000_480_1_7_400_400', 571.38, 554.88), ('VSS', 'via4_5_3000_480_1_7_400_400', 548.78, 522.24), ('VSS', 'via4_5_3000_480_1_7_400_400', 548.78, 527.68), ('VSS', 'via4_5_3000_480_1_7_400_400', 548.78, 533.12), ('VSS', 'via4_5_3000_480_1_7_400_400', 571.38, 554.88), ('VSS', 'via5_6_1740_3000_1_1_1600_1600', 568.03, 533.99), ('VSS', 'via5_6_3000_3000_1_1_1600_1600', 548.78, 533.99)])
+PASS odb terminals of u_weight_buf.g_sram[0].u_sram: vccd1 on VDD, vssd1 on VSS
+PASS vias inside the macro outline equal the labelled landings, both nets present: [('VDD', 'via5_6_1740_3000_1_1_1600_1600', 571.43, 529.29), ('VSS', 'via5_6_1740_3000_1_1_1600_1600', 568.03, 533.99)]
+PASS 19 other vias all lie outside the macro outline (block grid)
+PASS VDD via via5_6_1740_3000_1_1_1600_1600 at (571.430, 529.290) lies on the vccd1 ring: ['met4 570.56..572.30, 99.77..536.71']
+PASS VSS via via5_6_1740_3000_1_1_1600_1600 at (568.030, 533.990) lies on the vssd1 ring: ['met4 567.16..568.90, 96.37..540.11']
+PASS GDS sha256 record 1fcb24d6a591cd39
+md5 75f63f2432a4e5876442ea4aa989c21c /home/ak_4682/s_w10/crop3/render.log
+md5 c80dc05b5f4c5f81e472def25274109b /home/ak_4682/s_w10/crop3/label_v4.stdout
+md5 063b9d72fea1157303aa77ba429592b3 /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef
+md5 c3fca471c29ab0cd750f9005d7857f4d pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def
+md5 b957432d8e0a7498c0c651a5614685f5 /home/ak_4682/s_w10/crop3/fig_crop_pdn_landing_weight0_s2b_v4.png
+md5 c72dccb959aa3eef7fe16eb88ef153ab check_crop3.py
+RESULT PASS pass 9 fail 0

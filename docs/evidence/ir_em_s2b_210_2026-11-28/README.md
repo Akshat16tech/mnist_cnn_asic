@@ -15,8 +15,14 @@ The run was repeated three times with identical inputs (ir_edge210.log, ir_edge2
 | 2 | VSS | aac96a7ae2356003 | 2.001 | fanout776 | 1.0824 | 1.05 |
 | 3 | VSS | aac96a7ae2356003 | 2.001 | fanout776 | 1.0824 | 1.05 |
 | st1 and st2 (1 thread, VSS only) | VSS | 00bb233e022058ac | 1.963 | FILLER_398_2351 | 1.0597 | 1.03 |
+| GUI 1 (s5_log.txt) | VDD | 9b77b3554649cd68 | 1.989 | _15533_ | 1.0665 | 1.04 |
+| GUI 1 (s5_log.txt) | VSS | fbb3e2a18bd195e7 | 1.986 | fanout776 | 1.0739 | 1.04 |
+| GUI 2 (s5c_log.txt, heat-map screenshot) | VDD | 9b77b3554649cd68 | 1.989 | _15533_ | 1.0665 | 1.04 |
+| GUI 2 (s5c_log.txt, heat-map screenshot) | VSS | 9b7994be7621babd | 1.959 | fanout776 | 1.0586 | 1.02 |
 
-The st1 and st2 pair (ir_edge210_st1.tcl and ir_em_act_vss.tcl: set_thread_count 1, VSS alone; ir_edge210_st1.log, ir_edge210_st2.log) gave two identical CSVs with a third VSS result: worst 1.963 mV at FILLER_398_2351, up to 0.196 mV from run 1 and 0.204 mV from run 2 at single points. It changes both the thread count and the net order, so it does not say which of the two moves the VSS result. The quoted value is the worst of the three full runs, which is also the worst of all five.
+The st1 and st2 pair (ir_edge210_st1.tcl and ir_em_act_vss.tcl: set_thread_count 1, VSS alone; ir_edge210_st1.log, ir_edge210_st2.log) gave two identical CSVs with a third VSS result: worst 1.963 mV at FILLER_398_2351, up to 0.196 mV from run 1 and 0.204 mV from run 2 at single points. It changes both the thread count and the net order, so it does not say which of the two moves the VSS result. The quoted value is the worst of the three full runs, which is also the worst of all seven.
+
+The GUI 1 and GUI 2 rows are OpenROAD sessions started with -gui, default thread count, VDD then VSS (s5.tcl and s5c.tcl). s5c.tcl sources ir_setup_s5c.tcl, which is ir_edge210.tcl with only the output folder changed and the closing exit removed; s5.tcl sourced a copy that differs only in its output folder. Both use the same ir_em_act.tcl and the same vsrc_edge_VDD.loc and vsrc_edge_VSS.loc; logs s5_log.txt and s5c_log.txt. VDD gave the same CSV again. VSS gave two more results, so over the seven runs VSS gave 5 outcomes, from 1.959 to 2.001 mV. GUI 2 made the heat-map screenshot docs/figures/tool_openroad_irdrop_vss_s2b.png. Their voltage and EM CSV files are not committed; EXTERNAL_gui.txt lists their sha256 and that of ir_em_act.tcl. It is kept apart from EXTERNAL.txt because docs/figures/check_ir.py looks CSVs up there by file name.
 
 Against the earlier 224-source model (1.789 mV VDD, clkload108; 1.733 mV VSS, fanout776) the worst drop rises by 0.200 mV on VDD and 0.268 mV on VSS. Static drop plus bounce is 3.99 mV, 13.3 percent of the 30 mV static share of ir_budget_s2b_2026-11-19.
 

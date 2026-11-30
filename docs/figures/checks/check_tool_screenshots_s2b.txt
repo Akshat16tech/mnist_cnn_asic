@@ -1,0 +1,42 @@
+input be593eb9765b4790 /home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def
+input a56340720872ab6d /home/ak_4682/s_w10/tool_s5c/heatmap_vss.csv
+input 8dc116716115bf2a /home/ak_4682/mnist_cnn_asic/docs/evidence/ir_em_s2b_210_2026-11-28/vsrc_edge_VSS.loc
+input d34cf403c2fb0c51 /home/ak_4682/mnist_cnn_asic/docs/evidence/ir_em_s2b_210_2026-11-28/vsrc_edge_VDD.loc
+input 03bda8ce1d9508f6 strip_imgbuf_s2b.txt
+die 2084.08 2058.56
+PASS VDD pins 1 (want 1)
+PASS VDD shapes 243: met4 186 met5 57 (want 243: 186 + 57)
+PASS VSS pins 1 (want 1)
+PASS VSS shapes 240: met4 185 met5 55 (want 240: 185 + 55)
+PASS signal pins 88 (want 88)
+PASS signal pins all one met2 shape
+PASS signal pins y 2057.56 to 2057.56, die top 2058.56: all on the north edge
+STUB VDD y 32.40 to 85.33 um: 48
+STUB VDD y 532.11 to 550.45 um: 24
+STUB VDD y 1016.27 to 1040.05 um: 24
+STUB VDD y 1505.87 to 1521.49 um: 24
+STUB VDD y 1987.31 to 2026.64 um: 36
+PASS VDD met4 stubs above the image buffer: 11 at x [1086.7, 1126.7, 1166.7, 1206.7, 1246.7, 1286.7, 1326.7, 1366.7, 1406.7, 1446.7, 1486.7] (want 11)
+STUB VSS y 32.40 to 85.33 um: 48
+STUB VSS y 532.11 to 550.45 um: 24
+STUB VSS y 1016.27 to 1040.05 um: 24
+STUB VSS y 1505.87 to 1521.49 um: 24
+STUB VSS y 1987.31 to 2026.64 um: 36
+PASS VSS met4 stubs above the image buffer: 11 at x [1091.4, 1131.4, 1171.4, 1211.4, 1251.4, 1291.4, 1331.4, 1371.4, 1411.4, 1451.4, 1491.4] (want 11)
+PASS heat-map tiles 16700 (want 16700)
+PASS all tiles 10 um square
+PASS tile values 0.000 to 1.959 mV (want 0 to 1.959)
+PASS tile mean 1.0272 mV (want 1.0272)
+PASS worst tile at (1110, 1110) um, core centre
+PASS north strip worst 1.703 mV at x 1310, y 1990 um (want 1.703 at x 1310)
+PASS outer 60 um of the die edges (y <= 60, x >= 2024.08, x <= 60 um), peak south 0.492 east 0.074 west 0.094 mV (want 0.492 0.074 0.094)
+INFO east tiles from x0 2000 um: peak 0.145 mV
+INFO east tiles from x0 2010 um: peak 0.115 mV
+INFO east tiles from x0 2020 um: peak 0.097 mV
+PASS VSS sources 104: west 52 east 52, none elsewhere (want 52 + 52)
+PASS nearest VSS source to the 1.703 mV tile (1310, 1995): 742.4 um at (2052.18, 2013.99), east edge
+PASS VDD sources 106: west 53 east 53, none elsewhere (want 53 + 53)
+PASS strip listing: 210 standard cells, 62 dfxtp
+PASS VSS strip listing met4 11, x equal to the DEF stubs
+PASS VDD strip listing met4 11, x equal to the DEF stubs
+RESULT 22 pass, 0 fail
