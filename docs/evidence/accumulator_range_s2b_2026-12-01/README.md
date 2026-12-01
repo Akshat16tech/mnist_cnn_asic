@@ -23,7 +23,7 @@ Bits are signed. A bound B needs the bits for -B to B. rq_prod = acc x MULT (277
 
 ## Per signal
 
-Headroom = declared bits minus bits needed. mac_unit is counted over all four layers, because fc_layer may use it too (not checked); mac_array and conv_engine carry conv1 and conv2; fc_layer carries fc1 and fc2.
+Headroom = declared bits minus bits needed. mac_unit is counted over all four layers: mac_array instantiates it four times for conv1 and conv2 (rtl/mac/mac_array.v lines 40, 43, 46 and 49, inside conv_engine.v line 130) and fc_layer once for fc1 and fc2 (rtl/fc/fc_layer.v line 54, accumulator on mac_acc_0, line 57).
 
 | Signal | RTL line | Declared | Observed need | Headroom | Bound need | Headroom |
 |---|---|---|---|---|---|---|
