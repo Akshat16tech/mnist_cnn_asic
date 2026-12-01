@@ -1,0 +1,78 @@
+== git d11b996
+== G15 coverage evidence
+docs/evidence/coverage_2026-10-02/cov_zero.py docs/evidence/coverage_2026-10-02/golden_scan.txt docs/evidence/coverage_2026-10-02/MANIFEST.sha256 docs/evidence/coverage_2026-10-02/README.md  docs/evidence/coverage_2026-10-02: cov_zero.py fsm golden_scan.txt MANIFEST.sha256 README.md run1 run2  docs/evidence/coverage_2026-10-02/fsm: fsm_cov.json probe run.log.gz  docs/evidence/coverage_2026-10-02/run1: 
+# Coverage of the RTL, 2026-10-02
+
+Verilator 5.048 code coverage (line, branch, expression, toggle) of the RTL under the cocotb top-level tests, and FSM state and transition coverage from a cocotb monitor. The RTL is identical to ef854
+
+## Runs
+
+| Run | Tests | Build | Wall time | Result |
+|---|---|---|---|---|
+| run1 | test_real_mnist, 7 tests, N_IMAGES=5 | --coverage | 711 s | 7 of 7 pass |
+| run2 | test_real_mnist and test_coverage_gaps, 9 tests | --coverage --coverage-fsm | 560 s | 9 of 9 pass |
+| fsm | test_coverage_gaps.test_fsm_state_arc_monitor alone | no coverage | 47 s | pass |
+
+The commands are in run1/cov.sh and run2/cov.sh. run2 ran the first two tests of tb/test_top/test_coverage_gaps.py; the FSM monitor test was appended afterwards and nothing before it changed.
+
+## Totals
+
+Design RTL means every file except the SRAM behavioural model (rtl/sram_models). cov_zero.py counts straight from coverage.dat and agrees with verilator_coverage (verilator_coverage_summary.txt, all f
+
+| Type | run1 | run2 |
+|---|---|---|
+| Line | 109 of 125 | 113 of 125 (90.4 %) |
+| Branch | 201 of 202 | 201 of 202 (99.5 %) |
+| Expression | 70 of 72 | 70 of 72 (97.2 %) |
+| Toggle | 7,127 of 8,392 | 7,155 of 8,392 (85.3 %) |
+
+## What run1 missed and the directed tests reached
+
+test_coverage_gaps.py uses real MNIST test images found with the bit-exact golden model over the first 1,000 test images (golden_scan.txt).
+
+- The requantization clip above 127 (fsm_controller.v:195) was never taken in run1. Images 236, 60 and 54 are the first whose conv1, conv2 and fc1 values pass 127 before the clip (128, 130 and 133). I
+- Result bit 3 never toggled because the five images were digits 7, 2, 1, 0 and 4. Images 7 (a 9) and 61 (an 8) toggle it.
+- AXI: register 0x0 was never read (axi_lite_slave.v:109), the read decoder default was never taken (:112), and neither was the write decoder default (:91). The test reads 0x0, 0xC and 0x3 (all return
+
+RTL output equals the golden model and the label on all five images: 9, 8, 2, 7, 6.
+
+## Points never hit in run2, and why each cannot be hit
+
+All 15 never-hit line, branch and expression points of the design RTL are unreachable in the RTL as written (run2/zero_points.txt).
+
+| Point | Why it cannot be hit |
+-- RTL it was run on vs RTL of record
+RTL is identical to ef854d9
+rtl/ changes since 2026-10-02: 12 commits
+bb728eb 2026-11-26 repo: 31 text files no longer marked executable
+0c99b5e 2026-10-27 rtl: register w_block compares, remove dead PRELOAD guard
+875d372 2026-10-24 rtl: AXI slave takes writes only from the hold registers
+1565e1a 2026-10-22 docs: READMEs for rtl, tb, syn, weights, forensics, scripts
+e43c466 2026-10-22 repo: plain punctuation in code comments and messages
+870283b 2026-10-22 rtl: comments describe behaviour, drop stale line references
+d06d506 2026-10-22 rtl: AXI slave accepts AW and W independently, 2753 flops
+7ae3b98 2026-10-21 rtl: remove old option labels from comments
+== L7 wrap-point tests
+docs/evidence/block_model_ff_s2b_2026-11-21/README.md:3:block_model_s2b_2026-11-19 checked the block Liberty at max_ss only. This folder repeats four port checks at max_ff_n40C_1v95. ff.tcl times the 
+docs/evidence/block_model_s2b_2026-11-19/README.md:3:The flow writes a block Liberty per corner (final/lib/<corner>/mnist_cnn_top__<corner>.lib). wrap.py builds wrap.v (18 ports, 6 buses) with the blo
+docs/evidence/density_s2b_2026-11-19/README.md:7:For each layer the deck computes the clear area, 1 minus the drawn and fill area over the chip boundary (layer 235/4), and flags the layer if the clear
+docs/evidence/directed_tests2_s2b_2026-11-23/README.md:13:  695,256 clocks. After reset: 3,586 accepted, w_loaded 14,344, digit 2.
+docs/evidence/directed_tests2_s2b_2026-11-23/README.md:14:- long_stream: accepted stays 3,586, w_loaded 14,344, digit 7.
+docs/evidence/directed_tests2_s2b_2026-11-23/README.md:19:- boundary_pixels: digit 8, golden 8.
+docs/evidence/directed_tests2_s2b_2026-11-23/README.md:21:- reset_during_load: reset after 200 of 784 pixel writes, then a full run: 3,586 accepted, digit 2.
+docs/evidence/drc_canary_2026-10-01/README.md:9:except the die boundary (plant_gds2.log). The fault is planted twice because the checks read
+docs/evidence/floorplan_trial_flipped_srams_2026-10-06/README.md:20:- OpenLane 2.3.10 is built against Magic 8.3.489 (rev 0c36365). With 8.3.489 built from that revision (~/tools/magic-8.3.489): die b
+docs/evidence/floorplan_trial_flipped_srams_2026-10-06/README.md:21:- The signed-off database re-streamed with 8.3.489 XORs to 0 against both signed-off GDS files on every compared layer; its 235/4 bo
+== G11 numerical extremes
+docs/DECISIONS.md:357:| GRT overflow | 7,955 | 0 | |
+docs/DECISIONS.md:363:0 overflow, setup worst slack 11.5509 ns and hold worst slack 0.104368 ns after the post-CTS
+docs/DECISIONS.md:406:- Total GRT demand on the 2,200 um die 878,271 to 183,820 (-79.1%), and overflow to 0 at die 2,200, 2,300 and 2,400 (D-030 experiment 3, docs/evidence/floorplan_2026-09-26/src/sw
+docs/DECISIONS.md:497:relu-clipped whichever single sample happened to be on the bus when the valid
+docs/DECISIONS.md:500:The inline 4-way max accumulator `mp_acc_r` was computing the correct running
+docs/DECISIONS.md:501:max and nothing consumed it. The pooled byte now comes from `mp_acc_r`, clipped
+docs/DECISIONS.md:515:All of conv1, conv2 and fc1 use `requant_relu_clip(acc, MULT)`: sign-extend to
+docs/DECISIONS.md:647:35,759 overflow sits over macros, 10,660 of it over the image buffer and banks 6
+docs/DECISIONS.md:648:and 7 (overflow_bands.txt), and 49 of the 90 IO pins sit behind a macro, with
+docs/DECISIONS.md:650:density 40 still leaves more than 10,000 overflow outside the macro footprints (24,204
+docs/evidence/assertions_s2b_2026-11-22/README.md:9:| A_CLIP | every feature buffer write at most 127 (ReLU clip) | limit 63 | fires, value 65 |
+docs/evidence/clock_tree_s2b_2026-11-17/README.md:15:Flop clock pins arrive between 2.7115 and 3.3646 ns (median 3.1811), SRAM clock pins between 2.7072 and 3.3938 ns. The spread over all sinks is 0.6

@@ -1,0 +1,54 @@
+== git d11b996
+== Y12 where the requantizer lives
+rtl/axi/axi_lite_slave.v:3:module axi_lite_slave (
+rtl/control/fsm_controller.v:7:module fsm_controller (
+rtl/control/rst_sync.v:3:module rst_sync (
+rtl/conv/conv_engine.v:8:module conv_engine #(
+rtl/fc/fc_layer.v:16:module fc_layer (
+rtl/mac/mac_array.v:10:module mac_array (
+rtl/mac/mac_unit.v:2:module mac_unit (
+rtl/memory/bias_rom.v:2:module bias_rom (
+rtl/memory/feature_buffer.v:12:module feature_buffer (
+rtl/memory/image_buffer.v:14:module image_buffer (
+rtl/memory/weight_buffer.v:13:module weight_buffer (
+rtl/top/mnist_cnn_top.v:2:module mnist_cnn_top (
+rtl/control/fsm_controller.v
+rtl/fc/fc_layer.v
+rtl/top/mnist_cnn_top.v
+requantizer module: none, it is inside another module
+== G16 randomness in the testbenches
+(no lines above = no random calls)
+== G15 coverage options or reports
+docs/evidence/coverage_2026-10-02/MANIFEST.sha256
+docs/evidence/coverage_2026-10-02/README.md
+docs/evidence/coverage_2026-10-02/cov_zero.py
+docs/evidence/coverage_2026-10-02/fsm/fsm_cov.json
+docs/evidence/coverage_2026-10-02/fsm/probe/meta.v
+tb/test_mac_unit/sim_build/Vtop_classes.mk
+tb/test_pool/sim_build/Vtop_classes.mk
+tb/test_weight_buffer/sim_build/Vtop_classes.mk
+tb/test_fc/sim_build/Vtop_classes.mk
+tb/test_top/sim_build/Vtop_classes.mk
+(none above = no coverage collected)
+== G9 RTL against GLS agreement on record
+README.md:18:- The RTL gives the INT8 model's digit on all 10,000 test images, and the routed netlist with signoff SDF gives the right digit on 50 images at max_ss and the same 50 at min_ff, with 0 X 
+README.md:44:| Accuracy | 99.03 % on the 10,000 test images (INT8 model, same as FP32) | accuracy_fp32_10k_2026-10-28 |
+README.md:74:- 10,000-image RTL regression against the Python INT8 model, 10,000 of 10,000 equal (rtl_regression_10k_s2b_2026-11-24); layer-by-layer scoreboard on 500 images, 0 mismatches in any layer
+docs/RESULTS.md:78:| INT8 golden model (accuracy_fp32_10k_2026-10-28) | 10,000 | 9,903 (99.03 %) | reference |
+docs/RESULTS.md:81:| RTL of record, both runs together | 10,000 | 9,903 (99.03 %) | 10,000 of 10,000 |
+docs/VERIFY.md:16:| 99.03 % on 10,000 images, FP32 and INT8 | accuracy_fp32_10k_2026-10-28/summary.txt | `FP32 correct 9903 / 10000 = 99.03 %` and `INT8 golden correct 9903 / 10000` | fp32_eval_v1.py 
+docs/VERIFY.md:18:| SDF gate-level simulation, 50 of 50 at max_ss | gls_sdf_50img_s2b_2026-11-23/run_smoke.out and run_full.out | 1 and 49 lines with ` MATCH ` | v11b.sh and run_gls3.sh, OSS-CVC, abou
+docs/VERIFY.md:41:n=$(( $(grep -c ' MATCH ' gls_sdf_50img_s2b_2026-11-23/run_smoke.out) + $(grep -c ' MATCH ' gls_sdf_50img_s2b_2026-11-23/run_full.out) ))
+== L11 bare width literals in RTL (8, 16, 32 bit) and parameters
+rtl/axi/axi_lite_slave.v literal-widths 8 params 0
+rtl/control/fsm_controller.v literal-widths 46 params 17
+rtl/control/rst_sync.v literal-widths 0 params 0
+rtl/conv/conv_engine.v literal-widths 29 params 11
+rtl/fc/fc_layer.v literal-widths 10 params 5
+rtl/mac/mac_array.v literal-widths 16 params 0
+rtl/mac/mac_unit.v literal-widths 10 params 0
+rtl/memory/bias_rom.v literal-widths 3 params 0
+rtl/memory/feature_buffer.v literal-widths 4 params 2
+rtl/memory/image_buffer.v literal-widths 4 params 0
+rtl/memory/weight_buffer.v literal-widths 6 params 1
+rtl/top/mnist_cnn_top.v literal-widths 36 params 0

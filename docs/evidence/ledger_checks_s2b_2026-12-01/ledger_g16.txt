@@ -1,0 +1,103 @@
+== HEAD 03453f0, staged 6, unstaged 0
+== original log sha256: 6a7512eba06ab66cdb7cb6d23b36c3f11459605761b1339984a73790b2bf0d6c
+== G16 grep
+tb/test_top/test_random_init.py:3:rst_async and sets rst_synced before the first clock edge at 5 ns. Limit: a seed whose random
+tb/test_top/test_random_init.py:5:checkers then fire on power-up state (docs/evidence/random_init_s2b_2026-11-23)."""
+tb/test_top/test_random_init.py:23:async def test_random_init_images(dut):
+tb/test_axi/test_axi_protocol.py:1:"""AXI4-Lite protocol monitor and scoreboard for axi_lite_slave under random traffic.
+tb/test_axi/test_axi_protocol.py:13:import random
+tb/test_axi/test_axi_protocol.py:90:async def _start(dut, seed):
+tb/test_axi/test_axi_protocol.py:111:            dut.s_bready.value = int(rng.random() < 0.6)
+tb/test_axi/test_axi_protocol.py:112:            dut.s_rready.value = int(rng.random() < 0.6)
+tb/test_axi/test_axi_protocol.py:115:    bp = cocotb.start_soon(backpressure(random.Random(seed + 1000)))
+tb/test_axi/test_axi_protocol.py:138:async def _traffic(dut, seed, n):
+tb/test_axi/test_axi_protocol.py:139:    trace, bp = await _start(dut, seed)
+tb/test_axi/test_axi_protocol.py:140:    rng = random.Random(seed)
+tb/test_axi/test_axi_protocol.py:143:        if rng.random() < 0.6:
+tb/test_axi/test_axi_protocol.py:145:            data = rng.getrandbits(32) & (0xFFFFFFFE if addr == 0x0 else 0xFFFFFFFF)
+tb/test_axi/test_axi_protocol.py:146:            a = cocotb.start_soon(_handshake(dut, "s_awvalid", "s_awready", [("s_awaddr", addr)], rng.randint(0, 
+tb/test_axi/test_axi_protocol.py:147:            w = cocotb.start_soon(_handshake(dut, "s_wvalid", "s_wready", [("s_wdata", data)], rng.randint(0, 3))
+tb/test_axi/test_axi_protocol.py:153:            await _handshake(dut, "s_arvalid", "s_arready", [("s_araddr", addr)], rng.randint(0, 3))
+tb/test_axi/test_axi_protocol.py:166:    dut._log.info(f"seed {seed}: {len(trace)} cycles, {nw} writes, {nr} reads issued; accepted {n_w} writes, "
+tb/test_axi/test_axi_protocol.py:174:async def test_random_traffic_seed1(dut):
+tb/test_axi/test_axi_protocol.py:179:async def test_random_traffic_seed2(dut):
+tb/test_axi/test_axi_protocol.py:184:async def test_random_traffic_seed3(dut):
+tb/test_conv/test_conv.py:5:import random
+tb/test_conv/test_conv.py:67:async def setup(dut, seed):
+tb/test_conv/test_conv.py:70:    rng = random.Random(seed)
+tb/test_conv/test_conv.py:71:    W = [rng.randint(-128, 127) for _ in range(NW)]
+tb/test_conv/test_conv.py:72:    IMG = [rng.randint(-128, 127) for _ in range(784)]
+tb/test_conv/test_conv.py:73:    FEAT = [rng.randint(-128, 127) for _ in range(8 * 169)]
+tb/test_fc/test_fc.py:4:import random
+tb/test_fc/test_fc.py:83:def vectors(seed, n):
+tb/test_fc/test_fc.py:84:    rng = random.Random(seed)
+tb/test_fc/test_fc.py:85:    w = [rng.randint(-128, 127) for _ in range(n)]
+tb/test_fc/test_fc.py:86:    a = [rng.randint(-128, 127) for _ in range(n)]
+tb/test_fc/test_fc.py:91:async def one_case(dut, base, n, seed, bias):
+tb/test_fc/test_fc.py:92:    w, a = vectors(seed, n)
+tb/test_mac/test_mac.py:8:import random
+tb/test_mac/test_mac.py:210:# TEST 7: Random stress, 50 random single MACs
+tb/test_mac/test_mac.py:213:async def test_random_stress(dut):
+tb/test_mac/test_mac.py:217:    random.seed(42)
+tb/test_mac/test_mac.py:221:        w = random.randint(-128, 127)
+tb/test_mac/test_mac.py:222:        a = random.randint(-128, 127)
+tb/test_mac/test_mac.py:230:    dut._log.info("PASS test_random_stress: 50/50 correct")
+tb/test_top/test_random_init.py:3:rst_async and sets rst_synced before the first clock edge at 5 ns. Limit: a seed whose random
+tb/test_top/test_random_init.py:5:checkers then fire on power-up state (docs/evidence/random_init_s2b_2026-11-23)."""
+tb/test_top/test_random_init.py:23:async def test_random_init_images(dut):
+tb/test_top/test_real_mnist.py:284:    """Image 0 with 0 to 40 idle clocks before every weight word (seed 1)."""
+tb/test_top/test_real_mnist.py:285:    import random
+tb/test_top/test_real_mnist.py:286:    r = random.Random(1)
+tb/test_top/test_real_mnist.py:290:    d = await run_real_inference(dut, px, 0, host={"gaps": lambda: r.randint(0, 40)}, count=True)
+== test_random_init.py in full
+     1	"""Random power-up state (Verilator --x-initial unique): the image loop of test_real_mnist after a
+     2	power-on reset. rst is driven low at 0 ns and high at 1 ns, so rst_sync sees a rising edge on
+     3	rst_async and sets rst_synced before the first clock edge at 5 ns. Limit: a seed whose random
+     4	initial clk is 1 can give a clock edge at t=0, before any signal is driven; the ADDR_SHADOW
+     5	checkers then fire on power-up state (docs/evidence/random_init_s2b_2026-11-23)."""
+     6	import os
+     7	import numpy as np
+     8	import cocotb
+     9	from cocotb.clock import Clock
+    10	from cocotb.triggers import Timer
+    11	from test_real_mnist import run_real_inference, reset_dut, load_mnist, quantize_pixel, golden
+    12	
+    13	N_IMAGES = int(os.environ.get("N_IMAGES", 20))
+    14	
+    15	
+    16	async def power_on_reset(dut):
+    17	    dut.rst.value = 0
+    18	    await Timer(1, unit="ns")
+    19	    dut.rst.value = 1
+    20	
+    21	
+    22	@cocotb.test()
+    23	async def test_random_init_images(dut):
+    24	    cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start(start_high=False))
+    25	    await power_on_reset(dut)
+    26	    await reset_dut(dut)
+    27	    imgs, labels = load_mnist(N_IMAGES)
+    28	    params = golden.load_params()
+    29	    diverged = []
+    30	    for idx in range(N_IMAGES):
+    31	        pixels = imgs[idx]
+    32	        rtl_digit = await run_real_inference(dut, pixels, idx)
+    33	        sp = [q - 256 if q > 127 else q for q in (quantize_pixel(int(b)) for b in pixels)]
+    34	        py_digit, _ = golden.predict(np.array(sp, dtype=np.int64), params)
+    35	        cocotb.log.info(f"RANDINIT image={idx} rtl={rtl_digit} py={py_digit} label={int(labels[idx])}")
+    36	        if not rtl_digit == py_digit:
+    37	            diverged.append((idx, py_digit, rtl_digit))
+    38	        await reset_dut(dut)
+    39	    cocotb.log.info(f"RANDINIT RESULT {N_IMAGES - len(diverged)}/{N_IMAGES} agree with the INT8 model")
+    40	    assert not diverged, diverged
+== how it is built and run
+docs/evidence/random_init_s2b_2026-11-23/scripts/multi2.sh:6:  PYTHONPATH=$S${PYTHONPATH:+:$PYTHONPATH} EXTRA_ARGS="--x-initial unique" COCOTB_PLUSARGS="+verilator+rand+r
+docs/evidence/random_init_s2b_2026-11-23/scripts/v09rns.sh:4:EXTRA_ARGS="--x-initial unique" COCOTB_PLUSARGS="+verilator+rand+reset+2 +verilator+seed+1" N_IMAGES=1 timeou
+docs/evidence/random_init_s2b_2026-11-23/scripts/v09rns.sh:7:echo "V09RNS rc=$rc ${l:-no TESTS line} shadow=$(grep -c 'SHADOW MISMATCH' $L) xinit_lines=$(grep -c -e '--x-
+docs/evidence/random_init_s2b_2026-11-23/scripts/multi.sh:6:  EXTRA_ARGS="--x-initial unique" COCOTB_PLUSARGS="+verilator+rand+reset+2 +verilator+seed+$seed" N_IMAGES=20 
+docs/evidence/random_init_s2b_2026-11-23/scripts/v09fix2.sh:4:PYTHONPATH=$S${PYTHONPATH:+:$PYTHONPATH} EXTRA_ARGS="--x-initial unique" COCOTB_PLUSARGS="+verilator+rand+re
+docs/evidence/random_init_s2b_2026-11-23/scripts/v09fix2.sh:7:echo "V09FIX2 seed=$seed rc=$rc ${l:-no TESTS line} shadow=$(grep -c 'SHADOW MISMATCH' $L) addr_shadow_lines
+docs/evidence/random_init_s2b_2026-11-23/README.md:1:# Random power-up state, Verilator --x-initial unique (s2b RTL)
+docs/evidence/random_init_s2b_2026-11-23/README.md:3:Build `--x-initial unique`, run `+verilator+rand+reset+2 +verilator+seed+N`: every variable,
+docs/evidence/random_init_s2b_2026-11-23/README.md:10:Shadow checkers on (`tb/test_top/test_random_init.py`, ADDR_SHADOW): power-on reset with rst low
+docs/evidence/ledger_checks_s2b_2026-12-01/README.md:12:| G16 | PARTIAL | 0 random calls found in the testbench Python. tb/test_top/test_random_init.py exists and was not
