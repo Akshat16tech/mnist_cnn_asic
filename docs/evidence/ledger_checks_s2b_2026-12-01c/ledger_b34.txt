@@ -1,0 +1,206 @@
+ledger b34, read-only, HEAD 83f60db, 2026-12-01 20:15
+files: NL pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v (23871c2910780f15); SYN pnr/openlane/runs/p119_final_t1550/06-yosys-synthesis/mnist_cnn_top.nl.v (a0bf2e0802fbd65d); DEF pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def (be593eb9765b4790); SRAM LEF ~/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef; std cell LEFs ~/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef ~/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+
+== X1: unannotated lines in the STA logs
+$ grep -hi 'unannotated' $STA/*/sta.log | sort | uniq -c | head -n 12; for l in $STA/*/filter_unannotated.log; do echo "$l lines $(wc -l < $l) sha $(sort $l | sha256sum | cut -c1-12)"; done
+      9 Found 0 partially unannotated drivers.
+      9 Found 243 unannotated drivers.
+      9 report_parasitic_annotation -report_unannotated
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_ff_n40C_1v95/filter_unannotated.log lines 497 sha 6e6f3f43be83
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_ss_100C_1v60/filter_unannotated.log lines 497 sha 6e6f3f43be83
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_tt_025C_1v80/filter_unannotated.log lines 497 sha 6e6f3f43be83
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/filter_unannotated.log lines 497 sha 6e6f3f43be83
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ss_100C_1v60/filter_unannotated.log lines 497 sha 6e6f3f43be83
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_tt_025C_1v80/filter_unannotated.log lines 497 sha 6e6f3f43be83
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_ff_n40C_1v95/filter_unannotated.log lines 497 sha 6e6f3f43be83
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_ss_100C_1v60/filter_unannotated.log lines 497 sha 6e6f3f43be83
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_tt_025C_1v80/filter_unannotated.log lines 497 sha 6e6f3f43be83
+
+== X1: one corner's unannotated list, classes
+$ L=$STA/max_ss_100C_1v60/filter_unannotated.log; head -n 5 $L; echo dout0 $(grep -c dout0 $L) clkload $(grep -ci clkload $L) tie $(grep -ciE 'conb|/HI\b|/LO\b|_HI\b|_LO\b|tie' $L) total $(grep -cv '^\s*$' $L); grep -viE 'dout0|clkload|conb|/HI\b|/LO\b|_HI\b|_LO\b|tie' $L | grep -v '^\s*$' | head -n 5
+[WARNING ORD-0039] .openroad ignored with -python
+Unannotated report:
+['report_parasitic_annotation -report_unannotated\n',
+ '============================================================================\n',
+ 'Found 243 unannotated drivers.\n',
+dout0 176 clkload 222 tie 88 total 497
+[WARNING ORD-0039] .openroad ignored with -python
+Unannotated report:
+['report_parasitic_annotation -report_unannotated\n',
+ '============================================================================\n',
+ 'Found 243 unannotated drivers.\n',
+
+== X1: the em_signal_clock evidence
+$ E=docs/evidence/em_signal_clock_s2b_2026-11-22; git ls-files $E; git grep -nE '243|unbounded|dout0|clkload|tie' -- $E | grep -v MANIFEST | cut -c1-240 | head -n 25
+docs/evidence/em_signal_clock_s2b_2026-11-22/README.md
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad_split.txt
+docs/evidence/em_signal_clock_s2b_2026-11-22/em_class.py
+docs/evidence/em_signal_clock_s2b_2026-11-22/em_class.txt
+docs/evidence/em_signal_clock_s2b_2026-11-22/em_sig.txt
+docs/evidence/em_signal_clock_s2b_2026-11-22/em_sig2.py
+docs/evidence/em_signal_clock_s2b_2026-11-22/em_sig2.tcl
+docs/evidence/em_signal_clock_s2b_2026-11-22/floating.txt
+docs/evidence/em_signal_clock_s2b_2026-11-22/floating_check.py
+docs/evidence/em_signal_clock_s2b_2026-11-22/gap.tcl
+docs/evidence/em_signal_clock_s2b_2026-11-22/pins.tsv.gz
+docs/evidence/em_signal_clock_s2b_2026-11-22/xy_pins.txt
+docs/evidence/em_signal_clock_s2b_2026-11-22/README.md:14:Pins without a bound, all accounted for (bad_split.txt, floating.txt): 88 SRAM dout0 pins (no-connects), 44 tie-cell outputs (constant), and 111 outputs of CTS clock-load cells (54 c
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:44:u_feat_buf.g_sram[0].u_sram/dout0[0]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:45:u_feat_buf.g_sram[0].u_sram/dout0[1]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:46:u_feat_buf.g_sram[0].u_sram/dout0[2]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:47:u_feat_buf.g_sram[0].u_sram/dout0[3]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:48:u_feat_buf.g_sram[0].u_sram/dout0[4]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:49:u_feat_buf.g_sram[0].u_sram/dout0[5]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:50:u_feat_buf.g_sram[0].u_sram/dout0[6]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:51:u_feat_buf.g_sram[0].u_sram/dout0[7]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:52:u_feat_buf.g_sram[1].u_sram/dout0[0]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:53:u_feat_buf.g_sram[1].u_sram/dout0[1]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:54:u_feat_buf.g_sram[1].u_sram/dout0[2]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:55:u_feat_buf.g_sram[1].u_sram/dout0[3]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:56:u_feat_buf.g_sram[1].u_sram/dout0[4]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:57:u_feat_buf.g_sram[1].u_sram/dout0[5]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:58:u_feat_buf.g_sram[1].u_sram/dout0[6]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:59:u_feat_buf.g_sram[1].u_sram/dout0[7]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:60:u_feat_buf.g_sram[2].u_sram/dout0[0]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:61:u_feat_buf.g_sram[2].u_sram/dout0[1]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:62:u_feat_buf.g_sram[2].u_sram/dout0[2]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:63:u_feat_buf.g_sram[2].u_sram/dout0[3]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:64:u_feat_buf.g_sram[2].u_sram/dout0[4]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:65:u_feat_buf.g_sram[2].u_sram/dout0[5]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:66:u_feat_buf.g_sram[2].u_sram/dout0[6]	STA-0323
+docs/evidence/em_signal_clock_s2b_2026-11-22/bad.tsv:67:u_feat_buf.g_sram[2].u_sram/dout0[7]	STA-0323
+
+== PL11: hold_attribution evidence
+$ E=docs/evidence/hold_attribution_s2b_2026-11-20; git ls-files $E; git grep -nE '2,810|2810|2,697|2697|\b89\b|\b24\b|reason' -- $E/README.md | cut -c1-240 | head -n 25
+docs/evidence/hold_attribution_s2b_2026-11-20/MANIFEST.sha256
+docs/evidence/hold_attribution_s2b_2026-11-20/README.md
+docs/evidence/hold_attribution_s2b_2026-11-20/hold_class.py
+docs/evidence/hold_attribution_s2b_2026-11-20/hold_class.txt
+docs/evidence/hold_attribution_s2b_2026-11-20/repair_steps.txt
+docs/evidence/hold_attribution_s2b_2026-11-20/README.md:3:This adds to hold_cells_s2b_2026-11-18, which counts the 2,810 hold cells by repair step and by the slack of the path each one protects.
+docs/evidence/hold_attribution_s2b_2026-11-20/README.md:9:| flop to flop | 2,697 | 96.0 % |
+docs/evidence/hold_attribution_s2b_2026-11-20/README.md:10:| input port to flop | 89 | 3.2 % |
+docs/evidence/hold_attribution_s2b_2026-11-20/README.md:11:| flop to SRAM input | 24 | 0.9 % |
+docs/evidence/hold_attribution_s2b_2026-11-20/README.md:13:All 24 flop-to-SRAM cells end on u_img_buf.u_sram. Grouped by the RTL name on the endpoint flop's Q net, u_conv has 1,283 (45.7 %), u_fsm 640 (22.8 %), u_axi 167 and u_fc 154. The t
+docs/evidence/hold_attribution_s2b_2026-11-20/README.md:26:The 2,810 hold buffers are 45.8 % of the 6,142 timing-repair buffers.
+
+== P18: halo, blockage and macro keys in the config
+$ python3 -c "import json,re;j=json.load(open('$RUN/resolved.json'));[print(k,'=',json.dumps(v)[:300]) for k,v in sorted(j.items()) if re.search('HALO|BLOCKAGE|CHANNEL|MACRO_PLACE|PL_MACRO|FP_MACRO|^MACROS',k)]"
+FP_MACRO_HORIZONTAL_HALO = 10
+FP_MACRO_VERTICAL_HALO = 10.69
+FP_PDN_HORIZONTAL_HALO = 10
+FP_PDN_VERTICAL_HALO = 10
+MACROS = {"sky130_sram_1kbyte_1rw1r_8x1024_8": {"gds": ["~/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_8x1024_8.gds"], "lef": ["~/OpenLan
+MACRO_PLACEMENT_CFG = null
+MAGIC_DEF_NO_BLOCKAGES = true
+
+== P18: BLOCKAGES in the final DEF, cells inside placement blockages
+$ python3 ~/s_231/b34_p18.py
+BLOCKAGES section: absent
+placement blockages 0; cells with origin inside one 0 []
+
+== P10: SRAM orientation, pin sides, driver and load directions
+$ python3 ~/s_231/b34_p10.py
+SRAM LEF size 455.30 x 446.46 um, 50 signal pins with a RECT
+pin sides in the LEF frame (N orientation): {'south': 20, 'west': 10, 'north': 11, 'east': 9}
+  addr0  10 pins: {'south': 3, 'west': 7}
+  addr1  10 pins: {'north': 3, 'east': 7}
+  din0    8 pins: {'south': 8}
+  dout0   8 pins: {'south': 8}
+  dout1   8 pins: {'north': 8}
+  clk0    1 pins: {'west': 1}
+  clk1    1 pins: {'east': 1}
+  csb0    1 pins: {'west': 1}
+  csb1    1 pins: {'east': 1}
+  web0    1 pins: {'west': 1}
+  wmask0  1 pins: {'south': 1}
+instance | orient | origin um | input-pin side (placed) | dout1 side (placed) | input drivers centroid, direction | dout1 loads centroid, direction
+u_feat_buf.g_sram[0].u_sram | N | (70.38 75.97) | {'south': 12, 'west': 9, 'north': 3, 'east': 8} | {'north': 8} | (276 206) n=31, south (dx -23 dy -94) | (289 545) n=8, north (dx -9 dy 246)
+u_feat_buf.g_sram[1].u_sram | N | (70.38 560.13) | {'south': 12, 'west': 9, 'north': 3, 'east': 8} | {'north': 8} | (289 676) n=31, south (dx -9 dy -107) | (287 1024) n=10, north (dx -11 dy 240)
+u_feat_buf.g_sram[2].u_sram | N | (70.38 1049.73) | {'south': 12, 'west': 9, 'north': 3, 'east': 8} | {'north': 8} | (285 1149) n=31, south (dx -13 dy -124) | (287 1507) n=8, north (dx -11 dy 234)
+u_feat_buf.g_sram[3].u_sram | FS | (70.38 1531.17) | {'north': 12, 'west': 9, 'south': 3, 'east': 8} | {'south': 8} | (274 1846) n=31, north (dx -24 dy 92) | (286 1508) n=8, south (dx -12 dy -247)
+u_feat_buf.g_sram[4].u_sram | FN | (1558.02 75.97) | {'south': 12, 'east': 9, 'north': 3, 'west': 8} | {'north': 8} | (1804 205) n=31, south (dx 18 dy -94) | (1796 546) n=8, north (dx 10 dy 247)
+u_feat_buf.g_sram[5].u_sram | FN | (1558.02 560.13) | {'south': 12, 'east': 9, 'north': 3, 'west': 8} | {'north': 8} | (1804 672) n=31, south (dx 18 dy -111) | (1771 1022) n=14, north (dx -14 dy 239)
+u_feat_buf.g_sram[6].u_sram | FN | (1558.02 1049.73) | {'south': 12, 'east': 9, 'north': 3, 'west': 8} | {'north': 8} | (1795 1149) n=31, south (dx 10 dy -124) | (1783 1508) n=9, north (dx -3 dy 235)
+u_feat_buf.g_sram[7].u_sram | S | (1558.02 1531.17) | {'north': 12, 'east': 9, 'south': 3, 'west': 8} | {'south': 8} | (1798 1853) n=31, north (dx 12 dy 99) | (1795 1509) n=8, south (dx 10 dy -245)
+u_img_buf.u_sram | FS | (1061.22 1531.17) | {'north': 12, 'west': 9, 'south': 3, 'east': 8} | {'south': 8} | (1210 1776) n=31, west (dx -78 dy 22) | (1277 1518) n=8, south (dx -12 dy -237)
+u_weight_buf.g_sram[0].u_sram | N | (565.80 95.01) | {'south': 12, 'west': 9, 'north': 3, 'east': 8} | {'north': 8} | (892 229) n=31, east (dx 99 dy -89) | (872 552) n=14, north (dx 79 dy 234)
+u_weight_buf.g_sram[1].u_sram | N | (1061.22 95.01) | {'south': 12, 'west': 9, 'north': 3, 'east': 8} | {'north': 8} | (1242 215) n=31, south (dx -47 dy -103) | (1211 552) n=13, north (dx -78 dy 234)
+
+== P10: stated reasons in FLOORPLAN.md and pd_details
+$ git grep -niE 'orient|flip|mirror|\bFS\b|\bFN\b|facing|face |pins? (point|face)' -- docs/FLOORPLAN.md docs/evidence/pd_details_s2b_2026-11-26 | cut -c1-240 | head -n 25
+docs/FLOORPLAN.md:13:| Macro | x | y | Orientation |
+docs/FLOORPLAN.md:18:| feature bank 3 | 70.38 | 1,531.17 | FS |
+docs/FLOORPLAN.md:19:| feature bank 4 | 1,558.02 | 75.97 | FN |
+docs/FLOORPLAN.md:20:| feature bank 5 | 1,558.02 | 560.13 | FN |
+docs/FLOORPLAN.md:21:| feature bank 6 | 1,558.02 | 1,049.73 | FN |
+docs/FLOORPLAN.md:23:| image buffer | 1,061.22 | 1,531.17 | FS |
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ff_n40C_1v95.log:4:            (falling edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ff_n40C_1v95.log:5:Endpoint: _29762_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ff_n40C_1v95.log:37:            (falling edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ff_n40C_1v95.log:38:Endpoint: _29784_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ff_n40C_1v95.log:76:Startpoint: _29162_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ff_n40C_1v95.log:77:Endpoint: _29257_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ff_n40C_1v95.log:108:Startpoint: _29162_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ff_n40C_1v95.log:109:Endpoint: _29600_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ss_100C_1v60.log:4:            (falling edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ss_100C_1v60.log:5:Endpoint: _29762_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ss_100C_1v60.log:37:            (falling edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ss_100C_1v60.log:38:Endpoint: _29779_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ss_100C_1v60.log:76:Startpoint: _29162_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ss_100C_1v60.log:77:Endpoint: _29257_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ss_100C_1v60.log:108:Startpoint: _29162_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_ss_100C_1v60.log:109:Endpoint: _29737_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_tt_025C_1v80.log:4:            (falling edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_tt_025C_1v80.log:5:Endpoint: _29762_ (rising edge-triggered flip-flop clocked by clk)
+docs/evidence/pd_details_s2b_2026-11-26/excerpts/sta_corners/max_tt_025C_1v80.log:37:            (falling edge-triggered flip-flop clocked by clk)
+
+== Y7: array declarations in rtl
+$ grep -rnE '(fc2_buf|wbank|act_bank|_buf|_bank)\s*\[[^]]*\]\s*;|\[[0-9]+:[0-9]+\]\s*(fc2_buf|wbank|act_bank)' --include='*.v' rtl | grep -v sram_models | head -n 20; grep -rnE 'reg\s.*\]\s*\w+\s*\[[0-9]+\s*:\s*[0-9]+\]' --include='*.v' rtl | grep -v sram_models | head -n 20
+rtl/conv/conv_engine.v:72:reg signed [7:0] wbank_0 [0:8];
+rtl/conv/conv_engine.v:73:reg signed [7:0] wbank_1 [0:8];
+rtl/conv/conv_engine.v:74:reg signed [7:0] wbank_2 [0:8];
+rtl/conv/conv_engine.v:75:reg signed [7:0] wbank_3 [0:8];
+rtl/conv/conv_engine.v:76:reg signed [7:0] act_bank [0:8];
+rtl/conv/conv_engine.v:120:wire [5:0] wbank_0_idx_full = pre_cnt - 6'd3;
+rtl/conv/conv_engine.v:121:wire [5:0] wbank_1_idx_full = pre_cnt - 6'd12;
+rtl/conv/conv_engine.v:122:wire [5:0] wbank_2_idx_full = pre_cnt - 6'd21;
+rtl/conv/conv_engine.v:123:wire [5:0] wbank_3_idx_full = pre_cnt - 6'd30;
+rtl/conv/conv_engine.v:125:wire [3:0] wbank_0_idx = wbank_0_idx_full[3:0];
+rtl/conv/conv_engine.v:126:wire [3:0] wbank_1_idx = wbank_1_idx_full[3:0];
+rtl/conv/conv_engine.v:127:wire [3:0] wbank_2_idx = wbank_2_idx_full[3:0];
+rtl/conv/conv_engine.v:128:wire [3:0] wbank_3_idx = wbank_3_idx_full[3:0];
+rtl/conv/conv_engine.v:268:                a_r <= act_bank[0];
+rtl/conv/conv_engine.v:286:                a_r <= act_bank[mac_cnt];
+rtl/control/fsm_controller.v:107:reg signed [31:0] fc2_buf [0:9];
+rtl/control/fsm_controller.v:570:                        max_val      <= fc2_buf[argmax_cnt];
+rtl/memory/bias_rom.v:11:reg signed [31:0] mem [0:65];
+rtl/conv/conv_engine.v:72:reg signed [7:0] wbank_0 [0:8];
+rtl/conv/conv_engine.v:73:reg signed [7:0] wbank_1 [0:8];
+rtl/conv/conv_engine.v:74:reg signed [7:0] wbank_2 [0:8];
+rtl/conv/conv_engine.v:75:reg signed [7:0] wbank_3 [0:8];
+rtl/conv/conv_engine.v:76:reg signed [7:0] act_bank [0:8];
+rtl/control/fsm_controller.v:107:reg signed [31:0] fc2_buf [0:9];
+
+== Y7: flops per array index, synthesis and final netlists
+$ python3 ~/s_231/b34_y7.py
+std cell sizes read: 441
+-- synthesis netlist: 2753 flops
+2-D array bases on flop Q nets: {'u_conv.wbank_1': 128, 'u_conv.wbank_2': 128, 'u_conv.wbank_3': 128, 'u_conv.act_bank': 128, 'u_conv.wbank_0': 128, 'u_fsm.fc2_buf': 512}
+  u_conv.act_bank: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; flops per index [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; area per index um2 [170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170
+  u_conv.wbank_0: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; flops per index [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; area per index um2 [170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.
+  u_conv.wbank_1: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; flops per index [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; area per index um2 [170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.
+  u_conv.wbank_2: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; flops per index [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; area per index um2 [170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.
+  u_conv.wbank_3: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; flops per index [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; area per index um2 [170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.16, 170.
+  u_fsm.fc2_buf: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; flops per index [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]; area per index um2 [680.65, 680.65, 680.65, 680.65, 680.65, 680.65, 680.65, 680.65, 680.65, 680.6
+  most common flop Q net patterns: [('u_fsm.fc2_buf[][]', 512), ('u_conv.wbank_1[][]', 128), ('u_conv.wbank_2[][]', 128), ('u_conv.wbank_3[][]', 128), ('u_conv.act_bank[][]', 128), ('u_conv.wbank_0[][]', 128), ('mp_acc_r[]', 32), ('ld_word[]', 32), ('u_axi.w_d
+-- final netlist: 2753 flops
+2-D array bases on flop Q nets: {'u_conv.wbank_1': 128, 'u_conv.wbank_2': 128, 'u_conv.wbank_3': 128, 'u_conv.act_bank': 128, 'u_conv.wbank_0': 128, 'u_fsm.fc2_buf': 512}
+  u_conv.act_bank: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; flops per index [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; area per index um2 [160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160
+  u_conv.wbank_0: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; flops per index [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; area per index um2 [160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.
+  u_conv.wbank_1: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; flops per index [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; area per index um2 [160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.
+  u_conv.wbank_2: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; flops per index [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; area per index um2 [160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.
+  u_conv.wbank_3: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; flops per index [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; area per index um2 [160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.15, 160.
+  u_fsm.fc2_buf: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; flops per index [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]; area per index um2 [640.61, 640.61, 640.61, 640.61, 640.61, 640.61, 640.61, 640.61, 640.61, 640.6
+  most common flop Q net patterns: [('u_fsm.fc2_buf[][]', 512), ('u_conv.wbank_1[][]', 128), ('u_conv.wbank_2[][]', 128), ('u_conv.wbank_3[][]', 128), ('u_conv.act_bank[][]', 128), ('u_conv.wbank_0[][]', 128), ('mp_acc_r[]', 32), ('ld_word[]', 32), ('u_axi.w_d
