@@ -1,0 +1,25 @@
+ledger b33c, read-only, HEAD 926249f, 2026-12-01 20:01
+
+== P3: component origins against the 5 DBU manufacturing grid (final DEF)
+DBU per um 1000; grid 5 DBU = 0.005 um
+components with a placement 176836; origins not on the 5 DBU grid 0
+u_feat_buf.g_sram\[0\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (70380 75970) N: x mod 5 0, y mod 5 0
+u_feat_buf.g_sram\[1\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (70380 560130) N: x mod 5 0, y mod 5 0
+u_feat_buf.g_sram\[2\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (70380 1049730) N: x mod 5 0, y mod 5 0
+u_feat_buf.g_sram\[3\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (70380 1531170) FS: x mod 5 0, y mod 5 0
+u_feat_buf.g_sram\[4\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (1558020 75970) FN: x mod 5 0, y mod 5 0
+u_feat_buf.g_sram\[5\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (1558020 560130) FN: x mod 5 0, y mod 5 0
+u_feat_buf.g_sram\[6\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (1558020 1049730) FN: x mod 5 0, y mod 5 0
+u_feat_buf.g_sram\[7\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (1558020 1531170) S: x mod 5 0, y mod 5 0
+u_img_buf.u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (1061220 1531170) FS: x mod 5 0, y mod 5 0
+u_weight_buf.g_sram\[0\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (565800 95010) N: x mod 5 0, y mod 5 0
+u_weight_buf.g_sram\[1\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (1061220 95010) N: x mod 5 0, y mod 5 0
+macros off the 5 DBU grid 0 of 11
+
+== STA-NL: netlist read by the post-route STA step against final/nl
+pnr/openlane/runs/p119_final_t1550_s2b/08-openroad-fillinsertion/mnist_cnn_top.nl.v sha256 23871c2910780f15058c5d05a90b85a28aa390988094d942f6be66d46908db25 lines 261882
+pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v sha256 23871c2910780f15058c5d05a90b85a28aa390988094d942f6be66d46908db25 lines 261882
+sta.log files that name the 08 netlist 9 of 9
+state_in.json netlist entry: "nl": "pnr/openlane/runs/p119_final_t1550_s2b/08-openroad-fillinsertion/mnist_cnn_top.nl.v"
+run step folders 29, first 01-odb-removeroutingobstructions, last 29-misc-reportmanufacturability
+clkbuf_4 instances in the final netlist 749

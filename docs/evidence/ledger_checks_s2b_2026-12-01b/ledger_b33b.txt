@@ -1,0 +1,180 @@
+ledger b33b, read-only, HEAD 926249f, 2026-12-01 19:51
+
+== L3: requantizer declarations and shift, fsm_controller.v 176 to 210
+   +175      1	// 64 bits, then ReLU and clamp to 0..127. Compiled only under ADDR_SHADOW.
+   +175      2	`ifdef ADDR_SHADOW
+   +175      3	function [7:0] requant_relu_clip;
+   +175      4	    input signed [31:0] x;
+   +175      5	    input [17:0] mult;
+   +175      6	    reg signed [63:0] x_ext;
+   +175      7	    reg signed [63:0] mult_ext;
+   +175      8	    reg signed [63:0] product;
+   +175      9	    /* verilator lint_off UNUSEDSIGNAL */
+   +175     10	    reg signed [63:0] scaled_full;
+   +175     11	    /* verilator lint_on UNUSEDSIGNAL */
+   +175     12	    reg signed [31:0] scaled;
+   +175     13	    begin
+   +175     14	        x_ext    = {{32{x[31]}}, x};
+   +175     15	        mult_ext = {46'd0, mult};
+   +175     16	        product  = x_ext * mult_ext;
+   +175     17	        scaled_full = product >>> 23;
+   +175     18	        scaled      = scaled_full[31:0];
+   +175     19	        if (scaled <= 32'sd0)       requant_relu_clip = 8'd0;
+   +175     20	        else if (scaled > 32'sd127) requant_relu_clip = 8'd127;
+   +175     21	        else                        requant_relu_clip = scaled[7:0];
+   +175     22	    end
+   +175     23	endfunction
+   +175     24	`endif
+   +175     25	
+   +175     26	// One shared requantizer. The four conv lanes (written one per cycle in
+   +175     27	// SUB_WRITE4) and fc1 never requantize in the same cycle, so the operand and
+   +175     28	// constant are selected first and one 32 x 19 signed multiply serves all five
+   +175     29	// writes. |product| < 2^49, so 55 signed bits hold it and bits [54:23] equal
+   +175     30	// the 64-bit (product >>> 23) truncated to 32 bits.
+   +175     31	wire signed [31:0] rq_x = (state == ST_FC1)  ? fc_out_acc :
+   +175     32	                          (wr4_cnt == 2'd0)  ? conv_out_0 :
+   +175     33	                          (wr4_cnt == 2'd1)  ? conv_out_1 :
+   +175     34	                          (wr4_cnt == 2'd2)  ? conv_out_2 : conv_out_3;
+   +175     35	wire [17:0] rq_m = (state == ST_FC1)   ? MULT_FC1 :
+
+== C7: final SDC lines 185 to 200 and syn PnR SDC lines 25 to 40
+set_output_delay 6.0000 -clock [get_clocks {clk}] -max -add_delay [get_ports {s_rresp[1]}]
+set_output_delay 0.0000 -clock [get_clocks {clk}] -min -add_delay [get_ports {s_rvalid}]
+set_output_delay 6.0000 -clock [get_clocks {clk}] -max -add_delay [get_ports {s_rvalid}]
+set_output_delay 0.0000 -clock [get_clocks {clk}] -min -add_delay [get_ports {s_wready}]
+set_output_delay 6.0000 -clock [get_clocks {clk}] -max -add_delay [get_ports {s_wready}]
+set_false_path\
+    -from [get_ports {rst}]
+###############################################################################
+# Environment
+###############################################################################
+set_load -pin_load 0.0500 [get_ports {s_arready}]
+set_load -pin_load 0.0500 [get_ports {s_awready}]
+set_load -pin_load 0.0500 [get_ports {s_bvalid}]
+set_load -pin_load 0.0500 [get_ports {s_rvalid}]
+set_load -pin_load 0.0500 [get_ports {s_wready}]
+set_load -pin_load 0.0500 [get_ports {s_bresp[1]}]
+--
+set_input_delay -min 0.3 -clock vclk_host [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
+
+# Outputs: -max 6.0 ns; -min 0.0 asserts no external hold requirement.
+set_output_delay -max 6.0 -clock clk [all_outputs]
+set_output_delay -min 0.0 -clock clk [all_outputs]
+
+# rst: asserted asynchronously (u_rst_sync set pin), released through the 2-flop synchronizer.
+# It carries the same input delays as the AXI inputs so every input is constrained, and a
+# false path because the asynchronous arc is not a timing path.
+set_input_delay -max 6.0 -clock clk [get_ports rst]
+set_input_delay -min 0.3 -clock clk [get_ports rst]
+set_false_path -from [get_ports rst]
+
+# assert_nonempty stops the run when a constraint binds to zero objects (REF-02: three
+# exceptions once matched nothing for a whole run). Defined inline because read_sdc
+# leaves [info script] empty, so a path relative to this file cannot be resolved.
+
+== C7: exception count in each SDC
+syn/constraints_pnr_t1550.sdc 1
+syn/constraints_t1550.sdc 1
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc 1
+
+== C11: diff PnR SDC against signoff SDC
+1,4c1,4
+< # Period-sweep copy of syn/constraints_pnr.sdc at 15.5 ns; only the two create_clock periods differ.
+< # constraints_pnr.sdc: PnR SDC for mnist_cnn_top (PNR_SDC_FILE in pnr/openlane/config.json).
+< # syn/constraints.sdc is the signoff copy (SIGNOFF_SDC_FILE). The two differ only in
+< # set_max_transition and set_max_fanout, which are tighter here.
+---
+> # Period-sweep copy of syn/constraints.sdc at 15.5 ns; only the two create_clock periods differ.
+> # constraints.sdc: signoff SDC for mnist_cnn_top (SIGNOFF_SDC_FILE in pnr/openlane/config.json).
+> # syn/constraints_pnr.sdc is the PnR copy (PNR_SDC_FILE). The two differ only in
+> # set_max_transition and set_max_fanout.
+56,58c56,58
+< # PnR design-rule limits, tighter than signoff (LIM-20, LIM-22).
+< set_max_transition 0.6 [current_design]
+< set_max_fanout     10   [current_design]   ;# PnR only (LIM-20, LIM-22, R1): room for up to 6 antenna diodes added after repair; signoff SDC keeps 16
+---
+> # Signoff design-rule limits.
+> set_max_transition 0.75 [current_design]
+> set_max_fanout     16   [current_design]
+diff rc 1
+
+== C11: lines in the PnR SDC that name 19 ns or a 19 ns run
+syn/constraints_pnr_t1550.sdc:7:# Clock: 19 ns, chosen from the period sweep at 18, 19 and 20 ns (docs/evidence/period_sweep_2026-10-08)
+syn/constraints_pnr_t1550.sdc:8:# and signed off on p63_19ns_eco. CLOCK_PERIOD in pnr/openlane/config.json must match.
+syn/constraints_pnr_t1550.sdc:15:# 31.6 percent of 19 ns); input paths are the worst setup group at 19 ns.
+syn/constraints_pnr_t1550.sdc:17:# The AXI master is clocked by its own copy of clk, modelled as vclk_host: same 19 ns period,
+syn/constraints_pnr_t1550.sdc:18:# with the insertion measured on p90_19ns_ring_c40h10_ant as source latency, 0.9155 ns early
+syn/constraints_t1550.sdc:7:# Clock: 19 ns, chosen from the period sweep at 18, 19 and 20 ns (docs/evidence/period_sweep_2026-10-08)
+syn/constraints_t1550.sdc:8:# and signed off on p63_19ns_eco. CLOCK_PERIOD in pnr/openlane/config.json must match.
+syn/constraints_t1550.sdc:15:# 31.6 percent of 19 ns); input paths are the worst setup group at 19 ns.
+syn/constraints_t1550.sdc:17:# The AXI master is clocked by its own copy of clk, modelled as vclk_host: same 19 ns period,
+syn/constraints_t1550.sdc:18:# with the insertion measured on p90_19ns_ring_c40h10_ant as source latency, 0.9155 ns early
+
+== C15: synthesis runs whose netlist sha starts a0bf2e08
+pnr/openlane/runs/r23_image_flow/06-yosys-synthesis/mnist_cnn_top.nl.v CLOCK_PERIOD 15.5
+pnr/openlane/runs/p119_final_t1550/06-yosys-synthesis/mnist_cnn_top.nl.v CLOCK_PERIOD 15.5
+pnr/openlane/runs/r23_image_flow2/06-yosys-synthesis/mnist_cnn_top.nl.v CLOCK_PERIOD 15.5
+search done
+
+== L1, L13, L15, L20: lint_b16_full.txt command lines and warnings
+5:                  ... For warning description see https://verilator.org/warn/STMTDLY?v=5.048
+6:                  ... Use "/* verilator lint_off STMTDLY */" and lint_on around source to disable this message.
+15:                    ... For warning description see https://verilator.org/warn/ASSIGNDLY?v=5.048
+16:                    ... Use "/* verilator lint_off ASSIGNDLY */" and lint_on around source to disable this message.
+26:                 ... For warning description see https://verilator.org/warn/BLKSEQ?v=5.048
+27:                 ... Use "/* verilator lint_off BLKSEQ */" and lint_on around source to disable this message.
+77:                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.048
+78:                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+1:%Warning-STMTDLY: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:79:5: Ignoring delay on this statement due to --no-timing
+7:%Warning-STMTDLY: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:99:5: Ignoring delay on this statement due to --no-timing
+11:%Warning-ASSIGNDLY: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:123:17: Ignoring timing control on this assignment/primitive due to --no-timing
+17:%Warning-ASSIGNDLY: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:131:17: Ignoring timing control on this assignment/primitive due to --no-timing
+21:%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:74:14: Blocking assignment '=' in sequential logic process
+28:%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:75:14: Blocking assignment '=' in sequential logic process
+33:%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:76:16: Blocking assignment '=' in sequential logic process
+38:%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:77:15: Blocking assignment '=' in sequential logic process
+43:%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:78:14: Blocking assignment '=' in sequential logic process
+48:%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:79:21: Blocking assignment '=' in sequential logic process
+53:%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:95:14: Blocking assignment '=' in sequential logic process
+58:%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:96:15: Blocking assignment '=' in sequential logic process
+63:%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:99:21: Blocking assignment '=' in sequential logic process
+68:%Warning-BLKSEQ: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:114:37: Blocking assignment '=' in sequential logic process
+73:%Warning-UNUSEDPARAM: rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:45:13: Parameter is not used: 'VERBOSE'
+-- warning codes
+      2 %Warning-ASSIGNDLY
+     10 %Warning-BLKSEQ
+      2 %Warning-STMTDLY
+      1 %Warning-UNUSEDPARAM
+
+== lint_with_waivers.txt in full
+     1	- V e r i l a t i o n   R e p o r t: Verilator 5.048 2026-04-26 rev v5.048-56-gc233a3905
+     2	- Verilator: Built from 0.719 MB sources in 14 modules, into 0.254 MB in 3 C++ files needing 0.000 MB
+     3	- Verilator: Walltime 0.490 s (elab=0.064, cvt=0.314, bld=0.000); cpu 0.440 s on 1 threads; allocated 25.477 MB
+
+== lint commands in the ledger README
+3:Read-only checks for the issue-list rows below against p119_final_t1550_s2b, its flow run p119_final_t1550, the RTL and the GLS set-up. ledger_b2.txt to ledger_b17.txt and lint_b16_full.txt are the check outputs as the
+22:| PL1 | RECORDED | ledger_b3.txt | resolved config: repair buffers on input and output ports, max cap and max slew margins 20 %, max wire length 1000, remove buffers off |
+31:| L4 | DONE today, fix next revision | ledger_b13.txt, lint_b16_full.txt | 0 IMPLICIT in lint; none of the 13 RTL files has default_nettype none |
+32:| L1, L2, L5, L6, L13, L15, L20 | DONE | lint_b16_full.txt | all 15 warnings under verilator 5.048 -Wall are in the SRAM simulation model; 0 on the 12 synthesizable RTL files |
+33:| L10 | DONE | lint_with_waivers.txt, lint/verilator_waivers.vlt | 4 waivers, each limited to the SRAM simulation model with its reason; lint rc 0 with waivers |
+34:| L18, G7 | DISCLOSE | ledger_b13.txt | the X-mask in the image, feature and weight buffer wrappers ((^raw_data) === 1'bx) is simulation-only and synthesizes to a capture flop; LATCH 0 in lint (lint_b16_full.txt); RTL
+42:| note | RECORDED | ledger_b14.txt, grep of rtl/ | 12 of 13 RTL files declare no timescale; lint sets it with --timescale |
+
+== G4: rows of result.csv with nonzero timing_violations
+104 {'mode': 'sdf:max_ss_100C_1v60@14.0', 'start': '2026-11-26 08:52:03', 'end': '2026-11-26 09:06:25', 'compile_s': '10', 'compile_rss_kB': '226568', 'sim_s': '852', 'sim_rss_kB': '201016', 'timing_violations': '3512', 'result': 'RESULT image=1 digit=x expected=2 MISMATCH polls=69527 x_reads=1 time_ns=4954944000 rdata=0000000000000000000000000000xxxx'}
+
+== D12: special nets in the final DEF
+VDD: connections 4, first [('PIN', 'VDD'), ('*', 'VPB'), ('*', 'VPWR'), ('*', 'vccd1')], USE POWER, ROUTED yes, wires 41277
+VSS: connections 4, first [('PIN', 'VSS'), ('*', 'VNB'), ('*', 'VGND'), ('*', 'vssd1')], USE GROUND, ROUTED yes, wires 40914
+vccd1: connections 0, first [], USE POWER, ROUTED no, wires 0
+vssd1: connections 0, first [], USE GROUND, ROUTED no, wires 0
+
+== D12: SRAM LEF power pins and PDN macro hooks in the config
+362:   PIN vccd1
+364:      USE POWER ; 
+377:   PIN vssd1
+379:      USE GROUND ; 
+"VDD_NETS": [
+"GND_NETS": [
+"PDN_CONNECT_MACROS_TO_GRID": true
+"PDN_MACRO_CONNECTIONS": [

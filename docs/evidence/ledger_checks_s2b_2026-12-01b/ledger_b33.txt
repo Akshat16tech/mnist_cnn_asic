@@ -1,0 +1,396 @@
+ledger b33, read-only, HEAD 926249f, 2026-12-01 19:33
+files: NL pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v (23871c2910780f15); DEF pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def (be593eb9765b4790); LEF pnr/openlane/runs/p119_final_t1550_s2b/final/lef/mnist_cnn_top.lef; final SDC pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc
+
+== config: SDC, clock, CTS, NDR, GRT keys; C15 periods
+$ python3 ~/s_231/b33_rj.py
+config read: pnr/openlane/runs/p119_final_t1550_s2b/resolved.json
+CLOCK_NET = "clk"
+CLOCK_PERIOD = 15.5
+CLOCK_PORT = "clk"
+CLOCK_TRANSITION_CONSTRAINT = 0.15
+CLOCK_UNCERTAINTY_CONSTRAINT = 0.5
+CLOCK_WIRE_RC_LAYERS = null
+CTS_CLK_BUFFERS = ["sky130_fd_sc_hd__clkbuf_4", "sky130_fd_sc_hd__clkbuf_8"]
+CTS_CLK_MAX_WIRE_LENGTH = 0
+CTS_CORNERS = null
+CTS_DISABLE_POST_PROCESSING = false
+CTS_DISTANCE_BETWEEN_BUFFERS = 0
+CTS_MAX_CAP = null
+CTS_MAX_SLEW = 0.5
+CTS_ROOT_BUFFER = "sky130_fd_sc_hd__clkbuf_16"
+CTS_SINK_CLUSTERING_MAX_DIAMETER = 100
+CTS_SINK_CLUSTERING_SIZE = 13
+FALLBACK_SDC_FILE = "~/.local/lib/python3.10/site-packages/openlane/scripts/base.sdc"
+GRT_ADJUSTMENT = 0.3
+GRT_LAYER_ADJUSTMENTS = [0.99, 0.3, 0.3, 0.3, 0.3, 0.3]
+PNR_SDC_FILE = "syn/constraints_pnr_t1550.sdc"
+RCX_SDC_FILE = null
+SIGNOFF_SDC_FILE = "syn/constraints_t1550.sdc"
+SDC files named in the config: ['~/.local/lib/python3.10/site-packages/openlane/scripts/base.sdc', 'syn/constraints_pnr_t1550.sdc', 'syn/constraints_t1550.sdc']
+SRAM LEF files named in the config: ['~/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef']
+-- C15: CLOCK_PERIOD in every step config of the run
+CLOCK_PERIOD 15.5 in 29 step configs, first 01-odb-removeroutingobstructions, last 29-misc-reportmanufacturability
+
+== SDC files of record and in git
+$ for s in $SDCS $FSDC; do echo "$s $(sha256sum $s | cut -c1-16) $(wc -l < $s) lines"; done; git ls-files '*.sdc'
+~/.local/lib/python3.10/site-packages/openlane/scripts/base.sdc cc63d204b0edfb97 80 lines
+syn/constraints_pnr_t1550.sdc a7b78bbe71e38e75 63 lines
+syn/constraints_t1550.sdc 7d0387b302947613 63 lines
+pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc 6ff3320c12428f13 289 lines
+archive/sdc/constraints_pnr_t1525.sdc
+archive/sdc/constraints_pnr_t1575.sdc
+archive/sdc/constraints_t1525.sdc
+archive/sdc/constraints_t1575.sdc
+docs/evidence/cold_host_model_s2b_2026-11-20/constraints_t1550_cold.sdc
+docs/evidence/duty_cycle_s2b_2026-11-17/duty45.sdc
+docs/evidence/duty_cycle_s2b_2026-11-17/duty50.sdc
+docs/evidence/duty_cycle_s2b_2026-11-17/duty55.sdc
+docs/evidence/io_budget_host_s2b_2026-11-17/sdc/max_ff_n40C_1v95.sdc
+docs/evidence/io_budget_host_s2b_2026-11-17/sdc/max_ss_100C_1v60.sdc
+docs/evidence/io_budget_host_s2b_2026-11-17/sdc/max_tt_025C_1v80.sdc
+docs/evidence/io_budget_host_s2b_2026-11-17/sdc/min_ff_n40C_1v95.sdc
+docs/evidence/io_budget_host_s2b_2026-11-17/sdc/min_ss_100C_1v60.sdc
+docs/evidence/io_budget_host_s2b_2026-11-17/sdc/min_tt_025C_1v80.sdc
+docs/evidence/io_budget_host_s2b_2026-11-17/sdc/nom_ff_n40C_1v95.sdc
+docs/evidence/io_budget_host_s2b_2026-11-17/sdc/nom_ss_100C_1v60.sdc
+docs/evidence/io_budget_host_s2b_2026-11-17/sdc/nom_tt_025C_1v80.sdc
+docs/evidence/ledger_checks_s2b_2026-11-30b/sta28/sdc_40.sdc
+docs/evidence/ledger_checks_s2b_2026-11-30b/sta28/sdc_50.sdc
+docs/evidence/ledger_checks_s2b_2026-11-30b/sta28/sdc_60.sdc
+docs/evidence/period_sweep_2026-10-08/sweep/sdc18/constraints.sdc
+
+== L3: shifts in rtl (>> and >>>)
+$ grep -rnE '>>>?' --include='*.v' rtl
+rtl/fc/fc_layer.v:63:// same multiply and >>>23 shift it uses for conv1 and conv2 (MULT_FC1).
+rtl/control/fsm_controller.v:175:// Simulation reference for the shared requantizer below: x * mult >>> 23 in
+rtl/control/fsm_controller.v:192:        scaled_full = product >>> 23;
+rtl/control/fsm_controller.v:205:// the 64-bit (product >>> 23) truncated to 32 bits.
+
+== L9: clk0/clk1 drive and inverted clocks in rtl
+$ grep -rnE '\.clk[01] *\(|~ *clk|negedge' --include='*.v' rtl; grep -rnP '\x21 *clk' --include='*.v' rtl
+rtl/memory/feature_buffer.v:57:            .clk0   (clk),
+rtl/memory/feature_buffer.v:66:            .clk1   (clk),
+rtl/memory/image_buffer.v:39:        .clk0   (clk),
+rtl/memory/image_buffer.v:48:        .clk1   (clk),
+rtl/memory/weight_buffer.v:52:            .clk0   (clk),
+rtl/memory/weight_buffer.v:61:            .clk1   (clk),
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:110:  always @ (negedge clk0)
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:120:  always @ (negedge clk0)
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:128:  always @ (negedge clk1)
+
+== L12: initial blocks in rtl
+$ grep -rnw 'initial' --include='*.v' rtl | grep -v '^\s*//'; echo count $(grep -rnw 'initial' --include='*.v' rtl | wc -l)
+rtl/memory/bias_rom.v:21:initial begin
+count 1
+
+== L17: negedge in rtl
+$ echo count $(grep -rn 'negedge' --include='*.v' rtl | wc -l); grep -rn 'negedge' --include='*.v' rtl
+count 3
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:110:  always @ (negedge clk0)
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:120:  always @ (negedge clk0)
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:128:  always @ (negedge clk1)
+
+== L18: x and z literals, casez, casex in rtl
+$ grep -rnE "'[bhd][xXzZ?]|casez|casex" --include='*.v' rtl; echo count $(grep -rnE "'[bhd][xXzZ?]|casez|casex" --include='*.v' rtl | wc -l)
+rtl/memory/feature_buffer.v:78:    always @(*) if ((^raw_data) !== 1'bx) xmask_hold = raw_data;
+rtl/memory/feature_buffer.v:79:    always @(posedge clk) rd_data <= ((^raw_data) === 1'bx) ? xmask_hold : raw_data;  // capture flop
+rtl/memory/image_buffer.v:58:    always @(*) if ((^raw_data) !== 1'bx) xmask_hold = raw_data;
+rtl/memory/image_buffer.v:59:    always @(posedge clk) rd_data <= ((^raw_data) === 1'bx) ? xmask_hold : raw_data;  // capture flop
+rtl/memory/weight_buffer.v:73:    always @(*) if ((^raw_data) !== 1'bx) xmask_hold = raw_data;
+rtl/memory/weight_buffer.v:74:    always @(posedge clk) rd_data <= ((^raw_data) === 1'bx) ? xmask_hold : raw_data;  // capture flop
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:79:    #(T_HOLD) dout0 = 8'bx;
+rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v:99:    #(T_HOLD) dout1 = 8'bx;
+count 8
+
+== C1: 'not found' in the STA corner logs
+$ for l in $STA/*/*.log; do echo "$l $(grep -ci 'not found' $l)"; done; grep -hi 'not found' $STA/*/*.log | sort | uniq -c | head -n 10
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_ff_n40C_1v95/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_ff_n40C_1v95/sta.log 4
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_ss_100C_1v60/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_ss_100C_1v60/sta.log 4
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_tt_025C_1v80/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_tt_025C_1v80/sta.log 4
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/sta.log 4
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ss_100C_1v60/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ss_100C_1v60/sta.log 4
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_tt_025C_1v80/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_tt_025C_1v80/sta.log 4
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_ff_n40C_1v95/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_ff_n40C_1v95/sta.log 4
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_ss_100C_1v60/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_ss_100C_1v60/sta.log 4
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_tt_025C_1v80/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_tt_025C_1v80/sta.log 4
+      9 Warning: pnr/openlane/runs/p119_final_t1550_s2b/08-openroad-fillinsertion/mnist_cnn_top.nl.v line 100946, module sky130_fd_sc_hd__tapvpwrvgnd_1 not found. Creating black box for TAP_TAPCELL_ROW_0_5250.
+      9 Warning: pnr/openlane/runs/p119_final_t1550_s2b/08-openroad-fillinsertion/mnist_cnn_top.nl.v line 137723, module sky130_ef_sc_hd__decap_12 not found. Creating black box for FILLER_0_3.
+      9 Warning: pnr/openlane/runs/p119_final_t1550_s2b/08-openroad-fillinsertion/mnist_cnn_top.nl.v line 137725, module sky130_fd_sc_hd__fill_1 not found. Creating black box for FILLER_0_27.
+      9 Warning: pnr/openlane/runs/p119_final_t1550_s2b/08-openroad-fillinsertion/mnist_cnn_top.nl.v line 138193, module sky130_fd_sc_hd__fill_2 not found. Creating black box for FILLER_0_4393.
+
+== C14: unsupported or unknown in the STA corner logs
+$ for l in $STA/*/*.log; do echo "$l $(grep -ciE 'unsupported|unknown' $l)"; done; grep -hiE 'unsupported|unknown' $STA/*/*.log | sort | uniq -c | head -n 10
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_ff_n40C_1v95/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_ff_n40C_1v95/sta.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_ss_100C_1v60/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_ss_100C_1v60/sta.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_tt_025C_1v80/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/max_tt_025C_1v80/sta.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ff_n40C_1v95/sta.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ss_100C_1v60/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_ss_100C_1v60/sta.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_tt_025C_1v80/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/min_tt_025C_1v80/sta.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_ff_n40C_1v95/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_ff_n40C_1v95/sta.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_ss_100C_1v60/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_ss_100C_1v60/sta.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_tt_025C_1v80/filter_unannotated.log 0
+pnr/openlane/runs/p119_final_t1550_s2b/11-openroad-stapostpnr/nom_tt_025C_1v80/sta.log 0
+
+== C5, C6, C13, C17: clocks, groups, uncertainty, latency in each SDC
+$ for s in $SDCS $FSDC; do echo "-- $s"; grep -nE 'create_clock|create_generated_clock|set_clock_groups|set_clock_uncertainty|set_clock_latency|set_propagated_clock|set_clock_transition' $s; done
+-- ~/.local/lib/python3.10/site-packages/openlane/scripts/base.sdc
+17:create_clock {*}$port_args -name $clock_port -period $::env(CLOCK_PERIOD)
+66:set_clock_uncertainty $::env(CLOCK_UNCERTAINTY_CONSTRAINT) $clocks
+69:set_clock_transition $::env(CLOCK_TRANSITION_CONSTRAINT) $clocks
+76:    unset_propagated_clock [all_clocks]
+78:    set_propagated_clock [all_clocks]
+-- syn/constraints_pnr_t1550.sdc
+1:# Period-sweep copy of syn/constraints_pnr.sdc at 15.5 ns; only the two create_clock periods differ.
+9:create_clock -name clk -period 15.5 [get_ports clk]
+10:set_clock_uncertainty -setup 0.5  [get_clocks clk]
+11:set_clock_uncertainty -hold  0.25 [get_clocks clk]
+12:set_clock_transition  0.15        [get_clocks clk]
+21:create_clock -name vclk_host -period 15.5
+22:set_clock_latency -source -early 0.9155 [get_clocks vclk_host]
+23:set_clock_latency -source -late  3.2996 [get_clocks vclk_host]
+51:# set_clock_transition (LIM-20). Output load 0.05 pF.
+-- syn/constraints_t1550.sdc
+1:# Period-sweep copy of syn/constraints.sdc at 15.5 ns; only the two create_clock periods differ.
+9:create_clock -name clk -period 15.5 [get_ports clk]
+10:set_clock_uncertainty -setup 0.5  [get_clocks clk]
+11:set_clock_uncertainty -hold  0.25 [get_clocks clk]
+12:set_clock_transition  0.15        [get_clocks clk]
+21:create_clock -name vclk_host -period 15.5
+22:set_clock_latency -source -early 0.9155 [get_clocks vclk_host]
+23:set_clock_latency -source -late  3.2996 [get_clocks vclk_host]
+51:# set_clock_transition (LIM-20). Output load 0.05 pF.
+-- pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc
+8:create_clock -name clk -period 15.5000 [get_ports {clk}]
+9:set_clock_transition 0.1500 [get_clocks {clk}]
+10:set_clock_uncertainty -setup 0.5000 clk
+11:set_clock_uncertainty -hold 0.2500 clk
+12:set_propagated_clock [get_clocks {clk}]
+13:create_clock -name vclk_host -period 15.5000 
+14:set_clock_latency -source -early 0.9155 [get_clocks {vclk_host}]
+15:set_clock_latency -source -late 3.2996 [get_clocks {vclk_host}]
+
+== C7: every timing exception with the line before it
+$ for s in $SDCS $FSDC; do echo "-- $s"; grep -nE -B1 'set_false_path|set_multicycle_path|set_max_delay|set_min_delay|set_disable_timing|set_case_analysis' $s; done
+-- ~/.local/lib/python3.10/site-packages/openlane/scripts/base.sdc
+-- syn/constraints_pnr_t1550.sdc
+35-set_input_delay -min 0.3 -clock clk [get_ports rst]
+36:set_false_path -from [get_ports rst]
+-- syn/constraints_t1550.sdc
+35-set_input_delay -min 0.3 -clock clk [get_ports rst]
+36:set_false_path -from [get_ports rst]
+-- pnr/openlane/runs/p119_final_t1550_s2b/final/sdc/mnist_cnn_top.sdc
+189-set_output_delay 6.0000 -clock [get_clocks {clk}] -max -add_delay [get_ports {s_wready}]
+190:set_false_path\
+
+== C11: diff of the SDC files named in the config
+$ set -- $SDCS; if [ $# -ge 2 ]; then diff $1 $2; echo diff rc $?; else echo "only $# SDC file named: $*"; fi; [ -n "$FSDC" ] && diff $1 $FSDC | head -n 20
+1,13c1,44
+< set clock_port __VIRTUAL_CLK__
+< if { [info exists ::env(CLOCK_PORT)] } {
+<     set port_count [llength $::env(CLOCK_PORT)]
+< 
+<     if { $port_count == "0" } {
+<         puts "\[WARNING] No CLOCK_PORT found. A dummy clock will be used."
+<     } elseif { $port_count != "1" } {
+<         puts "\[WARNING] Multi-clock files are not currently supported by the base SDC file. Only the first clock will be constrained."
+<     }
+< 
+<     if { $port_count > "0" } {
+<         set ::clock_port [lindex $::env(CLOCK_PORT) 0]
+<     }
+---
+> # Period-sweep copy of syn/constraints_pnr.sdc at 15.5 ns; only the two create_clock periods differ.
+> # constraints_pnr.sdc: PnR SDC for mnist_cnn_top (PNR_SDC_FILE in pnr/openlane/config.json).
+> # syn/constraints.sdc is the signoff copy (SIGNOFF_SDC_FILE). The two differ only in
+> # set_max_transition and set_max_fanout, which are tighter here.
+> # Why each value: docs/CONSTRAINTS.md. Full text of this file before 2026-10-08: docs/history/SDC_HISTORY.md.
+> 
+> # Clock: 19 ns, chosen from the period sweep at 18, 19 and 20 ns (docs/evidence/period_sweep_2026-10-08)
+> # and signed off on p63_19ns_eco. CLOCK_PERIOD in pnr/openlane/config.json must match.
+> create_clock -name clk -period 15.5 [get_ports clk]
+> set_clock_uncertainty -setup 0.5  [get_clocks clk]
+> set_clock_uncertainty -hold  0.25 [get_clocks clk]
+> set_clock_transition  0.15        [get_clocks clk]
+> 
+> # AXI inputs: -max 6.0 ns, a cross-block budget kept from the 30 ns design (20 percent there,
+> # 31.6 percent of 19 ns); input paths are the worst setup group at 19 ns.
+> # -min 0.3 ns: the earliest a synchronous master output can change (DEBUG_JOURNAL D-012).
+> # The AXI master is clocked by its own copy of clk, modelled as vclk_host: same 19 ns period,
+> # with the insertion measured on p90_19ns_ring_c40h10_ant as source latency, 0.9155 ns early
+> # (earliest flop clock, min_ff) and 3.2996 ns late (latest, max_ss). At all 9 corners this gives
+> # the same input slacks as adding those numbers to the input delays on clk (D-077).
+> create_clock -name vclk_host -period 15.5
+> set_clock_latency -source -early 0.9155 [get_clocks vclk_host]
+> set_clock_latency -source -late  3.2996 [get_clocks vclk_host]
+> set_input_delay -max 6.0 -clock vclk_host [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
+> set_input_delay -min 0.3 -clock vclk_host [get_ports {s_awaddr[*] s_awvalid s_wdata[*] s_wvalid s_bready s_araddr[*] s_arvalid s_rready}]
+> 
+> # Outputs: -max 6.0 ns; -min 0.0 asserts no external hold requirement.
+> set_output_delay -max 6.0 -clock clk [all_outputs]
+> set_output_delay -min 0.0 -clock clk [all_outputs]
+> 
+> # rst: asserted asynchronously (u_rst_sync set pin), released through the 2-flop synchronizer.
+> # It carries the same input delays as the AXI inputs so every input is constrained, and a
+> # false path because the asynchronous arc is not a timing path.
+> set_input_delay -max 6.0 -clock clk [get_ports rst]
+> set_input_delay -min 0.3 -clock clk [get_ports rst]
+
+== C4, K3, K-12, L19, S4: netlist
+$ python3 ~/s_231/b33_nl.py
+netlist instances 176836, top port bits 88 (18 port declarations)
+SRAM instances 11, types ['sky130_sram_1kbyte_1rw1r_8x1024_8']
+-- C4 / K3: clock path from each SRAM clock pin back to its root
+\u_feat_buf.g_sram[0].u_sram .clk0 net clknet_5_0__leaf_clk: 6 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[0].u_sram .clk1 net clknet_5_0__leaf_clk: 6 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[1].u_sram .clk0 net clknet_5_0__leaf_clk: 6 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[1].u_sram .clk1 net clknet_5_1__leaf_clk: 6 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[2].u_sram .clk0 net eco_s67_n: 7 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[2].u_sram .clk1 net clknet_5_8__leaf_clk: 6 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[3].u_sram .clk0 net eco_s69_n: 7 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[3].u_sram .clk1 net eco_s68_n: 7 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[4].u_sram .clk0 net eco_s65_n: 7 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[4].u_sram .clk1 net clknet_leaf_236_clk: 7 cells to root clk, inverting cells 0: clkbuf_8 <- clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[5].u_sram .clk0 net eco_s66_n: 7 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[5].u_sram .clk1 net clknet_leaf_233_clk: 7 cells to root clk, inverting cells 0: clkbuf_8 <- clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[6].u_sram .clk0 net clknet_5_23__leaf_clk: 6 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[6].u_sram .clk1 net clknet_5_29__leaf_clk: 6 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[7].u_sram .clk0 net clknet_5_31__leaf_clk: 6 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_feat_buf.g_sram[7].u_sram .clk1 net clknet_leaf_143_clk: 7 cells to root clk, inverting cells 0: clkbuf_8 <- clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_img_buf.u_sram .clk0 net clknet_leaf_136_clk: 7 cells to root clk, inverting cells 0: clkbuf_8 <- clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_img_buf.u_sram .clk1 net clknet_leaf_143_clk: 7 cells to root clk, inverting cells 0: clkbuf_8 <- clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_weight_buf.g_sram[0].u_sram .clk0 net clknet_5_0__leaf_clk: 6 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_weight_buf.g_sram[0].u_sram .clk1 net clknet_leaf_252_clk: 7 cells to root clk, inverting cells 0: clkbuf_8 <- clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_weight_buf.g_sram[1].u_sram .clk0 net clknet_5_16__leaf_clk: 6 cells to root clk, inverting cells 0: clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+\u_weight_buf.g_sram[1].u_sram .clk1 net clknet_leaf_236_clk: 7 cells to root clk, inverting cells 0: clkbuf_8 <- clkbuf_16 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_8 <- clkbuf_16
+-- K-12: cell types driving clock nets (clknet_* and clk)
+    33 clkbuf_16
+   266 clkbuf_8
+-- L19 / S4: SRAM output pins with no load
+\u_feat_buf.g_sram[0].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8: 8 unloaded: dout0:_NC1 dout0:_NC2 dout0:_NC3 dout0:_NC4 dout0:_NC5 dout0:_NC6 dout0:_NC7 dout0:_NC8
+\u_feat_buf.g_sram[1].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8: 8 unloaded: dout0:_NC9 dout0:_NC10 dout0:_NC11 dout0:_NC12 dout0:_NC13 dout0:_NC14 dout0:_NC15 dout0:_NC16
+\u_feat_buf.g_sram[2].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8: 8 unloaded: dout0:_NC17 dout0:_NC18 dout0:_NC19 dout0:_NC20 dout0:_NC21 dout0:_NC22 dout0:_NC23 dout0:_NC24
+\u_feat_buf.g_sram[3].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8: 8 unloaded: dout0:_NC25 dout0:_NC26 dout0:_NC27 dout0:_NC28 dout0:_NC29 dout0:_NC30 dout0:_NC31 dout0:_NC32
+\u_feat_buf.g_sram[4].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8: 8 unloaded: dout0:_NC33 dout0:_NC34 dout0:_NC35 dout0:_NC36 dout0:_NC37 dout0:_NC38 dout0:_NC39 dout0:_NC40
+\u_feat_buf.g_sram[5].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8: 8 unloaded: dout0:_NC41 dout0:_NC42 dout0:_NC43 dout0:_NC44 dout0:_NC45 dout0:_NC46 dout0:_NC47 dout0:_NC48
+\u_feat_buf.g_sram[6].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8: 8 unloaded: dout0:_NC49 dout0:_NC50 dout0:_NC51 dout0:_NC52 dout0:_NC53 dout0:_NC54 dout0:_NC55 dout0:_NC56
+\u_feat_buf.g_sram[7].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8: 8 unloaded: dout0:_NC57 dout0:_NC58 dout0:_NC59 dout0:_NC60 dout0:_NC61 dout0:_NC62 dout0:_NC63 dout0:_NC64
+\u_img_buf.u_sram sky130_sram_1kbyte_1rw1r_8x1024_8: 8 unloaded: dout0:_NC65 dout0:_NC66 dout0:_NC67 dout0:_NC68 dout0:_NC69 dout0:_NC70 dout0:_NC71 dout0:_NC72
+\u_weight_buf.g_sram[0].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8: 8 unloaded: dout0:_NC73 dout0:_NC74 dout0:_NC75 dout0:_NC76 dout0:_NC77 dout0:_NC78 dout0:_NC79 dout0:_NC80
+\u_weight_buf.g_sram[1].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8: 8 unloaded: dout0:_NC81 dout0:_NC82 dout0:_NC83 dout0:_NC84 dout0:_NC85 dout0:_NC86 dout0:_NC87 dout0:_NC88
+total unloaded SRAM output bits 88
+pins of first SRAM instance: addr0[10], addr1[10], clk0[1], clk1[1], csb0[1], csb1[1], din0[8], dout0[8], dout1[8], web0[1], wmask0[1]
+
+== P3, P19, PL9, D12, S10, K-11: final DEF
+$ python3 ~/s_231/b33_def.py
+DBU per um 1000
+-- P19: DIEAREA (0 0) (2084080 2058560) = 2084.080 x 2058.560 um
+rows 2625, first: site unithd origin (30360 32640) DO 4398 STEP 460; row y step from rows: 2720
+die width / site width 4530.6087; die height / row height 756.8235; die w mod 5 DBU 0, h mod 5 DBU 0
+TRACKS li1 X start 230 count 4530 step 460: die width / step = 4530.609
+TRACKS li1 Y start 170 count 6054 step 340: die height / step = 6054.588
+TRACKS met1 X start 170 count 6129 step 340: die width / step = 6129.647
+TRACKS met1 Y start 170 count 6054 step 340: die height / step = 6054.588
+TRACKS met2 X start 230 count 4530 step 460: die width / step = 4530.609
+TRACKS met2 Y start 230 count 4475 step 460: die height / step = 4475.130
+TRACKS met3 X start 340 count 3065 step 680: die width / step = 3064.824
+TRACKS met3 Y start 340 count 3027 step 680: die height / step = 3027.294
+TRACKS met4 X start 460 count 2265 step 920: die width / step = 2265.304
+TRACKS met4 Y start 460 count 2237 step 920: die height / step = 2237.565
+TRACKS met5 X start 1700 count 613 step 3400: die width / step = 612.965
+TRACKS met5 Y start 1700 count 605 step 3400: die height / step = 605.459
+-- PL9: COMPONENTS 176836; UNPLACED 0; entries with no PLACED/FIXED/COVER 0
+-- P3: SRAM origins (DBU) and remainders against site width, row height, 5 DBU grid
+u_feat_buf.g_sram\[0\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (70380 75970) N: x mod 460 = 0, (y - row0) mod 2720 = 2530, x mod 5 = 0, y mod 5 = 0
+u_feat_buf.g_sram\[1\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (70380 560130) N: x mod 460 = 0, (y - row0) mod 2720 = 2530, x mod 5 = 0, y mod 5 = 0
+u_feat_buf.g_sram\[2\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (70380 1049730) N: x mod 460 = 0, (y - row0) mod 2720 = 2530, x mod 5 = 0, y mod 5 = 0
+u_feat_buf.g_sram\[3\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (70380 1531170) FS: x mod 460 = 0, (y - row0) mod 2720 = 2530, x mod 5 = 0, y mod 5 = 0
+u_feat_buf.g_sram\[4\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (1558020 75970) FN: x mod 460 = 0, (y - row0) mod 2720 = 2530, x mod 5 = 0, y mod 5 = 0
+u_feat_buf.g_sram\[5\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (1558020 560130) FN: x mod 460 = 0, (y - row0) mod 2720 = 2530, x mod 5 = 0, y mod 5 = 0
+u_feat_buf.g_sram\[6\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (1558020 1049730) FN: x mod 460 = 0, (y - row0) mod 2720 = 2530, x mod 5 = 0, y mod 5 = 0
+u_feat_buf.g_sram\[7\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (1558020 1531170) S: x mod 460 = 0, (y - row0) mod 2720 = 2530, x mod 5 = 0, y mod 5 = 0
+u_img_buf.u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (1061220 1531170) FS: x mod 460 = 0, (y - row0) mod 2720 = 2530, x mod 5 = 0, y mod 5 = 0
+u_weight_buf.g_sram\[0\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (565800 95010) N: x mod 460 = 0, (y - row0) mod 2720 = 2530, x mod 5 = 0, y mod 5 = 0
+u_weight_buf.g_sram\[1\].u_sram sky130_sram_1kbyte_1rw1r_8x1024_8 FIXED (1061220 95010) N: x mod 460 = 0, (y - row0) mod 2720 = 2530, x mod 5 = 0, y mod 5 = 0
+-- D12: SPECIALNETS 4: VDD VSS vccd1 vssd1
+-- S10: DEF PINS 90; USE counts {'POWER': 1, 'GROUND': 1, 'SIGNAL': 88}
+-- K-11: NONDEFAULTRULES section absent; nets using NONDEFAULTRULE 0
+
+== D12, S10: final LEF pins
+$ echo PIN $(grep -c '^ *PIN ' $LEF); grep -E '^ *USE (POWER|GROUND)' $LEF | sort | uniq -c; grep -B6 -E '^ *USE (POWER|GROUND)' $LEF | grep -E '^ *PIN '
+PIN 90
+      1     USE GROUND ;
+      1     USE POWER ;
+  PIN VDD
+  PIN VSS
+
+== P7, V5: antenna data in the SRAM LEF
+$ echo $SLEF; echo ANTENNA lines $(grep -c ANTENNA $SLEF); grep -oE 'ANTENNA[A-Z]+' $SLEF | sort | uniq -c
+~/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_8x1024_8.lef
+ANTENNA lines 0
+
+== R1: open, unrouted and disconnected counts in the final metrics
+$ python3 -c "import json,re;j=json.load(open('$RUN/final/metrics.json'));[print(k,v) for k,v in sorted(j.items()) if re.search('open|unrouted|disconnect|unplaced|antenna__violating',k)]"
+antenna__violating__nets 0
+antenna__violating__pins 0
+design__critical_disconnected_pin__count 0
+design__disconnected_pin__count 88
+
+== E2: unknown or unrecognised variables in the flow log
+$ ls $RUN/*.log; grep -hinE 'unknown (config|variable)|unrecognized|not a valid|deprecated' $RUN/*.log | head -n 20
+pnr/openlane/runs/p119_final_t1550_s2b/error.log
+pnr/openlane/runs/p119_final_t1550_s2b/flow.log
+pnr/openlane/runs/p119_final_t1550_s2b/warning.log
+
+== L1, L13, L15, L20, L2: lint evidence on record
+$ git ls-files docs/evidence/ledger_checks_s2b_2026-11-30 | grep -i lint; for x in $(git ls-files docs/evidence/ledger_checks_s2b_2026-11-30 | grep -i lint); do echo "$x: lines $(wc -l < $x), Warning lines $(grep -c '%Warning' $x), Error lines $(grep -c '%Error' $x), -Wall $(grep -c -- '-Wall' $x)"; done
+docs/evidence/ledger_checks_s2b_2026-11-30/lint_b16_full.txt
+docs/evidence/ledger_checks_s2b_2026-11-30/lint_with_waivers.txt
+docs/evidence/ledger_checks_s2b_2026-11-30/lint_b16_full.txt: lines 81, Warning lines 15, Error lines 0, -Wall 0
+docs/evidence/ledger_checks_s2b_2026-11-30/lint_with_waivers.txt: lines 3, Warning lines 0, Error lines 0, -Wall 0
+
+== L2: negative weights in tests (evidence on record)
+$ grep -nE 'randint\(-128' tb/test_conv/test_conv.py tb/test_fc/test_fc.py tb/test_mac/test_mac.py; grep -rn 'signed' --include='*.v' rtl | wc -l
+tb/test_conv/test_conv.py:71:    W = [rng.randint(-128, 127) for _ in range(NW)]
+tb/test_conv/test_conv.py:72:    IMG = [rng.randint(-128, 127) for _ in range(784)]
+tb/test_conv/test_conv.py:73:    FEAT = [rng.randint(-128, 127) for _ in range(8 * 169)]
+tb/test_fc/test_fc.py:85:    w = [rng.randint(-128, 127) for _ in range(n)]
+tb/test_fc/test_fc.py:86:    a = [rng.randint(-128, 127) for _ in range(n)]
+tb/test_mac/test_mac.py:221:        w = random.randint(-128, 127)
+tb/test_mac/test_mac.py:222:        a = random.randint(-128, 127)
+98
+
+== G4: violation counts in the 15.5 ns sweep table
+$ head -n 1 ~/s_v11b/result.csv; python3 -c "import csv,os;r=list(csv.DictReader(open(os.path.expanduser('~/s_v11b/result.csv'))));c=[k for k in r[0] if 'viol' in k.lower()];print('rows',len(r),'violation columns',c);[print(k,'nonzero rows',sum(1 for x in r if x[k] not in ('','0'))) for k in c]"
+mode,start,end,compile_s,compile_rss_kB,sim_s,sim_rss_kB,timing_violations,result
+rows 635 violation columns ['timing_violations']
+timing_violations nonzero rows 1
+
+== L19, S4: earlier evidence that mentions 88 pins
+$ git grep -nE '\b88\b' -- docs/evidence | grep -iE 'pin|dout|unconnect|disconnect|float' | head -n 10
+docs/evidence/activity_power_s2b_2026-11-18/README.md:28:- In the conv1 window, 22,513 of 24,271 output pins get their activity from the VCD; 415 are clock, 88 constant and 1,255 unknown. The CVC and Icarus VCDs give the same output counts 
+docs/evidence/activity_power_s2b_2026-11-18/README.md:31:- 88 SRAM dout nets carry load, 0.509 pF in all. At one transition per clock they add at most 0.0532 mW, 0.287 uJ per inference (dout.txt, dout_cap.py). The other 88 are dout0 no-conn
+docs/evidence/activity_power_s2b_2026-11-18/check/dout.txt:2:matched in SPEF 88
+docs/evidence/activity_power_s2b_2026-11-18/check/unmatched.txt:5:unmatched by port and netlist uses (3 means 3 or more): {('dout0', 1): 88}
+docs/evidence/antenna_eco_run7_2026-09-28/summary.txt:29:== power pins: repair_antennas left the 114 new diodes with 4 floating power pins each (456 pins; chain so_9cb842f_eco showed 544 disconnected vs 88). eco_global_connect.tcl: 456 -> 0
+docs/evidence/antenna_eco_run7_2026-09-28/summary.txt:56:design__disconnected_pin__count            run7 88  eco2 88
+docs/evidence/block_lib_corners_s2b_2026-11-21/README.md:6:| LEF against GDS | 88 of 88 signal pins: same-name label and overlapping pin shape on the same metal | lef_gds_pins_s2b_2026-11-20 |
+docs/evidence/block_lib_corners_s2b_2026-11-21/README.md:9:| pin access from a parent | block as a macro in a dummy top: 88 of 88 nets routed, 0 DRC | dummy_top_pin_access_s2b_2026-11-21 |
+docs/evidence/checkpoint_2p6_2026-10-07/signoff/metrics.csv:141:design__disconnected_pin__count,88
+docs/evidence/checkpoint_2p6_2026-10-07/signoff/metrics.json:141:    "design__disconnected_pin__count": 88,
