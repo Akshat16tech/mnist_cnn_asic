@@ -1,0 +1,49 @@
+images 10000, verified bit-exact against the committed model on the first 200, INT8 digit equals label on 9903
+label and digit equal to docs/evidence/accuracy_int8_10k_2026-09-24/predictions.csv.gz on 10000 of 10000 images
+
+layer  quantity                        min            max  bits
+conv1  product                      -16129          11811    15
+conv1  partial_no_bias              -69391          38975    18
+conv1  partial_bias_first           -69784          38844    18
+conv1  acc                          -69784          38844    18
+conv1  rq_prod                 -1936017512     1077649092    32
+conv1  rq_scaled                      -231            128     9
+conv2  product                      -14351           8658    15
+conv2  partial_no_bias              -81267          44697    18
+conv2  partial_bias_first           -81879          44208    18
+conv2  acc                          -78335          44039    18
+conv2  rq_prod                 -2028093150     1140169710    32
+conv2  rq_scaled                      -242            135     9
+fc1    product                      -14351          10668    15
+fc1    partial_no_bias             -145969         113842    19
+fc1    partial_bias_first          -145785         113869    19
+fc1    acc                         -144873         113359    19
+fc1    rq_prod                 -1721380986     1346931638    32
+fc1    rq_scaled                      -206            160     9
+fc2    product                      -14986           9204    15
+fc2    partial_no_bias              -29288          28657    16
+fc2    partial_bias_first           -29230          28524    16
+fc2    acc                          -29230          28344    16
+
+layer     outputs       >127   =127 after      <0 to 0           =0
+conv1    54080000         47           56     34292315       225721
+conv2    19360000        159          235     13664797       694806
+fc1        320000        121          131       153682         2874
+
+headroom = declared bits - bits needed for the observed range (signed)
+layers           quantity decl   need headroom  RTL line
+conv1,conv2      acc+       32     18       14  rtl/mac/mac_unit.v:11  output reg  signed [31:0] accumulator,
+conv1,conv2      acc+       32     18       14  rtl/mac/mac_unit.v:23  reg signed [31:0] s3_acc;
+conv1,conv2      acc+       32     18       14  rtl/mac/mac_array.v:31  output wire signed [31:0] acc_0,
+conv1,conv2      acc        32     18       14  rtl/conv/conv_engine.v:33  output reg  signed [31:0] out_acc_0,
+conv1,conv2      acc        32     18       14  rtl/control/fsm_controller.v:57  input  wire signed [31:0] conv_out_0,
+fc1,fc2          acc        32     19       13  rtl/fc/fc_layer.v:27  output reg  signed [31:0] out_acc,
+fc1,fc2          acc+       32     19       13  rtl/fc/fc_layer.v:51  wire signed [31:0] mac_acc_0;
+fc1,fc2          acc        32     19       13  rtl/control/fsm_controller.v:55  input  wire signed [31:0] fc_out_acc,
+fc2              acc        32     16       16  rtl/control/fsm_controller.v:107  reg signed [31:0] fc2_buf [0:9];
+conv1,conv2,fc1  acc        32     19       13  rtl/control/fsm_controller.v:217  reg signed [31:0] rq_x_r;
+conv1,conv2,fc1  rq_prod    55     32       23  rtl/control/fsm_controller.v:224  wire signed [54:0] rq_prod   = rq_x_r * rq_ms;
+conv1,conv2,fc1  rq_prod    55     32       23  rtl/control/fsm_controller.v:219  /* verilator lint_off UNUSEDSIGNAL */ reg signed [54:0] rq_prod_r; /* verilator lint_on UN
+all              product    16     15        1  rtl/mac/mac_unit.v:19  reg signed [15:0] s2_product;
+
+acc+ marks the MAC accumulators: their range includes partial sums in the model order (ci, ky, kx for conv; input index for fc), with the bias added first or last; the RTL summation order is not checked here.

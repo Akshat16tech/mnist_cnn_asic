@@ -1,0 +1,218 @@
+{
+ "images": 10000,
+ "verified_against_model": 200,
+ "int8_correct": 9903,
+ "pred_checked": 10000,
+ "stats": {
+  "conv1.product": [
+   -16129,
+   11811
+  ],
+  "conv1.partial_no_bias": [
+   -69391,
+   38975
+  ],
+  "conv1.partial_bias_first": [
+   -69784,
+   38844
+  ],
+  "conv1.acc": [
+   -69784,
+   38844
+  ],
+  "conv1.rq_prod": [
+   -1936017512,
+   1077649092
+  ],
+  "conv1.rq_scaled": [
+   -231,
+   128
+  ],
+  "conv1.n_out": 54080000,
+  "conv1.clip_hi_gt127": 47,
+  "conv1.eq127_after": 56,
+  "conv1.zero_from_neg": 34292315,
+  "conv1.zero_exact": 225721,
+  "conv2.product": [
+   -14351,
+   8658
+  ],
+  "conv2.partial_no_bias": [
+   -81267,
+   44697
+  ],
+  "conv2.partial_bias_first": [
+   -81879,
+   44208
+  ],
+  "conv2.acc": [
+   -78335,
+   44039
+  ],
+  "conv2.rq_prod": [
+   -2028093150,
+   1140169710
+  ],
+  "conv2.rq_scaled": [
+   -242,
+   135
+  ],
+  "conv2.n_out": 19360000,
+  "conv2.clip_hi_gt127": 159,
+  "conv2.eq127_after": 235,
+  "conv2.zero_from_neg": 13664797,
+  "conv2.zero_exact": 694806,
+  "fc1.product": [
+   -14351,
+   10668
+  ],
+  "fc1.partial_no_bias": [
+   -145969,
+   113842
+  ],
+  "fc1.partial_bias_first": [
+   -145785,
+   113869
+  ],
+  "fc1.acc": [
+   -144873,
+   113359
+  ],
+  "fc1.rq_prod": [
+   -1721380986,
+   1346931638
+  ],
+  "fc1.rq_scaled": [
+   -206,
+   160
+  ],
+  "fc1.n_out": 320000,
+  "fc1.clip_hi_gt127": 121,
+  "fc1.eq127_after": 131,
+  "fc1.zero_from_neg": 153682,
+  "fc1.zero_exact": 2874,
+  "fc2.product": [
+   -14986,
+   9204
+  ],
+  "fc2.partial_no_bias": [
+   -29288,
+   28657
+  ],
+  "fc2.partial_bias_first": [
+   -29230,
+   28524
+  ],
+  "fc2.acc": [
+   -29230,
+   28344
+  ],
+  "fc2.n_out": 100000
+ },
+ "headroom": [
+  {
+   "layers": "conv1,conv2",
+   "quantity": "acc+",
+   "declared": 32,
+   "needed": 18,
+   "line": "rtl/mac/mac_unit.v:11",
+   "text": "output reg  signed [31:0] accumulator,"
+  },
+  {
+   "layers": "conv1,conv2",
+   "quantity": "acc+",
+   "declared": 32,
+   "needed": 18,
+   "line": "rtl/mac/mac_unit.v:23",
+   "text": "reg signed [31:0] s3_acc;"
+  },
+  {
+   "layers": "conv1,conv2",
+   "quantity": "acc+",
+   "declared": 32,
+   "needed": 18,
+   "line": "rtl/mac/mac_array.v:31",
+   "text": "output wire signed [31:0] acc_0,"
+  },
+  {
+   "layers": "conv1,conv2",
+   "quantity": "acc",
+   "declared": 32,
+   "needed": 18,
+   "line": "rtl/conv/conv_engine.v:33",
+   "text": "output reg  signed [31:0] out_acc_0,"
+  },
+  {
+   "layers": "conv1,conv2",
+   "quantity": "acc",
+   "declared": 32,
+   "needed": 18,
+   "line": "rtl/control/fsm_controller.v:57",
+   "text": "input  wire signed [31:0] conv_out_0,"
+  },
+  {
+   "layers": "fc1,fc2",
+   "quantity": "acc",
+   "declared": 32,
+   "needed": 19,
+   "line": "rtl/fc/fc_layer.v:27",
+   "text": "output reg  signed [31:0] out_acc,"
+  },
+  {
+   "layers": "fc1,fc2",
+   "quantity": "acc+",
+   "declared": 32,
+   "needed": 19,
+   "line": "rtl/fc/fc_layer.v:51",
+   "text": "wire signed [31:0] mac_acc_0;"
+  },
+  {
+   "layers": "fc1,fc2",
+   "quantity": "acc",
+   "declared": 32,
+   "needed": 19,
+   "line": "rtl/control/fsm_controller.v:55",
+   "text": "input  wire signed [31:0] fc_out_acc,"
+  },
+  {
+   "layers": "fc2",
+   "quantity": "acc",
+   "declared": 32,
+   "needed": 16,
+   "line": "rtl/control/fsm_controller.v:107",
+   "text": "reg signed [31:0] fc2_buf [0:9];"
+  },
+  {
+   "layers": "conv1,conv2,fc1",
+   "quantity": "acc",
+   "declared": 32,
+   "needed": 19,
+   "line": "rtl/control/fsm_controller.v:217",
+   "text": "reg signed [31:0] rq_x_r;"
+  },
+  {
+   "layers": "conv1,conv2,fc1",
+   "quantity": "rq_prod",
+   "declared": 55,
+   "needed": 32,
+   "line": "rtl/control/fsm_controller.v:224",
+   "text": "wire signed [54:0] rq_prod   = rq_x_r * rq_ms;"
+  },
+  {
+   "layers": "conv1,conv2,fc1",
+   "quantity": "rq_prod",
+   "declared": 55,
+   "needed": 32,
+   "line": "rtl/control/fsm_controller.v:219",
+   "text": "/* verilator lint_off UNUSEDSIGNAL */ reg signed [54:0] rq_prod_r; /* verilator lint_on UNUSEDSIGNAL */ // [22:0] unread: requantization keeps [54:23]"
+  },
+  {
+   "layers": "all",
+   "quantity": "product",
+   "declared": 16,
+   "needed": 15,
+   "line": "rtl/mac/mac_unit.v:19",
+   "text": "reg signed [15:0] s2_product;"
+  }
+ ]
+}
