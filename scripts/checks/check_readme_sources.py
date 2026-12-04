@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that every number on a README line that cites a tracked file appears in that file.
 
-Usage: python3 scripts/check_readme_sources.py [README.md]
+Usage: python3 scripts/checks/check_readme_sources.py [README.md]
 
 Thousands separators are ignored and version strings (2.3.10) are skipped. A number
 that is arithmetic on sourced values is declared on the same line in an HTML comment,

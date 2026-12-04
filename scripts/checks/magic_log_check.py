@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail a run if any Magic error line falls outside the allowlist of known vendor SRAM GDS messages.
 
-Usage: python3 scripts/magic_log_check.py RUN_DIR [RUN_DIR ...]
+Usage: python3 scripts/checks/magic_log_check.py RUN_DIR [RUN_DIR ...]
 
 Reads every log in each run's *magic* step folders. An error line starts with "Error" or
 contains "Calma output error". The allowlist is the complete set Magic printed when reading

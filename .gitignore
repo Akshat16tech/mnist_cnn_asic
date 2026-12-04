@@ -109,7 +109,7 @@ forensics/audit_*.txt
 .code-review-graph/
 
 # --- phase 0 cleanup 2026-09-22 ---
-!forensics/ledger.csv
+!analysis/ledgers/ledger.csv
 /*_golden_full_img*.json
 logs/*.mem
 logs/*.pid
@@ -126,13 +126,14 @@ logs/
 tb/test_top/sim_build_gls/
 /accuracy_report.txt
 /accuracy_report.json
-!forensics/netlist_sha256.csv
+!analysis/ledgers/netlist_sha256.csv
 
 # Tracked forensics CSVs (exact names; forensics/*.csv above ignores the rest)
-!forensics/evidence_ledger.csv
-!forensics/qor_changes.csv
+!analysis/ledgers/evidence_ledger.csv
+!analysis/ledgers/qor_changes.csv
 
 # Evidence logs are part of the record: re-include them (2026-10-15).
 !docs/evidence/**/*.log
 tb/test_top/layer_cycles.json
 model/mnist_test_samples.bin
+!docs/history/archive/

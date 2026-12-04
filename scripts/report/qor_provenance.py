@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Per-run provenance for forensics/ledger.csv: config hash, tool and PDK versions, commit.
+"""Per-run provenance for analysis/ledgers/ledger.csv: config hash, tool and PDK versions, commit.
 
-Usage: python3 scripts/qor_provenance.py [--ledger forensics/ledger.csv]
-       [--out forensics/run_provenance.csv]
+Usage: python3 scripts/report/qor_provenance.py [--ledger analysis/ledgers/ledger.csv]
+       [--out analysis/ledgers/run_provenance.csv]
 
 Run from the repo root. One row per ledger run:
   source               resolved_json if the run directory is on disk, else ledger_only
@@ -31,8 +31,8 @@ def sha(b):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--ledger', default='forensics/ledger.csv')
-    ap.add_argument('--out', default='forensics/run_provenance.csv')
+    ap.add_argument('--ledger', default='analysis/ledgers/ledger.csv')
+    ap.add_argument('--out', default='analysis/ledgers/run_provenance.csv')
     a = ap.parse_args()
     if not os.path.isdir('.git'):
         sys.exit('FATAL: run from the repo root')

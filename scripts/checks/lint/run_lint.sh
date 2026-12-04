@@ -1,4 +1,4 @@
-# Verilator lint of the RTL, with the waivers in lint/verilator_waivers.vlt.
+# Verilator lint of the RTL, with the waivers in scripts/checks/lint/verilator_waivers.vlt.
 # Defines match VERILOG_DEFINES in the flow config. Exit code 0 means no warnings.
 # -Wno-TIMESCALEMOD: not every file declares a timescale; it is set here instead.
 set -eu

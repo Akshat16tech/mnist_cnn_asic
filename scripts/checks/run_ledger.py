@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-forensics/run_ledger.py
+scripts/checks/run_ledger.py
 
 One CSV row per OpenLane 2 run directory: geometry, cells, timing (worst across
 corners, with the corner named), DRC/LVS, wirelength, and why it stopped.
@@ -25,9 +25,9 @@ Runs without openlane importable still work; step ids degrade to directory
 slugs. Pass --no-openlane to force that.
 
 Usage
-  python3 forensics/run_ledger.py runs -o forensics/ledger.csv
-  python3 forensics/run_ledger.py runs --dump-metric-names
-  python3 forensics/run_ledger.py runs -o l.csv --extra-config PL_TARGET_DENSITY_PCT,RT_MAX_LAYER
+  python3 scripts/checks/run_ledger.py runs -o analysis/ledgers/ledger.csv
+  python3 scripts/checks/run_ledger.py runs --dump-metric-names
+  python3 scripts/checks/run_ledger.py runs -o l.csv --extra-config PL_TARGET_DENSITY_PCT,RT_MAX_LAYER
 """
 
 from __future__ import annotations

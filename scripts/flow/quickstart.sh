@@ -1,15 +1,15 @@
 # First checks on a fresh clone: tool versions, Verilator lint of the RTL,
 # the AXI slave formal proof, the AXI protocol test and one MNIST image on the RTL.
-# Usage: bash scripts/quickstart.sh WORKDIR [--no-sim]
+# Usage: bash scripts/flow/quickstart.sh WORKDIR [--no-sim]
 # WORKDIR must not exist; every build and log goes there and the checkout stays clean.
 set -u
 W=${1:-}
-if [ -z "$W" ]; then echo "usage: bash scripts/quickstart.sh WORKDIR [--no-sim]"; exit 2; fi
+if [ -z "$W" ]; then echo "usage: bash scripts/flow/quickstart.sh WORKDIR [--no-sim]"; exit 2; fi
 if [ -e "$W" ]; then echo "STOP: $W exists"; exit 2; fi
 SIM=1
 if [ "${2:-}" = "--no-sim" ]; then SIM=0; fi
 S=$(cd "$(dirname "$0")" && pwd)
-R=${QS_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
+R=${QS_REPO:-$(cd "$(dirname "$0")/../.." && pwd)}
 mkdir -p "$W"; W=$(cd "$W" && pwd)
 FAIL=0
 

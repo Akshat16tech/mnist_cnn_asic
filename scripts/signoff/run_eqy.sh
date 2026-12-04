@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Usage: scripts/run_eqy.sh RUN_TAG NAME [eqy args, e.g. -m | -j 4]
+# Usage: scripts/signoff/run_eqy.sh RUN_TAG NAME [eqy args, e.g. -m | -j 4]
 # RTL (gold) vs the run's synthesized netlist (gate). Inputs come from the run's
 # resolved 06-yosys-synthesis/config.json. GATE_NETLIST=<file> overrides the gate (mutation control).
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-TAG=${1:?usage: scripts/run_eqy.sh RUN_TAG NAME [eqy args]}; NAME=${2:?usage}; shift 2
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+TAG=${1:?usage: scripts/signoff/run_eqy.sh RUN_TAG NAME [eqy args]}; NAME=${2:?usage}; shift 2
 die() { echo "run_eqy.sh: $*" >&2; exit 2; }
 S=$ROOT/pnr/openlane/runs/$TAG/06-yosys-synthesis; W=$ROOT/pnr/openlane/runs/$TAG/eqy_$NAME
 GATE=${GATE_NETLIST:-$S/mnist_cnn_top.nl.v}

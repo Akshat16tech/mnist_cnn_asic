@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plot QoR trends from docs/qor.csv in ledger order.
 
-Usage: python3 scripts/qor_trend.py [--qor docs/qor.csv] [--out docs/qor_trend.png]
+Usage: python3 scripts/report/qor_trend.py [--qor docs/qor.csv] [--out docs/qor_trend.png]
 
 Four panels share the x axis, the run's position in docs/qor.csv (ledger order):
 clock period, worst setup slack, worst hold slack and cell count. A run with no value

@@ -80,7 +80,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 ## Problems I found on the way
 
 - Global routing ran optimistic until run 9. GRT_ADJUSTMENT was 0.05, and raising it to 0.3 changed nothing on the metal layers, because the PDK's per-layer adjustments override it. Setting GRT_LAYER_ADJUSTMENTS to 0.3 on met1 to met5 is what reaches the metal layers (LIM-04).
-- OpenLane's checkers skipped corners whose names did not match their pattern, so violations at those corners were never reported: runs with 24 and 21 hold violations passed while runs with 3 failed. forensics/checker_audit.py now checks every corner. The max-cap and max-slew checkers still match no corner with their default setting.
+- OpenLane's checkers skipped corners whose names did not match their pattern, so violations at those corners were never reported: runs with 24 and 21 hold violations passed while runs with 3 failed. scripts/checks/checker_audit.py now checks every corner. The max-cap and max-slew checkers still match no corner with their default setting.
 - Magic's GDS put the die boundary at twice the real size because from 8.3.606 Magic reads the FIXED_BBOX property in lambda and the flow's scripts double it. Magic is pinned to 8.3.489 (D-050, D-062).
 - test_pool failed 3 of its 5 tests after the requantizer was pipelined. Its monitor filed writes by FSM state and lost the last two writes of each conv layer, which land after the state changes. The RTL was right; I fixed the monitor.
 - The AXI slave dropped a write when AW and W came in different cycles, and a new read could overwrite a pending one. The fix adds 38 flops and is in the layout of record; the protocol monitor passes on it and fails on the old slave.
@@ -120,7 +120,7 @@ What I would do differently, and the next version, are in docs/NEXT.md. How each
 ```
 bash scripts/env_check.sh            # tool and PDK versions must match the record
 bash scripts/get_mnist.sh            # MNIST test set, sha256-checked
-bash scripts/quickstart.sh /tmp/qs   # lint, AXI proof, AXI test and one image on the RTL, under a minute
+bash scripts/flow/quickstart.sh /tmp/qs   # lint, AXI proof, AXI test and one image on the RTL, under a minute
 ```
 
 docs/VERIFY.md checks every headline number against its record in a few seconds. Rebuilding the layout of record takes hours and runs in two stages, the flow and then the post-route ECO (docs/REPRODUCE.md); in the checked rebuild the netlists, ODB, DEF and SDC are byte-identical, the GDS differs only in dates and Magic's cell-name prefix, and 288 of 289 metrics are equal (rebuild_compare_s2b_2026-11-18). The earlier 19 ns layout is rebuilt from tag `signoff-19ns-2026-10-15` with `bash scripts/reproduce_19ns.sh WORKDIR`.

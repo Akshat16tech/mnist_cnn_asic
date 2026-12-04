@@ -23,18 +23,18 @@ The script writes the tools it found to `WORKDIR/deps.txt`.
 
 ## Yosys: one command, two routes
 
-OpenLane 2.3.10 runs synthesis as `yosys -y <script.py>`. On the machine that produced the signed-off database, `yosys` is `scripts/tools/yosys_docker_wrapper.sh`:
+OpenLane 2.3.10 runs synthesis as `yosys -y <script.py>`. On the machine that produced the signed-off database, `yosys` is `env/yosys_docker_wrapper.sh`:
 
 | Call | Runs | Used by |
 |---|---|---|
 | `yosys -y ...` | Yosys 0.46 (git sha1 e97731b9) in `ghcr.io/efabless/openlane2@sha256:37c3bd4ea0534a276cb2deb88d601044857bad2807b9bc5b36efe9d02c62624e` (tag 2.3.10) | OpenLane synthesis |
-| any other call | the native Yosys in `YOSYS_NATIVE` (default `/usr/local/bin/yosys.orig`); 0.65+57 (9d0cdb855) on that machine | `scripts/install_formal_tools.sh` (EQY) and manual use |
+| any other call | the native Yosys in `YOSYS_NATIVE` (default `/usr/local/bin/yosys.orig`); 0.65+57 (9d0cdb855) on that machine | `env/install_formal_tools.sh` (EQY) and manual use |
 
 Install once:
 
 ```bash
 sudo mv /usr/local/bin/yosys /usr/local/bin/yosys.orig   # only if this is still the native binary
-sudo install -m 755 scripts/tools/yosys_docker_wrapper.sh /usr/local/bin/yosys
+sudo install -m 755 env/yosys_docker_wrapper.sh /usr/local/bin/yosys
 docker pull ghcr.io/efabless/openlane2@sha256:37c3bd4ea0534a276cb2deb88d601044857bad2807b9bc5b36efe9d02c62624e
 ```
 

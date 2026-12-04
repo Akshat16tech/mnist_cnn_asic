@@ -31,7 +31,7 @@ V=$(PYTHONPATH=$PF python3 -c "import importlib.metadata as m; print(m.version('
 [ "$V" = 4.13.2 ] || fail "antlr4 from $PF is '$V', want 4.13.2"
 YV='Yosys 0.46 (git sha1 e97731b9'; printf 'pass\n' > "$W/yosys_probe.py"
 yosys -y "$W/yosys_probe.py" > "$W/yosys_probe.out" 2>&1 || fail "yosys -y probe failed (yosys_probe.out)"
-grep -q -F "$YV" "$W/yosys_probe.out" || fail "yosys -y does not report $YV; install scripts/tools/yosys_docker_wrapper.sh as yosys (yosys_probe.out)"
+grep -q -F "$YV" "$W/yosys_probe.out" || fail "yosys -y does not report $YV; install env/yosys_docker_wrapper.sh as yosys (yosys_probe.out)"
 h16() { sha256sum "$1" 2>/dev/null | cut -c1-16; }
 { echo "clone $CL HEAD $H"
   for t in openroad yosys klayout netgen python3; do p=$(command -v $t); echo "$t ${p:-missing} $(h16 "${p:-/nonexistent}")"; done
@@ -61,7 +61,7 @@ log "START signoff $ETAG from the ECO state"; fl $ETAG --from Odb.RemoveRoutingO
 RD=$CL/pnr/openlane/runs/$ETAG; [ $src = 0 ] && [ -s "$RD/final/metrics.json" ] || fail "signoff rc $src (flow.out)"
 CK=$(grep -h -E '^create_clock' "$RD"/final/sdc/*.sdc | head -n 1); log "final SDC clock: $CK"
 case "$CK" in *"-period $P "*|*"-period $P.0"*) ;; *) fail "final SDC period is not $P";; esac
-log "START hybrid Magic DRC"; ( cd "$CL" && bash scripts/magic_drc_hybrid.sh "$RD" "$W/mdrc" ) > "$W/mdrc.out" 2>&1 < /dev/null; mrc=$?
+log "START hybrid Magic DRC"; ( cd "$CL" && bash scripts/signoff/magic_drc_hybrid.sh "$RD" "$W/mdrc" ) > "$W/mdrc.out" 2>&1 < /dev/null; mrc=$?
 log "hybrid Magic DRC: $(grep -E '^(control|result|INVALID)' "$W/mdrc.out" | tr '\n' ' ')"
 [ "$mrc" = 0 ] || fail "hybrid Magic DRC rc $mrc: nonzero or missing count (mdrc.out)"
 CPD=docs/evidence/clock_period_eco2_2026-09-30; LIBD=$CL/docs/evidence/sram_corner_est_sta_2026-10-06/lib; B=sky130_sram_1kbyte_1rw1r_8x1024_8

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-forensics/checker_audit.py
+scripts/checks/checker_audit.py
 
 Introspect every MetricChecker step registered in OpenLane 2, resolve the
 threshold each one actually uses, and emit a verdict against a run's
@@ -63,11 +63,11 @@ KEY COLUMNS
 Requires the OpenLane 2 environment (it imports openlane).
 
 Usage
-  python3 forensics/checker_audit.py <run_dir>
-  python3 forensics/checker_audit.py <run_dir> --wide
-  python3 forensics/checker_audit.py <run_dir> --csv audit.csv
-  python3 forensics/checker_audit.py <run_dir> --only-gaps
-  python3 forensics/checker_audit.py <run_dir> --source Checker.HoldViolations
+  python3 scripts/checks/checker_audit.py <run_dir>
+  python3 scripts/checks/checker_audit.py <run_dir> --wide
+  python3 scripts/checks/checker_audit.py <run_dir> --csv audit.csv
+  python3 scripts/checks/checker_audit.py <run_dir> --only-gaps
+  python3 scripts/checks/checker_audit.py <run_dir> --source Checker.HoldViolations
 """
 
 from __future__ import annotations

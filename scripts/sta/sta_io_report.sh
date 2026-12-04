@@ -4,17 +4,17 @@
 # OpenLane's signoff STA reports the worst 1000 paths over all endpoints, which in
 # this design are entirely flip-flop endpoints -- output-port margins never appear.
 # This fills that gap without touching the vendored OpenLane scripts. See
-# scripts/sta_io_report.tcl and docs/DEBUG_JOURNAL.md D-012.
+# scripts/sta/sta_io_report.tcl and docs/DEBUG_JOURNAL.md D-012.
 #
 # Usage:
-#   ./scripts/sta_io_report.sh <run-tag> [corner]
+#   ./scripts/sta/sta_io_report.sh <run-tag> [corner]
 #
 # Default corner is max_ss_100C_1v60, the binding setup corner for this design.
 # Output goes to <run>/sta_io_report.<corner>.rpt and to stdout.
 
 set -euo pipefail
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 RUNS_DIR="$REPO_ROOT/pnr/openlane/runs"
 
 if [ $# -lt 1 ]; then
@@ -72,7 +72,7 @@ fi
 echo "run SDC: $SDC_FILE"
 
 export RUN_DIR CORNER SCRIPTS_DIR SDC_FILE
-sta -no_splash -exit "$REPO_ROOT/scripts/sta_io_report.tcl" | tee "$OUT"
+sta -no_splash -exit "$REPO_ROOT/scripts/sta/sta_io_report.tcl" | tee "$OUT"
 
 echo
 echo "written: $OUT"

@@ -1,6 +1,6 @@
 """Count hold buffers from each run's final netlist.
 
-    python3 hold_recount.py [--ledger forensics/ledger.csv] [--runs pnr/openlane/runs] -o forensics/hold_buf_recount.csv
+    python3 hold_recount.py [--ledger analysis/ledgers/ledger.csv] [--runs pnr/openlane/runs] -o analysis/ledgers/hold_buf_recount.csv
 
 The ledger's hold_buf_count is design__instance__count__hold_buffer, which only counts the
 cells the last hold-repair step inserted. This script counts every instance named hold<N>
@@ -24,7 +24,7 @@ def inserted(run_dir, step):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ledger", default="forensics/ledger.csv")
+    ap.add_argument("--ledger", default="analysis/ledgers/ledger.csv")
     ap.add_argument("--runs", default="pnr/openlane/runs")
     ap.add_argument("-o", "--out", required=True)
     a = ap.parse_args()

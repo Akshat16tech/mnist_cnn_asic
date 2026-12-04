@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build docs/qor.csv from forensics/ledger.csv, one row per run.
+"""Build docs/qor.csv from analysis/ledgers/ledger.csv, one row per run.
 
-Usage: python3 scripts/qor_table.py [--ledger forensics/ledger.csv]
-       [--changes forensics/qor_changes.csv] [--out docs/qor.csv]
+Usage: python3 scripts/report/qor_table.py [--ledger analysis/ledgers/ledger.csv]
+       [--changes analysis/ledgers/qor_changes.csv] [--out docs/qor.csv]
 
 Values are copied from the ledger as they are; nothing is computed. The
-"change" column comes from forensics/qor_changes.csv (run,change); runs
+"change" column comes from analysis/ledgers/qor_changes.csv (run,change); runs
 without a note get "-". Stops if a ledger column it needs is missing.
 """
 import argparse, csv, sys
@@ -20,8 +20,8 @@ COLS = [('run', 'run'), ('change', None), ('clock_ns', 'clock_period_ns'), ('cel
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('--ledger', default='forensics/ledger.csv')
-    ap.add_argument('--changes', default='forensics/qor_changes.csv')
+    ap.add_argument('--ledger', default='analysis/ledgers/ledger.csv')
+    ap.add_argument('--changes', default='analysis/ledgers/qor_changes.csv')
     ap.add_argument('--out', default='docs/qor.csv')
     a = ap.parse_args()
     rows = list(csv.DictReader(open(a.ledger, newline='')))

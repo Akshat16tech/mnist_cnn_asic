@@ -1,7 +1,7 @@
-"""Count each pattern of scripts/known_benign.txt in a run's logs and compare with recorded counts.
+"""Count each pattern of scripts/checks/known_benign.txt in a run's logs and compare with recorded counts.
 
-Usage: python3 scripts/check_benign_counts.py RUN_DIR --write FILE
-       python3 scripts/check_benign_counts.py RUN_DIR --expect FILE
+Usage: python3 scripts/checks/check_benign_counts.py RUN_DIR --write FILE
+       python3 scripts/checks/check_benign_counts.py RUN_DIR --expect FILE
 --write records the number of logs and the count of every pattern. --expect exits 1 if the
 number of logs or any pattern's count differs: a waived message that appears more often than
 recorded is a new instance and needs a look before it is allowed. Patterns with a recorded

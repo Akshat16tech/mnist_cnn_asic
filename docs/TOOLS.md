@@ -6,7 +6,7 @@ Every tool the record was built and checked with, its version, what it does here
 |---|---|---|---|
 | OpenLane 2 | 2.3.10, image ghcr.io/efabless/openlane2 sha256:37c3bd4ea0534a276cb2deb88d601044857bad2807b9bc5b36efe9d02c62624e | the flow, RTL to GDS | scripts/run_flow.sh, .github/workflows/synth.yml |
 | Yosys (inside OpenLane) | 0.46 (e97731b9dda9) | synthesis | the OpenLane image |
-| Yosys (native) | 0.65+57 (9d0cdb855) | EQY, formal, cut-point proofs, yosys-abc | docs/REPRODUCE.md, scripts/install_formal_tools.sh |
+| Yosys (native) | 0.65+57 (9d0cdb855) | EQY, formal, cut-point proofs, yosys-abc | docs/REPRODUCE.md, env/install_formal_tools.sh |
 | OpenROAD | ad808fd83c0766ab5e0401381d56d485e92b2845 | place and route, STA, power, IR and EM, pin access | scripts/env_check.sh |
 | Magic | 8.3.489 | DRC, extraction | scripts/magic_pin.sh, scripts/env_check.sh |
 | Netgen | 1.5.322 | LVS | scripts/env_check.sh |
@@ -16,7 +16,7 @@ Every tool the record was built and checked with, its version, what it does here
 | OSS-CVC | 7.00b, built from source at 1c5e043 | SDF gate-level simulation | docs/evidence/activity_power_s2b_2026-11-18/sim/env_ren.sh |
 | cocotb | 2.0.1 | testbenches | requirements.lock, .github/workflows/unit_tests.yml |
 | SymbiYosys | 0.65 | AXI slave formal proof | scripts/env_check.sh |
-| EQY | v0.68-2 (4a72eb9) | RTL to netlist equivalence | scripts/install_formal_tools.sh |
+| EQY | v0.68-2 (4a72eb9) | RTL to netlist equivalence | env/install_formal_tools.sh |
 | z3 | 4.8.12 | SMT solver for SymbiYosys | |
 | Python | 3.10.12 (CI uses 3.12) | scripts, golden model | requirements.lock |
 | sky130 PDK | open_pdks 0fe599b2afb6708d281543108caf8310912f54af, through volare | cells, SRAM macros, rules | scripts/env_check.sh |
@@ -25,7 +25,7 @@ Tools with no pin in the last column are checked only by the version printed her
 
 ## Per evidence folder
 
-docs/tools_by_folder.csv lists every evidence folder with the date it was added and each tool version its own files state; scripts/tools_by_folder.py rebuilds it. 231 folders, 73 state at least one version.
+docs/tools_by_folder.csv lists every evidence folder with the date it was added and each tool version its own files state; scripts/report/tools_by_folder.py rebuilds it. 231 folders, 73 state at least one version.
 
 Versions outside the table above:
 - Magic 8.3.621: magic_orientation_S_2026-09-27, prboundary_rootcause_2026-10-02 and floorplan_trial_flipped_srams_2026-10-06, all from before Magic was pinned to 8.3.489 (D-062); the last folder names both versions.

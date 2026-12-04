@@ -1,4 +1,4 @@
-"""Usage: python3 scripts/gen_sdc.py <commit of the files being rewritten>
+"""Usage: python3 scripts/flow/gen_sdc.py <commit of the files being rewritten>
 Rewrite the comments of syn/constraints.sdc and syn/constraints_pnr.sdc.
 Live lines (every non-blank line that does not start with #) are copied verbatim,
 in order; only comments and blank lines change. The full old text of both files

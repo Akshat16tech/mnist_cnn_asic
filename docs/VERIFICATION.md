@@ -115,7 +115,7 @@ Yosys re-encoded six state registers to one-hot during synthesis (u_fsm.state, u
   and a mutant that must fail (the AXI4-Lite row of the table below). The repo is kept
   local, so none of the three has run on GitHub on the current commits.
 
-EQY and its PDK model helper are installed by scripts/install_formal_tools.sh.
+EQY and its PDK model helper are installed by env/install_formal_tools.sh.
 
 ## Rerun rules
 

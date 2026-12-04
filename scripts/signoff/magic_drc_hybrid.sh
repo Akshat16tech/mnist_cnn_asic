@@ -1,9 +1,9 @@
 #!/bin/bash
 # Hybrid Magic DRC (LIM-17): standard cells from full .mag views, SRAMs from LEF.
-# usage: scripts/magic_drc_hybrid.sh RUN_DIR OUT_DIR [--env-only]
-. "$(dirname "$0")/magic_pin.sh" || exit 1
+# usage: scripts/signoff/magic_drc_hybrid.sh RUN_DIR OUT_DIR [--env-only]
+. "$(dirname "$0")/../magic_pin.sh" || exit 1
 set -eu
-RUN=$(readlink -f "$1"); OUT=$(readlink -f -m "$2"); ROOT=$(cd "$(dirname "$0")/.." && pwd)
+RUN=$(readlink -f "$1"); OUT=$(readlink -f -m "$2"); ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 P=$(python3 -c "import openlane,os;print(os.path.dirname(openlane.__file__))")
 [ -e "$OUT" ] && { echo "refusing: $OUT exists"; exit 2; }; mkdir -p "$OUT/reports"
 python3 - "$RUN" "$OUT" "$P" <<'PY'
@@ -18,7 +18,7 @@ open(f"{out}/_env.tcl", 'w').write(''.join(f'set ::env({k}) "{v}"\n' for k, v in
 PY
 [ "${3:-}" = "--env-only" ] && exit 0
 PR=$(python3 -c "import json;print(json.load(open('$RUN/resolved.json'))['PDK_ROOT'])")
-( cd "$OUT" && env MAGTYPE=mag PDK_ROOT="$PR" STEP_DIR="$OUT" SCRIPTS_DIR="$P/scripts" _TCL_ENV_IN="$OUT/_env.tcl" _MAGIC_SCRIPT="$ROOT/scripts/magic/drc_hybrid.tcl" \
+( cd "$OUT" && env MAGTYPE=mag PDK_ROOT="$PR" STEP_DIR="$OUT" SCRIPTS_DIR="$P/scripts" _TCL_ENV_IN="$OUT/_env.tcl" _MAGIC_SCRIPT="$ROOT/scripts/signoff/drc_hybrid.tcl" \
   EXTRA_LEFS= EXTRA_GDS_FILES= __MACRO_GDS= magic -dnull -noconsole -rcfile "$ROOT/pnr/openlane/sky130A.magicrc" "$P/scripts/magic/wrapper.tcl" < /dev/null > "$OUT/magic.log" 2>&1 )
 TAP=$(grep -B1 '^HYBRID tap view' "$OUT/magic.log" | head -1); CNT=$(grep -oE 'COUNT: [0-9]+' "$OUT/reports/drc_violations.magic.rpt" | head -1)
 case "$TAP" in */sky130_fd_sc_hd/mag) echo "control: tap cell from full mag view";; *) echo "INVALID: tap view '$TAP'"; exit 3;; esac

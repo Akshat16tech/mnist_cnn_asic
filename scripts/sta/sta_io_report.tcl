@@ -9,7 +9,7 @@
 # not clean -- see docs/DEBUG_JOURNAL.md D-012.
 #
 # Editing the vendored corner.tcl would put a signoff input outside the repo
-# (which scripts/check_sources.sh exists to prevent) and would be lost on any
+# (which scripts/checks/check_sources.sh exists to prevent) and would be lost on any
 # OpenLane reinstall. This runs standalone against a finished run instead.
 #
 # HOW IT WORKS
@@ -19,10 +19,10 @@
 # guaranteed identical to what signoff used. Only the reporting differs.
 #
 # USAGE
-#   ./scripts/sta_io_report.sh <run-tag> [corner]
+#   ./scripts/sta/sta_io_report.sh <run-tag> [corner]
 
 if { ![info exists ::env(RUN_DIR)] || ![info exists ::env(CORNER)] } {
-    puts "ERROR: RUN_DIR and CORNER must be set (use scripts/sta_io_report.sh)"
+    puts "ERROR: RUN_DIR and CORNER must be set (use scripts/sta/sta_io_report.sh)"
     exit 1
 }
 
