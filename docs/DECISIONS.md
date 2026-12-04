@@ -10,7 +10,7 @@ Three prefixes:
 - `REF-nn` a claim of mine that turned out to be wrong, and the evidence that killed it
 - `LIM-nn` a limitation I could not remove, stated rather than hidden
 
-`D-nnn` references point at `docs/DEBUG_JOURNAL.md`, which keeps its own numbering.
+`D-nnn` references point at `docs/journal/DEBUG_JOURNAL.md`, which keeps its own numbering.
 Where a journal entry turned into a decision, the ID map below says which.
 
 Each entry is dated, and its numbers are for the run or netlist it names, not for
