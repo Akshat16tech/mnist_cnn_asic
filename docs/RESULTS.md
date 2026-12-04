@@ -1,6 +1,6 @@
 # Results
 
-Layout of record: p119_final_t1550_s2b, clock 15.5 ns (64.5 MHz), built from the RTL with the AXI fix. Every number on this page comes from the evidence folder named in its section, under docs/evidence. The page for the earlier 19 ns layout p63_19ns_eco is docs/RESULTS_19ns_p63.md.
+Layout of record: p119_final_t1550_s2b, clock 15.5 ns (64.5 MHz), built from the RTL with the AXI fix. Every number on this page comes from the evidence folder named in its section, under docs/evidence. The page for the earlier 19 ns layout p63_19ns_eco is docs/history/RESULTS_19ns_p63.md.
 
 ## Design
 

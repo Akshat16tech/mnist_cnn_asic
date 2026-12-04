@@ -33,7 +33,7 @@ if {[info exists ::env(ECO_SWAPS)] && [string trim $::env(ECO_SWAPS)] ne ""} {
   set_global_routing_layer_adjustment * 0.3
   foreach {l a} {li1 0.99 met1 0.3 met2 0.3 met3 0.3 met4 0.3 met5 0.3} { set_global_routing_layer_adjustment $l $a }
   set_macro_extension 0
-  set inc 0; set e "off: swapMaster crashes in the incremental GRT callback, docs/DEBUG_JOURNAL.md D-041"
+  set inc 0; set e "off: swapMaster crashes in the incremental GRT callback, docs/journal/DEBUG_JOURNAL.md D-041"
   if {!$inc} { say "incremental GRT not available ($e); full GRT after the swap" }
   foreach {iname mname} $::env(ECO_SWAPS) {
     set inst [[ord::get_db_block] findInst $iname]; set m [[ord::get_db] findMaster $mname]

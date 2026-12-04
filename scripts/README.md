@@ -7,7 +7,7 @@
 | Signoff checks | signoff/pack_a (database, DRC and STA checks), signoff/pack_b (timing tables, minimum period), signoff/pack_c (IR drop, EM, density), signoff/magic_drc_hybrid.sh with signoff/drc_hybrid.tcl, checks/magic_log_check.py, sta/body_19ns.tcl, sta/sta_io_report.* |
 | Equivalence | signoff/run_eqy.sh, ../env/install_formal_tools.sh |
 | Floorplan and routing analysis | report/congestion_split.py, report/congestion_bands.py, report/fp_pin_map.py, report/parse_spef.py |
-| Records | report/qor_table.py (docs/qor.csv from the ledger), flow/gen_signoff.py, flow/gen_sdc.py (one-off SDC comment rewrite of 2026-10-08), checks/gds_fingerprint.py, checks/gds_strnames.py |
+| Records | report/qor_table.py (analysis/qor/qor.csv from the ledger), flow/gen_signoff.py, flow/gen_sdc.py (one-off SDC comment rewrite of 2026-10-08), checks/gds_fingerprint.py, checks/gds_strnames.py |
 | Checks on the repo | ci/check_synth.py (CI pass criteria), checks/check_readme_sources.py (every README number found in the file it cites), checks/check_sources.sh, checks/flow_guard.py, checks/known_benign.txt |
 | Long runs on the laptop | run/ (guarded launcher, power watcher, keep-awake; run/README.md) |
 

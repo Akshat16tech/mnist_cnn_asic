@@ -28,7 +28,7 @@ What it does not cover is listed, worst first, under Known limits below.
 4. docs/DECISIONS.md, the short decision table, then the decisions, retractions (REF) and limits (LIM) in full.
 5. docs/WAIVERS.md, what is open or bounded, with the bound.
 
-For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTATION, VERIFICATION, MODEL, REPRODUCE, TOOLS, OPEN_SOURCE_LIMITS, NEXT, BRINGUP and GLOSSARY under docs/. The working records are DEBUG_JOURNAL.md, PROBLEMS_SOLVED.md and docs/evidence, one folder per measurement; pages for the earlier 19 ns layout are RESULTS_19ns_p63.md and docs/history.
+For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTATION, VERIFICATION, MODEL, REPRODUCE, TOOLS, OPEN_SOURCE_LIMITS, REDESIGN, BRINGUP and GLOSSARY under docs/. The working records are docs/journal/DEBUG_JOURNAL.md, docs/journal/PROBLEMS_SOLVED.md and docs/evidence, one folder per measurement; pages for the earlier 19 ns layout are docs/history/RESULTS_19ns_p63.md and docs/history.
 
 ## Numbers
 
@@ -113,7 +113,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 10. 2,810 hold-fix cells, 9.5 % of the standard-cell area.
 11. The earlier 19 ns layout (tag signoff-19ns-2026-10-15) has the old AXI slave that drops a write when AW and W arrive in different cycles. The layout of record has the fix.
 
-What I would do differently, and the next version, are in docs/NEXT.md. How each step compares with a commercial signoff flow is in docs/OPEN_SOURCE_LIMITS.md.
+What I would do differently, and the next version, are in docs/REDESIGN.md. How each step compares with a commercial signoff flow is in docs/OPEN_SOURCE_LIMITS.md.
 
 ## Reproduce
 

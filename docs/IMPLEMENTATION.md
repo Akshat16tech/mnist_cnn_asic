@@ -4,7 +4,7 @@ How the layout of record p119_final_t1550_s2b was built: the flow, every setting
 instead of left at its default, and the post-route ECO. The flow reads
 pnr/openlane/config_final_t1550.json; what the run read is compared key by key in
 config_provenance_s2b_2026-11-21. Results are in docs/RESULTS.md. The earlier 19 ns layout,
-p63_19ns_eco, is described in docs/RESULTS_19ns_p63.md and rebuilt with
+p63_19ns_eco, is described in docs/history/RESULTS_19ns_p63.md and rebuilt with
 scripts/reproduce_19ns.sh.
 
 ## Flow

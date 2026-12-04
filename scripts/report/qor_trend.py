@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Plot QoR trends from docs/qor.csv in ledger order.
+"""Plot QoR trends from analysis/qor/qor.csv in ledger order.
 
-Usage: python3 scripts/report/qor_trend.py [--qor docs/qor.csv] [--out docs/qor_trend.png]
+Usage: python3 scripts/report/qor_trend.py [--qor analysis/qor/qor.csv] [--out analysis/qor/qor_trend.png]
 
-Four panels share the x axis, the run's position in docs/qor.csv (ledger order):
+Four panels share the x axis, the run's position in analysis/qor/qor.csv (ledger order):
 clock period, worst setup slack, worst hold slack and cell count. A run with no value
 in a panel (stopped before that step) is left out of that panel only. Each panel has a
 fixed range (CLIP); a value outside it is drawn as a triangle on the edge, the panel
@@ -28,8 +28,8 @@ def num(x):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--qor', default='docs/qor.csv')
-    ap.add_argument('--out', default='docs/qor_trend.png')
+    ap.add_argument('--qor', default='analysis/qor/qor.csv')
+    ap.add_argument('--out', default='analysis/qor/qor_trend.png')
     a = ap.parse_args()
     rows = list(csv.DictReader(open(a.qor)))
     last = len(rows) - 1

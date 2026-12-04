@@ -6,7 +6,7 @@
 # reporting. Its max.rpt/min.rpt are `report_checks -group_count 1000` over ALL
 # endpoints; in this design the worst 1000 of both are entirely flip-flop
 # endpoints, so output-port margins never appear. They are therefore *unmeasured*,
-# not clean -- see docs/DEBUG_JOURNAL.md D-012.
+# not clean -- see docs/journal/DEBUG_JOURNAL.md D-012.
 #
 # Editing the vendored corner.tcl would put a signoff input outside the repo
 # (which scripts/checks/check_sources.sh exists to prevent) and would be lost on any

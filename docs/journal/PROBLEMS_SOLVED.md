@@ -1,6 +1,6 @@
 # Problems found and how they were closed
 
-One row per problem met while taking this block from RTL to signoff. Each row links to the entry that holds the measurement, the wrong first guesses and the evidence files. D-nnn entries are in [DEBUG_JOURNAL.md](DEBUG_JOURNAL.md); REF, DEC and LIM entries are in [DECISIONS.md](DECISIONS.md).
+One row per problem met while taking this block from RTL to signoff. Each row links to the entry that holds the measurement, the wrong first guesses and the evidence files. D-nnn entries are in [DEBUG_JOURNAL.md](DEBUG_JOURNAL.md); REF, DEC and LIM entries are in [DECISIONS.md](../DECISIONS.md).
 
 ## Architecture and routing
 

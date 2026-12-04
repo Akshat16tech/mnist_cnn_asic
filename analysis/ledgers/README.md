@@ -9,7 +9,7 @@ correction is a new row that says what it corrects.
 | scripts/checks/run_ledger.py | Builds ledger rows from run folders (`scripts/checks/run_ledger.py RUN_DIR --extra-config KEYS -o OUT`) |
 | evidence_ledger.csv | One row per evidence item: date, path, the commit that added it, sha256, the code that produced it, the runs it cites |
 | netlist_sha256.csv | sha256 of each synthesized netlist, keyed by run name (DECISIONS.md DEC-11) |
-| qor_changes.csv | One-line change notes per run for docs/qor.csv (scripts/report/qor_table.py) |
+| qor_changes.csv | One-line change notes per run for analysis/qor/qor.csv (scripts/report/qor_table.py) |
 | metric_keys.txt | Metric key list used by scripts/checks/run_ledger.py |
 | scripts/checks/checker_audit.py | Audits the flow's checker verdicts per corner (docs/history/FINDINGS.md, section 4) |
 | scripts/checks/hold_recount.py | Counts hold buffers from each run's final netlist and from the RSZ-0032 lines of the post-CTS and post-GRT repair steps; the ledger's hold_buf_count only counts the last repair step |

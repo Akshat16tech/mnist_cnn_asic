@@ -11,7 +11,7 @@ follow, and the list of what has to exist before a tape-out.
 | Caravel wrapper, top-level STA, shuttle precheck | not done | DEC-15 |
 | Metal fill and minimum density | not run; maximum density 0 items | W-DENSITY |
 | SRAM timing at SS and FF | estimate libraries, not characterization | LIM-01 |
-| Scan and memory BIST | not in this version | DEC-14, docs/NEXT.md |
+| Scan and memory BIST | not in this version | DEC-14, docs/REDESIGN.md |
 | Clock domains | one clock; the host must share it, there is no CDC | DEC-18 |
 | Reset | asynchronous assert, release through 2 flops; recovery and removal not timed | W-RSTSYNC |
 | Cold corner | specified at 16.6 ns at -40 C and 1.60 V | DEC-21 |

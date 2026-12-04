@@ -44,5 +44,5 @@ GRT_LAYER_ADJUSTMENTS is 0.99 on li1 and 0.3 on met1 to met5, set in config_fina
 
 ## Open
 
-- The die of record is smaller than every die trial in docs/qor.csv; no run was made below it (die_size_record_2026-11-20).
+- The die of record is smaller than every die trial in analysis/qor/qor.csv; no run was made below it (die_size_record_2026-11-20).
 - The weight and image rows still leave some met4 straps without a via to met5 where a strap ends near a macro edge (PDN-0110 warnings); every VDD and VSS shape is connected (D-072).
