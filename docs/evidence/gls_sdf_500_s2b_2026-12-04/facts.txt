@@ -1,0 +1,23 @@
+max_ss_100C_1v60 at 15.5 ns: 500 of 500 images MATCH in the row of record | source: result.csv, field result (MATCH token), latest MATCH row per image
+max_ss_100C_1v60: record rows with timing_violations above 0: 0; over all 500 rows: 0 | source: result.csv, field timing_violations
+max_ss_100C_1v60: record rows with x_reads above 0: 0 | source: result.csv, field result, x_reads=
+max_ss_100C_1v60: polls values {'69527': 500} | source: result.csv, field result, polls=
+max_ss_100C_1v60: time_ns=5485831000 on 500 rows, that is 5.486 ms simulated (value in ps) | source: result.csv, field result, time_ns=; tb_gls.v line 1 and line 77
+max_ss_100C_1v60: sim_s median 2005.5 s, max 3139.0 s over 500 MATCH rows of record | source: result.csv, field sim_s
+max_ss_100C_1v60: first start 2026-11-22 13:06:46, last end 2026-12-04 07:03:29 | source: result.csv, fields start and end
+max_ss_100C_1v60: 0 images have more than one row (reruns) | source: result.csv, count of rows per image
+min_ff_n40C_1v95 at 15.5 ns: 499 of 500 images MATCH in the row of record | source: result.csv, field result (MATCH token), latest MATCH row per image
+min_ff_n40C_1v95: images without a MATCH row: [180] | source: result.csv, field result
+min_ff_n40C_1v95: record rows with timing_violations above 0: 0; over all 502 rows: 0 | source: result.csv, field timing_violations
+min_ff_n40C_1v95: record rows with x_reads above 0: 0 | source: result.csv, field result, x_reads=
+min_ff_n40C_1v95: polls values {'69527': 499, 'none': 1} | source: result.csv, field result, polls=
+min_ff_n40C_1v95: time_ns=5485831000 on 499 rows, that is 5.486 ms simulated (value in ps) | source: result.csv, field result, time_ns=; tb_gls.v line 1 and line 77
+min_ff_n40C_1v95: sim_s median 1967.0 s, max 2877.0 s over 499 MATCH rows of record | source: result.csv, field sim_s
+min_ff_n40C_1v95: first start 2026-11-23 22:05:34, last end 2026-12-04 12:15:36 | source: result.csv, fields start and end
+min_ff_n40C_1v95: 2 images have more than one row (reruns) | source: result.csv, count of rows per image
+rows outside the sweep, not counted: {'nosdf': 2, 'sdf:max_ss_100C_1v60@14.0': 1} | source: result.csv, field mode
+min_ff_n40C_1v95 image 180: 2 rows, 0 with MATCH, result fields ['none', 'none'], csv lines [362, 388] | source: result.csv, field result; excerpts/img180.txt
+those 2 rows name no image; they are attached to image 180 because it is the only min_ff image in 0 to 499 with no row and they are the only 2 min_ff rows that name no image | source: result.csv, fields mode and result
+tb_gls.v is identical in 1013 of 1013 run folders (1 distinct sha256) | source: tb_sha.txt
+tb_gls.v line 1: `timescale 1ns/1ps ; line 77: (res[3:0] == EXPECT) ? "MATCH" : "MISMATCH", c, xreads, $time, res); $fflush; | source: tb_gls.v of run3_sdf_max_ss_100C_1v60_15.5_img0, in a local run folder
+The 1013 in line 21 counts the _15.5_ run folders: the 1000 of the sweep and 13 others (9 stopped runs restarted under the same image, the image 180 crash, the first image 181 attempt, and images 23 and 47 killed at the memory cap), listed in excerpts/extra_run_folders.txt. Three more folders outside the 15.5 ns SDF sweep use the same testbench, 1016 in all: run3_nosdf_ud_img1 (unit delay without +define+FUNCTIONAL, image 1 MISMATCH with x_reads 1), run3_nosdf_ud_fn_img1 (unit delay with +define+FUNCTIONAL, image 1 MATCH, the setup of gls_ud_500_s2b_2026-11-26) and run3_sdf_max_ss_100C_1v60_14.0_p14_img1 (max_ss SDF at 14.0 ns, the negative control G4 of ledger_checks_s2b_2026-12-01b, image 1 MISMATCH with x_reads 1 and 3512 timing violations). | source: excerpts/extra_run_folders.txt, tb_sha.txt, compile defines of the three folders

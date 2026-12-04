@@ -1,0 +1,13 @@
+source /home/ak_4682/s_v11b/run3_sdf_max_ss_100C_1v60_15.5_img0/compile.log
+SDF errors 2340
+lines naming the library copy 0
+   704 [N] unable to match (TIMINGCHECK (HOLD in type skyN_sram_Nkbyte_NrwNr_NxN_N - no specify section
+   704 [N] unable to match (TIMINGCHECK (SETUP in type skyN_sram_Nkbyte_NrwNr_NxN_N - no specify section
+   352 [N] no module skyN_sram_Nkbyte_NrwNr_NxN_N timing check matches SDF (TIMINGCHECK (HOLD) - also tried matching $setuphold in Verilog source
+   352 [N] no module skyN_sram_Nkbyte_NrwNr_NxN_N timing check matches SDF (TIMINGCHECK (SETUP) - also tried matching $setuphold in Verilog source
+   176 [N] unable to match (IOPATH in type skyN_sram_Nkbyte_NrwNr_NxN_N - no specify section
+    44 [N] unable to match (TIMINGCHECK (WIDTH in type skyN_sram_Nkbyte_NrwNr_NxN_N - no specify section
+     2 [N] no module skyN_fd_sc_hd__dfstp_N timing check matches SDF (TIMINGCHECK (REMOVAL)
+     2 [N] no module skyN_fd_sc_hd__dfstp_N timing check matches SDF (TIMINGCHECK (REMOVAL) - also tried matching $recrem in Verilog source
+     2 [N] no module skyN_fd_sc_hd__dfstp_N timing check matches SDF (TIMINGCHECK (RECOVERY)
+     2 [N] no module skyN_fd_sc_hd__dfstp_N timing check matches SDF (TIMINGCHECK (RECOVERY) - also tried matching $recrem in Verilog source

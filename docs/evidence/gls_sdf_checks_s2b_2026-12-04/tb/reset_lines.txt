@@ -1,0 +1,7 @@
+tb_gls.v sha256 6a43173925b5a8f555b8f8f3c1dea8c1ead91b78ad0eb30705130508bbd43900
+7: `ifndef TPERIOD
+8: `define TPERIOD 30.0
+10:   parameter real T = `TPERIOD, TIN = 1.0, TS = 1.0;
+18:   reg clk = 0, rst = 1;
+26:   always #(T / 2) clk = ~clk;
+64:     repeat (8) @(posedge clk); #TIN; rst = 0; repeat (2) @(posedge clk);

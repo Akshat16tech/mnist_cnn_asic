@@ -1,0 +1,30 @@
+48549c48549,48550
+< $recrem ( posedge SET_B , posedge CLK , 0:0:0 , 0:0:0 , notifier , awake , awake , SET_B_delayed , CLK_delayed ) ;
+---
+> $recovery ( posedge SET_B , posedge CLK , 0 , notifier ) ; // GLS copy: split from $recrem so SDF RECOVERY annotates
+> $removal ( posedge SET_B , posedge CLK , 0 , notifier ) ; // GLS copy: split from $recrem so SDF REMOVAL annotates
+48706c48707,48708
+< $recrem ( posedge SET_B , posedge CLK , 0:0:0 , 0:0:0 , notifier , awake , awake , SET_B_delayed , CLK_delayed ) ;
+---
+> $recovery ( posedge SET_B , posedge CLK , 0 , notifier ) ; // GLS copy: split from $recrem so SDF RECOVERY annotates
+> $removal ( posedge SET_B , posedge CLK , 0 , notifier ) ; // GLS copy: split from $recrem so SDF REMOVAL annotates
+48913c48915,48916
+< $recrem ( posedge SET_B , posedge CLK , 0:0:0 , 0:0:0 , notifier , awake , awake , SET_B_delayed , CLK_delayed ) ;
+---
+> $recovery ( posedge SET_B , posedge CLK , 0 , notifier ) ; // GLS copy: split from $recrem so SDF RECOVERY annotates
+> $removal ( posedge SET_B , posedge CLK , 0 , notifier ) ; // GLS copy: split from $recrem so SDF REMOVAL annotates
+49070c49073,49074
+< $recrem ( posedge SET_B , posedge CLK , 0:0:0 , 0:0:0 , notifier , awake , awake , SET_B_delayed , CLK_delayed ) ;
+---
+> $recovery ( posedge SET_B , posedge CLK , 0 , notifier ) ; // GLS copy: split from $recrem so SDF RECOVERY annotates
+> $removal ( posedge SET_B , posedge CLK , 0 , notifier ) ; // GLS copy: split from $recrem so SDF REMOVAL annotates
+49277c49281,49282
+< $recrem ( posedge SET_B , posedge CLK , 0:0:0 , 0:0:0 , notifier , awake , awake , SET_B_delayed , CLK_delayed ) ;
+---
+> $recovery ( posedge SET_B , posedge CLK , 0 , notifier ) ; // GLS copy: split from $recrem so SDF RECOVERY annotates
+> $removal ( posedge SET_B , posedge CLK , 0 , notifier ) ; // GLS copy: split from $recrem so SDF REMOVAL annotates
+49434c49439,49440
+< $recrem ( posedge SET_B , posedge CLK , 0:0:0 , 0:0:0 , notifier , awake , awake , SET_B_delayed , CLK_delayed ) ;
+---
+> $recovery ( posedge SET_B , posedge CLK , 0 , notifier ) ; // GLS copy: split from $recrem so SDF RECOVERY annotates
+> $removal ( posedge SET_B , posedge CLK , 0 , notifier ) ; // GLS copy: split from $recrem so SDF REMOVAL annotates

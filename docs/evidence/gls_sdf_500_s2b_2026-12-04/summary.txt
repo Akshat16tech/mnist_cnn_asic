@@ -1,0 +1,25 @@
+corner max_ss_100C_1v60 (mode sdf:max_ss_100C_1v60@15.5)
+  images without any row 0 []; rows naming no image, not attached 0
+  csv rows 500, images 500, images with more than one row 0 (rows naming no image not counted)
+  unique MATCH 500, non-MATCH 0 []
+  record rows with timing_violations above 0: 0 (all rows: 0)
+  record rows with x_reads above 0: 0
+  distinct polls: {'69527': 500}
+  distinct time_ns: {'5485831000': 500}
+  first start 2026-11-22 13:06:46, last end 2026-12-04 07:03:29 (string order)
+  sim_s over MATCH rows of record: median 2005.5, max 3139.0, n 500
+
+corner min_ff_n40C_1v95 (mode sdf:min_ff_n40C_1v95@15.5)
+  images without any row 0 []; rows naming no image, not attached 0
+  csv rows 502, images 500, images with more than one row 2 (rows naming no image not counted)
+  unique MATCH 499, non-MATCH 1 [180]
+  record rows with timing_violations above 0: 0 (all rows: 0)
+  record rows with x_reads above 0: 0
+  distinct polls: {'69527': 499, 'none': 1}
+  distinct time_ns: {'5485831000': 499, 'none': 1}
+  first start 2026-11-23 22:05:34, last end 2026-12-04 12:15:36 (string order)
+  sim_s over MATCH rows of record: median 1967.0, max 2877.0, n 499
+
+rows outside the sweep: {'nosdf': 2, 'sdf:max_ss_100C_1v60@14.0': 1}
+image 180 min_ff rows without MATCH: 2 (lines [362, 388])
+tb_gls.v: 1013 run folders, distinct sha256 1 {'6a43173925b5a8f555b8f8f3c1dea8c1ead91b78ad0eb30705130508bbd43900': 1013}
