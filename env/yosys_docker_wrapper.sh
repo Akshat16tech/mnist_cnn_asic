@@ -4,7 +4,7 @@
 # openlane2 2.3.10 image, pinned by digest so a re-pushed tag cannot change the tool. Every other call runs the
 # native Yosys given by YOSYS_NATIVE (default /usr/local/bin/yosys.orig).
 # Install once, as root, after moving the native binary to /usr/local/bin/yosys.orig:
-#   install -m 755 scripts/tools/yosys_docker_wrapper.sh /usr/local/bin/yosys
+#   install -m 755 env/yosys_docker_wrapper.sh /usr/local/bin/yosys
 # Only paths under $HOME, plus YOSYS_EXTRA_MOUNT if set, are visible inside the container.
 # scripts/reproduce_19ns.sh stops before the flow unless `yosys -y` reports Yosys 0.46 (git sha1 e97731b9).
 set -u
