@@ -1,0 +1,10 @@
+ $removal((posedge SET_B):117412 ps, (posedge CLK):117435 ps, 101 ps);
+**/home/ak_4682/scratch/gls_sram/sky130_fd_sc_hd_tied_gls.v(48707) WARN** now 117435 ps [566] timing violation in tb.dut._29161_ (diff. 23 ps)
+ $recovery((posedge SET_B):117412 ps, (posedge CLK):117435 ps, 88 ps);
+146000 xlist c-1: 501 X flops
+147000 reset released; loading 784 pixels
+97426000 start written
+97504000 poll 0
+1647504000 poll 20000
+3197504000 poll 40000
+4747504000 poll 60000
