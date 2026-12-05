@@ -1,0 +1,220 @@
+Breakpoint 1 at 0x403da0
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, 0x0000000000403da0 in main ()
+
+== at main, arming 4 watchpoints
+Hardware watchpoint 2: -location *(unsigned long *)0x306ead0
+Hardware watchpoint 3: -location *(unsigned long *)0x306eae8
+Hardware watchpoint 4: -location *(unsigned long *)0x306eaf0
+Hardware watchpoint 5: -location *(unsigned long *)0x2ada768
+Num     Type           Disp Enb Address            What
+2       hw watchpoint  keep y                      -location *(unsigned long *)0x306ead0
+	stop only if *(unsigned long *)&__simtime == 5304590582
+        printf "\n== hit: E etime\n"
+        dumpall
+        continue
+3       hw watchpoint  keep y                      -location *(unsigned long *)0x306eae8
+	stop only if *(unsigned long *)&__simtime == 5304590582
+        printf "\n== hit: E tenxtp\n"
+        dumpall
+        continue
+4       hw watchpoint  keep y                      -location *(unsigned long *)0x306eaf0
+	stop only if *(unsigned long *)&__simtime == 5304590582
+        printf "\n== hit: E teprevp\n"
+        dumpall
+        continue
+5       hw watchpoint  keep y                      -location *(unsigned long *)0x2ada768
+	stop only if *(unsigned long *)&__simtime == 5304590582
+        printf "\n== hit: P tenxtp\n"
+        dumpall
+        continue
+
+Hardware watchpoint 2: -location *(unsigned long *)0x306ead0
+
+Old value = 5279790758
+New value = 5304590582
+0x0000000000563438 in __asl_sched_scalar_mipd_is16v1 ()
+
+== hit: E etime
+simtime 5304590582 pc 0x563438
+__asl_sched_scalar_mipd_is16v1 + 104 in section .text of /home/ak_4682/s_gdb/img180d/cvcsim
+#0  0x0000000000563438 in __asl_sched_scalar_mipd_is16v1 ()
+#1  0x0000000000ab0b61 in PROCESS_NCHG_25548 ()
+#2  0x0000000000000000 in ?? ()
+p0_hdrp 0x2ada720 p0_endp 0x2ada720 cur_tevp 0x0 cur_te_endp 0x0 free_pnd0 0xc919b8
+E 0x306eaa0: etime 5304590582 trigger 0 tenxtp 0x306fa10 teprevp 0x2ada720
+P 0x2ada720: etime 5304590582 trigger 1 tenxtp 0x306eaa0 teprevp 0x2d0df70
+
+Hardware watchpoint 3: -location *(unsigned long *)0x306eae8
+
+Old value = 50788880
+New value = 13179320
+0x00000000005634e7 in __asl_sched_scalar_mipd_is16v1 ()
+
+== hit: E tenxtp
+simtime 5304590582 pc 0x5634e7
+__asl_sched_scalar_mipd_is16v1 + 279 in section .text of /home/ak_4682/s_gdb/img180d/cvcsim
+#0  0x00000000005634e7 in __asl_sched_scalar_mipd_is16v1 ()
+#1  0x0000000000ab0b61 in PROCESS_NCHG_25548 ()
+#2  0x0000000000000000 in ?? ()
+p0_hdrp 0x2ada720 p0_endp 0x306eaa0 cur_tevp 0x0 cur_te_endp 0x0 free_pnd0 0xc919b8
+E 0x306eaa0: etime 5304590582 trigger 1 tenxtp 0xc919b8 teprevp 0x2ada720
+P 0x2ada720: etime 5304590582 trigger 1 tenxtp 0x306eaa0 teprevp 0x2d0df70
+
+Hardware watchpoint 4: -location *(unsigned long *)0x306eaf0
+
+Old value = 44934944
+New value = 47243120
+0x000000000055b19a in linkout_cur_time ()
+
+== hit: E teprevp
+simtime 5304590582 pc 0x55b19a
+linkout_cur_time + 186 in section .text of /home/ak_4682/s_gdb/img180d/cvcsim
+#0  0x000000000055b19a in linkout_cur_time ()
+#1  0x00000000005634fe in __asl_sched_scalar_mipd_is16v1 ()
+#2  0x0000000000a38e91 in PROCESS_NCHG_24964 ()
+#3  0x0000000000000000 in ?? ()
+p0_hdrp 0x2ada720 p0_endp 0x306eaa0 cur_tevp 0x0 cur_te_endp 0x0 free_pnd0 0xc919b8
+E 0x306eaa0: etime 5304590582 trigger 1 tenxtp 0xc919b8 teprevp 0x2d0df70
+P 0x2ada720: etime 5304590582 trigger 0 tenxtp 0x306eaa0 teprevp 0x2d0df70
+
+Hardware watchpoint 5: -location *(unsigned long *)0x2ada768
+
+Old value = 50784928
+New value = 0
+0x000000000056345e in __asl_sched_scalar_mipd_is16v1 ()
+
+== hit: P tenxtp
+simtime 5304590582 pc 0x56345e
+__asl_sched_scalar_mipd_is16v1 + 142 in section .text of /home/ak_4682/s_gdb/img180d/cvcsim
+#0  0x000000000056345e in __asl_sched_scalar_mipd_is16v1 ()
+#1  0x0000000000a38e91 in PROCESS_NCHG_24964 ()
+#2  0x0000000000000000 in ?? ()
+p0_hdrp 0x2ada720 p0_endp 0x306eaa0 cur_tevp 0x0 cur_te_endp 0x0 free_pnd0 0xc919b8
+E 0x306eaa0: etime 5304590582 trigger 1 tenxtp 0xc919b8 teprevp 0x2d0df70
+P 0x2ada720: etime 5304590583 trigger 1 tenxtp 0x0 teprevp 0x0
+
+Hardware watchpoint 2: -location *(unsigned long *)0x306ead0
+
+Old value = 5304590582
+New value = 5304590583
+0x0000000000563509 in __asl_sched_scalar_mipd_is16v1 ()
+
+== hit: E etime
+simtime 5304590582 pc 0x563509
+__asl_sched_scalar_mipd_is16v1 + 313 in section .text of /home/ak_4682/s_gdb/img180d/cvcsim
+#0  0x0000000000563509 in __asl_sched_scalar_mipd_is16v1 ()
+#1  0x0000000000ab0b61 in PROCESS_NCHG_25548 ()
+#2  0x0000000000000000 in ?? ()
+p0_hdrp 0x2ada720 p0_endp 0x2d0df70 cur_tevp 0x0 cur_te_endp 0x0 free_pnd0 0xc919b8
+E 0x306eaa0: etime 5304590583 trigger 0 tenxtp 0xc919b8 teprevp 0x2d0df70
+P 0x2ada720: etime 5304590583 trigger 1 tenxtp 0x0 teprevp 0x17ac9f0
+
+Hardware watchpoint 4: -location *(unsigned long *)0x306eaf0
+
+Old value = 47243120
+New value = 0
+0x0000000000563519 in __asl_sched_scalar_mipd_is16v1 ()
+
+== hit: E teprevp
+simtime 5304590582 pc 0x563519
+__asl_sched_scalar_mipd_is16v1 + 329 in section .text of /home/ak_4682/s_gdb/img180d/cvcsim
+#0  0x0000000000563519 in __asl_sched_scalar_mipd_is16v1 ()
+#1  0x0000000000ab0b61 in PROCESS_NCHG_25548 ()
+#2  0x0000000000000000 in ?? ()
+p0_hdrp 0x2ada720 p0_endp 0x2d0df70 cur_tevp 0x0 cur_te_endp 0x0 free_pnd0 0xc919b8
+E 0x306eaa0: etime 5304590583 trigger 1 tenxtp 0xc919b8 teprevp 0x0
+P 0x2ada720: etime 5304590583 trigger 1 tenxtp 0x0 teprevp 0x17ac9f0
+
+Hardware watchpoint 3: -location *(unsigned long *)0x306eae8
+
+Old value = 13179320
+New value = 0
+0x000000000056345e in __asl_sched_scalar_mipd_is16v1 ()
+
+== hit: E tenxtp
+simtime 5304590582 pc 0x56345e
+__asl_sched_scalar_mipd_is16v1 + 142 in section .text of /home/ak_4682/s_gdb/img180d/cvcsim
+#0  0x000000000056345e in __asl_sched_scalar_mipd_is16v1 ()
+#1  0x0000000000ab0b61 in PROCESS_NCHG_25548 ()
+#2  0x0000000000000000 in ?? ()
+p0_hdrp 0x2ada720 p0_endp 0x2d0df70 cur_tevp 0x0 cur_te_endp 0x0 free_pnd0 0xc919b8
+E 0x306eaa0: etime 5304590583 trigger 1 tenxtp 0x0 teprevp 0x0
+P 0x2ada720: etime 5304590583 trigger 1 tenxtp 0x0 teprevp 0x17ac9f0
+
+Hardware watchpoint 5: -location *(unsigned long *)0x2ada768
+
+Old value = 0
+New value = 50784928
+0x00000000005634ad in __asl_sched_scalar_mipd_is16v1 ()
+
+== hit: P tenxtp
+simtime 5304590582 pc 0x5634ad
+__asl_sched_scalar_mipd_is16v1 + 221 in section .text of /home/ak_4682/s_gdb/img180d/cvcsim
+#0  0x00000000005634ad in __asl_sched_scalar_mipd_is16v1 ()
+#1  0x0000000000ab0b61 in PROCESS_NCHG_25548 ()
+#2  0x0000000000000000 in ?? ()
+p0_hdrp 0x2ada720 p0_endp 0x2d0df70 cur_tevp 0x0 cur_te_endp 0x0 free_pnd0 0xc919b8
+E 0x306eaa0: etime 5304590583 trigger 1 tenxtp 0x0 teprevp 0x0
+P 0x2ada720: etime 5304590583 trigger 1 tenxtp 0x306eaa0 teprevp 0x17ac9f0
+
+Hardware watchpoint 4: -location *(unsigned long *)0x306eaf0
+
+Old value = 0
+New value = 44934944
+0x00000000005634b1 in __asl_sched_scalar_mipd_is16v1 ()
+
+== hit: E teprevp
+simtime 5304590582 pc 0x5634b1
+__asl_sched_scalar_mipd_is16v1 + 225 in section .text of /home/ak_4682/s_gdb/img180d/cvcsim
+#0  0x00000000005634b1 in __asl_sched_scalar_mipd_is16v1 ()
+#1  0x0000000000ab0b61 in PROCESS_NCHG_25548 ()
+#2  0x0000000000000000 in ?? ()
+p0_hdrp 0x2ada720 p0_endp 0x2d0df70 cur_tevp 0x0 cur_te_endp 0x0 free_pnd0 0xc919b8
+E 0x306eaa0: etime 5304590583 trigger 1 tenxtp 0x0 teprevp 0x2ada720
+P 0x2ada720: etime 5304590583 trigger 1 tenxtp 0x306eaa0 teprevp 0x17ac9f0
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000aafeb7 in MIPD_226_8 ()
+
+== stopped outside the watch commands (SIGSEGV expected)
+simtime 5304590582 pc 0xaafeb7
+MIPD_226_8 + 23 in section .text of /home/ak_4682/s_gdb/img180d/cvcsim
+#0  0x0000000000aafeb7 in MIPD_226_8 ()
+#1  0x0000000000000000 in ?? ()
+p0_hdrp 0x2ada720 p0_endp 0x15fe7f0 cur_tevp 0x306eaa0 cur_te_endp 0x0 free_pnd0 0xc919b8
+E 0x306eaa0: etime 5304590583 trigger 1 tenxtp 0x0 teprevp 0x2ada720
+P 0x2ada720: etime 5304590583 trigger 0 tenxtp 0x306eaa0 teprevp 0x17ac9f0
+=> 0xaafeb7 <MIPD_226_8+23>:	mov    0x18(%rax),%rbx
+   0xaafebb <MIPD_226_8+27>:	mov    0x38(%rax),%r15
+   0xaafebf <MIPD_226_8+31>:	movq   $0x0,0x10(%rcx)
+Num     Type           Disp Enb Address            What
+2       hw watchpoint  keep y                      -location *(unsigned long *)0x306ead0
+	stop only if *(unsigned long *)&__simtime == 5304590582
+	breakpoint already hit 2 times
+        printf "\n== hit: E etime\n"
+        dumpall
+        continue
+3       hw watchpoint  keep y                      -location *(unsigned long *)0x306eae8
+	stop only if *(unsigned long *)&__simtime == 5304590582
+	breakpoint already hit 2 times
+        printf "\n== hit: E tenxtp\n"
+        dumpall
+        continue
+4       hw watchpoint  keep y                      -location *(unsigned long *)0x306eaf0
+	stop only if *(unsigned long *)&__simtime == 5304590582
+	breakpoint already hit 3 times
+        printf "\n== hit: E teprevp\n"
+        dumpall
+        continue
+5       hw watchpoint  keep y                      -location *(unsigned long *)0x2ada768
+	stop only if *(unsigned long *)&__simtime == 5304590582
+	breakpoint already hit 2 times
+        printf "\n== hit: P tenxtp\n"
+        dumpall
+        continue
+
+== done, killing the simulator
+[Inferior 1 (process 832774) killed]

@@ -1,0 +1,5 @@
+gdb records of the CVC 7.00b compiled-mode fault on image 180 at min_ff_n40C_1v95, 15.5 ns.
+gdb3.out and cmds3.gdb come from run folder s_gdb/img180c, gdb4.out and cmds4.gdb from s_gdb/img180d, both outside the repository; both folders hold the cvcsim built on 29 Nov that faulted.
+File times: gdb3.out 1 Dec 23:30, gdb4.out 2 Dec 01:57, local time. The four files are copied as recorded.
+Simulation time 5304590582 is in ticks of 1 ps (tb_gls.v timescale 1ns/1ps): 5,304,590,582 ps of a 5,485,831,000 ps run.
+excerpts/crash_point.txt lists the lines that show it; gdb4.out:179-190 records the fault in MIPD_226_8. The note of 29 Nov in docs/evidence/gls_cvc_crash_img180_2026-11-29 is unchanged.

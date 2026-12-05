@@ -1,0 +1,37 @@
+Breakpoint 1 at 0x403da0
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, 0x0000000000403da0 in main ()
+
+== at main, arming the watchpoint on __tevdat_1079+1296
+Hardware watchpoint 2: -location *(unsigned long *)0x306ead0
+
+Hardware watchpoint 2: -location *(unsigned long *)0x306ead0
+
+Old value = 5279790758
+New value = 5304590582
+0x0000000000563438 in __asl_sched_scalar_mipd_is16v1 ()
+
+== first stop (watchpoint hit, or SIGSEGV if it never fired)
+simtime 5304590582 pc 0x563438
+__asl_sched_scalar_mipd_is16v1 + 104 in section .text of /home/ak_4682/s_gdb/img180c/cvcsim
+#0  0x0000000000563438 in __asl_sched_scalar_mipd_is16v1 ()
+#1  0x0000000000ab0b61 in PROCESS_NCHG_25548 ()
+#2  0x0000000000000000 in ?? ()
+=> 0x563438 <__asl_sched_scalar_mipd_is16v1+104>:	movq   $0x1,0x10(%rbp)
+   0x563440 <__asl_sched_scalar_mipd_is16v1+112>:	test   %rax,%rax
+   0x563443 <__asl_sched_scalar_mipd_is16v1+115>:	je     0x5634c0 <__asl_sched_scalar_mipd_is16v1+240>
+tevp 0x306eaa0: etime 5304590582 trigger 0 enterptr 0xaafea0 tenxtp 0x306fa10 teprevp 0x2ada720
+__cur_tevp 0x0  __cur_te_endp 0x0  rdi 0x9  rsi 0x1
+prev 0x2ada720: etime 5304590582 enterptr 0xa38850 tenxtp 0x306eaa0 teprevp 0x2d0df70
+MIPD_145_4 in section .text of /home/ak_4682/s_gdb/img180c/cvcsim
+next 0x306fa10: etime 5292190368 enterptr 0xaafea0 tenxtp 0x3057bb8 teprevp 0x2c14c48
+MIPD_226_8 in section .text of /home/ak_4682/s_gdb/img180c/cvcsim
+Num     Type           Disp Enb Address            What
+2       hw watchpoint  keep y                      -location *(unsigned long *)0x306ead0
+	stop only if *(unsigned long *)&__simtime == 5304590582
+	breakpoint already hit 1 time
+
+== done, killing the simulator
+[Inferior 1 (process 808593) killed]

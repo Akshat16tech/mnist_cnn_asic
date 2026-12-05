@@ -1,0 +1,31 @@
+file:line:text of the lines in this folder that show simulation time 5304590582 and the fault
+gdb3.out:13:New value = 5304590582
+gdb3.out:17:simtime 5304590582 pc 0x563438
+gdb3.out:25:tevp 0x306eaa0: etime 5304590582 trigger 0 enterptr 0xaafea0 tenxtp 0x306fa10 teprevp 0x2ada720
+gdb3.out:27:prev 0x2ada720: etime 5304590582 enterptr 0xa38850 tenxtp 0x306eaa0 teprevp 0x2d0df70
+gdb3.out:30:MIPD_226_8 in section .text of /home/ak_4682/s_gdb/img180c/cvcsim
+gdb4.out:37:New value = 5304590582
+gdb4.out:41:simtime 5304590582 pc 0x563438
+gdb4.out:47:E 0x306eaa0: etime 5304590582 trigger 0 tenxtp 0x306fa10 teprevp 0x2ada720
+gdb4.out:48:P 0x2ada720: etime 5304590582 trigger 1 tenxtp 0x306eaa0 teprevp 0x2d0df70
+gdb4.out:57:simtime 5304590582 pc 0x5634e7
+gdb4.out:63:E 0x306eaa0: etime 5304590582 trigger 1 tenxtp 0xc919b8 teprevp 0x2ada720
+gdb4.out:64:P 0x2ada720: etime 5304590582 trigger 1 tenxtp 0x306eaa0 teprevp 0x2d0df70
+gdb4.out:73:simtime 5304590582 pc 0x55b19a
+gdb4.out:80:E 0x306eaa0: etime 5304590582 trigger 1 tenxtp 0xc919b8 teprevp 0x2d0df70
+gdb4.out:81:P 0x2ada720: etime 5304590582 trigger 0 tenxtp 0x306eaa0 teprevp 0x2d0df70
+gdb4.out:90:simtime 5304590582 pc 0x56345e
+gdb4.out:96:E 0x306eaa0: etime 5304590582 trigger 1 tenxtp 0xc919b8 teprevp 0x2d0df70
+gdb4.out:106:simtime 5304590582 pc 0x563509
+gdb4.out:122:simtime 5304590582 pc 0x563519
+gdb4.out:138:simtime 5304590582 pc 0x56345e
+gdb4.out:154:simtime 5304590582 pc 0x5634ad
+gdb4.out:170:simtime 5304590582 pc 0x5634b1
+gdb4.out:179:Program received signal SIGSEGV, Segmentation fault.
+gdb4.out:180:0x0000000000aafeb7 in MIPD_226_8 ()
+gdb4.out:183:simtime 5304590582 pc 0xaafeb7
+gdb4.out:184:MIPD_226_8 + 23 in section .text of /home/ak_4682/s_gdb/img180d/cvcsim
+gdb4.out:185:#0  0x0000000000aafeb7 in MIPD_226_8 ()
+gdb4.out:190:=> 0xaafeb7 <MIPD_226_8+23>:	mov    0x18(%rax),%rbx
+gdb4.out:191:   0xaafebb <MIPD_226_8+27>:	mov    0x38(%rax),%r15
+gdb4.out:192:   0xaafebf <MIPD_226_8+31>:	movq   $0x0,0x10(%rcx)
