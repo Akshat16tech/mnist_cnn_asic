@@ -4,7 +4,7 @@ Date: 2026-09-26. Netlist: 027c3a48 (final RTL 1316691, merged to master in 0b91
 Flow: OpenLane 2.3.10, sky130A, density 40, TT corner, run to STA after global routing and antenna repair.
 Sources: src/chain8.log (2,200 ring) and src/chain9.log (2,100 ring, 2,100 grid); earlier die sweep in src/sweep5_chain.log.
 
-Name check: the chosen layout is the **ring** at 2,200. No grid layout was run at 2,200; the grid was one of the two 2,100 candidates.
+Name check: the chosen layout is the ring at 2,200. No grid layout was run at 2,200; the grid was one of the two 2,100 candidates.
 
 ## Decision
 
@@ -15,15 +15,15 @@ Die 2,200 x 2,200 um, ring layout: eight feature banks on the left, top and bott
 | Measure | 2,200 ring | 2,100 ring (inset 10) | 2,100 grid + logic column |
 |---|---|---|---|
 | Global-route overflow | 0 | 0 | 0 |
-| Global-route demand | **188,574** | 190,649 (+1.1%) | 190,502 (+1.0%) |
-| Global-route wirelength | **1,801,362 um** | 1,815,541 um (+0.8%) | 1,814,099 um (+0.7%) |
-| Nets over 1,100 um | 40, 6.74% of demand | 40, 6.36% | **35, 5.37%** |
-| Antenna nets before repair | **189** | 211 | 219 |
-| Antenna nets after repair | **9** | 22 | 28 |
-| Missing met4-met5 PDN vias (PDN-0110) | **1** | 22 | 20 |
-| Hold worst slack | 0.112 ns | **0.117 ns** | 0.078 ns |
-| Setup worst slack (30 ns clock) | 11.46 ns | 11.40 ns | **12.10 ns** |
-| Total utilization (macros + cells) | 55.1% | **60.4%** | **60.4%** |
+| Global-route demand | 188,574 | 190,649 (+1.1%) | 190,502 (+1.0%) |
+| Global-route wirelength | 1,801,362 um | 1,815,541 um (+0.8%) | 1,814,099 um (+0.7%) |
+| Nets over 1,100 um | 40, 6.74% of demand | 40, 6.36% | 35, 5.37% |
+| Antenna nets before repair | 189 | 211 | 219 |
+| Antenna nets after repair | 9 | 22 | 28 |
+| Missing met4-met5 PDN vias (PDN-0110) | 1 | 22 | 20 |
+| Hold worst slack | 0.112 ns | 0.117 ns | 0.078 ns |
+| Setup worst slack (30 ns clock) | 11.46 ns | 11.40 ns | 12.10 ns |
+| Total utilization (macros + cells) | 55.1% | 60.4% | 60.4% |
 
 All three meet the routing exit (overflow 0, nets over 1,100 um below 15% of demand) and have positive setup and hold at TT.
 

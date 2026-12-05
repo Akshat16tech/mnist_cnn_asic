@@ -25,7 +25,7 @@ This folder times the signed-off database at all 9 corners with SS and FF copies
 
 ## Limits
 
-- The SRAM numbers are estimates: a std-cell ratio says nothing about the bitline, sense amplifier or the replica timing inside the macro. The 8.53 x margin on top of the SS estimate is what makes the setup conclusion robust, not the estimate itself.
+- The SRAM numbers are estimates: a std-cell ratio says nothing about the bitline, sense amplifier or the replica timing inside the macro. The 8.53 x margin on top of the SS estimate is what makes the setup conclusion reliable, not the estimate itself.
 - The signoff database and its reported slacks still use the TT SRAM file at every corner.
 
 ## Table (slack in ns)

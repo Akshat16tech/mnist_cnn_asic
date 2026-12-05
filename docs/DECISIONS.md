@@ -41,11 +41,11 @@ maps them so old commit messages and journal entries still resolve.
 
 ## REF-01  The RTL fanout split never happened
 
-**What I claimed.** Duplicating `is_conv2_state` into two `(* keep = "true" *)`
+What I claimed. Duplicating `is_conv2_state` into two `(* keep = "true" *)`
 wires split a five-way fanout tree into two low-fanout nets, and that this
 cleared three setup violations at `max_ss_100C_1v60`, worst `-0.572 ns`.
 
-**What the netlist says.** Source:
+What the netlist says. Source:
 `43-openroad-resizertimingpostgrt/mnist_cnn_top.nl.v`.
 
 - `is_conv2_state_addr` is a flip-flop output, `dfxtp_2 _58342_` at line 165620.
@@ -58,25 +58,25 @@ cleared three setup violations at `max_ss_100C_1v60`, worst `-0.572 ns`.
   by repair buffers `fanout3053`, `fanout3054`, `fanout3055`, `fanout3059`, and
   every one of those takes `.A(u_fsm.is_conv2_state_addr)`.
 
-**Conclusion.** `(* keep *)` preserved the wire name, not the redundant logic
+Conclusion. `(* keep *)` preserved the wire name, not the redundant logic
 cone. Synthesis merged the duplicate. The fanout was split, but by the resizer's
 `repair_design` pass, which placed four buffers and two antenna diodes on the
 surviving net. Not by my RTL. The three setup violations were fixed by something
 else, or were never fixed.
 
-**Independent confirmation.** Yosys EQY, run 2026-09-07, reports both
+Independent confirmation. Yosys EQY, run 2026-09-07, reports both
 `mnist_cnn_top.conv_bank_sel_a` and `mnist_cnn_top.u_fsm.is_conv2_state_bank` as
 `partitions not equivalent`. Two tools, same finding, found separately.
 
-**Caveat I am keeping.** That `u_fsm.state[2]` disappeared and that
+Caveat I am keeping. That `u_fsm.state[2]` disappeared and that
 `is_conv2_state_addr` became a flop are almost certainly related, but I traced
 neither to the transform that caused it. That link is inferred, not proven.
 
-**What changed.** Duplicate comparator and all three manual buffers removed.
+What changed. Duplicate comparator and all three manual buffers removed.
 Fanout is constrained with `set_max_fanout` and the resulting tree is reported
 as evidence that it worked.
 
-**Closed 2026-09-23.** Commit `4d243e7` removed the three `u_cbsbuf_*` instances
+Closed 2026-09-23. Commit `4d243e7` removed the three `u_cbsbuf_*` instances
 together with the eight reset buffers. `conv_bank_sel_w` now drives its three
 consumers directly and the fanout is left to `set_max_fanout 16`
 (the `set_max_fanout` line of `syn/constraints.sdc`) plus `repair_design`. The duplicate-comparator half of
@@ -89,10 +89,10 @@ Referenced from: `rtl/control/fsm_controller.v`
 
 ## REF-02  Three of four SDC exceptions matched nothing for an entire run
 
-**What I assumed.** The v1 SDC's four timing exceptions were constraining the
+What I assumed. The v1 SDC's four timing exceptions were constraining the
 design.
 
-**What the logs say.** `canonical_v2/warning.log`, one full 75-step run:
+What the logs say. `canonical_v2/warning.log`, one full 75-step run:
 ```
 [STA-0361] net 'u_rst_sync/sync_ff[0]' not found. x78
 [STA-0471] no valid objects specified for -from. x156
@@ -103,17 +103,17 @@ design.
 Three of the four bound to zero objects, warned at every OpenROAD invocation
 across all 75 steps, and nothing failed.
 
-**Why.** `set_false_path -through u_rst_sync/sync_ff[0]` used a hierarchical
+Why. `set_false_path -through u_rst_sync/sync_ff[0]` used a hierarchical
 name destroyed by `SYNTH_HIERARCHY_MODE=flatten`. The two
 `set_multicycle_path` exceptions described a path from `s1_weight` to `s3_acc`
 that does not exist: `rtl/mac/mac_unit.v` has two register stages between them,
 so no path both starts at one and ends at the other.
 
-**Consequence.** `canonical_v2`'s `+4.909 ns` worst setup slack was measured
+Consequence. `canonical_v2`'s `+4.909 ns` worst setup slack was measured
 with those exceptions present and contributing nothing. Removing them cannot
 move timing, which is how I know the number was not propped up by them.
 
-**What changed.** Exceptions removed. `scripts/sdc_assert.tcl` added, defining
+What changed. Exceptions removed. `scripts/sdc_assert.tcl` added, defining
 `assert_nonempty`, which raises a Tcl error when a collection resolves to zero
 objects. Every constraint that must bind is now gated. (Later, a0fe418 moved
 `assert_nonempty` into syn/constraints.sdc and deleted `scripts/sdc_assert.tcl`,
@@ -126,10 +126,10 @@ Referenced from: `syn/constraints.sdc`
 
 ## REF-03  The resizer undid my manual buffer sizing
 
-**What I assumed.** `DESIGN_REPAIR_REMOVE_BUFFERS: false` protected the eleven
+What I assumed. `DESIGN_REPAIR_REMOVE_BUFFERS: false` protected the eleven
 hand-instantiated reset and bank-select buffers.
 
-**What the DEF says.** `canonical_v6_rszcorners`,
+What the DEF says. `canonical_v6_rszcorners`,
 `53-odb-cellfrequencytables`. Ten of twelve were re-sized:
 
 | Instance | Intended | After P&R |
@@ -144,16 +144,16 @@ hand-instantiated reset and bank-select buffers.
 `u_rstbuf_conv` was the one deliberately sized up for the heaviest fanout and
 ended weaker than `u_rstbuf_axi`, which became `clkbuf_16`.
 
-**Why.** The flag prevented deletion, not resizing. `RSZ_DONT_TOUCH_LIST` was
+Why. The flag prevented deletion, not resizing. `RSZ_DONT_TOUCH_LIST` was
 `null` in all 28 runs on disk until 2026-09-06, so the instances were
 unprotected in every run that exists.
 
-**Conclusion.** The domain split survived. The sizing did not.
+Conclusion. The domain split survived. The sizing did not.
 
-**What changed.** The buffers are gone (see REF-01). Fanout is handled by
+What changed. The buffers are gone (see REF-01). Fanout is handled by
 constraint, which is where it belonged.
 
-**Closed 2026-09-23.** Commit `4d243e7` deleted every hand-instantiated buffer
+Closed 2026-09-23. Commit `4d243e7` deleted every hand-instantiated buffer
 from `rtl/top/mnist_cnn_top.v`. Three counts in this entry did not agree, so for
 the record: the DEF above came from a run whose RTL held twelve buffers, including
 `u_rstbuf_featbuf`, which no longer exists; HEAD held eleven at the time of
@@ -167,19 +167,19 @@ Referenced from: `rtl/top/mnist_cnn_top.v`
 
 ## REF-04  The canonical run line's numbers described nothing
 
-**What I assumed.** Timing and area from the canonical run line applied to this
+What I assumed. Timing and area from the canonical run line applied to this
 design.
 
-**What was wrong.** Its three macros were hand-generated LEF and GDS abstracts.
+What was wrong. Its three macros were hand-generated LEF and GDS abstracts.
 Measured against the real sky130 SRAM they understated macro area by 7.25x.
 `canonical_v2` also ran with `EXTRA_LIBS: None`, so roughly 23 KB of
 memory contributed no timing arcs at all.
 
-**Consequence.** `canonical_v2`'s `+4.909 ns` worst setup slack was measured on
+Consequence. `canonical_v2`'s `+4.909 ns` worst setup slack was measured on
 a design where the memories were invisible to STA. That number cannot support a
 clock period, an area figure, or a utilization claim.
 
-**What changed.** The entire run line is retired. No number from it is quoted
+What changed. The entire run line is retired. No number from it is quoted
 anywhere. `baseline_v3b` was the first run on real macro views, and it reports
 setup WNS `-0.535` and hold WNS `-0.160` at `max_ss`, which is what the design
 actually did.
@@ -188,10 +188,10 @@ actually did.
 
 ## REF-05  The 99.02% INT8 accuracy described weights that no longer exist
 
-**What I claimed.** The INT8 model scores 99.02% on the 10,000-image MNIST test
+What I claimed. The INT8 model scores 99.02% on the 10,000-image MNIST test
 set (the accuracy report generated 2026-07-27).
 
-**What killed it.** Commit 0ae198d changed the weights on 2026-08-05 and the
+What killed it. Commit 0ae198d changed the weights on 2026-08-05 and the
 report was never regenerated. Re-measured on 2026-09-24 with the golden model,
 which matches the RTL bit for bit, on the current weights: 9,903/10,000, 99.03%,
 97 misses. The first 500 images reproduce the RTL regression exactly (497, misses
@@ -223,16 +223,16 @@ is docs/history/accuracy_report_2026-07-27.txt.
 
 ## DEC-01  Clock period, 30 ns (superseded 2026-10-08: 19 ns)
 
-**Superseded 2026-10-08.** The signoff period is 19 ns, chosen from the period sweep at 18, 19 and 20 ns (docs/evidence/period_sweep_2026-10-08) and signed off on p63_19ns_eco (docs/evidence/signoff_audit_2026-10-13). The text below is the 30 ns decision as it was made on so_ef854d9_eco2.
+Superseded 2026-10-08. The signoff period is 19 ns, chosen from the period sweep at 18, 19 and 20 ns (docs/evidence/period_sweep_2026-10-08) and signed off on p63_19ns_eco (docs/evidence/signoff_audit_2026-10-13). The text below is the 30 ns decision as it was made on so_ef854d9_eco2.
 
-**Derived from the final database's own paths at all nine corners**, not inherited.
+Derived from the final database's own paths at all nine corners, not inherited.
 Database: `so_ef854d9_eco2/final`, standalone OpenSTA with the min, nom and max SPEF.
 Evidence: `docs/evidence/clock_period_eco2_2026-09-30/min_period_table.txt`; the
 `report_clock_min_period` column of
 `docs/evidence/signoff_checks_eco2_2026-09-30/packB/clock_period.txt` gives the
 same nine values.
 
-**Method (half-cycle aware).** A same-edge path meets down to T minus its setup
+Method (half-cycle aware). A same-edge path meets down to T minus its setup
 slack. The SRAM read port launches on the falling edge, so an SRAM-to-register
 path gets half a cycle and meets down to T minus twice its slack. At each corner
 the minimum period is the larger of the two. OpenSTA's `report_clock_min_period`
@@ -251,7 +251,7 @@ uncertainty and OCV derate included (ns):
 The limit is max_ss at 28.55 ns (35.03 MHz). At 30 ns the worst setup slack
 there is `1.446 ns`, 4.8 percent of the period.
 
-**Limiting path** (max_ss, `paths_max_ss.log.txt`): `u_conv.chan_cnt[2]`
+Limiting path (max_ss, `paths_max_ss.log.txt`): `u_conv.chan_cnt[2]`
 (`_42633_`) to `conv_img_rd_addr_w[10]` (`_42816_`), the image read address,
 from `rtl/conv/conv_engine.v` line 330:
 img_rd_addr <= img_base_addr + (chan_cnt + 4'd1) * chan_stride + win_offset(4'd0, plane_width);
@@ -261,7 +261,7 @@ cells and `11.196 ns` (40.4 percent); the rest is 38 logic cells, `15.770 ns`.
 The two flops are 91 um apart, so the buffers come from fanout and load, not
 wire length.
 
-**SRAM read paths do not limit.** Worst half-cycle path at max_ss:
+SRAM read paths do not limit. Worst half-cycle path at max_ss:
 `u_feat_buf.g_sram[3]` `dout1[4]` to `u_feat_buf.raw_data[4]` (`_41441_`),
 `7.946 ns` of a `14.419 ns` window, slack `6.473 ns`. Of that, `4.897 ns` is a
 chain of 20 wire buffers: the macro's origin is at (80.50, 1670.08) um and the
@@ -270,11 +270,11 @@ would set the limit only below 17.06 ns at max_ss and 9.59 to 9.89 ns at tt.
 Paths to and from ports, with the SDC's fixed IO delays, limit at 15.03 ns at
 max_ss and set the minimum only at min_ff (9.187 against 9.180 ns).
 
-**SRAM model.** The SRAM Liberty exists only at TT (LIM-01), so every corner
+SRAM model. The SRAM Liberty exists only at TT (LIM-01), so every corner
 times the macro with TT data. At the 28.55 ns limit the max_ss half-cycle path
 still has `5.748 ns` of slack. Sensitivity bounds are in LIM-01.
 
-**Earlier derivations.** 15.49 ns at nom_tt from the half-cycle SRAM path on an
+Earlier derivations. 15.49 ns at nom_tt from the half-cycle SRAM path on an
 older run (`44-openroad-stamidpnr-3/max.rpt`), recorded in f66c1d5; 15.09 ns at
 max_tt and 28.33 ns at max_ss (standalone OpenSTA, WNS +1.667 ns) on
 `so_9cb842f_eco2`, recorded in 3660582. They differ from the final numbers
@@ -282,15 +282,15 @@ because ef854d9 widened the OCV derate from data-path cell delays to all delays
 (clock and data, cell and net, 5 percent each way) and the eco2 ECO re-routed
 nets; the two effects were not measured separately.
 
-**Rejected alternative.** 32 ns, tested as `sweep_32ns`. Not adopted because the
+Rejected alternative. 32 ns, tested as `sweep_32ns`. Not adopted because the
 run never finished: no `final/metrics.json`, and the log stops mid detailed-route
 at 70 percent with 9,060 violations.
 
-**Not measured.** A period below 30 ns. Removing the multiply from line 330, for
+Not measured. A period below 30 ns. Removing the multiply from line 330, for
 example by adding `chan_stride` once per channel, is the candidate change for a
 shorter period; its effect has not been synthesised or timed.
 
-**Done later.** conv_engine now keeps `chan_cnt * chan_stride` and `chan_cnt * 9` as
+Done later. conv_engine now keeps `chan_cnt * chan_stride` and `chan_cnt * 9` as
 running sums (`off_img`, `off_rom`), checked against the multiply form in every
 cycle that uses them, in simulation under `ADDR_SHADOW`. The 19 ns signoff is on that RTL.
 
@@ -302,7 +302,7 @@ Referenced from: `syn/constraints.sdc`
 
 *Status: closed 2026-09-26.*
 
-**The arithmetic.** `sky130_sram_1kbyte_1rw1r_8x1024_8` is `SIZE 455.3 BY
+The arithmetic. `sky130_sram_1kbyte_1rw1r_8x1024_8` is `SIZE 455.3 BY
 446.46`, so `0.20325 mm^2` per kilobyte.
 
 | Option | Macros | Macro area | Verdict |
@@ -311,18 +311,18 @@ Referenced from: `syn/constraints.sdc`
 | Standard-cell ROM | 9 | 1.829 mm^2 | What the design had. 272,625 um^2 combinational, about 40,000 nand2 equivalents of ROM, and detailed routing that never completed. |
 | Ping-pong cache | 9 + 2 = 11 | 2.236 mm^2 | Chosen. |
 
-**Why the cache works.** Conv1 needs 4 filters x 1 channel x 9 taps = 36 bytes.
+Why the cache works. Conv1 needs 4 filters x 1 channel x 9 taps = 36 bytes.
 Conv2 needs 4 x 8 x 9 = 288. FC1 reads exactly 400 weights per neuron,
 sequentially. FC2 reads 32. The largest working set anywhere in the network is
 400 bytes. The old design paid 14 KB of storage to hold a 400-byte window.
 
-**Second-order effect.** A 1 KB SRAM has the same read latency as
+Second-order effect. A 1 KB SRAM has the same read latency as
 `feature_buffer`. Once weights and activations match, `conv_engine`'s 38-cycle
 PRELOAD has no purpose and is deleted rather than ported. Weights and
 activations stream in lockstep straight into the MAC.
 
 
-**Status 2026-09-24: deferred.** Floorplan and routing experiments now run first,
+Status 2026-09-24: deferred. Floorplan and routing experiments now run first,
 on the current nine-macro design, and this decision waits for their evidence. Two
 measurements changed the case. Synthesized alone, the weight ROM is 9,510 cells and
 56,803 um2 (docs/evidence/rom_standalone_2026-09-24/summary.txt). Each sky130_sram_1kbyte_1rw1r_8x1024_8 macro is
@@ -337,7 +337,7 @@ of the ROM, the conv weights left in it), which on its own decides most of the
 tradeoff.
 The 272,625 um2 in the table above is labelled combinational; the current netlist's combinational area is 267,224 um2 against 56,803 um2 for the ROM alone, so that figure most likely counted all combinational logic in the design, not the ROM.
 
-**Closed 2026-09-26.** Weights moved out of logic into two `sky130_sram_1kbyte_1rw1r_8x1024_8`
+Closed 2026-09-26. Weights moved out of logic into two `sky130_sram_1kbyte_1rw1r_8x1024_8`
 macros on branch `weights-sram` (50b73ae onward), so the design has 11 macros. The host streams
 all 14,344 weight bytes over AXI-Lite for every image, four bytes per 32-bit write at address
 0x4, into a 2,048-byte circular window over the absolute weight address, with bank = address
@@ -384,7 +384,7 @@ above.
 Both engines have unit tests on the new interfaces against the real buffers: tb/test_fc 4/4
 (c6aba7f) and tb/test_conv 5/5 (4128902). See DEC-10.
 
-**Result 2026-09-26.** On the final RTL (1316691) the 500-image regression scores 497/500 with the
+Result 2026-09-26. On the final RTL (1316691) the 500-image regression scores 497/500 with the
 same misses (340, 449 and 460) and agrees with the Python INT8 model on all 500 images
 (docs/evidence/weights_sram_exit_2026-09-26/summary.txt). The first 500-image run, on 50b73ae, gave the
 same result but logged 1,501 SRAM warnings for a same-cycle write and read of one word:
@@ -400,7 +400,7 @@ Resynthesis reproduces every netlist bit for bit, but removing comments and simu
 smaller than that. The final netlist (027c3a48, 22,929 cells, 11 SRAM) replaces a44935c1; the floorplan
 numbers above were measured on a44935c1.
 
-**Closure numbers (2026-09-27).** Decision: stream the weights. The host streams all 14,344 weight bytes (3,586 AXI writes) per image into a 2 KB window over two sky130_sram_1kbyte_1rw1r_8x1024_8 banks (weight_buffer.v); weight_rom.v is out of rtl/ and the flow file list (kept only as history under docs/history/). Macro count 9 to 11. Measured before (9 macros, netlist cb9a875a, run p18_synth_2d81b63) and after (11 macros, netlist 027c3a48, run p3_die2200_877d835):
+Closure numbers (2026-09-27). Decision: stream the weights. The host streams all 14,344 weight bytes (3,586 AXI writes) per image into a 2 KB window over two sky130_sram_1kbyte_1rw1r_8x1024_8 banks (weight_buffer.v); weight_rom.v is out of rtl/ and the flow file list (kept only as history under docs/history/). Macro count 9 to 11. Measured before (9 macros, netlist cb9a875a, run p18_synth_2d81b63) and after (11 macros, netlist 027c3a48, run p3_die2200_877d835):
 
 - Cell instances 30,056 to 22,929 (-7,127, -23.71%); cell area 320,835.21 to 249,424.22 um2 (-71,410.99 um2, -22.26%), Yosys synthesis metrics.
 - Total GRT demand on the 2,200 um die 878,271 to 183,820 (-79.1%), and overflow to 0 at die 2,200, 2,300 and 2,400 (D-030 experiment 3, docs/evidence/floorplan_2026-09-26/src/sweep5_chain.log).
@@ -449,7 +449,7 @@ conv1. `plane_width` became a runtime input, replacing a compile-time
 13x13 feature map. `bank_sel` added so one read interface can target either
 buffer.
 
-**Rejected alternative.** Two conv engine instances. Rejected on area: the MAC
+Rejected alternative. Two conv engine instances. Rejected on area: the MAC
 array and its control dominate the block, and conv1 and conv2 never run
 concurrently.
 
@@ -528,13 +528,13 @@ Constants derive from `round(2**23 * w_scale * in_scale / act_scale)`:
 `bias_scale / weight_scale` recovers the input activation scale per layer.
 conv1 gives 0.022216, matching `FIXED_INPUT_SCALE = 0.02221643`.
 
-**Implementation.** Since f277e9b there is one requantizer for all five writes
+Implementation. Since f277e9b there is one requantizer for all five writes
 (four conv lanes, then fc1); they never fall in the same cycle. It is one 32 x 19
 signed multiply into 55 bits, in three register stages, and bits [54:23] equal the
 64-bit form above. The 64-bit function stays only as the simulation reference
 under `ADDR_SHADOW`, compared on every write.
 
-**Superseded.** An earlier per-layer shift-based scheme (`requant_relu()`,
+Superseded. An earlier per-layer shift-based scheme (`requant_relu()`,
 driven by a `requant_shift` port and an `out_relu` output) computed a value
 every cycle that nothing downstream read. Confirmed by a full `rtl/` grep and a
 clean iverilog elaboration after removal.
@@ -581,7 +581,7 @@ engine unit tests are part of the testbench update for the SRAM-weights change.
 Every tb/* now runs after any RTL or testbench change, and a testbench that prints
 no result counts as a failure.
 
-**Closed 2026-09-26.** Both engines have unit tests again, on the SRAM-weight interfaces and
+Closed 2026-09-26. Both engines have unit tests again, on the SRAM-weight interfaces and
 against the real SRAM buffers rather than behavioral models. tb/test_fc (c6aba7f) checks FC1 at
 base 1224 with 400 taps, FC2 at base 14024 with 32, a neuron that crosses absolute address 2048,
 and two neurons back to back: 4/4, 413 clocks for 400 taps. tb/test_conv (4128902) checks conv1
@@ -908,7 +908,7 @@ Closure path: SS and FF Liberty for the macro, characterized from
 `sky130_sram_1kbyte_1rw1r_8x1024_8.spice` and calibrated against the TT file, then
 9-corner STA with those libraries. Until then this entry stays open.
 
-**Fast-corner hold (2026-09-28).** The fast corner can be evaluated: the flow maps the SRAM's single TT Liberty to every corner, and the std-cell ff_n40C_1v95 Liberty is loaded. On so_9cb842f_eco2 with min SPEF: worst hold +0.312 ns (reg->reg), THS 0. What remains unmeasurable is the SRAM's own arcs at ss and ff; they are typical at every corner until the SRAM is characterized at those corners.
+Fast-corner hold (2026-09-28). The fast corner can be evaluated: the flow maps the SRAM's single TT Liberty to every corner, and the std-cell ff_n40C_1v95 Liberty is loaded. On so_9cb842f_eco2 with min SPEF: worst hold +0.312 ns (reg->reg), THS 0. What remains unmeasurable is the SRAM's own arcs at ss and ff; they are typical at every corner until the SRAM is characterized at those corners.
 
 ---
 
@@ -959,7 +959,7 @@ derating. The result is a clean GRT handing unroutable guides to detailed
 routing. 0.3 was tested (`grt_probe_03`, `sram_v11_grt03_nodiode`) and not
 adopted at the time. That was the wrong call and it is being reversed.
 
-**Correction 2026-09-24.** GRT_ADJUSTMENT never reached the metal layers. OpenLane's
+Correction 2026-09-24. GRT_ADJUSTMENT never reached the metal layers. OpenLane's
 set_layer_adjustments.tcl applies it to every layer, then overwrites each routing
 layer, in order from li1, with the matching entry of GRT_LAYER_ADJUSTMENTS, with no
 skip for zeros. The PDK list is 0.99, 0, 0, 0, 0, 0, so li1 got 0.99 and met1 to met5
@@ -987,7 +987,7 @@ Until then the unproven logic is exercised only by simulation; gate-level
 simulation of the same netlist on 10 images agrees with RTL.
 Evidence: docs/evidence/eqy_2d81b63/summary.txt.
 
-**Correction (2026-10-05).** the partial EQY result above ran on netlist cb9a875a, not on the signed-off
+Correction (2026-10-05). the partial EQY result above ran on netlist cb9a875a, not on the signed-off
 synthesis netlist 027c3a48. Equivalence of 027c3a48 to the RTL is now proved by a register cut for every
 input from every state reachable after reset, under stated assumptions (D-057,
 docs/evidence/rtl_netlist_equiv_2026-10-05). The partial result above is kept as history.

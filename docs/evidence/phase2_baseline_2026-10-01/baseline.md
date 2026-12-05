@@ -21,7 +21,7 @@ before/after with the same script, not the absolute numbers.
 | fc_layer | 4,444.3 | 2.4% |
 | conv_engine (KERNEL=3) | 34,923.5 | 19.2% |
 | mnist_cnn_top | 10,762.8 | 5.9% |
-| **top total (design hierarchy)** | 181,424.0 | 100% |
+| top total (design hierarchy) | 181,424.0 | 100% |
 
 mac_unit appears once in the list but is instantiated 5 times (4 conv lanes + 1 FC).
 

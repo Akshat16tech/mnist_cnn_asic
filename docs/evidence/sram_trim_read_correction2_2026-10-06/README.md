@@ -22,10 +22,10 @@ stayed flat until its last half minute or near 0.68 to 0.69 GB for most of the r
 - docs/DEBUG_JOURNAL.md:267: are flat and ties resolve to the first index, but 222 windows take their maximum from
 - docs/DEBUG_JOURNAL.md:289: survive `SYNTH_HIERARCHY_MODE: flatten`. The port-based `set_false_path -from [get_ports rst]`
 - docs/DEBUG_JOURNAL.md:684: only flattened names such as `_41345_`; the antenna diode instances carry the readable
-- docs/DEBUG_JOURNAL.md:777: marked resolved. Three quantities were being conflated and **only two are real**: the
-- docs/DEBUG_JOURNAL.md:1420: **Ruled out on evidence, not assumption.** The pool2->fc1 flatten order was tested
+- docs/DEBUG_JOURNAL.md:777: marked resolved. Three quantities were being conflated and only two are real: the
+- docs/DEBUG_JOURNAL.md:1420: Ruled out on evidence, not assumption. The pool2->fc1 flatten order was tested
 - docs/DEBUG_JOURNAL.md:1422: and was worse on every image. The model's CHW flatten is correct.
-- docs/DEBUG_JOURNAL.md:1611: and 2752.09 MB across 1h40m of iteration 3 — flat, against a 5.79 GiB WSL cap
+- docs/DEBUG_JOURNAL.md:1611: and 2752.09 MB across 1h40m of iteration 3, flat, against a 5.79 GiB WSL cap
 - docs/DEBUG_JOURNAL.md:1697: `SYNTH_HIERARCHY_MODE=flatten` + `SYNTH_AUTONAME=false`, while the synchroniser
 - docs/DEBUG_JOURNAL.md:2042: ## D-046: a flat SPICE run of the whole SRAM macro does not fit on this laptop, 2026-10-01
 - docs/DEBUG_JOURNAL.md:2044: Symptom: the SRAM ships only a TT Liberty file (LIM-01), so the plan was to measure SS and FF arcs in SPICE. ngspice-36 on the macro's PDK netlist (14,076 lines, 9,457 subcircuit instances, flattened)
