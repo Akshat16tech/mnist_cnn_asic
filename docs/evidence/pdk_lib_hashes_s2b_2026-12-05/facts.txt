@@ -1,0 +1,20 @@
+The signoff run p119_final_t1550_s2b resolves PDK_ROOT to volare version 0fe599b2afb6708d281543108caf8310912f54af, and all 3 LIB paths sit under it | source: pnr/openlane/runs/p119_final_t1550_s2b/resolved.json, keys PDK_ROOT and LIB (run folder, not committed)
+The sky130A symlink in the OpenLane pdks folder points to volare version 78b7bc32ddb4b6f14f76883c2e2dc5b5de9d1cbc | source: readlink of that symlink when this folder was made
+hashes.tsv rows 2 to 6 hold md5 and sha256 of the 3 standard-cell liberties, the SRAM TT liberty and the SRAM LEF in version 0fe599b2, with the md5 of the same file in 78b7bc32 | source: hash_pdk_v2.py
+sky130_fd_sc_hd__ss_100C_1v60.lib: 12 diff hunks; 6 lines only in 0fe599b2, 12 lines only in 78b7bc32 | source: diff of the two files, counted by hash_pdk_v2.py
+sky130_fd_sc_hd__ss_100C_1v60.lib: lines inside a ccsn_* group, counted by group nesting: 0 of the 6 lines only in 0fe599b2, 0 of the 12 lines only in 78b7bc32 | source: hash_pdk_v2.py
+sky130_fd_sc_hd__ss_100C_1v60.lib: lines outside ccsn_* groups, by first word: only in 0fe599b2: related_ground_pin 6; only in 78b7bc32: related_bias_pin 6, related_ground_pin 6 | source: hash_pdk_v2.py
+sky130_fd_sc_hd__ss_100C_1v60.lib: differing lines inside cell_rise, cell_fall, rise_transition, fall_transition, rise_constraint or fall_constraint groups, index and values lines included: 0 only in 0fe599b2, 0 only in 78b7bc32 | source: hash_pdk_v2.py
+sky130_fd_sc_hd__ss_100C_1v60.lib: no delay, transition or constraint table differs between 0fe599b2 and 78b7bc32 | source: the line above
+sky130_fd_sc_hd__tt_025C_1v80.lib: 12 diff hunks; 6 lines only in 0fe599b2, 12 lines only in 78b7bc32 | source: diff of the two files, counted by hash_pdk_v2.py
+sky130_fd_sc_hd__tt_025C_1v80.lib: lines inside a ccsn_* group, counted by group nesting: 0 of the 6 lines only in 0fe599b2, 0 of the 12 lines only in 78b7bc32 | source: hash_pdk_v2.py
+sky130_fd_sc_hd__tt_025C_1v80.lib: lines outside ccsn_* groups, by first word: only in 0fe599b2: related_ground_pin 6; only in 78b7bc32: related_bias_pin 6, related_ground_pin 6 | source: hash_pdk_v2.py
+sky130_fd_sc_hd__tt_025C_1v80.lib: differing lines inside cell_rise, cell_fall, rise_transition, fall_transition, rise_constraint or fall_constraint groups, index and values lines included: 0 only in 0fe599b2, 0 only in 78b7bc32 | source: hash_pdk_v2.py
+sky130_fd_sc_hd__tt_025C_1v80.lib: no delay, transition or constraint table differs between 0fe599b2 and 78b7bc32 | source: the line above
+sky130_fd_sc_hd__ff_n40C_1v95.lib: 1655 diff hunks; 6 lines only in 0fe599b2, 459501 lines only in 78b7bc32 | source: diff of the two files, counted by hash_pdk_v2.py
+sky130_fd_sc_hd__ff_n40C_1v95.lib: lines inside a ccsn_* group, counted by group nesting: 0 of the 6 lines only in 0fe599b2, 459489 of the 459501 lines only in 78b7bc32 | source: hash_pdk_v2.py
+sky130_fd_sc_hd__ff_n40C_1v95.lib: lines outside ccsn_* groups, by first word: only in 0fe599b2: related_ground_pin 6; only in 78b7bc32: related_bias_pin 6, related_ground_pin 6 | source: hash_pdk_v2.py
+sky130_fd_sc_hd__ff_n40C_1v95.lib: differing lines inside cell_rise, cell_fall, rise_transition, fall_transition, rise_constraint or fall_constraint groups, index and values lines included: 0 only in 0fe599b2, 0 only in 78b7bc32 | source: hash_pdk_v2.py
+sky130_fd_sc_hd__ff_n40C_1v95.lib: no delay, transition or constraint table differs between 0fe599b2 and 78b7bc32 | source: the line above
+The SRAM TT liberty and the SRAM LEF have the same bytes in both versions: yes and yes | source: hashes.tsv rows 5 and 6
+docs/figures/checks/check_slack_s2b.txt lines 221 to 224, check_floorplan_s2b.txt line 189 and check_ir_s2b.txt line 51 hash files read through the sky130A symlink (78b7bc32) | source: those lines
