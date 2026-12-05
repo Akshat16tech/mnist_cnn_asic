@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 REPO="$(git rev-parse --show-toplevel)"
-CFG="$REPO/pnr/openlane/config.json"
+CFG="$REPO/pnr/openlane/config_final_t1550.json"
 FAIL=0
 echo "=== source provenance check ==="
 OUTSIDE=$(python3 - "$CFG" "$REPO" <<'PY'

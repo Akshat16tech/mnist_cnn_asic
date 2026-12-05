@@ -106,7 +106,7 @@ def check_duplicate_modules(cfg_path, flow="pnr"):
 
 def check_dropped_keys(run_dir):
     resolved = json.load(open(f"{run_dir}/resolved.json"))
-    cfg      = json.load(open("pnr/openlane/config.json"))
+    cfg      = json.load(open("pnr/openlane/config_final_t1550.json"))
     dropped  = [k for k in cfg if k not in resolved]
 
     if dropped:

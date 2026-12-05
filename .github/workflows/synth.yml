@@ -43,7 +43,7 @@ jobs:
             openlane --manual-pdk --pdk-root "/pdk/volare/sky130/versions/$PDK_VERSION" --pdk sky130A \
               --run-tag ci_synth --to Yosys.Synthesis \
               -c "VERILOG_DEFINES=WEIGHT_HEX_PATH=\"$GITHUB_WORKSPACE/weights/hex/weights_all.hex\",BIAS_HEX_DIR=\"$GITHUB_WORKSPACE/weights/hex\"" \
-              pnr/openlane/config.json
+              pnr/openlane/config_final_t1550.json
       - name: Check 2753 flip-flops, 11 SRAM macros, lint errors 0, Yosys 0.46
         run: python3 scripts/ci/check_synth.py pnr/openlane/runs/ci_synth
       - name: Keep the reports
