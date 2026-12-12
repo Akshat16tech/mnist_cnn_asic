@@ -18,12 +18,12 @@ a few seconds from a clone; it reads files only.
 | SDF gate-level simulation, 50 of 50 at max_ss | gls_sdf_50img_s2b_2026-11-23/run_smoke.out and run_full.out | 1 and 49 lines with ` MATCH ` | v11b.sh and run_gls3.sh, OSS-CVC, about 22 min per image |
 | Equivalence, 6,092 of 6,092 checks proven | equiv_casesplit2_1454_1462_s2b_2026-11-24/README.md | `With check 1452, all 6,092 RTL-to-synthesis checks are proven.` | case_split2.py, Yosys and ABC |
 
-Six of these folders carry a MANIFEST.sha256; the block checks those first, so an
+Seven of these folders carry a MANIFEST.sha256; the block checks those first, so an
 edited result file shows up as a failed hash before its line is read.
 
 ```bash
 cd docs/evidence
-for d in sta_est_9corner_s2b_2026-10-30 drc_record_s2b_2026-11-20 lvs_transistor_s2b_2026-11-20 ir_em_s2b_2026-10-30 accuracy_fp32_10k_2026-10-28 hold_attribution_s2b_2026-11-20; do
+for d in sta_est_9corner_s2b_2026-10-30 drc_record_s2b_2026-11-20 lvs_transistor_s2b_2026-11-20 ir_em_s2b_2026-10-30 accuracy_fp32_10k_2026-10-28 hold_attribution_s2b_2026-11-20 ir_em_s2b_210_2026-11-28; do
   if (cd $d && sha256sum -c --quiet MANIFEST.sha256); then echo "PASS manifest $d"; else echo "FAIL manifest $d"; fi
 done
 k(){ if grep -qF -- "$3" "$2"; then echo "PASS $1"; else echo "FAIL $1"; fi; }
@@ -32,7 +32,7 @@ k hold sta_est_9corner_s2b_2026-10-30/est_v3b/max_ff_n40C_1v95.log 'worst slack 
 k period period_sweep_s2b_2026-11-19/README.md '| max_ss_100C_1v60 | reg2reg | 14.7466 |'
 k diodes drc_record_s2b_2026-11-20/diode_counts.txt '615 pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def'
 k lvs lvs_transistor_s2b_2026-11-20/run/lvs4b.log.txt 'Circuit 1 contains 24468 devices, Circuit 2 contains 24468 devices.'
-k ir ir_em_s2b_2026-10-30/ir_edge_default.log 'Worstcase IR drop: 1.79e-03 V'
+k ir ir_em_s2b_210_2026-11-28/ir_edge210_r2.log 'Worstcase IR drop: 2.00e-03 V'
 k power activity_power_s2b_2026-11-18/run_g10sdf.out 'start to done 347627 clocks = 5.3882 ms; energy 221.77 uJ per inference; average 41.159 mW'
 k fp32 accuracy_fp32_10k_2026-10-28/summary.txt 'FP32 correct 9903 / 10000 = 99.03 %'
 k int8 accuracy_fp32_10k_2026-10-28/summary.txt 'INT8 golden correct 9903 / 10000'
@@ -42,7 +42,7 @@ n=$(( $(grep -c ' MATCH ' gls_sdf_50img_s2b_2026-11-23/run_smoke.out) + $(grep -
 if test "$n" = 50; then echo "PASS gls 50 MATCH"; else echo "FAIL gls $n MATCH"; fi
 ```
 
-Expected: 6 manifest lines and 12 check lines, all PASS.
+Expected: 7 manifest lines and 12 check lines, all PASS.
 
 To rebuild the layout itself rather than read its records, see "Rebuilding the s2b
 layout of record" in REPRODUCE.md.
