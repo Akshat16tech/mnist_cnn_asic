@@ -307,7 +307,7 @@ def main():
     calib_act_scales = calibrate_scales(W, B, scales, calib_loader)
 
     print("\n  Recomputing bias quantization with correct per-layer input scales ...")
-    # NOTE: bias scale is intentionally computed in two passes. Pass 1
+    # Bias scale is intentionally computed in two passes. Pass 1
     # (export_weights) uses a placeholder s/127.0 scale so the model is
     # runnable for calibration. Pass 2 (here) recomputes the correct
     # bias_scale = weight_scale * input_activation_scale per layer using
@@ -333,10 +333,10 @@ def main():
             with open(fname, 'w') as f:
                 for v in bq:
                     f.write(f'{int(v) & 0xFFFFFFFF:08x}\n')
-    # Rewrite scale_factors.txt with the CORRECT bias scales (export_weights()
-    # writes an intermediate, incorrect s/127.0 approximation before per-layer
-    # input scales are known from calibration; this overwrite ensures the
-    # documented scale factors match what's actually in the bias .hex files).
+    # Rewrite scale_factors.txt with the final bias scales. export_weights()
+    # wrote placeholder s/127.0 values because the per-layer input scales
+    # are only known after calibration. This keeps the file in step with
+    # the bias .hex files.
     with open('../weights/scale_factors.txt', 'w') as f:
         for name in ['conv1', 'conv2', 'fc1', 'fc2']:
             f.write(f'{name} weight_scale={scales[name]:.8f} '
@@ -348,7 +348,7 @@ def main():
 
     delta = fp32_acc - int8_acc
 
-    # Abort if below manager's required threshold
+    # Fail if accuracy is below the threshold
     if int8_acc < 97.5:
         print(f"\n[FATAL] INT8 accuracy {int8_acc:.4f}% is below required 97.5%.")
         print("  Do NOT submit. Retrain model before proceeding.")
