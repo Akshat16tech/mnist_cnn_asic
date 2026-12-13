@@ -1,12 +1,12 @@
 // Time unit: 1ns/1ps, set on the simulator command line.
-// ============================================================
-// mac_array.v - 4 parallel pipelined INT8 MACs
-// Fixed: valid_in per lane, bias per lane
-// CORRECTED 2026-09-06: "all ports connected" was wrong. valid_0..valid_3 are
-// left unconnected at the only instantiation site, conv_engine.v:141 --
-// conv_engine derives completion from its own counters. The outputs are
-// driven here and have no reader.
-// ============================================================
+// mac_array.v: four pipelined INT8 MACs.
+// Each lane has its own valid_in and bias.
+// conv_engine leaves valid_0..valid_3 open and uses its own counters.
+//
+//
+//
+//
+//
 module mac_array (
     input  wire        clk,
     input  wire        rst,
