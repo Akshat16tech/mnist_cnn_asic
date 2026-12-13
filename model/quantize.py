@@ -313,8 +313,8 @@ def main():
     # bias_scale = weight_scale * input_activation_scale per layer using
     # calibrated activation scales, and overwrites the bias .hex files and
     # scale_factors.txt. Calibration itself runs on the placeholder-bias
-    # model; residual error from this is empirically negligible
-    # (FP32->INT8 delta = 0.01%, see accuracy_report.json).
+    # model. On the 10,000 test images FP32 and INT8 both score 99.03 %
+    # (docs/evidence/accuracy_fp32_10k_2026-10-28).
     real_input_scale = {
         'conv1': FIXED_INPUT_SCALE,
         'conv2': calib_act_scales['conv1'],
@@ -351,7 +351,7 @@ def main():
     # Fail if accuracy is below the threshold
     if int8_acc < 97.5:
         print(f"\n[FATAL] INT8 accuracy {int8_acc:.4f}% is below required 97.5%.")
-        print("  Do NOT submit. Retrain model before proceeding.")
+        print("  Retrain the model before exporting weights.")
         return
 
     lines = [
