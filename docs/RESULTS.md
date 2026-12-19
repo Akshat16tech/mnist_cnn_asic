@@ -33,7 +33,7 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 | EM, power grid and signal nets | OpenROAD PSM; RMS bound per net | under the limit | via4 46.3 %; 0 of 24,031 nets over 0.854 mA | - | ir_em_s2b_2026-10-30, em_signal_clock_s2b_2026-11-22 |
 | Equivalence, synthesis to routed netlist | Yosys and ABC, flop-cut miter | UNSAT | UNSAT, one-gate canary SAT | - | equivalence_s2b_2026-10-29 |
 | Equivalence, RTL to synthesis | Yosys and ABC, case split | all checks proven | 6,092 of 6,092 | LIM-05 / LIM-09 | equiv_casesplit2_1454_1462_s2b_2026-11-24 |
-| Gate-level simulation with SDF | OSS-CVC, signoff SDF | digit equals the INT8 model | 50 of 50 at max_ss and at min_ff, 0 X reads, 0 timing violations | - | gls_sdf_50img_s2b_2026-11-23, gls_sdf_minff_50img_s2b_2026-11-24 |
+| Gate-level simulation with SDF | OSS-CVC, signoff SDF | digit equals the INT8 model | 50 of 50 at max_ss and at min_ff, 0 X reads, 0 timing violations from the checks applied (no SRAM checks, no reset recovery or removal); with them, a 40-run sample gives 40 of 40 and 4 reset-release violations at min_ff | W-GLS-RST | gls_sdf_50img_s2b_2026-11-23, gls_sdf_minff_50img_s2b_2026-11-24 |
 
 ## Timing per corner (sta_est_9corner_s2b_2026-10-30, corner_set_s2b_2026-11-20)
 
@@ -80,9 +80,10 @@ Values below 13.5 ns are extrapolated and assume the same path stays worst in it
 | RTL of record, images 500 to 9,999 (rtl_regression_10k_s2b_2026-11-24) | 9,500 | 9,406 | 9,500 of 9,500 |
 | RTL of record, both runs together | 10,000 | 9,903 (99.03 %) | 10,000 of 10,000 |
 | RTL of record, layer scoreboard on every feature-buffer write, FC1, FC2 (scoreboard_500_s2b_2026-11-23) | 500 | - | 500 of 500, 0 mismatches in any layer |
-| s2b final netlist, SDF at max_ss (gls_sdf_50img_s2b_2026-11-23) | 50 (1 to 50) | - | 50 of 50, 0 X reads, 0 timing violations |
-| s2b final netlist, SDF at min_ff (gls_sdf_minff_50img_s2b_2026-11-24) | 50 (1 to 50) | - | 50 of 50, 0 X reads, 0 timing violations |
-| s2b final netlist, SDF at max_ss and min_ff (gls_sdf_s2b_2026-11-03) | 4 (0, 340, 449, 460) | - | 4 of 4 at both corners, 0 X reads, 0 timing violations |
+| s2b final netlist, SDF at max_ss (gls_sdf_50img_s2b_2026-11-23) | 50 (1 to 50) | - | 50 of 50, 0 X reads, 0 timing violations (SRAM and reset checks not applied) |
+| s2b final netlist, SDF at min_ff (gls_sdf_minff_50img_s2b_2026-11-24) | 50 (1 to 50) | - | 50 of 50, 0 X reads, 0 timing violations (SRAM and reset checks not applied) |
+| s2b final netlist, SDF at max_ss and min_ff (gls_sdf_s2b_2026-11-03) | 4 (0, 340, 449, 460) | - | 4 of 4 at both corners, 0 X reads, 0 timing violations (SRAM and reset checks not applied) |
+| s2b final netlist, SDF with SRAM and reset checks applied (gls_sdf_sram_sample_s2b_2026-12-05) | 20 (0, 1, 2, 40, 78, 117, 155, 180, 193, 231, 270, 308, 340, 346, 384, 423, 449, 460, 461, 499) | - | 40 of 40 across max_ss and min_ff, 0 X reads; max_ss 0 timing violations; min_ff 4 per run, all on the reset synchroniser (W-GLS-RST) |
 
 The three label misses (340, 449, 460) are errors of the INT8 model. With a 12 ns clock the SDF set-up gives 71,046 timing violations, so the checks can fail.
 

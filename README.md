@@ -15,7 +15,7 @@ Signed off here means all of the following, each with its evidence folder under 
 - Setup and hold met at the 9 PDK corners with propagated clocks and OCV derate: worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0. The SRAM timing at the SS and FF corners comes from estimate libraries; the SRAM was never characterized at those corners.
 - Route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna all 0. LVS matches at transistor level for the standard cells, with the SRAMs, tie cells and diodes matched by pins.
 - Static IR 3.99 mV (1.99 mV VDD drop plus 2.00 mV VSS bounce, worst of 3 runs, VSS 1.983 to 2.001 mV, VDD 1.989 mV in all 3), 13.3 % of the 30 mV static share of a 90 mV budget, with the 210 sources at the met5 strap ends on the left and right core edges. The earlier 224-source model, which also fed 14 strap breaks inside the core, gave 3.52 mV.
-- The RTL gives the INT8 model's digit on all 10,000 test images, and the routed netlist with signoff SDF gives the right digit on 50 images at max_ss and the same 50 at min_ff, with 0 X reads by the host and no timing violation.
+- The RTL gives the INT8 model's digit on all 10,000 test images, and the routed netlist with signoff SDF gives the right digit on 50 images at max_ss and the same 50 at min_ff, with 0 X reads by the host. A 40-run sample with the reset checks applied matches 40 of 40 and reports 4 reset-release violations at min_ff, open in W-GLS-RST.
 - Synthesis and routed netlists are proven equivalent; RTL to synthesis is proven for all 6,092 checks.
 
 What it does not cover is listed, worst first, under Known limits below.
@@ -72,7 +72,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 ## How it was checked
 
 - 10,000-image RTL regression against the Python INT8 model, 10,000 of 10,000 equal (rtl_regression_10k_s2b_2026-11-24); layer-by-layer scoreboard on 500 images, 0 mismatches in any layer.
-- SDF gate-level simulation of the routed netlist on 50 images at max_ss and the same 50 at min_ff, 100 of 100 matches, 0 X reads, 0 timing violations; at a 12 ns clock the same set-up reports 71,046 violations, so the check can fail.
+- SDF gate-level simulation of the routed netlist on 50 images at max_ss and the same 50 at min_ff, 100 of 100 matches, 0 X reads, 0 timing violations from the checks this set-up applies (no SRAM checks, no reset recovery or removal); at a 12 ns clock the same set-up reports 71,046 violations, so the check can fail. With those checks applied, a 40-run sample matches 40 of 40 and reports 4 reset-release violations at min_ff (W-GLS-RST).
 - Equivalence: synthesis to routed netlist UNSAT with a one-gate canary that is SAT; RTL to synthesis 6,092 of 6,092 checks proven; the last 6, bits 28 to 33 of one multiplier product at one constant, needed a second case split.
 - Bound assertions with canaries, shadow checkers that fail CI on a mismatch, 9 of 9 injected faults caught, a randomized host with AXI timing skew on 50 images, a 4-state X check on 50 images, random power-up state, 13 directed host tests, and 84.00 % line coverage with every low-hit line explained (docs/VERIFICATION.md).
 - Every headline number above can be checked against the file the tool wrote, in a few seconds, with the block in docs/VERIFY.md.
