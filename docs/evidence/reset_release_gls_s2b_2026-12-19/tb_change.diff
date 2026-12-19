@@ -1,0 +1,6 @@
+18a19
+> initial begin #200; $finish; end
+64c65
+<     repeat (8) @(posedge clk); #TIN; rst = 0; repeat (2) @(posedge clk);
+---
+>     repeat (8) @(posedge clk); #(TIN + `RSTD); rst = 0; repeat (2) @(posedge clk);
