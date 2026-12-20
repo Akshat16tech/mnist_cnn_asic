@@ -8,6 +8,6 @@ TAG ?= base
 lib:
 	bash build_lib.sh
 oneflop:
-	bash -c ". ./env.sh; bash one_flop.sh \"$$LIB\" split; bash one_flop.sh \"$$OUT/lib/sky130_fd_sc_hd_tied.v\" recrem"
+	bash -c '. ./env.sh; bash one_flop.sh "$$LIB" split; bash one_flop.sh "$$OUT/lib/sky130_fd_sc_hd_tied.v" recrem'
 run:
 	bash run_one.sh $(CORNER) $(IMG) $(TAG)
