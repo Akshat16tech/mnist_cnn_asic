@@ -1,0 +1,14 @@
+(DELAYFILE
+ (SDFVERSION "3.0")
+ (DESIGN "one_flop")
+ (DIVIDER .)
+ (TIMESCALE 1ns)
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__dfstp_1")
+  (INSTANCE u)
+  (TIMINGCHECK
+    (REMOVAL (posedge SET_B) (posedge CLK) (0.101:0.101:0.101))
+    (RECOVERY (posedge SET_B) (posedge CLK) (-0.088:-0.088:-0.088))
+  )
+ )
+)
