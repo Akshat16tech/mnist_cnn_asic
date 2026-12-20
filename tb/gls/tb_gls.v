@@ -32,7 +32,7 @@ module tb;
   always begin @(posedge clk); #(T - TS); s_awready = awready; s_wready = wready; s_arready = arready; s_rdata = rdata; end
   reg [7:0] px [0:783]; reg [7:0] wb [0:14343];
   integer xreads = 0, cycles = 0, words = 0;
-  always begin @(posedge clk); #(T - TS);
+  always @(posedge clk) begin #(T - TS);
     if (!rst && ((bvalid === 1'b1 && bresp !== 2'b00) || (rvalid === 1'b1 && rresp !== 2'b00))) begin
       $display("RESULT image=%0d BADRESP bresp=%b rresp=%b time_ps=%0t", IMG, bresp, rresp, $time); $finish; end
   end
