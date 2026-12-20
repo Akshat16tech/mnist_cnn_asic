@@ -1,0 +1,10 @@
+import pya
+ly = pya.Layout()
+ly.read(src)
+top = ly.cell("mnist_cnn_top")
+li = ly.find_layer(68, 20)
+s = next(iter(top.shapes(li).each()))
+print("dbu", ly.dbu, "moved met1 shape", s.bbox)
+top.shapes(li).transform(s, pya.Trans(pya.Point(int(round(1.0 / ly.dbu)), 0)))
+ly.write(dst)
+print("written", dst)
