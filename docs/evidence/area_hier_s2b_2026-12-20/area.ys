@@ -1,0 +1,9 @@
+read_verilog -lib /home/ak_4682/mnist_cnn_asic/rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v
+read_verilog /home/ak_4682/review_tmp/area_hier_2026-12-19/bias_rom_d.v
+read_verilog /home/ak_4682/mnist_cnn_asic/rtl/axi/axi_lite_slave.v /home/ak_4682/mnist_cnn_asic/rtl/control/fsm_controller.v /home/ak_4682/mnist_cnn_asic/rtl/control/rst_sync.v /home/ak_4682/mnist_cnn_asic/rtl/conv/conv_engine.v /home/ak_4682/mnist_cnn_asic/rtl/fc/fc_layer.v /home/ak_4682/mnist_cnn_asic/rtl/mac/mac_array.v /home/ak_4682/mnist_cnn_asic/rtl/mac/mac_unit.v /home/ak_4682/mnist_cnn_asic/rtl/memory/feature_buffer.v /home/ak_4682/mnist_cnn_asic/rtl/memory/image_buffer.v /home/ak_4682/mnist_cnn_asic/rtl/memory/weight_buffer.v /home/ak_4682/mnist_cnn_asic/rtl/top/mnist_cnn_top.v
+hierarchy -check -top mnist_cnn_top
+synth -top mnist_cnn_top
+dfflibmap -liberty /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+opt_clean
+stat -liberty /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib

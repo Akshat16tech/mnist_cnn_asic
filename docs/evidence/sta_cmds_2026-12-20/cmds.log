@@ -1,0 +1,15 @@
+set_timing_derate -early|-late [-rise] [-fall] [-clock] [-data] [-net_delay]
+   [-cell_delay] [-cell_check] derate [objects] 
+read_spef [-corner corner] [-min] [-max] [-path path] [-pin_cap_included]
+   [-keep_capacitive_coupling] [-coupling_reduction_factor factor] [-reduce]
+   [-delete_after_reduce] filename 
+report_check_types [-violators] [-verbose] [-corner corner]
+   [-format slack_only|end] [-max_delay] [-min_delay] [-recovery] [-removal]
+   [-clock_gating_setup] [-clock_gating_hold] [-max_slew] [-min_slew]
+   [-max_fanout] [-min_fanout] [-max_capacitance] [-min_capacitance]
+   [-min_pulse_width] [-min_period] [-max_skew] [-net net] [-digits digits]
+   [-no_line_splits] [> filename] [>> filename] 
+aocv:  
+pocv: set_pocv_sigma_factor ::sta::set_pocv_enabled ::sta::set_pocv_sigma_factor ::sta::trace_pocv_enabled ::sta::pocv_enabled ::sta::pocv_sigma_factor
+sigma: set_pocv_sigma_factor ::sta::set_pocv_sigma_factor ::sta::pocv_sigma_factor ::sta::set_report_path_sigmas
+variance: with_output_to_variable variable ::sta::with_output_to_variable
