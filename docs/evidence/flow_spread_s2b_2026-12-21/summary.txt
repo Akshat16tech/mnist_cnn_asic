@@ -1,0 +1,5 @@
+Run-to-run spread of the s2b flow, OpenLane 2.3.10 Classic, 21 Dec 2026, from a clone at tag signoff-15p5ns-s2b.
+Clock period 15.48, 15.49, 15.51 and 15.52 ns, and placement density 39 and 41 percent, around the record run (15.5 ns, 40 percent).
+setup_adj_15p5 is the max_ss setup slack plus (15.5 - period). Over the 7 runs at or near 15.5 ns it ranges from 0.5531 to 0.9221 ns (0.369 ns).
+15.0 and 14.5 ns also close setup and hold in the flow; no ECO or signoff checks were run on them.
+All values are flow metrics before ECO, the same stage as the record row; slew and antenna counts are the pre-ECO counts.
