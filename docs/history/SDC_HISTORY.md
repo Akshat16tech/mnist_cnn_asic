@@ -12,7 +12,7 @@ sha256 before: 6fec7bbdd60b84742bf33052224792016d88040106a0dc54cd4fae2d4ddaa370
 sha256 after:  adefde95123094b1f245bc281e4f969ca3176b21088c80f11ba2282cba74f61c
 
 ```tcl
-# constraints.sdc — sky130 timing constraints — THE canonical SDC
+# constraints.sdc - sky130 timing constraints - THE canonical SDC
 #
 # Roadmap-v3 item 0E, resolved 2026-08-12. There were two SDC files: config.json
 # pointed at this one (v1 content) while the audited, corrected file was
@@ -22,7 +22,7 @@ sha256 after:  adefde95123094b1f245bc281e4f969ca3176b21088c80f11ba2282cba74f61c
 # exactly one SDC. (v2 is recoverable from git history if ever needed.)
 #
 # CHANGELOG vs v1 (audited 2026-08-10 against baseline_v3 STA warnings; adopted
-# 2026-08-12 after confirming the removed exceptions were inert — see below):
+# 2026-08-12 after confirming the removed exceptions were inert - see below):
 #   - REMOVED  set_false_path -through u_rst_sync/sync_ff[0]
 #              Hierarchical name destroyed by SYNTH_HIERARCHY_MODE=flatten.
 #              The port-based reset exception below survives flattening and is
@@ -35,7 +35,7 @@ sha256 after:  adefde95123094b1f245bc281e4f969ca3176b21088c80f11ba2282cba74f61c
 #              s1_weight and ends at s3_acc, so the exception matched nothing.
 #              The MAC is fully pipelined at 1 result/cycle and needs no MCP.
 #   - ADDED    set_driving_cell on all inputs (v1 assumed ideal drivers). This
-#              is the ONLY substantive timing change in this file — it makes
+#              is the ONLY substantive timing change in this file - it makes
 #              input paths harder, not easier.
 #   - REMOVED  rst from set_input_delay: rst is asynchronous and already carries
 #              set_false_path -from [get_ports rst]; an input delay on it
@@ -53,12 +53,12 @@ sha256 after:  adefde95123094b1f245bc281e4f969ca3176b21088c80f11ba2282cba74f61c
 # exceptions present but contributing nothing. Removing them cannot move
 # timing. See docs/DEBUG_JOURNAL.md D-008.
 #
-# CLOCK PERIOD — 30 ns. CLOCK_PERIOD in pnr/openlane/config.json and
+# CLOCK PERIOD - 30 ns. CLOCK_PERIOD in pnr/openlane/config.json and
 # create_clock here are independent and MUST be edited in lockstep. They agree
 # at 30 ns. Chosen on evidence: canonical_v2 closed at 30 ns with worst setup
 # slack +4.909 ns and worst hold slack +0.093 ns at max_ss_100C_1v60
 # (55-openroad-stapostpnr/max_ss_100C_1v60/{max,min}.rpt, 1000 paths each).
-# 32 ns was NOT adopted because it is unproven: sweep_32ns never finished — no
+# 32 ns was NOT adopted because it is unproven: sweep_32ns never finished - no
 # final/metrics.json, and its log stops mid detailed-route at "70% with 9060
 # violations".
 #   Caveat worth carrying: baseline_v3b, also at 30 ns and also on v1, reports
@@ -319,13 +319,13 @@ set_timing_derate -late  1.05
 # Evidence, canonical_v6_rszcorners DEF (53-odb-cellfrequencytables):
 #   10 of 12 hand-instantiated buffers were re-sized by the resizer.
 #   u_rstbuf_conv  buf_16 -> buf_8   (the one RESET_TREE.md sizes up for the
-#                                     heaviest fanout — now weaker than
+#                                     heaviest fanout - now weaker than
 #                                     u_rstbuf_axi, which became clkbuf_16)
 #   u_cbsbuf_a     buf_16 -> buf_1   (16x drive reduction)
 #   u_rstbuf_{featbuf,imgbuf,pooltot} buf_4 -> buf_1
 #   clkbuf_* cells appeared on reset nets (axi, bload, maxpool)
 # The domain SPLIT survived; the SIZING did not. RESET_TREE.md predicted this
-# ("repair_design treats it like any other net") — the missing piece was that
+# ("repair_design treats it like any other net") - the missing piece was that
 # a documented intent with no constraint is not an instruction to the tool.
 #
 # GUARD HISTORY (why this block is commented out, not live):
@@ -377,7 +377,7 @@ sha256 before: dbaf7d4eb5c58332fcfa96f2ecc540707ec1941fcdb17bb41b1c04b3018d8465
 sha256 after:  179c0972d97c3b01aac9fc1f86a2f248c67850511c2dfa1c201f5aab4c6e877c
 
 ```tcl
-# constraints.sdc — sky130 timing constraints — THE canonical SDC
+# constraints.sdc - sky130 timing constraints - THE canonical SDC
 #
 # Roadmap-v3 item 0E, resolved 2026-08-12. There were two SDC files: config.json
 # pointed at this one (v1 content) while the audited, corrected file was
@@ -387,7 +387,7 @@ sha256 after:  179c0972d97c3b01aac9fc1f86a2f248c67850511c2dfa1c201f5aab4c6e877c
 # exactly one SDC. (v2 is recoverable from git history if ever needed.)
 #
 # CHANGELOG vs v1 (audited 2026-08-10 against baseline_v3 STA warnings; adopted
-# 2026-08-12 after confirming the removed exceptions were inert — see below):
+# 2026-08-12 after confirming the removed exceptions were inert - see below):
 #   - REMOVED  set_false_path -through u_rst_sync/sync_ff[0]
 #              Hierarchical name destroyed by SYNTH_HIERARCHY_MODE=flatten.
 #              The port-based reset exception below survives flattening and is
@@ -400,7 +400,7 @@ sha256 after:  179c0972d97c3b01aac9fc1f86a2f248c67850511c2dfa1c201f5aab4c6e877c
 #              s1_weight and ends at s3_acc, so the exception matched nothing.
 #              The MAC is fully pipelined at 1 result/cycle and needs no MCP.
 #   - ADDED    set_driving_cell on all inputs (v1 assumed ideal drivers). This
-#              is the ONLY substantive timing change in this file — it makes
+#              is the ONLY substantive timing change in this file - it makes
 #              input paths harder, not easier.
 #   - REMOVED  rst from set_input_delay: rst is asynchronous and already carries
 #              set_false_path -from [get_ports rst]; an input delay on it
@@ -418,12 +418,12 @@ sha256 after:  179c0972d97c3b01aac9fc1f86a2f248c67850511c2dfa1c201f5aab4c6e877c
 # exceptions present but contributing nothing. Removing them cannot move
 # timing. See docs/DEBUG_JOURNAL.md D-008.
 #
-# CLOCK PERIOD — 30 ns. CLOCK_PERIOD in pnr/openlane/config.json and
+# CLOCK PERIOD - 30 ns. CLOCK_PERIOD in pnr/openlane/config.json and
 # create_clock here are independent and MUST be edited in lockstep. They agree
 # at 30 ns. Chosen on evidence: canonical_v2 closed at 30 ns with worst setup
 # slack +4.909 ns and worst hold slack +0.093 ns at max_ss_100C_1v60
 # (55-openroad-stapostpnr/max_ss_100C_1v60/{max,min}.rpt, 1000 paths each).
-# 32 ns was NOT adopted because it is unproven: sweep_32ns never finished — no
+# 32 ns was NOT adopted because it is unproven: sweep_32ns never finished - no
 # final/metrics.json, and its log stops mid detailed-route at "70% with 9060
 # violations".
 #   Caveat worth carrying: baseline_v3b, also at 30 ns and also on v1, reports
@@ -687,13 +687,13 @@ set_timing_derate -late  1.05
 # Evidence, canonical_v6_rszcorners DEF (53-odb-cellfrequencytables):
 #   10 of 12 hand-instantiated buffers were re-sized by the resizer.
 #   u_rstbuf_conv  buf_16 -> buf_8   (the one RESET_TREE.md sizes up for the
-#                                     heaviest fanout — now weaker than
+#                                     heaviest fanout - now weaker than
 #                                     u_rstbuf_axi, which became clkbuf_16)
 #   u_cbsbuf_a     buf_16 -> buf_1   (16x drive reduction)
 #   u_rstbuf_{featbuf,imgbuf,pooltot} buf_4 -> buf_1
 #   clkbuf_* cells appeared on reset nets (axi, bload, maxpool)
 # The domain SPLIT survived; the SIZING did not. RESET_TREE.md predicted this
-# ("repair_design treats it like any other net") — the missing piece was that
+# ("repair_design treats it like any other net") - the missing piece was that
 # a documented intent with no constraint is not an instruction to the tool.
 #
 # GUARD HISTORY (why this block is commented out, not live):

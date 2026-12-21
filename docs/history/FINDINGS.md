@@ -1,11 +1,11 @@
-# MNIST CNN Accelerator — Physical Design Findings
+# MNIST CNN Accelerator - Physical Design Findings
 
 > History file: numbers belong to the run or date they name and are not current. Current signoff: p63_19ns_eco at 19 ns (docs/evidence/signoff_audit_2026-10-13).
 >
 > Outcome: the routing failure left open in section 7 was traced on 2026-09-26 to the weight ROM synthesized into logic. With the weights moved to two SRAM banks, detailed routing converged (DEBUG_JOURNAL.md D-030, DECISIONS.md DEC-02).
 
 **Design:** `mnist_cnn_top` | **PDK:** sky130A (volare `0fe599b2`) | **Flow:** OpenLane 2.3.10, Classic
-**Scope:** 28 run directories, forensic analysis only — no runs launched for this investigation.
+**Scope:** 28 run directories, forensic analysis only - no runs launched for this investigation.
 **Date:** 2026-08-30 | **Revised:** 2026-09-06 (§3.2–§3.4, §7 item 1, Summary)
 **Applies to:** the design and runs up to 2026-08-29, before the RTL changes of 2026-09-23; current results are in docs/RESULTS.md.
 
@@ -31,7 +31,7 @@ Stated first, because it bounds everything below.
 
 ### 1.1 The failing run
 
-`RUN_2026-08-29_00-51-54` — the perimeter macro arrangement (commit `b7948c6`).
+`RUN_2026-08-29_00-51-54` - the perimeter macro arrangement (commit `b7948c6`).
 
 Global routing succeeded completely:
 
@@ -62,9 +62,9 @@ Detailed routing then failed to converge. Violation trajectory:
 At -7,685 per iteration and decaying, reaching zero from 269,039 requires ~35 further
 iterations, ~90 hours, with the improvement rate already halving. The process was
 terminated at 11:03 after 9.5 hours. Peak memory 3.7 GB; `dmesg` shows no OOM kill.
-Termination was manual, and correct — the run was not converging.
+Termination was manual, and correct - the run was not converging.
 
-Note on wirelength: DRT routed 5,630,699 um against GRT's 6,102,953 um estimate — 8% under,
+Note on wirelength: DRT routed 5,630,699 um against GRT's 6,102,953 um estimate - 8% under,
 not over. A figure of "+59.9% blowout" circulated during a later analysis pass; it compared
 GRT-0018 against `route__wirelength__estimated` (3,522,390), which is an OpenSTA
 parasitic-estimation input emitted at step 44, not a routing result.
@@ -79,7 +79,7 @@ parasitic-estimation input emitted at step 44, not a routing result.
     Short             0  150943     232   73140     28   12188     20   3621     56
 
 **240,000 of 269,039 violations (89%) are shorts**, 93% of those on met1/met2.
-Against 35,111 nets that is **6.8 shorts per net** — a uniform, design-wide failure,
+Against 35,111 nets that is **6.8 shorts per net** - a uniform, design-wide failure,
 not a localized one. Any candidate mechanism must account for that uniformity.
 
 ---
@@ -97,13 +97,13 @@ read-only; none cost a run.
 | 4 | PDN straps cross macros on blocked met1/met2 | Same DEF, `SPECIALNETS` section | **Refuted.** 0 met1/met2 special-net segments start inside a macro footprint, despite `PDN_CONNECT_MACROS_TO_GRID: true` and `PDN_OBSTRUCTIONS: null`. |
 | 5 | Antenna diode density (57,298 diodes, 36% of instances) | `forensics/ledger.csv` cross-tab, 9 converged runs | **Refuted.** All 9 runs that converged DRT to zero DRC ran with `RUN_HEURISTIC_DIODE_INSERTION: True`. |
 | 6 | Tap cell density (67,034 taps, `FP_TAPCELL_DIST: 7` vs sky130 default 13) | Same cross-tab | **Refuted as cause.** All 9 converged runs used `FP_TAPCELL_DIST: 7`. Count is fully explained by arithmetic (OpenROAD's `-distance` is a half-pitch, so 7 gives a 14 um period; 67,034 / 785 rows = 85.4 per row = 25.1 um effective spacing after row cutting) but is not the routing failure. |
-| 7 | GRT emitted guides through macro-blocked regions | `43-openroad-resizertimingpostgrt/after_grt.guide` vs macro bboxes | **Refuted.** 16 of 225,768 met1 guides and 34 of 97,569 met2 guides fall inside a macro footprint — 0.0%. GRT respected the obstructions. |
+| 7 | GRT emitted guides through macro-blocked regions | `43-openroad-resizertimingpostgrt/after_grt.guide` vs macro bboxes | **Refuted.** 16 of 225,768 met1 guides and 34 of 97,569 met2 guides fall inside a macro footprint - 0.0%. GRT respected the obstructions. |
 
 Two additional observations raised during the investigation and withdrawn:
 
-- `[INFO DRT-0349] Number of macros: 442` — this is DRT's count of LEF cell *masters*
+- `[INFO DRT-0349] Number of macros: 442` - this is DRT's count of LEF cell *masters*
   (the sky130_fd_sc_hd library plus the SRAM), not instances. Benign.
-- Instance count discrepancy (DRT reads 162,517 vs metric 159,571) — difference is 2,946
+- Instance count discrepancy (DRT reads 162,517 vs metric 159,571) - difference is 2,946
   physical-only cells binned separately by the metrics classifier. Not a different design.
 
 A later analysis pass (2026-09-06) re-derived hypotheses 5 and 6 independently, plus a
@@ -157,7 +157,7 @@ abstracts occupy **270,000 um²**, not 644,900. Per-run figures, read from each 
 | **RUN_2026-08-29** | **1,829,459** | **4,568,175** | **40.0%** |
 
 Each SRAM blocks met1 and met2 across its full footprint: `OBS RECT 0.62 0.62 454.68 445.84`
-against `SIZE 455.3 BY 446.46` — see hypothesis 1. Fraction is computed against **core**
+against `SIZE 455.3 BY 446.46` - see hypothesis 1. Fraction is computed against **core**
 area, not die, because macros are placed in core.
 
 The abstracts used by the retired canonical line understate real SRAM area substantially:
@@ -192,7 +192,7 @@ Exact to six decimals in all three. **The formula is identical under `relative` 
 
 The earlier derivation's error was its numerator: `reported_utilization x core_area` is
 *total* instance area, macros included. Dividing that by non-macro area double-counts the
-macros. `design__instance__area__stdcell` excludes both macros and fill cells — verified at
+macros. `design__instance__area__stdcell` excludes both macros and fill cells - verified at
 `RUN_2026-08-29` step 38, where the log's stdcell total 441,823.75 minus the JSON's 430,766
 equals 11,058.11, exactly the fill-cell area.
 
@@ -209,12 +209,12 @@ Final-stage values from `forensics/ledger.csv`:
 | **RUN_2026-08-29** | **9** | **40.0%** | **0.2109** | **did not converge** |
 
 The change from `canonical_v5_iodelay` to `RUN_2026-08-29` is **0.1611 -> 0.2109, a factor
-of 1.31** — not the "roughly a doubling" previously stated.
+of 1.31** - not the "roughly a doubling" previously stated.
 
 *Stage caveat.* `RUN_2026-08-29` died at step 45, so its ledger figure is from step 44; the
 converged runs report through step 75. Between those steps only `fillinsertion` adds cells,
 and fill is excluded from `design__instance__area__stdcell` (verified above), so the
-figures should be comparable. This is inferred, not measured — no converged run's step-44
+figures should be comparable. This is inferred, not measured - no converged run's step-44
 metric was extracted for a like-for-like check.
 
 ### 3.4 What this supports and what it does not
@@ -225,8 +225,8 @@ It read: *"Macro-blocked fraction and effective utilization move together across
 available run. No run in the set varies one while holding the other."*
 
 `canonical_v2` does. At **15.8% blocked and 0.2405 stdcell utilization** it has the
-*highest* effective utilization of any run in the set — higher than the failing run's
-0.2109 — and the *lowest* blocked fraction. It converged in 7 iterations.
+*highest* effective utilization of any run in the set - higher than the failing run's
+0.2109 - and the *lowest* blocked fraction. It converged in 7 iterations.
 
 Between `canonical_v2` and `RUN_2026-08-29` the two terms move in opposite directions:
 
@@ -247,7 +247,7 @@ macros and 40% blocked.
 
 Nine macros is also a topology change, not only an area change: 92 nets cross the die from
 perimeter macros to central logic (64 `dout1_bus` plus 28 broadcast address/data), all 52
-macro pins are on met3/met4 with `OBS` on met1-met4, and `#macroValidViaAp = 0` — every
+macro pins are on met3/met4 with `OBS` on met1-met4, and `#macroValidViaAp = 0` - every
 macro pin must be approached laterally. None of that scales with blocked fraction.
 
 ---
@@ -275,16 +275,16 @@ No design mechanism produces that.
 
 `openlane/steps/checker.py`:
 
-- **line 486-487** — `TimingViolations.get_corner_wildcards()` reads the per-checker
+- **line 486-487** - `TimingViolations.get_corner_wildcards()` reads the per-checker
   variable first, falling back to `TIMING_VIOLATION_CORNERS` only if the per-checker
   value is falsy.
-- **line 474-479** — the per-checker name is generated by rewriting
+- **line 474-479** - the per-checker name is generated by rewriting
   `TIMING_VIOLATION_CORNERS` -> `<TYPE>_VIOLATION_CORNERS`.
-- **line 537** — the comparison is per corner:
+- **line 537** - the comparison is per corner:
   `metrics[f"{basename}:{corner}"] > threshold`. The bare aggregate metric is never tested.
-- **line 545-546** — violations at matched corners raise; violations at unmatched corners
+- **line 545-546** - violations at matched corners raise; violations at unmatched corners
   become warnings only.
-- **line 447** — `['']` is documented as the wildcard matching **no** corners.
+- **line 447** - `['']` is documented as the wildcard matching **no** corners.
 
 In `canonical_v4_restore`:
 
@@ -328,7 +328,7 @@ All 28 runs audited. Four runs are labeled PASS:
 It survives scrutiny. The other three passed on corner selection.
 
 `canonical_v6_rszcorners` widened `TIMING_VIOLATION_CORNERS` to `['*tt*','*ss*','*ff*']`
-and failed with 7 violations across 3 corners — the most complete hold measurement in the
+and failed with 7 violations across 3 corners - the most complete hold measurement in the
 set. Its per-corner vector is identical to `canonical_v5_iodelay`, which gated on `*tt*`
 only and also failed. Both runs failed on violations they genuinely detected.
 
@@ -349,8 +349,8 @@ DRC/LVS, wirelength, and termination cause. 129 columns across 28 runs.
 
 Termination is derived from the presence or absence of `state_out.json` in numbered step
 directories, **not** from `error.log`. `Step.start()` writes `state_in.json` before `run()`
-and `state_out.json` after, so a step that raised — including a `DeferredStepError` from a
-checker — leaves a directory with no output state. Two runs in this project stopped at the
+and `state_out.json` after, so a step that raised - including a `DeferredStepError` from a
+checker - leaves a directory with no output state. Two runs in this project stopped at the
 hold checker with no error log written; both were correctly classified as `deferred_only`,
 meaning the flow continued past the failure to completion.
 
@@ -373,16 +373,16 @@ the threshold while the worst in-scope corner does not.
 
 Recorded because the correction history is the point.
 
-**v1 bug — permissive default.** `TIMING_VIOLATION_CORNERS` is `List[str]`. v1's type
+**v1 bug - permissive default.** `TIMING_VIOLATION_CORNERS` is `List[str]`. v1's type
 classifier did not recognise it and fell through to `REPORTS-ONLY`. That verdict looks
 like a measurement and is not: it asserts the checker is disarmed when the tool has
 determined nothing. v1 is preserved at `forensics/checker_audit_v1.py.bak`.
 
-**v1 bug — inferred threshold.** `Checker.WireLength` declares `config_vars =
+**v1 bug - inferred threshold.** `Checker.WireLength` declares `config_vars =
 [ERROR_ON_LONG_WIRE]` (bool) but overrides `get_threshold()` to return
 `WIRE_LENGTH_THRESHOLD`, a PDK variable not in `config_vars`. v1 assumed bool implies
 threshold 0 and reported `would_fire=YES` on a run that legitimately passed.
-Actual value: `None` — the check is skipped entirely (checker.py line 108), and the
+Actual value: `None` - the check is skipped entirely (checker.py line 108), and the
 2987.94 um max wire is unchecked, not passing.
 
 **v2 fix.** v2 calls the checker's real `get_threshold()` through a config shim backed by
@@ -390,11 +390,11 @@ the run's own `resolved.json`, and reports `UNKNOWN` when that call fails. `UNKN
 `REPORTS-ONLY` represent the same amount of ignorance; only one of them looks like a
 finding.
 
-**v2 regression — restrictive default.** The first v2 dropped the arming-bool check, so
+**v2 regression - restrictive default.** The first v2 dropped the arming-bool check, so
 `ERROR_ON_LINTER_WARNINGS: False` reported as `GATES` with `would_fire=YES` on 455
 warnings. Fixed; the mirror image of the v1 bug.
 
-**v2 regression — wrong variable.** v2 initially picked whichever `List[str]` appeared
+**v2 regression - wrong variable.** v2 initially picked whichever `List[str]` appeared
 first in `config_vars`, reporting `*tt*` for the DRV checkers. Source shows
 `get_corner_variable()` generates a per-checker name that takes precedence.
 `MAX_SLEW_VIOLATION_CORNERS = ['']` does not fall through to `['*tt*']` because `['']`
@@ -434,12 +434,12 @@ Selected values from `pnr/openlane/config.json` and the current run's `resolved.
 | `RUN_ANTENNA_REPAIR` | `False` | diodes inserted without antenna-ratio checking |
 | `DIODE_ON_PORTS` | `'in'` | 25 diodes at step 41 |
 | `PDN_OBSTRUCTIONS` | `None` | not causal (hypothesis 4) |
-| `FP_CORE_UTIL` | 30 / 40 / 50 | **inert where `FP_SIZING: absolute`** — floorplan log states "Using the set CORE_AREA; ignoring core margin parameters" |
+| `FP_CORE_UTIL` | 30 / 40 / 50 | **inert where `FP_SIZING: absolute`** - floorplan log states "Using the set CORE_AREA; ignoring core margin parameters" |
 
 Note on `FP_TAPCELL_DIST` and diode insertion: both are unconventional and inflate
 instance count (124,332 of 159,571 instances are taps and diodes; logic is 30,581 cells,
-19%). Neither causes the routing failure — all nine converged runs used identical
-settings — but both are worth revisiting for area.
+19%). Neither causes the routing failure - all nine converged runs used identical
+settings - but both are worth revisiting for area.
 
 The heuristic diode pass inserts on **net span**, not antenna ratio:
 `openlane/scripts/odbpy/diodes.py:282` reads
@@ -448,7 +448,7 @@ The heuristic diode pass inserts on **net span**, not antenna ratio:
 get diodes. The pass never reads `antenna.rpt`. That is the mechanism behind
 `RUN_ANTENNA_REPAIR: False` producing 57,298 diodes against 1,780 antenna-violating nets.
 `1-odb-fuzzydiodeplacement` reports 30,213 inserted while the next step's census reads
-57,298 — a gap of 27,060, unexplained.
+57,298 - a gap of 27,060, unexplained.
 
 ### 6.1 Run inventory caveat
 
@@ -494,20 +494,20 @@ commit `bc8e8b9` changed the SDC between them. The SDC and RTL move independentl
 
 1. **Routing.** Cause undetermined. **Revised 2026-09-06:** the confound is
    **macro count (3 vs 9) against macro-blocked layer fraction (<=29.5% vs 40.0%)**, not
-   blocked fraction against effective utilization — see §3.4, which is falsified by
+   blocked fraction against effective utilization - see §3.4, which is falsified by
    `canonical_v2`. Separating the surviving pair requires a run at 9 macros and low blocked
    fraction, i.e. nine real SRAMs on a substantially larger die, or 3 macros forced to 40%
    blocked. Note that nine macros is also a net-topology change (92 nets crossing the die
    from perimeter macros to central logic), which no die-size probe controls for.
-2. **`canonical_v2` is the only defensible signoff in the project** — and it is a 3-macro
+2. **`canonical_v2` is the only defensible signoff in the project** - and it is a 3-macro
    configuration with superseded abstracts understating real SRAM area by 17.3x.
-3. **Setup timing.** Two runs report `setup_ws = -1679.08 ns` at a 30 ns period — roughly
+3. **Setup timing.** Two runs report `setup_ws = -1679.08 ns` at a 30 ns period - roughly
    56x the cycle. No physical mechanism produces that; it indicates an SDC defect
    (unpropagated or undefined generated clock, or an IO path timed against the wrong
    reference). Not investigated.
 4. **Frequency characterization does not exist.** 27 of 28 runs are at 30 ns. One run at
    32 ns. There is no sweep. The 30 ns period itself traces to `canonical_v2`'s +4.909 ns
-   at `max_ss`, measured on macros with no Liberty file — see `docs/HARNESS.md` and
+   at `max_ss`, measured on macros with no Liberty file - see `docs/HARNESS.md` and
    `docs/evidence/D-015_baseline_audit.md`.
 5. **`design__max_slew_violation__count = 998`** in a run labeled PASS, behind a gate that
    is off at every corner. Unaddressed.
