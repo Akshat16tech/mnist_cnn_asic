@@ -1,0 +1,6 @@
+GLS check reruns on the s2b final netlist, 20 Dec 2026, OSS-CVC 7.00b, 15.5 ns. One row per run in result.csv.
+Reset rows (fv1, half, halfmon, edgemon, rstfault, one_flop_recrem, one_flop_split): see W-GLS-RST and W-RSTSYNC in WAIVERS.md.
+sram1fault: shows the SRAM setup and hold checks fire (48,124 counted, on port 0 and port 1). The digit still matches because the
+model sets dout to X on a violation and the next read overwrites it before the design samples it. A run passes only with MATCH and 0 violations.
+est rows: made before 483523b, when the SRAM model ignored the SDF read delay, so they do not test SRAM read timing.
+Superseded by gls_sram_read_delay_2026-12-21 and the max_ss rerun of all 500 images with the fixed model.
