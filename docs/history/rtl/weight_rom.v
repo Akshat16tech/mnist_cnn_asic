@@ -23,7 +23,7 @@ end
 // was purely combinational (`always @(*) data_out = rom[addr];`), which
 // disagreed with its own blackbox stub's clk port and cannot map to a
 // real synchronous SKY130 SRAM macro. Now registered, one cycle of read
-// latency. This is a coordinated change — see conv_engine.v's PRELOAD
+// latency. This is a coordinated change - see conv_engine.v's PRELOAD
 // state, which was restructured to add a matching pipeline stage. Do not
 // revert this in isolation; consumer timing depends on it.
 always @(posedge clk) begin

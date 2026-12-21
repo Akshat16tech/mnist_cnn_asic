@@ -361,7 +361,7 @@ async def test_single_image_trace(dut):
         if status & 0x1:
             result = (await axi_read(dut, AXI_RESULT)) & 0xF
             break
-    assert result is not None, "TIMEOUT — status_done never asserted"
+    assert result is not None, "TIMEOUT - status_done never asserted"
 
     fc2_raw = []
     for i in range(10):
