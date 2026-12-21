@@ -1,7 +1,5 @@
 # checkpoint_2p6_2026-10-07
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-10-07; item: 2.6 checkpoint at 30 ns (Phase 2 RTL on the adopted floorplan): KLayout DRC LVS XOR route DRC 0; hybrid Magic DRC 0; setup and hold met at 9 corners (worst max_ss +9.164 / min_ff +0.124 ns); antenna 43 nets pre-ECO; slew 223 all on SRAM pins; evidence_path: docs/evidence/checkpoint_2p6_2026-10-07/MANIFEST.sha256; evidence_commit: 9bfef90; sha256: f9625677129ba6fcd7ae5fa51c900c9c0467134efaaaf977226fc9781e2bdd7a; implementation_commits: e1999ca; cites_runs: repro_b455bb5_2026-10-07

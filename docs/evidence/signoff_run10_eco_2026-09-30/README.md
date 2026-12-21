@@ -1,7 +1,5 @@
 # signoff_run10_eco_2026-09-30
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-30; item: Run 10 antenna and slew ECOs: so_ef854d9_eco2 signoff clean at 9 corners with 0 standard-cell slew; evidence_path: docs/evidence/signoff_run10_eco_2026-09-30/eco2_read.txt; evidence_commit: 17d4381; sha256: e0df25f1fd5e3768daf80fc0932f19692f4fce3d514bd1c88e91262410a71561; implementation_commits: ac0d10c; cites_runs: so_ef854d9_eco2

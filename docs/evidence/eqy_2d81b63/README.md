@@ -1,7 +1,5 @@
 # eqy_2d81b63
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Where the docs cite it
 
 - docs/DECISIONS.md line 805: Evidence: docs/evidence/eqy_2d81b63/summary.txt.

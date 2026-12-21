@@ -1,7 +1,5 @@
 # weights_sram_2026-09-26
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-26; item: Weight loader at AXI 0x4 and controller gating; evidence_path: docs/evidence/weights_sram_2026-09-26/src/waits_c1d66dd.log; evidence_commit: a20d765; sha256: 0a5bdfe08fbeeffa7c7c3b1cd1319400baadd26419ac695ef263fee3e9e99255; implementation_commits: add1528 31672cc

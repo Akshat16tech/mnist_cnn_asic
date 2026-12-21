@@ -1,7 +1,5 @@
 # ir_em_eco2_2026-09-30
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-30; item: IR drop and EM on so_ef854d9_eco2: worst 0.773 mV edge-fed (0.86% of 90 mV); wire EM 2.57%; via EM at most 15.85% at one cut; evidence_path: docs/evidence/ir_em_eco2_2026-09-30/ir_em_summary.txt; evidence_commit: 4b25f97; sha256: 33058bc5cd8dac19b900f88658bcb1cb01397a65afeba7b0c86b63e43fd157dc; implementation_commits: 4b25f97; cites_runs: so_ef854d9_eco2

@@ -1,7 +1,5 @@
 # synth_2d81b63
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Where the docs cite it
 
 - docs/DECISIONS.md line 386: Closure numbers (2026-09-27). Decision: stream the weights. The host streams all 14,344 weight bytes (3,586 AXI writes) per image into a 2 KB window over two sky130_sram_1kbyte_1rw1r_8x1024_8 banks (weight_buffer.v);

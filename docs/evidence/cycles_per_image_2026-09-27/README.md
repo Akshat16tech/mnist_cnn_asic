@@ -1,7 +1,5 @@
 # cycles_per_image_2026-09-27
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Where the docs cite it
 
 - docs/ARCHITECTURE.md line 93: (docs/evidence/cycles_per_image_2026-09-27, docs/evidence/layer_cycles_2026-10-02). On

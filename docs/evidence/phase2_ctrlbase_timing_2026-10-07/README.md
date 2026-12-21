@@ -1,7 +1,5 @@
 # phase2_ctrlbase_timing_2026-10-07
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-10-07; item: registered controller base at 20 ns (end of global-route repair; ss_100C_1v60): mean WNS +0.206 ns over densities 39/40/41 against baseline -2.650 (gain +2.856; noise 0.411); TNS 0; five worst endpoints act_wr_data_w with no image-address flop; gate-level sim of the synthesized netlist 3/3 MATCH; fsm_controller area -43.8 % vs master (N15 method); evidence_path: docs/evidence/phase2_ctrlbase_timing_2026-10-07/MANIFEST.sha256; evidence_commit: 5c1b073; sha256: 789472633786d98926fd5b4a332df6eb8004567615d57cf2fe0a0471eb0fb7cf; implementation_commits: 7aeffbe; cites_runs: p

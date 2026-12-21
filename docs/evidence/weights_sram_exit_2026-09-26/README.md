@@ -1,7 +1,5 @@
 # weights_sram_exit_2026-09-26
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-26; item: 500-image regression on the clash-fixed RTL, weights in SRAM exit; evidence_path: docs/evidence/weights_sram_exit_2026-09-26/src/regression_500_d4b43f6.log; evidence_commit: 4e951ce; sha256: 6c0994230cf224436f4f08b0c41731bdf0402cf4fb52b93099aa5be51183deb1; implementation_commits: d4b43f6 b70025a add1528; cites_runs: syn_clash-fix_d4b43f6

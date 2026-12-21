@@ -1,7 +1,5 @@
 # signoff_run9_2026-09-29
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-29; item: R1 run 9: 9 corners met; LIM-24 exit failed (2 ss slew nets; 1 fanout net from diodes); evidence_path: docs/evidence/signoff_run9_2026-09-29/run9_sta_summary.rpt; evidence_commit: ef854d9; sha256: 0ab959c697a7f187e4c6a5d21e3bbe79f0caca113d66a13a02ba7d473cc6f457; implementation_commits: ef854d9; cites_runs: so_ece31ee

@@ -1,7 +1,5 @@
 # accuracy_int8_10k_2026-09-24
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Where the docs cite it
 
 - docs/DECISIONS.md line 202: Evidence: docs/evidence/accuracy_int8_10k_2026-09-24/summary.txt. The old report

@@ -1,7 +1,5 @@
 # floorplan_2026-09-26
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-26; item: PDN-0110 fix on the die 2200 ring floorplan: feature bank 7 down one row (1 warning to 0); evidence_path: docs/evidence/floorplan_2026-09-26/src/chain10.log; evidence_commit: fa3b91f; sha256: 0071c93a89acf53f39835108bbddc3b189ed2c22071e1afcb6823f470e4103ca; implementation_commits: 7178e6d; cites_runs: p3_die2200_7178e6d

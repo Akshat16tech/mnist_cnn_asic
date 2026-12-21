@@ -1,7 +1,5 @@
 # eqy_2026-09-07
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Where the docs cite it
 
 - docs/history/RESULTS_2026-09-07.md line 108: docs/evidence/eqy_2026-09-07/verdicts.txt (114 lines)

@@ -1,7 +1,5 @@
 # phase_gate_2026-09-26
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-26; item: Phase 0-2 exit gate at a66076b: 16 of 16 pass; evidence_path: docs/evidence/phase_gate_2026-09-26/gate_p0_p2_output.txt; evidence_commit: 81ff2ed; sha256: fa38099b5d8e036f74a40fe3514c282647c7eddf310a3d6dc72ef59329491a11; implementation_commits: 81ff2ed

@@ -1,7 +1,5 @@
 # sdc_derate_n2_2026-09-29
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-29; item: N2 full OCV derate (clock+data; cell+net): all 9 corners positive; worst setup/hold from summary; evidence_path: docs/evidence/sdc_derate_n2_2026-09-29/n2_derate_summary.txt; evidence_commit: 128d2a1; sha256: c437abdb456be3928bd69b09faa0ca0ae80559183030a3382f2e218be2da26fd; implementation_commits: 128d2a1; cites_runs: so_3660582

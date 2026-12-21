@@ -1,7 +1,5 @@
 # gls_2d81b63
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Where the docs cite it
 
 - docs/DECISIONS.md line 838: docs/evidence/gls_2d81b63/gls_10img_results.txt, forensics/ledger.csv).

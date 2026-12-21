@@ -1,7 +1,5 @@
 # signoff_checks_eco2_2026-09-30
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-30; item: Pack A database checks on so_ef854d9_eco2: 10 PASS 1 INFO incl. 44 tie-driven endpoints and 0 standard-cell DRV at 9 corners; evidence_path: docs/evidence/signoff_checks_eco2_2026-09-30/packA/results.txt; evidence_commit: ea7d465; sha256: 7ea790ea424b8e301d711a3e05a85f872aeac995ea4fc0ee1d94d44c0dd8978a; implementation_commits: ea7d465; cites_runs: so_ef854d9_eco2

@@ -1,7 +1,5 @@
 # phase2_baseline_2026-10-01
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-10-01; item: Phase 2 baseline before the address rewrite: fsm_controller 81722.1 = 45.0% of hierarchical area; 7223 timing-repair buffers = 12.3% of standard cells (baseline.md lines 14 85 94); evidence_path: docs/evidence/phase2_baseline_2026-10-01/baseline.md; evidence_commit: 12fd9f8; sha256: 585bb0ea682dae5505562ca3a4a55f9b0fe4f287bcaae2cad30a4c2199eea2fe; implementation_commits: 12fd9f8; cites_runs: see baseline.md

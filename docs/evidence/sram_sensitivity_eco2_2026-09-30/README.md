@@ -1,7 +1,5 @@
 # sram_sensitivity_eco2_2026-09-30
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-30; item: SRAM timing sensitivity on so_ef854d9_eco2 (TT-only SRAM Liberty): setup from SRAM fails only at 16.48x TT clk-to-dout (max_ss; 30 ns); hold from SRAM cannot fail (+14.650 ns at zero SRAM delay; min_ff); hold into SRAM fails only if its requirement grows 0.186 ns (min_ff); evidence_path: docs/evidence/sram_sensitivity_eco2_2026-09-30/bounds.txt; evidence_commit: 7c75922; sha256: 947a9ae84d7cd3745be60d18afe7def4acaca2a1cebb9755fd53f904d7fde9e0; implementation_commits: 7c75922; cites_runs: so_ef854d9_eco2

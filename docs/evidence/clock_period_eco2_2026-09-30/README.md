@@ -1,7 +1,5 @@
 # clock_period_eco2_2026-09-30
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-30; item: Minimum clock period on so_ef854d9_eco2 at 9 corners (half-cycle aware): 28.55 ns at max_ss; tt 14.45 to 15.08 ns; ff 9.18 to 9.58 ns; evidence_path: docs/evidence/clock_period_eco2_2026-09-30/min_period_table.txt; evidence_commit: 49bbc60; sha256: 510288648feca55b996308cd6ec5ed33f1ef8964cc562b7658d2cb20c95f534e; implementation_commits: 49bbc60; cites_runs: so_ef854d9_eco2

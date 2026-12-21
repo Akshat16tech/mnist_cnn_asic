@@ -1,7 +1,5 @@
 # phase2_rqpipe_2026-10-07
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-10-07; item: requantizer pipeline at 20 ns (end of global-route repair; ss_100C_1v60): mean WNS +1.995 ns over densities 39/40/41 against baseline -2.650 (gain +4.645; noise 0.411); stage 1 under 15 ns at all three densities at CLOCK_PERIOD 15 (exit met; split parked); 500-image regression identical to 7aeffbe; evidence_path: docs/evidence/phase2_rqpipe_2026-10-07/MANIFEST.sha256; evidence_commit: df88d6b; sha256: 7c195fc0b3ad29bd4e1c9c2e344616c7ee7618270e5092a47072de066b0bb4b2; implementation_commits: f0d3e00; cites_runs: phase2_baseline_2026-10-01

@@ -1,7 +1,5 @@
 # waivers_eco2_2026-09-30
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-30; item: WAIVERS.md re-measured on so_ef854d9_eco2: SRAM input hold +0.186 ns and reset synchronizer hold +0.193 ns at 9 corners; evidence_path: docs/evidence/waivers_eco2_2026-09-30/sta_summary.txt; evidence_commit: e6f728c; sha256: d5428b83c982ed6e391b46acbedb4ec08305f31c994cfbc8ff23cc04147a36ce; implementation_commits: e6f728c; cites_runs: so_ef854d9_eco2

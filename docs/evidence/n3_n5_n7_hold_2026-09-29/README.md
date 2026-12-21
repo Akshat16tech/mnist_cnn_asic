@@ -1,7 +1,5 @@
 # n3_n5_n7_hold_2026-09-29
 
-This folder had no README. The lines below are what the repo already records about it.
-
 ## Evidence ledger (forensics/evidence_ledger.csv)
 
 - date: 2026-09-29; item: N3/N5/N7 inventories and hold over-fix root cause (GRT margin 0.8: 8543 hold buffers; FSM fanout 1110); evidence_path: docs/evidence/n3_n5_n7_hold_2026-09-29/hold_and_fanout_rootcause.txt; evidence_commit: 7879ad7; sha256: 0ebda15bf2be7d949ceabd9e63ec2e33e1b4406030b66c19722aa9003eb540f1; implementation_commits: 7879ad7; cites_runs: so_3660582
