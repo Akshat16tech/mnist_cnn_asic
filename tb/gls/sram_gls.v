@@ -2,7 +2,7 @@
 /// sta-blackbox
 // LOCAL COPY of the PDK model at
 //   $PDK/libs.ref/sky130_sram_macros/verilog/sky130_sram_1kbyte_1rw1r_8x1024_8.v
-// Four deliberate changes from the original:
+// Five deliberate changes from the original:
 //   1. A timescale of 1ns/1ps is prepended. The PDK file has none, so iverilog
 //      applied its 1s/1ps default and DELAY=3 became 3 SECONDS; reads never
 //      resolved inside the simulation window.
@@ -20,6 +20,11 @@
 //   4. VERBOSE is 0 (the PDK file has 1), so the per-access Reading and Writing
 //      lines are off; a multi-image run would otherwise log every SRAM access.
 //      The collision warning does not depend on VERBOSE.
+//   5. dout0 and dout1 are driven by assign from the regs dout0_r and dout1_r.
+//      OSS-CVC ignores a specify path whose destination is a procedural reg
+//      (WARN 616, "path delay no effect"), so the clk to dout IOPATH from the
+//      SDF was never applied and every SDF run had a zero SRAM read delay.
+//      Driven by assign, the port takes the SDF delay (checked on a one-SRAM bench).
 // NOTE: no comment line here may begin with the linter's name, or it is parsed
 // as a metacomment pragma and the build fails with BADVLTPRAGMA.
 // Use THIS path in simulation and in EXTRA_VERILOG_MODELS, never the PDK copy.
@@ -69,7 +74,8 @@ module sky130_sram_1kbyte_1rw1r_8x1024_8(
   reg [NUM_WMASKS-1:0]   wmask0_reg;
   reg [ADDR_WIDTH-1:0]  addr0_reg;
   reg [DATA_WIDTH-1:0]  din0_reg;
-  reg [DATA_WIDTH-1:0]  dout0;
+  reg [DATA_WIDTH-1:0]  dout0_r;
+  assign dout0 = dout0_r;
 
   // All inputs are registers
   always @(posedge clk0)
@@ -79,7 +85,7 @@ module sky130_sram_1kbyte_1rw1r_8x1024_8(
     wmask0_reg = wmask0;
     addr0_reg = addr0;
     din0_reg = din0;
-    #(T_HOLD) dout0 = 8'bx;
+    #(T_HOLD) dout0_r = 8'bx;
 `ifndef VERILATOR
     if ( !csb0_reg && web0_reg && VERBOSE )
       $display($time," Reading %m addr0=%b dout0=%b",addr0_reg,mem[addr0_reg]);
@@ -90,7 +96,8 @@ module sky130_sram_1kbyte_1rw1r_8x1024_8(
 
   reg  csb1_reg;
   reg [ADDR_WIDTH-1:0]  addr1_reg;
-  reg [DATA_WIDTH-1:0]  dout1;
+  reg [DATA_WIDTH-1:0]  dout1_r;
+  assign dout1 = dout1_r;
 
   // All inputs are registers
   always @(posedge clk1)
@@ -99,7 +106,7 @@ module sky130_sram_1kbyte_1rw1r_8x1024_8(
     addr1_reg = addr1;
     if (!csb0 && !web0 && !csb1 && (addr0 == addr1))
          $display($time," WARNING: Writing and reading addr0=%b and addr1=%b simultaneously!",addr0,addr1);
-    #(T_HOLD) dout1 = 8'bx;
+    #(T_HOLD) dout1_r = 8'bx;
 `ifndef VERILATOR
     if ( !csb1_reg && VERBOSE )
       $display($time," Reading %m addr1=%b dout1=%b",addr1_reg,mem[addr1_reg]);
@@ -123,7 +130,7 @@ reg [DATA_WIDTH-1:0]    mem [0:RAM_DEPTH-1];
   always @ (negedge clk0)
   begin : MEM_READ0
     if (!csb0_reg && web0_reg)
-       dout0 <= #(DELAY) mem[addr0_reg];
+       dout0_r <= #(DELAY) mem[addr0_reg];
   end
 
   // Memory Read Block Port 1
@@ -131,7 +138,7 @@ reg [DATA_WIDTH-1:0]    mem [0:RAM_DEPTH-1];
   always @ (negedge clk1)
   begin : MEM_READ1
     if (!csb1_reg)
-       dout1 <= #(DELAY) mem[addr1_reg];
+       dout1_r <= #(DELAY) mem[addr1_reg];
   end
 
 
@@ -139,8 +146,8 @@ reg [DATA_WIDTH-1:0]    mem [0:RAM_DEPTH-1];
   // for the SRAM IOPATH, SETUP, HOLD and WIDTH entries. All limits here are 0;
   // the values come from the SDF. A violation sets that port's dout to X.
   reg notifier0, notifier1;
-  always @(notifier0) dout0 = 8'bx;
-  always @(notifier1) dout1 = 8'bx;
+  always @(notifier0) dout0_r = 8'bx;
+  always @(notifier1) dout1_r = 8'bx;
   specify
     (clk0 => dout0[0]) = (0, 0);
     (clk0 => dout0[1]) = (0, 0);
