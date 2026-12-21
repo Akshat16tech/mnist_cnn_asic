@@ -1,0 +1,46 @@
+OSS_CVC_7.00b-x86_64-rhel6x of 07/07/14 (Linux-elf).
+Copyright (c) 1991-2014 Tachyon Design Automation Corp.
+  All Rights reserved.  Licensed software subject to prohibitions and
+  restrictions.  See OSS CVC artistic license included with release.
+Today is Mon Dec 21 20:14:54 2026.
+Elaborating source file "tb.v"
+Elaborating source file "mnist_cnn_asic/tb/gls/sram_gls.v"
+Highest level modules:
+tb
+**mnist_cnn_asic/tb/gls/sram_gls.v(145) WARN** [616] path destination dout0[0] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(146) WARN** [616] path destination dout0[1] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(147) WARN** [616] path destination dout0[2] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(148) WARN** [616] path destination dout0[3] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(149) WARN** [616] path destination dout0[4] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(150) WARN** [616] path destination dout0[5] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(151) WARN** [616] path destination dout0[6] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(152) WARN** [616] path destination dout0[7] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(153) WARN** [616] path destination dout1[0] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(154) WARN** [616] path destination dout1[1] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(155) WARN** [616] path destination dout1[2] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(156) WARN** [616] path destination dout1[3] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(157) WARN** [616] path destination dout1[4] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(158) WARN** [616] path destination dout1[5] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(159) WARN** [616] path destination dout1[6] does not have a driver - path delay no effect
+**mnist_cnn_asic/tb/gls/sram_gls.v(160) WARN** [616] path destination dout1[7] does not have a driver - path delay no effect
+
+       8.000 ns posedge clk
+      23.000 ns posedge clk
+      39.000 ns posedge clk
+      54.000 ns posedge clk
+      70.000 ns posedge clk
+      85.000 ns posedge clk
+      93.000 ns dout1 = 11
+     101.000 ns posedge clk
+     102.000 ns dout1 = xx
+     109.000 ns dout1 = 22
+     116.000 ns posedge clk
+     117.000 ns dout1 = xx
+     124.000 ns dout1 = 33
+     132.000 ns posedge clk
+     133.000 ns dout1 = xx
+     147.000 ns posedge clk
+     163.000 ns posedge clk
+     178.000 ns posedge clk
+Halted at location **tb.v(27) time 186000 ps from call to $finish.
+  There were 0 error(s), 16 warning(s), and 31 inform(s).

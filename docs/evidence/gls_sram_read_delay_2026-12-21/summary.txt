@@ -1,0 +1,9 @@
+SRAM read delay in SDF gate-level simulation, OSS-CVC 7.00b, max_ss_100C_1v60, 15.5 ns, image 0
+Before 483523b the SRAM model drove dout0 and dout1 as procedural regs. CVC prints WARN [616]
+"path destination ... does not have a driver - path delay no effect" and drops every SRAM clk to dout IOPATH.
+Bench: with a 5 ns and an 18 ns SDF delay on dout1 the data appears at the falling clock edge (r5.log, r18.log).
+After 483523b (ports driven by assign): data 5 ns after the edge; at 18 ns it never settles (f5.log, f18.log).
+The design reads the feature buffer through port 1 (dout1); dout0 is not connected.
+Full run, all SRAM IOPATH values scaled by k (dout1[0] rise 0.394 ns at k = 1):
+  before the fix k6, k9, k12, k40, k46 all MATCH with the same poll count
+  after the fix fx1 (signoff SDF) MATCH; k6 (2.36 ns) MATCH; k9 (3.55 ns) MATCH; k12 (4.73 ns) MISMATCH, 232 violations

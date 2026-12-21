@@ -1,0 +1,30 @@
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328971) ERROR** [1396] unable to match (TIMINGCHECK (SETUP in type sky130_sram_1kbyte_1rw1r_8x1024_8 - no specify section
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328971) ERROR** [1391] no module sky130_sram_1kbyte_1rw1r_8x1024_8 timing check matches SDF (TIMINGCHECK (SETUP) - also tried matching $setuphold in Verilog source
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328972) ERROR** [1396] unable to match (TIMINGCHECK (SETUP in type sky130_sram_1kbyte_1rw1r_8x1024_8 - no specify section
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328972) ERROR** [1396] unable to match (TIMINGCHECK (SETUP in type sky130_sram_1kbyte_1rw1r_8x1024_8 - no specify section
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328972) ERROR** [1391] no module sky130_sram_1kbyte_1rw1r_8x1024_8 timing check matches SDF (TIMINGCHECK (SETUP) - also tried matching $setuphold in Verilog source
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328973) ERROR** [1396] unable to match (TIMINGCHECK (SETUP in type sky130_sram_1kbyte_1rw1r_8x1024_8 - no specify section
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328973) ERROR** [1396] unable to match (TIMINGCHECK (SETUP in type sky130_sram_1kbyte_1rw1r_8x1024_8 - no specify section
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328973) ERROR** [1391] no module sky130_sram_1kbyte_1rw1r_8x1024_8 timing check matches SDF (TIMINGCHECK (SETUP) - also tried matching $setuphold in Verilog source
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328974) ERROR** [1396] unable to match (TIMINGCHECK (SETUP in type sky130_sram_1kbyte_1rw1r_8x1024_8 - no specify section
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328974) ERROR** [1396] unable to match (TIMINGCHECK (SETUP in type sky130_sram_1kbyte_1rw1r_8x1024_8 - no specify section
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328974) ERROR** [1391] no module sky130_sram_1kbyte_1rw1r_8x1024_8 timing check matches SDF (TIMINGCHECK (SETUP) - also tried matching $setuphold in Verilog source
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328975) ERROR** [1396] unable to match (TIMINGCHECK (WIDTH in type sky130_sram_1kbyte_1rw1r_8x1024_8 - no specify section
+**gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf(328976) ERROR** [1396] unable to match (TIMINGCHECK (WIDTH in type sky130_sram_1kbyte_1rw1r_8x1024_8 - no specify section
+  **2340 SDF errors during $sdf_annotate of "gls_s2b_2026-10-30/s2b/ren/sdf/min_ff_n40C_1v95/mnist_cnn_top__min_ff_n40C_1v95.sdf" context scope tb.dut
+
+clock period 15.500 ns
+84000 force _29394_.Q=0 D=0 rst=1
+100000 released _29394_.Q=0 D=0 rst=1
+146000 xlist c-1: 499 X flops
+147000 reset released; loading 784 pixels
+97426000 start written
+97504000 poll 0
+1647504000 poll 20000
+3197504000 poll 40000
+4747504000 poll 60000
+5481615000 weights done: 3586 words
+5485798000 xlist c1: 488 X flops
+RESULT image=180 digit=1 expected=1 MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000001
+Halted at location **tb_gls.v(84) time 5485830750 ps from call to $finish.
+  There were 0 error(s), 327 warning(s), and 4713 inform(s).

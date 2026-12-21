@@ -1,0 +1,30 @@
+OSS_CVC_7.00b-x86_64-rhel6x of 07/07/14 (Linux-elf).
+Copyright (c) 1991-2014 Tachyon Design Automation Corp.
+  All Rights reserved.  Licensed software subject to prohibitions and
+  restrictions.  See OSS CVC artistic license included with release.
+Today is Mon Dec 21 20:16:41 2026.
+Elaborating source file "tb.v"
+Elaborating source file "sram_fix.v"
+Highest level modules:
+tb
+
+       8.000 ns posedge clk
+      23.000 ns posedge clk
+      39.000 ns posedge clk
+      54.000 ns posedge clk
+      70.000 ns posedge clk
+      85.000 ns posedge clk
+      98.000 ns dout1 = 11
+     101.000 ns posedge clk
+     106.000 ns dout1 = xx
+     114.000 ns dout1 = 22
+     116.000 ns posedge clk
+     121.000 ns dout1 = xx
+     129.000 ns dout1 = 33
+     132.000 ns posedge clk
+     137.000 ns dout1 = xx
+     147.000 ns posedge clk
+     163.000 ns posedge clk
+     178.000 ns posedge clk
+Halted at location **tb.v(27) time 186000 ps from call to $finish.
+  There were 0 error(s), 0 warning(s), and 31 inform(s).
