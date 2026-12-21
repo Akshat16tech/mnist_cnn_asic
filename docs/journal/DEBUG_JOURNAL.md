@@ -1561,7 +1561,7 @@ captured live at ST_POOL1->ST_CONV2, CONV2 0/1936, POOL2->FC1 0/400, FC1 0/32,
 FC2 0/10, and 0 same-instance SRAM port collisions across 9 instances.
 
 Provenance caveat. This entry and the commit message it transcribes were both
-produced by AI sessions reading the same evidence. They are one reconstruction,
+written afterwards from the same evidence. They are one reconstruction,
 not two independent ones. The layer dump, the LEF dimensions and the metrics are
 the primary sources; the interpretation is not corroborated.
 

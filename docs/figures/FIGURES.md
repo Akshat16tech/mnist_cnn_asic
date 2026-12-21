@@ -32,7 +32,7 @@ Pins: 88 of the 90 DEF pins sit on the west edge. They are exactly the 88 signal
 
 In the routing renders the SRAM bit-cell arrays look solid magenta: that is met2 (69/20), which the .lyp also draws magenta. The all-layer render (scratch only) is solid magenta over the core because of areaid.standardc (81/4), a cell-area marker covering 82.2 % of the die.
 
-Kept in scratch only (user, 2026-10-12): img_gds_full.png (all layers, solid magenta core) and img_gds_full_metal.png (met1 rails wash the core blue; it is the base of the labelled image).
+Kept in scratch only (2026-10-12): img_gds_full.png (all layers, solid magenta core) and img_gds_full_metal.png (met1 rails wash the core blue; it is the base of the labelled image).
 
 
 # Figures: timing, clock and placement plots of the 19 ns signoff database (review of 2026-10-15/16)

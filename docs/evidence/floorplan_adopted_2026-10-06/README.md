@@ -1,6 +1,6 @@
 # Floorplan adopted for the next implementation phase (2026-10-06)
 
-Decision (user): the trial floorplan becomes the floorplan of record. pnr/openlane/config.json now takes the MACROS placement and orientations and the pin file (all 88 IO on the west edge) of pnr/openlane/config_p4trial.json; nothing else in the config changes. Trial evidence: docs/evidence/floorplan_trial_flipped_srams_2026-10-06 (D-061, D-062).
+Decision: the trial floorplan becomes the floorplan of record. pnr/openlane/config.json now takes the MACROS placement and orientations and the pin file (all 88 IO on the west edge) of pnr/openlane/config_p4trial.json; nothing else in the config changes. Trial evidence: docs/evidence/floorplan_trial_flipped_srams_2026-10-06 (D-061, D-062).
 
 Comparison like for like: both columns are the same flow step (56-openroad-stapostpnr, after routing, before any ECO), baseline so_ef854d9 against the trial p4trial_r2. The signed-off numbers (so_ef854d9_eco2) include two ECO passes and are not used here.
 

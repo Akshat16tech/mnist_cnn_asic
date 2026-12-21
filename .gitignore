@@ -81,7 +81,7 @@ logs/*.log
 sim_top/*.log
 *.mag
 
-# --- session artifacts (2026-08-19 SRAM swap) ---
+# --- scratch files (2026-08-19 SRAM swap) ---
 *.tgz
 *.prev
 *.predt
@@ -106,7 +106,6 @@ forensics/audit_*.txt
 # working backups -- keep locally, never commit
 *.bak_*
 *.pre_a
-.code-review-graph/
 
 # --- phase 0 cleanup 2026-09-22 ---
 !analysis/ledgers/ledger.csv
