@@ -4,7 +4,7 @@ Layout of record: p119_final_t1550_s2b, clock 15.5 ns (64.5 MHz), built from the
 
 ## Design
 
-INT8 CNN: conv 3x3x1x8, max pool, conv 3x3x8x16, max pool, FC 400x32, FC 32x10, argmax; 14,344 weights. Five MAC units, an AXI4-Lite port (docs/HOST_INTERFACE.md), one clock, eleven sky130_sram_1kbyte_1rw1r_8x1024_8 macros: eight feature banks, the image buffer and two weight banks. Die 2084.08 x 2058.56 um with the macros in a ring, 47,448 standard cells (final/metrics.json). OpenLane 2.3.10, sky130A, open_pdks 0fe599b2.
+INT8 CNN: conv 3x3x1x8, max pool, conv 3x3x8x16, max pool, FC 400x32, FC 32x10, argmax; 14,344 weights. Five MAC units, an AXI4-Lite port (docs/HOST_INTERFACE.md), one clock, eleven sky130_sram_1kbyte_1rw1r_8x1024_8 macros: eight feature banks, the image buffer and two weight banks. Die 2084.08 x 2058.56 um with the macros in a ring, 47,448 standard cells, 22,782 of them taps and 615 diodes (final/metrics.json). OpenLane 2.3.10, sky130A, open_pdks 0fe599b2.
 
 ## Signoff checklist
 
@@ -20,11 +20,11 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 | XOR, Magic against KLayout stream-out | flow | 0 | 0 | - | drc_record_s2b_2026-11-20 |
 | Antenna | OpenROAD check_antennas, SRAM gate area annotated | 0 | 0 nets, 0 pins, 615 diodes | W-ANT | drc_record_s2b_2026-11-20 |
 | Maximum and minimum metal density | KLayout | 0 | maximum 0; minimum not run, no fill | W-DENSITY | density_s2b_2026-11-19 |
-| LVS | Magic 8.3.489 extraction from the GDS, Netgen 1.5.322 | match | 24,468 devices and 24,320 nets match; a one-net canary is caught | SRAMs, tie cells and diodes by pins | lvs_transistor_s2b_2026-11-20 |
+| LVS | Magic 8.3.489 extraction from the GDS, Netgen 1.5.322 | match | 24,468 devices and 24,320 nets match, with the fill_1, fill_2 and tap cells left out; a one-net canary is caught | SRAMs, tie cells and diodes by pins | lvs_transistor_s2b_2026-11-20 |
 | Setup | OpenSTA in OpenROAD, 9 corners, propagated clock, derate 0.95 / 1.05 with CRPR, 0.5 ns uncertainty | 0 | +0.7534 ns at max_ss, TNS 0 | LIM-01 | sta_est_9corner_s2b_2026-10-30 |
 | Hold | same, 0.25 ns uncertainty | 0 | +0.0643 ns at max_ff, TNS 0 | LIM-01 | sta_est_9corner_s2b_2026-10-30 |
 | Max slew, standard-cell pins | Liberty, 9 corners | 0.75 ns | 0 pins over | W-DRV | sram_breakeven_waivers_s2b_2026-11-17 |
-| Max slew, SRAM address pins | SRAM Liberty table 0.04 ns, target 0.077 ns | 0.077 ns | 220 over 0.04 ns at ss, 0 over 0.077 ns, worst 0.0689 ns | LIM-15 / W-SLEW | sram_breakeven_waivers_s2b_2026-11-17 |
+| Max slew, SRAM address pins | SRAM Liberty table 0.04 ns, target 0.077 ns | 0.077 ns | 220 over 0.04 ns at each ss corner, 60 / 45 / 27 at max / nom / min tt, 0 at ff; 0 over 0.077 ns, worst 0.0689 ns | LIM-15 / W-SLEW | sram_breakeven_waivers_s2b_2026-11-17 |
 | Max slew, SRAM clock pins | SRAM Liberty default_max_transition, max_ss only | 0.5 ns | 2 of 22 over, worst 0.5164 ns (u_feat_buf.g_sram[6].u_sram/clk0); all 22 over the 0.04 ns table; other 8 corners not measured | W-CLKSLEW | clock_tree_s2b_2026-11-17 |
 | Max cap, max fanout | Liberty, 9 corners | 0 | 0 | - | sta_est_9corner_s2b_2026-10-30 |
 | Min pulse width | OpenSTA, 9 corners | 0 | worst slack 6.5956 ns | - | pulse_width_sram_clock_s2b_2026-11-17 |
@@ -112,7 +112,7 @@ Static at ff 1.95 V, default activity (52.68 mW, ir_edge210_r2.log:11), with the
 
 - SRAM timing at the SS and FF corners comes from estimate libraries (the TT library times 1.93 and 0.62), not characterization.
 - ss_n40C_1v60 is outside the 9-corner set and fails setup by 1.0869 ns at 15.5 ns. The period there is 16.6 ns, for setup only (DEC-21).
-- 220 SRAM address pins are over the vendor 0.04 ns slew table at the ss corners (W-SLEW).
+- 220 SRAM address pins are over the vendor 0.04 ns slew table at the ss corners, and 60, 45 and 27 of them at max, nom and min tt (W-SLEW).
 - No crosstalk analysis. Scaling all coupling capacitance by 2 gives setup -0.7838 ns and hold -0.1283 ns at max_ss (si_coupling_s2b_2026-11-19).
 - Gate-level timing simulation covers 50 images at max_ss and the same 50 at min_ff.
 - 2,810 hold-fix cells.
