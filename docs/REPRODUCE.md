@@ -17,6 +17,8 @@ LIBS_REF is the sky130A/libs.ref folder of open_pdks 0fe599b2. replay_s2b.sh run
 
 Result of the checked rebuild: the netlists, ODB, DEF, SDC and nom_tt timing library are byte-identical to the record. What differs is the dates in the nom SPEF, the nom_tt SDF and the GDS, the two-letter prefix that the stream-out gives the 156 SRAM sub-cells, and 1 of 289 metrics, the average VSS drop at nom_tt. The PDN step (step 20) can write a different DEF on the same inputs unless PYTHONHASHSEED is fixed, so compare that DEF first: in the record its sha256 starts with 09bc866b (rebuild_compare_s2b_2026-11-28/README.md:21). No rebuild was done on a second machine (README.md:28 there).
 
+The checked rebuild (rebuild_compare_s2b_2026-11-18) ran from a checkout called r31, not from the tag. Cloning the tag itself has not been tested. Three hashes in scripts/eco/p119_t1550/MANIFEST.tsv changed after the tag, so replay_s2b.sh may refuse there.
+
 The tools and the Yosys route are the ones listed in the 19 ns part below.
 
 ## Continuous synthesis check
