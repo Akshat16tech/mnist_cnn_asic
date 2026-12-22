@@ -805,6 +805,8 @@ post-route ECO.
 Rejected: 15.25 ns. It met setup and hold, but on one run, with no ECO and no signoff. Its
 +0.4476 ns is 0.079 ns more than the spread above. 15.5 ns is not shown to be the fastest
 period: runs at 15.0 and 14.5 ns also closed setup and hold in the flow, with no ECO or signoff.
+Their setup at max_ss was +0.4973 and +0.2222 ns and their hold at max_ff +0.0850 and +0.0695 ns
+(flow_spread_s2b_2026-12-21/spread.tsv:7-8).
 
 ---
 
@@ -935,7 +937,12 @@ klayout DRC, not by the router. Sign-off DRC covers it. In-route DRC does not.
 
 ---
 
-## LIM-03  Reset tree skew is bounded by inspection, not by constraint
+## LIM-03  Reset release is timed at 9 corners
+
+On the layout of record the release from the synchronizer is timed at 9 corners
+(docs/WAIVERS.md, LIM-03). Worst setup is +2.4644 ns at max_ss and worst hold +0.2651 ns at min_ff
+(lim03_reset_deassert_s2b_2026-11-21/README.md:7-8). The paragraphs below describe an earlier
+netlist; rst_conv and rst_axi are not in the RTL of record.
 
 An earlier entry claimed `set_false_path -from [get_ports rst]` left the
 synchronous deassert path untimed. That was wrong, and the netlist says so:
