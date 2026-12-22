@@ -812,7 +812,7 @@ at max_ss and +0.0850 and +0.0695 ns of hold at max_ff (flow_spread_s2b_2026-12-
 
 ---
 
-## DEC-21  The 9 corners, and cold-slow specified at 16.6 ns
+## DEC-21  The 9 corners, and cold-slow not claimed
 
 Signoff uses the flow's 9 corners: min, nom and max RC at ss_100C_1v60, tt_025C_1v80
 and ff_n40C_1v95. Two more corners were checked on s2b (corner_set_s2b_2026-11-20).
