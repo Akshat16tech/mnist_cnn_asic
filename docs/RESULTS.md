@@ -4,7 +4,7 @@ Layout of record: p119_final_t1550_s2b, clock 15.5 ns (64.5 MHz), built from the
 
 ## Design
 
-INT8 CNN: conv 3x3x1x8, max pool, conv 3x3x8x16, max pool, FC 400x32, FC 32x10, argmax; 14,344 weights. Five MAC units, an AXI4-Lite port (docs/HOST_INTERFACE.md), one clock, eleven sky130_sram_1kbyte_1rw1r_8x1024_8 macros: eight feature banks, the image buffer and two weight banks. Die 2084.08 x 2058.56 um with the macros in a ring, 47,448 standard cells, 22,782 of them taps and 615 diodes (final/metrics.json). OpenLane 2.3.10, sky130A, open_pdks 0fe599b2.
+INT8 CNN: conv 3x3x1x8, max pool, conv 3x3x8x16, max pool, FC 400x32, FC 32x10, argmax; 14,344 weights. Five MAC units, an AXI4-Lite port (docs/HOST_INTERFACE.md), one clock, eleven sky130_sram_1kbyte_1rw1r_8x1024_8 macros: eight feature banks, the image buffer and two weight banks. Die 2084.08 x 2058.56 um with the macros in a ring, 47,448 standard cells, 22,782 of them taps and 615 diodes (final/metrics.json). OpenLane 2.3.10, sky130A, open_pdks 0fe599b2; the other tool versions are in docs/TOOLS.md.
 
 ## Signoff checklist
 
@@ -14,12 +14,12 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 | Check | Tool and deck | Limit | Result | Waiver | Evidence |
 |---|---|---|---|---|---|
 | Detailed-route DRC | OpenROAD detailed router | 0 | 0 after 6 iterations | LIM-02 | drc_record_s2b_2026-11-20 |
-| KLayout DRC in the flow | KLayout 0.29.8, sky130A_mr.drc | 0 | 0, with the SRAM areas left out of some rules | - | drc_record_s2b_2026-11-20 |
+| KLayout DRC in the flow | KLayout 0.29.8, sky130A_mr.drc, front-end, back-end, off-grid and seal rules on, floating metal off | 0 | 0, with the SRAM areas left out of some rules | - | drc_record_s2b_2026-11-20 |
 | KLayout sky130A.lydrc, SRAMs included, front-end rules off (deck default) | sky130A.lydrc | 0 outside the SRAM macros | 79,522 items, all inside OpenRAM cells; the SRAM GDS alone gives the same | W-DRC-SRAM | drc_klayout_full_s2b_2026-11-19, drc_sram_alone_s2b_2026-12-19 |
 | Magic DRC from the DEF and from the GDS | Magic 8.3.489, SRAMs as LEF abstracts | 0 | COUNT 0; a planted met1 shape gives 24 | LIM-11 to LIM-18 | magic_drc_hybrid_s2b_2026-11-17, magic_drc_gds_s2b_2026-11-17 |
-| XOR, Magic against KLayout stream-out | flow | 0 | 0 | - | drc_record_s2b_2026-11-20 |
+| XOR, Magic against KLayout stream-out | flow | 0 | 0, layers 235/4 and 81/14 ignored; the full XOR gives 16 differences, all on 81/14 | - | drc_record_s2b_2026-11-20, gds_xor_full_s2b_2026-12-19 |
 | Antenna | OpenROAD check_antennas, SRAM gate area annotated | 0 | 0 nets, 0 pins, 615 diodes | W-ANT | drc_record_s2b_2026-11-20 |
-| Maximum and minimum metal density | KLayout | 0 | maximum 0; minimum not run, no fill | W-DENSITY | density_s2b_2026-11-19 |
+| Maximum and minimum metal density | KLayout, met_min_ca_density.lydrc | 0 | maximum 0 items, 3.69 % (met3) to 26.31 % (li1); minimum not run, no fill | W-DENSITY | density_s2b_2026-11-19 |
 | LVS | Magic 8.3.489 extraction from the GDS, Netgen 1.5.322 | match | 24,468 devices and 24,320 nets match, with the fill_1, fill_2 and tap cells left out; a one-net canary is caught | SRAMs, tie cells and diodes by pins | lvs_transistor_s2b_2026-11-20 |
 | Setup | OpenSTA in OpenROAD, 9 corners, propagated clock, derate 0.95 / 1.05 with CRPR, 0.5 ns uncertainty | 0 | +0.7534 ns at max_ss, TNS 0 | LIM-01 | sta_est_9corner_s2b_2026-10-30 |
 | Hold | same, 0.25 ns uncertainty | 0 | +0.0643 ns at max_ff, TNS 0 | LIM-01 | sta_est_9corner_s2b_2026-10-30 |
@@ -34,9 +34,14 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 | EM, power grid and signal nets | OpenROAD PSM; RMS bound per net | under the limit | via4 26.9 % of one cut on VSS, 22.9 % on VDD, 210-source model; 0 of 24,031 nets over 0.854 mA | - | pg_checks_s2b_2026-12-22, em_signal_clock_s2b_2026-11-22 |
 | Equivalence, synthesis to routed netlist | Yosys and ABC, flop-cut miter | UNSAT | UNSAT, one-gate canary SAT | - | equivalence_s2b_2026-10-29 |
 | Equivalence, RTL to synthesis | Yosys and ABC, case split | all checks proven | 6,092 of 6,092 | LIM-05 / LIM-09 | equiv_casesplit2_1454_1462_s2b_2026-11-24 |
+| Tap distance for latch-up | tap_reach.py on the final DEF | 15 um | 0 of 154,043 cells over, worst 14.62 um | - | tap_reach_s2b_2026-11-19 |
 | Gate-level simulation with SDF | OSS-CVC, signoff SDF | digit equals the INT8 model | 50 of 50 at max_ss and at min_ff, 0 X reads, 0 timing violations from the checks applied (no SRAM checks, no reset recovery or removal); with them, a 40-run sample gives 40 of 40 and 4 reset-release violations at min_ff | W-GLS-RST | gls_sdf_50img_s2b_2026-11-23, gls_sdf_minff_50img_s2b_2026-11-24 |
 
-## Timing per corner (sta_est_9corner_s2b_2026-10-30, corner_set_s2b_2026-11-20)
+Every max-slew violation the flow reports at the 9 corners is on an SRAM address pin (W-SLEW).
+
+## Timing per corner
+
+Evidence: sta_est_9corner_s2b_2026-10-30, corner_set_s2b_2026-11-20.
 
 These slacks come from a rerun that uses the PDK TT SRAM library at the TT corners and the estimate libraries at SS and FF. The flow's own signoff STA (p119_final_t1550_s2b, step 11) used the TT SRAM library at all 9 corners and gives the same worst setup and hold.
 
@@ -54,7 +59,9 @@ These slacks come from a rerun that uses the PDK TT SRAM library at the TT corne
 | ss_n40C_1v60, outside the set, host latency of the SDC | -1.0869 | -0.2849 |
 | ff_100C_1v95, outside the set | +4.4011 | +0.0862 |
 
-## Clock period (period_sweep_s2b_2026-11-19)
+## Clock period
+
+Evidence: period_sweep_s2b_2026-11-19.
 
 From 15.5 to 13.5 ns, worst setup falls by 1.0000 ns per ns of period at every corner and hold does not move. Period at which worst setup reaches zero:
 
@@ -88,11 +95,15 @@ Values below 13.5 ns are extrapolated and assume the same path stays worst in it
 
 The three label misses (340, 449, 460) are errors of the INT8 model. With a 12 ns clock the SDF set-up gives 71,046 timing violations, so the checks can fail.
 
-## Equivalence (equivalence_s2b_2026-10-29)
+## Equivalence
+
+Evidence: equivalence_s2b_2026-10-29.
 
 Synthesis netlist against the final s2b netlist, cut at the flops: the miter is UNSATISFIABLE, and a canary with one gate changed is not. RTL against the synthesis netlist: 6,074 of 6,092 checks proven, 18 timed out, none SAT. A case split on the requantizer multiplier constant then proved 12 of the 18 (equiv_casesplit_s2b_2026-11-22), leaving 6: the D inputs of rq_prod_r[28] to [33] at multiplier 27743, each stopped at 3,600 s. A second split, on bits 27 and 28 of rq_x_r with the multiplier fixed at 27743, proved all 6, 24 of 24 sub-cases UNSAT (equiv_casesplit2_1452_s2b_2026-11-24, equiv_casesplit2_1454_1462_s2b_2026-11-24), so 6,092 of 6,092 are proven.
 
-## Power and energy (activity_power_s2b_2026-11-18, activity_power_corners_s2b_2026-11-18)
+## Power and energy
+
+Evidence: activity_power_s2b_2026-11-18, activity_power_corners_s2b_2026-11-18.
 
 From the SDF simulation of image 0, five activity windows weighted by their phase clocks. 347,627 clocks start to done, 5.3882 ms.
 
@@ -104,7 +115,9 @@ From the SDF simulation of image 0, five activity windows weighted by their phas
 
 The 11 SRAMs take 26.862 mW in every window; in the conv1 window that is 64.8 % (power_breakdown_s2b_2026-11-18). The vectorless total on the same inputs is 48.6888 mW. There is no clock gating.
 
-## IR drop and EM (ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30, em_limits_s2b_2026-11-19, ir_layout_compare_s2b_2026-11-21)
+## IR drop and EM
+
+Evidence: ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30, em_limits_s2b_2026-11-19, ir_layout_compare_s2b_2026-11-21.
 
 Static at ff 1.95 V, default activity (52.68 mW, ir_edge210_r2.log:11), with the 210 sources at the met5 strap ends on the left and right core edges (ir_em_s2b_210_2026-11-28): 1.99 mV on VDD and 2.00 mV on VSS. The earlier 224-source model, which also fed 14 strap breaks inside the core, gave 1.79 and 1.73 mV; sources along the straps at a 12-track pitch give 0.284 and 0.320 mV. EM against the tech LEF limits on the 210-source model (pg_checks_s2b_2026-12-22): via4 with one cut at 26.9 % on VSS and 22.9 % on VDD, met4 wire 4.7 %, met1 rail 8.4 %.
 
