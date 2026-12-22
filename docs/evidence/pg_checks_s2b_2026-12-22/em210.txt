@@ -1,0 +1,19 @@
+inputs: ir_s2b_2026-11-28/edge210_r2/em_edge_VDD.csv ir_s2b_2026-11-28/edge210_r2/em_edge_VSS.csv
+Node0 Layer,Node0 X location,Node0 Y location,Node1 Layer,Node1 X location,Node1 Y location,Current
+met1,31.0500,35.3600,met1,34.5000,35.3600,2.037e-12
+VDD met2-met3  0.1559 mA limit 3.360 share 4.6 % at 1537.7800,1988.3200
+VDD met1-met2  0.1559 mA limit 2.610 share 6.0 % at 1536.8600,1988.3200
+VDD met1       0.1126 mA limit 1.344 share 8.4 % at 1534.5600,1988.3200
+VDD met4       0.8220 mA limit 20.400 share 4.0 % at 2007.6900,1272.9600
+VDD met5       0.7227 mA limit 30.510 share 2.4 % at 2005.1200,1289.2900
+VDD met4-met5  0.5711 mA limit 2.490 share 22.9 % at 2007.6900,1289.2900
+VDD met3-met4  0.1559 mA limit 3.360 share 4.6 % at 1537.7800,1988.3200
+VDD overall_max 8.220e-04 A
+VSS met2-met3  0.0512 mA limit 3.360 share 1.5 % at 1040.0600,554.8800
+VSS met1-met2  0.0512 mA limit 2.610 share 2.0 % at 1038.4500,554.8800
+VSS met1       0.0409 mA limit 1.344 share 3.0 % at 1530.8800,772.4800
+VSS met4       0.9538 mA limit 20.400 share 4.7 % at 72.6100,293.9900
+VSS met5       0.7638 mA limit 30.510 share 2.5 % at 51.3800,293.9900
+VSS met4-met5  0.6698 mA limit 2.490 share 26.9 % at 72.6100,293.9900
+VSS met3-met4  0.0512 mA limit 3.360 share 1.5 % at 1040.0600,554.8800
+VSS overall_max 9.538e-04 A
