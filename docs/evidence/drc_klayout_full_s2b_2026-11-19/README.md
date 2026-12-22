@@ -1,6 +1,6 @@
-# Full KLayout DRC of the s2b GDS
+# KLayout sky130A.lydrc DRC of the s2b GDS
 
-The PDK deck libs.tech/klayout/drc/sky130A.lydrc run with KLayout 0.29.8 on the Magic stream-out 13-magic-streamout/mnist_cnn_top.gds (sha256 1fcb24d6a591cd39) of s2b, with no cells excluded:
+The PDK deck libs.tech/klayout/drc/sky130A.lydrc run with KLayout 0.29.8 on the Magic stream-out 13-magic-streamout/mnist_cnn_top.gds (sha256 1fcb24d6a591cd39) of s2b, with the SRAMs included:
 
 klayout -b -r sky130A.lydrc -rd input=<gds> -rd report=full.xml
 
