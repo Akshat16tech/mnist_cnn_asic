@@ -8,7 +8,7 @@ The layout of record, p119_final_t1550_s2b, uses two files: `syn/constraints_t15
 |---|---|---|---|
 | create_clock clk | 15.5 ns | Period sweep on s2b from 15.5 to 13.5 ns: worst setup falls 1.0000 ns per ns of period at every corner and hold does not move. Worst setup reaches 0 at 14.7466 ns at max_ss (register to register); at the other corners the input group limits, between 11.04 and 14.61 ns | docs/evidence/period_sweep_s2b_2026-11-19, docs/RESULTS.md |
 | create_clock vclk_host | 15.5 ns, no pin | The AXI host is clocked by its own copy of clk. Its source latency is the clock insertion measured on p90_19ns_ring_c40h10_ant: -early 0.9155 ns (earliest flop clock, min_ff) and -late 3.2996 ns (latest, max_ss), so the AXI input delays are launched from a clock that arrives like the core's | DEC-18; vclk_host_s2b_2026-11-17 re-measured 0.9259 / 3.3646 ns on s2b |
-| set_clock_uncertainty -setup | 0.5 ns | After CTS the clock is propagated, so skew is real and the uncertainty covers only source jitter and unmodelled effects. No clock source is characterised (no PLL on chip; the clock comes from a pin), so 0.5 ns is an allowance, not a measurement | clock_uncertainty_basis_2026-11-19 |
+| set_clock_uncertainty -setup | 0.5 ns | After CTS the clock is propagated, so skew is real and the uncertainty covers only source jitter and unmodelled effects. No clock source is characterised (no PLL on chip; the clock comes from a pin), so 0.5 ns is an assumed allowance | clock_uncertainty_basis_2026-11-19 |
 | set_clock_uncertainty -hold | 0.25 ns | Same, for hold | clock_uncertainty_basis_2026-11-19 |
 | set_clock_transition | 0.15 ns | Ideal-clock edge rate; ignored where the clock is propagated | The OpenROAD STA steps propagate clk, the one before CTS included (p119_final_t1550 step 30 log) |
 | set_input_transition on clk | 0.15 ns | The clk pin is driven by a clock source, not a logic cell; the old inv_2 model gave 1.05 ns at the clock root | LIM-20 |
@@ -19,10 +19,10 @@ Known gap: the same 0.5 ns uncertainty is used before CTS, where it stands in fo
 
 | Line | Value | Reason | Evidence |
 |---|---|---|---|
-| set_input_delay -max on AXI inputs, against vclk_host | 6.0 ns | A cross-block budget for an AXI-Lite host on the same clock, kept from the 30 ns design. With vclk_host carrying the clock insertion, this gives the same input slacks at all 9 corners as adding the insertion to the delay on clk | DEC-03, DEC-18 |
+| set_input_delay -max on AXI inputs, against vclk_host | 6.0 ns | A cross-block budget for an AXI-Lite host on the same clock, kept from the 30 ns design: 20 % of the period there and 38.7 % of 15.5 ns. It is not derived from a host block. With vclk_host carrying the clock insertion, this gives the same input slacks at all 9 corners as adding the insertion to the delay on clk | DEC-03, DEC-18 |
 | set_input_delay -min on AXI inputs, against vclk_host | 0.3 ns | Set as the earliest a synchronous host output can change after its clock edge. The host model gives 0.2337 ns at min_ff; the +0.5586 ns of input hold slack there covers the difference | DEC-03, DEBUG_JOURNAL D-013 |
 | set_output_delay -max / -min | 6.0 / 0.0 ns | The same 6.0 ns budget for the host capturing outputs; 0.0 means no hold requirement at the host | DEC-03 for 6.0; no source for 0.0 |
-| set_input_delay on rst, then set_false_path -from rst | 6.0 / 0.3 ns, false path | rst is asynchronous. Its assertion reaches only the 2 set pins of the 2-flop reset synchronizer; release is synchronized and timed (LIM-03). The input delay keeps rst from being reported as an unconstrained input; the false path removes the asynchronous arc | W-RSTSYNC, lim03_reset_deassert_s2b_2026-11-21 |
+| set_input_delay on rst, then set_false_path -from rst | 6.0 / 0.3 ns, false path | rst is asynchronous and drives only the 2 set pins of the 2-flop reset synchronizer. On assertion rst_synced rises without waiting for a clock edge, and no check times that edge; on release it falls on a clock edge and is timed (LIM-03). The input delay keeps rst from being reported as an unconstrained input; the false path removes the asynchronous arc | W-RSTSYNC, lim03_reset_deassert_s2b_2026-11-21 |
 | set_driving_cell inv_2 on all inputs except clk | sky130_fd_sc_hd__inv_2 | A weak on-chip driver as a stand-in for the host's output; matches SYNTH_DRIVING_CELL | config_final_t1550.json |
 | set_load on outputs | 0.05 pF (50 fF) | Output load for STA. Synthesis (ABC) assumes 17.65 fF; STA uses the heavier value, which is pessimistic for output setup and optimistic for output hold | resolved.json of p119_final_t1550_s2b (OUTPUT_CAP_LOAD) |
 
@@ -52,7 +52,7 @@ A flat 5% derate is the simplest OCV model. PrimeTime and Tempus sign off with A
 
 `proc assert_nonempty` and its three calls stop the SDC with an error if the rst port, the input list or the output list matches nothing, so a renamed port cannot silently remove a constraint.
 
-## Not in the SDC, on purpose
+## Left out of the SDC
 
 - One clock domain, so no generated clocks, clock groups or CDC exceptions.
 - No multicycle paths and no false paths other than rst.
@@ -63,7 +63,42 @@ A flat 5% derate is the simplest OCV model. PrimeTime and Tempus sign off with A
 
 `final/sdc/mnist_cnn_top.sdc` in the run folder is the SDC as the flow wrote it after PnR, so it carries the PnR limits: set_max_transition 0.6 and set_max_fanout 10 (lines 288 and 289 in p119_final_t1550_s2b). Signoff STA reads `syn/constraints_t1550.sdc` (SIGNOFF_SDC_FILE), which keeps 0.75 ns and 16. Limits are quoted from the signoff file, not from final/sdc.
 
-The comments at the top of both t1550 SDCs still describe the 19 ns layout: the clock comment says 19 ns and line 8 says the constraints were signed off on p63_19ns_eco. Only the two create_clock periods were changed to 15.5 ns. The SDCs of record are frozen, so the comments stay as they are; this file and the create_clock lines give the values that apply. The reasons for the rst false path and the uncertainty values are in the Inputs and outputs and Clock tables above.
+The comments at the top of both t1550 SDCs still describe the 19 ns layout: the clock comment says 19 ns and line 8 says the constraints were signed off on p63_19ns_eco. Only the two create_clock periods were changed to 15.5 ns. The SDCs of record are frozen (sha256 7d0387b302947613 for the signoff file), so the comments wait for the next SDC revision; this file and the create_clock lines give the values that apply. The reasons for the rst false path and the uncertainty values are in the Inputs and outputs and Clock tables above.
+
+## Sensitivity
+
+OpenSTA results on the s2b final netlist.
+
+| Derate | Worst setup at max_ss, ns | Worst hold at max_ff, ns |
+|---|---|---|
+| 0 % | +1.6134 | +0.1339 |
+| 5 %, the record | +0.7534 | +0.0643 |
+| 10 % | -0.1066 | -0.0593 |
+| 5 %, CRPR off | +0.6442 | -0.0119 |
+
+From derate_crpr_s2b_2026-11-18, logs max_ss_100C_1v60 and max_ff_n40C_1v95 with the endings d0, d5, d10 and nocrpr, lines 5 and 6 and 7 and 8.
+
+| Duty cycle of clk | SRAM output setup at max_ss, ns |
+|---|---|
+| 45 % | +2.6468 |
+| 50 %, the record | +1.8718 |
+| 55 % | +1.0968 |
+
+The SRAM read is a half-cycle path, so its setup moves by 0.775 ns for each 5 % of duty cycle. 45 and 55 % are from sta_host_duty_s2b_2026-11-19/results.txt:3-4, and 50 % is from period_sweep_s2b_2026-11-19.
+
+| Corner | Worst setup, SDC latency | Worst setup, s2b latency | Worst hold, SDC latency | Worst hold, s2b latency |
+|---|---|---|---|---|
+| max_ss_100C_1v60 | +0.7534 | +0.7534 | +0.1748 | +0.1852 |
+| min_ss_100C_1v60 | +0.8889 | +0.8239 | +0.4419 | +0.4523 |
+| nom_ss_100C_1v60 | +0.9968 | +0.9318 | +0.3236 | +0.3340 |
+| max_tt_025C_1v80 | +3.7417 | +3.6767 | +0.2639 | +0.2743 |
+| min_tt_025C_1v80 | +3.5722 | +3.5072 | +0.2709 | +0.2709 |
+| nom_tt_025C_1v80 | +3.6474 | +3.5824 | +0.2793 | +0.2793 |
+| max_ff_n40C_1v95 | +4.4578 | +4.3928 | +0.0643 | +0.0643 |
+| min_ff_n40C_1v95 | +4.3267 | +4.2617 | +0.0649 | +0.0649 |
+| nom_ff_n40C_1v95 | +4.3836 | +4.3186 | +0.0705 | +0.0705 |
+
+The host latency in the SDC is 0.9155 and 3.2996 ns, and s2b measures 0.9259 and 3.3646 ns (vclk_host_s2b_2026-11-17/table.txt). The worst input setup slack is +0.8889 ns at min_ss_100C_1v60 with the first pair and +0.8239 ns at min_ss_100C_1v60 with the second.
 
 ## History
 
