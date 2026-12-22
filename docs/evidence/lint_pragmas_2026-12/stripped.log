@@ -1,0 +1,100 @@
+%Warning-PINCONNECTEMPTY: rtl/conv/conv_engine.v:144:6: Instance pin connected by name with empty reference: 'valid_0'
+  144 |     .valid_0(), .valid_1(), .valid_2(), .valid_3()
+      |      ^~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.048
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: rtl/conv/conv_engine.v:144:18: Instance pin connected by name with empty reference: 'valid_1'
+  144 |     .valid_0(), .valid_1(), .valid_2(), .valid_3()
+      |                  ^~~~~~~
+%Warning-PINCONNECTEMPTY: rtl/conv/conv_engine.v:144:30: Instance pin connected by name with empty reference: 'valid_2'
+  144 |     .valid_0(), .valid_1(), .valid_2(), .valid_3()
+      |                              ^~~~~~~
+%Warning-PINCONNECTEMPTY: rtl/conv/conv_engine.v:144:42: Instance pin connected by name with empty reference: 'valid_3'
+  144 |     .valid_0(), .valid_1(), .valid_2(), .valid_3()
+      |                                          ^~~~~~~
+%Warning-PINCONNECTEMPTY: rtl/memory/feature_buffer.v:64:14: Instance pin connected by name with empty reference: 'dout0'
+   64 |             .dout0  (),    
+      |              ^~~~~
+%Warning-PINCONNECTEMPTY: rtl/memory/image_buffer.v:46:10: Instance pin connected by name with empty reference: 'dout0'
+   46 |         .dout0  (),    
+      |          ^~~~~
+%Warning-PINCONNECTEMPTY: rtl/memory/weight_buffer.v:59:14: Instance pin connected by name with empty reference: 'dout0'
+   59 |             .dout0  (),    
+      |              ^~~~~
+%Warning-PINCONNECTEMPTY: rtl/top/mnist_cnn_top.v:355:6: Instance pin connected by name with empty reference: 'out_valid'
+  355 |     .out_valid(),.done(conv_done_w)
+      |      ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl/top/mnist_cnn_top.v:454:6: Instance pin connected by name with empty reference: 'out_valid'
+  454 |     .out_valid(),.done(fc_done_w)
+      |      ^~~~~~~~~
+%Warning-WIDTHTRUNC: rtl/memory/bias_rom.v:30:19: Bit extraction of array[65:0] requires 7 bit index, not 8 bits.
+                                                : ... note: In instance 'mnist_cnn_top.u_bias_rom'
+   30 |     data_out = mem[addr];
+      |                   ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.048
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: rtl/conv/conv_engine.v:203:56: Operator ADD expects 16 bits on the RHS, but RHS's VARREF 'pre_cnt' generates 6 bits.
+                                                   : ... note: In instance 'mnist_cnn_top.u_conv'
+  203 |                     rom_addr <= base_0 + chan_wrom_off + pre_cnt;
+      |                                                        ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.048
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: rtl/conv/conv_engine.v:205:67: Operator SUB expects 32 or 16 bits on the LHS, but LHS's VARREF 'pre_cnt' generates 6 bits.
+                                                   : ... note: In instance 'mnist_cnn_top.u_conv'
+  205 |                     rom_addr <= base_1 + chan_wrom_off + (pre_cnt - 9);
+      |                                                                   ^
+%Warning-WIDTHEXPAND: rtl/conv/conv_engine.v:207:67: Operator SUB expects 32 or 16 bits on the LHS, but LHS's VARREF 'pre_cnt' generates 6 bits.
+                                                   : ... note: In instance 'mnist_cnn_top.u_conv'
+  207 |                     rom_addr <= base_2 + chan_wrom_off + (pre_cnt - 18);
+      |                                                                   ^
+%Warning-WIDTHEXPAND: rtl/conv/conv_engine.v:209:67: Operator SUB expects 32 or 16 bits on the LHS, but LHS's VARREF 'pre_cnt' generates 6 bits.
+                                                   : ... note: In instance 'mnist_cnn_top.u_conv'
+  209 |                     rom_addr <= base_3 + chan_wrom_off + (pre_cnt - 27);
+      |                                                                   ^
+%Warning-UNUSEDSIGNAL: rtl/top/mnist_cnn_top.v:84:13: Signal is not used: 'fsm_state'
+                                                    : ... note: In instance 'mnist_cnn_top'
+   84 | wire [3:0]  fsm_state;
+      |             ^~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.048
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: rtl/control/fsm_controller.v:219:20: Bits of signal are not used: 'rq_prod_r'[22:0]
+                                                          : ... note: In instance 'mnist_cnn_top.u_fsm'
+  219 |  reg signed [54:0] rq_prod_r;   
+      |                    ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/control/fsm_controller.v:284:13: Bits of signal are not used: 'pool_base'[15:13]
+                                                          : ... note: In instance 'mnist_cnn_top.u_fsm'
+  284 | wire [15:0] pool_base = {11'd0, pool_ch}
+      |             ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/control/fsm_controller.v:288:13: Bits of signal are not used: 'pool_quad_off'[15:13]
+                                                          : ... note: In instance 'mnist_cnn_top.u_fsm'
+  288 | wire [15:0] pool_quad_off = (pool_quad == 2'd0) ? 16'd0 :
+      |             ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/conv/conv_engine.v:120:12: Bits of signal are not used: 'wbank_0_idx_full'[5:4]
+                                                    : ... note: In instance 'mnist_cnn_top.u_conv'
+  120 | wire [5:0] wbank_0_idx_full = pre_cnt - 6'd3;
+      |            ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/conv/conv_engine.v:121:12: Bits of signal are not used: 'wbank_1_idx_full'[5:4]
+                                                    : ... note: In instance 'mnist_cnn_top.u_conv'
+  121 | wire [5:0] wbank_1_idx_full = pre_cnt - 6'd12;
+      |            ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/conv/conv_engine.v:122:12: Bits of signal are not used: 'wbank_2_idx_full'[5:4]
+                                                    : ... note: In instance 'mnist_cnn_top.u_conv'
+  122 | wire [5:0] wbank_2_idx_full = pre_cnt - 6'd21;
+      |            ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/conv/conv_engine.v:123:12: Bits of signal are not used: 'wbank_3_idx_full'[5:4]
+                                                    : ... note: In instance 'mnist_cnn_top.u_conv'
+  123 | wire [5:0] wbank_3_idx_full = pre_cnt - 6'd30;
+      |            ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/fc/fc_layer.v:52:6: Signal is not used: 'v0'
+                                             : ... note: In instance 'mnist_cnn_top.u_fc'
+   52 | wire v0;
+      |      ^~
+%Warning-UNUSEDSIGNAL: rtl/memory/bias_rom.v:5:23: Signal is not used: 'clk'
+                                                 : ... note: In instance 'mnist_cnn_top.u_bias_rom'
+    5 |     input  wire       clk,
+      |                       ^~~
+%Warning-UNUSEDSIGNAL: rtl/memory/bias_rom.v:6:23: Bits of signal are not used: 'addr'[7]
+                                                 : ... note: In instance 'mnist_cnn_top.u_bias_rom'
+    6 |     input  wire [7:0] addr,
+      |                       ^~~~
+%Error: Exiting due to 25 warning(s)

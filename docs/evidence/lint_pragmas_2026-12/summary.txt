@@ -1,0 +1,42 @@
+HEAD f9f7149 rtl tree 068e4c166492f3311414558b861824a11958c005
+Verilator 5.048 2026-04-26 rev v5.048-56-gc233a3905
+pragmas before strip: 46
+line comment pragmas (sed does not strip these): 0
+rtl lines before 2263 after 2263 (expect equal)
+pragmas left: 0
+as is rc=0
+stripped rc=1
+as is warnings (expect 0): 0
+stripped warnings (expect above 0): 25
+stripped warnings by category:
+      9 %Warning-PINCONNECTEMPTY
+     11 %Warning-UNUSEDSIGNAL
+      4 %Warning-WIDTHEXPAND
+      1 %Warning-WIDTHTRUNC
+stripped warning lines:
+%Warning-PINCONNECTEMPTY: rtl/conv/conv_engine.v:144:6: Instance pin connected by name with empty reference: 'valid_0'
+%Warning-PINCONNECTEMPTY: rtl/conv/conv_engine.v:144:18: Instance pin connected by name with empty reference: 'valid_1'
+%Warning-PINCONNECTEMPTY: rtl/conv/conv_engine.v:144:30: Instance pin connected by name with empty reference: 'valid_2'
+%Warning-PINCONNECTEMPTY: rtl/conv/conv_engine.v:144:42: Instance pin connected by name with empty reference: 'valid_3'
+%Warning-PINCONNECTEMPTY: rtl/memory/feature_buffer.v:64:14: Instance pin connected by name with empty reference: 'dout0'
+%Warning-PINCONNECTEMPTY: rtl/memory/image_buffer.v:46:10: Instance pin connected by name with empty reference: 'dout0'
+%Warning-PINCONNECTEMPTY: rtl/memory/weight_buffer.v:59:14: Instance pin connected by name with empty reference: 'dout0'
+%Warning-PINCONNECTEMPTY: rtl/top/mnist_cnn_top.v:355:6: Instance pin connected by name with empty reference: 'out_valid'
+%Warning-PINCONNECTEMPTY: rtl/top/mnist_cnn_top.v:454:6: Instance pin connected by name with empty reference: 'out_valid'
+%Warning-WIDTHTRUNC: rtl/memory/bias_rom.v:30:19: Bit extraction of array[65:0] requires 7 bit index, not 8 bits.
+%Warning-WIDTHEXPAND: rtl/conv/conv_engine.v:203:56: Operator ADD expects 16 bits on the RHS, but RHS's VARREF 'pre_cnt' generates 6 bits.
+%Warning-WIDTHEXPAND: rtl/conv/conv_engine.v:205:67: Operator SUB expects 32 or 16 bits on the LHS, but LHS's VARREF 'pre_cnt' generates 6 bits.
+%Warning-WIDTHEXPAND: rtl/conv/conv_engine.v:207:67: Operator SUB expects 32 or 16 bits on the LHS, but LHS's VARREF 'pre_cnt' generates 6 bits.
+%Warning-WIDTHEXPAND: rtl/conv/conv_engine.v:209:67: Operator SUB expects 32 or 16 bits on the LHS, but LHS's VARREF 'pre_cnt' generates 6 bits.
+%Warning-UNUSEDSIGNAL: rtl/top/mnist_cnn_top.v:84:13: Signal is not used: 'fsm_state'
+%Warning-UNUSEDSIGNAL: rtl/control/fsm_controller.v:219:20: Bits of signal are not used: 'rq_prod_r'[22:0]
+%Warning-UNUSEDSIGNAL: rtl/control/fsm_controller.v:284:13: Bits of signal are not used: 'pool_base'[15:13]
+%Warning-UNUSEDSIGNAL: rtl/control/fsm_controller.v:288:13: Bits of signal are not used: 'pool_quad_off'[15:13]
+%Warning-UNUSEDSIGNAL: rtl/conv/conv_engine.v:120:12: Bits of signal are not used: 'wbank_0_idx_full'[5:4]
+%Warning-UNUSEDSIGNAL: rtl/conv/conv_engine.v:121:12: Bits of signal are not used: 'wbank_1_idx_full'[5:4]
+%Warning-UNUSEDSIGNAL: rtl/conv/conv_engine.v:122:12: Bits of signal are not used: 'wbank_2_idx_full'[5:4]
+%Warning-UNUSEDSIGNAL: rtl/conv/conv_engine.v:123:12: Bits of signal are not used: 'wbank_3_idx_full'[5:4]
+%Warning-UNUSEDSIGNAL: rtl/fc/fc_layer.v:52:6: Signal is not used: 'v0'
+%Warning-UNUSEDSIGNAL: rtl/memory/bias_rom.v:5:23: Signal is not used: 'clk'
+%Warning-UNUSEDSIGNAL: rtl/memory/bias_rom.v:6:23: Bits of signal are not used: 'addr'[7]
+repo rtl changes after (expect 0): 0
