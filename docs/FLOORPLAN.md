@@ -34,7 +34,7 @@ pin_order_ring_n.cfg puts every pin on the north edge (`#N` then `.*`); FP_PPL_M
 
 Narrowing the die on the 3 x 4 grid made each step worse: at 1,900 um hold failed by 0.0276 ns at max_ss on 2 AXI input paths and 40 SRAM dout1 pins were over max-cap; at 1,650 um placement failed (macros and halos took 84.7 % of the core). The ring with 40 um channels passed at 19 ns with setup +0.9236 ns and hold +0.1133 ns, and cleared the input hold that failed on the grid. With a 20 um halo, a 40 um channel had no standard-cell rows and the dout1 buffers ended up far from their pins; a 10 um halo took max-cap from 38 pins to 0 at all 9 corners and cut detailed-routing iterations from 11 to 6, at the cost of 52 antenna nets against 45. A post-route antenna ECO clears them (D-072).
 
-A repeat run of the same configuration on the same machine gave byte-identical netlist, DEF and SPEF through step 57 and 288 of 289 identical final metrics, so the differences between floorplan runs are from their inputs, not run noise (D-073).
+A repeat run of the same configuration on the same machine gave byte-identical netlist, DEF and SPEF through step 57 and 288 of 289 identical final metrics, so the differences between floorplan runs are from their inputs (D-073); a second rebuild inside the container image matched 284 of 289 metrics, the 5 that differ all LVS counts from identical LVS inputs (rebuild_compare_s2b_2026-11-28/README.md:19).
 
 ## Power grid and routing
 
@@ -44,5 +44,5 @@ GRT_LAYER_ADJUSTMENTS is 0.99 on li1 and 0.3 on met1 to met5, set in config_fina
 
 ## Open
 
-- The die of record is smaller than every die trial in analysis/qor/qor.csv; no run was made below it (die_size_record_2026-11-20).
-- The weight and image rows still leave some met4 straps without a via to met5 where a strap ends near a macro edge (PDN-0110 warnings); every VDD and VSS shape is connected (D-072).
+- The die of record is smaller than every die trial at 30 ns in analysis/qor/qor.csv (die_size_record_2026-11-20); at 19 ns three narrower dies on the 3 x 4 grid, 1,900, 1,750 and 1,650 x 2,060 um, were run and none passed (analysis/ledgers/ledger.csv:123-125, DEC-22).
+- The run logs of p119_final_t1550_s2b contain no PDN-0110 warning (0 in 40 logs); every VDD and VSS shape is connected (D-072).

@@ -1,4 +1,4 @@
-> History file: numbers belong to the run or date they name and are not current. Current signoff: p63_19ns_eco at 19 ns (docs/evidence/signoff_audit_2026-10-13).
+> History file: numbers belong to the run or date they name and are not current. Current signoff: p119_final_t1550_s2b at 15.5 ns, tag signoff-15p5ns-s2b (docs/RESULTS.md).
 
 > Historical debug log, kept because other files cite its numbered entries (D-nnn). Each entry describes the design at the time it was written. Current results are in docs/RESULTS.md and the test setup in docs/VERIFICATION.md; where they disagree, those files win.
 

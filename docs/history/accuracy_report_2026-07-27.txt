@@ -31,7 +31,7 @@ METHODOLOGY
   ReLU+Requant: dequant to float, ReLU, requantize per layer
   Sim method  : Numpy float64 dequant + int64 accumulate
 
-INTERVIEW ANSWER
+SUMMARY
   FP32: 99.03%   INT8: 99.02%   drop: 0.01%
   Per-layer PTQ symmetric min-max.
   1,000-image calibration set from training data.

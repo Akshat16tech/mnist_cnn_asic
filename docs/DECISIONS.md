@@ -395,7 +395,7 @@ the two 500-image runs match image for image in digit and cycle count, so the fi
 loader stall on the same condition was rejected because it deadlocks at reset, when the idle read
 address and the first byte are both 0.
 
-Resynthesis reproduces every netlist bit for bit, but removing comments and simulation-only code
+Resynthesis reproduces every netlist bit for bit, but removing a simulation-only dangling if and stale comments in conv_engine.v and fc_layer.v
 (02fdd24) moved the netlist from 22,164 to 22,661 cells, so cell counts cannot attribute an RTL change
 smaller than that. The final netlist (027c3a48, 22,929 cells, 11 SRAM) replaces a44935c1; the floorplan
 numbers above were measured on a44935c1.
@@ -705,7 +705,7 @@ evidence folders keep their original text because their manifests are hashed.
 
 The layout of record is p119_final_t1550_s2b at 15.5 ns, tag `signoff-15p5ns-s2b`.
 The synthesis netlist is sha16 a0bf2e0802fbd65d, the final netlist 23871c2910780f15
-and the GDS 1fcb24d6a591cd39 (final_layout_p119_t1550_2026-10-29). That layout, the
+and the GDS 1fcb24d6a591cd39 (drc_record_s2b_2026-11-20/EXTERNAL.txt:3). That layout, the
 RTL it was built from and the two SDC files (syn/constraints_t1550.sdc,
 syn/constraints_pnr_t1550.sdc) do not change in this version.
 
@@ -840,9 +840,9 @@ with a 20 um halo a 40 um channel has no standard-cell rows. A 10 um halo gave m
 0 at all 9 corners, at the cost of 52 antenna nets against 45, which the post-route
 antenna ECO took to 0 (ring_floorplan_2026-10-25). Standard cells use 16.3 % of the core.
 
-The earlier die trials at 30 ns in docs/qor.csv point the same way: at 2,100 um the
+The earlier die trials at 30 ns in analysis/qor/qor.csv point the same way: at 2,100 um the
 ring and the grid both met timing, with 22 and 28 antenna nets. The die of record is
-smaller than every one of those trials and no run went below it; D-025 ruled out
+smaller than every one of those 30 ns trials, and the three narrower grid dies at 19 ns above (analysis/ledgers/ledger.csv:123-125) all failed; D-025 ruled out
 1,700 um by arithmetic only (die_size_record_2026-11-20). With eleven 455.3 x 446.46 um
 macros, the die size follows from the macros (FLOORPLAN.md).
 

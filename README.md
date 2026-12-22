@@ -16,7 +16,7 @@ Signed off here means all of the following, each with its evidence folder under 
 - Route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna all 0. LVS matches at transistor level for the standard cells, with the SRAMs, tie cells and diodes matched by pins.
 - Static IR 3.99 mV (1.99 mV VDD drop plus 2.00 mV VSS bounce), 13.3 % of the 30 mV static share of a 90 mV budget, with the 210 sources at the met5 strap ends on the left and right core edges. The earlier 224-source model, which also fed 14 strap breaks inside the core, gave 3.52 mV.
 - The RTL gives the INT8 model's digit on all 10,000 test images, and the routed netlist with signoff SDF gives the right digit on 50 images at max_ss and the same 50 at min_ff, with 0 X reads by the host. A 40-run sample with the reset checks applied matches 40 of 40 and reports 4 reset-release violations at min_ff, open in W-GLS-RST.
-- Synthesis and routed netlists are proven equivalent; RTL to synthesis is proven for all 6,092 checks.
+- Synthesis and routed netlists: miter UNSAT with a SAT canary (equivalence_s2b_2026-10-29). RTL to synthesis: 6,092 register-cut checks; the first pass left 18 undecided and case splits closed all 18 (equiv_casesplit_s2b_2026-11-22, equiv_casesplit2_1452_s2b_2026-11-24, equiv_casesplit2_1454_1462_s2b_2026-11-24); the reset base case was last run on 2026-10-05, on the earlier synthesis netlist 027c3a48 (rtl_netlist_equiv_2026-10-05).
 
 What it does not cover is listed, worst first, under Known limits below.
 
@@ -102,8 +102,8 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 ## Known limits, worst first
 
 1. SRAM timing at the SS and FF corners comes from estimate libraries (the TT library scaled by 1.93 and 0.62); the SRAM was never characterized at SS or FF. The tightest SRAM path is setup from dout at +1.8718 ns at max_ss; with the SS estimate arcs doubled it is still +1.0904 ns (LIM-01).
-2. The cold corner ss_n40C_1v60 is outside the 9 and fails setup by 1.0869 ns at 15.5 ns; at that corner the design is specified at 16.6 ns.
-3. No crosstalk-aware timing. Doubling all coupling capacitance takes setup to -0.7838 ns at max_ss (si_coupling_s2b_2026-11-19).
+2. The cold corner ss_n40C_1v60 is outside the 9 and fails setup by 1.0869 ns at 15.5 ns; at that corner the design is specified at 16.6 ns. Hold there is -0.2849 ns on an input-to-register path with the default host model (RESULTS.md:53) and stays -0.2849 ns at 16.6 ns (cold_16p6_s2b_2026-12-20/README.md:4); with the host latency measured at the cold corner the worst hold is +0.8136 ns (DECISIONS.md:815).
+3. No crosstalk-aware timing. Doubling all coupling capacitance takes setup to -0.7838 ns and hold to -0.1283 ns at max_ss (si_coupling_s2b_2026-11-19/README.md:22).
 4. No dynamic IR analysis. Static IR is 2.00 mV worst (VSS); a hand estimate gives 25.92 mV per clock edge if the 4.427 nF of decap alone supplied the charge (decap_droop_s2b_2026-11-19).
 5. All 220 SRAM address pins exceed the vendor's 0.04 ns slew table (worst 0.0689 ns). The tables are flat across slew, so this is waived with a bound (W-SLEW in docs/WAIVERS.md).
 6. The clock pin sits at the north-edge corner, so the root net is about 2,000 um; moving it above the root buffer moved the mean flop clock arrival by about 0.01 ns at most (D-074). SRAM clock-pin slew is 0.5164 ns against a 0.35 ns target that was never given to the flow (clock_record_s2b_2026-11-20).
@@ -123,4 +123,4 @@ bash scripts/get_mnist.sh            # MNIST test set, sha256-checked
 bash scripts/flow/quickstart.sh /tmp/qs   # lint, AXI proof, AXI test and one image on the RTL, under a minute
 ```
 
-docs/VERIFY.md checks every headline number against its record in a few seconds. Rebuilding the layout of record takes hours and runs in two stages, the flow and then the post-route ECO (docs/REPRODUCE.md); in the checked rebuild the netlists, ODB, DEF and SDC are byte-identical, the GDS differs only in dates and Magic's cell-name prefix, and 288 of 289 metrics are equal (rebuild_compare_s2b_2026-11-18). The earlier 19 ns layout is rebuilt from tag `signoff-19ns-2026-10-15` with `bash scripts/reproduce_19ns.sh WORKDIR`.
+docs/VERIFY.md checks every headline number against its record in a few seconds. Rebuilding the layout of record takes hours and runs in two stages, the flow and then the post-route ECO (docs/REPRODUCE.md); in the checked rebuild the netlists, ODB, DEF and SDC are byte-identical, the GDS differs only in dates and Magic's cell-name prefix, and 288 of 289 metrics are equal (rebuild_compare_s2b_2026-11-18); a second rebuild inside the container image matched 284 of 289, the 5 that differ all LVS counts from identical LVS inputs (rebuild_compare_s2b_2026-11-28/README.md:19). The earlier 19 ns layout is rebuilt from tag `signoff-19ns-2026-10-15` with `bash scripts/reproduce_19ns.sh WORKDIR`.

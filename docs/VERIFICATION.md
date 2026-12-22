@@ -133,7 +133,7 @@ What each kind of change forces before the layout can be called signed off again
 
 ## Verification plan
 
-The RTL of record last changed on 2026-10-27. "Current" means the check ran on that RTL or on a netlist built from it.
+The RTL of record last changed on 2026-10-27. "Current" means the check ran on that RTL or on a netlist built from it. Folder names with ede98fd carry the pre-rewrite ID of commit 0c99b5e; both have rtl tree 568846fc (s2b_record_counts_2026-11-17/rtl_and_sdc_of_record.txt:1-2).
 
 | feature | check | runs on | current | record |
 |---|---|---|---|---|
