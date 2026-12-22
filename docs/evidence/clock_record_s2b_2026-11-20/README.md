@@ -4,7 +4,7 @@ Layout p119_final_t1550_s2b. The tree measurements are in ../clock_tree_s2b_2026
 
 ## Targets against the layout
 
-D-076 (docs/DEBUG_JOURNAL.md) set three targets for the SRAM clock leaves: slew under 0.35 ns, no clock net over about 600 um, and insertion under 1.5 ns at SS. Two CTS changes were run against them and both were rejected, so Stage 2 kept the p90 CTS settings. None of the three targets reached the flow. The CTS step used CTS_MAX_SLEW 0.5, CTS_CLK_MAX_WIRE_LENGTH 0, CTS_CORNERS unset, CTS_SINK_CLUSTERING_SIZE 13 and CTS_SINK_CLUSTERING_MAX_DIAMETER 100 (p119_final_t1550/resolved.json).
+D-076 (docs/journal/DEBUG_JOURNAL.md) set three targets for the SRAM clock leaves: slew under 0.35 ns, no clock net over about 600 um, and insertion under 1.5 ns at SS. Two CTS changes were run against them and both were rejected, so Stage 2 kept the p90 CTS settings. None of the three targets reached the flow. The CTS step used CTS_MAX_SLEW 0.5, CTS_CLK_MAX_WIRE_LENGTH 0, CTS_CORNERS unset, CTS_SINK_CLUSTERING_SIZE 13 and CTS_SINK_CLUSTERING_MAX_DIAMETER 100 (p119_final_t1550/resolved.json).
 
 | Target (D-076) | s2b at max_ss | Source |
 |---|---|---|

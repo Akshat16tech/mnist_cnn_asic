@@ -16,4 +16,4 @@ ant.tcl reads the final odb and runs check_antennas, which reports 0 net violati
 
 ## Limits
 
-The gate area is held in the database only. A rebuild that reads the vendor LEF and leaves out antenna_post_route.tcl loses it, and check_antennas then skips those 339 nets. W-ANT in docs/WAIVERS.md still describes the state before the annotation.
+The gate area is held in the database only. A rebuild that reads the vendor LEF and leaves out antenna_post_route.tcl loses it, and check_antennas then skips those 339 nets. W-ANT in docs/WAIVERS.md gives the result with the gate areas annotated.
