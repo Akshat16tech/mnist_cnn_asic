@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. Each figure has a check script that rebuilds its numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/.
+Made with matplotlib from the run files named per row. Each figure except S11 has a check script that rebuilds its numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/.
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
@@ -14,6 +14,7 @@ Made with matplotlib from the run files named per row. Each figure has a check s
 | S8 | fig_crop_pdn_landing_weight0_s2b.png | 221d40052f7826d7 | KLayout crop of the top-left corner of the same SRAM: the block's VDD and VSS vias landing on its vccd1 and vssd1 met4 rings, and the 10 um PDN halo; raw render tool_klayout_pdn_landing_s2b.png (be6a98bb6360e544) | final GDS, final DEF, the SRAM LEF, sky130A.lyp | crop_render_depth.py, crop_pdn_label.py (37f403bfa7a16ac7), crop_footer_pdn_landing.txt (666b154933116173) | checks/check_crop_pdn_landing_s2b.txt, check_crop_pdn.py (9 pass, 0 fail) |
 | S9 | tool_openroad_floorplan_s2b.png | b7bd7b1967f69306 | OpenROAD GUI view of the final odb: the 11 SRAMs and the VDD and VSS grid; caption and pin notes in checks/tool_screenshots_s2b.md | final odb | tool_s4.tcl (03f0641cdea55e89), log checks/tool_s4_log.txt | checks/check_tool_screenshots_s2b.txt, check_tool_screenshots.py (22 pass, 0 fail; shared with S10) |
 | S10 | tool_openroad_irdrop_vss_s2b.png | b9246f8d51eb176b | OpenROAD GUI heat map of static VSS IR drop on met1 from run GUI 2 of the IR evidence (VSS worst 1.959 mV, one of the 7 runs); the headline VSS value stays 2.001 mV (run 2, S5); caption in checks/tool_screenshots_s2b.md | final odb, the 210 edge sources, heat-map dump checks/heatmap_vss.csv (a56340720872ab6d) | s5c.tcl and ir_setup_s5c.tcl in docs/evidence/ir_em_s2b_210_2026-11-28 | as S9 |
+| S11 | img_gds_labelled_s2b.png | 8e70e657aab2770a | the full s2b layout on met1 to met5, with the 11 SRAMs and the 88 pins on the north edge labelled | p119_final_t1550_s2b final GDS and final DEF | fig_s2b.py (8b5f6ec23de933d8) | img_gds_labelled_s2b_run.txt: 11 of 11 SRAM boxes in the DEF match the GDS within 0.01 um; no separate check script |
 
 
 # Figures: layout images of the 19 ns signoff database (F2)
