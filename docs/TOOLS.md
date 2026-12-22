@@ -12,7 +12,7 @@ Every tool the record was built and checked with, its version, what it does here
 | Netgen | 1.5.322 | LVS | scripts/env_check.sh |
 | KLayout | 0.29.8 | DRC, XOR | |
 | Verilator | 5.048 | lint, RTL simulation for cocotb | scripts/env_check.sh, .github/workflows/unit_tests.yml |
-| Icarus Verilog | 11.0 | 4-state RTL runs, zero-delay gate-level runs | .github/workflows/unit_tests.yml (apt) |
+| Icarus Verilog | 11.0 | 4-state RTL runs, unit-delay gate-level runs (DECISIONS.md REF-06) | .github/workflows/unit_tests.yml (apt) |
 | OSS-CVC | 7.00b, built from source at 1c5e043 | SDF gate-level simulation | docs/evidence/activity_power_s2b_2026-11-18/sim/env_ren.sh |
 | cocotb | 2.0.1 | testbenches | requirements.lock, .github/workflows/unit_tests.yml |
 | SymbiYosys | 0.65 | AXI slave formal proof | scripts/env_check.sh |
