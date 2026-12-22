@@ -74,4 +74,5 @@ after rst is released, and it is the only reset the rest of the block sees
 (reset_synchroniser_s2b_2026-11-17). The minimum rst pulse width is not specified.
 
 One supply, 1.8 V nominal, timed from 1.60 to 1.95 V at the 9 corners. Operation at
--40 C and 1.60 V is not claimed; the period there is 16.6 ns, for setup only (DEC-21).
+-40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the
+host latency of the SDC (DEC-21).
