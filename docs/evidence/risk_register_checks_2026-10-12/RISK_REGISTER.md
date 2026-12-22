@@ -61,5 +61,5 @@ images; 10,000-image RTL run (about 210 h); pad ring, ESD, seal ring, shuttle pr
 
 - README limitations section = sections A, C and D in one paragraph each.
 - Every CHECK row becomes one read-only step before the README is written.
-- Interview: rows B1, B2 and A1 are the three questions most likely to be asked; each answer above
+- Review: rows B1, B2 and A1 are the three questions a reviewer is most likely to raise; each answer above
   uses numbers from the report.
