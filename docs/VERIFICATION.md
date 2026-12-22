@@ -1,8 +1,8 @@
 # Verification
 
-How the RTL and the netlists are checked, and what each test asserts. Results are in
-docs/RESULTS.md. The page this replaces, docs/HARNESS.md, is in git history; its
-2026-09-06 version is docs/history/HARNESS_2026-09-06.md.
+This page says how the RTL and the netlists are checked, and what each test asserts.
+Results are in docs/RESULTS.md.
+The headline checks are in docs/VERIFY.md.
 
 Tools: cocotb 2.0.1, Verilator 5.048, Icarus Verilog 11.0. Run `make` inside a
 folder; `MODULE=<file>` picks a test file other than the folder's default.
@@ -109,15 +109,15 @@ Yosys re-encoded six state registers to one-hot during synthesis (u_fsm.state, u
 ## Rules
 
 - Run every tb/* Makefile after any RTL or testbench change.
-- A testbench that prints no TESTS= line counts as a failure, not a skip.
+- A testbench run that prints no TESTS= line has failed.
 - make deletes results.xml when it starts, so never run two simulations in one folder
   at once; two concurrent gate-level runs once wrote into one log.
 - CI has three workflows, each run on push and pull request. synth.yml synthesizes in the
   OpenLane image and checks 2,753 flip-flops, 11 SRAM macros, 0 lint errors and Yosys 0.46.
   unit_tests.yml builds Icarus and Verilator and runs scripts/ci/run_unit_tests.sh, which
   fails a testbench on any SHADOW MISMATCH. formal.yml runs the AXI4-Lite proof, its cover
-  and a mutant that must fail (the AXI4-Lite row of the table below). The repo is kept
-  local, so none of the three has run on GitHub on the current commits.
+  and a mutant that must fail (the AXI4-Lite row of the table below). All three are
+  defined, but none has run on GitHub in its current form: the repo has no remote.
 
 EQY and its PDK model helper are installed by env/install_formal_tools.sh.
 
@@ -137,13 +137,13 @@ What each kind of change forces before the layout can be called signed off again
 
 ## Verification plan
 
-The RTL of record last changed on 2026-10-27. "Current" means the check ran on that RTL or on a netlist built from it. Folder names with ede98fd carry the pre-rewrite ID of commit 0c99b5e; both have rtl tree 568846fc (s2b_record_counts_2026-11-17/rtl_and_sdc_of_record.txt:1-2).
+The logic of the RTL last changed on 2026-10-27, and the RTL of record is tree 568846fc (commit d2ce806). Commit 3fd221f of 2026-12-13 changed only comments and gives tree 068e4c16. "Current" means the check ran on that RTL or on a netlist built from it. Folder names with ede98fd carry the pre-rewrite ID of commit 0c99b5e; both have rtl tree 568846fc (s2b_record_counts_2026-11-17/rtl_and_sdc_of_record.txt:1-2).
 
 | feature | check | runs on | current | record |
 |---|---|---|---|---|
 | whole inference: conv1, pool, conv2, fc1, fc2, requantizer | 10,000 images, digit equal to the INT8 model | RTL | yes | rtl_regression_10k_s2b_2026-11-24, rtl_regression_sharded_2026-11-20, rtl_regression_ede98fd_2026-10-28 |
 | back-to-back images after one reset | 10 images, no stale read | RTL | yes | back_to_back_rtl_2026-11-19 |
-| model accuracy and quantization cost | FP32 and INT8 on 10,000 images | model, RTL on 500 | yes | accuracy_fp32_10k_2026-10-28 |
+| model accuracy and quantization cost | FP32 and INT8 on 10,000 images | model, RTL on 10,000 | yes | accuracy_fp32_10k_2026-10-28, rtl_regression_10k_s2b_2026-11-24 |
 | testbench catches a wrong result | accuracy canary | RTL testbench | yes, rerun on the RTL of record | tb_accuracy_canary_2026-10-03, tb_accuracy_canary_s2b_2026-11-21 |
 | lint | Verilator lint, flow step of the s2b run | RTL | yes, 0 warnings and 0 errors | lint_s2b_2026-11-20, lint_fix_2026-10-15 |
 | code coverage | Verilator line and toggle coverage, 5 images: line 113/125 (90.4 %), toggle 8,120/9,412 (86.3 %), branch 247/252 (98.0 %), expression 85/90 (94.4 %); the 29 lines under 10 hits explained; FSM arcs not extracted | RTL | yes | coverage_s2b_2026-11-22, coverage_2026-10-02 (earlier RTL) |
@@ -153,7 +153,7 @@ The RTL of record last changed on 2026-10-27. "Current" means the check ran on t
 | AXI4-Lite protocol | protocol monitor and scoreboard (3 random seeds); SymbiYosys proof by k-induction, depth 20; RTL mutants caught by both | RTL | yes | axi_protocol_monitor_2026-11-21, axi_formal_2026-11-21 |
 | host timing | randomized host, 50 images: AW/W skew, BREADY and RREADY stalls, weight-stream gaps and stalls, random polling and resets | RTL | yes | random_host_skew_s2b_2026-11-22 |
 | metal-only ECO keeps the function | flop-cut miter on two edited copies of the final netlist: pin swap UNSAT, planted mux swap SAT | final netlist | yes | eco_equiv_planted_s2b_2026-11-22 |
-| internal assertions, X checks, scoreboards | Icarus 4-state X count, 50 images; bind-file assertions on state, w_loaded, clip range, AXI holds, buffer collision and read before write, with canaries for all but the AXI read hold; layer scoreboard (conv1, pool1, conv2, pool2, FC1, FC2) on 500 images; shadow checkers on in tb/test_top with a failing canary; 9 of 9 injected faults caught | RTL | yes | rtl_xcheck_s2b_2026-11-21, rtl_xcheck50_s2b_2026-11-23, assertions_s2b_2026-11-22, buffer_assertions_s2b_2026-11-22, scoreboard_s2b_2026-11-22, scoreboard_500_s2b_2026-11-23, shadow_fault_injection_s2b_2026-11-22, shadow_regression_s2b_2026-11-22 |
+| internal assertions, X checks, scoreboards | Icarus 4-state X count, 50 images; bind-file assertions on state, w_loaded, clip range, AXI holds, buffer collision and read before write, with canaries for all but the AXI read hold; layer scoreboard (conv1, pool1, conv2, pool2, FC1, FC2) on 500 images; shadow checkers on in tb/test_top with a failing canary; 9 of 9 injected faults caught | RTL | yes | rtl_xcheck50_s2b_2026-11-23, assertions_s2b_2026-11-22, buffer_assertions_s2b_2026-11-22, scoreboard_500_s2b_2026-11-23, shadow_fault_injection_s2b_2026-11-22, shadow_regression_s2b_2026-11-22 |
 | static IR repeatability | VSS worst drop over seven runs with identical inputs 1.959 to 2.001 mV (ir_em_s2b_210_2026-11-28/README.md table; per-point CSVs not tracked); the logs print 1.96 to 2.00 | final layout | yes | ir_em_s2b_210_2026-11-28 |
 | lint pragmas | 24 lint_off lines, 46 pragma lines with their lint_on pairs, in 10 files; with them stripped the same Verilator 5.048 lint gives 25 warnings (9 PINCONNECTEMPTY, 11 UNUSEDSIGNAL, 4 WIDTHEXPAND, 1 WIDTHTRUNC) against 0 as is (summary.txt:3, :9, :10) | RTL | yes | lint_pragmas_2026-12 |
 | SRAM checks fire in SDF simulation | sram1fault: 48,124 SRAM setup and hold violations reported, yet the digit matches because the model sets dout to X and the next read overwrites it, so a pass needs a digit match and 0 violations (summary.txt:3) | final netlist | yes | gls_checks_rerun_s2b_2026-12 |
