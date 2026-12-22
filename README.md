@@ -12,8 +12,8 @@ The period is set by timing: max_ss reaches zero setup at 14.7466 ns, and the wo
 
 Signed off here means all of the following, each with its evidence folder under docs/evidence:
 
-- Setup and hold met at the 9 PDK corners with propagated clocks and OCV derate: worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0. The SRAM timing at the SS and FF corners comes from estimate libraries; the SRAM was never characterized at those corners.
-- Route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna all 0. The flow deck leaves the SRAM areas out of some rules and Magic reads the SRAMs as LEF abstracts; the KLayout sky130A.lydrc deck, run with its default back-end and off-grid rules, gives 79,522 items, all inside the SRAM macros (drc_record_s2b_2026-11-20). LVS matches at transistor level for the standard cells, with the SRAMs, tie cells and diodes matched by pins.
+- Setup and hold met at the 9 PDK corners with propagated clocks and OCV derate: worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0. The flow's signoff STA used the TT SRAM library at all 9 corners; a rerun with estimate SRAM libraries at the SS and FF corners gives the same worst setup and hold (sta_est_9corner_s2b_2026-10-30). The SRAM was never characterized at SS or FF.
+- Route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna all 0. The flow deck leaves the SRAM areas out of some rules and Magic reads the SRAMs as LEF abstracts; the KLayout sky130A.lydrc deck, run with its default back-end and off-grid rules, gives 79,522 items, all inside the SRAM macros (drc_record_s2b_2026-11-20). LVS matches at transistor level for the standard cells except the fill_1, fill_2 and tap cells, with the SRAMs, tie cells and diodes matched by pins (lvs_transistor_s2b_2026-11-20).
 - Static IR 3.99 mV (1.99 mV VDD drop plus 2.00 mV VSS bounce), 13.3 % of the 30 mV static share of a 90 mV budget, with the 210 sources at the met5 strap ends on the left and right core edges. The earlier 224-source model, which also fed 14 strap breaks inside the core, gave 3.52 mV.
 - The RTL gives the INT8 model's digit on all 10,000 test images, and the routed netlist with signoff SDF gives the right digit on 50 images at max_ss and the same 50 at min_ff, with 0 X reads by the host. A 40-run sample with the reset checks applied matches 40 of 40 and reports 4 reset-release violations at min_ff, open in W-GLS-RST.
 - Synthesis and routed netlists: miter UNSAT with a SAT canary (equivalence_s2b_2026-10-29). RTL to synthesis: 6,092 register-cut checks; the first pass left 55 undecided (equivalence_s2b_2026-10-29/rtl_to_synthesis/run17.log:51), ABC iprove on each one left 18 (equivalence_s2b_2026-10-29/README.md:15), and case splits closed those 18 (equiv_casesplit_s2b_2026-11-22, equiv_casesplit2_1452_s2b_2026-11-24, equiv_casesplit2_1454_1462_s2b_2026-11-24); the reset base case was last run on 2026-10-05, on the earlier synthesis netlist 027c3a48 (rtl_netlist_equiv_2026-10-05).
@@ -34,13 +34,13 @@ For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTAT
 
 | | Value | Source |
 |---|---|---|
-| Die | 2084.08 x 2058.56 um, 11 SRAM macros, 47,448 standard cells, 16.4 % standard-cell utilization | RESULTS.md, D-072 |
+| Die | 2084.08 x 2058.56 um, 11 SRAM macros, 47,448 standard cells: 22,782 taps, 615 diodes and 24,051 logic, flop, buffer and clock cells. Standard cells cover 7.3 % of the core and 16.4 % of the core outside the macros | RESULTS.md, FLOORPLAN.md, tap_reach_s2b_2026-11-19, D-072 |
 | Clock | 15.5 ns at 9 corners; worst setup reaches 0 at 14.7466 ns (max_ss, reg to reg) | corner_set_s2b_2026-11-20, period_sweep_s2b_2026-11-19 |
 | Worst slack | setup +0.7534 ns (max_ss), hold +0.0643 ns (max_ff), TNS 0; hold is -0.0119 ns at max_ff with CRPR off | sta_est_9corner_s2b_2026-10-30, derate_crpr_s2b_2026-11-18 |
 | Physical checks | route, KLayout flow-deck and Magic DRC, XOR, antenna 0 (615 diodes); KLayout sky130A.lydrc (back-end and off-grid rules) 79,522 items, all inside the SRAM macros; LVS 24,468 devices and 24,320 nets match | drc_record_s2b_2026-11-20, lvs_transistor_s2b_2026-11-20 |
 | IR drop | 3.99 mV (1.99 mV VDD + 2.00 mV VSS) static, VSS bounce at fanout776, 210 sources at the met5 strap ends on the left and right core edges, ff 1.95 V (3.52 mV with the earlier 224-source model) | ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30 |
 | Latency | 347,627 clocks, 5.3882 ms per image, 185.6 images per second | activity_power_s2b_2026-11-18 |
-| Power | 41.159 mW average at nom_tt from switching activity, 221.77 uJ per image | activity_power_s2b_2026-11-18 |
+| Power | 41.159 mW average at nom_tt from the switching activity of image 0, 221.77 uJ per image; the SRAMs take 26.862 mW of it, a fixed energy per clock in the SRAM library | activity_power_s2b_2026-11-18, lowpower_case_s2b_2026-11-22 |
 | Accuracy | 99.03 % on the 10,000 test images (INT8 model, same as FP32) | accuracy_fp32_10k_2026-10-28 |
 | Hold-fix cells | 2,810 | hold_attribution_s2b_2026-11-20 |
 
@@ -66,7 +66,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 - Narrower dies on a 3 x 4 macro grid failed hold on the AXI inputs and max-cap on the SRAM outputs; 1,650 um did not place. The ring of SRAMs on the die edges passed at 40 um channels, and a 10 um macro halo instead of 20 took max-cap from 38 pins to 0 at all 9 corners (D-072).
 - I calibrated pre-route RC to extraction after 246 slew violations showed up only after routing. The tech LEF wire capacitance was low by a median 2.01x (D-032).
 - The hold margin at global route is the lever on hold cells. At 0.1 ns the netlist had 871 fewer hold cells than at 0.2, but hold failed at the ff corners after the antenna ECO; 0.15 is the setting of record (D-077).
-- A post-route ECO on the 15.5 ns run brought antenna to 0 and kept all 220 SRAM address pins under 0.077 ns of slew; the ECO is replayed by one script and checked by equivalence and LVS (eco_chain_s2b_2026-11-17).
+- A post-route ECO on the 15.5 ns run brought antenna to 0 and kept all 220 SRAM address pins under 0.077 ns of slew; the 0.04 ns SRAM table limit is still exceeded at the ss and tt corners (W-SLEW); the ECO is replayed by one script and checked by equivalence and LVS (eco_chain_s2b_2026-11-17).
 - Ten decisions with the option each one rejected and its outcome are in the short table just before DEC-01 in docs/DECISIONS.md.
 
 ## How it was checked
