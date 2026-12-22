@@ -17,9 +17,9 @@ Structure:
 
 Measured:
 - Static IR at ff_n40C_1v95 with default activity (ir_em_s2b_2026-10-30): with sources at the die edge the worst drop is 1.79 mV on VDD and 1.73 mV on VSS (average 0.845 and 0.859); with sources on the straps it is 0.284 and 0.320 mV. Both nets are fully connected (CPG VDD OK, CPG VSS OK).
-- IR budget (ir_budget_s2b_2026-11-19): static 3.52 mV against a 30 mV share (11.7 %), the dynamic estimate at 11.4 to 87.7 % of its share with grid resistance and 120.5 % with no refill (droop_s2b_2026-12-22).
+- IR budget (ir_budget_s2b_2026-11-19): static 3.99 mV against a 30 mV share (13.3 %), the dynamic estimate at 11.4 to 87.7 % of its share with grid resistance and 120.5 % with no refill (droop_s2b_2026-12-22).
 - Correction (2026-11-28): the two lines above use the 224-source model of ir_em_s2b_2026-10-30, whose sources sit at met5 strap ends, 14 of them at strap breaks inside the core, not only at the die edge. With the 210 core-edge sources (ir_em_s2b_210_2026-11-28) the worst drop is 1.989 mV on VDD in all 3 runs and 1.983 to 2.001 mV on VSS over 3 runs, 3.99 mV of the 30 mV share (13.3 %) at the worst.
-- Grid EM against the tech LEF DC limits (em_limits_s2b_2026-11-19): every segment inside its limit; the tightest is a single-cut via4 at 46.3 %.
+- Grid EM against the tech LEF DC limits on the 210-source model (pg_checks_s2b_2026-12-22): every segment inside its limit; the tightest is a single-cut via4 at 26.9 % on VSS.
 
 Not covered here: dynamic IR from a vector, and EM at the 90 C of the limits with currents at 90 C.
 
