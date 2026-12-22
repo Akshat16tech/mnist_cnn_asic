@@ -1,4 +1,31 @@
-# Reproducing the signed-off 19 ns database
+# Reproducing the layout of record
+
+The layout of record, p119_final_t1550_s2b at 15.5 ns, is rebuilt in two stages: the flow with pnr/openlane/config_final_t1550.json, then the s2b post-route ECO and the resumed signoff with scripts/eco/p119_t1550/replay_s2b.sh. The rebuild that was checked is docs/evidence/rebuild_compare_s2b_2026-11-18 (its run script is r31_run.sh there). In outline:
+
+```bash
+git clone --branch signoff-15p5ns-s2b ~/mnist_cnn_asic ~/r31
+cd ~/r31
+RUN_FLOW_CONFIG=$PWD/pnr/openlane/config_final_t1550.json bash scripts/run_flow.sh r31_flow
+O=~/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/43-openroad-resizertimingpostgrt
+REPLAY_ORIG_DEF=$O/mnist_cnn_top.def REPLAY_ORIG_GUIDE=$O/after_grt.guide \
+  bash scripts/eco/p119_t1550/replay_s2b.sh pnr/openlane/runs/r31_flow ~/r31_eco r31_s2b LIBS_REF
+```
+
+LIBS_REF is the sky130A/libs.ref folder of open_pdks 0fe599b2. replay_s2b.sh runs scripts/env_check.sh first. REPLAY_ORIG_DEF and REPLAY_ORIG_GUIDE are optional; without them the step-43 DEF and guide are not compared. Exit codes: 0 done, 2 usage, paths or manifest, 4 a name row differs, 5 tier 1 with a different count line, 7 a different ECO summary.
+
+Result of the checked rebuild: the final netlist, powered netlist, odb, DEF, SDC and nom_tt timing library are byte-identical to the record; the nom SPEF and the nom_tt SDF differ only in their date line; the GDS differs in the two-letter prefix that the stream-out gives the 156 SRAM sub-cells and in its dates; 288 of 289 metrics are equal, the exception being the average VSS drop at nom_tt.
+
+The tools and the Yosys route are the ones listed in the 19 ns part below.
+
+## Continuous synthesis check
+
+`.github/workflows/synth.yml` runs on every push and pull request. Checkout, the PDK cache and the artifact upload run on the runner; volare and OpenLane 2.3.10 run in the openlane2 image pinned by digest, through `docker run`, up to `Yosys.Synthesis`, with open_pdks 0fe599b2 fetched by volare and cached: `sky130_fd_sc_hd`, `sky130_sram_macros`, and `sky130_fd_io` (the PDK's OpenLane configuration names a file in it, so OpenLane will not start without it). `scripts/ci/check_synth.py` passes on 0 lint errors, 2,753 flip-flops, 11 SRAM macros and Yosys 0.46 (git sha1 e97731b9). The flip-flop count is for the current RTL; the 19 ns signoff tag synthesizes to 2,715, which is the count in `docs/evidence/ci_synth_proof_2026-10-14`, where the same command passed on the signoff machine. D-070 records run 39658578253 as passed on GitHub on 2026-10-22. The RTL changed after that run (875d372 on 2026-10-24, 0c99b5e on 2026-10-27) and the workflow on 2026-12-05 (dce0c19). It has not run since; the repo has no remote now. The workflow does not run place and route, timing, DRC or LVS.
+
+The image lints with its own Verilator, not the one on the signoff machine; `versions.txt` in that evidence folder gives both, and both report the same warnings and no errors on this RTL.
+
+scripts/env_check.sh compares the installed tools, the PDK version and the Python packages with those of the s2b record and exits 1 on any difference.
+
+# Reproducing the 19 ns layout p63_19ns_eco, tag signoff-19ns-2026-10-15
 
 `bash scripts/reproduce_19ns.sh WORKDIR` clones the HEAD of the checkout it runs from into WORKDIR, runs the full flow at 19 ns, applies the post-route ECO, runs signoff and compares the result with the committed p63_19ns_eco evidence. The header of the script lists the stages and the environment variables. WORKDIR must not exist, and the run takes hours.
 
@@ -49,28 +76,3 @@ The container sees only paths under `$HOME`, plus `YOSYS_EXTRA_MOUNT` if set, so
 ## Known limit
 
 The rebuild is not bit-identical: steps 01-33 match the signed-off run and the first difference is at CTS (step 34). See E1 in `docs/evidence/risk_register_checks_2026-10-12/RISK_REGISTER.md`.
-
-## Continuous synthesis check
-
-`.github/workflows/synth.yml` runs on every push and pull request. Checkout, the PDK cache and the artifact upload run on the runner; volare and OpenLane 2.3.10 run in the openlane2 image pinned by digest, through `docker run`, up to `Yosys.Synthesis`, with open_pdks 0fe599b2 fetched by volare and cached: `sky130_fd_sc_hd`, `sky130_sram_macros`, and `sky130_fd_io` (the PDK's OpenLane configuration names a file in it, so OpenLane will not start without it). `scripts/ci/check_synth.py` passes on 0 lint errors, 2,753 flip-flops, 11 SRAM macros and Yosys 0.46 (git sha1 e97731b9). The flip-flop count is for the current RTL; the signoff tag synthesizes to 2,715, which is the count in `docs/evidence/ci_synth_proof_2026-10-14`, where the same command passed on the signoff machine. D-070 records run 39658578253 as passed on GitHub on 2026-10-22. The RTL changed after that run (875d372 on 2026-10-24, 0c99b5e on 2026-10-27) and the workflow on 2026-12-05 (dce0c19). It has not run since; the repo has no remote now. The workflow does not run place and route, timing, DRC or LVS.
-
-The image lints with its own Verilator, not the one on the signoff machine; `versions.txt` in that evidence folder gives both, and both report the same warnings and no errors on this RTL.
-
-scripts/env_check.sh compares the installed tools, the PDK version and the Python packages with those of the s2b record and exits 1 on any difference.
-
-## Rebuilding the s2b layout of record
-
-The layout of record, p119_final_t1550_s2b at 15.5 ns, is rebuilt in two stages: the flow with pnr/openlane/config_final_t1550.json, then the s2b post-route ECO and the resumed signoff with scripts/eco/p119_t1550/replay_s2b.sh. The rebuild that was checked is docs/evidence/rebuild_compare_s2b_2026-11-18 (its run script is r31_run.sh there). In outline:
-
-```bash
-git clone --branch stage2-axireg ~/mnist_cnn_asic ~/r31
-cd ~/r31
-RUN_FLOW_CONFIG=$PWD/pnr/openlane/config_final_t1550.json bash scripts/run_flow.sh r31_flow
-O=~/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/43-openroad-resizertimingpostgrt
-REPLAY_ORIG_DEF=$O/mnist_cnn_top.def REPLAY_ORIG_GUIDE=$O/after_grt.guide \
-  bash scripts/eco/p119_t1550/replay_s2b.sh pnr/openlane/runs/r31_flow ~/r31_eco r31_s2b LIBS_REF
-```
-
-LIBS_REF is the sky130A/libs.ref folder of open_pdks 0fe599b2. replay_s2b.sh runs scripts/env_check.sh first. REPLAY_ORIG_DEF and REPLAY_ORIG_GUIDE are optional; without them the step-43 DEF and guide are not compared. Exit codes: 0 done, 2 usage, paths or manifest, 4 a name row differs, 5 tier 1 with a different count line, 7 a different ECO summary.
-
-Result of the checked rebuild: the final netlist, powered netlist, odb, DEF, SDC and nom_tt timing library are byte-identical to the record; the nom SPEF and the nom_tt SDF differ only in their date line; the GDS differs in the two-letter prefix that the stream-out gives the 156 SRAM sub-cells and in its dates; 288 of 289 metrics are equal, the exception being the average VSS drop at nom_tt.
