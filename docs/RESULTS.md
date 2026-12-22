@@ -15,7 +15,7 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 |---|---|---|---|---|---|
 | Detailed-route DRC | OpenROAD detailed router | 0 | 0 after 6 iterations | LIM-02 | drc_record_s2b_2026-11-20 |
 | KLayout DRC in the flow | KLayout 0.29.8, sky130A_mr.drc | 0 | 0, with the SRAM areas left out of some rules | - | drc_record_s2b_2026-11-20 |
-| KLayout full deck, nothing excluded | sky130A.lydrc | 0 outside the SRAM macros | 79,522 items, all inside OpenRAM cells | LIM-11 to LIM-18 | drc_klayout_full_s2b_2026-11-19 |
+| KLayout sky130A.lydrc, SRAMs included, front-end rules off (deck default) | sky130A.lydrc | 0 outside the SRAM macros | 79,522 items, all inside OpenRAM cells | LIM-11 to LIM-18 | drc_klayout_full_s2b_2026-11-19 |
 | Magic DRC from the DEF and from the GDS | Magic 8.3.489, SRAMs as LEF abstracts | 0 | COUNT 0; a planted met1 shape gives 24 | LIM-11 to LIM-18 | magic_drc_hybrid_s2b_2026-11-17, magic_drc_gds_s2b_2026-11-17 |
 | XOR, Magic against KLayout stream-out | flow | 0 | 0 | - | drc_record_s2b_2026-11-20 |
 | Antenna | OpenROAD check_antennas, SRAM gate area annotated | 0 | 0 nets, 0 pins, 615 diodes | W-ANT | drc_record_s2b_2026-11-20 |

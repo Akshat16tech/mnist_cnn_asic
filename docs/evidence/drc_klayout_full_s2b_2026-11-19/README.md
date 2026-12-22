@@ -19,3 +19,5 @@ The total is 79,522 items in 28 rule and cell pairs, listed in counts.txt. Every
 The deck has no exemption for SRAM cells. Its only cell exclusions, at lines 442 and 479, cover s8rf2_xcmvpp_hd5_* for li and six s8cell_ee_plus, s8fpls and s8fs cells for met1. The OpenRAM bitcells are drawn to the SRAM rules, so they fail these logic rules wherever the bitcell is denser than the logic rules allow.
 
 full.xml is 26 MB and is not in the repo. Its sha256 is in EXTERNAL.txt. The Magic DRC runs of s2b are in magic_drc_hybrid_s2b_2026-11-17 and magic_drc_gds_s2b_2026-11-17.
+
+The deck sets FEOL = false, so front-end rules did not run here. They ran in the flow deck: 0 items with the SRAMs excluded and 21 with them included (drc_mr_sram_noexclude_s2b_2026-11-19).
