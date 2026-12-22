@@ -57,9 +57,51 @@ address to data is two cycles, the same for weights and activations.
 4. argmax picks the largest of the 10 fc2 accumulators; the result and the done bit
    are readable over AXI.
 
+## Memory map per phase
+
+| Phase | Reads | Writes | Bytes written | Where they go |
+|---|---|---|---|---|
+| CONV1 | image_buffer; weight_buffer | feature bank 0 | 5,408 | g_sram[0] to [4] full, g_sram[5] 288 |
+| POOL1 | feature bank 0 | feature bank 1 | 1,352 | g_sram[6] 1,024, g_sram[7] 328 |
+| CONV2 | feature bank 1; weight_buffer | feature bank 0 | 1,936 | g_sram[0] 1,024, g_sram[1] 912 |
+| POOL2 | feature bank 0 | feature bank 1 | 400 | g_sram[6] |
+| FC1 | feature bank 1; weight_buffer | feature bank 0 | 32 | g_sram[0] |
+| FC2 | feature bank 0; weight_buffer | fc2_buf, 10 x 32-bit flops | 40 | flops |
+
+| Buffer | SRAMs | Capacity, bytes | Most used, bytes | Share |
+|---|---|---|---|---|
+| image_buffer | 1 | 1,024 | 784 | 76.6 % |
+| feature bank 0 | 6 | 6,144 | 5,408 (conv1) | 88.0 % |
+| feature bank 1 | 2 | 2,048 | 1,352 (pool1) | 66.0 % |
+| weight_buffer | 2 | 2,048 | 2,048, a window that 14,344 bytes pass through | 100 % |
+| sum | 11 | 11,264 | 9,592 | 85.2 % |
+
+Sources: rtl/control/fsm_controller.v:322, 393-394, 417, 476-477, 500, 529 and 550; the SRAM decode in rtl/memory/feature_buffer.v:35-36.
+
+Port 0 of every SRAM only writes, and its dout0 is open (feature_buffer.v:64, weight_buffer.v:59, image_buffer.v:46). Reads and writes use opposite feature banks in every state (feature_buffer.v:7-10). After pool1 nothing live is left in g_sram[2] to [5], so 4 of the 6 bank 0 SRAMs serve only conv1 and pool1. The 11 SRAMs take 2,236,010 um2, 52.1 % of the die (final/metrics.json).
+
+The SRAMs draw 26.862 mW at nom_tt whether the block is idle or running, because the Liberty charges internal power on every clock edge whatever the chip select, and the netlist has no clock-gating cells (lowpower_idle_s2b_2026-11-21). The two weight SRAMs keep port 1 selected on every clock except a same-word write (weight_buffer.v:62). What the real macros draw with chip select off is not measured.
+
+## Area by block
+
+Yosys 0.65 synthesis of the RTL with the hierarchy kept, mapped at tt_025C_1v80 (area_hier_s2b_2026-12-20). The layout of record is flattened, resized and buffered, and has 295,468 um2 of standard cells (final/metrics.json); this table splits the logic and does not replace that number.
+
+| Block | Area, um2 | Share of logic |
+|---|---|---|
+| u_conv (conv_engine with 4 MAC units) | 69,036 | 46.3 % |
+| the 4 MAC units in it | 35,869 | 24.0 % |
+| u_fsm (fsm_controller with the requantizer) | 50,079 | 33.6 % |
+| u_fc (fc_layer with 1 MAC unit) | 13,439 | 9.0 % |
+| mnist_cnn_top itself (pooling, weight loader, bias pre-load, muxes) | 10,747 | 7.2 % |
+| u_axi (axi_lite_slave) | 3,520 | 2.4 % |
+| buffer wrappers (feature, weight, image) | 1,423 | 1.0 % |
+| u_bias_rom | 905 | 0.6 % |
+| u_rst_sync | 60 | 0.0 % |
+| Logic total, without the 11 SRAMs | 149,208 | 100 % |
+
 ## Host interface
 
-AXI4-Lite, 4-bit byte address, 32-bit data. Responses are always OKAY.
+AXI4-Lite, 4-bit byte address, 32-bit data, responses always OKAY. There is no WSTRB or PROT input, so every write must be a full word (rtl/top/mnist_cnn_top.v:9-24). One write is in flight at a time, and the host must take B before the next one completes (rtl/axi/axi_lite_slave.v:61).
 
 | Address | Write | Read |
 |---|---|---|
@@ -89,8 +131,9 @@ Bring-up sequence:
 
 Measured on the RTL of record at 15.5 ns (mac_efficiency_s2b_2026-11-20,
 fsm_phase_clocks_s2b_2026-11-21). The host polls the status register 69,527 times on every
-image. Image-load clocks come from the earlier measurement
-(docs/evidence/cycles_per_image_2026-09-27) and were not measured again.
+image. The reset, image-load and start rows, split as in
+docs/evidence/cycles_per_image_2026-09-27, add up to 6,286 clocks, and the run on the RTL of
+record raises start at bench clock 6,287 (fsm_phase_clocks_s2b_2026-11-21/phases.txt:3).
 
 | Phase | Clocks |
 |---|---|
@@ -100,16 +143,18 @@ image. Image-load clocks come from the earlier measurement
 | Compute, start to done | 347,627 |
 | Result read | 4 |
 
-| State | Clocks | Share of compute |
-|---|---|---|
-| LOAD (waiting for conv weights) | 2,449 | 0.70 % |
-| conv1 | 95,992 | 27.61 % |
-| pool1 | 5,414 | 1.56 % |
-| conv2 | 217,316 | 62.51 % |
-| pool2 | 1,606 | 0.46 % |
-| fc1 (11,121 of them waiting for weights) | 24,369 | 7.01 % |
-| fc2 | 470 | 0.14 % |
-| argmax | 11 | |
+| State | Clocks | Share of compute | MACs | Clocks issuing a MAC | Share of the state's clocks |
+|---|---|---|---|---|---|
+| LOAD (waiting for conv weights) | 2,449 | 0.70 % | 0 | 0 | 0 % |
+| conv1 | 95,992 | 27.61 % | 48,672 | 12,168 | 12.68 % |
+| pool1 | 5,414 | 1.56 % | 0 | 0 | 0 % |
+| conv2 | 217,316 | 62.51 % | 139,392 | 34,848 | 16.04 % |
+| pool2 | 1,606 | 0.46 % | 0 | 0 | 0 % |
+| fc1 (11,121 of them waiting for weights) | 24,369 | 7.01 % | 12,800 | 12,800 | 52.53 % |
+| fc2 | 470 | 0.14 % | 320 | 320 | 68.09 % |
+| argmax | 11 | | 0 | 0 | 0 % |
+
+The 201,184 MACs take 347,627 clocks, 0.579 per clock (mac_efficiency_s2b_2026-11-20), and 60,136 clocks, 17.3 %, issue one. A conv channel pass spends 39 clocks in PRELOAD, fetching 36 weight bytes through one byte-wide port, and 9 issuing MACs (rtl/conv/conv_engine.v:199-250 and 272-291). The 5,224 passes make that 203,736 of the 313,308 conv clocks, 65.0 %: conv time is mostly weight fetch.
 
 Compute alone is 5.3882 ms at 15.5 ns, 185.6 images per second. With reset, image load,
 start and result read the table adds up to 353,917 clocks, 5.486 ms, about 182 images per
@@ -120,6 +165,28 @@ waiting clocks go.
 
 The same table at 19 ns, on the RTL before the AXI fix (344,327 compute clocks, 6.542 ms),
 is in docs/evidence/cycles_per_image_2026-09-27 and docs/evidence/layer_cycles_2026-10-02.
+
+## Critical path
+
+The worst setup path at max_ss_100C_1v60 is the multiply of the shared requantizer, from _29279_ (u_fsm.rq_x_r[4]) to _29726_ (u_fsm.rq_prod_r[49]), 32 x 19 bits signed (rtl/control/fsm_controller.v:223-224 and 234). Its slack is +0.7534 ns at 15.5 ns and reaches zero at 14.7466 ns. The delays below are for the same path at 13.5 ns (period_sweep_s2b_2026-11-19/down/p13.5_max_ss_100C_1v60.log):
+
+| Segment | Cells | Delay, ns |
+|---|---|---|
+| Launch clock network | | 3.2961 |
+| _29279_, CLK to Q | 1 | 1.0220 |
+| Buffer tree on rq_x_r[4], fanout2938 to fanout2934 | 5 | 2.5106 |
+| Multiply logic | 24 | 8.3424 |
+| Repeaters inside that logic | 5 | 1.8934 |
+
+Buffers and repeaters take 4.4040 of the 13.7687 ns from launch clock to D, 32 %. The requantizer takes a new value on 7,376 of 347,627 clocks, 2.1 %.
+
+| Corner | Limiting group | Period limit, ns | Register to register alone, ns |
+|---|---|---|---|
+| max_ss_100C_1v60 | reg2reg | 14.7466 | 14.7466 |
+| min_ss_100C_1v60 | in2reg | 14.6111 | 14.0029 |
+| nom_ss_100C_1v60 | in2reg | 14.5032 | 14.3565 |
+
+A second pipeline stage in the multiply would gain at most 0.1355 ns: at 14.6111 ns the input paths take over at min_ss, and those come from the 6.0 ns input delay in the SDC. A two-cycle path on this multiply would be wrong as the RTL stands, because SUB_WRITE4 issues four requantizations on consecutive clocks (rtl/control/fsm_controller.v:320-329 and 233). A second copy of rq_x_r would shorten only the 2.5106 ns buffer tree. None of these was tried on the layout.
 
 ## Debug access and DFT
 
