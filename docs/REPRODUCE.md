@@ -1,5 +1,7 @@
 # Reproducing the layout of record
 
+Two tags name this layout, signoff-15p5ns-s2b and signoff-15.5ns-2026-10-30, with the same GDS 1fcb24d6a591cd39, final netlist 23871c2910780f15 and RTL tree 568846fc. Use signoff-15p5ns-s2b: its message carries the sha256 of both SDC files and the slacks.
+
 The layout of record, p119_final_t1550_s2b at 15.5 ns, is rebuilt in two stages: the flow with pnr/openlane/config_final_t1550.json, then the s2b post-route ECO and the resumed signoff with scripts/eco/p119_t1550/replay_s2b.sh. The rebuild that was checked is docs/evidence/rebuild_compare_s2b_2026-11-18 (its run script is r31_run.sh there). In outline:
 
 ```bash
@@ -13,7 +15,7 @@ REPLAY_ORIG_DEF=$O/mnist_cnn_top.def REPLAY_ORIG_GUIDE=$O/after_grt.guide \
 
 LIBS_REF is the sky130A/libs.ref folder of open_pdks 0fe599b2. replay_s2b.sh runs scripts/env_check.sh first. REPLAY_ORIG_DEF and REPLAY_ORIG_GUIDE are optional; without them the step-43 DEF and guide are not compared. Exit codes: 0 done, 2 usage, paths or manifest, 4 a name row differs, 5 tier 1 with a different count line, 7 a different ECO summary.
 
-Result of the checked rebuild: the final netlist, powered netlist, odb, DEF, SDC and nom_tt timing library are byte-identical to the record; the nom SPEF and the nom_tt SDF differ only in their date line; the GDS differs in the two-letter prefix that the stream-out gives the 156 SRAM sub-cells and in its dates; 288 of 289 metrics are equal, the exception being the average VSS drop at nom_tt.
+Result of the checked rebuild: the netlists, ODB, DEF, SDC and nom_tt timing library are byte-identical to the record. What differs is the dates in the nom SPEF, the nom_tt SDF and the GDS, the two-letter prefix that the stream-out gives the 156 SRAM sub-cells, and 1 of 289 metrics, the average VSS drop at nom_tt. The PDN step (step 20) can write a different DEF on the same inputs unless PYTHONHASHSEED is fixed, so compare that DEF first: in the record its sha256 starts with 09bc866b (rebuild_compare_s2b_2026-11-28/README.md:21).
 
 The tools and the Yosys route are the ones listed in the 19 ns part below.
 
