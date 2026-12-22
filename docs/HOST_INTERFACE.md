@@ -14,6 +14,8 @@ Facts from rtl/axi/axi_lite_slave.v and rtl/top/mnist_cnn_top.v on the RTL of re
 
 BRESP and RRESP are always OKAY. Read data bits [31:4] are always 0. These 28 bits and the two response fields are 32 of the 41 output bits, each driven by its own tie cell, so the block abstract carries no antenna diffusion on them and OpenLane's antenna-property check reports 32 output pins that might not be driven. Write data bits [31:10] are read only for 0x4.
 
+There is no WSTRB, AWPROT or ARPROT port (rtl/top/mnist_cnn_top.v:9-24), so a host must issue full-word writes only. Every accepted write acts on the full 32 bits: a byte write to 0x0 can start a run, and one to 0x4 loads 4 weights (rtl/axi/axi_lite_slave.v:112-124). The SymbiYosys proof in tb/formal/axi covers this subset of AXI4-Lite.
+
 ## Handshake
 
 AW and W are accepted on their own into holding registers. The write takes effect the cycle after both are held and no B response is pending, so one write is in flight at a time and the host must take B before the next write completes. The readies are registered one-cycle pulses. One read is in flight at a time: ARREADY is held low while RVALID is high.
@@ -29,19 +31,21 @@ The FSM enters CONV1 once w_loaded reaches 1,224, starts each FC1 neuron once w_
 ## Sequence for one image
 
 1. For each of the 784 pixels (28 x 28), write the address to 0xC, then the value to 0x8. The address does not auto-increment.
-2. Write 1 to 0x0. Start clears w_loaded, the unpack state and the done bit. Weights written after rst and before the first start are lost. After an image w_loaded stays at 14,344, so a weight word written before the next start is never accepted: the bus stalls until rst (rtl/top/mnist_cnn_top.v:175 and 178, rtl/axi/axi_lite_slave.v:59, 60, 72 and 73). This is read from the RTL; no test in the repo covers it.
+2. Write 1 to 0x0, before any weight. The order for every image is pixels, then start, then weights. Start clears w_loaded, the unpack state and the done bit. Weights written after rst and before the first start are lost. After an image w_loaded stays at 14,344, so a weight word written before the next start is never accepted: the bus stalls until rst (rtl/top/mnist_cnn_top.v:175 and 178, rtl/axi/axi_lite_slave.v:59, 60, 72 and 73). This is read from the RTL; no test in the repo covers it.
 3. Write the 3,586 weight words to 0x4 in order. The stall above paces the host.
 4. Poll 0x4 until bit 0 is 1, then read the class from 0x8.
 
 ## Misuse
 
-Measured on the RTL of record (docs/evidence/directed_tests_s2b_2026-11-21):
+Measured on the RTL of record (docs/evidence/directed_tests_s2b_2026-11-21), except the last two rows, which are read from the RTL:
 
 | Host action | What the block does |
 |---|---|
 | Write 1 to 0x0 while busy | ctrl_start clears w_loaded and the done bit, but the controller only accepts start in IDLE and keeps running; busy stays 1 and done does not come within 700,000 clocks (about twice a normal run). Only a reset recovers; the next run after reset is correct. |
 | Write 0 to 0x0 | Nothing: STATUS stays 0 and the controller stays in IDLE. |
 | Reset during a run | STATUS and RESULT read 0 after reset; the next run is correct. |
+| Write with some WSTRB bits 0 | The block has no WSTRB input, so the write acts on all 32 bits (rtl/top/mnist_cnn_top.v:9-24). |
+| Write a weight word to 0x4 after an image and before the next start | w_loaded still holds 14,344, so the word is never accepted and the bus stalls until rst (rtl/top/mnist_cnn_top.v:175 and 178). |
 
 ## Port timing
 
@@ -56,7 +60,7 @@ From the SDC of record, syn/constraints_t1550.sdc. All values in ns unless state
 | rst | input delay 6.0 max, 0.3 min, against clk; false path from the port |
 | Other limits | inputs driven by sky130_fd_sc_hd__inv_2; max transition 0.75; max fanout 16; timing derate 0.95 early, 1.05 late |
 
-The vclk_host latencies, 0.9155 and 3.2996 ns, are the flop clock arrival range of p90_19ns_ring_c40h10_ant, early at min_ff and late at max_ss. On s2b the range is 0.9259 to 3.3646 ns (vclk_host_s2b_2026-11-17). The host is modelled as a flop on a clock tree like this block's. Against that model the lowest output hold slack is 0.1588 ns at max_ff_n40C_1v95 (output_window_s2b_2026-11-17). rst is synchronised inside the block (reset_synchroniser_s2b_2026-11-17).
+The vclk_host latencies, 0.9155 and 3.2996 ns, are the flop clock arrival range of p90_19ns_ring_c40h10_ant, early at min_ff and late at max_ss. On s2b the range is 0.9259 to 3.3646 ns (vclk_host_s2b_2026-11-17/latency.txt:10). With the s2b values the worst setup stays +0.7534 ns at max_ss and goes from +0.8889 to +0.8239 ns at min_ss (table.txt:3 in the same folder); the SDC of record keeps the older values. The host is modelled as a flop on a clock tree like this block's. Against that model the lowest output hold slack is 0.1588 ns at max_ff_n40C_1v95 (output_window_s2b_2026-11-17). rst is synchronised inside the block (reset_synchroniser_s2b_2026-11-17).
 
 ## Clock, reset and supply
 
@@ -69,5 +73,5 @@ two flops in u_rst_sync, which both go to 1; rst_synced falls on the second cloc
 after rst is released, and it is the only reset the rest of the block sees
 (reset_synchroniser_s2b_2026-11-17). The minimum rst pulse width is not specified.
 
-One supply, 1.8 V nominal, timed from 1.60 to 1.95 V at the 9 corners. At -40 C and
-1.60 V the period is 16.6 ns, for setup only (DEC-21).
+One supply, 1.8 V nominal, timed from 1.60 to 1.95 V at the 9 corners. Operation at
+-40 C and 1.60 V is not claimed; the period there is 16.6 ns, for setup only (DEC-21).
