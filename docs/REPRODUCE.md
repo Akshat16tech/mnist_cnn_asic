@@ -6,6 +6,7 @@ The layout of record, p119_final_t1550_s2b at 15.5 ns, is rebuilt in two stages:
 
 ```bash
 git clone --branch stage2-axireg ~/mnist_cnn_asic ~/r31
+git -C ~/r31 checkout --detach 5410baa
 cd ~/r31
 RUN_FLOW_CONFIG=$PWD/pnr/openlane/config_final_t1550.json bash scripts/run_flow.sh r31_flow
 O=~/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/43-openroad-resizertimingpostgrt
@@ -17,7 +18,7 @@ LIBS_REF is the sky130A/libs.ref folder of open_pdks 0fe599b2. replay_s2b.sh run
 
 Result of the checked rebuild: the netlists, ODB, DEF, SDC and nom_tt timing library are byte-identical to the record. What differs is the dates in the nom SPEF, the nom_tt SDF and the GDS, the two-letter prefix that the stream-out gives the 156 SRAM sub-cells, and 1 of 289 metrics, the average VSS drop at nom_tt. The PDN step (step 20) can write a different DEF on the same inputs unless PYTHONHASHSEED is fixed, so compare that DEF first: in the record its sha256 starts with 09bc866b (rebuild_compare_s2b_2026-11-28/README.md:21). No rebuild was done on a second machine (README.md:28 there).
 
-The checked rebuild cloned this branch at 5410baa (rebuild_compare_s2b_2026-11-18/README.md:3). Clone the branch, not the tag: at signoff-15p5ns-s2b three files do not match the tag's own scripts/eco/p119_t1550/MANIFEST.tsv, so replay_s2b.sh stops there with exit code 2. Commit 57d8dc7 of 2026-11-28 corrected the manifest.
+5410baa is the commit the checked rebuild used (rebuild_compare_s2b_2026-11-18/README.md:3), and its scripts/eco/p119_t1550/MANIFEST.tsv matches the files, 18 of 18. Later commits changed more than documents. Under pnr, syn, rtl and scripts/eco they changed rtl/mac/mac_array.v (comments only), scripts/eco/margin_scan.sh (comments only), scripts/eco/p119_t1550/MANIFEST.tsv, scripts/eco/p119_t1550/p119h_v1.sh (comments only), scripts/eco/p119_t1550/replay_s2b.sh, scripts/eco/post_route_insert.tcl; added scripts/eco/repro_compare.py; removed 5 files, among them trial configs. At 5410baa replay_s2b.sh does not run scripts/env_check.sh yet. Do not check out the tag instead: at signoff-15p5ns-s2b three files do not match the tag's own scripts/eco/p119_t1550/MANIFEST.tsv, so replay_s2b.sh stops there with exit code 2. Commit 57d8dc7 of 2026-11-28 corrected the manifest on the branch.
 
 The tools and the Yosys route are the ones listed in the 19 ns part below.
 
