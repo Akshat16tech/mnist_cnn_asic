@@ -1,11 +1,11 @@
 # Reproducing the layout of record
 
-Two tags name this layout, signoff-15p5ns-s2b and signoff-15.5ns-2026-10-30, with the same GDS 1fcb24d6a591cd39, final netlist 23871c2910780f15 and RTL tree 568846fc. Use signoff-15p5ns-s2b: its message carries the sha256 of both SDC files and the slacks.
+Two tags name this layout, signoff-15p5ns-s2b and signoff-15.5ns-2026-10-30, with the same GDS 1fcb24d6a591cd39, final netlist 23871c2910780f15 and RTL tree 568846fc. signoff-15p5ns-s2b is the reference: its message carries the sha256 of both SDC files and the slacks.
 
 The layout of record, p119_final_t1550_s2b at 15.5 ns, is rebuilt in two stages: the flow with pnr/openlane/config_final_t1550.json, then the s2b post-route ECO and the resumed signoff with scripts/eco/p119_t1550/replay_s2b.sh. The rebuild that was checked is docs/evidence/rebuild_compare_s2b_2026-11-18 (its run script is r31_run.sh there). In outline:
 
 ```bash
-git clone --branch signoff-15p5ns-s2b ~/mnist_cnn_asic ~/r31
+git clone --branch stage2-axireg ~/mnist_cnn_asic ~/r31
 cd ~/r31
 RUN_FLOW_CONFIG=$PWD/pnr/openlane/config_final_t1550.json bash scripts/run_flow.sh r31_flow
 O=~/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/43-openroad-resizertimingpostgrt
@@ -17,7 +17,7 @@ LIBS_REF is the sky130A/libs.ref folder of open_pdks 0fe599b2. replay_s2b.sh run
 
 Result of the checked rebuild: the netlists, ODB, DEF, SDC and nom_tt timing library are byte-identical to the record. What differs is the dates in the nom SPEF, the nom_tt SDF and the GDS, the two-letter prefix that the stream-out gives the 156 SRAM sub-cells, and 1 of 289 metrics, the average VSS drop at nom_tt. The PDN step (step 20) can write a different DEF on the same inputs unless PYTHONHASHSEED is fixed, so compare that DEF first: in the record its sha256 starts with 09bc866b (rebuild_compare_s2b_2026-11-28/README.md:21). No rebuild was done on a second machine (README.md:28 there).
 
-The checked rebuild (rebuild_compare_s2b_2026-11-18) ran from a checkout called r31, not from the tag. Cloning the tag itself has not been tested. Three hashes in scripts/eco/p119_t1550/MANIFEST.tsv changed after the tag, so replay_s2b.sh may refuse there.
+The checked rebuild cloned this branch at 5410baa (rebuild_compare_s2b_2026-11-18/README.md:3). Clone the branch, not the tag: at signoff-15p5ns-s2b three files do not match the tag's own scripts/eco/p119_t1550/MANIFEST.tsv, so replay_s2b.sh stops there with exit code 2. Commit 57d8dc7 of 2026-11-28 corrected the manifest.
 
 The tools and the Yosys route are the ones listed in the 19 ns part below.
 
