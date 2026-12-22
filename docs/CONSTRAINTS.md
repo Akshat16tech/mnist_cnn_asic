@@ -76,7 +76,7 @@ OpenSTA results on the s2b final netlist.
 | 10 % | -0.1066 | -0.0593 |
 | 5 %, CRPR off | +0.6442 | -0.0119 |
 
-From derate_crpr_s2b_2026-11-18, logs max_ss_100C_1v60 and max_ff_n40C_1v95 with the endings d0, d5, d10 and nocrpr, lines 5 and 6 and 7 and 8.
+From derate_crpr_s2b_2026-11-18, logs max_ss_100C_1v60 and max_ff_n40C_1v95 with the endings d0, d5, d10 and nocrpr, lines 5 to 8.
 
 | Duty cycle of clk | SRAM output setup at max_ss, ns |
 |---|---|
