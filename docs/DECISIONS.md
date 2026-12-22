@@ -209,7 +209,7 @@ is docs/history/accuracy_report_2026-07-27.txt.
 | Decision | Chosen | Rejected, and why | Outcome | Where |
 |---|---|---|---|---|
 | Clock period | 15.5 ns | 15.25 ns: one run, setup +0.4476 ns at max_ss before any ECO, no signoff | setup +0.7534 ns at max_ss, zero at 14.7466 ns | DEC-20 |
-| Cold-slow corner | specified at 16.6 ns, setup only | buffer ECO: closes 3 of 6 launch registers | setup reaches 0 at 16.5869 ns | DEC-21 |
+| Cold-slow corner | Operation at -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the host latency of the SDC | buffer ECO: closes 3 of 6 launch registers | setup reaches 0 at 16.5869 ns | DEC-21 |
 | Host I/O model | split min and max delays on vclk_host, latency measured on the tree | moving the what-if host model into the SDC of record while frozen | all 108 what-if slacks positive, output hold 0.1588 ns | DEC-03, DEC-17 |
 | SRAM read on the half cycle | kept, no deliberate clock skew | skewing the SRAM clock | sram2reg 1.8718 ns at 15.5 ns, limit 11.7564 ns | D-065, period_sweep_s2b_2026-11-19 |
 | Floorplan | 11 SRAMs in a ring, 10 um halo | 3 x 4 grid: hold failed at 1,900 um, no placement at 1,650 um | max-cap 0 at 9 corners, 16.4 % standard-cell utilization | DEC-22 |
@@ -823,7 +823,8 @@ registers in the requantizer that all end at one flop. Its setup reaches 0 at
 register to register (cold_host_model_s2b_2026-11-20); with the host latency of the SDC it
 is -0.2849 ns on an input path, at 15.5 and at 16.6 ns.
 
-Decision: 15.5 ns over the 9 corners, and 16.6 ns at -40 C and 1.60 V, for setup only.
+Decision: 15.5 ns over the 9 corners. Operation at -40 C and 1.60 V is not claimed:
+setup closes at 16.6 ns, and hold is -0.2849 ns with the host latency of the SDC.
 
 Rejected: a hand buffer ECO. Tried in memory, it closes three of the six registers
 and leaves the rest negative (cold_setup_eco_trials_s2b_2026-11-20). A resizer repair
