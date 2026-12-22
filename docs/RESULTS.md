@@ -29,7 +29,7 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 | Min pulse width | OpenSTA, 9 corners | 0 | worst slack 6.5956 ns | - | pulse_width_sram_clock_s2b_2026-11-17 |
 | Unconstrained endpoints | check_timing | 0 outside tie cells | 44, all tie cells | LIM-14 | sta_est_9corner_s2b_2026-10-30 |
 | Reset recovery and removal | OpenSTA | timed | not timed in signoff: rst is a false path to the 2 SET_B pins of the synchroniser; measured without it, removal -1.1417 to -3.1478 ns, recovery +10.04 to +11.81 ns | W-RSTSYNC | reset_synchroniser_s2b_2026-11-17 |
-| Static IR | OpenROAD PSM, ff 1.95 V, 210 met5 strap-end sources on the left and right core edges | 30 mV static share of a 90 mV budget, VDD drop plus VSS bounce | 3.99 mV at 52.68 mW (1.99 VDD, 2.00 VSS; worst of 3 runs, VSS 1.983 to 2.001 mV, VDD 1.989 mV in all 3); 3.52 mV with the earlier 224-source model | W-IR | ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30, ir_budget_s2b_2026-11-19 |
+| Static IR | OpenROAD PSM, ff 1.95 V, 210 met5 strap-end sources on the left and right core edges | 30 mV static share of a 90 mV budget, VDD drop plus VSS bounce | 3.99 mV at 52.68 mW (1.99 VDD, 2.00 VSS); 3.52 mV with the earlier 224-source model | W-IR | ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30, ir_budget_s2b_2026-11-19 |
 | EM, power grid and signal nets | OpenROAD PSM; RMS bound per net | under the limit | via4 26.9 % of one cut on VSS, 22.9 % on VDD, 210-source model; 0 of 24,031 nets over 0.854 mA | - | pg_checks_s2b_2026-12-22, em_signal_clock_s2b_2026-11-22 |
 | Equivalence, synthesis to routed netlist | Yosys and ABC, flop-cut miter | UNSAT | UNSAT, one-gate canary SAT | - | equivalence_s2b_2026-10-29 |
 | Equivalence, RTL to synthesis | Yosys and ABC, case split | all checks proven | 6,092 of 6,092 | LIM-05 / LIM-09 | equiv_casesplit2_1454_1462_s2b_2026-11-24 |
@@ -105,7 +105,7 @@ The 11 SRAMs take 26.862 mW in every window; in the conv1 window that is 64.8 % 
 
 ## IR drop and EM (ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30, em_limits_s2b_2026-11-19, ir_layout_compare_s2b_2026-11-21)
 
-Static at ff 1.95 V, default activity (52.68 mW, ir_edge210_r2.log:11), with the 210 sources at the met5 strap ends on the left and right core edges (ir_em_s2b_210_2026-11-28): 1.99 mV on VDD and 2.00 mV on VSS, the worst of 3 runs, VSS 1.983 to 2.001 mV, VDD 1.989 mV in all 3. The earlier 224-source model, which also fed 14 strap breaks inside the core, gave 1.79 and 1.73 mV; sources along the straps at a 12-track pitch give 0.284 and 0.320 mV. EM against the tech LEF limits on the 210-source model (pg_checks_s2b_2026-12-22): via4 with one cut at 26.9 % on VSS and 22.9 % on VDD, met4 wire 4.7 %, met1 rail 8.4 %.
+Static at ff 1.95 V, default activity (52.68 mW, ir_edge210_r2.log:11), with the 210 sources at the met5 strap ends on the left and right core edges (ir_em_s2b_210_2026-11-28): 1.99 mV on VDD and 2.00 mV on VSS. The earlier 224-source model, which also fed 14 strap breaks inside the core, gave 1.79 and 1.73 mV; sources along the straps at a 12-track pitch give 0.284 and 0.320 mV. EM against the tech LEF limits on the 210-source model (pg_checks_s2b_2026-12-22): via4 with one cut at 26.9 % on VSS and 22.9 % on VDD, met4 wire 4.7 %, met1 rail 8.4 %.
 
 ## Limits
 
