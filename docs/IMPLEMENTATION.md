@@ -46,7 +46,7 @@ die, macros, halos and the power grid are in FLOORPLAN.md, the SDC values in CON
 | Repair | DESIGN_REPAIR_MAX_WIRE_LENGTH, GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH | 1000 um | At 0 no wire-length buffering ran and long nets missed slew | LIM-15 |
 | Repair | PL_RESIZER_HOLD_SLACK_MARGIN, GRT_RESIZER_HOLD_SLACK_MARGIN | 0.1, 0.15 ns | 0.8 ns had added 6,477 hold buffers; 0.1 at global route failed hold at ff after the antenna ECO | D-037, D-077 |
 | Repair | DESIGN_REPAIR_REMOVE_BUFFERS, RSZ_DONT_TOUCH_LIST | False, empty | No hand-placed cells are left to protect | REF-03 |
-| Clock tree | CTS_SINK_CLUSTERING_SIZE, CTS_SINK_CLUSTERING_MAX_DIAMETER | 13, 100 um | 0 clock-net fanout violations, skew 0.769 ns | LIM-21 |
+| Clock tree | CTS_SINK_CLUSTERING_SIZE, CTS_SINK_CLUSTERING_MAX_DIAMETER | 13, 100 um | 0 clock-net fanout violations and skew 0.769 ns on a September run at 30 ns; arrival spread 0.6866 ns on s2b at max_ss | LIM-21 |
 | Clock tree | CTS_MAX_SLEW | 0.5 ns | SRAM clock pins reached 0.84 ns with no target | LIM-20 |
 | Routing | GRT_LAYER_ADJUSTMENTS | 0.99, then 0.3 on met1 to met5 | my setting; the PDK list is 0.99 then 0 on met1 to met5, and GRT_ADJUSTMENT is overridden by this list | LIM-04 |
 | Antenna | RUN_ANTENNA_REPAIR, GRT_ANTENNA_MARGIN, GRT_ANTENNA_ITERS, RUN_HEURISTIC_DIODE_INSERTION | on, 25 %, 5, off | Heuristic diodes left 1,761 violating nets; repair with margin | LIM-08, LIM-16 |

@@ -22,14 +22,14 @@ AW and W are accepted on their own into holding registers. The write takes effec
 
 Each word written to 0x4 is unpacked over 4 cycles, bits [7:0] first, one weight per cycle into the weight SRAM at address w_loaded[10:0]. w_loaded counts weights, not words. The full set is 14,344 weights, 3,586 words.
 
-The AW and W readies for 0x4 stay low (w_block) while a word is unpacking, while the next word would put the loader more than 2,048 weights ahead of the lowest weight still in use, and once 14,344 weights are loaded. Outside the FC layers that lowest address is 0, so the loader holds at 2,048 weights until the FSM reaches FC. A 3,587th word is never accepted before the next start; the write channel stays stalled.
+The AW and W readies for 0x4 stay low (w_block) while a word is unpacking, while the next word would put the loader more than 2,048 weights ahead of the lowest weight still in use, and once 14,344 weights are loaded. Outside the FC layers that lowest address is 0, so the loader holds at 2,048 weights until the FSM reaches FC. A 3,587th word is never accepted. The write channel stays stalled, so start cannot be written either, and only rst clears it.
 
 The FSM enters CONV1 once w_loaded reaches 1,224, starts each FC1 neuron once w_loaded reaches its base plus 400, and each FC2 neuron at its base plus 32.
 
 ## Sequence for one image
 
 1. For each of the 784 pixels (28 x 28), write the address to 0xC, then the value to 0x8. The address does not auto-increment.
-2. Write 1 to 0x0. Start clears w_loaded, the unpack state and the done bit, so weights written before start are lost.
+2. Write 1 to 0x0. Start clears w_loaded, the unpack state and the done bit. Weights written after rst and before the first start are lost. After an image w_loaded stays at 14,344, so a weight word written before the next start is never accepted: the bus stalls until rst (rtl/top/mnist_cnn_top.v:175 and 178, rtl/axi/axi_lite_slave.v:59, 60, 72 and 73). This is read from the RTL; no test in the repo covers it.
 3. Write the 3,586 weight words to 0x4 in order. The stall above paces the host.
 4. Poll 0x4 until bit 0 is 1, then read the class from 0x8.
 
@@ -56,7 +56,7 @@ From the SDC of record, syn/constraints_t1550.sdc. All values in ns unless state
 | rst | input delay 6.0 max, 0.3 min, against clk; false path from the port |
 | Other limits | inputs driven by sky130_fd_sc_hd__inv_2; max transition 0.75; max fanout 16; timing derate 0.95 early, 1.05 late |
 
-The vclk_host latencies are the s2b flop clock arrival range, early at min_ff and late at max_ss (cold_host_model_s2b_2026-11-20), so the host is modelled as a flop on a clock tree like this block's. Against that model the lowest output hold slack is 0.1588 ns at max_ff_n40C_1v95 (output_window_s2b_2026-11-17). rst is synchronised inside the block (reset_synchroniser_s2b_2026-11-17).
+The vclk_host latencies, 0.9155 and 3.2996 ns, are the flop clock arrival range of p90_19ns_ring_c40h10_ant, early at min_ff and late at max_ss. On s2b the range is 0.9259 to 3.3646 ns (vclk_host_s2b_2026-11-17). The host is modelled as a flop on a clock tree like this block's. Against that model the lowest output hold slack is 0.1588 ns at max_ff_n40C_1v95 (output_window_s2b_2026-11-17). rst is synchronised inside the block (reset_synchroniser_s2b_2026-11-17).
 
 ## Clock, reset and supply
 
@@ -70,4 +70,4 @@ after rst is released, and it is the only reset the rest of the block sees
 (reset_synchroniser_s2b_2026-11-17). The minimum rst pulse width is not specified.
 
 One supply, 1.8 V nominal, timed from 1.60 to 1.95 V at the 9 corners. At -40 C and
-1.60 V the period is 16.6 ns (DEC-21).
+1.60 V the period is 16.6 ns, for setup only (DEC-21).

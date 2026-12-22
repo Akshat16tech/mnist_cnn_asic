@@ -14,7 +14,7 @@ follow, and the list of what has to exist before a tape-out.
 | Scan and memory BIST | not in this version | DEC-14, docs/REDESIGN.md |
 | Clock domains | one clock; the host must share it, there is no CDC | DEC-18 |
 | Reset | asynchronous assert, release through 2 flops; recovery and removal not timed | W-RSTSYNC |
-| Cold corner | specified at 16.6 ns at -40 C and 1.60 V | DEC-21 |
+| Cold corner | specified at 16.6 ns at -40 C and 1.60 V, for setup only | DEC-21 |
 
 ## Test inputs
 
@@ -35,7 +35,7 @@ A part passes at a given period and supply when, on every image run, done arrive
 4. Run image 0 by the host sequence. Expect done and digit 7.
 5. Run the 10,000 test images and compare every digit with the golden model.
 6. Measure supply current during a run against the simulated 41.159 mW average at nom_tt (activity_power_s2b_2026-11-18).
-7. Step the period down from 20 ns in 0.5 ns steps at 1.60, 1.80 and 1.95 V, and record the first failing period at each. Static timing puts zero setup slack at 14.7466 ns at max_ss (DEC-20), and 16.6 ns at -40 C and 1.60 V (DEC-21).
+7. Step the period down from 20 ns in 0.5 ns steps at 1.60, 1.80 and 1.95 V, and record the first failing period at each. Static timing puts zero setup slack at 14.7466 ns at max_ss (DEC-20), and at 16.5869 ns at -40 C and 1.60 V (DEC-21).
 
 ## When a part fails
 

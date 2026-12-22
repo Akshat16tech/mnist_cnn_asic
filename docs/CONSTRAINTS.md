@@ -7,13 +7,13 @@ The layout of record, p119_final_t1550_s2b, uses two files: `syn/constraints_t15
 | Line | Value | Reason | Evidence |
 |---|---|---|---|
 | create_clock clk | 15.5 ns | Period sweep on s2b from 15.5 to 13.5 ns: worst setup falls 1.0000 ns per ns of period at every corner and hold does not move. Worst setup reaches 0 at 14.7466 ns at max_ss (register to register); at the other corners the input group limits, between 11.04 and 14.61 ns | docs/evidence/period_sweep_s2b_2026-11-19, docs/RESULTS.md |
-| create_clock vclk_host | 15.5 ns, no pin | The AXI host is clocked by its own copy of clk. Its source latency is the s2b-lineage clock insertion: -early 0.9155 ns (earliest flop clock, min_ff) and -late 3.2996 ns (latest, max_ss), so the AXI input delays are launched from a clock that arrives like the core's | D-077; vclk_host_s2b_2026-11-17 re-measured 0.9259 / 3.3646 ns on s2b |
+| create_clock vclk_host | 15.5 ns, no pin | The AXI host is clocked by its own copy of clk. Its source latency is the clock insertion measured on p90_19ns_ring_c40h10_ant: -early 0.9155 ns (earliest flop clock, min_ff) and -late 3.2996 ns (latest, max_ss), so the AXI input delays are launched from a clock that arrives like the core's | D-077; vclk_host_s2b_2026-11-17 re-measured 0.9259 / 3.3646 ns on s2b |
 | set_clock_uncertainty -setup | 0.5 ns | After CTS the clock is propagated, so skew is real and the uncertainty covers only source jitter and unmodelled effects. No clock source is characterised (no PLL on chip; the clock comes from a pin), so 0.5 ns is an allowance, not a measurement | clock_uncertainty_basis_2026-11-19 |
 | set_clock_uncertainty -hold | 0.25 ns | Same, for hold | clock_uncertainty_basis_2026-11-19 |
-| set_clock_transition | 0.15 ns | Ideal-clock edge rate before CTS; ignored once the clock is propagated | OpenROAD propagates after CTS (cts.tcl, rcx.tcl) |
+| set_clock_transition | 0.15 ns | Ideal-clock edge rate; ignored where the clock is propagated | The OpenROAD STA steps propagate clk, the one before CTS included (p119_final_t1550 step 30 log) |
 | set_input_transition on clk | 0.15 ns | The clk pin is driven by a clock source, not a logic cell; the old inv_2 model gave 1.05 ns at the clock root | LIM-20 |
 
-Known gap: before CTS the same 0.5 ns uncertainty stands in for skew, but the measured skew at CTS-stage STA is 0.769 ns (LIM-21). Pre-CTS optimization therefore sees about 0.27 ns less pessimism than reality. This only affects the placement-stage slack, which is not a signoff number.
+Known gap: the same 0.5 ns uncertainty is used before CTS, where it stands in for skew. The CTS-stage skew of 0.769 ns comes from a September run at 30 ns (LIM-21). On s2b the clock arrival spread over all sinks is 0.6866 ns at max_ss (clock_tree_s2b_2026-11-17). Placement-stage slack is not a signoff number.
 
 ## Inputs and outputs
 
@@ -21,10 +21,10 @@ Known gap: before CTS the same 0.5 ns uncertainty stands in for skew, but the me
 |---|---|---|---|
 | set_input_delay -max on AXI inputs, against vclk_host | 6.0 ns | A cross-block budget for an AXI-Lite host on the same clock, kept from the 30 ns design. With vclk_host carrying the clock insertion, this gives the same input slacks at all 9 corners as adding the insertion to the delay on clk | D-077 |
 | set_input_delay -min on AXI inputs, against vclk_host | 0.3 ns | The earliest a synchronous host output can change after its clock edge | DEBUG_JOURNAL D-012 |
-| set_output_delay -max / -min | 6.0 / 0.0 ns | The same 6.0 ns budget for the host capturing outputs; 0.0 means no hold requirement at the host | This file |
+| set_output_delay -max / -min | 6.0 / 0.0 ns | The same 6.0 ns budget for the host capturing outputs; 0.0 means no hold requirement at the host | DEC-03 for 6.0; no source for 0.0 |
 | set_input_delay on rst, then set_false_path -from rst | 6.0 / 0.3 ns, false path | rst is asynchronous. Its assertion reaches only the 2 set pins of the 2-flop reset synchronizer; release is synchronized and timed (LIM-03). The input delay keeps rst from being reported as an unconstrained input; the false path removes the asynchronous arc | W-RSTSYNC, lim03_reset_deassert_s2b_2026-11-21 |
 | set_driving_cell inv_2 on all inputs except clk | sky130_fd_sc_hd__inv_2 | A weak on-chip driver as a stand-in for the host's output; matches SYNTH_DRIVING_CELL | config_final_t1550.json |
-| set_load on outputs | 0.05 pF (50 fF) | Output load for STA. Synthesis (ABC) assumes 17.65 fF; STA uses the heavier value, so it is the pessimistic side | config_final_t1550.notes.md (OUTPUT_CAP_LOAD) |
+| set_load on outputs | 0.05 pF (50 fF) | Output load for STA. Synthesis (ABC) assumes 17.65 fF; STA uses the heavier value, which is pessimistic for output setup and optimistic for output hold | resolved.json of p119_final_t1550_s2b (OUTPUT_CAP_LOAD) |
 
 A written host model with its own I/O delays per corner, and a what-if run of these constraints with it at 9 corners, are in io_budget_host_s2b_2026-11-17 and sta_host_duty_s2b_2026-11-19: all 108 slacks positive. The SDC of record is unchanged.
 

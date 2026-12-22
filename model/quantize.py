@@ -85,7 +85,7 @@ def relu_requant(acc, w_scale, in_scale):
 def get_calibration_loader(calib_size=1000):
     """
     Load exactly calib_size images from the MNIST training set.
-    Per manager spec: calibration set = 1,000 images, indices 0-999.
+    Calibration set: 1,000 images, indices 0-999.
     """
     transform = transforms.Compose([
         transforms.ToTensor(),

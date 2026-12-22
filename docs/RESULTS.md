@@ -14,7 +14,7 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 | Check | Tool and deck | Limit | Result | Waiver | Evidence |
 |---|---|---|---|---|---|
 | Detailed-route DRC | OpenROAD detailed router | 0 | 0 after 6 iterations | LIM-02 | drc_record_s2b_2026-11-20 |
-| KLayout DRC in the flow | KLayout 0.29.8, sky130A_mr.drc | 0 | 0 | - | drc_record_s2b_2026-11-20 |
+| KLayout DRC in the flow | KLayout 0.29.8, sky130A_mr.drc | 0 | 0, with the SRAM areas left out of some rules | - | drc_record_s2b_2026-11-20 |
 | KLayout full deck, nothing excluded | sky130A.lydrc | 0 outside the SRAM macros | 79,522 items, all inside OpenRAM cells | LIM-11 to LIM-18 | drc_klayout_full_s2b_2026-11-19 |
 | Magic DRC from the DEF and from the GDS | Magic 8.3.489, SRAMs as LEF abstracts | 0 | COUNT 0; a planted met1 shape gives 24 | LIM-11 to LIM-18 | magic_drc_hybrid_s2b_2026-11-17, magic_drc_gds_s2b_2026-11-17 |
 | XOR, Magic against KLayout stream-out | flow | 0 | 0 | - | drc_record_s2b_2026-11-20 |
@@ -38,7 +38,7 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 
 ## Timing per corner (sta_est_9corner_s2b_2026-10-30, corner_set_s2b_2026-11-20)
 
-The TT corners use the PDK TT SRAM library; the SS and FF corners use the estimate libraries.
+These slacks come from a rerun that uses the PDK TT SRAM library at the TT corners and the estimate libraries at SS and FF. The flow's own signoff STA (p119_final_t1550_s2b, step 11) used the TT SRAM library at all 9 corners and gives the same worst setup and hold.
 
 | Corner | Worst setup (ns) | Worst hold (ns) |
 |---|---|---|
@@ -51,7 +51,7 @@ The TT corners use the PDK TT SRAM library; the SS and FF corners use the estima
 | max_ff_n40C_1v95 | 4.4578 | 0.0643 |
 | nom_ff_n40C_1v95 | 4.3836 | 0.0705 |
 | min_ff_n40C_1v95 | 4.3267 | 0.0649 |
-| ss_n40C_1v60, outside the set | -1.0869 | -0.2849 |
+| ss_n40C_1v60, outside the set, host latency of the SDC | -1.0869 | -0.2849 |
 | ff_100C_1v95, outside the set | +4.4011 | +0.0862 |
 
 ## Clock period (period_sweep_s2b_2026-11-19)
@@ -111,9 +111,9 @@ Static at ff 1.95 V, default activity (52.68 mW, ir_edge210_r2.log:11), with the
 ## Limits
 
 - SRAM timing at the SS and FF corners comes from estimate libraries (the TT library times 1.93 and 0.62), not characterization.
-- ss_n40C_1v60 is outside the 9-corner set and fails setup by 1.0869 ns at 15.5 ns.
+- ss_n40C_1v60 is outside the 9-corner set and fails setup by 1.0869 ns at 15.5 ns. The period there is 16.6 ns, for setup only (DEC-21).
 - 220 SRAM address pins are over the vendor 0.04 ns slew table at the ss corners (W-SLEW).
-- No crosstalk analysis. Scaling all coupling capacitance by 2 gives setup -0.7838 ns at max_ss (si_coupling_s2b_2026-11-19).
+- No crosstalk analysis. Scaling all coupling capacitance by 2 gives setup -0.7838 ns and hold -0.1283 ns at max_ss (si_coupling_s2b_2026-11-19).
 - Gate-level timing simulation covers 50 images at max_ss and the same 50 at min_ff.
 - 2,810 hold-fix cells.
 - No DFT, no clock gating, no metal fill.

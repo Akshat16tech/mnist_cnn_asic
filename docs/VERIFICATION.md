@@ -130,7 +130,7 @@ What each kind of change forces before the layout can be called signed off again
 | 1 | RTL | lint; RTL regression against the INT8 model; RTL-to-synthesis equivalence; then rows 2 and 3 | RTL unchanged by the ECO |
 | 2 | synthesis rerun, same RTL | RTL-to-synthesis equivalence; then row 3 | synthesis unchanged by the ECO |
 | 3 | place and route rerun, same synthesis netlist | synthesis-to-final equivalence; STA at 9 corners with the SRAM estimate libraries; SDF gate-level simulation; Magic and KLayout DRC; LVS; antenna; static IR and EM | |
-| 4 | post-route ECO (resize, buffer, diode) | everything in row 3: cells and routes change | equivalence_s2b_2026-10-29; sta_est_9corner_s2b_2026-10-30; gls_sdf_s2b_2026-11-03; magic_drc_hybrid_s2b_2026-11-17, magic_drc_gds_s2b_2026-11-17, drc_klayout_full_s2b_2026-11-19; lvs_scope_s2b_2026-11-19, lvs_transistor_s2b_2026-11-20; drc_record_s2b_2026-11-20, sram_antenna_s2b_2026-11-19; ir_em_s2b_2026-10-30, em_limits_s2b_2026-11-19 |
+| 4 | post-route ECO (resize, buffer, diode) | everything in row 3: cells and routes change | equivalence_s2b_2026-10-29; sta_est_9corner_s2b_2026-10-30; gls_sdf_s2b_2026-11-03; magic_drc_hybrid_s2b_2026-11-17, magic_drc_gds_s2b_2026-11-17, drc_klayout_full_s2b_2026-11-19; lvs_scope_s2b_2026-11-19, lvs_transistor_s2b_2026-11-20; drc_record_s2b_2026-11-20, sram_antenna_s2b_2026-11-19; ir_em_s2b_210_2026-11-28, pg_checks_s2b_2026-12-22, em_limits_s2b_2026-11-19 |
 | 5 | metal-only ECO, no cell change | LVS; DRC; antenna; synthesis-to-final equivalence; STA at 9 corners (parasitics change) | not used |
 | 6 | SDC only | STA at 9 corners; check_timing | not used on the SDC of record; what-if SDCs are separate runs |
 | 7 | library or corner model | STA at 9 corners; regenerate SDF and rerun gate-level simulation | not used |
@@ -141,7 +141,7 @@ The RTL of record last changed on 2026-10-27. "Current" means the check ran on t
 
 | feature | check | runs on | current | record |
 |---|---|---|---|---|
-| whole inference: conv1, pool, conv2, fc1, fc2, requantizer | 500 images, digit and INT8 equality | RTL | yes | rtl_regression_sharded_2026-11-20, rtl_regression_ede98fd_2026-10-28 |
+| whole inference: conv1, pool, conv2, fc1, fc2, requantizer | 10,000 images, digit equal to the INT8 model | RTL | yes | rtl_regression_10k_s2b_2026-11-24, rtl_regression_sharded_2026-11-20, rtl_regression_ede98fd_2026-10-28 |
 | back-to-back images after one reset | 10 images, no stale read | RTL | yes | back_to_back_rtl_2026-11-19 |
 | model accuracy and quantization cost | FP32 and INT8 on 10,000 images | model, RTL on 500 | yes | accuracy_fp32_10k_2026-10-28 |
 | testbench catches a wrong result | accuracy canary | RTL testbench | yes, rerun on the RTL of record | tb_accuracy_canary_2026-10-03, tb_accuracy_canary_s2b_2026-11-21 |

@@ -209,7 +209,7 @@ is docs/history/accuracy_report_2026-07-27.txt.
 | Decision | Chosen | Rejected, and why | Outcome | Where |
 |---|---|---|---|---|
 | Clock period | 15.5 ns | 15.25 ns: one run, setup +0.4476 ns at max_ss before any ECO, no signoff | setup +0.7534 ns at max_ss, zero at 14.7466 ns | DEC-20 |
-| Cold-slow corner | specified at 16.6 ns | buffer ECO: closes 3 of 6 launch registers | setup reaches 0 at 16.5869 ns | DEC-21 |
+| Cold-slow corner | specified at 16.6 ns, setup only | buffer ECO: closes 3 of 6 launch registers | setup reaches 0 at 16.5869 ns | DEC-21 |
 | Host I/O model | split min and max delays on vclk_host, latency measured on the tree | moving the what-if host model into the SDC of record while frozen | all 108 what-if slacks positive, output hold 0.1588 ns | DEC-03, DEC-17 |
 | SRAM read on the half cycle | kept, no deliberate clock skew | skewing the SRAM clock | sram2reg 1.8718 ns at 15.5 ns, limit 11.7564 ns | D-065, period_sweep_s2b_2026-11-19 |
 | Floorplan | 11 SRAMs in a ring, 10 um halo | 3 x 4 grid: hold failed at 1,900 um, no placement at 1,650 um | max-cap 0 at 9 corners, 16.4 % standard-cell utilization | DEC-22 |
@@ -596,7 +596,7 @@ dot product computed in Python.
 
 The ledger has no column for the netlist sha256, and its rows are never edited,
 so adding one would rewrite every row. Each synthesis run instead adds one row to
-forensics/netlist_sha256.csv (run, netlist path, sha256, RTL commit), keyed by
+analysis/ledgers/netlist_sha256.csv (run, netlist path, sha256, RTL commit), keyed by
 the ledger's run names (86153de). Its first rows show the A/B baseline and the
 current netlist are bit-identical (cb9a875a...), so synthesis of this design is
 deterministic.
@@ -643,7 +643,7 @@ with banks clustered by dataflow near the pooling logic. Orientation is no longe
 factor: flipping a top-row bank to FS turns its 11 read pins toward the logic and
 its 20 write pins toward the die edge, so it trades one port for the other (pin_map.txt). Each
 point runs to OpenROAD.ResizerTimingPostCTS, then the 5-iteration GRT probe and
-scripts/congestion_split.py. The points come from the baseline split: 11,555 of the
+scripts/report/congestion_split.py. The points come from the baseline split: 11,555 of the
 35,759 overflow sits over macros, 10,660 of it over the image buffer and banks 6
 and 7 (overflow_bands.txt), and 49 of the 90 IO pins sit behind a macro, with
 s_wdata and s_rdata each spread over all four edges (pin_map.txt). Kill signal: if
@@ -696,7 +696,7 @@ gls500_19ns_2026-10-12, accuracy_table_19ns_2026-10-12 and
 power_activity_19ns_2026-10-08. With `FUNCTIONAL` the models carry no timing
 checks, so the digit results stand. The switching activity in the power run was
 recorded under unit delay, and RESULTS now says so. Corrected in
-forensics/evidence_ledger.csv (row of 2026-10-21) and in docs/RESULTS.md; the
+analysis/ledgers/evidence_ledger.csv (row of 2026-10-21) and in docs/RESULTS.md; the
 evidence folders keep their original text because their manifests are hashed.
 
 ---
@@ -815,10 +815,11 @@ and ff_n40C_1v95. Two more corners were checked on s2b (corner_set_s2b_2026-11-2
 Hot-fast ff_100C_1v95 passes, setup +4.4011 ns and hold +0.0862 ns. Cold-slow
 ss_n40C_1v60 fails setup by 1.0869 ns at 15.5 ns, TNS -11.3688 ns, from six launch
 registers in the requantizer that all end at one flop. Its setup reaches 0 at
-16.5869 ns, and its hold is +0.8136 ns with the host latency measured on the cold
-tree (cold_host_model_s2b_2026-11-20).
+16.5869 ns. With the host latency measured on the cold tree its worst hold is +0.8136 ns,
+register to register (cold_host_model_s2b_2026-11-20); with the host latency of the SDC it
+is -0.2849 ns on an input path, at 15.5 and at 16.6 ns.
 
-Decision: 15.5 ns over the 9 corners, and 16.6 ns at -40 C and 1.60 V.
+Decision: 15.5 ns over the 9 corners, and 16.6 ns at -40 C and 1.60 V, for setup only.
 
 Rejected: a hand buffer ECO. Tried in memory, it closes three of the six registers
 and leaves the rest negative (cold_setup_eco_trials_s2b_2026-11-20). A resizer repair
@@ -1023,7 +1024,7 @@ Deleting it moves synthesis from netlist cb9a875a (30,056 cells, 320,835.21 um2)
 edit with no logical effect. The wire stays so the EQY result, the 10-image
 gate-level simulation and the fp_base_707e3eb baseline, all measured on cb9a875a,
 stay valid through the floorplan sweep (docs/evidence/eqy_2d81b63/summary.txt,
-docs/evidence/gls_2d81b63/gls_10img_results.txt, forensics/ledger.csv).
+docs/evidence/gls_2d81b63/gls_10img_results.txt, analysis/ledgers/ledger.csv).
 
 What it shows: one edit with no logical effect moved area by 1.19%, so an area delta
 of that size between two RTL versions is not evidence that the RTL got better. The
@@ -1074,7 +1075,7 @@ on files this design does not own.
 
 MAGIC_CAPTURE_ERRORS is off. Every Magic step that reads the full chip GDS (LEF writing, DRC, SPICE extraction) prints messages about the vendor SRAM layout that OpenLane would otherwise treat as fatal. Read in full (get_bbox.log of so_013c252, 310 lines), the SRAM GDS gives exactly two kinds. In 292 lines, contact cells contact_7, contact_14 and contact_19 are placed twice at the same position inside 9 SRAM cells, as identical copies that change no geometry. In 18 lines, shapes in 4 bitcells sit on 5 layers that Magic's tech file does not map; the PDK's KLayout layer file (sky130A.lyp) names them cfom.maskAdd 22/21, cfom.maskDrop 22/22, cp1m.maskAdd 33/43, cp1m.maskDrop 33/42 and boundary 235/0. These are mask-adjustment and boundary layers, not the drawing layers Magic's DRC and extraction use; stream-out copies them byte for byte from the vendor GDS, and KLayout reads them.
 
-scripts/magic_log_check.py holds those exact pairs and fails a run on any other Magic error line. Magic stops printing after 100 errors in some steps, so messages past that point are not seen there; the DRC counts, LVS and XOR stay the gates. Evidence: docs/evidence/magic_streamout_fix_2026-09-26/.
+scripts/checks/magic_log_check.py holds those exact pairs and fails a run on any other Magic error line. Magic stops printing after 100 errors in some steps, so messages past that point are not seen there; the DRC counts, LVS and XOR stay the gates. Evidence: docs/evidence/magic_streamout_fix_2026-09-26/.
 
 ---
 
