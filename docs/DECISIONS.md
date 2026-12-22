@@ -804,9 +804,8 @@ post-route ECO.
 
 Rejected: 15.25 ns. It met setup and hold, but on one run, with no ECO and no signoff. Its
 +0.4476 ns is 0.079 ns more than the spread above. 15.5 ns is not shown to be the fastest
-period: runs at 15.0 and 14.5 ns also closed setup and hold in the flow, with no ECO or signoff.
-Their setup at max_ss was +0.4973 and +0.2222 ns and their hold at max_ff +0.0850 and +0.0695 ns
-(flow_spread_s2b_2026-12-21/spread.tsv:7-8).
+period: with no ECO or signoff, flow runs at 15.0 and 14.5 ns gave +0.4973 and +0.2222 ns of setup
+at max_ss and +0.0850 and +0.0695 ns of hold at max_ff (flow_spread_s2b_2026-12-21/spread.tsv:7-8).
 
 ---
 
