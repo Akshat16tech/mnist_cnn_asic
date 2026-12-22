@@ -1,0 +1,15 @@
+Command: verilator_coverage --annotate DIR --annotate-min 10 coverage.dat
+Verilator 5.048 2026-04-26 rev v5.048-56-gc233a3905
+coverage.dat sha256 bcb07fc485432addcb9fbe0948ae80d26f79cd4dcfeac3b447ac6e86636a749c, not tracked (.gitignore, **/coverage.dat)
+
+Coverage Summary:
+  line      : 90.4% ( 113/ 125)
+  toggle    : 86.3% (8120/9412)
+  branch    : 98.0% ( 247/ 252)
+  expr      : 94.4% (  85/  90)
+  fsm_state : 0.0% (   0/   0)
+  fsm_arc   : 0.0% (   0/   0)
+Annotation Summary:
+  lines with all attached points covered : 84.00%  (922/1086)
+
+The tool prints the lines figure with whole percent only: 922 of 1,086 is 84.90 %.

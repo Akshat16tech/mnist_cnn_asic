@@ -208,7 +208,7 @@ is docs/history/accuracy_report_2026-07-27.txt.
 
 | Decision | Chosen | Rejected, and why | Outcome | Where |
 |---|---|---|---|---|
-| Clock period | 15.5 ns | 15.25 ns: margin inside the 0.25 to 0.30 ns run-to-run spread | setup +0.7534 ns at max_ss, zero at 14.7466 ns | DEC-20 |
+| Clock period | 15.5 ns | 15.25 ns: one run, setup +0.4476 ns at max_ss before any ECO, no signoff | setup +0.7534 ns at max_ss, zero at 14.7466 ns | DEC-20 |
 | Cold-slow corner | specified at 16.6 ns | buffer ECO: closes 3 of 6 launch registers | setup reaches 0 at 16.5869 ns | DEC-21 |
 | Host I/O model | split min and max delays on vclk_host, latency measured on the tree | moving the what-if host model into the SDC of record while frozen | all 108 what-if slacks positive, output hold 0.1588 ns | DEC-03, DEC-17 |
 | SRAM read on the half cycle | kept, no deliberate clock skew | skewing the SRAM clock | sram2reg 1.8718 ns at 15.5 ns, limit 11.7564 ns | D-065, period_sweep_s2b_2026-11-19 |
@@ -796,12 +796,15 @@ path. The other 8 corners are limited by input paths, at 11.04 to 14.61 ns. The
 half-cycle SRAM read does not set the limit at any corner (period_sweep_s2b_2026-11-19).
 
 Flow runs before any ECO gave max_ss setup of +0.4476 ns at 15.25 ns, +0.9491 ns at
-15.5 ns and +0.9050 ns at 15.75 ns. Two runs at the same constraints differ by about
-0.25 to 0.30 ns (period_choice_facts_2026-11-20). 15.5 ns leaves +0.7534 ns after the
+15.5 ns and +0.9050 ns at 15.75 ns, one run each. Seven runs at or
+near 15.5 ns, the record run included, gave +0.5531 to +0.9221 ns before the ECO, adjusted to
+15.5 ns. That is a spread of 0.369 ns, with the period varied by up to 0.02 ns and placement density from 39 to 41 %
+(flow_spread_s2b_2026-12-21). 15.5 ns leaves +0.7534 ns after the
 post-route ECO.
 
-Rejected: 15.25 ns. It met setup and hold, but on one seed, and its margin sits inside
-the run-to-run spread.
+Rejected: 15.25 ns. It met setup and hold, but on one run, with no ECO and no signoff. Its
++0.4476 ns is 0.079 ns more than the spread above. 15.5 ns is not shown to be the fastest
+period: runs at 15.0 and 14.5 ns also closed setup and hold in the flow, with no ECO or signoff.
 
 ---
 
@@ -838,7 +841,8 @@ the north edge. With 40 um channels it passed setup +0.9236 ns and hold +0.1133 
 clearing the input hold that failed on the grid, but kept 44 max-cap pins on dout1:
 with a 20 um halo a 40 um channel has no standard-cell rows. A 10 um halo gave max-cap
 0 at all 9 corners, at the cost of 52 antenna nets against 45, which the post-route
-antenna ECO took to 0 (ring_floorplan_2026-10-25). Standard cells use 16.3 % of the core outside the macros.
+antenna ECO took to 0 (ring_floorplan_2026-10-25). In that ring trial standard cells use 16.3 % of
+the core outside the macros; in s2b it is 16.4 % (FLOORPLAN.md).
 
 The earlier die trials at 30 ns in analysis/qor/qor.csv point the same way: at 2,100 um the
 ring and the grid both met timing, with 22 and 28 antenna nets. The die of record is

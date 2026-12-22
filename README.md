@@ -8,7 +8,7 @@ I took it from RTL to a signed-off layout with open-source tools only: OpenLane 
 
 The layout of record is p119_final_t1550_s2b, tag `signoff-15p5ns-s2b`: 15.5 ns clock (64.5 MHz), 11 SRAM macros of 1 KB, die 2084.08 x 2058.56 um. RTL, layout and SDC are frozen.
 
-The period is set by timing: max_ss reaches zero setup at 14.7466 ns, and 15.5 ns keeps the margin above the 0.25 to 0.30 ns spread between runs (DEC-20). At 15.5 ns one image takes 5.3882 ms, 185.6 images per second, and 221.77 uJ (DEC-16).
+The period is set by timing: max_ss reaches zero setup at 14.7466 ns, and the worst of 7 flow runs at or near 15.5 ns had +0.5531 ns of max_ss setup before the ECO, in a spread of 0.369 ns with the period varied by up to 0.02 ns and placement density from 39 to 41 % (DEC-20, flow_spread_s2b_2026-12-21). At 15.5 ns one image takes 5.3882 ms, 185.6 images per second, and 221.77 uJ (DEC-16).
 
 Signed off here means all of the following, each with its evidence folder under docs/evidence:
 
@@ -74,7 +74,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 - 10,000-image RTL regression against the Python INT8 model, 10,000 of 10,000 equal (rtl_regression_10k_s2b_2026-11-24); layer-by-layer scoreboard on 500 images, 0 mismatches in any layer.
 - SDF gate-level simulation of the routed netlist on 50 images at max_ss and the same 50 at min_ff, 100 of 100 matches, 0 X reads, 0 timing violations from the checks this set-up applies (no SRAM checks, no reset recovery or removal); at a 12 ns clock the same set-up reports 71,046 violations, so the check can fail. With those checks applied, a 40-run sample matches 40 of 40 and reports 4 reset-release violations at min_ff (W-GLS-RST).
 - Equivalence: synthesis to routed netlist UNSAT with a one-gate canary that is SAT; RTL to synthesis 6,092 of 6,092 checks proven; the last 6, bits 28 to 33 of one multiplier product at one constant, needed a second case split.
-- Bound assertions with canaries, shadow checkers that fail CI on a mismatch, 9 of 9 injected faults caught, a randomized host with AXI timing skew on 50 images, a 4-state X check on 50 images, random power-up state, 13 directed host tests, and 84.00 % line coverage with every low-hit line explained (docs/VERIFICATION.md).
+- Bound assertions with canaries, shadow checkers that fail CI on a mismatch, 9 of 9 injected faults caught, a randomized host with AXI timing skew on 50 images, a 4-state X check on 50 images, random power-up state, 13 directed host tests, and line 113/125 (90.4 %), toggle 8,120/9,412 (86.3 %), branch 247/252 (98.0 %) and expression 85/90 (94.4 %) coverage on 5 images, with every low-hit line explained (docs/VERIFICATION.md).
 - Every headline number above can be checked against the file the tool wrote, in a few seconds, with the block in docs/VERIFY.md.
 
 ## Problems I found on the way
@@ -112,6 +112,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 9. This is a block: no pads, no metal fill (minimum density not checked), no scan or other DFT, no tape-out.
 10. 2,810 hold-fix cells, 9.5 % of the standard-cell area.
 11. The earlier 19 ns layout (tag signoff-19ns-2026-10-15) has the old AXI slave that drops a write when AW and W arrive in different cycles. The layout of record has the fix.
+12. Synthesis mapping had no clock-period target: ABC ran the DELAY 3 recipe with the period placeholder `{D}` unfilled. Timing was closed in placement, CTS and routing.
 
 What I would do differently, and the next version, are in docs/REDESIGN.md. How each step compares with a commercial signoff flow is in docs/OPEN_SOURCE_LIMITS.md.
 

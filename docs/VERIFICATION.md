@@ -100,6 +100,10 @@ REF-06). A synthesis-netlist run takes about 29 minutes per image
 Timing simulation with SDF covers 50 images at max_ss and 50 at min_ff, with 0 mismatches and 0 timing-check violations; the SRAM model has no timing checks
 (RESULTS.md, known limits). Equivalence of the synthesis netlist to the RTL is
 proved by a register cut, not by simulation (DECISIONS.md LIM-05).
+
+Synthesis mapping had no clock-period target. ABC ran the DELAY 3 recipe with the period placeholder `{D}` unfilled
+(yosys-synthesis.log line 5984 sources DELAY_3.abc, lines 6 and 13). Timing was closed in
+placement, CTS and routing.
 Yosys re-encoded six state registers to one-hot during synthesis (u_fsm.state, u_fsm.sub, u_conv.state, u_fc.state, and the counters pool_total and u_conv.num_channels_r), so in gate-level simulation those registers do not hold the RTL state values.
 
 ## Rules
@@ -142,7 +146,7 @@ The RTL of record last changed on 2026-10-27. "Current" means the check ran on t
 | model accuracy and quantization cost | FP32 and INT8 on 10,000 images | model, RTL on 500 | yes | accuracy_fp32_10k_2026-10-28 |
 | testbench catches a wrong result | accuracy canary | RTL testbench | yes, rerun on the RTL of record | tb_accuracy_canary_2026-10-03, tb_accuracy_canary_s2b_2026-11-21 |
 | lint | Verilator lint, flow step of the s2b run | RTL | yes, 0 warnings and 0 errors | lint_s2b_2026-11-20, lint_fix_2026-10-15 |
-| code coverage | Verilator line and toggle coverage, 5 images: 922 of 1,086 lines fully covered (84.00 %); the 29 lines under 10 hits explained; FSM arcs not extracted | RTL | yes | coverage_s2b_2026-11-22, coverage_2026-10-02 (earlier RTL) |
+| code coverage | Verilator line and toggle coverage, 5 images: line 113/125 (90.4 %), toggle 8,120/9,412 (86.3 %), branch 247/252 (98.0 %), expression 85/90 (94.4 %); the 29 lines under 10 hits explained; FSM arcs not extracted | RTL | yes | coverage_s2b_2026-11-22, coverage_2026-10-02 (earlier RTL) |
 | synthesis matches RTL | register-cut equivalence; 6,092 of 6,092 proven: a case split on the multiplier constant, then a split on bits 27 and 28 of rq_x_r for rq_prod_r[28] to [33] at 27743 | synthesis netlist | yes | equivalence_s2b_2026-10-29, equiv_casesplit_s2b_2026-11-22, equiv_casesplit2_1452_s2b_2026-11-24, equiv_casesplit2_1454_1462_s2b_2026-11-24 |
 | final netlist matches synthesis | miter UNSAT with a SAT canary | final netlist | yes | equivalence_s2b_2026-10-29 |
 | function with layout timing | SDF simulation, 50 images each at max_ss and min_ff; CVC applies all 61,558 interconnect delays, the 94 whose source is a top-level input port as PORT MIPD delays (warning 3106; largest 0.118 ns on clk, common to every flop); SRAM and reset checks applied only in a later 40-run sample, which reports 4 reset-release violations at min_ff (W-GLS-RST) | final netlist | yes | gls_sdf_s2b_2026-11-03, gls_sdf_50img_s2b_2026-11-23, gls_sdf_minff_50img_s2b_2026-11-24, gls_sdf_sram_sample_s2b_2026-12-05 |

@@ -1,8 +1,9 @@
 # RTL code coverage (s2b RTL)
 
 `cov.sh` runs the top-level test on 5 images with Verilator `--coverage --coverage-fsm`
-(2,022 s, `run.log`). `verilator_coverage --annotate` on `coverage.dat` gives 8,565 covered
-points and 84.00 % of lines with every point covered (922 of 1,086). Annotated sources are in
+(2,022 s, `run.log`). `verilator_coverage` on `coverage.dat` gives 8,565 covered
+points of 9,879 (`coverage_summary.txt`): line 113/125 (90.4 %), toggle 8,120/9,412 (86.3 %),
+branch 247/252 (98.0 %) and expression 85/90 (94.4 %). Annotated sources are in
 `annotated/`: `%` marks a line with a point hit fewer than 10 times, `~` a line with some points
 covered. FSM arc coverage reports 0 of 0 (no FSM was extracted).
 

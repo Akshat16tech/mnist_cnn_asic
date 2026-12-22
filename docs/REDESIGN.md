@@ -4,7 +4,7 @@
 
 - Write the host interface and its timing model before the first run. The 6.0 ns I/O delay was carried over from the 30 ns design and limited the input paths until the host model was written (CONSTRAINTS.md, io_budget_host_s2b_2026-11-17).
 - Put a protocol monitor on the AXI slave before layout. The split-channel bug reached the 19 ns signoff; the monitor that now fails on that slave would have caught it before layout (DEC-13, axi_monitor_19ns_tag_2026-11-23).
-- Pick the period from a sweep with more than one seed. Runs at the same constraints differ by 0.25 to 0.30 ns, which decided 15.5 ns over 15.25 ns after the fact (DEC-20).
+- Pick the period from a sweep with several runs at each period. The sweep behind 15.5 ns had one run per period (DEC-20), and 7 runs at or near 15.5 ns spread over 0.369 ns before the ECO (flow_spread_s2b_2026-12-21).
 - Keep fewer, larger evidence records. Most of the more than 260 evidence folders are one question each; the reader needs RESULTS.md, VERIFY.md and about ten folders.
 
 ## Four more weeks, ranked by what they buy

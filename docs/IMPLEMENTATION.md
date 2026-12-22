@@ -37,7 +37,7 @@ die, macros, halos and the power grid are in FLOORPLAN.md, the SDC values in CON
 | Stage | Setting | Value | Why | Entry |
 |---|---|---|---|---|
 | Constraints | PNR_SDC_FILE, SIGNOFF_SDC_FILE | syn/constraints_pnr_t1550.sdc, syn/constraints_t1550.sdc | PnR runs with tighter slew and fanout limits than signoff (0.6 ns and 10 against 0.75 ns and 16) | CONSTRAINTS.md |
-| Synthesis | SYNTH_STRATEGY | DELAY 3 | Restored after a config drift to AREA 0 | D-009, D-012 |
+| Synthesis | SYNTH_STRATEGY | DELAY 3 | Restored after a config drift to AREA 0. The ABC script runs without a clock-period target: `{D}` in DELAY_3.abc is not filled in | D-009, D-012 |
 | Floorplan | DIE_AREA, CORE_AREA, MACROS, FP_PIN_ORDER_CFG | die 2084.08 x 2058.56 um, core (30.36, 32.64) to (2053.44, 2026.40), 11 placed SRAMs in a ring, all signal pins north (pin_order_ring_n.cfg) | Measured, not targeted | FLOORPLAN.md, D-072 |
 | Floorplan | FP_TAPCELL_DIST | 13 | PDK default restored from 7, which made 62 % of all instances tap cells | D-024, D-029 |
 | Placement | PL_TARGET_DENSITY_PCT | 40 | Chosen in the floorplan sweep | docs/history/CLOSURE_DIARY.md |
