@@ -118,7 +118,7 @@ Bring-up sequence:
 
 1. 1.8 V core supply; the signoff corners cover 1.60 to 1.95 V. The block needs a
    harness that provides a clock pin, a reset pin and an AXI4-Lite master.
-2. Clock period 15.5 ns or longer (64.5 MHz or less), and 16.6 ns or longer at -40 C and 1.60 V, for setup only; duty cycle between 45 and 55 %. The full bench plan is in docs/BRINGUP.md.
+2. Clock period 15.5 ns or longer (64.5 MHz or less); duty cycle between 45 and 55 %. Operation at -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the host latency of the SDC (DEC-21). The full bench plan is in docs/BRINGUP.md.
 3. Hold rst high for at least 10 clocks with the clock running. Release passes through the synchronizer, so
    the design leaves reset 2 clocks after rst falls.
 4. Read 0x4 and expect 0.
