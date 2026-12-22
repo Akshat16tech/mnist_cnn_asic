@@ -13,8 +13,8 @@ Three prefixes:
 `D-nnn` references point at `docs/journal/DEBUG_JOURNAL.md`, which keeps its own numbering.
 Where a journal entry turned into a decision, the ID map below says which.
 
-Each entry is dated, and its numbers are for the run or netlist it names, not for
-the current design. Several early entries are on the 30 ns, nine-macro design.
+DEC-14 to DEC-22 were written on 2026-11-24. The numbers in an entry are for the run or
+netlist it names, not for the current design. Several early entries are on the 30 ns, nine-macro design.
 Current numbers are in `docs/RESULTS.md`. From LIM-13 on, most entries record a
 flow setting and the limitation that forced it.
 
@@ -30,10 +30,10 @@ maps them so old commit messages and journal entries still resolve.
 | FIX T-01 | REF-01 |
 | STEP 7 DECISION (manual buffers) | REF-03 |
 | D-019, D-020 (macro abstracts) | REF-04 |
-| D-012 (split I/O delays) | DEC-03 |
+| D-013 (split I/O delays) | DEC-03 |
 | Option B1 (conv_engine address width) | DEC-04 |
 | D-008 (fc_layer capture alignment) | DEC-06 |
-| D-013 (RSZ_CORNERS) | LIM-01 |
+| D-013-D (RSZ_CORNERS) | LIM-01 |
 | defect 10 (reset tree skew) | LIM-03 |
 | D-021 (GRT_ADJUSTMENT) | LIM-04 |
 
@@ -165,7 +165,7 @@ Referenced from: `rtl/top/mnist_cnn_top.v`
 
 ---
 
-## REF-04  The canonical run line's numbers described nothing
+## REF-04  Timing and area of the canonical runs used wrong macro views
 
 What I assumed. Timing and area from the canonical run line applied to this
 design.
@@ -182,7 +182,7 @@ clock period, an area figure, or a utilization claim.
 What changed. The entire run line is retired. No number from it is quoted
 anywhere. `baseline_v3b` was the first run on real macro views, and it reports
 setup WNS `-0.535` and hold WNS `-0.160` at `max_ss`, which is what the design
-actually did.
+did.
 
 ---
 
@@ -425,7 +425,7 @@ global routing 218 nets violate antenna rules, with no repair step run yet.
 A single `set_input_delay 2.0` served both setup and hold, which
 over-constrained one and under-constrained the other.
 
-- `-max 6.0` is 20 percent of the 30 ns period (31.6 percent of the 19 ns signoff period; the value was kept), a conventional budget for an
+- `-max 6.0` is 20 percent of the 30 ns period (31.6 percent of 19 ns and 38.7 percent of the 15.5 ns signoff period; the value was kept), a conventional budget for an
   off-chip or cross-block master. The old flat 2.0 implicitly claimed the master
   consumed 6.7 percent of the cycle, which nothing justified.
 - `-min 0.3` is the minimum clock-to-Q of a synchronous master in this PDK. The
@@ -566,7 +566,7 @@ Branch wip/onehot-fsm-0813 (0d8b4af) was the same idea, recovered from a stash o
 
 ---
 
-## DEC-10  Two engine unit tests retired until the SRAM-weight interfaces settle
+## DEC-10  Two engine unit tests, retired and rewritten
 
 test_conv drives conv_engine.act_in, a port gone since a499c2e (2026-07-08).
 test_fc drives fc_layer.requant_shift, gone since b939795 (2026-08-01). Both
@@ -603,7 +603,7 @@ deterministic.
 
 ---
 
-## DEC-12  Floorplan: macros placed by hand, perimeter layout as the control
+## DEC-12  Floorplan: macros placed by hand, perimeter layout as the control (superseded by DEC-22)
 
 The die is 2,200 x 2,200 um with the core from 30 to 2,170 um. The nine SRAM macros
 (455.3 x 446.46 um each) are placed at fixed coordinates, not by the automatic macro
@@ -696,8 +696,8 @@ gls500_19ns_2026-10-12, accuracy_table_19ns_2026-10-12 and
 power_activity_19ns_2026-10-08. With `FUNCTIONAL` the models carry no timing
 checks, so the digit results stand. The switching activity in the power run was
 recorded under unit delay, and RESULTS now says so. Corrected in
-analysis/ledgers/evidence_ledger.csv (row of 2026-10-21) and in docs/RESULTS.md; the
-evidence folders keep their original text because their manifests are hashed.
+analysis/ledgers/evidence_ledger.csv (row of 2026-10-21) and in docs/RESULTS.md; those
+three evidence folders keep their original text because each has a MANIFEST.sha256 over its files.
 
 ---
 
@@ -775,13 +775,13 @@ outside this block.
 | Cold-slow and hot-fast corners | run | corner_set_s2b_2026-11-20 |
 | DRC: route, KLayout, Magic | run | drc_record_s2b_2026-11-20 |
 | LVS at transistor level for standard cells | run | lvs_transistor_s2b_2026-11-20 |
-| Static IR and EM | run | ir_em_s2b_2026-10-30, em_signal_clock_s2b_2026-11-22 |
+| Static IR and EM | run | ir_em_s2b_210_2026-11-28 (headline, 210 sources), ir_em_s2b_2026-10-30 (224 sources), em_signal_clock_s2b_2026-11-22 |
 | Equivalence, RTL to routed netlist | run, 6,092 of 6,092 points | equiv_casesplit2_1454_1462_s2b_2026-11-24 |
 | Synthesis of the HEAD RTL, tree 068e4c166492f331 | run, netlist a0bf2e0802fbd65d, equal to the record | rtl_head_synthesis_2026-12 |
 | SDF gate-level simulation | run, 50 images at max_ss | gls_sdf_50img_s2b_2026-11-23 |
 | Dynamic IR | hand estimate only | decap_droop_s2b_2026-11-19 |
 | Crosstalk timing | coupling bracket only | si_coupling_s2b_2026-11-19 |
-| Metal density and fill | not run, no fill | density_s2b_2026-11-19 |
+| Metal density and fill | maximum run, 0 items; minimum not run, no fill | density_s2b_2026-11-19 |
 | SRAM timing at SS and FF | estimate libraries | LIM-01 |
 | DFT, scan, ATPG, MBIST | not in this version | DEC-14 |
 | Chip-level precheck | no tape-out | DEC-15 |
@@ -873,14 +873,14 @@ to the next version.
 
 ---
 
-## LIM-01  The SRAM is timed with TT data at every corner
+## LIM-01  The flow times the SRAM with TT data at every corner
 
 `sky130_sram_macros` ships exactly one Liberty file for the macro,
 `sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib`. The MACROS entry in
 pnr/openlane/config.json keys it `*`, so all 9 corners time the 11 macros with TT
 arcs: clk1 to dout1 0.363 to 0.508 ns, addr0 setup 0.103 ns, addr0 hold -0.056 ns,
-each flat across input slew (lib lines 190-217 and 395-419). This is a PDK
-constraint, not a choice. The standard cells around the macros use their own ss,
+each flat across input slew (lib lines 190-217 and 395-419). The PDK has
+no SS or FF Liberty for it. The standard cells around the macros use their own ss,
 tt and ff libraries, and the resizer repairs at max_ss, max_tt, nom_tt and min_ff
 (LIM-23).
 
@@ -1006,7 +1006,7 @@ docs/evidence/rtl_netlist_equiv_2026-10-05). The partial result above is kept as
 
 ---
 
-## LIM-06  Floorplan results are measured on the nine-macro, ROM-in-logic design
+## LIM-06  Floorplan results measured on the nine-macro, ROM-in-logic design (closed 2026-09-26)
 
 The floorplan sweep runs while the weights are still a synthesized ROM. If DEC-02
 later moves them into SRAM, about 9,510 cells leave the logic (standalone estimate)
@@ -1087,7 +1087,7 @@ scripts/checks/magic_log_check.py holds those exact pairs and fails a run on any
 
 ## LIM-12  Magic DRC checks the SRAM macros as abstracts; KLayout DRC checks their full layout
 
-MAGIC_DRC_USE_GDS is false, so Magic's DRC builds the layout from the routed DEF with each SRAM macro as its abstract view (outline, pins and obstructions). With the full GDS, Magic flattened 11 SRAMs, grew to 5.2 GB with 7.1 GB of swap on this 5.9 GB machine, and was stopped (so_7176486b, step 64). KLayout DRC still reads the full GDS, SRAM interiors included, so every shape is DRC-checked once.
+MAGIC_DRC_USE_GDS is false, so Magic's DRC builds the layout from the routed DEF with each SRAM macro as its abstract view (outline, pins and obstructions). With the full GDS, Magic flattened 11 SRAMs, grew to 5.2 GB with 7.1 GB of swap on this 5.9 GB machine, and was stopped (so_7176486b, step 64). KLayout DRC reads the full GDS, but the flow deck leaves the SRAM areas out of some rules; the s2b runs with the SRAMs included are in WAIVERS W-DRC-SRAM.
 
 MAGIC_MACRO_STD_CELL_SOURCE changes from macro to PDK. In macro mode Magic placed the two FN weight banks 455.3 um right of their DEF position, past the die edge, while KLayout matched the DEF, which gave 9,294,475 XOR differences; in PDK mode Magic places them at the DEF position. Evidence: docs/evidence/magic_macro_mode_2026-09-27/summary.txt.
 
@@ -1101,7 +1101,7 @@ LIM-13 correction (2026-09-27): 16,146,282 above, and in the message of commit f
 
 ## LIM-14  The 44 unconstrained endpoints are tie-cell driven; no SDC change
 
-checks.rpt of run so_6345dd7 (max_tt_025C_1v80) lists 44 unconstrained endpoints: 28 s_rdata bits, 2 s_rresp, 2 s_bresp, wmask0 on all 11 SRAMs, and the D pin of one set flop. Every one is driven by a sky130_fd_sc_hd__conb_1 tie cell (33 LO, 11 HI), so no timing path ends there (docs/evidence/unconstrained_endpoints_2026-09-27/drivers.txt). The AXI responses are fixed at OKAY, only the 4 result bits of s_rdata carry data (those 4 are timed through buf_4 drivers), and the SRAMs write whole bytes. The SDC already sets output delays on all outputs.
+checks.rpt of run so_6345dd7 (max_tt_025C_1v80) lists 44 unconstrained endpoints: 28 s_rdata bits, 2 s_rresp, 2 s_bresp, wmask0 on all 11 SRAMs, and the D pin of one set flop. Every one is driven by a sky130_fd_sc_hd__conb_1 tie cell (33 LO, 11 HI), so no timing path ends there (docs/evidence/unconstrained_endpoints_2026-09-27/drivers.txt). The AXI responses are fixed at OKAY, only the 4 result bits of s_rdata carry data (those 4 are timed through buf_4 drivers), and the SRAMs write whole bytes. The SDC already sets output delays on all outputs. The layout of record has the same 44, listed in WAIVERS LIM-14.
 
 ## LIM-15  SRAM input timing arcs are extrapolated (vendor tables stop at 0.04 ns input slew)
 
@@ -1115,7 +1115,7 @@ Update 2026-10-06 (D-064): on the adopted floorplan a full run with a repair-onl
 
 Run so_2064a48 ends with 59 nets (73 pins, 78 side-area checks: met3 33, met1 31, met2 14) over the antenna limit after detailed routing, worst 10.96x on u_feat_buf.rd_addr[8] into a resizer wire buffer, smallest 1.01x (docs/evidence/antenna_run5_2026-09-27). The repair step, which runs on the global route before detailed routing, reported itself done (28 violations, 42 diodes, then 2 and 2), so the gap is between the global-route estimate and the real route. OpenLane 2.3.10 has no antenna repair after detailed routing. From run 6: GRT_ANTENNA_MARGIN 10 to 25 and GRT_ANTENNA_ITERS 3 to 5, together with the 1000 um wire-length repair (DESIGN_REPAIR_MAX_WIRE_LENGTH and GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH, from run 6) that shortens the worst long nets. Heuristic diodes stay off (restored default). Exit: 0 antenna nets; any residual is fixed after detailed routing with repair_antennas and an incremental re-route.
 
-## LIM-17  Magic DRC signoff method: full standard-cell views with SRAM abstracts, plus a full-GDS record of the SRAM interiors
+## LIM-17  Magic DRC signoff method: full standard-cell views with SRAM abstracts
 
 Magic DRC on the DEF with LEF views (OpenLane default when MAGIC_DRC_USE_GDS is false) reported 2,560 nwell.4 errors that are an artifact: the tap cell's LEF view has nwell but no N+ tap layers (docs/evidence: run so_2064a48 64-magic-drc). Magic DRC on the full GDS flags 9.67M+ boxes on 6 rules, all inside the 11 vendor SRAM arrays and none at their edges or in the standard-cell area (docs/evidence/magic_drc_fullgds_partial_2026-09-27), and on this 6 GB machine it swaps past 12 GB. The signoff Magic DRC is therefore the hybrid run: standard cells from full .mag views, SRAMs from LEF. On run so_2064a48 it reports 0 (docs/evidence/magic_drc_hybrid_run5_2026-09-28). The SRAM interiors rest on the vendor's verification; their boundaries with the routing are covered by KLayout DRC on the full GDS (0) and the location split above.
 
