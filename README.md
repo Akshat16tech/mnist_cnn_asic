@@ -62,10 +62,10 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 
 ## Decisions that shaped it
 
-- The weights started as a ROM in logic, and detailed routing never converged. Moving them into two SRAM banks cut routing demand by 79.1 % on the same die, and global-route overflow went from 35,759 to 0 (D-030, DEC-02).
+- The weights started as a ROM in logic, and detailed routing never converged. Moving them into two SRAM banks cut routing demand by 79.1 % on the same die. Global-route overflow was 35,759 in a 5-iteration probe of the earlier nine-macro placement (grt_probe_fp_base_2026-09-25) and 0 with the banks (D-030, DEC-02).
 - Narrower dies on a 3 x 4 macro grid failed hold on the AXI inputs and max-cap on the SRAM outputs; 1,650 um did not place. The ring of SRAMs on the die edges passed at 40 um channels, and a 10 um macro halo instead of 20 took max-cap from 38 pins to 0 at all 9 corners (D-072).
 - I calibrated pre-route RC to extraction after 246 slew violations showed up only after routing. The tech LEF wire capacitance was low by a median 2.01x (D-032).
-- The hold margin at global route is the lever on hold cells. At 0.1 ns the netlist had 871 fewer hold cells than at 0.2, but hold failed at the ff corners after the antenna ECO; 0.15 is the setting of record (D-077).
+- The hold margin at global route is the lever on hold cells. In the 19 ns runs behind this choice, 0.1 ns gave 871 fewer hold cells than 0.2 ns (2,397 against 3,268), but hold failed at the ff corners after the antenna ECO; 0.15 is the setting of record (D-077).
 - A post-route ECO on the 15.5 ns run brought antenna to 0 and kept all 220 SRAM address pins under 0.077 ns of slew; the 0.04 ns SRAM table limit is still exceeded at the ss and tt corners (W-SLEW); the ECO is replayed by one script and checked by equivalence and LVS (eco_chain_s2b_2026-11-17).
 - Ten decisions with the option each one rejected and its outcome are in the short table just before DEC-01 in docs/DECISIONS.md.
 
