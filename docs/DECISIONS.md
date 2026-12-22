@@ -838,7 +838,7 @@ the north edge. With 40 um channels it passed setup +0.9236 ns and hold +0.1133 
 clearing the input hold that failed on the grid, but kept 44 max-cap pins on dout1:
 with a 20 um halo a 40 um channel has no standard-cell rows. A 10 um halo gave max-cap
 0 at all 9 corners, at the cost of 52 antenna nets against 45, which the post-route
-antenna ECO took to 0 (ring_floorplan_2026-10-25). Standard cells use 16.3 % of the core.
+antenna ECO took to 0 (ring_floorplan_2026-10-25). Standard cells use 16.3 % of the core outside the macros.
 
 The earlier die trials at 30 ns in analysis/qor/qor.csv point the same way: at 2,100 um the
 ring and the grid both met timing, with 22 and 28 antenna nets. The die of record is
