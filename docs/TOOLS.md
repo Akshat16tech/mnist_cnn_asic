@@ -10,7 +10,7 @@ Every tool the record was built and checked with, its version, what it does here
 | OpenROAD | ad808fd83c0766ab5e0401381d56d485e92b2845 | place and route, STA, power, IR and EM, pin access | scripts/env_check.sh |
 | Magic | 8.3.489 | DRC, extraction | scripts/magic_pin.sh, scripts/env_check.sh |
 | Netgen | 1.5.322 | LVS | scripts/env_check.sh |
-| KLayout | 0.29.8 | DRC, XOR | |
+| KLayout | 0.29.8 | DRC, XOR | scripts/env_check.sh |
 | Verilator | 5.048 | lint, RTL simulation for cocotb | scripts/env_check.sh, .github/workflows/unit_tests.yml |
 | Icarus Verilog | 11.0 | 4-state RTL runs, unit-delay gate-level runs (DECISIONS.md REF-06) | .github/workflows/unit_tests.yml (apt) |
 | OSS-CVC | 7.00b, built from source at 1c5e043 | SDF gate-level simulation | docs/evidence/activity_power_s2b_2026-11-18/sim/env_ren.sh |
@@ -25,7 +25,7 @@ Tools with no pin in the last column are checked only by the version printed her
 
 ## Per evidence folder
 
-docs/tools_by_folder.csv lists every evidence folder with the date it was added and each tool version its own files state; scripts/report/tools_by_folder.py rebuilds it. 231 folders, 73 state at least one version.
+docs/tools_by_folder.csv lists evidence folders with the date each was added and each tool version its own files state; scripts/report/tools_by_folder.py rebuilds it. It was last rebuilt on 2026-11-22 (d730b05) with 231 folders, 73 of them stating at least one version. On 2026-12-23 docs/evidence has 295 folders.
 
 Versions outside the table above:
 - Magic 8.3.621: magic_orientation_S_2026-09-27, prboundary_rootcause_2026-10-02 and floorplan_trial_flipped_srams_2026-10-06, all from before Magic was pinned to 8.3.489 (D-062); the last folder names both versions.
