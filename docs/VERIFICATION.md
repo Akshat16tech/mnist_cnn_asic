@@ -117,7 +117,9 @@ Yosys re-encoded six state registers to one-hot during synthesis (u_fsm.state, u
   unit_tests.yml builds Icarus and Verilator and runs scripts/ci/run_unit_tests.sh, which
   fails a testbench on any SHADOW MISMATCH. formal.yml runs the AXI4-Lite proof, its cover
   and a mutant that must fail (the AXI4-Lite row of the table below). All three are
-  defined, but none has run on GitHub in its current form: the repo has no remote.
+  defined, but none has run on GitHub in its current form. For synth.yml,
+  D-070 records run 39658578253 as passed on GitHub on 2026-10-22. The workflow changed
+  on 2026-12-05 (dce0c19) and has not run since; the repo has no remote now.
 
 EQY and its PDK model helper are installed by env/install_formal_tools.sh.
 
