@@ -25,6 +25,7 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 | Hold | same, 0.25 ns uncertainty | 0 | +0.0643 ns at max_ff, TNS 0 | LIM-01 | sta_est_9corner_s2b_2026-10-30 |
 | Max slew, standard-cell pins | Liberty, 9 corners | 0.75 ns | 0 pins over | W-DRV | sram_breakeven_waivers_s2b_2026-11-17 |
 | Max slew, SRAM address pins | SRAM Liberty table 0.04 ns, target 0.077 ns | 0.077 ns | 220 over 0.04 ns at ss, 0 over 0.077 ns, worst 0.0689 ns | LIM-15 / W-SLEW | sram_breakeven_waivers_s2b_2026-11-17 |
+| Max slew, SRAM clock pins | SRAM Liberty default_max_transition, max_ss only | 0.5 ns | 2 of 22 over, worst 0.5164 ns (u_feat_buf.g_sram[6].u_sram/clk0); all 22 over the 0.04 ns table; other 8 corners not measured | W-CLKSLEW | clock_tree_s2b_2026-11-17 |
 | Max cap, max fanout | Liberty, 9 corners | 0 | 0 | - | sta_est_9corner_s2b_2026-10-30 |
 | Min pulse width | OpenSTA, 9 corners | 0 | worst slack 6.5956 ns | - | pulse_width_sram_clock_s2b_2026-11-17 |
 | Unconstrained endpoints | check_timing | 0 outside tie cells | 44, all tie cells | LIM-14 | sta_est_9corner_s2b_2026-10-30 |
