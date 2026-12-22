@@ -215,7 +215,7 @@ is docs/history/accuracy_report_2026-07-27.txt.
 | Floorplan | 11 SRAMs in a ring, 10 um halo | 3 x 4 grid: hold failed at 1,900 um, no placement at 1,650 um | max-cap 0 at 9 corners, 16.4 % standard-cell utilization | DEC-22 |
 | Clock pin over the CTS root | not adopted | moving clk to slot 43: root net 2,010 to 1,001 um but flop clock arrival moved at most 0.0106 ns, one new max-cap pin | pin order kept | D-074 |
 | CTS settings for SRAM clock leaves | p90 settings kept | CTS_CORNERS ss only: hold at max_ss fell to +0.0423 ns; cluster diameter 50: 6 max-fanout pins and 0.7773 ns SRAM clock slew | clock tree unchanged | D-076 |
-| GRT hold margin | 0.15 | 0.1 failed hold at ff after the antenna ECO; 0.2 kept 871 more hold cells | 2,810 hold cells on s2b | D-077 |
+| GRT hold margin | 0.15 | in 19 ns runs, 0.1 failed hold at ff after the antenna ECO and 0.2 kept 871 more hold cells | 2,810 hold cells on s2b | D-077 |
 | Layout of record | s2b | ant4: SRAM address slew left open; s1, the first address-slew strike, left 121 address pins on the next list (band 0.070 ns), some still over the 0.077 ns target | 0 of 220 address pins over 0.077 ns, worst 0.0689 ns | eco_chain_s2b_2026-11-17, WAIVERS W-SLEW |
 | Hand ECO on the cold path | none adopted | eco_a22o made the path slower (-1.1431 ns); eco_sized left it at -0.7532 ns | both checked by LVS and equivalence, kept as method | eco_method_s2b_2026-11-18 |
 
