@@ -1168,17 +1168,16 @@ re-run it, and after `ef4e8fb` that re-run will gate on `ss` and `ff` too.
 
 Measurement hazard: two ways the exit code lied, both mine.
 
-1. *The task-completion notification reported "exit code 0" for a run that exited 2.* The
-   launch command is `python3 -m openlane ... > log 2>&1; echo "OPENLANE EXIT=$?"`. The
-   harness reports the exit status of the whole compound command, and the trailing
-   `echo` always succeeds. Never read a run's success from that notification. The same
-   caveat applies to `canonical_v4_restore`'s "exit code 0" notification: that run really
-   did succeed, but the notification was not the evidence; its `final/metrics.csv` was.
-2. *The watcher armed to catch this could never have fired correctly.* It grepped the
-   log for `OPENLANE EXIT`, but that string is produced by the `echo` *after* the
-   redirect, so it only ever lands in the harness task-output file. The watcher would have
-   spun until its `pgrep` fallback fired the wrong branch (`V5_PROCESS_GONE`, "died or was
-   killed") on a run that had exited normally. Stopped and not re-armed.
+1. *A run that exited 2 was reported as exit code 0.* The launch command is
+   `python3 -m openlane ... > log 2>&1; echo "OPENLANE EXIT=$?"`. The shell returns the
+   status of the last command, and the trailing `echo` always succeeds, so the status is 0
+   whether the flow passed or failed. `canonical_v4_restore` was also reported as 0. That run
+   did succeed, and its `final/metrics.csv` shows it. Read a run's result from its own files,
+   never from this status.
+2. *The script that waited for the run searched the wrong file.* It looked for
+   `OPENLANE EXIT` in the log, but the `echo` runs after the redirect and never writes there.
+   It would have waited until its `pgrep` fallback reported the run as died or killed
+   (`V5_PROCESS_GONE`), although the run had exited normally. It was stopped and not restarted.
 
    *Correct form for next time:* have the launched command write its own status into the
    log (`...; echo "OPENLANE EXIT=$?" >> "$LOG"`) or watch for OpenLane's own terminal
