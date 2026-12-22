@@ -37,8 +37,8 @@ die, macros, halos and the power grid are in FLOORPLAN.md, the SDC values in CON
 | Stage | Setting | Value | Why | Entry |
 |---|---|---|---|---|
 | Constraints | PNR_SDC_FILE, SIGNOFF_SDC_FILE | syn/constraints_pnr_t1550.sdc, syn/constraints_t1550.sdc | PnR runs with tighter slew and fanout limits than signoff (0.6 ns and 10 against 0.75 ns and 16) | CONSTRAINTS.md |
-| Synthesis | SYNTH_STRATEGY | DELAY 3 | Restored after a config drift to AREA 0. The ABC script runs without a clock-period target: `{D}` in DELAY_3.abc is not filled in | D-009, D-012 |
-| Floorplan | DIE_AREA, CORE_AREA, MACROS, FP_PIN_ORDER_CFG | die 2084.08 x 2058.56 um, core (30.36, 32.64) to (2053.44, 2026.40), 11 placed SRAMs in a ring, all signal pins north (pin_order_ring_n.cfg) | Measured, not targeted | FLOORPLAN.md, D-072 |
+| Synthesis | SYNTH_STRATEGY | DELAY 3 | Changed from DELAY 1 on 2026-08-02 (86767a7) with no recorded reason, and restored after a config drift to AREA 0. The ABC script runs without a clock-period target: `{D}` in DELAY_3.abc is not filled in | D-009, D-012 |
+| Floorplan | DIE_AREA, CORE_AREA, MACROS, FP_PIN_ORDER_CFG | die 2084.08 x 2058.56 um, core (30.36, 32.64) to (2053.44, 2026.40), 11 placed SRAMs in a ring, all signal pins north (pin_order_ring_n.cfg) | Set by the macro ring | FLOORPLAN.md, D-072 |
 | Floorplan | FP_TAPCELL_DIST | 13 | PDK default restored from 7, which made 62 % of all instances tap cells | D-024, D-029 |
 | Placement | PL_TARGET_DENSITY_PCT | 40 | Chosen in the floorplan sweep | docs/history/CLOSURE_DIARY.md |
 | Repair | RSZ_CORNERS | max_ss, max_tt, nom_tt, min_ff | The resizer had only seen tt corners; ss slews went unrepaired | LIM-23 |
@@ -56,7 +56,7 @@ die, macros, halos and the power grid are in FLOORPLAN.md, the SDC values in CON
 | Signoff | MAGIC_CAPTURE_ERRORS | False | Vendor SRAM GDS messages checked by an allowlist instead | LIM-11 |
 | Signoff | KLAYOUT_XOR_THREADS | 1 | Set after the XOR peaked at 10.7 GB in run 4 | LIM-13 |
 | Flow | RUN_EQY | False | Equivalence is proved outside the flow | LIM-05, LIM-09 |
-| Flow | ERROR_ON_LONG_WIRE | False | Long wires are listed and reviewed, not failed | WAIVERS.md W-LONGWIRE |
+| Flow | ERROR_ON_LONG_WIRE | False | The flow lists long wires and continues | WAIVERS.md W-LONGWIRE |
 
 Pre-route RC: OpenLane 2.3.10 has no config variable for layer RC, so
 rc_calibration.env sets LAYERS_RC and VIAS_RC in the environment before the flow: tech
@@ -70,8 +70,9 @@ were never measured on their own:
 
 - KLAYOUT_XOR_IGNORE_LAYERS: 235/4 is the placement boundary that newer Magic versions
   draw at twice the die (D-050); why 81/14 is ignored is not recorded.
-- FP_PDN_CFG = custom_pdn_cfg.tcl: its effect against OpenLane's own PDN script has not
-  been compared.
+- FP_PDN_CFG = custom_pdn_cfg.tcl: it differs from OpenLane's own script by one command, a
+  met1 to met4 connection in the macro grid (lines 114-116). The layout has no such stack at
+  the SRAMs (pdn_summary_s2b_2026-11-21/README.md:37).
 - SYNTH_HIERARCHY_MODE = flatten: standard for this flow; not compared with a
   hierarchical run.
 - MAX_FANOUT_CONSTRAINT = 16: syn/constraints_pnr_t1550.sdc sets set_max_fanout 10, which
@@ -101,7 +102,7 @@ Measured on the s2b layout; numbers are in pd_details_s2b_2026-11-26 unless anot
 
 - SRAM clock pins. CTS treated each of the 22 SRAM clock pins as an ordinary sink, so the clock delay inside the macro is not part of the balance. Insertion at the sinks runs from 2.7072 to 3.3938 ns at max_ss, and all three targets D-076 set for the SRAM clock leaves were missed (clock_record_s2b_2026-11-20).
 - The half-cycle read, both ways. Into the SRAM the worst setup is 7.1302 ns and the worst hold 0.1401 ns (sta_est_9corner_s2b_2026-10-30). Out of the 176 dout pins the worst setup is 2.2497 ns at max_ss with the TT SRAM library and 1.8718 ns with the SS estimate library; the worst hold is 8.0362 ns at min_ff, because that hold check sits half a cycle from the launch (inferred).
-- Synchronous reset. rst_synced drives a 12-level tree of 236 nets, at most 15 loads per net, into 1,775 logic-gate inputs: the reset is folded into each flop's D logic. Through it the worst hold is +0.2651 ns at min_ff and the worst setup +2.4644 ns at max_ss. 488 flops still read X at the end of every gate-level run, and every image matches.
+- Synchronous reset. rst_synced drives a 12-level tree of 236 nets, at most 15 loads per net, into 1,775 logic-gate inputs: the reset is folded into each flop's D logic. Through it the worst hold is +0.2651 ns at min_ff and the worst setup +2.4644 ns at max_ss. 488 flops still read X at the end of every gate-level run, and none of them is an entry the RTL declares: 472 are entries 10 to 15 of fc2_buf and 9 to 15 of the five 9-entry conv arrays, which synthesis built although the RTL stops at 10 and 9 (rtl/control/fsm_controller.v:107, rtl/conv/conv_engine.v:72-76), and 16 are the SRAM read-data capture flops _29770_ to _29785_ (claims_audit_2026-11-17/claims.csv:5).
 - Macro power. The DEF ties every SRAM's vccd1 and vssd1 to VDD and VSS by global connect. The SRAM power pins form a met3 and met4 ring; the grid reaches each macro only through met5 straps, 11 or 12 per net per macro with 22 to 24 met4-to-met5 vias, and the core met4 straps stop in the 10 um halo at all 11 macros.
 - Over the macros. The SRAM LEF obstructs met1 and met2 over the whole macro and met3 and met4 over about 97 % of it. met5 has no obstruction, so the met5 straps are the only metal that crosses an SRAM.
 - Cells kept out. Synthesis leaves out the 199 cells of the PDK's no_synth list and the 53 of its drc_exclude list, and every OpenROAD step in the flow applies drc_exclude as dont_use. The resizer used dfxtp_1 (2,344) and a22o_1 (836), which are banned for synthesis only. The post-route ECO runs outside the flow without that list and placed 7 buf_16 (W-DONTUSE).
