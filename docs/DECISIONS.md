@@ -428,7 +428,10 @@ over-constrained one and under-constrained the other.
 - `-max 6.0` is 20 percent of the 30 ns period (31.6 percent of 19 ns and 38.7 percent of the 15.5 ns signoff period; the value was kept), a conventional budget for an
   off-chip or cross-block master. The old flat 2.0 implicitly claimed the master
   consumed 6.7 percent of the cycle, which nothing justified.
-- `-min 0.3` is the minimum clock-to-Q of a synchronous master in this PDK. The
+- `-min 0.3` was set as the minimum clock-to-Q of a synchronous master in this PDK. The
+  host model gives 0.2337 ns at min_ff (io_budget_host_s2b_2026-11-17/sdc/min_ff_n40C_1v95.sdc:25),
+  0.0663 ns less, which the +0.5586 ns of input hold slack there covers
+  (vclk_host_s2b_2026-11-17/record/min_ff_n40C_1v95.log:7). The
   old 2.0 was about 1.7 ns more generous to hold than any real master and was
   masking a genuine I/O hold problem.
 
@@ -1085,7 +1088,7 @@ scripts/checks/magic_log_check.py holds those exact pairs and fails a run on any
 
 ---
 
-## LIM-12  Magic DRC checks the SRAM macros as abstracts; KLayout DRC checks their full layout
+## LIM-12  Magic DRC checks the SRAM macros as abstracts; KLayout DRC reads their full layout
 
 MAGIC_DRC_USE_GDS is false, so Magic's DRC builds the layout from the routed DEF with each SRAM macro as its abstract view (outline, pins and obstructions). With the full GDS, Magic flattened 11 SRAMs, grew to 5.2 GB with 7.1 GB of swap on this 5.9 GB machine, and was stopped (so_7176486b, step 64). KLayout DRC reads the full GDS, but the flow deck leaves the SRAM areas out of some rules; the s2b runs with the SRAMs included are in WAIVERS W-DRC-SRAM.
 
