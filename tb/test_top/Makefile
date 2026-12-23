@@ -4,10 +4,10 @@ TOPLEVEL      = mnist_cnn_top
 MODULE        = test_real_mnist
 TESTCASE      =
 
-# OpenRAM behavioral model MUST come first: image_buffer.v and feature_buffer.v
+# OpenRAM behavioral model must come first: image_buffer.v and feature_buffer.v
 # instantiate sky130_sram_1kbyte_1rw1r_8x1024_8 and verilator has no library
 # search path configured. Local copy under rtl/sram_models/ differs from the
-# PDK original ONLY by a prepended `timescale 1ns/1ps.
+# PDK original only by a prepended `timescale 1ns/1ps.
 VERILOG_SOURCES  = $(shell pwd)/../../rtl/sram_models/sky130_sram_1kbyte_1rw1r_8x1024_8.v
 VERILOG_SOURCES += $(shell pwd)/../../rtl/mac/mac_unit.v
 VERILOG_SOURCES += $(shell pwd)/../../rtl/mac/mac_array.v
