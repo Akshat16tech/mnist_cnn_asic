@@ -4,7 +4,7 @@
 # A folder fails if make fails, if it prints no TESTS= line, or if FAIL is not 0.
 # tb/test_top runs images 0 to 4 only. Each RTL digit has to equal the label and the Python INT8 model.
 # The MNIST t10k files are downloaded and checked against sha256 before use.
-# Left out on purpose: the rest of tb/test_top, the 500-image regression and the gate-level runs.
+# Not run here: the rest of tb/test_top, the 500-image regression and the gate-level runs.
 name: unit-tests
 on:
   push:
