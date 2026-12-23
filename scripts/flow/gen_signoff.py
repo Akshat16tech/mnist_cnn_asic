@@ -3,7 +3,7 @@
 gen_signoff.py: generate docs/SIGNOFF_MANIFEST.md programmatically from a
 single OpenLane run directory, instead of hand-transcribing numbers (see
 DEBUG_JOURNAL.md D-005, D-006 for why this exists: two hand-typed accuracy
-claims and one transposed power table were previously undetectable as wrong
+claims and one transposed power table were undetectable as wrong
 because nothing in the repo actually produced them).
 
 Usage:
@@ -18,10 +18,10 @@ Design intent:
       final/metrics.csv, or (b) cross-checked against the raw report text
       that produced that metric (LVS netgen report, magic DRC report,
       antenna summary report). If the raw report and metrics.csv disagree,
-      the script FAILS LOUDLY instead of picking one silently.
+      the script stops with an error and does not pick one.
     - If a metric key is missing from metrics.csv, the manifest says
       "NOT FOUND in metrics.csv" instead of omitting the line or guessing --
-      an absent number should be visibly absent, not silently dropped.
+      an absent number should be visibly absent.
     - The manifest always records which run_dir and which metrics.csv file
       (with mtime) it was generated from, so a stale run can never be
       confused with a fresh one again (see D-001: git config vs disk config
@@ -237,7 +237,7 @@ def main():
         for k in missing:
             print(f"  - {k}", file=sys.stderr)
         print("These will be rendered as 'NOT FOUND in metrics.csv' rather "
-              "than silently omitted.", file=sys.stderr)
+              "than left out.", file=sys.stderr)
 
     lvs_verdict, lvs_ok = cross_check_lvs(run_dir, metrics)
     drc_verdict, drc_ok = cross_check_drc(run_dir, metrics)
