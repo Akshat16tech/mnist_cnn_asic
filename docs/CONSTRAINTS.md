@@ -52,6 +52,24 @@ A flat 5% derate is the simplest OCV model. PrimeTime and Tempus sign off with A
 
 `proc assert_nonempty` and its three calls stop the SDC with an error if the rst port, the input list or the output list matches nothing, so a renamed port cannot silently remove a constraint.
 
+## Timing a parent chip with the block library
+
+The Liberty files in final/lib of p119_final_t1550_s2b show more slack at most pins than the flat layout has. A parent chip that uses them should keep at least this much slack in ns at the block pins, the largest difference over the 54 timed ports (block_lib_margin_s2b_2026-12-23):
+
+| Corner | Input setup | Input hold | Output hold |
+|---|---|---|---|
+| max_ss_100C_1v60 | 0.4682 | 0.4241 | 0.1027 |
+| nom_ss_100C_1v60 | 0.4592 | 0.4142 | 0.1031 |
+| min_ss_100C_1v60 | 0.4513 | 0.4035 | 0.1034 |
+| max_tt_025C_1v80 | 0.2464 | 0.2362 | 0.0610 |
+| nom_tt_025C_1v80 | 0.2402 | 0.2294 | 0.0611 |
+| min_tt_025C_1v80 | 0.2348 | 0.2222 | 0.0614 |
+| max_ff_n40C_1v95 | 0.1675 | 0.1538 | 0.0441 |
+| nom_ff_n40C_1v95 | 0.1625 | 0.1492 | 0.0434 |
+| min_ff_n40C_1v95 | 0.1586 | 0.1440 | 0.0436 |
+
+Output setup needs none: the library shows 0.0766 to 0.1735 ns less slack there than the flat layout.
+
 ## Left out of the SDC
 
 - One clock domain, so no generated clocks, clock groups or CDC exceptions.
