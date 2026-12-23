@@ -10,7 +10,7 @@ follow, and the list of what has to exist before a tape-out.
 | Pad ring, seal ring, ESD | none; the design is a block | DEC-15 |
 | Caravel wrapper, top-level STA, shuttle precheck | not done | DEC-15 |
 | Metal fill and minimum density | not run; maximum density 0 items | W-DENSITY |
-| SRAM timing at SS and FF | estimate libraries, not characterization | LIM-01 |
+| SRAM timing at SS and FF | estimate libraries; the SRAM was never characterized there | LIM-01 |
 | Scan and memory BIST | not in this version | DEC-14, docs/REDESIGN.md |
 | Clock domains | one clock; the host must share it, there is no CDC | DEC-18 |
 | Reset | asynchronous assert, release through 2 flops; recovery and removal not timed | W-RSTSYNC |
@@ -39,4 +39,4 @@ A part passes at a given period and supply when, on every image run, done arrive
 
 ## When a part fails
 
-Only busy, done and the digit can be read, so a failure is narrowed down by changing conditions, not by reading state. No done: check that all 3,586 weight words were accepted, then look up the case in the misuse table of docs/HOST_INTERFACE.md, then reset and try again. Wrong digits on some images: lengthen the period and raise the supply; a failure that moves with them is timing. Wrong digits on every image at a long period: check the weight files against their hash and the pixel format before suspecting the silicon.
+Only busy, done and the digit can be read, so the only way to narrow down a failure is to change the conditions. No done: check that all 3,586 weight words were accepted, then look up the case in the misuse table of docs/HOST_INTERFACE.md, then reset and try again. Wrong digits on some images: lengthen the period and raise the supply; a failure that moves with them is timing. Wrong digits on every image at a long period: check the weight files against their hash and the pixel format before suspecting the silicon.
