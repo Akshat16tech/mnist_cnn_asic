@@ -4,9 +4,9 @@ Drafted 2026-10-12 16:00 from the project records and the worst_path_reports.sh 
 deleted or softened. Each row is fixed, waived with a reason, or stated as a limitation in the README.
 Rows marked CHECK still need a read-only step before they can be written up.
 
-## A. Violations that still exist in the signed-off database (must be in the README, not hidden)
+## A. Violations that still exist in the signed-off database
 
-| ID | What | Number | Why it is accepted | What a reviewer will ask | Status |
+| ID | What | Number | Why it is accepted | Open question | Status |
 |---|---|---|---|---|---|
 | A1 | Every SRAM timing table is used far outside its characterized range | check_sram_tables_sta: all 40 SRAM tables in TT, SS EST and FF EST stop at 0.04 ns on every slew axis. Worst routed slews at max_ss: clk1 0.7402 (18.5x the last index), clk0 0.7344, din0 0.6567, csb1 0.5492, csb0/web0 0.5459, addr1 0.0739, addr0 0.0705; at min_ff clk1 still 0.3784. addr pins exceed the table only at max_ss | Constraint values do not move with slew in any sample (TT setup 0.1030 / hold -0.0560; SS EST 0.1988 / -0.1081; FF EST 0.0639 / -0.0347), so extrapolated = capped and the STA numbers carry no extrapolation error, but the model has no slew sensitivity at all: SRAM setup/hold at 0.3-0.74 ns clock edges are simply not characterized | "Your SRAM sees 0.74 ns clock edges; it was characterized up to 0.04 ns?" Yes; the README must say so in those words; W-SLEW (addr only) understates it | OPEN (1528): print the table values to prove flatness; clk->dout1 delay arcs take the clock slew (past by up to 0.70 ns) and set the setup-from-SRAM and half-cycle numbers |
 | A7 | Thinnest slew margin in the design: SRAM clock pin | check_sram_slew: OpenSTA applies the 0.75 ns signoff limit (not the Liberty default 0.5) to SRAM clk pins; u_feat_buf.g_sram[7].u_sram/clk1 0.7402 ns at max_ss = slack 0.0098 ns (1.3 % of the limit), on the 2,163.50 um leaf clknet_5_31__leaf_clk; CTS_MAX_SLEW 0.5 was the CTS target | passes; the leaf wire length sets it; CTS is nondeterministic run to run (E1), so a rebuild could cross 0.75 | "How close is your worst slew to the limit, and is it stable?" | user decision 16:47: accept and document; add "0 non-addr max_slew violators" to the 6.3 gates and check repro19's SRAM clock slews with the same script; if repro19 crosses 0.75 the decision reopens. check_sram_slew_rebuild: repro19 worst SRAM clock pin is the same pin on the same leaf (2,163.50 um, 4 clk1 pins): 0.7401 ns, slack 0.0099 at max_ss; worst move across 9 corners +0.0102 ns (clk0, max_ff); csb1 moved most, +0.0588 (0.6079, slack 0.1421); 0 non-addr SRAM slew violators and 0 addr pins above 0.077 at every corner. Gate passed; decision stands |
@@ -53,13 +53,11 @@ images; 10,000-image RTL run (about 210 h); pad ring, ESD, seal ring, shuttle pr
 | E3 | 9 local commits not pushed (origin was 14b88bb) | item 12 |
 | E4 | No CI | item 9 |
 | E5 | Magic error.log 72 lines = OpenRAM bitcell boundary layer | classed in 6.6 |
-| E6 | No written spec before the design | 01 says so; do not back-date |
-| E7 | Script delivery: 1519 ran without the sha gate | rule re-stated; every later run gated |
+| E6 | No written spec before the design | stated in 01 |
+| E7 | Run 1519 started without the sha256 check on its script | every later run checked |
 | E8 | LIM-20 (DECISIONS.md:877; WAIVERS.md:43). Both lines are live in both SDCs: line 11 set_clock_transition 0.15 (ideal clocks, pre-CTS) and line 45 set_input_transition 0.15 on the clk port (propagated, signoff). SDC_RATIONALE.md:13 names line 45 only | CLOSED (check_sram_tables_sta): doc incomplete, not stale; add line 11 to the rationale row in the docs commit |
 
 ## F. How to use this file
 
 - README limitations section = sections A, C and D in one paragraph each.
 - Every CHECK row becomes one read-only step before the README is written.
-- Review: rows B1, B2 and A1 are the three questions a reviewer is most likely to raise; each answer above
-  uses numbers from the report.
