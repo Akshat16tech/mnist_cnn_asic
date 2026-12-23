@@ -6,24 +6,23 @@ the reasoning inline.
 
 Three prefixes:
 
-- `DEC-nn` a decision, with the alternative that was rejected and why
-- `REF-nn` a claim of mine that turned out to be wrong, and the evidence that killed it
-- `LIM-nn` a limitation I could not remove, stated rather than hidden
+- `DEC-nn` a decision, the option it rejected, and why
+- `REF-nn` a claim of mine that was wrong, and the evidence that showed it
+- `LIM-nn` a limitation still in the design
 
 `D-nnn` references point at `docs/journal/DEBUG_JOURNAL.md`, which keeps its own numbering.
 Where a journal entry turned into a decision, the ID map below says which.
 
-DEC-14 to DEC-22 were written on 2026-11-24. The numbers in an entry are for the run or
-netlist it names, not for the current design. Several early entries are on the 30 ns, nine-macro design.
-Current numbers are in `docs/RESULTS.md`. From LIM-13 on, most entries record a
-flow setting and the limitation that forced it.
+Each entry's numbers are for the run or netlist it names, and several early entries are on
+the 30 ns, nine-macro design. DEC-14 to DEC-22 were written on 2026-11-24. Current numbers
+are in docs/RESULTS.md.
 
 ---
 
 ## ID map
 
-Earlier work used several parallel naming schemes. They are retired. This table
-maps them so old commit messages and journal entries still resolve.
+Earlier work used several ID schemes side by side. This table maps the old IDs to the
+current ones, so old commit messages and journal entries still resolve.
 
 | Retired ID | Now |
 |---|---|
@@ -58,19 +57,16 @@ What the netlist says. Source:
   by repair buffers `fanout3053`, `fanout3054`, `fanout3055`, `fanout3059`, and
   every one of those takes `.A(u_fsm.is_conv2_state_addr)`.
 
-Conclusion. `(* keep *)` preserved the wire name, not the redundant logic
-cone. Synthesis merged the duplicate. The fanout was split, but by the resizer's
-`repair_design` pass, which placed four buffers and two antenna diodes on the
-surviving net. Not by my RTL. The three setup violations were fixed by something
-else, or were never fixed.
+`(* keep *)` kept the wire name, but synthesis merged the duplicate logic behind it. The
+resizer split the fanout later: its `repair_design` pass put four buffers and two antenna
+diodes on the remaining net. I have not shown what cleared the three setup violations.
 
-Independent confirmation. Yosys EQY, run 2026-09-07, reports both
-`mnist_cnn_top.conv_bank_sel_a` and `mnist_cnn_top.u_fsm.is_conv2_state_bank` as
-`partitions not equivalent`. Two tools, same finding, found separately.
+Yosys EQY, run on 2026-09-07, also reports `mnist_cnn_top.conv_bank_sel_a` and
+`mnist_cnn_top.u_fsm.is_conv2_state_bank` as `partitions not equivalent`.
 
-Caveat I am keeping. That `u_fsm.state[2]` disappeared and that
-`is_conv2_state_addr` became a flop are almost certainly related, but I traced
-neither to the transform that caused it. That link is inferred, not proven.
+The loss of `u_fsm.state[2]` and the change of `is_conv2_state_addr` into a flop are
+probably related. I did not trace either one to the transform that caused it, so the link is
+inferred.
 
 What changed. Duplicate comparator and all three manual buffers removed.
 Fanout is constrained with `set_max_fanout` and the resulting tree is reported
@@ -148,7 +144,7 @@ Why. The flag prevented deletion, not resizing. `RSZ_DONT_TOUCH_LIST` was
 `null` in all 28 runs on disk until 2026-09-06, so the instances were
 unprotected in every run that exists.
 
-Conclusion. The domain split survived. The sizing did not.
+The reset domains stayed split, but the resizer changed the size of 10 of the 12 buffers.
 
 What changed. The buffers are gone (see REF-01). Fanout is handled by
 constraint, which is where it belonged.
@@ -191,10 +187,10 @@ did.
 What I claimed. The INT8 model scores 99.02% on the 10,000-image MNIST test
 set (the accuracy report generated 2026-07-27).
 
-What killed it. Commit 0ae198d changed the weights on 2026-08-05 and the
-report was never regenerated. Re-measured on 2026-09-24 with the golden model,
-which matches the RTL bit for bit, on the current weights: 9,903/10,000, 99.03%,
-97 misses. The first 500 images reproduce the RTL regression exactly (497, misses
+Commit 0ae198d changed the weights on 2026-08-05, and the report was not regenerated. I
+measured the current weights on 2026-09-24 with the golden model, which matches the RTL bit
+for bit. It scores 9,903 of 10,000, 99.03 %, with 97 misses.
+The first 500 images reproduce the RTL regression exactly (497, misses
 340, 449, 460). The FP32 figure was re-measured on 2026-10-28 without running
 model/quantize.py, which rewrites the weight files: 9,903/10,000, 99.03 %, the same as INT8
 (docs/evidence/accuracy_fp32_10k_2026-10-28).
@@ -452,9 +448,9 @@ conv1. `plane_width` became a runtime input, replacing a compile-time
 13x13 feature map. `bank_sel` added so one read interface can target either
 buffer.
 
-Rejected alternative. Two conv engine instances. Rejected on area: the MAC
-array and its control dominate the block, and conv1 and conv2 never run
-concurrently.
+Rejected alternative. Two conv engine instances. Rejected on area: a second one would add
+about 69,036 um2, 46.3 % of the logic (area_hier_s2b_2026-12-20), and conv1 and conv2 never
+run at the same time.
 
 Referenced from: `rtl/conv/conv_engine.v`
 
@@ -712,13 +708,10 @@ and the GDS 1fcb24d6a591cd39 (drc_record_s2b_2026-11-20/EXTERNAL.txt:3). That la
 RTL it was built from and the two SDC files (syn/constraints_t1550.sdc,
 syn/constraints_pnr_t1550.sdc) do not change in this version.
 
-What can still change: testbenches, CI, scripts, documents, and what-if analyses that
-live in their own files (a what-if SDC, an ECO tried in memory, a scratch copy of a
-netlist). Nothing that would change the GDS, the netlist or the SDC of record.
-
-What waits: every new place-and-route run (floorplan, CTS, hold repair, fill, period
-sweeps with seeds) and every RTL change (clock gating, host-interface guards, DFT).
-Those belong to the next version.
+Testbenches, CI, scripts and documents can still change. So can what-if analyses kept in
+their own files, such as a separate SDC, an ECO tried in memory or a copy of a netlist. New
+layouts wait for the next version, with any change to the floorplan, CTS, hold repair or
+fill. RTL changes wait too: clock gating, host-interface guards and DFT.
 
 Rejected: keep moving the layout while the analyses ran. Every analysis on s2b would
 have needed redoing after each run, and reviews of older layouts were already quoting
@@ -728,9 +721,8 @@ numbers that no longer applied.
 
 ## DEC-15  No tape-out in this version
 
-This version is a signed-off block. It has no pad ring, no seal ring, no
-metal fill and no Caravel wrapper, and it has not been through a shuttle precheck.
-The README lists these as limits, not as open signoff items.
+This version is a signed-off block with no pad ring, seal ring, metal fill or Caravel
+wrapper, and it has not been through a shuttle precheck. The README lists these as limits.
 
 Rejected: a Caravel shuttle now. It needs the wrapper, top-level STA, fill, density
 and the precheck, and all of them change the layout (DEC-14).
@@ -867,13 +859,15 @@ but cost 0.867 ns of data delay on the same or4 cone.
 conv_engine holds a 4-lane mac_array, and fc_layer one mac_unit; each is a 4-stage
 pipelined INT8 x INT8 + INT32 MAC. One image is 201,184 MACs in 347,627 clocks, 0.579
 MAC per clock, 11.6 % of the 5 units. The two convolutions take 90.1 % of the clocks,
-CONV2 alone 62.5 %. FC1 does 0.525 MAC per clock and spends 11,121 clocks waiting
-for weight bytes, so more FC MACs would wait on the weight loader, not compute
-(mac_efficiency_s2b_2026-11-20).
+CONV2 alone 62.5 %. FC1 does 0.525 MAC per clock and spends 11,121 clocks waiting for weight
+bytes. The weight loader delivers half a byte per clock at best, so more FC MACs would wait
+on the loader (mac_efficiency_s2b_2026-11-20).
 
-Rejected: more conv lanes. They would shorten CONV1 and CONV2 but add area and load on
-the shared requantizer (DEC-08). The dataflow change that would keep them busy belongs
-to the next version.
+Rejected: more conv lanes. The 4 MAC units already take 35,869 um2, about 8,970 each
+(area_hier_s2b_2026-12-20), and more of them would load the shared requantizer (DEC-08). The
+conv layers issue a MAC on only 47,016 of their 313,308 clocks, 15.0 %, and more lanes would
+shorten only that part. The dataflow change that would keep them busy belongs to the next
+version.
 
 ---
 
@@ -935,8 +929,8 @@ This is not a PDK version mismatch. Standard cells, IO and macros all resolve to
 volare `0fe599b2`. The sky130 tech LEF carries LEF58 enclosure rules that this
 OpenROAD build's parser does not implement.
 
-Consequence: enclosure violations on those five layers are caught by magic and
-klayout DRC, not by the router. Sign-off DRC covers it. In-route DRC does not.
+Magic and KLayout DRC catch enclosure violations on those five layers. The router does not
+check them while it routes.
 
 ---
 
@@ -1091,7 +1085,7 @@ scripts/checks/magic_log_check.py holds those exact pairs and fails a run on any
 
 ## LIM-12  Magic DRC checks the SRAM macros as abstracts; KLayout DRC reads their full layout
 
-MAGIC_DRC_USE_GDS is false, so Magic's DRC builds the layout from the routed DEF with each SRAM macro as its abstract view (outline, pins and obstructions). With the full GDS, Magic flattened 11 SRAMs, grew to 5.2 GB with 7.1 GB of swap on this 5.9 GB machine, and was stopped (so_7176486b, step 64). KLayout DRC reads the full GDS, but the flow deck leaves the SRAM areas out of some rules; the s2b runs with the SRAMs included are in WAIVERS W-DRC-SRAM.
+MAGIC_DRC_USE_GDS is false, so Magic builds the layout from the routed DEF with each SRAM as its abstract view. On the full GDS, Magic flattened the 11 SRAMs, reached 5.2 GB with 7.1 GB of swap on this 5.9 GB machine, and was stopped (so_7176486b, step 64). On s2b the KLayout flow deck gives 21 items with the SRAMs included and sky130A.lydrc gives 79,522, all in SRAM cells (WAIVERS W-DRC-SRAM).
 
 MAGIC_MACRO_STD_CELL_SOURCE changes from macro to PDK. In macro mode Magic placed the two FN weight banks 455.3 um right of their DEF position, past the die edge, while KLayout matched the DEF, which gave 9,294,475 XOR differences; in PDK mode Magic places them at the DEF position. Evidence: docs/evidence/magic_macro_mode_2026-09-27/summary.txt.
 
