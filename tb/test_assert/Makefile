@@ -1,9 +1,6 @@
 # Makefile for tb/test_assert, which runs test_scoreboard.py
 #
-# WEIGHT_HEX_PATH is passed explicitly rather than relying on weight_rom.v's
-# relative-path fallback: tb/test_top gets away with the fallback only because it
-# has a `weights` symlink, and an unnoticed stale hex is exactly the failure of
-# commit 1c1f4ca.
+# The weight and bias hex paths come from tb/hex_paths.mk.
 
 TOPLEVEL_LANG = verilog
 SIM           = verilator
