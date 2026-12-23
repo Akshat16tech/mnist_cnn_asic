@@ -4,7 +4,7 @@ The floorplan of the layout of record, p119_final_t1550_s2b, from pnr/openlane/c
 
 ## Size
 
-Die 2084.08 x 2058.56 um, core (30.36, 32.64) to (2053.44, 2026.40). Sizing is absolute: DIE_AREA and CORE_AREA set the size, so FP_CORE_UTIL has no effect. Standard cells take 295,468 um2 in s2b, 7.3 % of the 4,033,536 um2 core and 16.4 % of the core outside the 11 macros (final/metrics.json, pdn_summary_s2b_2026-11-21/pdn_census.log:1). The ring trial gave 16.3 % (D-072). Placement density target 40 %, tap-cell distance 13 um. At that density the cells need 738,670 um2 and the core has 1,797,530 um2 outside the macros, so the macros set the die size, not the cells. Macros and cells together fill 62.8 % of the core.
+Die 2084.08 x 2058.56 um, core (30.36, 32.64) to (2053.44, 2026.40). Sizing is absolute: DIE_AREA and CORE_AREA set the size, so FP_CORE_UTIL has no effect. Standard cells take 295,468 um2 in s2b, 7.3 % of the 4,033,536 um2 core and 16.4 % of the core outside the 11 macros (final/metrics.json, pdn_summary_s2b_2026-11-21/pdn_census.log:1). The ring trial gave 16.3 % (D-072). Placement density target 40 %, tap-cell distance 13 um. At that density the cells need 738,670 um2 and the core has 1,797,530 um2 outside the macros, so the macros set the die size. Macros and cells together fill 62.8 % of the core.
 
 | Axis | Macros, um | Gaps from core edge to core edge, um | Core, um | Margins, um | Die, um |
 |---|---|---|---|---|---|
@@ -63,7 +63,7 @@ pin_order_ring_n.cfg puts every pin on the north edge (`#N` then `.*`); FP_PPL_M
 | write data: wdata | 32 | 1,288.23 to 2,015.49 |
 | write handshake: wready, wvalid | 2 | 2,038.95 to 2,062.41 |
 
-All 88 signal pins are on met2, 23.46 um apart. The order is the name sort that pin_order_ring_n.cfg gives, not a planned one. 28 of the rdata bits and all rresp and bresp bits are constant outputs (WAIVERS.md W-TIEANT).
+All 88 signal pins are on met2, 23.46 um apart. The order is the name sort that pin_order_ring_n.cfg gives; I did not plan it. 28 of the rdata bits and all rresp and bresp bits are constant outputs (WAIVERS.md W-TIEANT).
 
 ## Why the ring
 
