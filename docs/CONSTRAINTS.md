@@ -42,7 +42,7 @@ The SRAM Liberty sets max_transition 0.04 ns on addr0, addr1 and wmask0 and its 
 | Line | Value | Reason | Evidence |
 |---|---|---|---|
 | set_timing_derate -early | 0.95 | 5% OCV on clock and data paths, cell and net delays, the same form as OpenLane's base.sdc. The earlier form (-cell_delay -data) left clock-tree and wire variation unmodelled | docs/evidence/sdc_derate_n2_2026-09-29 |
-| set_timing_derate -late | 1.05 | Same | Measured on run 8 at 9 corners: worst setup 1.134 to 0.970 ns, worst hold 0.657 to 0.562 ns, TNS 0 |
+| set_timing_derate -late | 1.05 | Same | With it the s2b worst slacks are +0.7534 ns of setup at max_ss and +0.0643 ns of hold at max_ff, TNS 0; each 5 % costs 0.86 ns of setup at max_ss (derate_crpr_s2b_2026-11-18) |
 
 Clock reconvergence pessimism removal is on in OpenSTA (sta_crpr_enabled 1, mode same_pin), so the derate on the shared part of the launch and capture clock paths is removed. Equivalents: PrimeTime `timing_remove_clock_reconvergence_pessimism true`; Tempus CPPR enabled through its analysis mode.
 
