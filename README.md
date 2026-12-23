@@ -92,7 +92,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 
 - Keeping every weight in SRAM would take 24 macros, 4.879 mm2, more than the whole 4.034 mm2 core of the layout of record, so the design uses 11 and streams the weights (DEC-02).
 - On the 200 largest nets, Magic's capacitance over OpenRCX's has a median of 1.0312 at nom (magic_vs_rcx_cap_s2b_2026-11-23).
-- The same config run twice wrote byte-identical netlist, DEF, ODB, SDC and SPEF through step 57, and 288 of 289 final metrics match. The Magic GDS differs only in a two-letter prefix on 156 cells inside the SRAM (D-073).
+- The same config run twice wrote byte-identical netlist, DEF, ODB, SDC and SPEF through step 57, and 288 of 289 final metrics match. The Magic GDS differs only in a two-letter prefix on 156 cells inside the SRAM (D-073). The PDN step can write a different DEF on the same inputs unless PYTHONHASHSEED is fixed (rebuild_compare_s2b_2026-11-28).
 - Synthesis ran Yosys 0.46 in the image while the record said 0.65. All 24 synthesis logs on disk show 0.46, and the wrapper is now tracked (D-066).
 - Setup out of the SRAM fails only when the TT clock-to-dout is multiplied by 6.5530 (sram_breakeven_waivers_s2b_2026-11-17).
 - Each check is shown able to fail. A one-gate change makes equivalence SAT, a one-net change breaks LVS, a planted met1 shape gives Magic DRC 24, a 12 ns clock gives 71,046 SDF timing violations, and 9 of 9 injected faults are caught.
