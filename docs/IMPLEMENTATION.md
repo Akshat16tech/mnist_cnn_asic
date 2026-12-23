@@ -58,7 +58,7 @@ die, macros, halos and the power grid are in FLOORPLAN.md, the SDC values in CON
 | Flow | RUN_EQY | False | Equivalence is proved outside the flow | LIM-05, LIM-09 |
 | Flow | ERROR_ON_LONG_WIRE | False | The flow lists long wires and continues | WAIVERS.md W-LONGWIRE |
 
-Pre-route RC: OpenLane 2.3.10 has no config variable for layer RC, so
+Pre-route RC: run so_2064a48 had 246 slew violations after routing that the pre-route checks had not shown, because the tech LEF wire capacitance is too low (docs/DECISIONS.md LIM-19). OpenLane 2.3.10 has no config variable for layer RC, so
 rc_calibration.env sets LAYERS_RC and VIAS_RC in the environment before the flow: tech
 LEF capacitance x 2.01 and wire resistance x 1.14, measured against extraction on 1,000
 nets (LIM-19).
