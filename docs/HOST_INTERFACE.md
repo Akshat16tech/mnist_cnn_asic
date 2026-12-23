@@ -44,6 +44,7 @@ Measured on the RTL of record (docs/evidence/directed_tests_s2b_2026-11-21), exc
 | Write 1 to 0x0 while busy | ctrl_start clears w_loaded and the done bit, but the controller only accepts start in IDLE and keeps running; busy stays 1 and done does not come within 700,000 clocks (about twice a normal run). Only a reset recovers; the next run after reset is correct. |
 | Write 0 to 0x0 | Nothing: STATUS stays 0 and the controller stays in IDLE. |
 | Reset during a run | STATUS and RESULT read 0 after reset; the next run is correct. |
+| Stop before all 3,586 weight words are sent | The run waits with busy at 1. With 3,000 words sent it was still waiting after 695,256 clocks; reset recovers it (directed_tests2_s2b_2026-11-23). |
 | Write with some WSTRB bits 0 | The block has no WSTRB input, so the write acts on all 32 bits (rtl/top/mnist_cnn_top.v:9-24). |
 | Write a weight word to 0x4 after an image and before the next start | w_loaded still holds 14,344, so the word is never accepted and the bus stalls until rst (rtl/top/mnist_cnn_top.v:175 and 178). |
 
@@ -71,7 +72,7 @@ inside the block, so a host on another clock needs a synchronizer outside it.
 rst is active high and asynchronous at the pin. It drives only the SET_B pins of the
 two flops in u_rst_sync, which both go to 1; rst_synced falls on the second clock edge
 after rst is released, and it is the only reset the rest of the block sees
-(reset_synchroniser_s2b_2026-11-17). The minimum rst pulse width is not specified. The release of rst is not timed against clk, and no safe window around the clock edge is specified (WAIVERS.md, W-RSTSYNC).
+(reset_synchroniser_s2b_2026-11-17). The minimum rst pulse width is not specified; 10 clocks with the clock running is the length the bring-up plan uses, a choice and not a measured limit. The release of rst is not timed against clk, and no safe window around the clock edge is specified (WAIVERS.md, W-RSTSYNC).
 
 One supply, 1.8 V nominal, timed from 1.60 to 1.95 V at the 9 corners. Operation at
 -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the
