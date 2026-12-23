@@ -18,7 +18,7 @@ wrong twice, and the tool caught both:
 
   2. The timing checkers declare config_vars = [TIMING_VIOLATION_CORNERS], a
      List[str] of corner globs. v1 did not recognise the type and fell through
-     to REPORTS-ONLY -- a default that looks like a measurement and is not.
+     to REPORTS-ONLY, a default that looks like a measurement and is not.
 
 v2 does not infer. It calls MetricChecker.get_threshold() through a config shim
 backed by the run's own resolved.json, and reports UNKNOWN when that fails.
