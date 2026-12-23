@@ -55,7 +55,6 @@ def load_bias_hex(path, is_32bit=True):
     return np.array(vals, dtype=np.int64)
 
 
-# ---------------------------------------------------------------------------
 # INPUT DOMAIN CONTRACT
 #
 # The input transform lives in the RTL testbenches, not here: Normalize(0.1307,
@@ -74,7 +73,6 @@ def load_bias_hex(path, is_32bit=True):
 # Discriminator: after the transform the MNIST background maps to a negative
 # value, so a correctly quantized image has min < 0 and max <= 127. A raw file
 # has min >= 0 and max up to 255.
-# ---------------------------------------------------------------------------
 INPUT_DOMAIN_MIN = -128
 INPUT_DOMAIN_MAX = 127
 
@@ -184,7 +182,7 @@ def main():
     print(f"=== Image {args.image_index}  true label={label} ===")
     # Input domain is enforced in load_golden_image() via assert_quantized_domain().
 
-    # ---- Load weights ----
+    # Load weights
     w_dir = os.path.join(BASE, "weights")
     conv1_w = np.load(os.path.join(w_dir, "conv1_weights_int8.npy")).astype(np.int64).reshape(8, 1, 3, 3)
     conv2_w = np.load(os.path.join(w_dir, "conv2_weights_int8.npy")).astype(np.int64).reshape(16, 8, 3, 3)
@@ -197,7 +195,7 @@ def main():
     fc1_b   = load_bias_hex(os.path.join(hex_dir, "fc1_bias.hex"))
     fc2_b   = load_bias_hex(os.path.join(hex_dir, "fc2_bias.hex"))
 
-    # ---- Conv1 ----
+    # Conv1
     x0 = pixels[np.newaxis, :, :]  # (1,28,28)
     conv1_raw = conv2d_multi_in(x0, conv1_w, conv1_b, in_ch=1, out_ch=8, out_h=26, out_w=26)
     conv1_q   = requant_relu_clip(conv1_raw, MULT_CONV1)  # (8,26,26)
@@ -216,7 +214,7 @@ def main():
     print(f"pix(0,0) all filters: {conv1_q[:, 0, 0].tolist()}")
     print(f"checksum(all)       : {int(conv1_q.sum())}")
 
-    # ---- Pool1 ----
+    # Pool1
     pool1 = maxpool2x2(conv1_q)  # (8,13,13)
     import json
     pool1_full = {}
@@ -232,7 +230,7 @@ def main():
     print(f"pix(0,0) all channels: {pool1[:, 0, 0].tolist()}")
     print(f"checksum(all)        : {int(pool1.sum())}")
 
-    # ---- Conv2 ----
+    # Conv2
     conv2_raw = conv2d_multi_in(pool1, conv2_w, conv2_b, in_ch=8, out_ch=16, out_h=11, out_w=11)
     conv2_q   = requant_relu_clip(conv2_raw, MULT_CONV2)  # (16,11,11)
     print(f"conv2_raw pix(0,0) all filters: {conv2_raw[:, 0, 0].tolist()}")
@@ -240,7 +238,7 @@ def main():
     print(f"pix(0,0) all filters: {conv2_q[:, 0, 0].tolist()}")
     print(f"checksum(all)       : {int(conv2_q.sum())}")
 
-    # ---- Pool2 ----
+    # Pool2
     pool2 = maxpool2x2(conv2_q)  # (16,5,5)
     print(f"\n--- POOL2 ---")
     print(f"pix(0,0) all channels: {pool2[:, 0, 0].tolist()}")
@@ -256,7 +254,7 @@ def main():
         json.dump(pool2_full, f)
     print(f"Wrote pool2_golden_full_img{args.image_index}.json: {len(pool2_full)} entries")
 
-    # ---- Flatten: MUST match RTL's channel-interleaved order ----
+    # Flatten: MUST match RTL's channel-interleaved order
     # conv1 dump used addr = (r*26+c)*8 + f  -> channel-interleaved (row,col,channel)
     # Assume same order for pool2 -> fc1 flatten: (row, col, channel)
 
@@ -264,7 +262,7 @@ def main():
     print(f"\nFlattened length: {flat.shape[0]} (expect 400)")
     print(f"flat min={flat.min()} max={flat.max()}")
 
-    # ---- FC1 ----
+    # FC1
     fc1_raw = fc_layer(flat, fc1_w, fc1_b, out_n=32, in_n=400)
     fc1_q   = requant_relu_clip(fc1_raw, MULT_FC1)
     print(f"\n--- FC1 (first 20 neurons) ---")
@@ -276,7 +274,7 @@ def main():
         json.dump(fc1_full, f)
     print(f"Wrote fc1_golden_full_img{args.image_index}.json: {len(fc1_full)} entries")
 
-    # ---- FC2 (no requant) ----
+    # FC2 (no requant)
     fc2_raw = fc_layer(fc1_q, fc2_w, fc2_b, out_n=10, in_n=32)
     print(f"\n--- FC2 (raw INT32, argmax = prediction) ---")
     print(f"  values: {fc2_raw.tolist()}")
