@@ -221,7 +221,7 @@ is docs/history/accuracy_report_2026-07-27.txt.
 
 ---
 
-## DEC-01  Clock period, 30 ns (superseded 2026-10-08: 19 ns)
+## DEC-01  Clock period, 30 ns (superseded: 19 ns on 2026-10-08, then 15.5 ns in DEC-20)
 
 Superseded 2026-10-08. The signoff period is 19 ns, chosen from the period sweep at 18, 19 and 20 ns (docs/evidence/period_sweep_2026-10-08) and signed off on p63_19ns_eco (docs/evidence/signoff_audit_2026-10-13). The text below is the 30 ns decision as it was made on so_ef854d9_eco2.
 
@@ -683,8 +683,8 @@ Rejected: documenting the same-cycle rule as a host requirement. The testbenches
 drive address and data together, which is why nothing failed, but a standard AXI
 master or interconnect is free not to, and the port would hang.
 
-Not done yet: place and route. The signed-off layout (tag signoff-19ns-2026-10-15)
-has the old slave.
+The layout of record, p119_final_t1550_s2b, has the new slave. The earlier 19 ns layout
+(tag signoff-19ns-2026-10-15) has the old one.
 
 Code: `rtl/axi/axi_lite_slave.v`, tests in `tb/test_axi/test_axi.py`.
 
@@ -868,7 +868,7 @@ conv_engine holds a 4-lane mac_array, and fc_layer one mac_unit; each is a 4-sta
 pipelined INT8 x INT8 + INT32 MAC. One image is 201,184 MACs in 347,627 clocks, 0.579
 MAC per clock, 11.6 % of the 5 units. The two convolutions take 90.1 % of the clocks,
 CONV2 alone 62.5 %. FC1 does 0.525 MAC per clock and spends 11,121 clocks waiting
-for weight bytes, so more FC MACs would wait on the host, not compute
+for weight bytes, so more FC MACs would wait on the weight loader, not compute
 (mac_efficiency_s2b_2026-11-20).
 
 Rejected: more conv lanes. They would shorten CONV1 and CONV2 but add area and load on
