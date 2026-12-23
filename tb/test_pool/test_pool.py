@@ -143,9 +143,7 @@ async def reset_dut(dut):
         await RisingEdge(dut.clk)
 
 
-# --------------------------------------------------------------------------
 # One inference, captured once, shared by every test in this module.
-# --------------------------------------------------------------------------
 CAP = {}
 
 
