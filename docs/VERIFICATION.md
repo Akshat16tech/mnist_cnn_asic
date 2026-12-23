@@ -97,7 +97,7 @@ Icarus, with the sky130 cell models and the SRAM model:
          N_IMAGES=10 COCOTB_TEST_FILTER=test_real_mnist_images
 
 The cell models are compiled with `-DFUNCTIONAL -DUNIT_DELAY=#1`: one time unit of
-delay per cell, no timing checks, no SDF. These runs prove function, not timing.
+delay per cell, no timing checks, no SDF. These runs check function; the SDF runs below check timing.
 Runs recorded as zero-delay before 2026-10-21 used the same setting (DECISIONS.md
 REF-06). A synthesis-netlist run takes about 29 minutes per image
 (docs/evidence/gls_2d81b63/gls_10img_results.txt).
