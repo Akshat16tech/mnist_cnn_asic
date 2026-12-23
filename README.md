@@ -18,7 +18,7 @@ Signed off here means all of the following, each with its evidence folder under 
 - The RTL gives the INT8 model's digit on all 10,000 test images, and the routed netlist with signoff SDF gives the right digit on 50 images at max_ss and the same 50 at min_ff, with 0 X reads by the host. The 4 reset-release warnings at min_ff were simulator errors: it read the SDF recovery limits with the wrong sign (f9f7149). A sweep of 17 reset release times gives the right digit and no X reads at every one.
 - Synthesis and routed netlists: miter UNSAT with a SAT canary (equivalence_s2b_2026-10-29). RTL to synthesis: 6,092 register-cut checks; the first pass left 55 undecided (equivalence_s2b_2026-10-29/rtl_to_synthesis/run17.log:51), ABC iprove on each one left 18 (equivalence_s2b_2026-10-29/README.md:15), and case splits closed those 18 (equiv_casesplit_s2b_2026-11-22, equiv_casesplit2_1452_s2b_2026-11-24, equiv_casesplit2_1454_1462_s2b_2026-11-24); the reset base case was last run on 2026-10-05, on the earlier synthesis netlist 027c3a48 (rtl_netlist_equiv_2026-10-05).
 
-What it does not cover is listed, worst first, under Known limits below.
+What it does not cover is listed under Known limits below.
 
 ## Read in this order
 
@@ -101,7 +101,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 - Coverage was closed with real test images that saturate each layer, picked with the golden model (D-053).
 - Six retracted claims are kept with their corrections as REF-01 to REF-06 in docs/DECISIONS.md.
 
-## Known limits, worst first
+## Known limits
 
 1. SRAM timing at the SS and FF corners comes from estimate libraries (the TT library scaled by 1.93 and 0.62); the SRAM was never characterized at SS or FF. The tightest SRAM path is setup from dout at +1.8718 ns at max_ss; with the SS estimate arcs doubled it is still +1.0904 ns (LIM-01).
 2. The cold corner ss_n40C_1v60 is outside the 9 and fails setup by 1.0869 ns at 15.5 ns. Operation at -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the host latency of the SDC (DEC-21). That hold is on an input-to-register path (RESULTS.md, timing per corner) and does not change at 16.6 ns (cold_16p6_s2b_2026-12-20/README.md:4); with the host latency measured at the cold corner, input hold is +1.6529 ns and the worst hold is +0.8136 ns, register to register (cold_host_model_s2b_2026-11-20/README.md:8).
