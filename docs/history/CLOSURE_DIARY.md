@@ -1,6 +1,6 @@
 # Closure diary
 
-> History file: numbers belong to the run or date they name and are not current. Current floorplan: docs/FLOORPLAN.md; current signoff: p63_19ns_eco at 19 ns (docs/evidence/signoff_audit_2026-10-13).
+> History file: numbers belong to the run or date they name and are not current. The current floorplan is in docs/FLOORPLAN.md, and current results are in docs/RESULTS.md.
 
 One entry per plan phase: what was believed, what was run, what the numbers said and what
 was chosen. Every number in the tables cites a tracked file; ledger rows are in
