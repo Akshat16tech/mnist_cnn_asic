@@ -128,7 +128,7 @@ What the DEF says. `canonical_v6_rszcorners`,
 `u_rstbuf_conv` was the one deliberately sized up for the heaviest fanout and
 ended weaker than `u_rstbuf_axi`, which became `clkbuf_16`.
 
-Why. The flag prevented deletion, not resizing. `RSZ_DONT_TOUCH_LIST` was
+Why. The flag only prevents deletion; the resizer can still change the size of a cell. `RSZ_DONT_TOUCH_LIST` was
 `null` in all 28 runs on disk until 2026-09-06, so the instances were
 unprotected in every run that exists.
 
@@ -277,7 +277,7 @@ The arithmetic. `sky130_sram_1kbyte_1rw1r_8x1024_8` is `SIZE 455.3 BY
 
 | Option | Macros | Macro area | Verdict |
 |---|---|---|---|
-| Resident in SRAM | 9 + 15 = 24 | 4.878 mm^2 | Impossible. Core is 4.580 mm^2, die is 4.840 mm^2. The macros do not fit before a single standard cell is placed. |
+| Resident in SRAM | 9 + 15 = 24 | 4.879 mm^2 | Impossible. Core is 4.580 mm^2, die is 4.840 mm^2. The macros do not fit before a single standard cell is placed. |
 | Standard-cell ROM | 9 | 1.829 mm^2 | What the design had. 272,625 um^2 combinational, about 40,000 nand2 equivalents of ROM, and detailed routing that never completed. |
 | Ping-pong cache | 9 + 2 = 11 | 2.236 mm^2 | Chosen. |
 
@@ -409,7 +409,7 @@ honour.
 ## DEC-04  One conv engine serves both conv layers
 
 `img_base_addr`, `chan_stride`, `img_rd_addr` widened from 10 to 13 bits so the
-same engine can read `feature_buffer` for conv2, not just `image_buffer` for
+same engine can read `feature_buffer` for conv2 and `image_buffer` for
 conv1. `plane_width` became a runtime input, replacing a compile-time
 `IMG_WIDTH` parameter that was hardcoded to 28 and therefore wrong for conv2's
 13x13 feature map. `bank_sel` added so one read interface can target either
@@ -644,7 +644,7 @@ The layout of record is p119_final_t1550_s2b at 15.5 ns, tag `signoff-15p5ns-s2b
 The synthesis netlist is sha16 a0bf2e0802fbd65d, the final netlist 23871c2910780f15
 and the GDS 1fcb24d6a591cd39 (drc_record_s2b_2026-11-20/EXTERNAL.txt:3). That layout, the
 RTL it was built from and the two SDC files (syn/constraints_t1550.sdc,
-syn/constraints_pnr_t1550.sdc) do not change in this version.
+syn/constraints_pnr_t1550.sdc) do not change in this version. The RTL tree of record is 568846fc4e874b8c, the same at both signoff tags. HEAD has tree 068e4c166492f331, which differs only in the comments of rtl/mac/mac_array.v (3fd221f) and in the file mode of rtl/README.md (bb728eb). The RTL and the two SDC files get no more edits in this version, comments included. Tool runs that only read the layout are still allowed.
 
 Testbenches, CI, scripts and documents can still change. So can what-if analyses kept in
 their own files, such as a separate SDC, an ECO tried in memory or a copy of a netlist. New
