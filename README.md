@@ -24,7 +24,7 @@ What it does not cover is listed, worst first, under Known limits below.
 
 1. This page.
 2. docs/RESULTS.md, the signoff checklist and every result, each with its evidence folder.
-3. docs/VERIFY.md, the file and line behind each headline number, and a block that checks them in seconds.
+3. docs/VERIFY.md, a list of claims with the file and line behind each, and a block that checks them. The 10,000-image RTL run, DRC and XOR are not in that list.
 4. docs/DECISIONS.md, the short decision table, then the decisions, retractions (REF) and limits (LIM) in full.
 5. docs/WAIVERS.md, what is open or bounded, with the bound.
 
@@ -75,7 +75,6 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 - SDF gate-level simulation of the routed netlist on 50 images at max_ss and the same 50 at min_ff, 100 of 100 matches, 0 X reads, 0 timing violations from the checks this set-up applies (no SRAM checks, no reset recovery or removal); at a 12 ns clock the same set-up reports 71,046 violations, so the check can fail. With those checks applied, a 40-run sample matches 40 of 40 and reports 4 reset-release violations at min_ff (W-GLS-RST).
 - Equivalence: synthesis to routed netlist UNSAT with a one-gate canary that is SAT; RTL to synthesis 6,092 of 6,092 checks proven; the last 6, bits 28 to 33 of one multiplier product at one constant, needed a second case split.
 - Bound assertions with canaries, shadow checkers that fail CI on a mismatch, 9 of 9 injected faults caught, a randomized host with AXI timing skew on 50 images, a 4-state X check on 50 images, random power-up state, 13 directed host tests, and line 113/125 (90.4 %), toggle 8,120/9,412 (86.3 %), branch 247/252 (98.0 %) and expression 85/90 (94.4 %) coverage on 5 images, with every low-hit line explained (docs/VERIFICATION.md).
-- Every headline number above can be checked against the file the tool wrote, in a few seconds, with the block in docs/VERIFY.md.
 
 ## Problems I found on the way
 
@@ -127,4 +126,4 @@ bash scripts/get_mnist.sh            # MNIST test set, sha256-checked
 bash scripts/flow/quickstart.sh /tmp/qs   # lint, AXI proof, AXI test and one image on the RTL, under a minute
 ```
 
-docs/VERIFY.md checks every headline number against its record in a few seconds. Rebuilding the layout of record takes hours and runs in two stages, the flow and then the post-route ECO (docs/REPRODUCE.md); in the checked rebuild the netlists, ODB, DEF and SDC are byte-identical, the GDS differs only in dates and Magic's cell-name prefix, and 288 of 289 metrics are equal (rebuild_compare_s2b_2026-11-18); a second rebuild inside the container image matched 284 of 289, the 5 that differ all LVS counts from identical LVS inputs (rebuild_compare_s2b_2026-11-28/README.md:19). The earlier 19 ns layout is rebuilt from tag `signoff-19ns-2026-10-15` with `bash scripts/reproduce_19ns.sh WORKDIR`.
+Rebuilding the layout of record takes hours and runs in two stages, the flow and then the post-route ECO (docs/REPRODUCE.md); in the checked rebuild the netlists, ODB, DEF and SDC are byte-identical, the GDS differs only in dates and Magic's cell-name prefix, and 288 of 289 metrics are equal (rebuild_compare_s2b_2026-11-18); a second rebuild inside the container image matched 284 of 289, the 5 that differ all LVS counts from identical LVS inputs (rebuild_compare_s2b_2026-11-28/README.md:19). The earlier 19 ns layout is rebuilt from tag `signoff-19ns-2026-10-15` with `bash scripts/reproduce_19ns.sh WORKDIR`.
