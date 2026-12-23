@@ -3,7 +3,7 @@ set -euo pipefail
 REPO="$(git rev-parse --show-toplevel)"
 CFG="$REPO/pnr/openlane/config_final_t1550.json"
 FAIL=0
-echo "=== source provenance check ==="
+echo "check_sources: checking source provenance"
 OUTSIDE=$(python3 - "$CFG" "$REPO" <<'PY'
 import json, sys, os
 cfg, repo = sys.argv[1], os.path.realpath(sys.argv[2])
@@ -30,4 +30,4 @@ if [ "$FAIL" -eq 0 ]; then
   echo "$C" > "$REPO/docs/CANONICAL_COMMIT"
   echo "PASS  commit=${C:0:12}  tag=$T"; exit 0
 fi
-echo "=== signoff BLOCKED ==="; exit 1
+echo "check_sources: provenance check failed, signoff blocked"; exit 1
