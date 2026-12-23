@@ -138,7 +138,7 @@ async def test_accumulation(dut):
 
 # ------------------------------------------------------------------
 # TEST 4: Clear resets to zero, no stale product
-# en must stay HIGH throughout -- this MAC pipeline has no gated-clock stage,
+# en must stay HIGH throughout: this MAC pipeline has no gated-clock stage,
 # so en directly controls whether the pipeline registers advance each cycle.
 # Keep en=1 always. Fill pipeline, let it fully drain (8 cycles),
 # then clear with zeros and drain again. Result must be 0.
