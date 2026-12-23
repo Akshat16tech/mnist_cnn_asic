@@ -42,7 +42,7 @@ class GoldenMac:
 
     def step(self, weight, act, valid_in, clear, bias):
         # CRITICAL: accumulator/valid_out must latch the PRE-edge (old)
-        # s3_acc/s3_valid -- in the real always-block, every RHS uses
+        # s3_acc/s3_valid: in the real always-block, every RHS uses
         # values from BEFORE this edge (non-blocking assignment
         # semantics). Capture these BEFORE any stage updates below.
         old_s3_acc = self.s3_acc
