@@ -1,4 +1,3 @@
-# ============================================================
 # test_mac_unit.py: isolated pipeline verification for mac_unit.v
 #
 # Goal: feed a known 9-tap MAC sequence (mimicking one Conv1 filter's
@@ -8,7 +7,6 @@
 #
 # This isolates whether mac_unit.v itself is correct, independent of
 # every other block that could otherwise be blamed.
-# ============================================================
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, ClockCycles, ReadOnly
