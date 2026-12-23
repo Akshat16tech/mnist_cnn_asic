@@ -28,6 +28,9 @@ What it does not cover is listed, worst first, under Known limits below.
 4. docs/DECISIONS.md, the short decision table, then the decisions, retractions (REF) and limits (LIM) in full.
 5. docs/WAIVERS.md, what is open or bounded, with the bound.
 
+IDs such as DEC-20, LIM-03, W-SLEW and D-072 are explained in
+docs/GLOSSARY.md.
+
 For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTATION, VERIFICATION, MODEL, REPRODUCE, TOOLS, OPEN_SOURCE_LIMITS, REDESIGN, BRINGUP and GLOSSARY under docs/. The working records are docs/journal/DEBUG_JOURNAL.md, docs/journal/PROBLEMS_SOLVED.md and docs/evidence, one folder per measurement; pages for the earlier 19 ns layout are docs/history/RESULTS_19ns_p63.md and docs/history.
 
 ## Numbers
