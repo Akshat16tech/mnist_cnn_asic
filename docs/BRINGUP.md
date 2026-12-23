@@ -29,12 +29,12 @@ A part passes at a given period and supply when, on every image run, done arrive
 
 ## Order on the bench
 
-1. Supply current with the clock stopped and rst high. The nom_tt estimate for leakage is 0.2096 mW (lowpower_case_s2b_2026-11-22).
+1. Supply current with the clock stopped and rst high. The nom_tt estimate for leakage at 25 C is 0.2096 mW. The SRAMs make up 0.2094 mW of it, counted at twice the library value; the library gives 0.1047 mW for them (lowpower_case_s2b_2026-11-22).
 2. Start the clock at 20 ns, duty cycle between 45 and 55 % (the range timed in sta_host_duty_s2b_2026-11-19). Hold rst high for at least 10 clocks with the clock running, then release it; the design leaves reset 2 clocks later.
 3. Read 0x4, 0x0 and 0xC. All three should read 0, which shows the AXI read path works before anything else is tried.
 4. Run image 0 by the host sequence. Expect done and digit 7.
 5. Run the 10,000 test images and compare every digit with the golden model.
-6. Measure supply current during a run against the simulated 41.159 mW average at nom_tt (activity_power_s2b_2026-11-18).
+6. Measure supply current during a run against the simulated 41.159 mW average at nom_tt (activity_power_s2b_2026-11-18). The SRAM library sets 26.862 mW of it, a fixed energy per clock, so a lower reading is not by itself a fault.
 7. Step the period down from 20 ns in 0.5 ns steps at 1.60, 1.80 and 1.95 V, and record the first failing period at each. Static timing puts zero setup slack at 14.7466 ns at max_ss (DEC-20). Operation at -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the host latency of the SDC (DEC-21).
 
 ## When a part fails
