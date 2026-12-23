@@ -71,7 +71,7 @@ inside the block, so a host on another clock needs a synchronizer outside it.
 rst is active high and asynchronous at the pin. It drives only the SET_B pins of the
 two flops in u_rst_sync, which both go to 1; rst_synced falls on the second clock edge
 after rst is released, and it is the only reset the rest of the block sees
-(reset_synchroniser_s2b_2026-11-17). The minimum rst pulse width is not specified.
+(reset_synchroniser_s2b_2026-11-17). The minimum rst pulse width is not specified. The release of rst is not timed against clk, and no safe window around the clock edge is specified (WAIVERS.md, W-RSTSYNC).
 
 One supply, 1.8 V nominal, timed from 1.60 to 1.95 V at the 9 corners. Operation at
 -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the
