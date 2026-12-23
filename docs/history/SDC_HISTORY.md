@@ -1,6 +1,6 @@
 # SDC history
 
-> History file: numbers belong to the run or date they name and are not current. Current signoff: p63_19ns_eco at 19 ns (docs/evidence/signoff_audit_2026-10-13).
+> History file: numbers belong to the run or date they name and are not current. The current SDC is described in docs/CONSTRAINTS.md, and current results are in docs/RESULTS.md.
 
 Full text of the two SDC files as they stood at commit bc996bb (period set to 19 ns, the signed-off
 run p63_19ns_eco), moved here on 2026-10-08 when their comments were shortened. The live lines did not
