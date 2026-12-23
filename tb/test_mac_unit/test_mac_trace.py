@@ -1,9 +1,7 @@
-# ============================================================
 # test_mac_trace.py: raw internal-signal trace, no golden model.
 # Prints s1/s2/s3/accumulator/valid_out every cycle so we can
 # verify by eye instead of trusting a hand-derived shadow model.
 # Uses only 2 taps to keep the arithmetic trivially checkable.
-# ============================================================
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, ClockCycles
