@@ -7,7 +7,7 @@ corners, with the corner named), DRC/LVS, wirelength, and why it stopped.
 
 Termination is derived from the presence/absence of state_out.json in the
 numbered step directories, NOT from error.log. Rationale: Step.start() writes
-state_in.json before run() and state_out.json after, so a step that raised --
+state_in.json before run() and state_out.json after, so a step that raised,
 including a DeferredStepError from a Checker, leaves a directory with no
 state_out.json. error.log is only reported as corroboration, never used to
 decide the failing step.
