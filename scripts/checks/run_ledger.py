@@ -46,16 +46,14 @@ CORNER_SEP = "__corner:"
 MISSING = object()
 
 
-# --------------------------------------------------------------------------- #
 # metric map. Each entry: (column, [candidate metric base names], aggregate)
 # aggregate: "min" for slacks (worst = most negative), "max" for counts,
 #            "first" for scalars that do not vary by corner.
 # Run with --dump-metric-names to see the actual keys your build emits and
 # extend these lists rather than guessing.
-# --------------------------------------------------------------------------- #
 
 METRIC_MAP: List[Tuple[str, List[str], str]] = [
-    # --- geometry -------------------------------------------------------- #
+    # geometry
     ("die_area_um2",         ["design__die__area"],                          "first"),
     ("core_area_um2",        ["design__core__area"],                         "first"),
     ("inst_area_um2",        ["design__instance__area"],                     "first"),
@@ -63,7 +61,7 @@ METRIC_MAP: List[Tuple[str, List[str], str]] = [
     ("macro_area_um2",       ["design__instance__area__macros"],             "first"),
     ("utilization",          ["design__instance__utilization"],              "first"),
     ("utilization_stdcell",  ["design__instance__utilization__stdcell"],     "first"),
-    # --- cells ----------------------------------------------------------- #
+    # cells
     ("inst_count",           ["design__instance__count"],                    "first"),
     ("stdcell_count",        ["design__instance__count__stdcell"],           "first"),
     ("macro_count",          ["design__instance__count__macros"],            "first"),
@@ -78,14 +76,14 @@ METRIC_MAP: List[Tuple[str, List[str], str]] = [
     ("diode_count",          ["design__instance__count__class:antenna_cell"], "first"),
     ("displacement_max_um",  ["design__instance__displacement__max"],        "first"),
     ("displacement_mean_um", ["design__instance__displacement__mean"],       "first"),
-    # --- synthesis / lint ------------------------------------------------ #
+    # synthesis / lint
     ("unmapped_cells",       ["design__instance_unmapped__count"],           "max"),
     ("synth_check_errors",   ["synthesis__check_error__count"],              "max"),
     ("inferred_latches",     ["design__inferred_latch__count"],              "max"),
     ("lint_errors",          ["design__lint_error__count"],                  "max"),
     ("lint_warnings",        ["design__lint_warning__count"],                "max"),
     ("lint_timing_ctor",     ["design__lint_timing_construct__count"],       "max"),
-    # --- timing: slacks (worst across corners) --------------------------- #
+    # timing: slacks (worst across corners)
     ("setup_ws_ns",          ["timing__setup__ws"],                          "min"),
     ("setup_wns_ns",         ["timing__setup__wns"],                         "min"),
     ("setup_tns_ns",         ["timing__setup__tns"],                         "min"),
@@ -94,7 +92,7 @@ METRIC_MAP: List[Tuple[str, List[str], str]] = [
     ("hold_wns_ns",          ["timing__hold__wns"],                          "min"),
     ("hold_tns_ns",          ["timing__hold__tns"],                          "min"),
     ("hold_r2r_ws_ns",       ["timing__hold_r2r__ws"],                       "min"),
-    # --- timing: counts (worst across corners) --------------------------- #
+    # timing: counts (worst across corners)
     ("setup_vio",            ["timing__setup_vio__count"],                   "max"),
     ("setup_r2r_vio",        ["timing__setup_r2r_vio__count"],               "max"),
     ("hold_vio",             ["timing__hold_vio__count"],                    "max"),
@@ -107,7 +105,7 @@ METRIC_MAP: List[Tuple[str, List[str], str]] = [
     ("unannotated_nets",     ["timing__unannotated_net__count"],             "max"),
     ("floating_nets",        ["timing__drv__floating__nets"],                "max"),
     ("floating_pins",        ["timing__drv__floating__pins"],                "max"),
-    # --- route ----------------------------------------------------------- #
+    # route
     ("grt_wirelength_um",    ["route__wirelength__estimated"],               "first"),
     ("drt_wirelength_um",    ["route__wirelength"],                          "first"),
     ("wirelength_max_um",    ["route__wirelength__max"],                     "first"),
@@ -120,7 +118,7 @@ METRIC_MAP: List[Tuple[str, List[str], str]] = [
     ("antenna_vio",          ["route__antenna_violation__count"],            "max"),
     ("antenna_nets",         ["antenna__violating__nets"],                   "max"),
     ("antenna_pins",         ["antenna__violating__pins"],                   "max"),
-    # --- signoff --------------------------------------------------------- #
+    # signoff
     ("magic_drc",            ["magic__drc_error__count"],                    "max"),
     ("klayout_drc",          ["klayout__drc_error__count"],                  "max"),
     ("illegal_overlaps",     ["magic__illegal_overlap__count"],              "max"),
@@ -131,13 +129,13 @@ METRIC_MAP: List[Tuple[str, List[str], str]] = [
     ("xor_diff",             ["design__xor_difference__count"],              "max"),
     ("disconnected_pins",    ["design__disconnected_pin__count"],            "max"),
     ("crit_disconn_pins",    ["design__critical_disconnected_pin__count"],   "max"),
-    # --- power / PDN ----------------------------------------------------- #
+    # power / PDN
     ("power_total_w",        ["power__total"],                               "first"),
     ("power_leakage_w",      ["power__leakage__total"],                      "first"),
     ("pdn_vio",              ["design__power_grid_violation__count"],        "max"),
     ("ir_drop_worst_v",      ["design_powergrid__drop__worst",
                               "ir__drop__worst"],                            "first"),
-    # --- flow aggregates ------------------------------------------------- #
+    # flow aggregates
     ("design_violations",    ["design__violations"],                         "max"),
     ("flow_errors",          ["flow__errors__count"],                        "max"),
     ("flow_warnings",        ["flow__warnings__count"],                      "max"),
@@ -164,9 +162,7 @@ CONFIG_COLS = [
 ]
 
 
-# --------------------------------------------------------------------------- #
 # helpers
-# --------------------------------------------------------------------------- #
 
 def read_json(path: str):
     try:
@@ -228,9 +224,7 @@ def ol_slug_to_id_map(flow_name: str) -> Dict[str, str]:
     return m
 
 
-# --------------------------------------------------------------------------- #
 # run scanning
-# --------------------------------------------------------------------------- #
 
 def is_run_dir(path: str) -> bool:
     return os.path.isdir(path) and (
@@ -450,9 +444,7 @@ def wall_seconds(run_dir: str, recs) -> str:
     return "%.0f" % max(0.0, latest - min(times))
 
 
-# --------------------------------------------------------------------------- #
 # row build
-# --------------------------------------------------------------------------- #
 
 def build_header(extra_config: List[str]) -> List[str]:
     cols = ["run", "run_path", "openlane_version", "flow"]
