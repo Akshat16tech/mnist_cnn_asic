@@ -118,6 +118,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 13. 1.40 V is not claimed: at ss_100C_1v40 setup fails by 5.2999 ns, TNS -224.6143 ns (logic only; the SRAM library stays at 1.60 V) (sta_supply_1v40_s2b_2026-12-23).
 14. The block's own timing library shows more hold slack at the inputs than the flat layout. A parent chip should keep up to 0.4241 ns of extra input hold margin (W-BLOCKLIB).
 15. The gate-level simulator cannot check reset recovery and removal on this design. Release at the SET_B pins rests on the synchroniser structure (W-RSTSYNC); the deassert after it is timed at 9 corners (LIM-03).
+16. In gate-level simulation the testbench sets one flop, _29394_ (base_r[0]), to a known value during reset. The flop powers up X and its input logic feeds back on itself, so the simulator cannot clear the X; without this, all 31 images tried read X (gls_sdf_50img_s2b_2026-11-23). A real flop starts at 0 or 1, and image 0 gives the right digit with either start value (gls_checks_rerun_s2b_2026-12).
 
 What I would do differently, and the next version, are in docs/REDESIGN.md. How each step compares with a commercial signoff flow is in docs/OPEN_SOURCE_LIMITS.md.
 
