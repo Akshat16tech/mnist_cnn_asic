@@ -10,7 +10,7 @@
 # Both must be on PATH. With RUN_EQY true and either missing, the step raises
 # FileNotFoundError and stops the flow; it does not skip.
 #
-# Already present on this machine and NOT installed here:
+# Already present on this machine and not installed here:
 #   yosys 0.65+57      /usr/local/bin/yosys
 #   sby                /usr/local/bin/sby          (needed by the sby strategies)
 #   yosys-smtbmc       /usr/local/bin/yosys-smtbmc
@@ -35,12 +35,12 @@ sudo make install          # installs /usr/local/bin/eqy + share/yosys plugins
 # OpenLane invokes it by that exact name.
 sudo install -m 755 examples/spm/formal_pdk_proc.py /usr/local/bin/eqy.formal_pdk_proc
 
-echo "=== verify"
+echo "checking the installed tools"
 command -v eqy
 command -v eqy.formal_pdk_proc
 eqy --help | head -2
 
-echo "=== smoke test against this PDK's cell models"
+echo "smoke test against this PDK's cell models"
 PDK_MODELS=$(python3 -c "
 import json,glob
 r=sorted(glob.glob('$HOME/mnist_cnn_asic/pnr/openlane/runs/*/resolved.json'))[-1]
