@@ -21,9 +21,9 @@ These are conv2-window powers, not energy per inference. The per-inference figur
 | 11 | 6 | 7.1592 | 1.3771 | 5.7705 | 26.8623 | 41.1690 | 14.3067 | 0e0811a963a03df1 | 8cdb04b921e398cd |
 | 61 | 8 | 7.1608 | 1.3806 | 5.7705 | 26.8623 | 41.1739 | 14.3116 | 59c5755923f4deea | e8c52e480f5993df |
 
-Total: 40.8392 to 41.1739 mW, spread 0.82% over the 7 digits.
+Total: 40.8392 to 41.1739 mW, spread 0.82% over seven images. Images 1 and 2 give the same power, so there are six distinct values.
 Macro (SRAM): 26.8623 to 26.8623 mW, spread 0.000%. The SRAM liberty charges internal power on every clock edge, so this term is set by the clock, not by the digit.
-Total minus macro: 13.9770 to 14.3116 mW, spread 2.39%. This is the part that depends on the image.
+With data activity at zero the design takes 39.6744 mW (lowpower_idle_s2b_2026-11-21/idle.log), so the part that depends on the image is 1.1649 to 1.4995 mW, a spread of 28.7%. Total minus macro, 13.9770 to 14.3116 mW, also holds the clock power, 5.7705 mW in all seven.
 All 7 power logs end with TCL DONE, and vcd_sha.txt has a line for each of the 7 VCDs.
 
 ## Images 1 and 2 give the same window
