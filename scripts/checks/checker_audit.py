@@ -509,7 +509,7 @@ def compute_row(sid, cls, in_flow, resolved, metrics, exec_state) -> Dict[str, A
     # which List[str] in config_vars is the right one picks the wrong variable:
     # MAX_SLEW_VIOLATION_CORNERS = [''] does NOT fall through to ['*tt*'],
     # because [''] is truthy. [''] is documented (line 447) as the wildcard
-    # matching NO corners -- the gate is off at every corner, not narrowed.
+    # matching NO corners: the gate is off at every corner, not narrowed.
     globs: List[str] = []
     glob_var = ""
     glob_note = ""
