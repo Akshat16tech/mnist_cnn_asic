@@ -4,10 +4,7 @@
 >
 > Outcome: the routing failure left open in section 7 was traced on 2026-09-26 to the weight ROM synthesized into logic. With the weights moved to two SRAM banks, detailed routing converged (DEBUG_JOURNAL.md D-030, DECISIONS.md DEC-02).
 
-**Design:** `mnist_cnn_top` | **PDK:** sky130A (volare `0fe599b2`) | **Flow:** OpenLane 2.3.10, Classic
-**Scope:** 28 run directories, forensic analysis only - no runs launched for this investigation.
-**Date:** 2026-08-30 | **Revised:** 2026-09-06 (§3.2–§3.4, §7 item 1, Summary)
-**Applies to:** the design and runs up to 2026-08-29, before the RTL changes of 2026-09-23; current results are in docs/RESULTS.md.
+This study covers `mnist_cnn_top` on sky130A (volare `0fe599b2`) with the OpenLane 2.3.10 Classic flow. It reads 28 run directories and launched no new run. It is dated 2026-08-30 and was revised on 2026-09-06 (sections 3.2 to 3.4, section 7 item 1 and the Summary). It applies to the design and runs up to 2026-08-29, before the RTL changes of 2026-09-23; current results are in docs/RESULTS.md.
 
 ---
 
@@ -19,8 +16,8 @@ Stated first, because it bounds everything below.
   routing. There is no GDS, no signoff, no LVS-clean layout for the current floorplan.
 - **The routing failure cause is undetermined.** Seven candidate mechanisms were tested against
   on-disk evidence and eliminated. The remaining difference between routing and non-routing
-  configurations is **macro count (3 vs 9) confounded with macro-blocked layer fraction
-  (16–30% vs 40%)**. No run in the set varies one while holding the other.
+  configurations is macro count (3 vs 9) confounded with macro-blocked layer fraction
+  (16 to 30% vs 40%). No run in the set varies one while holding the other.
 - **The nine converged runs used a superseded macro configuration** (3 macros, empty abstracts
   replaced later at commit `9e03001`). They demonstrate the flow works; they do not demonstrate
   the current design works.
@@ -236,12 +233,12 @@ Between `canonical_v2` and `RUN_2026-08-29` the two terms move in opposite direc
 **Effective standard-cell utilization is not the discriminator.** The converged set spans
 0.1606 to 0.2405 and the failing set sits at 0.2046-0.2109, inside that range.
 
-**Supported:** the design converges at 3 macros and 15.8-29.5% blocked area, across
+What the runs support: the design converges at 3 macros and 15.8-29.5% blocked area, across
 stdcell utilizations from 0.16 to 0.24. It does not converge at 9 macros and 40.0% blocked,
 at 0.20-0.21.
 
-**Not established, and the real confound:** **macro count (3 vs 9) is inseparable from
-blocked fraction (<=29.5% vs 40.0%)**. Every three-macro run is below 30% blocked; both
+Not established, and the real confound: macro count (3 vs 9) is inseparable from
+blocked fraction (<=29.5% vs 40.0%). Every three-macro run is below 30% blocked; both
 nine-macro runs are at 40.0%. No run exists at 9 macros and low blocked fraction, or at 3
 macros and 40% blocked.
 
@@ -400,7 +397,7 @@ first in `config_vars`, reporting `*tt*` for the DRV checkers. Source shows
 `MAX_SLEW_VIOLATION_CORNERS = ['']` does not fall through to `['*tt*']` because `['']`
 is truthy. Fixed by resolving the variable chain the way `get_corner_wildcards()` does.
 
-**Final state:** 28 runs audited, **0 UNKNOWN**. Every checker in every run resolves to a
+Final state: 28 runs audited, 0 UNKNOWN. Every checker in every run resolves to a
 verdict traceable to a config value and a source line.
 
 The general failure was not skipping a read. It was selecting the most plausible candidate
