@@ -39,7 +39,7 @@ avoided here deliberately:
                                the chosen image actually puts the window maximum
                                in each of the 4 positions somewhere. Without it,
                                a degenerate image could pass while the RTL only
-                               ever looked at one sample -- which is exactly the
+                               ever looked at one sample, which is exactly the
                                defect the deleted max_pool.v had.
 """
 
@@ -72,7 +72,7 @@ def load_image(index):
 
 
 async def axi_write(dut, addr, data):
-    """Holds valids THROUGH the ready pulse -- the slave latches on
+    """Holds valids THROUGH the ready pulse: the slave latches on
     (awvalid && awready && wvalid && wready) and both readys are single-cycle.
     Dropping them early is the bug behind several 'every image predicts 5' runs."""
     await RisingEdge(dut.clk)
@@ -152,7 +152,7 @@ CAP = {}
 async def write_bus_monitor(dut, cap):
     """Bucket every feature_buffer write by fsm_state, keyed by the RTL's own
     address. Pool writes are identified by pool_wr_en_r, which is what actually
-    drives the write mux -- not by state alone, because the final pool write of
+    drives the write mux, not by state alone, because the final pool write of
     a phase can land as the state advances."""
     # The last output group of a conv phase drains a few cycles after
     # fsm_state has moved on, so a non-pool write shortly after a conv phase
@@ -226,7 +226,7 @@ def expected_pool(src, src_w, n_ch, out_w, ch_stride_in_src):
 
     src is keyed conv-style: addr = pixel*n_ch + ch  (pixel-major, channel-minor)
     result is keyed pool-style: addr = ch*out_w*out_w + prow*out_w + pcol
-    (channel-major -- pool_out_cnt is a plain contiguous counter incrementing
+    (channel-major: pool_out_cnt is a plain contiguous counter incrementing
     col fastest, then row, then channel)."""
     exp, argpos = {}, {}
     for ch in range(n_ch):
