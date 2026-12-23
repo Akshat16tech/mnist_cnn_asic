@@ -1,4 +1,4 @@
-"""fc_layer unit tests on the phase 2 interface: real weight_buffer (absolute
+"""fc_layer unit tests with a real weight_buffer (absolute
 address, 2 KB circular window) and real feature_buffer. Expected result is the
 raw accumulator, bias + sum(w*a), signed 32-bit; requant is in the FSM."""
 import random
