@@ -17,7 +17,7 @@ via `cd tb/test_top && make`.
 ### D-007: canonical_v2 replaces both historical runs
 Fresh PnR on commit `91ba5b2` (BUG-004-fixed RTL; BUG-004 is the max-pool path error that commit 91ba5b2 corrected) + committed config
 (`86767a7`). Result: setup WNS +4.909 ns, hold WNS +0.0918 ns, antenna 1/1,
-82,636 instances, 1.75 mm^2 die -- matches `antenna_fix_attempt`'s PPA
+82,636 instances, 1.75 mm^2 die, matches `antenna_fix_attempt`'s PPA
 almost exactly. The pooling correctness fix cost nothing in PPA.
 LVS/Magic DRC/KLayout DRC/route DRC all 0. This is the first canonical
 run this project has had.
@@ -182,7 +182,7 @@ consistent with `weight_rom`'s registered read", not a datapath fault. That
 attribution was backwards. The monitor is faithful. `rtl_w[i] == gold_w[i-1]`
 because *the RTL itself* is shifted by one, which is the real defect and is
 described below. The only part of that paragraph that held is that the unshifted
-compare cannot localise the 879. After five genuine measurement artifacts in two
+compare cannot localise the 879. After five measurement artifacts in two
 days I had formed a habit of reaching for "the checker is wrong" first, and applied
 it to the one trace that was telling the truth.
 
@@ -260,7 +260,7 @@ every case, the correct signature for a dropped sample in a max reduction. Three
 passing is the point: the suite discriminates rather than failing loudly on everything.
 
 The fault corrupted only 61 of 1352 POOL1 windows: 4.5%. A defect that narrow is
-invisible to argmax, which is exactly why this test had to exist. The injection was
+invisible to argmax, which is why this test had to exist. The injection was
 reverted and `rtl/` verified clean against `c50c5ee` before committing; the faulted
 `sim_build` was cleared so no stale binary can reproduce those failures.
 
@@ -289,7 +289,7 @@ The three exceptions removed were inert, and this was proven rather than assumed
 
 - `set_false_path -through [get_nets {u_rst_sync/sync_ff[0]}]`: the hierarchical name does not
   survive `SYNTH_HIERARCHY_MODE: flatten`. The port-based `set_false_path -from [get_ports rst]`
-  was already present alongside it in v1 and is what actually covers the reset tree; it is kept.
+  was already present alongside it in v1 and is what covers the reset tree; it is kept.
 - `set_multicycle_path 4 -setup` / `3 -hold`, `s1_weight` -> `s3_acc`: no such path exists.
   `mac_unit.v` has two register stages: `s1_weight` (:32) -> `s2_product <= s1_weight*s1_act`
   (:34) -> `s3_acc <= s3_acc + s2_product` (:38). Nothing both starts at `s1_weight` and ends at
@@ -311,7 +311,7 @@ was rejected as unproven: `sweep_32ns` never finished, has no `final/metrics.jso
 stops mid detailed-route at "70% with 9060 violations". The 32 in both files was uncommitted
 residue from `run_sweep.sh`'s `sed`, not a considered setting.
 
-Carry this caveat: `baseline_v3b`, also 30 ns and also v1, reports setup WNS -0.535 /
+`baseline_v3b`, also 30 ns and also v1, reports setup WNS -0.535 /
 hold WNS -0.160. It differs from canonical_v2 by using real macro views (`378a5d4`). 30 ns
 closes on canonical_v2's macro views and does *not* close on baseline_v3b's. Never quote a
 closure claim without naming the run.
@@ -373,10 +373,10 @@ That is the third gate found today that cannot report the state it exists to rep
 
 Two of the three fail always, one passes always. Both are the same defect: a gate whose
 output does not vary with the thing it measures. An alarm that always rings gets ignored,
-and the day it means something nobody notices, which is exactly how a check that had been
+and the day it means something nobody notices, which is how a check that had been
 "passing" for weeks turned out never to have run.
 
-Fixed. The check now asks the question that actually matters, not *is this module
+Fixed. The check now asks the question that matters, not *is this module
 defined twice*, but *did the flow pick the right one*:
 
     PnR -> _bb.v blackbox   (behavioural memories once synthesised as ~900k
@@ -434,7 +434,7 @@ Comparing `canonical_v2` against `canonical_v3_postfix` layer-by-layer, every la
 XORs to exactly zero once `canonical_v3_postfix` is shifted uniformly by +90 nm
 in X. Not "nearly zero", not "zero except on metal": zero, on every layer, under
 one single global translation. A design whose placement, routing, or synthesis had
-actually changed cannot produce that: a rigid whole-layout translation with no
+changed cannot produce that: a rigid whole-layout translation with no
 residual is a coordinate-frame difference, not a physical difference.
 
 *Root cause.* `MAGIC_ZEROIZE_ORIGIN: true` has been set in `config.json` continuously
@@ -446,7 +446,7 @@ now sets `FP_SIZING: "absolute"` with `DIE_AREA: "0 0 1500 1500"` and
 longer implicitly zero, so the same long-standing key became a real translation for
 the first time. The key did not change; the thing it operates on did.
 
-*Confidence: high.* Falsifier: if this were a genuine layout difference, the XOR
+*Confidence: high.* Falsifier: if this were a layout difference, the XOR
 residual would be non-zero on at least one layer under every candidate translation.
 A single global shift zeroing all layers simultaneously is not something a placement
 or routing delta can fake.
@@ -652,14 +652,14 @@ The remaining 6 are informational and are recorded so they are not re-investigat
   `feature_buffer`'s 8192 depth.
 - `pool_all_done` (`fsm_controller.v:223`): computed from four terms and referenced
   exactly once in the file: its own declaration. The pooling terminal condition is
-  derived and discarded; termination actually happens via `pool_total`. Dead logic,
+  derived and discarded; termination happens via `pool_total`. Dead logic,
   reads as a refactor leftover.
 
 *Confidence: high on the counts and locations*: taken directly from the lint log and
 confirmed by reading each cited line. *Confidence: high on Finding A's synthesis
 consequence*, since `bias_rom.v`'s presence in `VERILOG_FILES` and the absence of a
 `bias_rom_bb.v` are both directly checkable. *Not measured:* the actual area and timing
-cost of Finding A, which is exactly what Phase 1 must establish first.
+cost of Finding A, which is what Phase 1 must establish first.
 
 ### D-011: 2026-08-12, CLOSED (setup and hold met at 9 corners on the final layout, docs/evidence/sta_est_9corner_s2b_2026-10-30), Phase 1A's premise is wrong: the dividers are not on the critical path, `chan_cnt * chan_stride` is
 
@@ -730,7 +730,7 @@ Finding 2: the actual bottleneck is `conv_engine.v:109`.
 wire [12:0] chan_base_addr = img_base_addr + chan_cnt * chan_stride;
 ```
 
-`chan_stride` is a 13-bit *runtime port* from the FSM, so this synthesizes as a genuine
+`chan_stride` is a 13-bit *runtime port* from the FSM, so this synthesizes as a
 4x13 variable multiplier feeding a 13-bit adder: the carry ladder visible in the
 `[6..11]` slack ordering. But it only ever takes two values (`fsm_controller.v:173`:
 `assign conv_chan_stride = is_conv2_state_addr ? 13'd169 : 13'd0;`), so the product is
@@ -845,7 +845,7 @@ set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin Y [all_inputs]
 
 and its own header records the intent: *"ADDED set_driving_cell on all inputs (v1 assumed
 ideal drivers)."* `canonical_v2`'s zero hold violations were obtained under ideal input
-drivers. Modelling a real `inv_2` puts genuine transition time on the I/O paths, and the
+drivers. Modelling a real `inv_2` puts transition time on the I/O paths, and the
 AXI input hold checks fail: with one `set_input_delay 2.0` serving both min and max
 analysis, since there is no `-min`/`-max` split.
 
@@ -964,7 +964,7 @@ antenna checking is incomplete in both runs.
 | `PL_TARGET_DENSITY_PCT` / `FP_CORE_UTIL` / `DRT_OPT_ITERS` | 62 / 30 / 64 | 62 / 30 / 64 | yes |
 
 None of DIODE_INSERTION_STRATEGY, GRT_ANTENNA_MARGIN, or routing density is
-responsible: every one is identical. Diode count actually went *down* slightly
+responsible: every one is identical. Diode count went *down* slightly
 (20,009 -> 19,881), which is inconsistent with a weakened insertion strategy and consistent
 with a different routing solution.
 
@@ -1074,7 +1074,7 @@ relocated out of the ss corners and shrank by an order of magnitude: worst
 
 Hypothesis A: margin. `PL_RESIZER_HOLD_SLACK_MARGIN` is `0.1` and
 `GRT_RESIZER_HOLD_SLACK_MARGIN` is `0.05`. All three residuals (0.0837, 0.0607, 0.0015)
-are smaller than the 0.1 margin, so a repair that actually achieved that margin at
+are smaller than the 0.1 margin, so a repair that achieved that margin at
 these corners would have cleared them. *Weakened by its own evidence:* `nom_tt` finishes at
 +0.0020, not +0.1: the margin is not being achieved even where repair appears to have
 worked, so "margin too small" does not fit on its own.
@@ -1087,14 +1087,14 @@ the expected outcome. The tt corners bracket zero almost exactly: `nom_tt` +0.00
 *just* non-negative and stopping. *Falsifier:* set `RSZ_CORNERS` to the full corner list and
 re-run; if B is right the residuals clear, at some setup and area cost.
 
-> CORRECTED 2026-08-13 by D-013-C: read that before acting on this. Hypothesis B is
+> Superseded 2026-08-13 by D-013-C: read that before acting on this. Hypothesis B is
 > *directionally* right (corner selection is the cause) but wrong in mechanism, and the
 > falsifier stated above is a no-op that would have proved nothing. The resizer does not
 > optimize against "a single corner"; it optimizes against three (`nom_tt`, `nom_ss`,
 > `nom_ff`), and setting `RSZ_CORNERS` to the full nine-corner list would dedup straight
 > back to those same three. The reasoning above (inferring the mechanism from the shape of
-> the tt bracket rather than from the tool) is exactly the failure mode this journal keeps
-> recording. The measured mechanism and the experiment that actually bites are in D-013-C.
+> the tt bracket rather than from the tool) is the failure mode this journal keeps
+> recording. The measured mechanism and the experiment that bites are in D-013-C.
 
 Also observed, effect not verified: `TIMING_VIOLATION_CORNERS` is `['*tt*']` while
 `HOLD_VIOLATION_CORNERS` is `None`. If that filter governs what the violation checkers
@@ -1137,7 +1137,7 @@ ERROR  One or more deferred errors were encountered:
 ERROR  OpenLane will now quit.
 ```
 
-This is the first time hold has actually gated in this project. The mechanism is the
+This is the first time hold has gated in this project. The mechanism is the
 error/warning split in `openlane/steps/checker.py:530-585`: violations at corners matching
 the configured wildcards go to `err_violating_corner` and `raise DeferredStepError`;
 everything else goes to `warn_violating_corner` and is only warned about. v5 ran under the
@@ -1237,14 +1237,14 @@ Correction to D-013-A. Its falsifier ("set `RSZ_CORNERS` to the full corner list
 re-run") would have changed nothing: the dedup collapses the nine straight back to the
 same three `nom_*` representatives. Had it been run, a null result would have been read as
 "corner selection is not the cause", which is the opposite of the truth. The experiment that
-actually bites is:
+bites is:
 
 ```json
 "RSZ_CORNERS": ["max_tt_025C_1v80", "max_ss_100C_1v60", "max_ff_n40C_1v95"]
 ```
 
 which makes `max_*` the first-seen representative of each liberty set, putting the parasitics
-that actually produce the violations in front of the resizer.
+that produce the violations in front of the resizer.
 
 A second, independent cause: estimated vs extracted parasitics. The resizer runs on
 `estimate_parasitics -placement` (post-CTS) and `-global_routing` (post-GRT); signoff STA
@@ -1290,7 +1290,7 @@ Do not start either run before deciding what "done" means. After commit `ef4e8fb
 widened `TIMING_VIOLATION_CORNERS` to `["*tt*","*ss*","*ff*"]`, all seven residuals gate, so
 any re-run that does not clear every one of them fails the flow and produces no `final/`
 (the D-013-B outcome, harder). The widening is correct and should stay; it just means the
-next run has to actually fix hold rather than relocate it.
+next run has to fix hold rather than relocate it.
 
 ---
 
@@ -1331,7 +1331,7 @@ that distinguishes the failing corners is invisible to the resizer by constructi
 
 This retires D-013-C's Lever 1, not as "didn't help this time" but as *cannot help*.
 
-Methodological note: two null results, only one of which proves anything.
+Two null results, only one of which proves anything.
 
 D-013-A originally proposed setting `RSZ_CORNERS` to all nine corners. D-013-C showed that
 would dedup straight back to the same three `nom_*` representatives, so it would have
@@ -1346,7 +1346,7 @@ step's own `_env.tcl` and confirmed changed, before the outcome was interpreted.
 does "no change in the result" license the conclusion "this input does not control that
 output".
 
-The rule: a null result is evidence only if you can show the independent variable actually
+The rule: a null result is evidence only if you can show the independent variable
 changed at the point of use. Otherwise you have measured your own plumbing. This project
 has now produced five broken checkers and one no-op-experiment-narrowly-avoided; the
 difference each time was reading back the actual value rather than trusting the config.
@@ -1354,7 +1354,7 @@ difference each time was reading back the actual value rather than trusting the 
 Remaining levers, re-ranked after v6.
 
 1. A post-RCX hold repair pass, structurally the correct fix. It is the only candidate
-   that puts *extracted* parasitics in front of the resizer, which is precisely the axis
+   that puts *extracted* parasitics in front of the resizer, which is the axis
    every corner-selection knob cannot reach. All seven residuals exist because the resizer
    optimised against estimates and signoff measured extraction; nothing that leaves that
    ordering intact can close the gap except by luck. Not attempted.
@@ -1430,7 +1430,7 @@ Cause, per the fix comment at `conv_engine.v:110-117`: `img_rd_bank` was declare
 but never driven, so it held its reset value 0 permanently. CONV2 therefore read
 feature_buffer bank 0 (CONV1's stale pre-pool activations) instead of bank 1,
 POOL1's actual output, regardless of `bank_sel`. CONV1 was unaffected because it
-sources from image_buffer, not feature_buffer, which is exactly the observed
+sources from image_buffer, not feature_buffer, which is the observed
 clean/broken split. Fixed by `assign img_rd_bank = bank_sel;` (combinational, not
 registered at each of the three img_rd_en/img_rd_addr sites, which would recreate
 a sync-drift bug between the three copies). Post-fix: `logs/0B_assert_check.log`
@@ -1472,7 +1472,7 @@ the output fanout was partitioned. (2) The three conv_bank_sel buffers sit in a
 ~90 um cluster (713-770 um in x) rather than near their three separate consumers,
 which is close to one driver with triple fanout.
 
-Root cause. `RESET_TREE.md`'s Honest limitation section already said the skew
+Root cause. `RESET_TREE.md`'s limitation section already said the skew
 was never constrained. The sharper statement: a documented intent with no SDC
 constraint is not an instruction to the tool, and the DEF shows the tool acting
 accordingly. `set_dont_touch` on all 12 instances added to `syn/constraints.sdc`;
@@ -1569,7 +1569,7 @@ the primary sources; the interpretation is not corroborated.
 Commit `fcc0720` is titled "findings document, GRT_ADJUSTMENT root cause, four
 hypotheses refuted". It has no message body, and the findings document it
 names has never been located: it is not `docs/FINDINGS.md` (absent), and this
-journal ended at D-019. What the commit actually contains, read 2026-08-27:
+journal ended at D-019. What the commit contains, read 2026-08-27:
 
 | file | content |
 |---|---|
@@ -1681,7 +1681,7 @@ macro LEF lacking `CAPACITANCE`. The LEF indeed has none (`grep -c` returns 0), 
 `sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib` carries 14 `capacitance`
 entries plus real `timing()` groups: `setup_rising` on `din0[7:0]`, `non_unate`
 on `dout0[7:0]`, both related to `clk0`. STA and the resizer read Liberty. The
-slew cause is unknown and the stated one is wrong. `ANTENNAGATEAREA` is genuinely
+slew cause is unknown and the stated one is wrong. `ANTENNAGATEAREA` is
 absent from the LEF and Liberty does not supply it, so the antenna checker has no
 gate area for 405 macro input pins: that gap stands.
 
@@ -1698,7 +1698,7 @@ is a bound, not a derived requirement.
 
 RTL freeze, verified. `bias_rom` registered (was `always @(*)` with an unused
 `clk`: the only zero-latency memory in the design and unmappable to any
-synchronous macro), `addr` narrowed 8 -> 7, `BIAS_HEX_DIR` now actually used, and
+synchronous macro), `addr` narrowed 8 -> 7, `BIAS_HEX_DIR` now used, and
 the bias preloader extended 5 -> 6 states to absorb the extra cycle. Also removed:
 `u_rstbuf_featbuf` (drove only `wire rst_unused`), `pool_last_ch` (read-side
 pooling termination, never read: `DESIGN_SUMMARY section 6.3` misnamed it
@@ -1832,7 +1832,7 @@ Result. `RUN_2026-08-29_00-51-54`, step 38:
 | met5 | 39.36% | 21.01% | 5,678 | 0 |
 | total | 68.60% | 28.00% | 301,158 | 0 |
 
-Max H and Max V are 0 on every layer -- no GCell anywhere exceeds capacity.
+Max H and Max V are 0 on every layer. No GCell anywhere exceeds capacity.
 Estimated wirelength 12,234,824 -> 6,102,953 um. `li1` demand, which was an
 unexplained 72,398 against zero capacity in the 3x3 run, is now 0.
 
@@ -1845,15 +1845,15 @@ Mechanism. The SRAM LEF blocks met1 and met2 as full-area rectangles
 (`RECT 0.62 0.62 454.68 445.84`) and met3 densely. A 3x3 grid therefore
 partitions the die into four cell regions joined only by two vertical and two
 horizontal corridors, and every net whose endpoints straddle a macro column must
-funnel through one. Moving the macros to the die edges -- 3 bottom, 3 top, 2
-left, 1 right -- leaves a single contiguous 1188 x 1203 um interior with no
+funnel through one. Moving the macros to the die edges, 3 bottom, 3 top, 2
+left, 1 right, leaves a single contiguous 1188 x 1203 um interior with no
 macro inside it and no forced crossings.
 
 How it was found. By parsing `after_grt.guide` from the failing run into
 per-200um-bucket met1/met2 segment density. All fifteen densest buckets fell in
 the four channels; the top three were channel intersections at (600,1400),
 (600,1200) and (1400,1200). Nothing in the cell field away from channels. GRT
-reports totals and the GUI shows a heatmap you cannot diff -- the guide file is
+reports totals and the GUI shows a heatmap you cannot diff. The guide file is
 routed geometry and parses in seconds.
 
 Nine hypotheses were refuted before this one. WSL memory ceiling (peak RSS
@@ -1861,14 +1861,14 @@ Nine hypotheses were refuted before this one. WSL memory ceiling (peak RSS
 least loaded layers); met5 saturation (39.36%, least loaded of all); hold-repair
 netlist bloat (3,900 buffers, essentially no dlygate); feature_buffer broadcast
 nets (~112,000 um of 12.2M); cell dispersion and the die shrink to 1700 um
-(capacity falls faster than demand -- D-025); macro-count reduction via D-F7
-(feature_buffer is already at minimum instance count -- D-026); and post-GRT
+(capacity falls faster than demand; D-025); macro-count reduction via D-F7
+(feature_buffer is already at minimum instance count; D-026); and post-GRT
 design repair (the run died at stage 38, two steps before the stage 40 repair it
 was meant to test).
 
 Detailed routing is a separate, unsolved problem. DRT reports 270,834
 violations at iteration 4 of a possible 64, converging at ~3% per iteration with
-iteration 2 regressing -- against `canonical_v4_restore`'s 32,882 -> 0 in eight.
+iteration 2 regressing, against `canonical_v4_restore`'s 32,882 -> 0 in eight.
 89% of violations are shorts: 155,663 on met1, 74,085 on met2, 12,298 on
 met3. Not spacing, not min-area.
 
