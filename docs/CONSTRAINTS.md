@@ -72,7 +72,7 @@ Output setup needs none: the library shows 0.0766 to 0.1735 ns less slack there 
 
 ## Left out of the SDC
 
-- One clock domain, so no generated clocks, clock groups or CDC exceptions.
+- One clock domain, so no generated clocks, clock groups or CDC exceptions. The only asynchronous input is rst, and it drives only the 2 SET_B pins of the synchroniser (reset_synchroniser_s2b_2026-11-17).
 - No multicycle paths and no false paths other than rst.
 - No source latency on clk itself; only vclk_host carries one, to model the host's clock.
 - No case analysis or mode constraints: the design has one functional mode and no scan (DFT is not inserted).
