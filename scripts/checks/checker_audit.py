@@ -7,7 +7,6 @@ threshold each one actually uses, and emit a verdict against a run's
 resolved.json plus the metrics on disk.
 
 WHY v2 EXISTS
--------------
 v1 inferred thresholds from the type of a checker's single config_var. That was
 wrong twice, and the tool caught both:
 
@@ -22,11 +21,10 @@ wrong twice, and the tool caught both:
 
 v2 does not infer. It calls MetricChecker.get_threshold() through a config shim
 backed by the run's own resolved.json, and reports UNKNOWN when that fails.
-A forensics tool that silently defaults to "disarmed" is the exact failure class
+An audit tool that defaults to "disarmed" is the exact failure class
 it exists to detect.
 
 SOURCE FACTS THIS RELIES ON (openlane/steps/checker.py, 2.3.10)
----------------------------------------------------------------
   line  99  MetricChecker.get_threshold(self) -> Optional[Decimal]
   line 106  threshold = self.get_threshold()
   line 108  if threshold is None:              -> check is skipped
@@ -35,11 +33,10 @@ SOURCE FACTS THIS RELIES ON (openlane/steps/checker.py, 2.3.10)
   line  79  deferred: ClassVar[bool] = True    -> default is deferred
   line 271  WireLength.get_threshold reads config["WIRE_LENGTH_THRESHOLD"]
 
-  NOTE: the generated docstring at line 92 says ">=" while the code at line 115
+  The generated docstring at line 92 says ">=" while the code at line 115
   says ">". They disagree. This script follows the CODE.
 
 VERDICTS
---------
   GATES                threshold resolved <= 0, no corner scoping. Any value
                        above it fires. (threshold 0 + strict > means >= 1.)
   GATES-NARROWLY       threshold resolved > 0. Fires only above that value.
@@ -52,7 +49,6 @@ VERDICTS
                        checker is disarmed. See the note column.
 
 KEY COLUMNS
------------
   masked      YES  the worst OUT-OF-SCOPE corner exceeds the threshold while
                    the worst IN-SCOPE corner does not. The run passed because
                    the violating corner was excluded by the glob, not because
@@ -497,7 +493,7 @@ def compute_row(sid, cls, in_flow, resolved, metrics, exec_state) -> Dict[str, A
     # The per-checker name comes from get_corner_variable() (line 474), which
     # rewrites TIMING_VIOLATION_CORNERS -> <TYPE>_VIOLATION_CORNERS. Guessing
     # which List[str] in config_vars is the right one picks the wrong variable:
-    # MAX_SLEW_VIOLATION_CORNERS = [''] does NOT fall through to ['*tt*'],
+    # MAX_SLEW_VIOLATION_CORNERS = [''] does not fall through to ['*tt*'],
     # because [''] is truthy. [''] is documented (line 447) as the wildcard
     # matching NO corners: the gate is off at every corner, not narrowed.
     globs: List[str] = []
@@ -546,7 +542,7 @@ def compute_row(sid, cls, in_flow, resolved, metrics, exec_state) -> Dict[str, A
     # what get_threshold() returns. checker.py's base get_threshold() yields 0
     # for these, so consulting the threshold alone reports GATES on a disarmed
     # checker. v1 had the mirror-image bug: it defaulted unrecognised types to
-    # REPORTS-ONLY. Both are the tool asserting what it did not measure.
+    # Report only. Both are the tool asserting what it did not measure.
     arming_off = False
     if arming is not None:
         raw_arm = resolved.get(arming_name, getattr(arming, "default", None))
