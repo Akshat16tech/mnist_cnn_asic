@@ -31,7 +31,7 @@ model/quantize.py does post-training quantization of mnist_model.pth:
 
 The MULT values are constants in rtl/control/fsm_controller.v (DECISIONS.md DEC-08).
 
-The input scale is fixed, not computed per image: FIXED_INPUT_SCALE = 0.02221643 in
+The input scale is one fixed value for every image: FIXED_INPUT_SCALE = 0.02221643 in
 common/mnist_input.py, produced by model/calibrate_input_scale.py. That module is the one
 input quantizer every testbench uses; its self-test matches the float32 torchvision path
 on all 256 pixel values (docs/evidence/input_quantizer_check.txt).
