@@ -4,7 +4,7 @@
 --post RUN_DIR: config keys missing from resolved.json. --check-keys CONFIG: deprecated or unknown keys."""
 import json, sys, glob, os
 
-# Keys that are NOT OpenLane Variables but are intercepted by migration code in
+# Keys that are not OpenLane Variables but are intercepted by migration code in
 # openlane/config/config.py, which force-writes other keys. Introspection cannot
 # see these, so they are declared here. Value is the human description of what
 # the migration actually does.
@@ -72,7 +72,7 @@ def check_duplicate_modules(cfg_path, flow="pnr"):
             continue
 
         want_suffix = DUAL_SOURCE[name][flow]
-        # The behavioural file is the one NOT ending in _bb.v, so match the
+        # The behavioural file is the one not ending in _bb.v, so match the
         # longest suffix first to stop ".v" matching "_bb.v".
         expected = [p for p in paths
                     if (p.endswith("_bb.v") if want_suffix == "_bb.v"
@@ -110,7 +110,7 @@ def check_dropped_keys(run_dir):
     dropped  = [k for k in cfg if k not in resolved]
 
     if dropped:
-        print(f"*** {len(dropped)} CONFIG KEYS SILENTLY DROPPED ***")
+        print(f"flow_guard: {len(dropped)} config keys dropped")
         for k in dropped:
             print(f"    {k} = {cfg[k]}")
     else:
@@ -121,7 +121,7 @@ def check_dropped_keys(run_dir):
 def _openlane_variables():
     """modern-name -> Variable, and deprecated-alias -> modern-name.
 
-    Read from the installed OpenLane so the table cannot drift from the tool.
+    Read from the installed OpenLane, so the table matches the tool.
     """
     from openlane.flows import Flow
     from openlane.config import universal_flow_config_variables
@@ -173,17 +173,17 @@ def check_keys(cfg_path):
         return 0
 
     if migration_hits:
-        print(f"*** {len(migration_hits)} KEY(S) TRIGGERING A HIDDEN MIGRATION ***")
+        print(f"flow_guard: {len(migration_hits)} key(s) trigger a hidden migration")
         for k in migration_hits:
             print(f"    {k} = {json.dumps(cfg[k])}")
             print(f"        -> {MIGRATIONS[k]}")
     if dep_hits:
-        print(f"*** {len(dep_hits)} DEPRECATED KEY(S) ***")
+        print(f"flow_guard: {len(dep_hits)} deprecated key(s)")
         for k in dep_hits:
             print(f"    {k} = {json.dumps(cfg[k])}")
             print(f"        -> resolves to {deprecated[k]}; write that name instead")
     if unknown_hits:
-        print(f"*** {len(unknown_hits)} UNKNOWN KEY(S) -- ACCEPTED AND IGNORED ***")
+        print(f"flow_guard: {len(unknown_hits)} unknown key(s), accepted and ignored")
         for k in unknown_hits:
             print(f"    {k} = {json.dumps(cfg[k])}")
             print(f"        -> not a variable in this OpenLane; it has NO effect")
