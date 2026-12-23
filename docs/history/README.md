@@ -18,3 +18,4 @@ are in docs/RESULTS.md.
 | pnr/config_die2400.json, pnr/config_die2600.json | Flow configs from the die-size runs of the 9-macro to 11-macro change | DEC-02 and LIM-06 measurements |
 | tb/test_single_image_trace.py | Single-image trace test from before the SRAM weights | DEBUG_JOURNAL.md D-008 and D-014 run it |
 | stale_tb_2026-09/ | test_conv and test_fc as they were before 2026-09. They drive ports that no longer exist | DECISIONS.md DEC-10; both engines have new tests in tb/ |
+| figures_19ns/ | 14 figures of the 19 ns layout p63_19ns_eco, and the scripts of the C figures and of L9 to L18 | Moved from docs/figures on 2026-12-23; docs/GLOSSARY.md points here |
