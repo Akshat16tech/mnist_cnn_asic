@@ -60,9 +60,7 @@ async def single_mac(dut, w, a):
 
     return from_signed32(dut.accumulator.value)
 
-# ------------------------------------------------------------------
 # TEST 1: Pipeline latency
-# ------------------------------------------------------------------
 @cocotb.test()
 async def test_pipeline_latency(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, unit="ns").start())
@@ -88,9 +86,7 @@ async def test_pipeline_latency(dut):
     assert valid_cycle is not None, "valid_out never asserted"
     dut._log.info(f"PASS test_pipeline_latency: valid_out at cycle {valid_cycle}")
 
-# ------------------------------------------------------------------
 # TEST 2: Single MAC, 3 * 4 = 12
-# ------------------------------------------------------------------
 @cocotb.test()
 async def test_single_mac(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, unit="ns").start())
@@ -99,9 +95,7 @@ async def test_single_mac(dut):
     assert result == 12, f"3*4 FAIL: expected 12, got {result}"
     dut._log.info(f"PASS test_single_mac: 3*4={result}")
 
-# ------------------------------------------------------------------
 # TEST 3: Accumulation, 9 inputs, golden reference
-# ------------------------------------------------------------------
 @cocotb.test()
 async def test_accumulation(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, unit="ns").start())
@@ -136,13 +130,11 @@ async def test_accumulation(dut):
     assert result == golden, f"Accumulation FAIL: expected {golden}, got {result}"
     dut._log.info(f"PASS test_accumulation: golden={golden} result={result}")
 
-# ------------------------------------------------------------------
 # TEST 4: Clear resets to zero, no stale product
 # en must stay HIGH throughout: this MAC pipeline has no gated-clock stage,
 # so en directly controls whether the pipeline registers advance each cycle.
 # Keep en=1 always. Fill pipeline, let it fully drain (8 cycles),
 # then clear with zeros and drain again. Result must be 0.
-# ------------------------------------------------------------------
 @cocotb.test()
 async def test_clear_no_stale(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, unit="ns").start())
@@ -184,9 +176,7 @@ async def test_clear_no_stale(dut):
     assert result == 0, f"Stale bug: expected 0, got {result}"
     dut._log.info(f"PASS test_clear_no_stale: accumulator=0 after clear")
 
-# ------------------------------------------------------------------
 # TEST 5: Negative weight x positive activation
-# ------------------------------------------------------------------
 @cocotb.test()
 async def test_negative_weight(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, unit="ns").start())
@@ -195,9 +185,7 @@ async def test_negative_weight(dut):
     assert result == -50, f"Neg weight FAIL: expected -50, got {result}"
     dut._log.info(f"PASS test_negative_weight: -5*10={result}")
 
-# ------------------------------------------------------------------
 # TEST 6: Negative x negative = positive
-# ------------------------------------------------------------------
 @cocotb.test()
 async def test_neg_x_neg(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, unit="ns").start())
@@ -206,9 +194,7 @@ async def test_neg_x_neg(dut):
     assert result == 63, f"Neg x Neg FAIL: expected 63, got {result}"
     dut._log.info(f"PASS test_neg_x_neg: -7*-9={result}")
 
-# ------------------------------------------------------------------
 # TEST 7: Random stress, 50 random single MACs
-# ------------------------------------------------------------------
 @cocotb.test()
 async def test_random_stress(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, unit="ns").start())
