@@ -60,6 +60,10 @@ tb/test_top runs mnist_cnn_top over AXI4-Lite with the real weight stream.
 | test_coverage_gaps | 3 | Unmapped and unaligned AXI addresses; saturation and the digits 8 and 9; every state and state change of the five state registers over one inference (written as JSON) |
 | test_layer_cycles | 1 | Clocks spent in each layer |
 | test_gls_list | 1 | The images in a list on a gate-level netlist; each digit must equal the golden digit |
+| test_back_to_back | 1 | Images one after another with no reset between them; each digit must equal the golden digit |
+| test_directed | 5 | Done pulse and back-to-back runs, slow polling, reset during a run, start while busy (the run is expected not to finish), and 0 written to the start bit |
+| test_directed2 | 8 | Short, long and paused weight streams, a pixel write while busy, saturation, boundary pixels, a small FC2 margin, and reset during load |
+| test_random_init | 1 | Images from a random power-up state |
 
 A 500-image run is `N_IMAGES=500 make`, about 20 s per image on Verilator
 (docs/evidence/regression_500_2026-09-23.log).
@@ -104,7 +108,7 @@ proved by a register cut, not by simulation (DECISIONS.md LIM-05).
 Synthesis mapping had no clock-period target. ABC ran the DELAY 3 recipe with the period placeholder `{D}` unfilled
 (yosys-synthesis.log line 5984 sources DELAY_3.abc, lines 6 and 13). Timing was closed in
 placement, CTS and routing.
-Yosys re-encoded six state registers to one-hot during synthesis (u_fsm.state, u_fsm.sub, u_conv.state, u_fc.state, and the counters pool_total and u_conv.num_channels_r), so in gate-level simulation those registers do not hold the RTL state values.
+Yosys re-encoded six state registers to one-hot during synthesis (u_fsm.state, u_fsm.sub, u_conv.state, u_fc.state, and the counters pool_total and u_conv.num_channels_r), so in gate-level simulation those registers do not hold the RTL state values. The default arm at rtl/control/fsm_controller.v:592 is written for the six 4-bit codes the RTL does not use. No test puts the one-hot netlist in an illegal code, so recovery from one without a reset is not shown.
 
 ## Rules
 
