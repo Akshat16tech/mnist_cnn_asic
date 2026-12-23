@@ -6,7 +6,7 @@ Classes: MAJOR is a real risk that is bounded but not closed. MINOR is bounded w
 
 ## Status on the layout of record, p119_final_t1550_s2b at 15.5 ns
 
-Layout of record p119_final_t1550_s2b at 15.5 ns. Each row gives the s2b value and its evidence folder under docs/evidence, or says that it was not re-measured. The 19 ns register, with p63_19ns_eco and older runs, is in docs/history/WAIVERS_19ns.md.
+Layout of record p119_final_t1550_s2b at 15.5 ns, GDS sha256 1fcb24d6a591cd39 (first 16). Each row gives the s2b value and its evidence folder under docs/evidence, or says that it was not re-measured. The 19 ns register, with p63_19ns_eco and older runs, is in docs/history/WAIVERS_19ns.md.
 
 | ID | s2b value | Evidence | Status on s2b |
 |---|---|---|---|
