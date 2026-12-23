@@ -30,7 +30,7 @@ A part passes at a given period and supply when, on every image run, done arrive
 ## Order on the bench
 
 1. Supply current with the clock stopped and rst high. The nom_tt estimate for leakage at 25 C is 0.2096 mW. The SRAMs make up 0.2094 mW of it, counted at twice the library value; the library gives 0.1047 mW for them (lowpower_case_s2b_2026-11-22).
-2. Start the clock at 20 ns, duty cycle between 45 and 55 % (the range timed in sta_host_duty_s2b_2026-11-19). Hold rst high for at least 10 clocks with the clock running, then release it; the design leaves reset 2 clocks later.
+2. Start the clock at 20 ns, duty cycle between 45 and 55 % (the range timed in sta_host_duty_s2b_2026-11-19). Hold rst high for 10 clocks with the clock running, a chosen length (docs/HOST_INTERFACE.md), then release it; the design leaves reset 2 clocks later.
 3. Read 0x4, 0x0 and 0xC. All three should read 0, which shows the AXI read path works before anything else is tried.
 4. Run image 0 by the host sequence. Expect done and digit 7.
 5. Run the 10,000 test images and compare every digit with the golden model.
