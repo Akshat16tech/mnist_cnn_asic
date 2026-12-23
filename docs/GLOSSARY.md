@@ -22,4 +22,5 @@
 | LIM | known limit | docs/DECISIONS.md |
 | D | dated debug entry | docs/journal/DEBUG_JOURNAL.md |
 | W- | signoff waiver | docs/WAIVERS.md |
-| C, L, S | figure number | docs/figures/FIGURES.md |
+| S | figure of the s2b layout | docs/figures/FIGURES.md |
+| C, L | figure of the 19 ns layout | docs/history/figures_19ns/FIGURES.md; L3 is in docs/figures/FIGURES.md |
