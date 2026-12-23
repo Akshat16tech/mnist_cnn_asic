@@ -13,11 +13,12 @@ folder; `MODULE=<file>` picks a test file other than the folder's default.
 |---|---|---|---|---|
 | tb/test_mac | Icarus | mac_unit | test_mac | 7 |
 | tb/test_mac_unit | Verilator | mac_unit | test_mac_trace | 1, plus 1 in test_mac_unit |
-| tb/test_axi | Icarus | axi_lite_slave | test_axi | 8 |
+| tb/test_axi | Icarus | axi_lite_slave | test_axi | 8, plus 4 in test_axi_protocol |
 | tb/test_weight_buffer | Verilator | weight_buffer | test_weight_buffer | 2 |
 | tb/test_conv | Verilator | conv_tb_top | test_conv | 5 |
 | tb/test_fc | Verilator | fc_tb_top | test_fc | 4 |
 | tb/test_pool | Verilator | mnist_cnn_top | test_pool | 5 |
+| tb/test_scoreboard | Verilator | mnist_cnn_top | test_scoreboard | 1 |
 
 test_mac covers pipeline latency, a single MAC, accumulation over 9 inputs, clear
 with no stale product, negative weights, negative times negative, and 50 random
