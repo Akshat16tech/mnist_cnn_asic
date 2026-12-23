@@ -4,14 +4,15 @@ Layout p119_final_t1550_s2b, GDS sha256 1fcb24d6a591cd39 (the Magic stream-out, 
 
 | Check | Tool or deck | Result | Evidence |
 |---|---|---|---|
-| Detailed-route DRC | OpenROAD detailed router | 0 after 6 iterations (13,052, 5,880, 5,225, 494, 42, 0) | final/metrics.json |
+| Detailed-route DRC, ECO route of s2b | OpenROAD detailed router | 0 after iterations 0 to 6 (14,618, 6,543, 6,232, 725, 85, 12, 0); the first antenna repair pass gives 1,640, 282, 249, 0 and the second 45, 13, 6, 0 | eco_chain_s2b_2026-11-17/eco.log |
+| Detailed-route DRC, parent route (p119_final_t1550 step 45) | OpenROAD detailed router | 0 after 6 iterations (13,052, 5,880, 5,225, 494, 42, 0); the s2b final/metrics.json repeats these values | final/metrics.json of p119_final_t1550 |
 | KLayout DRC in the flow (step 19) | sky130A_mr.drc | 0 | final/metrics.json |
 | KLayout sky130A.lydrc, SRAMs included, front-end rules off (deck default) | sky130A.lydrc | 79,522 items in 28 rule and cell pairs, all inside OpenRAM cells | drc_klayout_full_s2b_2026-11-19 |
 | KLayout mr deck with the SRAM exclusion off | sky130A_mr.drc, sram_exclude=false | 21 items in 8 rule and cell pairs, implant rules in the OpenRAM periphery | drc_mr_sram_noexclude_s2b_2026-11-19 |
 | Floating metal | sky130A_mr.drc, floating_met=true | 1 item, m2.x, explained in its note | floating_metal_drc_s2b_2026-11-19 |
 | Zero-area shapes; pin and label purposes | zeroarea.rb.drc; pin_label_purposes_overlapping_drawing.rb.drc | 0; 0 | drc_zeroarea_pinlabel_s2b_2026-11-19 |
 | Magic DRC from the DEF, SRAMs as LEF | Magic 8.3.489 | COUNT 0 in two runs | magic_drc_hybrid_s2b_2026-11-17 |
-| Magic DRC from the GDS, SRAMs as LEF abstracts | Magic 8.3.489 | COUNT 0; a planted met1 rectangle gives COUNT 24 | magic_drc_gds_s2b_2026-11-17 |
+| Magic DRC from the GDS, SRAMs as LEF abstracts | Magic 8.3.489 | COUNT 0; a met1 rectangle planted in the top cell gives COUNT 24 | magic_drc_gds_s2b_2026-11-17 |
 | Magic illegal overlap | flow | 0 | final/metrics.json |
 | XOR, Magic against KLayout stream-out | flow | 0 | final/metrics.json |
 | Maximum density | KLayout | 0 items; metal density 3.69 % (met3) to 26.31 % (li1) | density_s2b_2026-11-19 |
