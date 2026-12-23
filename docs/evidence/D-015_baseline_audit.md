@@ -1,7 +1,7 @@
 # D-015 (2026-08-14) baseline audit: the roadmap baseline is a composite of two runs, and the +23 is unattributable
 
 Read-only audit. No run was executed and no RTL, config, or SDC was modified. Every figure below
-was read out of `pnr/openlane/runs/`, `docs/`, or `git log` during the session of 2026-08-14.
+was read out of `pnr/openlane/runs/`, `docs/`, or `git log` on 2026-08-14.
 
 ---
 
@@ -224,7 +224,7 @@ confirmed and the fourth is withdrawn on further evidence (see item 4).
    than hand-edited in any case. The only real gap is documentary: nothing states that the two files
    answer different questions. That is a labelling improvement, not a defect in either value.
 
-`PROVENANCE.md` needs correction or retraction. It is the document repo-notes.md points to for deciding
+`PROVENANCE.md` needs correction or retraction. It is the document used for deciding
 which numbers are citable, and it currently fails that role.
 
 ---
