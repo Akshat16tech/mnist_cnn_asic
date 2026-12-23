@@ -1,17 +1,4 @@
-# Makefile for test_pool
-#
-# RETARGETED (D-008 / roadmap-v3 item 0H). This testbench previously pointed at
-# rtl/pooling/max_pool.v with TOPLEVEL = max_pool. That module was deleted after
-# being confirmed dead (see mnist_cnn_top.v: "REMOVED (confirmed dead, both
-# outputs unused): u_max_pool instance"), and rtl/pooling/ is now an empty
-# directory -- so this Makefile could not build at all, and the design has had
-# ZERO pooling tests ever since. That gap is what let the POOL1 confusion of
-# 2026-08-11/12 run for two days.
-#
-# The live pooling path is inline in mnist_cnn_top.v (mp_acc_r / mp_feed_cnt /
-# pool_out_captured_r / pool_wr_en_r), not a submodule, so the only way to
-# exercise the real logic is to elaborate the full top and monitor its pooling
-# write bus. See the header of test_pool.py for what that does and does not buy.
+# Makefile for tb/test_assert, which runs test_scoreboard.py
 #
 # WEIGHT_HEX_PATH is passed explicitly rather than relying on weight_rom.v's
 # relative-path fallback: tb/test_top gets away with the fallback only because it
