@@ -15,7 +15,7 @@ Result (idle.log):
 | Total | 39.674 | 100 % |
 
 - Idle is 96.39 % of the 41.1591 mW average over an inference (activity_power_phases_s2b_2026-11-21). Data switching adds only about 1.5 mW.
-- Clock and sequential power together are 12.812 mW, 32.29 % of idle: what gating the flop clocks would remove when the block waits.
+- Clock and sequential power together are 12.812 mW, 32.29 % of idle. That includes the clock tree branches to the SRAM clock pins, so it is a ceiling for what gating the flop clocks could save.
 - Leakage of all cells is 0.2095 mW, almost all of it in the SRAMs; the standard cells leak 0.228 uW. Stopping the clock would leave 0.528 % of idle power.
 - The 26.862 mW of macro power is the SRAM liberty charging internal power on every clock edge whatever the chip select, the same figure as in every activity window. Whether the real macros draw it with chip select off is not measured.
 
