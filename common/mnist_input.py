@@ -1,4 +1,4 @@
-"""Single source of truth for MNIST input quantization.
+"""MNIST input quantization, shared by the tests.
 
 FIXED_INPUT_SCALE is conv1's input scale, produced by
 model/calibrate_input_scale.py and recorded at model/quantize.py:101 and :315.
