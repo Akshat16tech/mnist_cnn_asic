@@ -64,10 +64,10 @@ def load_bias_hex(path, is_32bit=True):
 # Verified 2026-09-14 to produce identical output for all 256 possible byte
 # values, driving torchvision's own ToTensor+Normalize rather than a model of it.
 # This model consumes files that have ALREADY had that transform applied and
-# deliberately does not add a third copy.
+# does not add a third copy.
 #
 # 2026-09-14: a raw 0-255 MNIST file (tb/golden_outputs_real500.txt) was passed
-# here for image 460 and produced silently wrong output at every stage; see
+# here for image 460 and produced wrong output at every stage; see
 # docs/MISMATCH_DIAG.md. Nothing caught it because the only check was a print.
 #
 # Discriminator: after the transform the MNIST background maps to a negative
@@ -254,7 +254,7 @@ def main():
         json.dump(pool2_full, f)
     print(f"Wrote pool2_golden_full_img{args.image_index}.json: {len(pool2_full)} entries")
 
-    # Flatten: MUST match RTL's channel-interleaved order
+    # Flatten: must match the RTL channel-interleaved order
     # conv1 dump used addr = (r*26+c)*8 + f  -> channel-interleaved (row,col,channel)
     # Assume same order for pool2 -> fc1 flatten: (row, col, channel)
 
