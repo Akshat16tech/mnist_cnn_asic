@@ -68,7 +68,7 @@ METRIC_MAP: List[Tuple[str, List[str], str]] = [
     ("seq_count",            ["design__instance__count__class:sequential_cell"], "first"),
     ("buf_count",            ["design__instance__count__class:buffer"],      "first"),
     ("clkbuf_count",         ["design__instance__count__class:clock_buffer"], "first"),
-    ("hold_buf_count",       ["design__instance__count__hold_buffer"],       "first"),  # last repair step only, D-075
+    ("hold_buf_count",       ["design__instance__count__hold_buffer"],       "first"),  # last repair step only
     ("setup_buf_count",      ["design__instance__count__setup_buffer"],      "first"),
     ("repair_buf_count",     ["design__instance__count__class:timing_repair_buffer"], "first"),
     ("fill_count",           ["design__instance__count__class:fill_cell"],   "first"),
