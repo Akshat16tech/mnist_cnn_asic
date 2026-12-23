@@ -11,7 +11,7 @@ Usage:
 
     <run_dir> is e.g. pnr/openlane/runs/canonical_v2
     It must contain <run_dir>/final/metrics.csv (OpenLane's own aggregated
-    metrics -- written by the flow itself, not by this script).
+    metrics, written by the flow itself, not by this script).
 
 Design intent:
     - Every number in the output manifest is either (a) read directly out of
@@ -122,7 +122,7 @@ def find_corners(metrics):
 def cross_check_lvs(run_dir, metrics):
     """Find the actual netgen LVS report under run_dir and confirm its
     verdict text agrees with metrics.csv's lvs_error__count. Returns a
-    (verdict_text, ok) tuple. Does not swallow disagreement -- if metrics
+    (verdict_text, ok) tuple. Does not swallow disagreement: if metrics
     say clean but the report doesn't say 'match uniquely', that is surfaced,
     not resolved."""
     candidates = []
