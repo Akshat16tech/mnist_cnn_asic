@@ -24,7 +24,7 @@ d=$W; if [ -d "$d" ]; then F=$(df -BG --output=avail "$d" | tail -n 1 | tr -dc 0
 log "START clone of $SRC at $(git -C "$SRC" rev-parse --short HEAD) into $CL"
 git clone -q --no-hardlinks "$SRC" "$CL" || fail "git clone"
 H=$(git -C "$CL" rev-parse HEAD); [ "$H" = "$(git -C "$SRC" rev-parse HEAD)" ] || fail "clone HEAD differs from the source HEAD"
-[ -z "$(git -C "$SRC" status --porcelain)" ] || log "NOTE: the source tree has uncommitted changes; the clone holds HEAD only"
+[ -z "$(git -C "$SRC" status --porcelain)" ] || log "warning: the source tree has uncommitted changes; the clone holds HEAD only"
 if [ -n "${REPRO_PYFIX:-}" ]; then PF=$REPRO_PYFIX; else PF=$W/pyfix
   python3 -m pip install -q --target "$PF" antlr4-python3-runtime==4.13.2 > "$W/pip.log" 2>&1 || fail "pip install antlr4-python3-runtime 4.13.2 (pip.log)"; fi
 V=$(PYTHONPATH=$PF python3 -c "import importlib.metadata as m; print(m.version('antlr4-python3-runtime'))" 2>/dev/null)
@@ -82,6 +82,6 @@ ST=$(ls -d "$RD"/[0-9]*-openroad-stapostpnr 2>/dev/null | LC_ALL=C sort -t- -k1,
 find "${ST:-/nonexistent}" -type f \( -name '*max_slew*' -o -name '*checks*' \) 2>/dev/null | LC_ALL=C sort > "$W/slew_files.txt"
 python3 "$CL/scripts/eco/summary_19ns.py" $P "$W" "$RD/final/metrics.json" "$RUNS" "$RD/final/nl/mnist_cnn_top.nl.v" "$W/slew_files.txt" > "$W/summary.txt" 2>&1
 if [ -s "$CL/$EV/summary_p63_19.txt" ]; then diff "$CL/$EV/summary_p63_19.txt" "$W/summary.txt" > "$W/summary_diff.txt"
-  log "summary.txt lines differing from p63: $(grep -c '^[<>]' "$W/summary_diff.txt")"; else log "NOTE: $EV/summary_p63_19.txt missing; summary not compared"; fi
+  log "summary.txt lines differing from p63: $(grep -c '^[<>]' "$W/summary_diff.txt")"; else log "warning: $EV/summary_p63_19.txt missing; summary not compared"; fi
 log "END stages; comparing with p63 (outputs in $W)"
 python3 "$CL/scripts/eco/repro_compare.py" "$CL/$EV/metrics_p63_19ns_eco.json" "$RD/final/metrics.json" "$W/summary.txt" "$W/log" "$CL/$EV/sta_logs" "$W/tcl" "$ETAG" "$W/mdrc.out" | tee "$W/compare.txt" | tee -a "$LOG"
