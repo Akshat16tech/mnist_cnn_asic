@@ -1,4 +1,4 @@
-# sta_io_report.tcl -- I/O timing margins that OpenLane's built-in STA never reports.
+# sta_io_report.tcl: I/O timing margins that OpenLane's built-in STA never reports.
 #
 # WHY THIS EXISTS
 # OpenLane's per-corner STA script is vendored inside the installed package
@@ -6,7 +6,7 @@
 # reporting. Its max.rpt/min.rpt are `report_checks -group_count 1000` over ALL
 # endpoints; in this design the worst 1000 of both are entirely flip-flop
 # endpoints, so output-port margins never appear. They are therefore *unmeasured*,
-# not clean -- see docs/journal/DEBUG_JOURNAL.md D-012.
+# not clean; see docs/journal/DEBUG_JOURNAL.md D-012.
 #
 # Editing the vendored corner.tcl would put a signoff input outside the repo
 # (which scripts/checks/check_sources.sh exists to prevent) and would be lost on any
@@ -14,7 +14,7 @@
 #
 # HOW IT WORKS
 # Rather than reimplementing the corner setup, this sources the run's own
-# per-corner _env_*.tcl -- the exact environment that corner.tcl saw -- and then
+# per-corner _env_*.tcl, the exact environment that corner.tcl saw, and then
 # OpenLane's own common/io.tcl loader. So the netlist, liberty, SPEF and SDC are
 # guaranteed identical to what signoff used. Only the reporting differs.
 #
@@ -59,7 +59,7 @@ set_cmd_units -time ns -capacitance pF -current mA -voltage V \
 set sta_report_default_digits 6
 
 # OpenLane's own loader: read_timing_info / read_spefs. Reusing it means the
-# design state here cannot drift from what signoff analyzed.
+# design state here matches what signoff analyzed.
 source $::env(SCRIPTS_DIR)/openroad/common/io.tcl
 
 # read_timing_info/read_spefs expect three per-corner variables that the OpenLane
@@ -85,8 +85,8 @@ if { [llength $::env(_CURRENT_CORNER_LIBS)] == 0 } {
 set ::env(_CURRENT_CORNER_NETLISTS) [list $::env(CURRENT_NETLIST)]
 
 # Top-level parasitics go in _CURRENT_SPEF_BY_CORNER (a single path).
-# _CURRENT_CORNER_SPEFS is a different structure -- instance-path sub-SPEFs -- and
-# setting it here instead silently leaves the design with no parasitics at all.
+# _CURRENT_CORNER_SPEFS is a different structure (instance-path sub-SPEFs), and
+# setting it here instead leaves the design with no parasitics at all.
 if { [info exists ::env(CURRENT_SPEF)] } {
     set spefs [select_for_corner $::env(CURRENT_SPEF) $corner]
     if { [llength $spefs] == 0 } {
@@ -106,9 +106,8 @@ set c [lindex [sta::corners] 0]
 sta::set_cmd_corner $c
 
 proc banner {title} {
-    puts "\n==========================================================================="
+    puts ""
     puts " $title"
-    puts "==========================================================================="
 }
 
 banner "OUTPUT PORT SETUP (max) -- corner $corner"
