@@ -29,7 +29,7 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 | Max slew, SRAM address pins | SRAM Liberty table 0.04 ns, target 0.077 ns | 0.077 ns | 220 over 0.04 ns at each ss corner, 60 / 45 / 27 at max / nom / min tt, 0 at ff; 0 over 0.077 ns, worst 0.0689 ns | LIM-15 / W-SLEW | sram_breakeven_waivers_s2b_2026-11-17 |
 | Max slew, SRAM clock pins | SRAM Liberty default_max_transition, max_ss only | 0.5 ns | 2 of 22 over, worst 0.5164 ns (u_feat_buf.g_sram[6].u_sram/clk0); all 22 over the 0.04 ns table; other 8 corners not measured | W-CLKSLEW | clock_tree_s2b_2026-11-17 |
 | Max cap, max fanout | Liberty, 9 corners | 0 | 0 | - | sta_est_9corner_s2b_2026-10-30 |
-| Min pulse width | OpenSTA, 9 corners, TT SRAM library at every corner | 0 | worst slack 6.5956 ns at max_ss against 0.9405 ns required | - | pulse_width_sram_clock_s2b_2026-11-17 |
+| Min pulse width | OpenSTA, 9 corners, TT SRAM library at every corner | 0 | worst slack 6.5956 ns at max_ss, on an SRAM clk1 pin, against 0.9405 ns required | - | pulse_width_sram_clock_s2b_2026-11-17 |
 | Unconstrained endpoints | check_timing | 0 outside tie cells | 44, all tie cells | LIM-14 | sta_est_9corner_s2b_2026-10-30 |
 | Reset recovery and removal | OpenSTA | timed | not timed in signoff: rst is a false path to the 2 SET_B pins of the synchroniser; measured without it, the removal check fails at all 9 corners, -1.1424 ns at min_ff to -3.1478 ns at max_ss, worst pin at each corner, recovery +10.04 to +11.81 ns | W-RSTSYNC | reset_synchroniser_s2b_2026-11-17 |
 | Static IR | OpenROAD PSM, ff 1.95 V, 210 met5 strap-end sources on the left and right core edges | 30 mV static share of a 90 mV budget, VDD drop plus VSS bounce | 3.99 mV at 52.68 mW (1.99 VDD, 2.00 VSS); 3.52 mV with the earlier 224-source model | W-IR | ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30, ir_budget_s2b_2026-11-19 |
@@ -121,7 +121,7 @@ The 11 SRAMs take 26.862 mW in every window; in the conv1 window that is 64.8 % 
 
 Evidence: ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30, em_limits_s2b_2026-11-19, ir_layout_compare_s2b_2026-11-21.
 
-Static at ff 1.95 V, default activity (52.68 mW, ir_edge210_r2.log:11), with the 210 sources at the met5 strap ends on the left and right core edges (ir_em_s2b_210_2026-11-28): 1.99 mV on VDD and 2.00 mV on VSS. The earlier 224-source model, which also fed 14 strap breaks inside the core, gave 1.79 and 1.73 mV; sources along the straps at a 12-track pitch give 0.284 and 0.320 mV. EM against the tech LEF limits on the 210-source model (pg_checks_s2b_2026-12-22): via4 with one cut at 26.9 % on VSS and 22.9 % on VDD, met4 wire 4.7 %, met1 rail 8.4 %.
+Static at ff 1.95 V, default activity (52.68 mW, ir_edge210_r2.log:11), with the 210 sources at the met5 strap ends on the left and right core edges (ir_em_s2b_210_2026-11-28): 1.99 mV on VDD and 2.00 mV on VSS. Over seven runs with identical inputs the worst VSS drop was 1.959 to 2.001 mV. The earlier 224-source model, which also fed 14 strap breaks inside the core, gave 1.79 and 1.73 mV; sources along the straps at a 12-track pitch give 0.284 and 0.320 mV. EM against the tech LEF limits on the 210-source model (pg_checks_s2b_2026-12-22): via4 with one cut at 26.9 % on VSS and 22.9 % on VDD, met4 wire 4.7 %, met1 rail 8.4 %.
 
 ## Limits
 
