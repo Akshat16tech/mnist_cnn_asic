@@ -557,6 +557,9 @@ and 8,328 um2 (+2.6%), and post-repair setup WNS at TT fell from +13.27 ns to
 reverted in 8d0ed0f. The rejected alternative was keeping it for formal
 convenience; LIM-05 describes how equivalence checking is handled without it.
 
+No test puts the one-hot netlist in an illegal code, so recovery from one without a
+reset is not shown (docs/VERIFICATION.md).
+
 Evidence: docs/evidence/fsm_encoding_ab_2026-09-23.txt.
 
 Branch onehot_fsm (0c717aa, 2026-08-11) hand-coded one-hot states in fsm_controller.v and mnist_cnn_top.v to shorten the state-decode chain that fanned out to 1,226 loads. Yosys already re-encodes these states to one-hot and repair_design buffers that fanout, so the branch was deleted; it is kept as tag archive/onehot_fsm.
