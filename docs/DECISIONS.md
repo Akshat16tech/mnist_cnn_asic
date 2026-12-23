@@ -17,8 +17,6 @@ Each entry's numbers are for the run or netlist it names, and several early entr
 the 30 ns, nine-macro design. DEC-14 to DEC-22 were written on 2026-11-24. Current numbers
 are in docs/RESULTS.md.
 
----
-
 ## ID map
 
 Earlier work used several ID schemes side by side. This table maps the old IDs to the
@@ -35,8 +33,6 @@ current ones, so old commit messages and journal entries still resolve.
 | D-013-D (RSZ_CORNERS) | LIM-01 |
 | defect 10 (reset tree skew) | LIM-03 |
 | D-021 (GRT_ADJUSTMENT) | LIM-04 |
-
----
 
 ## REF-01  The RTL fanout split never happened
 
@@ -79,10 +75,6 @@ consumers directly and the fanout is left to `set_max_fanout 16`
 this entry is not closed here: whether `is_conv2_state` still has a redundant cone
 is settled by commit a425fd3, which exports decoded FSM outputs instead.
 
-Referenced from: `rtl/control/fsm_controller.v`
-
----
-
 ## REF-02  Three of four SDC exceptions matched nothing for an entire run
 
 What I assumed. The v1 SDC's four timing exceptions were constraining the
@@ -115,10 +107,6 @@ objects. Every constraint that must bind is now gated. (Later, a0fe418 moved
 `assert_nonempty` into syn/constraints.sdc and deleted `scripts/sdc_assert.tcl`,
 because OpenSTA's `read_sdc` leaves `[info script]` empty, so the SDC could not
 find a sourced file by relative path.)
-
-Referenced from: `syn/constraints.sdc`
-
----
 
 ## REF-03  The resizer undid my manual buffer sizing
 
@@ -157,10 +145,6 @@ removal; and `RSZ_DONT_TOUCH_LIST` listed ten of those eleven, with
 `u_rstbuf_imgbuf` never protected at all. The list is now empty and the RTL
 instantiates no standard cells.
 
-Referenced from: `rtl/top/mnist_cnn_top.v`
-
----
-
 ## REF-04  Timing and area of the canonical runs used wrong macro views
 
 What I assumed. Timing and area from the canonical run line applied to this
@@ -180,8 +164,6 @@ anywhere. `baseline_v3b` was the first run on real macro views, and it reports
 setup WNS `-0.535` and hold WNS `-0.160` at `max_ss`, which is what the design
 did.
 
----
-
 ## REF-05  The 99.02% INT8 accuracy described weights that no longer exist
 
 What I claimed. The INT8 model scores 99.02% on the 10,000-image MNIST test
@@ -198,8 +180,6 @@ model/quantize.py, which rewrites the weight files: 9,903/10,000, 99.03 %, the s
 Evidence: docs/evidence/accuracy_int8_10k_2026-09-24/summary.txt. The old report
 is docs/history/accuracy_report_2026-07-27.txt.
 
----
-
 ## Decisions, short form
 
 | Decision | Chosen | Rejected, and why | Outcome | Where |
@@ -214,8 +194,6 @@ is docs/history/accuracy_report_2026-07-27.txt.
 | GRT hold margin | 0.15 | in 19 ns runs, 0.1 failed hold at ff after the antenna ECO and 0.2 kept 871 more hold cells | 2,810 hold cells on s2b | D-077 |
 | Layout of record | s2b | ant4: SRAM address slew left open; s1, the first address-slew strike, left 121 address pins on the next list (band 0.070 ns), some still over the 0.077 ns target | 0 of 220 address pins over 0.077 ns, worst 0.0689 ns | eco_chain_s2b_2026-11-17, WAIVERS W-SLEW |
 | Hand ECO on the cold path | none adopted | eco_a22o made the path slower (-1.1431 ns); eco_sized left it at -0.7532 ns | both checked by LVS and equivalence, kept as method | eco_method_s2b_2026-11-18 |
-
----
 
 ## DEC-01  Clock period, 30 ns (superseded: 19 ns on 2026-10-08, then 15.5 ns in DEC-20)
 
@@ -290,10 +268,6 @@ Done later. conv_engine now keeps `chan_cnt * chan_stride` and `chan_cnt * 9` as
 running sums (`off_img`, `off_rom`), checked against the multiply form in every
 cycle that uses them, in simulation under `ADDR_SHADOW`. The 19 ns signoff is on that RTL.
 
-Referenced from: `syn/constraints.sdc`
-
----
-
 ## DEC-02  Weight storage
 
 *Status: closed 2026-09-26.*
@@ -316,7 +290,6 @@ Second-order effect. A 1 KB SRAM has the same read latency as
 `feature_buffer`. Once weights and activations match, `conv_engine`'s 38-cycle
 PRELOAD has no purpose and is deleted rather than ported. Weights and
 activations stream in lockstep straight into the MAC.
-
 
 Status 2026-09-24: deferred. Floorplan and routing experiments now run first,
 on the current nine-macro design, and this decision waits for their evidence. Two
@@ -414,8 +387,6 @@ Still open. Standard cells fill
 exists, so the 11-macro floorplan gets its own sweep, and LIM-06 stays open until it has one. At
 global routing 218 nets violate antenna rules, with no repair step run yet.
 
----
-
 ## DEC-03  I/O delays, split min and max
 
 A single `set_input_delay 2.0` served both setup and hold, which
@@ -435,10 +406,6 @@ This was expected to make reported hold worse, and did. The 55 violations in
 `canonical_v4_restore` had been measured against an input delay no master would
 honour.
 
-Referenced from: `syn/constraints.sdc`
-
----
-
 ## DEC-04  One conv engine serves both conv layers
 
 `img_base_addr`, `chan_stride`, `img_rd_addr` widened from 10 to 13 bits so the
@@ -452,10 +419,6 @@ Rejected alternative. Two conv engine instances. Rejected on area: a second one 
 about 69,036 um2, 46.3 % of the logic (area_hier_s2b_2026-12-20), and conv1 and conv2 never
 run at the same time.
 
-Referenced from: `rtl/conv/conv_engine.v`
-
----
-
 ## DEC-05  fc_layer owns its activation addressing
 
 `fc_layer` previously had no way to step through the input vector. It relied on
@@ -466,10 +429,6 @@ every MAC cycle read the same activation value. Confirmed by trace.
 counter that drives `rom_addr`, so there is one source of truth. This matches
 the pattern `conv_engine` already used for `image_buffer`. The FSM keeps
 `act_rd_bank`, which is a static per-call value rather than a per-cycle address.
-
-Referenced from: `rtl/fc/fc_layer.v`
-
----
 
 ## DEC-06  Latency alignment in fc_layer
 
@@ -484,10 +443,6 @@ The capture condition was `req_cnt >= 1`, one cycle before index 0's weight
 reached the capture, so the first `mac_valid` multiplied stale bus data. The loop end
 was `req_cnt == input_len`, one cycle early, so the final tap was never
 captured. Fixing only one drops a different tap.
-
-Referenced from: `rtl/fc/fc_layer.v`
-
----
 
 ## DEC-07  Pooling output source
 
@@ -504,10 +459,6 @@ deleted.
 The read-address restructure that feeds it was a separate fix: the old
 sequential `pool_rd_cnt` scheme fed four different channels at the same pixel
 into the max, so it was maxing across channels rather than across space.
-
-Referenced from: `rtl/top/mnist_cnn_top.v`
-
----
 
 ## DEC-08  One shared requantization scheme
 
@@ -538,10 +489,6 @@ driven by a `requant_shift` port and an `out_relu` output) computed a value
 every cycle that nothing downstream read. Confirmed by a full `rtl/` grep and a
 clean iverilog elaboration after removal.
 
-Referenced from: `rtl/control/fsm_controller.v`
-
----
-
 ## DEC-09  FSM state encoding stays with Yosys (one-hot)
 
 Yosys re-encodes six state registers to one-hot: u_fsm.state, u_fsm.sub,
@@ -565,8 +512,6 @@ Evidence: docs/evidence/fsm_encoding_ab_2026-09-23.txt.
 Branch onehot_fsm (0c717aa, 2026-08-11) hand-coded one-hot states in fsm_controller.v and mnist_cnn_top.v to shorten the state-decode chain that fanned out to 1,226 loads. Yosys already re-encodes these states to one-hot and repair_design buffers that fanout, so the branch was deleted; it is kept as tag archive/onehot_fsm.
 
 Branch wip/onehot-fsm-0813 (0d8b4af) was the same idea, recovered from a stash on 2026-09-22 on base 7b814e5 and touching only fsm_controller.v. Deleted for the same reason; kept as tag archive/wip-onehot-fsm-0813.
-
----
 
 ## DEC-10  Two engine unit tests, retired and rewritten
 
@@ -592,8 +537,6 @@ bases 936 to 1152 that cross into weight bank 1, and conv2 then conv1 back to ba
 clocks per conv1 start and 438 per conv2 start. Every accumulator matches bias plus the signed
 dot product computed in Python.
 
----
-
 ## DEC-11  Netlist identity lives beside the ledger, not in it
 
 The ledger has no column for the netlist sha256, and its rows are never edited,
@@ -602,8 +545,6 @@ analysis/ledgers/netlist_sha256.csv (run, netlist path, sha256, RTL commit), key
 the ledger's run names (86153de). Its first rows show the A/B baseline and the
 current netlist are bit-identical (cb9a875a...), so synthesis of this design is
 deterministic.
-
----
 
 ## DEC-12  Floorplan: macros placed by hand, perimeter layout as the control (superseded by DEC-22)
 
@@ -658,8 +599,6 @@ Rejected: letting the macro placer choose positions for the control run. It woul
 tie macro positions to the netlist and hide the one variable the sweep is built to
 measure.
 
----
-
 ## DEC-13  AXI4-Lite write and read channels handled independently
 
 The slave from the 19 ns signoff only completed a write when the address and the
@@ -687,8 +626,6 @@ The layout of record, p119_final_t1550_s2b, has the new slave. The earlier 19 ns
 
 Code: `rtl/axi/axi_lite_slave.v`, tests in `tb/test_axi/test_axi.py`.
 
----
-
 ## REF-06  Gate-level runs labelled zero-delay were unit-delay
 
 `tb/test_top/Makefile.gls` line 7 compiles the cell models with
@@ -700,8 +637,6 @@ checks, so the digit results stand. The switching activity in the power run was
 recorded under unit delay, and RESULTS now says so. Corrected in
 analysis/ledgers/evidence_ledger.csv (row of 2026-10-21) and in docs/RESULTS.md; those
 three evidence folders keep their original text because each has a MANIFEST.sha256 over its files.
-
----
 
 ## DEC-14  Layout, RTL and SDC of record are frozen
 
@@ -720,8 +655,6 @@ Rejected: keep moving the layout while the analyses ran. Every analysis on s2b w
 have needed redoing after each run, and reviews of older layouts were already quoting
 numbers that no longer applied.
 
----
-
 ## DEC-15  No tape-out in this version
 
 This version is a signed-off block with no pad ring, seal ring, metal fill or Caravel
@@ -730,16 +663,12 @@ wrapper, and it has not been through a shuttle precheck. The README lists these 
 Rejected: a Caravel shuttle now. It needs the wrapper, top-level STA, fill, density
 and the precheck, and all of them change the layout (DEC-14).
 
----
-
 ## DEC-16  Performance, energy and area of record
 
 At 15.5 ns one image takes 347,627 clocks: 5.3882 ms, 185.6 images per second. Energy
 is 221.77 uJ per image at nom_tt from switching activity, 41.159 mW average, on a
 4.2902 mm2 die (comparison_openspike_2026-11-21, activity_power_s2b_2026-11-18). The
 period comes from timing (DEC-20); there was no throughput target.
-
----
 
 ## DEC-17  The SDC of record does not take the what-if fixes
 
@@ -752,8 +681,6 @@ equal to the 9-corner record (sta_host_duty_s2b_2026-11-19, port_limits_whatif_s
 None of them goes into the SDC of record while the layout is frozen (DEC-14). The next
 place-and-route run starts from the corrected SDC.
 
----
-
 ## DEC-18  Board-level assumptions
 
 The host drives clk and rst and talks AXI4-Lite on the same clock. The design has one
@@ -762,8 +689,6 @@ measured clock insertion as source latency. rst is active high and asynchronous 
 pin, and is released on chip through a 2-flop synchronizer (LIM-03). One supply, 1.8 V
 nominal, timed from 1.60 to 1.95 V. A host on another clock needs a synchronizer
 outside this block.
-
----
 
 ## DEC-19  Checks run on s2b, and checks only stated
 
@@ -785,8 +710,6 @@ outside this block.
 | Chip-level precheck | no tape-out | DEC-15 |
 | Rebuild on a second machine | one machine only | D-073 |
 
----
-
 ## DEC-20  Clock period 15.5 ns
 
 On the layout of record, max_ss reaches 0 setup at 14.7466 ns on a register-to-register
@@ -804,8 +727,6 @@ Rejected: 15.25 ns. It met setup and hold, but on one run, with no ECO and no si
 +0.4476 ns is 0.079 ns more than the spread above. 15.5 ns is not shown to be the fastest
 period: with no ECO or signoff, flow runs at 15.0 and 14.5 ns gave +0.4973 and +0.2222 ns of setup
 at max_ss and +0.0850 and +0.0695 ns of hold at max_ff (flow_spread_s2b_2026-12-21/spread.tsv:7-8).
-
----
 
 ## DEC-21  The 9 corners, and cold-slow not claimed
 
@@ -825,8 +746,6 @@ Rejected: a hand buffer ECO. Tried in memory, it closes three of the six registe
 and leaves the rest negative (cold_setup_eco_trials_s2b_2026-11-20). A resizer repair
 at the cold corner and a two-cycle requantizer both change the layout or the RTL, so
 they wait for the next version.
-
----
 
 ## DEC-22  Die 2084.08 x 2058.56 um, SRAMs in a ring
 
@@ -855,8 +774,6 @@ Rejected: the 3 x 4 grid on a narrower die, which failed hold on AXI inputs at 1
 and did not place at 1,650 um; and the ring with 60 um channels, which cleared max-cap
 but cost 0.867 ns of data delay on the same or4 cone.
 
----
-
 ## DEC-23  Five MAC units: four conv lanes and one FC MAC
 
 conv_engine holds a 4-lane mac_array, and fc_layer one mac_unit; each is a 4-stage
@@ -871,8 +788,6 @@ Rejected: more conv lanes. The 4 MAC units already take 35,869 um2, about 8,970 
 conv layers issue a MAC on only 47,016 of their 313,308 clocks, 15.0 %, and more lanes would
 shorten only that part. The dataflow change that would keep them busy belongs to the next
 version.
-
----
 
 ## LIM-01  The flow times the SRAM with TT data at every corner
 
@@ -918,8 +833,6 @@ Closure path: SS and FF Liberty for the macro, characterized from
 
 Fast-corner hold (2026-09-28). The fast corner can be evaluated: the flow maps the SRAM's single TT Liberty to every corner, and the std-cell ff_n40C_1v95 Liberty is loaded. On so_9cb842f_eco2 with min SPEF: worst hold +0.312 ns (reg->reg), THS 0. What remains unmeasurable is the SRAM's own arcs at ss and ff; they are typical at every corner until the SRAM is characterized at those corners.
 
----
-
 ## LIM-02  The router does not check some enclosure rules
 
 Every detailed-routing run reports:
@@ -934,8 +847,6 @@ OpenROAD build's parser does not implement.
 
 Magic and KLayout DRC catch enclosure violations on those five layers. The router does not
 check them while it routes.
-
----
 
 ## LIM-03  Reset release is timed at 9 corners
 
@@ -963,8 +874,6 @@ What is left unconstrained is the shape of the reset tree. The hand-placed
 buffers are gone (REF-01, REF-03); the resizer builds the tree under
 `set_max_fanout 16`, and the deassert edge is timed as data at every flop.
 
----
-
 ## LIM-04  Global routing was configured optimistically
 
 `GRT_ADJUSTMENT` at 0.05 tells the global router to assume almost no capacity
@@ -979,8 +888,6 @@ skip for zeros. The PDK list is 0.99, 0, 0, 0, 0, 0, so li1 got 0.99 and met1 to
 got 0 in every run so far, including the 0.3 probe and fpsweep_1. Global routing
 assumed full track capacity on all five metals. The setting that matters is
 GRT_LAYER_ADJUSTMENTS. Evidence: docs/evidence/grt_layer_adjustments_2026-09-24.txt.
-
----
 
 ## LIM-05  RTL-to-netlist equivalence: partial by EQY, proved by a register cut (D-057)
 
@@ -1005,8 +912,6 @@ synthesis netlist 027c3a48. Equivalence of 027c3a48 to the RTL is now proved by 
 input from every state reachable after reset, under stated assumptions (D-057,
 docs/evidence/rtl_netlist_equiv_2026-10-05). The partial result above is kept as history.
 
----
-
 ## LIM-06  Floorplan results measured on the nine-macro, ROM-in-logic design (closed 2026-09-26)
 
 The floorplan sweep runs while the weights are still a synthesized ROM. If DEC-02
@@ -1020,8 +925,6 @@ GRT_LAYER_ADJUSTMENTS setting, the antenna strategy, the tap distance and the PD
 Closed 2026-09-26: the winning floorplan and the routed run drt_a068e00 use the
 eleven-macro design with the weights in two SRAM banks (weight_buffer.v, no weight_rom.v in
 VERILOG_FILES), so these floorplan results no longer rest on the ROM-in-logic netlist.
-
----
 
 ## LIM-07  The netlist is pinned by an unused wire
 
@@ -1048,8 +951,6 @@ is worst setup slack at a 20 ns clock, -2.446 ns (docs/evidence/phase2_noise_20n
 runs p2n_before_20ns and p2n_after_20ns). The 326-cell figure above stays as the measurement
 on the cb9a875a-era RTL.
 
----
-
 ## LIM-08  Antenna violations are fixed by repair, not by heuristic diodes
 
 RUN_HEURISTIC_DIODE_INSERTION is off and antenna repair is on. The earlier flow's heuristic
@@ -1058,16 +959,12 @@ runs). After detailed routing of drt_a068e00, the antenna checker reports 26 vio
 27 pins (docs/evidence/detailed_route_drt_a068e00/summary.txt). Signoff needs 0; the signoff
 run's antenna count is the number that counts.
 
----
-
 ## LIM-09  RTL-to-netlist equivalence is not checked inside the flow
 
 RUN_EQY is off. The flow's EQY step would repeat the check LIM-05 already describes as partial on
 this netlist style: register bits written as separate wires, and a memory limit near 5.9 GB. EQY
 runs as its own step in post-route verification, on the synthesis and final netlists, and the
 result is reported there.
-
----
 
 ## LIM-10  Linter warnings do not stop the flow
 
@@ -1076,15 +973,11 @@ and 0 others, all on files outside rtl/: the blackbox stubs OpenLane generates f
 OpenLane's own waiver file does not cover that code, so turning the switch on would stop every run
 on files this design does not own.
 
----
-
 ## LIM-11  Magic's reader messages on the vendor SRAM GDS are checked by an allowlist, not treated as fatal
 
 MAGIC_CAPTURE_ERRORS is off. Every Magic step that reads the full chip GDS (LEF writing, DRC, SPICE extraction) prints messages about the vendor SRAM layout that OpenLane would otherwise treat as fatal. Read in full (get_bbox.log of so_013c252, 310 lines), the SRAM GDS gives exactly two kinds. In 292 lines, contact cells contact_7, contact_14 and contact_19 are placed twice at the same position inside 9 SRAM cells, as identical copies that change no geometry. In 18 lines, shapes in 4 bitcells sit on 5 layers that Magic's tech file does not map; the PDK's KLayout layer file (sky130A.lyp) names them cfom.maskAdd 22/21, cfom.maskDrop 22/22, cp1m.maskAdd 33/43, cp1m.maskDrop 33/42 and boundary 235/0. These are mask-adjustment and boundary layers, not the drawing layers Magic's DRC and extraction use; stream-out copies them byte for byte from the vendor GDS, and KLayout reads them.
 
 scripts/checks/magic_log_check.py holds those exact pairs and fails a run on any other Magic error line. Magic stops printing after 100 errors in some steps, so messages past that point are not seen there; the DRC counts, LVS and XOR stay the gates. Evidence: docs/evidence/magic_streamout_fix_2026-09-26/.
-
----
 
 ## LIM-12  Magic DRC checks the SRAM macros as abstracts; KLayout DRC reads their full layout
 
