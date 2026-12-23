@@ -28,4 +28,4 @@ practice, not something run on this design.
 | Power and IR | OpenROAD PSM, OpenSTA power | PrimePower, RedHawk or Voltus |
 | DRC, LVS | KLayout, Magic, Netgen | Calibre |
 | Equivalence | Yosys and ABC miter | Formality or Conformal |
-| Gate-level simulation | OSS-CVC, Icarus, Verilator | VCS or Xcelium |
+| Gate-level simulation | OSS-CVC, Icarus | VCS or Xcelium |
