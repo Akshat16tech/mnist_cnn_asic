@@ -89,9 +89,7 @@ MISSING = object()
 CORNER_SEP = "__corner:"
 
 
-# --------------------------------------------------------------------------- #
 # openlane introspection
-# --------------------------------------------------------------------------- #
 
 def load_openlane():
     try:
@@ -179,9 +177,7 @@ def flow_step_ids(Flow, flow_name: str) -> Optional[List[str]]:
     return out
 
 
-# --------------------------------------------------------------------------- #
 # type classification
-# --------------------------------------------------------------------------- #
 
 def unwrap_optional(t) -> Tuple[Any, bool]:
     origin = typing.get_origin(t)
@@ -282,9 +278,7 @@ def source_config_keys(cls) -> List[str]:
     return out
 
 
-# --------------------------------------------------------------------------- #
 # config shim: call the checker's own get_threshold()
-# --------------------------------------------------------------------------- #
 
 class ResolvedConfig(Mapping):
     """
@@ -366,9 +360,7 @@ def resolve_threshold(cls, resolved: Dict[str, Any]):
     return ("ok", d, "get_threshold() via config shim")
 
 
-# --------------------------------------------------------------------------- #
 # run directory readers
-# --------------------------------------------------------------------------- #
 
 STEP_DIR_RE = re.compile(r"^(\d+)-(.+)$")
 
@@ -477,9 +469,7 @@ def worst_of(pairs: List[Tuple[str, Optional[Decimal]]]):
     return (c, v)
 
 
-# --------------------------------------------------------------------------- #
 # row construction
-# --------------------------------------------------------------------------- #
 
 def compute_row(sid, cls, in_flow, resolved, metrics, exec_state) -> Dict[str, Any]:
     roles = classify_vars(cls)
