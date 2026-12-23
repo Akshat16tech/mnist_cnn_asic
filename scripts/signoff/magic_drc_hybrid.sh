@@ -1,5 +1,5 @@
 #!/bin/bash
-# Hybrid Magic DRC (LIM-17): standard cells from full .mag views, SRAMs from LEF.
+# Hybrid Magic DRC: standard cells from full .mag views, SRAMs from LEF.
 # usage: scripts/signoff/magic_drc_hybrid.sh RUN_DIR OUT_DIR [--env-only]
 . "$(dirname "$0")/../magic_pin.sh" || exit 1
 set -eu
