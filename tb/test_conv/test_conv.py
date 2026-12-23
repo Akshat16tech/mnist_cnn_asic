@@ -1,4 +1,4 @@
-"""conv_engine unit tests on the phase 2 interface: real weight_buffer holding
+"""conv_engine unit tests with a real weight_buffer holding
 the conv weights at absolute addresses 0..1223, real image_buffer (conv1) and
 feature_buffer bank 1 (conv2). One start computes one output position for four
 filters over all channels; expected is bias + sum over channels and 9 taps."""
