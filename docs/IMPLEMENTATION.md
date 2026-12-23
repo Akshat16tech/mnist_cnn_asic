@@ -96,6 +96,22 @@ OpenROAD on the routed database (scripts/eco/):
   eco_chain_s2b_2026-11-17). The replay stops with rc 4 if any instance name differs from
   the record (scripts/eco/p119_t1550/README.md).
 
+Worst slack in ns before the ECO (p119_final_t1550) and after it (p119_final_t1550_s2b), from the flow's own STA, which uses the TT SRAM library at every corner (eco_before_after_s2b_2026-12-23):
+
+| Corner | Setup before | Setup after | Hold before | Hold after |
+|---|---|---|---|---|
+| max_ss_100C_1v60 | +0.8120 | +0.7534 | +0.2803 | +0.1748 |
+| nom_ss_100C_1v60 | +0.9718 | +0.9968 | +0.3966 | +0.3236 |
+| min_ss_100C_1v60 | +0.8675 | +0.8889 | +0.5056 | +0.4419 |
+| max_tt_025C_1v80 | +3.6760 | +3.7417 | +0.2815 | +0.2639 |
+| nom_tt_025C_1v80 | +3.6044 | +3.6474 | +0.2917 | +0.2793 |
+| min_tt_025C_1v80 | +3.5357 | +3.5722 | +0.2850 | +0.2709 |
+| max_ff_n40C_1v95 | +4.3992 | +4.4578 | +0.0617 | +0.0643 |
+| nom_ff_n40C_1v95 | +4.3443 | +4.3836 | +0.0726 | +0.0705 |
+| min_ff_n40C_1v95 | +4.2934 | +4.3267 | +0.0804 | +0.0649 |
+
+Hold fell at 8 of the 9 corners, most at max_ss, by 0.1055 ns. Setup fell only at max_ss, by 0.0586 ns. No slack is negative before or after the ECO.
+
 ## PD details
 
 Measured on the s2b layout; numbers are in pd_details_s2b_2026-11-26 unless another folder is named.
