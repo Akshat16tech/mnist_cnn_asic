@@ -2,7 +2,7 @@
 # Report I/O port timing margins for a finished OpenLane run.
 #
 # OpenLane's signoff STA reports the worst 1000 paths over all endpoints, which in
-# this design are entirely flip-flop endpoints -- output-port margins never appear.
+# this design are entirely flip-flop endpoints; output-port margins never appear.
 # This fills that gap without touching the vendored OpenLane scripts. See
 # scripts/sta/sta_io_report.tcl and docs/journal/DEBUG_JOURNAL.md D-012.
 #
