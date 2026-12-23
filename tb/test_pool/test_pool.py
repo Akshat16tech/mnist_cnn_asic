@@ -2,7 +2,6 @@
 test_pool: unit tests for the inline pooling path in mnist_cnn_top.v.
 
 WHY THIS FILE EXISTS
---------------------
 This testbench used to target `max_pool.v`, a module that was deleted after
 being confirmed dead. The real pooling logic is inline in mnist_cnn_top.v:
 
@@ -20,12 +19,11 @@ and cannot make them pass either. They test pooling and only pooling.
 
 (If pooling is ever extracted into a real module, these same expectations port
 over unchanged and the tests become true unit tests. That extraction is a
-separate change and is deliberately not done here.)
+separate change and is not done here.)
 
-CHECKER DISCIPLINE (D-008)
---------------------------
+Checker rules
 Four measurement defects were found on 2026-08-11/12, and every one of them is
-avoided here deliberately:
+avoided here:
 
   * ungated monitor         -> writes are bucketed by fsm_state, and pool writes
                                are separated from conv writes by pool_wr_en_r.
@@ -62,7 +60,7 @@ POOL1_W, POOL1_N = 13, 1352    # 13x13x8
 CONV2_W, CONV2_CH = 11, 16     # 11x11x16 = 1936
 POOL2_W, POOL2_N = 5, 400      # 5x5x16
 
-IMAGE_INDEX = 0                # same image the D-008 trace used, for comparability
+IMAGE_INDEX = 0                # same image as the reference trace
 
 # quantizer and loader: common/mnist_input.py
 
