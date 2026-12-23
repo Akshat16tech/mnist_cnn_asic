@@ -1,6 +1,6 @@
 # MNIST CNN Accelerator - Physical Design Findings
 
-> History file: numbers belong to the run or date they name and are not current. Current signoff: p63_19ns_eco at 19 ns (docs/evidence/signoff_audit_2026-10-13).
+> History file: numbers belong to the run or date they name and are not current. Current results are in docs/RESULTS.md.
 >
 > Outcome: the routing failure left open in section 7 was traced on 2026-09-26 to the weight ROM synthesized into logic. With the weights moved to two SRAM banks, detailed routing converged (DEBUG_JOURNAL.md D-030, DECISIONS.md DEC-02).
 
