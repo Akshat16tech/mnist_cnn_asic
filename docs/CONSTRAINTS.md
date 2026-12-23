@@ -118,6 +118,23 @@ The SRAM read is a half-cycle path, so its setup moves by 0.775 ns for each 5 % 
 
 The host latency in the SDC is 0.9155 and 3.2996 ns, and s2b measures 0.9259 and 3.3646 ns (vclk_host_s2b_2026-11-17/table.txt). The worst input setup slack is +0.8889 ns at min_ss_100C_1v60 with the first pair and +0.8239 ns at min_ss_100C_1v60 with the second.
 
+## Where the slack reaches 0
+
+Each row changes one value and keeps the rest. The period comes from an STA sweep, and the derates from a straight line between the 5 % and 10 % results. The other rows are sums: the slack moves one for one with the value. Port slacks are the lowest of the 9 corners in block_lib_margin_s2b_2026-12-23/ports.tsv.
+
+| Lines in constraints_t1550.sdc | Value | Slack reaches 0 at | Worst slack used |
+|---|---|---|---|
+| 9, period of clk | 15.5 ns | 14.7466 ns | setup at max_ss (period_sweep_s2b_2026-11-19/README.md:13) |
+| 10, setup uncertainty | 0.5 ns | 1.2534 ns | setup +0.7534 ns at max_ss |
+| 11, hold uncertainty | 0.25 ns | 0.3143 ns | hold +0.0643 ns at max_ff |
+| 22, early host latency | 0.9155 ns | 0.7407 ns | input hold +0.1748 ns at max_ss |
+| 23, late host latency | 3.2996 ns | 4.1885 ns | input setup +0.8889 ns at min_ss |
+| 24, maximum input delay | 6.0 ns | 6.8889 ns | input setup +0.8889 ns at min_ss |
+| 25, minimum input delay | 0.3 ns | 0.1252 ns | input hold +0.1748 ns at max_ss |
+| 28, maximum output delay | 6.0 ns | 9.8964 ns | output setup +3.8964 ns at max_ss |
+| 29, minimum output delay | 0.0 ns | -1.1810 ns | output hold +1.1810 ns at min_ff |
+| 62 and 63, derate | 5 % | 9.4 % for setup, 7.6 % for hold | setup at max_ss, hold at max_ff |
+
 ## History
 
 - REF-02 in docs/DECISIONS.md: the first SDC carried three exceptions that matched no object for a whole run. They were removed, and `assert_nonempty` was added so that cannot happen silently again.
