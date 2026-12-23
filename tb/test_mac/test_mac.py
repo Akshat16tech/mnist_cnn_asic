@@ -1,6 +1,5 @@
 # test_mac.py: cocotb testbench for mac_unit
-# Root cause of 2x failures: clear cycle fed same weight/act as first
-# MAC cycle. Fixed: clear with zero inputs, then feed data next cycle.
+# The clear cycle drives zeros. Driving real data there counts the first product twice.
 
 import cocotb
 from cocotb.clock import Clock
@@ -131,16 +130,15 @@ async def test_accumulation(dut):
     dut._log.info(f"PASS test_accumulation: golden={golden} result={result}")
 
 # TEST 4: Clear resets to zero, no stale product
-# en must stay HIGH throughout: this MAC pipeline has no gated-clock stage,
-# so en directly controls whether the pipeline registers advance each cycle.
-# Keep en=1 always. Fill pipeline, let it fully drain (8 cycles),
-# then clear with zeros and drain again. Result must be 0.
+# en enables the pipeline registers, so it stays high for the whole test.
+# Fill the pipeline, drain it for 8 cycles, clear with zeros and drain again.
+# The result must be 0.
 @cocotb.test()
 async def test_clear_no_stale(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PERIOD, unit="ns").start())
     await reset_dut(dut)
 
-    # Keep en=1 for entire test: gated clock must keep running
+    # Keep en=1 for the whole test so the pipeline registers keep advancing
     dut.en.value = 1
 
     # Clear then fill pipeline with large values (5 MACs of 127*127)
