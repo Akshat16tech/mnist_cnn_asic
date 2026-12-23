@@ -18,7 +18,7 @@ MIGRATIONS = {
 }
 
 # Modules that legitimately have two sources. Value is the suffix of the file
-# that each flow is REQUIRED to use. Adding an entry here is a deliberate
+# that each flow is required to use. Adding an entry here is a deliberate
 # statement that the duplication is intended; do not add one to silence a
 # genuine duplicate.
 #
