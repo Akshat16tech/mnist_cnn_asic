@@ -257,7 +257,7 @@ suite rerun:
 `[(30,60,45), (31,27,17), (49,76,49), (54,4,0), (72,10,0)]`; POOL2
 `[(1,4,0), (7,12,9), (9,22,0), (34,5,0), (68,7,0)]`: RTL strictly below expected in
 every case, the correct signature for a dropped sample in a max reduction. Three tests
-passing is the point: the suite discriminates rather than failing loudly on everything.
+pass, so the suite discriminates rather than failing loudly on everything.
 
 The fault corrupted only 61 of 1352 POOL1 windows: 4.5%. A defect that narrow is
 invisible to argmax, which is why this test had to exist. The injection was
