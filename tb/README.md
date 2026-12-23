@@ -12,6 +12,9 @@ cocotb testbenches. docs/VERIFICATION.md lists what every test asserts and the l
 | test_top | The full design on MNIST images against the golden model; Makefile.gls runs the same tests on a netlist |
 | test_scoreboard | Every feature-buffer write and the FC1 and FC2 results against the golden model |
 | test_assert | The assertions in assertions.sv, bound to the RTL |
+| test_rtlx | The RTL in Icarus with 4-state values, to look for X (run_x.sh) |
+| formal/axi | The SymbiYosys proof of the AXI4-Lite slave (axi_fv.sby) |
+| gls | The routed netlist with SDF delays in OSS-CVC, one image per run (run_one.sh) |
 
-Run `make` in a folder. hex_paths.mk gives the weight and bias paths and must be included
+Run `make` in a folder; test_rtlx, formal/axi and gls run from the file named in their row. hex_paths.mk gives the weight and bias paths and must be included
 by every Makefile that compiles bias_rom.v.
