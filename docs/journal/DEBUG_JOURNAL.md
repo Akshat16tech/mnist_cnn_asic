@@ -8,7 +8,7 @@
 Final regression: `/tmp/pool_fix_check.log`, cocotb's own assertion output.
 3 mismatches: image 340 (true 5, pred 3), 449 (true 3, pred 5), 460 (true 5, pred 9).
 All visually-adjacent digit confusions, consistent with expected quantization
-noise at 99.02% INT8 baseline [re-measured: 99.03% on the current weights, see DECISIONS.md REF-05], not a functional defect.
+noise at 99.02% INT8 baseline [re-measured: 99.03% on the current weights, see DECISIONS.md REF-05]. I found no functional defect.
 
 ### D-005: CLOSED, 98/98 deleted, 497/500 is now real and sourced
 `docs/PROVENANCE.md` updated. Number traces to the log above, reproducible
@@ -177,8 +177,8 @@ with scores `[-6544,-3855,-92,103,-7293,-5090,-14016,10934,-5044,204]`: a 10,730
 margin. Consistent with 497/500.
 
 ~~Bug 5: the FC1 tap trace is one cycle out of phase.~~ RETRACTED 2026-08-12.
-I logged `Total real tap mismatches: 397` as a monitor defect: "a one-cycle lag
-consistent with `weight_rom`'s registered read", not a datapath fault. That
+I logged `Total real tap mismatches: 397` as a monitor defect, "a one-cycle lag
+consistent with `weight_rom`'s registered read", and ruled out a datapath fault. That
 attribution was backwards. The monitor is faithful. `rtl_w[i] == gold_w[i-1]`
 because *the RTL itself* is shifted by one, which is the real defect and is
 described below. The only part of that paragraph that held is that the unshifted
@@ -309,7 +309,7 @@ Clock period: 30 ns, in both files. Chosen on evidence. canonical_v2 closed at 3
 reads `timing__setup__wns = 0.0` because WNS is clamped at zero when nothing violates). 32 ns
 was rejected as unproven: `sweep_32ns` never finished, has no `final/metrics.json`, and its log
 stops mid detailed-route at "70% with 9060 violations". The 32 in both files was uncommitted
-residue from `run_sweep.sh`'s `sed`, not a considered setting.
+residue from `run_sweep.sh`'s `sed`. Nobody had chosen it.
 
 `baseline_v3b`, also 30 ns and also v1, reports setup WNS -0.535 /
 hold WNS -0.160. It differs from canonical_v2 by using real macro views (`378a5d4`). 30 ns
@@ -326,10 +326,10 @@ The `fc_layer` fix is bit-exactness only. It has no accuracy impact.
 Identical to the pre-fix figure in D-003, same count, same three images, same
 wrong digit on each: 340 (true 5, pred 3), 449 (true 3, pred 5), 460 (true 5, pred 9).
 D-003 called these "visually-adjacent digit confusions, consistent with expected
-quantization noise at the 99.02% INT8 baseline [re-measured: 99.03% on the current weights, see DECISIONS.md REF-05], not a functional defect." That reading
+quantization noise" at the 99.02% INT8 baseline [re-measured: 99.03% on the current weights, see DECISIONS.md REF-05] and found no functional defect. That reading
 now has stronger support: the FC datapath was *also* wrong when D-003 was measured, and
-correcting it moved none of the three. They are quantization noise, not fallout from the
-capture bug.
+correcting it moved none of the three. They are quantization noise. The capture bug
+did not cause them.
 
 Provenance.
 - RTL as compiled: `c50c5ee` (`rtl/` byte-identical; the `fc_layer` fix itself is `d164941`)
@@ -338,7 +338,7 @@ Provenance.
 - The `3e42e4f` SDC change postdates this run but cannot affect it: an SDC constrains
   PnR and STA, not simulation.
 
-`TESTS=1 PASS=0 FAIL=1` and exit 2 are the expected result, not a broken run.
+`TESTS=1 PASS=0 FAIL=1` and exit 2 are the expected result of this run.
 `test_real_mnist.py:128` asserts `correct == N_IMAGES`, so any figure below a perfect
 500/500 fails the test. The number to read is the `RESULT:` line above it. This is the
 0B problem in its inverted form: a test that cannot pass is as uninformative as one that
@@ -428,14 +428,14 @@ true signal gets filed as noise.
 Two separate findings. The first explains the GDS diff and is closed. The second is
 worse than the first and is why this entry stayed open until D-012.
 
-Finding 1: the layer XOR is a rigid translation, not a layout change.
+Finding 1: the layer XOR is a rigid translation. The layout itself did not change.
 
 Comparing `canonical_v2` against `canonical_v3_postfix` layer-by-layer, every layer
 XORs to exactly zero once `canonical_v3_postfix` is shifted uniformly by +90 nm
 in X. Not "nearly zero", not "zero except on metal": zero, on every layer, under
 one single global translation. A design whose placement, routing, or synthesis had
 changed cannot produce that: a rigid whole-layout translation with no
-residual is a coordinate-frame difference, not a physical difference.
+residual is a coordinate-frame difference, and the physical layout is the same.
 
 *Root cause.* `MAGIC_ZEROIZE_ORIGIN: true` has been set in `config.json` continuously
 since the initial commit `3c47263` (present at HEAD, line 62). Under `canonical_v2`'s
@@ -614,7 +614,7 @@ every PnR run, on an unclocked read path, and this has been true of every run th
 project has ever done including the taped-out one. `addr[7]` is dead for the same
 reason the array is small: `mem` is `[0:65]`, so the top address bit can never assert.
 
-*This is a measurement target, not a bug report.* The area and timing contribution of
+*This is a measurement target.* The area and timing contribution of
 that 2112-bit combinational ROM has never been isolated. It must be measured on a real
 run before anyone changes the module: converting it to a clocked read or blackboxing
 it would move both the area number and the bias-preload timing that
@@ -923,7 +923,7 @@ Finding 6: `canonical_v4_restore` completed, exit 0. Physical signoff is clean.
 
 *Log-reading hazard.* The checker output prints `WARNING Hold violations found`
 immediately followed by `VERBOSE No hold violations found`: different corner groups
-reported in sequence, not a contradiction. Grepping this log for "No hold violations
+reported in sequence, so the two lines do not contradict each other. Grepping this log for "No hold violations
 found" yields a false clean. `summary.rpt` and `final/metrics.csv` are authoritative.
 
 Finding 7: the antenna 1 -> 4 change is NOT caused by any antenna setting. All three
@@ -972,7 +972,7 @@ By elimination, the cause is the remaining v4-vs-v2 deltas from Finding 5: the m
 views / macro placement, the SDC, and the `d164941` RTL, all of which change placement
 and therefore routing topology. Antenna side-area ratio is a pure routing-geometry
 outcome. *Confidence: high on the exclusions* (direct config comparison); *medium on the
-attribution*, which is elimination plus mechanism, not a controlled experiment. The
+attribution*, which rests on elimination plus mechanism. No controlled experiment was run. The
 controlled test would be v2's macro views with v4's config.
 
 Finding 8: latent, and the same class as D-009: antenna repair has never run.
@@ -1273,8 +1273,8 @@ finished at +0.0020. The mechanism is falling ~0.098 short of the margin it alre
 measured at signoff. Raising the number asks for more from something already not delivering
 what it is asked for, and it is not free: 2005 hold buffers are already inserted, with
 timing-repair buffers at 3344 instances / 31368.84 area units. Note also that the *final*
-word belongs to the post-GRT resizer, whose margin is `GRT_RESIZER_HOLD_SLACK_MARGIN = 0.05`,
-not the post-CTS `0.1`.
+word belongs to the post-GRT resizer, whose margin is `GRT_RESIZER_HOLD_SLACK_MARGIN = 0.05`.
+The `0.1` applies only after CTS.
 
 Ranked levers, neither taken:
 
@@ -1694,7 +1694,7 @@ tree. `set_max_delay 2.0` now runs from `[get_nets rst_synced]` to the eight
 explicitly-instantiated cells keep their RTL names verbatim under
 `SYNTH_HIERARCHY_MODE=flatten` + `SYNTH_AUTONAME=false`, while the synchroniser
 flop is `_40325_`: auto-generated, unstable, and never to be referenced. 2.0 ns
-is a bound, not a derived requirement.
+is a bound that I did not derive from a requirement.
 
 RTL freeze, verified. `bias_rom` registered (was `always @(*)` with an unused
 `clk`: the only zero-latency memory in the design and unmappable to any
@@ -1837,7 +1837,7 @@ Estimated wirelength 12,234,824 -> 6,102,953 um. `li1` demand, which was an
 unexplained 72,398 against zero capacity in the 3x3 run, is now 0.
 
 Capacity did not change; demand did. met1 derated capacity moved 925,718 ->
-914,381, under 2% -- same die, same 9 macros, same 63,928 tap cells, same
+914,381, under 2%, with the same die, same 9 macros, same 63,928 tap cells and same
 `GRT_ADJUSTMENT` 0.05. met1 demand moved 533,313 -> 260,736. The entire
 difference is where the macros sit.
 
@@ -1882,7 +1882,7 @@ The pin access report names the cause:
 Zero valid via access points on all 389 macro pins. The router cannot drop a
 via onto any SRAM pin; every one must be reached planar, in-layer, on met3 (left
 edge) or met4 (top and bottom). This is consistent with the LEF shipping neither
-`CAPACITANCE` nor `ANTENNAGATEAREA` -- `grep -c` returns 0 for both on
+`CAPACITANCE` nor `ANTENNAGATEAREA`: `grep -c` returns 0 for both on
 `sky130_sram_1kbyte_1rw1r_8x1024_8.lef`. It is a property of a PDK part, not of
 this design.
 
@@ -1975,7 +1975,7 @@ Experiments.
 2. Nine against eleven macros on the same 2,600 um die (docs/evidence/floorplan_2026-09-26/guide_density_9_vs_11_macros_die2600.json): moving the weights from ROM logic into two SRAM banks cut the mean routing demand per 50 um bin from 70.6 to 22.8, a 67.7% drop, and the routed nets from 34,025 to 24,797.
 3. The eleven-macro netlist 027c3a48 (22,929 cells, against 30,056) at die 2,200, 2,300 and 2,400 (docs/evidence/floorplan_2026-09-26/src/sweep5_chain.log): overflow 0 at every size, and demand 183,820 at 2,200, 79.1% below the nine-macro control's 878,271 on the same die.
 
-Root cause. The ROM logic, not the placement. Density moved overflow by 9.4% at best; removing the ROM removed four fifths of the demand and all of the overflow.
+Root cause. The ROM logic. Density moved overflow by 9.4% at best; removing the ROM removed four fifths of the demand and all of the overflow.
 
 Fix and measured result. Weights in SRAM (DEC-02) and the 2,200 ring floorplan (docs/evidence/floorplan_2026-09-26/decision_die2200.md). Detailed routing of drt_a068e00: 14,684 violations at iteration 0, 0 at iteration 5, 21.8 min, 0 errors (docs/evidence/detailed_route_drt_a068e00/summary.txt).
 
