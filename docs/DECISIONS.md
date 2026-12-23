@@ -800,9 +800,9 @@ no SS or FF Liberty for it. The standard cells around the macros use their own s
 tt and ff libraries, and the resizer repairs at max_ss, max_tt, nom_tt and min_ff
 (LIM-23).
 
-I do not claim SRAM timing at ss or ff. I claim how far the SRAM would have to move
-from TT before a path fails, measured on so_ef854d9_eco2 with the flow's SPEF and
-SDC:
+The flow gives no SRAM timing at ss or ff. The table shows how far the SRAM would
+have to move from TT before a path fails, measured on so_ef854d9_eco2 with the
+flow's SPEF and SDC:
 
 | Check (corner) | Slack with TT SRAM | Fails only if |
 |---|---|---|
