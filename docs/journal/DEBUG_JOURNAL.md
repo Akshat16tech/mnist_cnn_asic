@@ -585,8 +585,8 @@ unknown key ... provided" and ignores (visible in the D-009 re-run's startup log
 Whatever suppression that key was meant to apply has never been in effect, which is the
 likely reason this generated-file noise has never been filtered.
 
-The 14 real findings, all `UNUSEDSIGNAL`, in three hand-written files. Note that
-lint runs on the *PnR* file list, so the blackboxed memories (`weight_rom`,
+The 14 real findings, all `UNUSEDSIGNAL`, in three hand-written files.
+Lint runs on the *PnR* file list, so the blackboxed memories (`weight_rom`,
 `feature_buffer`, `image_buffer`) contribute nothing here, their internals are not
 being linted at all.
 
