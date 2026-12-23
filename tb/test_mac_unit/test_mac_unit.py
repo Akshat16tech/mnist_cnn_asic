@@ -2,7 +2,7 @@
 #
 # Goal: feed a known 9-tap MAC sequence (mimicking one Conv1 filter's
 # accumulation: 1 clear+bias cycle, then 9 weight*activation pairs),
-# capture the accumulator EVERY cycle, and compare against a bit-exact
+# capture the accumulator every cycle, and compare against a bit-exact
 # Python model of just this 3-stage pipeline. No conv_engine, no FSM.
 #
 # This isolates whether mac_unit.v itself is correct, independent of
@@ -39,10 +39,10 @@ class GoldenMac:
         self.valid_out = 0
 
     def step(self, weight, act, valid_in, clear, bias):
-        # CRITICAL: accumulator/valid_out must latch the PRE-edge (old)
+        # accumulator/valid_out must latch the pre-edge (old)
         # s3_acc/s3_valid: in the real always-block, every RHS uses
-        # values from BEFORE this edge (non-blocking assignment
-        # semantics). Capture these BEFORE any stage updates below.
+        # values from before this edge (non-blocking assignment
+        # semantics). Capture these before any stage updates below.
         old_s3_acc = self.s3_acc
         old_s3_valid = self.s3_valid
 
