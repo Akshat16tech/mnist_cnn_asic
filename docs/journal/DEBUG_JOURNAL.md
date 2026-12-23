@@ -34,7 +34,7 @@ The starting claim. `logs/sim_pool1.log` reports, for image 0:
 Wrong inference, now retracted. I observed 1752 - 1352 = 400, noted that 400
 is exactly `pool_total` for POOL2 (`mnist_cnn_top.v:350-357`), and concluded that
 POOL1 was emitting 400 more activations than expected: "a sequencing/addressing
-symptom, not a value-arithmetic one." That was written into `repo-notes.md` as a
+symptom, not a value-arithmetic one." That was written into my notes file (not in the repo) as a
 finding. It is wrong. I had the coincidence in hand and drew the causal arrow
 outward at the RTL without first checking the instrument that produced the number.
 The correct reading was available at the time and I did not look.
@@ -299,7 +299,7 @@ So canonical_v2's +4.909 ns worst setup slack was measured with these exceptions
 contributing nothing. Removing them cannot move timing. The only substantive change in the
 merged file is `set_driving_cell` on all inputs, which makes input paths *harder*.
 
-`repo-notes.md` claimed the SDC carried "matching false paths and MAC multicycle exceptions." That
+My notes file claimed the SDC carried "matching false paths and MAC multicycle exceptions." That
 was wrong (they matched nothing) and has been corrected. The manual `buf_4`/`buf_16`
 instances remain deliberate; nothing protecting them was lost.
 
@@ -629,7 +629,7 @@ in the file ever reads them. The engine therefore ignores the MACs' own completi
 signalling and sequences entirely on fixed-latency counting via `pre_cnt`.
 
 That is correct only while MAC latency remains exactly what the counters assume.
-It is the same hazard class as the registered-`weight_rom`/`PRELOAD` coupling repo-notes.md
+It is the same hazard class as the registered-`weight_rom`/`PRELOAD` coupling my notes file
 already flags: a silent timing contract between two modules, enforced by nothing, with
 the signal that *would* enforce it present in the netlist and unread. Synthesis will
 trim `v0..v3` as dead, so there is no area cost: the cost is that any future change to
@@ -767,7 +767,7 @@ startpoint with slack below the `chan_cnt[2]` path would overturn Finding 1. It 
 from the worst 1000, so that would require the divider path to have been optimized away
 differently under a changed configuration.
 
-Roadmap consequence: APPLIED 2026-08-13. `docs/plan/MNIST_ASIC_Roadmap_v3.md` section 1A
+Roadmap consequence: APPLIED 2026-08-13. The August 2026 roadmap (not in the repo), section 1A,
 was titled "Kill the dividers (do this first: biggest single win)" and led with
 `c1_base`/`c2_base`. It now leads with `chan_cnt * chan_stride`, carries the measured
 baseline, and states explicitly that `chan_cnt * 9` must not be "fixed". Two further
@@ -877,7 +877,7 @@ variable. `canonical_v2` is the only run on the old views:
 | canonical_v3_zerofix | `macro_views_v2/` | `macro_gds_v2/` | `macro_placement_v2.cfg` |
 | canonical_v4_restore | `macro_views_v2/` | `macro_gds_v2/` | `macro_placement_v2.cfg` |
 
-This is exactly what repo-notes.md's "never quote a closure claim without naming the run"
+This is exactly what my notes file's "never quote a closure claim without naming the run"
 guards against, and it is why the residual 0.18 ns setup gap must not be pinned on a
 config key.
 
@@ -1118,7 +1118,7 @@ for all nine corners in both. Between them they show the violation set moving fr
 `ss` to `tt`/`ff` while shrinking 55 -> 7, with `RSZ_CORNERS` unset throughout.
 
 That is a real MCMM exercise with real data behind it, and it belongs in Phase 3B
-(Multi-Corner Multi-Mode signoff harness) in `docs/plan/MNIST_ASIC_Roadmap_v3.md`. The
+(Multi-Corner Multi-Mode signoff harness) in the August 2026 roadmap (not in the repo). The
 concrete experiment is the one in D-013-C: `RSZ_CORNERS` set to the `max_*` triplet,
 not the full nine-corner list: compared against v5 on per-corner hold slack, setup slack and
 instance count. It is one of the few places in this project where the interesting question,
@@ -1375,7 +1375,7 @@ Remaining levers, re-ranked after v6.
 | 0C False `CONFIRMED:` claims in RTL | SUPERSEDED | Unchanged in this pass. |
 | 0D Signoff manifest | CLOSED | `45823eb`. `gen_signoff.py` extended with fanout/slew/cap/disconnected-pin (all four verified present in `canonical_v4_restore/final/metrics.csv` first), per-corner DRV table, and per-corner setup/hold violation counts. Manifest regenerated against `canonical_v4_restore` with zero `NOT FOUND` placeholders. |
 | 0E Provenance chain | CLOSED | One canonical SDC at 30 ns (`3e42e4f`); D-009 established `canonical_v2` *is* reproducible from a committed config, retracting the suspicion that it was not. |
-| 0F Repo hygiene | CLOSED | `rtl/conv/conv_engine.v.bak` deleted (`a5f1954`): a stale duplicate `conv_engine` predating `d164941`, exactly the glob hazard repo-notes.md warns about. |
+| 0F Repo hygiene | CLOSED | `rtl/conv/conv_engine.v.bak` deleted (`a5f1954`): a stale duplicate `conv_engine` predating `d164941`. A glob over `rtl/` would have picked it up. |
 | 0G Validate the checkers | CLOSED | `flow_guard --check-modules` made a gate that can pass (`fbec134`); `--check-keys` added (`ef4e8fb`), introspecting 330 OpenLane variables / 117 aliases, shown to fail on the old config and on an injected `FP_IO_MODE`, and to pass on the current one. |
 | 0H Restore the broken build paths | CLOSED | `cd tb/test_top && make MODULE=test_single_image_trace` runs end-to-end and reports `PASS`: exercised repeatedly under 0B. |
 
@@ -1483,7 +1483,7 @@ status stayed open until the hand buffers left the RTL.
 `scripts/gen_macro_lef.py:3` asserts "Density target 0.4 bits/um2 (OpenRAM sky130
 reference range 0.3-0.5)". No citation exists in the repo. `grep -rni "openram"`
 over non-archive, non-runs paths returns 6 hits in 2 files: that docstring, and
-forward-looking roadmap text at `docs/plan/MNIST_ASIC_Roadmap_v3.md:634,639-641,663,892`.
+forward-looking text in the August 2026 roadmap (not in the repo).
 `docs/MACRO_UNCERTAINTY.md` carries no density figure and states at :45-49 that the
 gap was not closed.
 
