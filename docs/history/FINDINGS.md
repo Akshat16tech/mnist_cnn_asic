@@ -1,4 +1,4 @@
-# MNIST CNN Accelerator - Physical Design Findings
+# MNIST CNN accelerator: physical design findings
 
 > History file: numbers belong to the run or date they name and are not current. Current results are in docs/RESULTS.md.
 >
@@ -237,7 +237,7 @@ What the runs support: the design converges at 3 macros and 15.8-29.5% blocked a
 stdcell utilizations from 0.16 to 0.24. It does not converge at 9 macros and 40.0% blocked,
 at 0.20-0.21.
 
-Not established, and the real confound: macro count (3 vs 9) is inseparable from
+Not established: macro count (3 vs 9) is inseparable from
 blocked fraction (<=29.5% vs 40.0%). Every three-macro run is below 30% blocked; both
 nine-macro runs are at 40.0%. No run exists at 9 macros and low blocked fraction, or at 3
 macros and 40% blocked.
@@ -327,7 +327,7 @@ It survives scrutiny. The other three passed on corner selection.
 `canonical_v6_rszcorners` widened `TIMING_VIOLATION_CORNERS` to `['*tt*','*ss*','*ff*']`
 and failed with 7 violations across 3 corners - the most complete hold measurement in the
 set. Its per-corner vector is identical to `canonical_v5_iodelay`, which gated on `*tt*`
-only and also failed. Both runs failed on violations they genuinely detected.
+only and also failed. Both runs failed on violations they detected.
 
 Consequence for §3: `baseline_v3b` appears in the converged set and its DRT convergence
 (12,894 -> 0 in 6 iterations) is real, but its timing PASS is void on both Hold and Setup.
@@ -496,7 +496,7 @@ commit `bc8e8b9` changed the SDC between them. The SDC and RTL move independentl
    fraction, i.e. nine real SRAMs on a substantially larger die, or 3 macros forced to 40%
    blocked. Note that nine macros is also a net-topology change (92 nets crossing the die
    from perimeter macros to central logic), which no die-size probe controls for.
-2. `canonical_v2` is the only defensible signoff in the project - and it is a 3-macro
+2. `canonical_v2` is the only signoff on this page that stands, and it is a 3-macro
    configuration with superseded abstracts understating real SRAM area by 17.3x.
 3. Setup timing. Two runs report `setup_ws = -1679.08 ns` at a 30 ns period - roughly
    56x the cycle. No physical mechanism produces that; it indicates an SDC defect
@@ -504,7 +504,7 @@ commit `bc8e8b9` changed the SDC between them. The SDC and RTL move independentl
    reference). Not investigated.
 4. Frequency characterization does not exist. 27 of 28 runs are at 30 ns. One run at
    32 ns. There is no sweep. The 30 ns period itself traces to `canonical_v2`'s +4.909 ns
-   at `max_ss`, measured on macros with no Liberty file - see `docs/HARNESS.md` and
+   at `max_ss`, measured on macros with no Liberty file; see `docs/history/HARNESS_2026-09-06.md` and
    `docs/evidence/D-015_baseline_audit.md`.
 5. `design__max_slew_violation__count = 998` in a run labeled PASS, behind a gate that
    is off at every corner. Unaddressed.
