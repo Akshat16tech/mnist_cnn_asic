@@ -27,7 +27,7 @@ __pycache__/
 data/
 **/data/MNIST/
 
-# Large submission files
+# Large files
 submission/*.gds
 submission/*.def
 submission/*.spef
@@ -37,11 +37,11 @@ sim_top/
 tb/*/sim_build/
 tb/test_top/*.vcd
 
-# OpenLane run outputs (regenerable, huge)
+# OpenLane runs
 pnr/openlane/runs/
 pnr/openlane/**/*.log
 
-# Simulation waveform dumps (regenerable, huge)
+# Waveform dumps
 **/dump.vcd
 tb/**/*.vcd
 sim/**/*.vcd
@@ -54,7 +54,7 @@ sim_log_post_*.txt
 sim_log_recheck.txt
 sim_log_fixed.txt
 
-# Raw MNIST dataset (regenerable via download script)
+# MNIST download
 model/data/
 **/MNIST/raw/
 
@@ -76,12 +76,12 @@ archive/superseded_runs/*/final/mag*/
 archive/superseded_runs/*/final/spef/
 archive/superseded_runs/*/final/odb/
 
-# added: root-level ad-hoc sim logs
+# More root-level sim logs
 logs/*.log
 sim_top/*.log
 *.mag
 
-# --- scratch files (2026-08-19 SRAM swap) ---
+# Scratch files from the 2026-08-19 SRAM swap
 *.tgz
 *.prev
 *.predt
@@ -103,11 +103,11 @@ forensics/all_runs/
 forensics/*.csv
 forensics/audit_*.txt
 
-# working backups -- keep locally, never commit
+# Working backups: keep locally, never commit
 *.bak_*
 *.pre_a
 
-# --- phase 0 cleanup 2026-09-22 ---
+# Tracked run ledger, and more local logs
 !analysis/ledgers/ledger.csv
 /*_golden_full_img*.json
 logs/*.mem
@@ -131,7 +131,7 @@ tb/test_top/sim_build_gls/
 !analysis/ledgers/evidence_ledger.csv
 !analysis/ledgers/qor_changes.csv
 
-# Evidence logs are part of the record: re-include them (2026-10-15).
+# Keep the evidence logs
 !docs/evidence/**/*.log
 tb/test_top/layer_cycles.json
 model/mnist_test_samples.bin
