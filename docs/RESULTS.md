@@ -125,6 +125,6 @@ Static at ff 1.95 V, default activity (52.68 mW, ir_edge210_r2.log:11), with the
 
 ## Limits
 
-The limits are listed once, worst first, in README.md under "Known limits, worst first". One more applies here:
+The limits are listed once, in README.md under "Known limits". One more applies here:
 
 - Gate-level timing simulation covers 50 images at max_ss and the same 50 at min_ff.
