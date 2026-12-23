@@ -198,7 +198,7 @@ def parse_regression_log(log_path):
     """Optional: fold in a functional regression result if a log path is
     given. Uses the same MATCH/MISMATCH counting mistake fixed earlier this
     session (grep -c 'MATCH' counts MISMATCH lines too, since MISMATCH
-    contains the substring MATCH -- must subtract, not just grep -c)."""
+    contains the substring MATCH: must subtract, not just grep -c)."""
     if not log_path or not os.path.isfile(log_path):
         return None
     match_count = 0
