@@ -52,7 +52,7 @@ if [ ! -d "$SCRIPTS_DIR" ]; then
 fi
 
 # Use the SDC the run actually consumed, recorded in the STA step's state_in.json
-# -- NOT the working-tree syn/constraints.sdc, which may have moved on since. A
+# and not the working-tree syn/constraints.sdc, which may have moved on since. A
 # report that measures an old netlist against new constraints is worse than none.
 STA_DIR="$(ls -d "$RUN_DIR"/*stapostpnr* 2>/dev/null | sort | tail -1)"
 if [ -z "$STA_DIR" ]; then
