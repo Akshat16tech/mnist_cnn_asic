@@ -331,7 +331,7 @@ AXI-Lite write, whether each weight is read exactly once per image, the loader's
 own cell cost, and an FC1-only variant (FC1's 12,800 of the 14,344 bytes moved out
 of the ROM, the conv weights left in it), which on its own decides most of the
 tradeoff.
-The 272,625 um2 in the table above is labelled combinational; the current netlist's combinational area is 267,224 um2 against 56,803 um2 for the ROM alone, so that figure most likely counted all combinational logic in the design, not the ROM.
+The 272,625 um2 in the table above is labelled combinational; the current netlist's combinational area is 267,224 um2 against 56,803 um2 for the ROM alone, so that figure most likely counted all combinational logic in the design.
 
 Closed 2026-09-26. Weights moved out of logic into two `sky130_sram_1kbyte_1rw1r_8x1024_8`
 macros on branch `weights-sram` (50b73ae onward), so the design has 11 macros. The host streams
@@ -355,7 +355,7 @@ make_summary.py):
 | Nets over 1,300 um | 81, 4.63% of demand | 52, 7.44% of demand | -35.8% |
 
 The long-net share rose because total demand fell by four fifths while 52 long nets remained,
-so the count is the measure, not the share. The full global route on the 11-macro floorplan has
+so I go by the count. The full global route on the 11-macro floorplan has
 0 overflow, setup worst slack 11.5509 ns and hold worst slack 0.104368 ns after the post-CTS
 resizer, at tt only.
 
