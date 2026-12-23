@@ -307,7 +307,7 @@ def main():
     calib_act_scales = calibrate_scales(W, B, scales, calib_loader)
 
     print("\n  Recomputing bias quantization with correct per-layer input scales ...")
-    # Bias scale is intentionally computed in two passes. Pass 1
+    # Bias scale is computed in two passes. Pass 1
     # (export_weights) uses a placeholder s/127.0 scale so the model is
     # runnable for calibration. Pass 2 (here) recomputes the correct
     # bias_scale = weight_scale * input_activation_scale per layer using
