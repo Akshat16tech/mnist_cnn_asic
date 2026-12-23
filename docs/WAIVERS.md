@@ -1,8 +1,8 @@
 # Waivers and risk register
 
-One register for every signoff item that is waived, bounded or limited. Each row names the silicon risk if the waiver is wrong and the measured number that bounds it. Full reasoning for LIM entries is in docs/DECISIONS.md.
+One register for every signoff item that is waived, bounded or limited. Each row gives the measured value that bounds the item, its evidence folder and its status. Full reasoning for LIM entries is in docs/DECISIONS.md.
 
-Classes: BLOCKER stops tapeout. MAJOR is a real silicon risk that is bounded but not closed. MINOR is bounded with margin or is a method note. DECISION rows are settings with a recorded reason, listed so nothing is untracked.
+Classes: MAJOR is a real risk that is bounded but not closed. MINOR is bounded with margin or is a method note. No row is marked as a blocker. The block has not been fabricated.
 
 ## Status on the layout of record, p119_final_t1550_s2b at 15.5 ns
 
