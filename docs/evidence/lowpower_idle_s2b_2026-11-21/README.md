@@ -1,6 +1,6 @@
 # Idle power and the low-power case on the s2b layout (2026-11-21)
 
-Question: what does the block draw with the clock running and no inference, and how much of that could clock gating or stopping the clock remove? The final netlist has no clock-gating cells (0 sky130_fd_sc_hd__dlclkp or sdlclkp in final/nl/mnist_cnn_top.nl.v).
+What does the block draw with the clock running and no inference, and how much of that could clock gating or stopping the clock remove? The final netlist has no clock-gating cells (0 sky130_fd_sc_hd__dlclkp or sdlclkp in final/nl/mnist_cnn_top.nl.v).
 
 Method: idle.tcl is the report_power setup of activity_power_s2b_2026-11-18 (nom_tt_025C_1v80 libraries, nom SPEF, SDC of record, propagated clocks) with every non-clock net and every input held at activity 0, so only the clock tree and the clock pins of flops and SRAMs switch. idle.log is the output.
 
