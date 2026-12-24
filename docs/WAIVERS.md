@@ -4,6 +4,8 @@ One register for every signoff item that is waived, bounded or limited. Each row
 
 Classes: MAJOR is a real risk that is bounded but not closed. MINOR is bounded with margin or is a method note. No row is marked as a blocker. The block has not been fabricated.
 
+I read and accepted every row of WAIVERS.md on 25 Dec 2026. No second engineer reviewed it.
+
 ## Status on the layout of record, p119_final_t1550_s2b at 15.5 ns
 
 Layout of record p119_final_t1550_s2b at 15.5 ns, GDS sha256 1fcb24d6a591cd39 (first 16). Each row gives the s2b value and its evidence folder under docs/evidence, or says that it was not re-measured. The 19 ns register, with p63_19ns_eco and older runs, is in docs/history/WAIVERS_19ns.md.
