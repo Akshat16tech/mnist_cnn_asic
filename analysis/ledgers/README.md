@@ -1,7 +1,8 @@
-# forensics
+# Run and evidence ledgers
 
 Records of every run and every piece of evidence. Rows are added, never edited; a
-correction is a new row that says what it corrects.
+correction is a new row that says what it corrects. The four s2b corrections are in a
+file of their own, post_eco_corrections.csv.
 
 | File | What it holds |
 |---|---|
