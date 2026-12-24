@@ -1,6 +1,6 @@
 # SRAM address-pin slew: repair-only Liberty, negative result (2026-10-06)
 
-Question: does the flow's resizer bring the 220 SRAM address pins (addr0 and addr1 on 11 macros) to 0.077 ns at max_ss (the D-060 target) when the SRAM Liberty it repairs against carries max_transition 0.077 ns on those pins instead of the vendor 0.04 ns?
+Does the flow's resizer bring the 220 SRAM address pins (addr0 and addr1 on 11 macros) to 0.077 ns at max_ss (the D-060 target) when the SRAM Liberty it repairs against carries max_transition 0.077 ns on those pins instead of the vendor 0.04 ns?
 
 Answer: no. Run p4slew_r1 on the adopted floorplan ends with 220 of 220 address pins above 0.077 ns at max_ss, median 0.1547 ns, worst 0.3672 ns. The adopted-floorplan run p4trial_r2 had 219 of 220, median 0.1362 ns, worst 0.4297 ns. The configuration is not adopted (D-064).
 
