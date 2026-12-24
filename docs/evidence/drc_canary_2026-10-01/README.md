@@ -1,6 +1,6 @@
 # DRC canary: a planted met1 spacing violation is caught by both signoff DRC checks (2026-10-01)
 
-Question: do the two DRC checks that signed off so_ef854d9_eco2 report a violation when one
+Do the two DRC checks that signed off so_ef854d9_eco2 report a violation when one
 exists? The checks are KLayout sky130A_mr.drc on the GDS, and the hybrid Magic DRC on the DEF
 (standard cells from full mag views, SRAMs from LEF; scripts/magic_drc_hybrid.sh).
 
