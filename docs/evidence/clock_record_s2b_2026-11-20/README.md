@@ -41,4 +41,4 @@ With clk ideal, the worst setup slack over all paths at max_ss is -1.8553 ns, TN
 
 ## Files
 
-ideal_skew.tcl and ideal_skew.sh run the four OpenSTA cases; ideal_worst.tcl lists the worst paths with clk ideal. sta/ holds the five OpenSTA logs and ideal_skew.log.txt the chain log with the input paths and sha256 prefixes. slew_floor.py, slew_interp.py and their outputs give the buffer slew floor.
+ideal_skew.tcl and ideal_skew.sh run the four OpenSTA cases; ideal_worst.tcl lists the worst paths with clk ideal. sta/ holds the five OpenSTA logs and ideal_skew.log.txt the chain log with the input paths and sha256 prefixes. sta/run_ideal_ss_worst.out holds one failed command, STA-0563 on -group_path_count, and then the paths. slew_floor.py, slew_interp.py and their outputs give the buffer slew floor.
