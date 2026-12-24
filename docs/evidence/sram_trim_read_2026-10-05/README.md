@@ -1,6 +1,6 @@
 # SRAM read arc by SPICE on a trimmed macro netlist: negative result, fallback taken
 
-Question: can one read arc of sky130_sram_1kbyte_1rw1r_8x1024_8 (clk0 fall to dout, vendor TT 0.392 ns at 0.0069 pF)
+Can one read arc of sky130_sram_1kbyte_1rw1r_8x1024_8 (clk0 fall to dout, vendor TT 0.392 ns at 0.0069 pF)
 be simulated with ngspice on this laptop in under 1 h and 2 GB, so SS and FF libraries can be characterized?
 
 ## Runs
