@@ -2,7 +2,7 @@
 # Read-only signoff checks on a finished run's final/ database.
 # Usage (from the repo root): scripts/signoff/pack_a/run.sh <run_dir> <out_dir>
 # Writes one file per check into <out_dir> and prints PASS/FAIL lines (also in <out_dir>/results.txt).
-set -u
+set -u  # no set -e: the return code of each check is printed and the next one runs
 R=${1:?run dir}; O=${2:?out dir}; F=$R/final; H=scripts/signoff/pack_a
 mkdir -p "$O"
 # Liberty paths come from the committed standalone STA script that reproduced the flow on 2026-09-30.
