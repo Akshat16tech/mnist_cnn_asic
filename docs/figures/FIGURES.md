@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S25 have none. The scripts of S12 to S25 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S32 have none. The scripts of S12 to S32 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
@@ -29,6 +29,13 @@ Made with matplotlib from the run files named per row. S1 to S10 each have a che
 | S23 | fig_power_vectorless_s2b.png | acd051dac17bfbfa | power by group and type at nom_tt with no simulated activity | p119_final_t1550_s2b step 11, nom_tt power.rpt (not in git) | fig_power_vectorless_s2b.py (68c41dfb68abc08a) | no separate check script |
 | S24 | fig_floorplan_history_s2b.png | d3e4edacafcee185 | setup, hold, max-cap pins and antenna nets of the nine floorplan runs | FLOORPLAN.md, Why the ring | fig_floorplan_history_s2b.py (553e5bd5768db790) | no separate check script |
 | S25 | fig_ir_hist_s2b.png | 0468c6407cbad937 | histogram of static IR drop over the instance supply points, run 2 of 3 of S5 | ir_em_s2b_210_2026-11-28/EXTERNAL.txt, edge210_r2 CSV files (not in git); ir_budget_s2b_2026-11-19/README.md | fig_ir_hist_s2b.py (62f4a366fbfd0cd7) | no separate check script |
+| S26 | fig_confusion_rtl_s2b.png | 4923ccbae5f5aae7 | digit of the RTL against the INT8 model and against the label, 10,000 test images | rtl_regression_sharded_2026-11-20 and rtl_regression_10k_s2b_2026-11-24, shard CSV files | fig_confusion_rtl_s2b.py (48b8c8f90ffc6d91) | no separate check script |
+| S27 | fig_confusion_s2b.png | 76a81a076de12f6a | digit of the Python model, float32 against int8, 10,000 test images; not an RTL result | accuracy_fp32_10k_2026-10-28/fp32_vs_int8.csv.gz | fig_confusion_s2b.py (afc08037030b632d) | no separate check script |
+| S28 | fig_die_sweep_history.png | f4b4b6a02ad88e41 | global-route overflow and demand against die size with 9 and with 11 SRAMs, September 2026 trials, not the netlist of record | floorplan_2026-09-25, floorplan_2026-09-26 and weights_sram_2026-09-26 | fig_die_sweep_history.py (aef3ab727913ed2b) | no separate check script |
+| S29 | fig_sdc_s2b.png | 0230b181128740cb | the signoff timing constraints: clocks, IO delays, false path and limits | syn/constraints_t1550.sdc | fig_sdc_s2b.py (e40f85ccd8bc2c4b) | no separate check script |
+| S30 | fig_antenna_hist.png | 349d38347e870080 | antenna ratios over the limit in the parent run, before and after diode insertion and after detailed routing | antenna_summary.rpt of p119_final_t1550 steps 39, 42 and 47 and of p119_final_t1550_s2b step 02 (not in git) | fig_antenna_hist.py (0ead4b45d3d192b9) | no separate check script |
+| S31 | fig_fsm_s2b.png | 07f3736afba2a179 | controller states with the condition on each transition and the clocks spent in each | rtl/control/fsm_controller.v; fsm_phase_clocks_s2b_2026-11-21/README.md | fig_fsm_s2b.py (1969f34f7f5bd4db) | no separate check script |
+| S32 | fig_architecture_s2b.png | fa14edeebb379a01 | block diagram: host interface, controller, datapath and the 11 SRAMs | ARCHITECTURE.md, Blocks and Dataflow | fig_architecture_s2b.py (6eb78b88171bba9f) | no separate check script |
 
 ## One image of the 19 ns layout
 
