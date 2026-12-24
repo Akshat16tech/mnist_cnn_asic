@@ -313,7 +313,7 @@ async def test_single_image_trace(dut):
     # spurious 308/1352 "mismatch" -- 400 overwritten addresses minus 92 that
     # coincidentally agreed -- while POOL1 hardware was in fact correct.
     #
-    # This coroutine copies all 1352 values at the ST_POOL1 -> ST_CONV2 handoff,
+    # This coroutine copies all 1352 values at the ST_POOL1 -> ST_CONV2 transition,
     # after the last POOL1 write has committed and before ST_POOL2 runs. It is a
     # separate task rather than a branch inside monitor() on purpose: monitor()
     # wraps its whole body in `except Exception: pass`, so a failing hierarchy
