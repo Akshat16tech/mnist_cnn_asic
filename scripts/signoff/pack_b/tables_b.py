@@ -27,7 +27,7 @@ mj = json.load(open(os.path.join(F, "metrics.json")))
 def m(key, c):
     return mj.get("%s__corner:%s" % (key, c))
 
-# 1. standalone vs flow STA, 9 corners
+# Standalone vs flow STA, 9 corners
 rows, bad, seen = ["%-18s %10s %10s %8s | %10s %10s %8s | flow tns setup/hold" % ("corner", "flow_setup", "sta_setup", "diff", "flow_hold", "sta_hold", "diff")], 0, 0
 for c in corners:
     mm = re.search(r"^RESULT ws setup (\S+) hold (\S+)", rd(os.path.join(O, "sta_%s.log" % c)), re.M)
@@ -45,7 +45,7 @@ rows.append("TNS: worst slack is non-negative at every corner, so standalone TNS
 out("sta_table.txt", "\n".join(rows) + "\n")
 result(bad == 0 and seen == 9, "sta_standalone_vs_flow", "%d corners, %d rows outside 0.001 ns or with negative slack or nonzero flow TNS (sta_table.txt)" % (seen, bad))
 
-# 2. clock skew and latency per corner
+# Clock skew and latency per corner
 def last_num(t):
     nums = re.findall(r"-?\d+\.\d+", t)
     return float(nums[-1]) if nums else None
@@ -65,7 +65,7 @@ for c in corners:
 out("cts_table.txt", "\n".join(rows) + "\nSkew magnitudes are compared; the flow's hold skew keys are negative by its sign convention.\n")
 result(bad == 0 and seen == 9, "clock_skew_vs_flow", "%d corners, %d outside 0.005 ns (cts_table.txt; raw reports skew_*.rpt, latency_*.rpt)" % (seen, bad))
 
-# 3. clock tree cells from DEF (CTS instance names clkbuf_*, clkload*)
+# Clock tree cells from DEF (CTS instance names clkbuf_*, clkload*)
 cts, other_clk = {}, {}
 inside = False
 with open(os.path.join(F, "def", "mnist_cnn_top.def")) as f:
@@ -84,7 +84,7 @@ with open(os.path.join(F, "def", "mnist_cnn_top.def")) as f:
 out("clock_tree_cells.txt", "CTS-inserted instances (names clkbuf_*, clkload*) by master:\n" + "".join("%-40s %d\n" % kv for kv in sorted(cts.items())) + "total %d\n\nclkbuf/clkinv masters used outside those names:\n" % sum(cts.values()) + "".join("%-40s %d\n" % kv for kv in sorted(other_clk.items())))
 result(sum(cts.values()) > 0, "clock_tree_cells", "%d CTS-named instances (%s); %d other clkbuf/clkinv cells" % (sum(cts.values()), " ".join("%s=%d" % (k.replace("sky130_fd_sc_hd__", ""), v) for k, v in sorted(cts.items())), sum(other_clk.values())))
 
-# 4. worst paths and synchronizer paths
+# Worst paths and synchronizer paths
 def path(p):
     t = rd(p)
     sp = re.search(r"^Startpoint: (.*)$", t, re.M); ep = re.search(r"^Endpoint: (.*)$", t, re.M); sl = re.search(r"^\s*(-?\d+\.\d+)\s+slack", t, re.M)
@@ -97,7 +97,7 @@ for name in ("worst_setup_max_ss_100C_1v60", "sync_setup_max_ss_100C_1v60", "wor
 out("paths_summary.txt", "\n".join(lines) + "\n")
 result(ok, "worst_paths", "6 reports; " + "; ".join(l.split(" |")[0].replace("  ", " ") for l in lines))
 
-# 5. clock period re-derivation inputs
+# Clock period re-derivation inputs
 per = re.search(r"create_clock[^\n]*-period\s+([\d.]+)", rd("syn/constraints.sdc"))
 period = float(per.group(1)) if per else None
 rows = []
@@ -109,14 +109,14 @@ out("clock_period.txt", "\n".join(rows) + "\nperiod - ws is the smallest period 
 worst = max((period - m("timing__setup__ws", c), c) for c in corners if m("timing__setup__ws", c) is not None)
 result(True, "clock_period_inputs", "SDC period %s ns; smallest passing period by worst setup slack %.3f ns at %s (clock_period.txt)" % (period, worst[0], worst[1]), info=True)
 
-# 6. rst constraints in the SDC
+# rst constraints in the SDC
 t = rd("syn/constraints.sdc")
 idl = re.findall(r"^\s*set_input_delay[^\n]*get_ports rst\]", t, re.M); fp = re.findall(r"^\s*set_false_path -from \[get_ports rst\]", t, re.M)
 note = re.findall(r"^#.*REMOVED\s+rst from set_input_delay[^\n]*", t, re.M)
 out("rst_sdc.txt", "input delays on rst: %d\n%s\nfalse path from rst: %d\ncomments saying the rst input delay was removed: %d\n%s\n" % (len(idl), "\n".join(idl), len(fp), len(note), "\n".join(note)))
 result(len(idl) == 2 and len(fp) == 1, "rst_constraints", "input delays on rst %d, false_path from rst %d, stale 'REMOVED' comments %d (rst_sdc.txt)" % (len(idl), len(fp), len(note)))
 
-# 7. stage runtime table
+# Stage runtime table
 def secs(s):
     h, mi, se = s.strip().split(":"); return int(h) * 3600 + int(mi) * 60 + float(se)
 rows, total = [], {}
