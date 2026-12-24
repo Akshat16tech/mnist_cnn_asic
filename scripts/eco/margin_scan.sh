@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# margin_scan_v2.sh: 0.60 ns slew scan of any routed run, 10-28. Usage: R=run_dir O=out_dir S=out.tsv bash margin_scan_v2.sh
+# margin_scan.sh: 0.60 ns slew scan of any routed run. Usage: R=run_dir O=out_dir S=out.tsv bash margin_scan.sh
 # v2: run, output folder and TSV come from the environment; the list is made by slewfix_v2.py (SRAM clock pins
 # become sramclk rows). v1 header follows.
 # margin_scan_v1.sh: slew list for ECO pass 3 at a 0.60 ns limit.
