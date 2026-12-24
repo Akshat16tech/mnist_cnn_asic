@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# install_formal_tools.sh: install the tools required by OpenLane's Yosys.EQY
-# step. Written 2026-09-07 after finding that equivalence checking had never run
-# on this project because eqy was never installed: ~/tools/eqy was a
-# 0-byte file dated 2026-05-18.
+# install_formal_tools.sh: installs the tools that OpenLane Yosys.EQY needs.
+# Written on 2026-09-07. Until then eqy was not installed (~/tools/eqy was an empty file),
+# so equivalence checking had not run on this project.
 #
 # openlane/steps/yosys.py calls TWO binaries:
 #   line 281  eqy.formal_pdk_proc   (the sky130A branch, the one this PDK takes)
