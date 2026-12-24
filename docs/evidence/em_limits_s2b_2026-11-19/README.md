@@ -19,3 +19,5 @@ vias.tcl lists the power vias of the final odb (vias.txt). The generated names c
 Every segment is inside its limit. The tightest is a single-cut via4 near the middle of the die, at (1531.38, 1028.16) on VSS and (1526.68, 1025.10) on VDD, at 46.3 percent.
 
 Not covered: currents from real switching activity, RMS and peak limits, the difference between the -40 C corner of the currents and the 90 C of the limits, and EM on signal and clock nets. em_check.txt is the script output.
+
+Correction, 2026-12-24: the grid has no core ring (FP_PDN_CORE_RING False, pdn_summary_s2b_2026-11-21/README.md:12). Its met4 and met5 straps are 3.0 um wide, so the two rows at 1.6 um overstate the share. At 3.0 um the worst is 4.7 % on met4, 0.9495 of 20.400 mA, and 2.5 % on met5, 0.7600 of 30.510 mA. The rows for met1 and the vias do not change.
