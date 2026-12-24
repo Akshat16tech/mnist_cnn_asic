@@ -1,6 +1,6 @@
 # Gate-level simulation of the final netlist, one image (2026-09-30)
 
-Question: an earlier gate-level run of image 0 on this netlist stopped partway. Its log has a
+An earlier gate-level run of image 0 on this netlist stopped partway. Its log has a
 START line and no END line (stopped_run.log); the last 400 bytes of its simulation log are in
 stopped_run_tail.txt. Does the netlist hang?
 
