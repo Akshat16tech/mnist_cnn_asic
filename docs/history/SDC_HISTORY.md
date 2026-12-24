@@ -2,9 +2,12 @@
 
 > History file: numbers belong to the run or date they name and are not current. The current SDC is described in docs/CONSTRAINTS.md, and current results are in docs/RESULTS.md.
 
-Full text of the two SDC files as they stood at commit bc996bb (period set to 19 ns, the signed-off
+Full text of the two SDC files as they stood at commit e6271674f5 (period set to 19 ns, the signed-off
 run p63_19ns_eco), moved here on 2026-10-08 when their comments were shortened. The live lines did not
 change: both files, with comments and blank lines removed, are identical before and after.
+Some comments in the copies below were edited later for punctuation and wording, so the copies no
+longer give the hashes. The unedited files are constraints.sdc and constraints_pnr.sdc in
+docs/evidence/period_sweep_2026-10-08/sweep/sdc19/.
 
 ## syn/constraints.sdc
 
