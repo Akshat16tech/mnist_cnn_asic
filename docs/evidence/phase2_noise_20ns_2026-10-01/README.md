@@ -1,6 +1,6 @@
 # Placement noise at a 20 ns clock (2026-10-01)
 
-Question: how far does worst setup slack move when only placement changes? A timing change
+How far does worst setup slack move when only placement changes? A timing change
 from an RTL edit means something only if it is larger than this.
 
 Method: tree f277e9b (RTL before the conv address rewrite), flow run to the end of global-route
