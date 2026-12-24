@@ -28,6 +28,16 @@ Known gap: the same 0.5 ns uncertainty is used before CTS, where it stands in fo
 
 A written host model with its own I/O delays per corner, and a what-if run of these constraints with it at 9 corners, are in io_budget_host_s2b_2026-11-17 and sta_host_duty_s2b_2026-11-19: all 108 slacks positive. The SDC of record is unchanged.
 
+Host model values by Liberty corner, in ns (io_budget_host_s2b_2026-11-17/README.md). The host is a dfxtp_1 on the same clock tree, 100 um of met2 from the pin.
+
+| Corner | Input max | Input min | Output max | Output min |
+|---|---|---|---|---|
+| ss_100C_1v60 | 0.7413 | 0.6653 | 0.2811 | 0.0784 |
+| tt_025C_1v80 | 0.3862 | 0.3583 | 0.1324 | 0.0396 |
+| ff_n40C_1v95 | 0.2495 | 0.2337 | 0.1011 | 0.0232 |
+
+The clock uncertainty is 0.10 ns of jitter and 0.40 ns of margin for setup, 0.05 and 0.20 ns for hold. All four are assumed; the block has no measured jitter (clock_uncertainty_basis_2026-11-19).
+
 ## Design rules
 
 | Line | Signoff | PnR | Reason | Evidence |
