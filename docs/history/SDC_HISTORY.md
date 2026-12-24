@@ -74,7 +74,7 @@ sha256 after:  adefde95123094b1f245bc281e4f969ca3176b21088c80f11ba2282cba74f61c
 #   transfers. The sram line signs off at three tt corners only, because
 #   sky130_sram_macros ships one Liberty (TT_1p8V_25C).
 #
-# NOTE: mnist_cnn_top.v hand-instantiates sky130 buf_4/buf_16 for the reset tree
+# mnist_cnn_top.v hand-instantiates sky130 buf_4/buf_16 for the reset tree
 # and conv_bank_sel, and DESIGN_REPAIR_REMOVE_BUFFERS is false in config.json to
 # protect them. Those INSTANCES are deliberate; the SDC exceptions removed above
 # were not protecting them (see the warning counts). The port-based reset
@@ -439,7 +439,7 @@ sha256 after:  179c0972d97c3b01aac9fc1f86a2f248c67850511c2dfa1c201f5aab4c6e877c
 #   transfers. The sram line signs off at three tt corners only, because
 #   sky130_sram_macros ships one Liberty (TT_1p8V_25C).
 #
-# NOTE: mnist_cnn_top.v hand-instantiates sky130 buf_4/buf_16 for the reset tree
+# mnist_cnn_top.v hand-instantiates sky130 buf_4/buf_16 for the reset tree
 # and conv_bank_sel, and DESIGN_REPAIR_REMOVE_BUFFERS is false in config.json to
 # protect them. Those INSTANCES are deliberate; the SDC exceptions removed above
 # were not protecting them (see the warning counts). The port-based reset
