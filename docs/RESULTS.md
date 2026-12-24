@@ -39,7 +39,7 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 | Tap distance for latch-up | tap_reach.py on the final DEF | 15 um | 0 of 154,043 cells over, worst 14.62 um | - | tap_reach_s2b_2026-11-19 |
 | Gate-level simulation with SDF | OSS-CVC, signoff SDF | digit equals the INT8 model | 50 of 50 at max_ss and at min_ff, 0 X reads, 0 timing violations from the checks applied (no SRAM checks, no reset recovery or removal); with them, a 40-run sample gives 40 of 40 and 4 reset-release violations at min_ff | W-GLS-RST | gls_sdf_50img_s2b_2026-11-23, gls_sdf_minff_50img_s2b_2026-11-24 |
 
-Every max-slew violation the flow reports at the 9 corners is on an SRAM address pin (W-SLEW).
+Every max-slew violation the flow reports at the 9 corners is on an SRAM address pin (W-SLEW). The clock-pin row above comes from a separate check.
 
 error.log of the signoff run holds 36 messages from Magic reading the vendor SRAM GDS: shapes on layers 33/42, 33/43, 22/21, 22/22 and 235/0, which Magic does not know, in four OpenRAM bitcell cells. The logs of steps 13 (stream-out) and 15 (LEF) hold the same kind of message.
 
