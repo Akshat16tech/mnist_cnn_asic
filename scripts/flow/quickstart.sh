@@ -2,7 +2,7 @@
 # the AXI slave formal proof, the AXI protocol test and one MNIST image on the RTL.
 # Usage: bash scripts/flow/quickstart.sh WORKDIR [--no-sim]
 # WORKDIR must not exist; every build and log goes there and the checkout stays clean.
-set -u
+set -u  # no set -e: a failed step is recorded in FAIL and the rest still run
 W=${1:-}
 if [ -z "$W" ]; then echo "usage: bash scripts/flow/quickstart.sh WORKDIR [--no-sim]"; exit 2; fi
 if [ -e "$W" ]; then echo "STOP: $W exists"; exit 2; fi
