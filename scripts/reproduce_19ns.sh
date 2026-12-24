@@ -8,7 +8,7 @@
 # holding antlr4-python3-runtime 4.13.2; default: pip install --target into WORKDIR). Magic 8.3.489 is enforced by
 # scripts/magic_pin.sh through scripts/run_flow.sh. repro.log ends with a line REPRO RESULT PASS, REVIEW or FAIL
 # (PASS: every check below holds; REVIEW: checks hold but a non-timing metric differs by more than 1 % or is missing).
-set -u
+set -u  # no set -e: each step ends in fail() or a test of its return code
 SRC=$(cd "$(dirname "$0")/.." && pwd)
 W=${1:?usage: scripts/reproduce_19ns.sh WORKDIR}
 [ -e "$W" ] && { echo "error: $W exists" >&2; exit 1; }
