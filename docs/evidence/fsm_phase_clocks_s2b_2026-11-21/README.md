@@ -1,6 +1,6 @@
 # FSM phase clocks on the RTL of record (2026-11-21)
 
-Question: how many clocks each controller state lasts in one inference. activity_power_s2b_2026-11-18 gives pool1 with pool2 (7,020 clocks) and fc1 with fc2 and argmax (24,850 clocks) as single figures, so windows for pool2, fc2 and argmax need the split.
+This folder gives the clocks that each controller state takes in one inference. activity_power_s2b_2026-11-18 gives pool1 with pool2 (7,020 clocks) and fc1 with fc2 and argmax (24,850 clocks) as single figures, so windows for pool2, fc2 and argmax need the split.
 
 Method: phase_probe.v is a second Icarus top that reads tb.dut.u_fsm.state and tb.dut.ctrl_start through hierarchical references and prints the clock of every state change; tb/test_rtlx/tb_rtlx.v is not changed. run_p.sh is tb/test_rtlx/run_x.sh with `-s phase_probe phase_probe.v` added to the compile. Image 340 (pixels from sdf_gls_cvc_images_2026-10-05/inputs), weights/hex/weights_all.hex, Icarus 4-state, ADDR_SHADOW on.
 
