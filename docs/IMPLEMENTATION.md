@@ -1,7 +1,7 @@
 # Implementation
 
-How the layout of record p119_final_t1550_s2b was built: the flow, every setting chosen
-instead of left at its default, and the post-route ECO. The flow reads
+How the layout of record p119_final_t1550_s2b was built: the flow, every setting that
+differs from its default, and the post-route ECO. The flow reads
 pnr/openlane/config_final_t1550.json; what the run read is compared key by key in
 config_provenance_s2b_2026-11-21. Results are in docs/RESULTS.md. The earlier 19 ns layout,
 p63_19ns_eco, is described in docs/history/RESULTS_19ns_p63.md and rebuilt with
@@ -87,9 +87,9 @@ OpenROAD on the routed database (scripts/eco/):
   -save_guide_updates and a global_connect after each repair (LIM-22). It also annotates
   the SRAM input gate areas that the vendor LEF lacks (WAIVERS.md W-ANT).
 - scripts/eco/p119_t1550 replays the recorded lists on the routed database of
-  p119_final_t1550. Passes 1 to 4 buffer SRAM pins over the slew limits (pass 4 has 95
-  buffers, among them all 64 feature-SRAM din0 pins); strike 1 upsizes 193 address
-  drivers to buf_12; strike 2b adds 121 address buffers and splits one net. Each pass
+  p119_final_t1550. The first four passes buffer SRAM pins over the slew limits (the fourth
+  has 95 buffers, among them all 64 feature-SRAM din0 pins). The next pass upsizes 193 address
+  drivers to buf_12, and the last adds 121 address buffers and splits one net. Each pass
   ends with antenna repair.
 - Antenna, nets and pins over the limit: 139 and 165 after global routing, 32 and 36
   after detailed routing, 47 and 55 after the ECO route with the SRAM gates counted, 0 at the end
