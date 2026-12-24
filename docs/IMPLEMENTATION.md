@@ -48,7 +48,7 @@ die, macros, halos and the power grid are in FLOORPLAN.md, the SDC values in CON
 | Repair | DESIGN_REPAIR_REMOVE_BUFFERS, RSZ_DONT_TOUCH_LIST | False, empty | No hand-placed cells are left to protect | REF-03 |
 | Clock tree | CTS_SINK_CLUSTERING_SIZE, CTS_SINK_CLUSTERING_MAX_DIAMETER | 13, 100 um | 0 clock-net fanout violations and skew 0.769 ns on a September run at 30 ns; arrival spread 0.6866 ns on s2b at max_ss | LIM-21 |
 | Clock tree | CTS_MAX_SLEW | 0.5 ns | SRAM clock pins reached 0.84 ns with no target | LIM-20 |
-| Routing | GRT_LAYER_ADJUSTMENTS | 0.99, then 0.3 on met1 to met5 | my setting; the PDK list is 0.99 then 0 on met1 to met5, and GRT_ADJUSTMENT is overridden by this list | LIM-04 |
+| Routing | GRT_LAYER_ADJUSTMENTS | 0.99, then 0.3 on met1 to met5 | The PDK list is 0.99, then 0 on met1 to met5. This list overrides GRT_ADJUSTMENT | LIM-04 |
 | Antenna | RUN_ANTENNA_REPAIR, GRT_ANTENNA_MARGIN, GRT_ANTENNA_ITERS, RUN_HEURISTIC_DIODE_INSERTION | on, 25 %, 5, off | Heuristic diodes left 1,761 violating nets; repair with margin | LIM-08, LIM-16 |
 | Timing | STA_CORNERS, TIMING_VIOLATION_CORNERS | all 9, * | Every corner analysed; setup and hold gated at every corner, while the max-slew and max-cap checkers gate none (WAIVERS.md W-SLEW) | LIM-23 |
 | Signoff | RUN_MAGIC_DRC | False | The flow's Magic DRC either reports false nwell.4 errors or runs out of memory; the hybrid Magic DRC is run instead | LIM-17, LIM-18 |
@@ -126,9 +126,9 @@ Signal and clock nets of the final s2b DEF, without the power grid. Wire is from
 | met3 | 108,195.2 | 8.6 % | 5,955 | 127 | run_s2b.log:5, count.txt:6 and 14 |
 | met4 | 53,925.5 | 4.3 % | 1,323 | 31 | run_s2b.log:6, count.txt:7 and 15 |
 | met5 | 1,898.9 | 0.2 % | 12 | 0 | run_s2b.log:7, count.txt:16 |
-| Total | 1,260,074.9 | | 190,862 | 7,874 | |
+| Total | 1,260,074.8 | | 190,862 | 7,874 | |
 
-Every one of these vias has a single cut. The longest clock net is the root net clk, 2,006.6 um (si_coupling_s2b_2026-11-19/lists.txt).
+The total is the recorded one; the rounded rows add up to 0.1 um more. Every one of these vias has a single cut. The longest clock net is the root net clk, 2,006.6 um (si_coupling_s2b_2026-11-19/lists.txt).
 
 ## PD details
 
