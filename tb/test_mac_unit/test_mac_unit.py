@@ -1,12 +1,6 @@
-# test_mac_unit.py: isolated pipeline verification for mac_unit.v
-#
-# Goal: feed a known 9-tap MAC sequence (mimicking one Conv1 filter's
-# accumulation: 1 clear+bias cycle, then 9 weight*activation pairs),
-# capture the accumulator every cycle, and compare against a bit-exact
-# Python model of just this 3-stage pipeline. No conv_engine, no FSM.
-#
-# This isolates whether mac_unit.v itself is correct, independent of
-# every other block that could otherwise be blamed.
+# test_mac_unit.py: mac_unit.v alone against a bit-exact model of its pipeline.
+# Drives one conv1 filter (clear and bias, then 9 weight-activation pairs) and
+# compares the accumulator every cycle.
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, ClockCycles, ReadOnly
