@@ -5,7 +5,7 @@ O, DEF, LEF, BUDGET = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
 lines = []
 def say(s=""):
     print(s); lines.append(s)
-# 1. IR and EM blocks from the logs
+# IR and EM blocks from the logs
 logmax = {}
 say("mode    net  supply_V  worst_drop_mV  avg_drop_mV  budget_used_%  em_max_current_A  sources")
 for M in ("straps", "edge"):
@@ -18,7 +18,7 @@ for M in ("straps", "edge"):
             say("%-7s %-4s MISSING IR or EM block" % (M, net)); continue
         sv, avg, worst = (float(x) for x in ir.groups()); emax = float(em.group(1)); logmax[(M, net)] = emax
         say("%-7s %-4s %8.3f  %13.4f  %11.4f  %13.2f  %16.3e  %s" % (M, net, sv, worst * 1e3, avg * 1e3, worst * 1e3 / BUDGET * 100, emax, src))
-# 2. worst node per mode and net from the voltage files
+# Worst node per mode and net from the voltage files
 say("\nworst node (from the per-instance voltage files)")
 for M in ("straps", "edge"):
     for net in ("VDD", "VSS"):
@@ -31,7 +31,7 @@ for M in ("straps", "edge"):
                 if best is None or key < best[0]: best = (key, row)
         row = best[1]
         say("%-7s %-4s %d nodes; worst %s V at (%s, %s) um, %s/%s on %s" % (M, net, n, row[5], row[3], row[4], row[0], row[1], row[2]))
-# 3. EM per layer against the tech LEF DC current density
+# EM per layer against the tech LEF DC current density
 lef = open(LEF).read()
 limits = {}
 for m in re.finditer(r"^LAYER (\S+)\s*\n(.*?)^END \1", lef, re.S | re.M):
@@ -72,7 +72,7 @@ for M in ("straps", "edge"):
 say("\nLEF DC current density entries: " + "; ".join("%s %s" % (k, v[1]) for k, v in sorted(limits.items())))
 say("worst wire EM usage %.2f %% of the LEF limit" % worst_use)
 open(os.path.join(O, "ir_em_summary.txt"), "w").write("\n".join(lines) + "\n")
-# 4. drop maps
+# Drop maps
 try:
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     for M in ("straps", "edge"):
