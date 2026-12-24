@@ -118,7 +118,7 @@ From the SDF simulation of image 0, five activity windows weighted by their phas
 | TT (nom_tt) | 41.159 | 221.77 |
 | FF | 43.209 | 232.82 |
 
-The 11 SRAMs take 26.862 mW in every window; in the conv1 window that is 64.8 % (power_breakdown_s2b_2026-11-18). The vectorless total on the same inputs is 48.6888 mW. There is no clock gating.
+The SS and FF rows keep the SRAMs at the TT library, the only one with power data (activity_power_corners_s2b_2026-11-18/README.md:3). The 11 SRAMs take 26.862 mW in every window; in the conv1 window that is 64.8 % (power_breakdown_s2b_2026-11-18). The vectorless total on the same inputs is 48.6888 mW. There is no clock gating.
 
 Energy by phase, TT (activity_power_phases_s2b_2026-11-21/energy.txt):
 
