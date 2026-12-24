@@ -41,6 +41,8 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 
 Every max-slew violation the flow reports at the 9 corners is on an SRAM address pin (W-SLEW).
 
+error.log of the signoff run holds 36 messages from Magic reading the vendor SRAM GDS: shapes on layers 33/42, 33/43, 22/21, 22/22 and 235/0, which Magic does not know, in four OpenRAM bitcell cells. The logs of steps 13 (stream-out) and 15 (LEF) hold the same kind of message.
+
 ## Timing per corner
 
 Evidence: sta_est_9corner_s2b_2026-10-30, corner_set_s2b_2026-11-20; library file hashes in pdk_lib_hashes_s2b_2026-12-05.
