@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack A database checks. Usage: db_checks.py <run_dir> <out_dir> (run.sh has already written the STA, yosys and KLayout outputs)."""
+"""Database checks. Usage: db_checks.py <run_dir> <out_dir> (run.sh has already written the STA, yosys and KLayout outputs)."""
 import glob, hashlib, json, os, re, sys
 
 R, O = sys.argv[1], sys.argv[2]
