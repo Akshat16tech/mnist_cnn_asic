@@ -1,6 +1,6 @@
 # SDF gate-level simulation of the signed-off netlist (2026-10-05)
 
-Question: does the signed-off netlist (final/nl, sha256 ee64e1bf...) compute the right digit with
+Does the signed-off netlist (final/nl, sha256 ee64e1bf...) compute the right digit with
 its real placed-and-routed delays, with every standard-cell timing check active, at max_ss and min_ff?
 And can those checks fail at all?
 
