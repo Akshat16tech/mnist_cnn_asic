@@ -1,6 +1,6 @@
 # Decap census of the s2b layout (2026-11-21)
 
-Question: how much decoupling capacitance the decap filler cells add to the core, in nF.
+This folder gives the decoupling capacitance that the decap filler cells add to the core, in nF.
 
 Method: decap_cap.py counts the decap cells in COMPONENTS of pnr/openlane/runs/p119_final_t1550_s2b/final/def/mnist_cnn_top.def, reads the two transistors of each cell (device, W, L) from the PDK cell SPICE, and reads toxe and epsrox from the tt models of the two devices. Capacitance is gate area times epsrox * eps0 / toxe. PDK: volare sky130A 0fe599b2afb6708d281543108caf8310912f54af.
 
