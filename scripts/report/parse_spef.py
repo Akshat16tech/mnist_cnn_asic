@@ -31,7 +31,7 @@ def analyze_crosstalk(spef_file):
                         continue
 
     # Sort and print top 10 aggressor/victim pairs
-    print("\n--- TOP 10 CROSSTALK RISKS (Coupling Cap in fF) ---")
+    print("\nTen net pairs with the most coupling capacitance, fF")
     top10 = sorted(coupling.items(), key=lambda x: -x[1])[:10]
     for (n1, n2), cap in top10:
         print(f"{n1:30s} <--> {n2:30s} : {cap:.4f} fF")
