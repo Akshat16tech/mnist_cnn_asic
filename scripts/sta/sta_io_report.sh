@@ -41,8 +41,8 @@ fi
 OUT="$RUN_DIR/sta_io_report.$CORNER.rpt"
 
 # The per-corner _env_*.tcl does not carry SCRIPTS_DIR, but OpenLane's io.tcl
-# loader needs it. Derive it from the installed package rather than hardcoding a
-# path that would rot on reinstall.
+# loader needs it. Take it from the installed package, because the
+# path changes on a reinstall.
 if [ -z "${SCRIPTS_DIR:-}" ]; then
     SCRIPTS_DIR="$(python3 -c 'import openlane,os;print(os.path.join(os.path.dirname(openlane.__file__),"scripts"))')"
 fi
@@ -56,7 +56,7 @@ fi
 # report that measures an old netlist against new constraints is worse than none.
 STA_DIR="$(ls -d "$RUN_DIR"/*stapostpnr* 2>/dev/null | sort | tail -1)"
 if [ -z "$STA_DIR" ]; then
-    echo "ERROR: no *stapostpnr* step under $RUN_DIR -- did the run reach signoff STA?" >&2
+    echo "ERROR: no *stapostpnr* step under $RUN_DIR. The run has to reach signoff STA first." >&2
     exit 1
 fi
 SDC_FILE="$(python3 -c "
