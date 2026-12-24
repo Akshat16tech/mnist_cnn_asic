@@ -87,7 +87,7 @@ async def test_mac_unit_9tap_sequence(dut):
     """Drive one filter's worth of accumulation: clear+bias cycle,
     then 9 weight*activation taps, mirroring conv_engine's
     CLEAR -> ADDR0 -> ADDR1 -> RUN(x8) -> DRAIN sequence timing.
-    Check accumulator + valid_out EVERY cycle against GoldenMac."""
+    Check accumulator + valid_out every cycle against GoldenMac."""
     cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
     await reset_dut(dut)
 
