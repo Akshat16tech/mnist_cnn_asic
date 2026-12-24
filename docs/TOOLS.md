@@ -23,6 +23,21 @@ Every tool the record was built and checked with, its version, what it does here
 
 Tools with no pin in the last column are checked only by the version printed here.
 
+## Rule files
+
+Rule files behind the checks and the extraction, with the first 16 hex digits of their sha256. All but the last are in libs.tech of sky130A, PDK 0fe599b2.
+
+| File | Used for | sha256 (first 16) |
+|---|---|---|
+| klayout/drc/sky130A_mr.drc | KLayout DRC in the flow | 6cbb73fc445eae75 |
+| klayout/drc/sky130A.lydrc | KLayout DRC with the SRAMs included | 81cf4f998fc6fb69 |
+| magic/sky130A.tech | Magic DRC and extraction | 3129815ae08ff4e4 |
+| netgen/sky130A_setup.tcl | LVS | 7a33f3f54fab57a9 |
+| openlane/rules.openrcx.sky130A.nom.calibre | parasitic extraction, nom corners | 0b0678968a3d8665 |
+| openlane/rules.openrcx.sky130A.min.calibre | parasitic extraction, min corners | b11177d33b33878c |
+| openlane/rules.openrcx.sky130A.max.calibre | parasitic extraction, max corners | 008ce6e4867fa9a6 |
+| pnr/openlane/sky130A.magicrc, in this repo | Magic start-up file | ce50490502f4142c |
+
 ## Per evidence folder
 
 docs/tools_by_folder.csv lists evidence folders with the date each was added and each tool version its own files state; scripts/report/tools_by_folder.py rebuilds it. It was last rebuilt on 2026-11-22 (d730b05) with 231 folders, 73 of them stating at least one version. On 2026-12-23 docs/evidence has 295 folders.
