@@ -94,7 +94,7 @@ def train():
     if best_acc < 98.5:
         print(f"WARNING: {best_acc:.2f}% below 98.5% target.")
     else:
-        print("PASS: accuracy target met.")
+        print("accuracy target met")
     print("=" * 60)
 
 if __name__ == '__main__':
