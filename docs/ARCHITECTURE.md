@@ -162,7 +162,7 @@ start and result read the table adds up to 353,917 clocks, 5.486 ms, about 182 i
 second. All 14,344 weight bytes are streamed again for every image because the two weight
 banks hold 2 KB; the stream runs alongside compute, and the host has to sustain about
 2.662 MB/s at 15.5 ns. The loader takes one 4-byte word every 8 clocks at best,
-read from the RTL (rtl/axi/axi_lite_slave.v:59-61 and 72-73, rtl/top/mnist_cnn_top.v:178 and 187-199), and LOAD shows that rate: 1,224 bytes in 2,449 clocks. fc1 uses one weight byte per clock, so its 11,121 waiting clocks come from the loader. A slower host would lengthen LOAD and fc1 further.
+read from the RTL (rtl/axi/axi_lite_slave.v:59-61 and 72-73, rtl/top/mnist_cnn_top.v:178 and 187-199), and LOAD shows that rate: 1,224 bytes in 2,449 clocks. fc1 uses one weight byte per clock, so its 11,121 waiting clocks come from the loader. A slower host would lengthen LOAD and fc1 further. The fc1 wait is 11,121 of 347,627 clocks (3.20 %), about 7.08 uJ at the fc1 window average of 41.099 mW, nom_tt, image 0 (mac_efficiency_s2b_2026-11-20/layer_cycles.json:18, activity_power_phases_s2b_2026-11-21/README.md:14).
 
 The same table at 19 ns, on the RTL before the AXI fix (344,327 compute clocks, 6.542 ms),
 is in docs/evidence/cycles_per_image_2026-09-27 and docs/evidence/layer_cycles_2026-10-02.
