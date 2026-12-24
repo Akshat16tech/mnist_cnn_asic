@@ -22,7 +22,7 @@ VERILOG_SOURCES += $(shell pwd)/../../rtl/control/fsm_controller.v
 VERILOG_SOURCES += $(shell pwd)/../../rtl/axi/axi_lite_slave.v
 VERILOG_SOURCES += $(shell pwd)/../../rtl/top/mnist_cnn_top.v
 
-# --timing is REQUIRED by the OpenRAM model's #T_HOLD and #DELAY.
+# --timing is needed for the OpenRAM model's #T_HOLD and #DELAY.
 # --no-timing would collapse T_HOLD to zero, blocking-assigning X to dout1
 # in the same region as the posedge, and every consumer would sample X.
 EXTRA_ARGS += --timing
