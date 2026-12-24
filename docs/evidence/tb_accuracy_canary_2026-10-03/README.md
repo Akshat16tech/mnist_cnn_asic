@@ -1,6 +1,6 @@
 # Accuracy testbench canary: one weight byte, one wrong digit, test fails (2026-10-03)
 
-Question: can the RTL accuracy test (tb/test_top/test_real_mnist.py, test_real_mnist_images)
+Can the RTL accuracy test (tb/test_top/test_real_mnist.py, test_real_mnist_images)
 fail? It passes when the RTL digit equals the Python INT8 golden digit for every image, so a
 canary has to make the RTL compute something else while the golden model stays correct.
 
