@@ -1,4 +1,4 @@
-# Runs the cocotb unit tests and five real MNIST images on every push. synthesis-check never ran a testbench.
+# Runs the cocotb unit tests and five MNIST images on every push.
 # Simulators match the laptop. Icarus 11.0 comes from Ubuntu 22.04, Verilator 5.048 is built from its tag
 # and cached, and cocotb is pinned to 2.0.1 with numpy 2.2.6.
 # A folder fails if make fails, if it prints no TESTS= line, or if FAIL is not 0.
