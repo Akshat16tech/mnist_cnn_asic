@@ -5,7 +5,7 @@ Every tool the record was built and checked with, its version, what it does here
 | Tool | Version | Used for | Pinned or checked in |
 |---|---|---|---|
 | OpenLane 2 | 2.3.10, image ghcr.io/efabless/openlane2 sha256:37c3bd4ea0534a276cb2deb88d601044857bad2807b9bc5b36efe9d02c62624e | the flow, RTL to GDS | scripts/run_flow.sh, .github/workflows/synth.yml |
-| Yosys (inside OpenLane) | 0.46 (e97731b9dda9) | synthesis | the OpenLane image |
+| Yosys (inside OpenLane) | 0.46 (e97731b9dda9) | synthesis | the OpenLane image, scripts/env_check.sh |
 | Yosys (native) | 0.65+57 (9d0cdb855) | EQY, formal, cut-point proofs, yosys-abc | docs/REPRODUCE.md, env/install_formal_tools.sh |
 | OpenROAD | ad808fd83c0766ab5e0401381d56d485e92b2845 | place and route, STA, power, IR and EM, pin access | scripts/env_check.sh |
 | Magic | 8.3.489 | DRC, extraction | scripts/magic_pin.sh, scripts/env_check.sh |
