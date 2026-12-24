@@ -8,4 +8,4 @@ LVS_INCLUDE_MARCO_NETLISTS is false, and Netgen reports that sky130_sram_1kbyte_
 
 To show that this LVS fails when it should, lvs_canary_2026-10-02 moved one input pin to a new net in a copy of the extracted netlist and ran the same kind of Netgen script. Netgen reported "Netlists do not match." with 30,805 nets against 30,804 and named both nets. That canary was run on the earlier layout so_ef854d9_eco2, not on s2b.
 
-Not covered: a transistor-level LVS of the standard cells, which needs extraction from the GDS (MAGIC_EXT_USE_GDS = true); anything inside the SRAM macro; and a canary on the s2b netlist itself.
+Not covered here: a transistor-level LVS of the standard cells, which needs extraction from the GDS (MAGIC_EXT_USE_GDS = true); anything inside the SRAM macro; and a canary on the s2b netlist itself. lvs_transistor_s2b_2026-11-20 later extracted the GDS of this layout, compared the standard cells at transistor level (conb_1 and diode_2 by pins) and ran an open-net canary on the s2b netlist. The inside of the SRAM macro is still not compared.
