@@ -115,6 +115,21 @@ Worst slack in ns before the ECO (p119_final_t1550) and after it (p119_final_t15
 
 Hold fell at 8 of the 9 corners, most at max_ss, by 0.1055 ns. Setup fell only at max_ss, by 0.0586 ns. No slack is negative before or after the ECO.
 
+## Routed wire and vias
+
+Signal and clock nets of the final s2b DEF, without the power grid. Wire is from route_usage_channels_s2b_2026-11-20/run_s2b.log, vias are from via_counts_s2b_2026-11-18/count.txt.
+
+| Layer | Wire, um | Share | Vias to the layer below | Of these on the 300 clock nets | Lines |
+|---|---|---|---|---|---|
+| met1 | 524,119.1 | 41.6 % | 84,975 | 3,479 | run_s2b.log:3, count.txt:4 and 12 |
+| met2 | 571,936.2 | 45.4 % | 98,597 | 4,237 | run_s2b.log:4, count.txt:5 and 13 |
+| met3 | 108,195.2 | 8.6 % | 5,955 | 127 | run_s2b.log:5, count.txt:6 and 14 |
+| met4 | 53,925.5 | 4.3 % | 1,323 | 31 | run_s2b.log:6, count.txt:7 and 15 |
+| met5 | 1,898.9 | 0.2 % | 12 | 0 | run_s2b.log:7, count.txt:16 |
+| Total | 1,260,074.9 | | 190,862 | 7,874 | |
+
+Every one of these vias has a single cut. The longest clock net is the root net clk, 2,006.6 um (si_coupling_s2b_2026-11-19/lists.txt).
+
 ## PD details
 
 Measured on the s2b layout; numbers are in pd_details_s2b_2026-11-26 unless another folder is named.
