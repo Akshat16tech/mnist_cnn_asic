@@ -22,12 +22,11 @@ PY
 if [ -n "$OUTSIDE" ]; then
   echo "FAIL: tool inputs resolve OUTSIDE the repo:"; echo "$OUTSIDE" | sed 's/^/    /'; FAIL=1
 else echo "  ok: all configured inputs resolve inside $REPO"; fi
-if ! git -C "$REPO" diff --quiet || ! git -C "$REPO" diff --cached --quiet; then
+if [ -n "$(git -C "$REPO" status --porcelain)" ]; then
   echo "FAIL: working tree is dirty"; git -C "$REPO" status --short | head -20 | sed 's/^/    /'; FAIL=1
 else echo "  ok: working tree clean"; fi
 if [ "$FAIL" -eq 0 ]; then
   C=$(git -C "$REPO" rev-parse HEAD); T=$(git -C "$REPO" describe --tags --always)
-  echo "$C" > "$REPO/docs/CANONICAL_COMMIT"
-  echo "PASS  commit=${C:0:12}  tag=$T"; exit 0
+  echo "PASS  commit=$C  tag=$T"; exit 0
 fi
 echo "check_sources: provenance check failed, signoff blocked"; exit 1
