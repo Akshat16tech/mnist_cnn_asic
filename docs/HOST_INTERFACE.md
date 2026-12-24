@@ -77,3 +77,17 @@ after rst is released, and it is the only reset the rest of the block sees
 One supply, 1.8 V nominal, timed from 1.60 to 1.95 V at the 9 corners. Operation at
 -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the
 host latency of the SDC (DEC-21).
+
+## Placing the block in a parent chip
+
+No parent chip exists. These are the facts one would need.
+
+| Item | Value | Source |
+|---|---|---|
+| Size | 2,084.08 x 2,058.56 um | lef_pins_s2b_2026-11-19 |
+| Signal pins | 88 on met2, all on the north edge, 23.46 um apart; each LEF pin matches a GDS shape and label | FLOORPLAN.md; lef_gds_pins_s2b_2026-11-20 |
+| Pin access | A dummy top reaches all 88 with 0 routing violations. One placement was tried, with the power pins not connected | dummy_top_pin_access_s2b_2026-11-21 |
+| Average current in one inference | 23.99 mA at 1.60 V (ss), 22.87 mA at 1.80 V (tt), 22.16 mA at 1.95 V (ff): average power over supply | activity_power_corners_s2b_2026-11-18 |
+| Antenna data | 32 tie-driven outputs carry no gate or diffusion area in the LEF | WAIVERS.md, W-TIEANT |
+| GDS merge | 156 SRAM sub-cells carry a two-letter prefix that changes with every stream-out, so their names are not fixed | rebuild_compare_s2b_2026-11-18 |
+| Timing library | The block Liberty shows more slack than the layout; keep the margins listed in CONSTRAINTS.md | WAIVERS.md, W-BLOCKLIB |
