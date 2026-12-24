@@ -1,6 +1,6 @@
 # Clean rebuild of the 19 ns record from its tag (2026-11-21)
 
-Question: does a fresh clone of tag signoff-19ns-2026-10-15 rebuild the 19 ns layout of record (p63) with the same signoff results?
+Does a fresh clone of tag signoff-19ns-2026-10-15 rebuild the 19 ns layout of record (p63) with the same signoff results?
 
 Scope: this is the 19 ns layout that README.md and docs/REPRODUCE.md point to. The s2b layout at 15.5 ns is not rebuilt here.
 
