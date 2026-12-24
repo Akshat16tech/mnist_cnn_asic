@@ -43,6 +43,8 @@ Made with matplotlib from the run files named per row. S1 to S10 each have a che
 | S37 | fig_sram_map_s2b.png | 7c02f44ca4433623 | the 11 SRAMs at their DEF positions and the bytes each controller phase writes into them | p119_final_t1550_s2b final/def (not in git); FLOORPLAN.md, Macros; ARCHITECTURE.md, Memory map per phase | fig_sram_map_s2b.py (c21b52f117e3bdf0) | no separate check script |
 | S38 | fig_qor_history.png | 2160eb561adec172 | setup slack, standard-cell area and cell count of the routed runs, 30 ns to 15.5 ns | analysis/qor/qor.csv | fig_qor_history.py (2bc9b11bd5ff6cf8) | no separate check script |
 
+analysis/qor/qor_trend.png (b3a15bb8b56aefc9) has no row here; scripts/report/qor_trend.py draws it from analysis/qor/qor.csv.
+
 ## One image of the 19 ns layout
 
 The other 19 ns figures are in docs/history/figures_19ns/FIGURES.md. This one stays here because render.py writes it and fig_s2b.py and figures.py name it. It is rendered from `pnr/openlane/runs/p63_19ns_eco/final/gds/mnist_cnn_top.gds` (sha256 first 16 `eb52d9123cbb14a0`) with KLayout 0.29.8.
