@@ -1,9 +1,7 @@
 """
 test_pool: unit tests for the inline pooling path in mnist_cnn_top.v.
 
-WHY THIS FILE EXISTS
-This testbench used to target `max_pool.v`, a module that was deleted after
-being confirmed dead. The real pooling logic is inline in mnist_cnn_top.v:
+The pooling logic is inline in mnist_cnn_top.v:
 
     mp_feed_cnt / mp_acc_r  -> 4-way max accumulator
     mp_relu_clip            -> clamp to [0,127]
@@ -297,7 +295,7 @@ async def test_stimulus_exercises_all_four_positions(dut):
 
     mp_feed_cnt walks 4 samples per window. If this image happened to put the
     maximum at position 0 in every window, the two tests above would pass even
-    against an accumulator that ignored samples 1..3 -- which is precisely the
+    against an accumulator that ignored samples 1..3, the
     defect the deleted max_pool.v had (acc_in_1..3 hardwired to 0). Assert the
     image is discriminating before trusting a pass."""
     cap = await ensure_run(dut)
