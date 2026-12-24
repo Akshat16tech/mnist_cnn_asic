@@ -10,19 +10,19 @@ get_threshold() to return WIRE_LENGTH_THRESHOLD, which is not in config_vars, an
 the timing checkers take a list of corner globs, so the variable type does not
 give the threshold.
 
-SOURCE FACTS THIS RELIES ON (openlane/steps/checker.py, 2.3.10)
+Lines used from openlane/steps/checker.py, 2.3.10
   line  99  MetricChecker.get_threshold(self) -> Optional[Decimal]
   line 106  threshold = self.get_threshold()
   line 108  if threshold is None:              -> check is skipped
   line 113  metric_value = state_in.metrics.get(self.metric_name)
-  line 115  if metric_value > threshold:       -> STRICTLY greater
+  line 115  if metric_value > threshold:       -> strictly greater
   line  79  deferred: ClassVar[bool] = True    -> default is deferred
   line 271  WireLength.get_threshold reads config["WIRE_LENGTH_THRESHOLD"]
 
   The generated docstring at line 92 says ">=" while the code at line 115
-  says ">". They disagree. This script follows the CODE.
+  says ">". They disagree. This script follows the code.
 
-VERDICTS
+Verdicts
   GATES                threshold resolved <= 0, no corner scoping. Any value
                        above it fires. (threshold 0 + strict > means >= 1.)
   GATES-NARROWLY       threshold resolved > 0. Fires only above that value.
@@ -31,14 +31,14 @@ VERDICTS
   REPORTS-ONLY         get_threshold() returned None. Check is skipped
                        (checker.py line 108). This is a real disarm.
   NO-CHECKER           step is not in this flow's Steps list.
-  UNKNOWN              threshold could not be resolved. NOT a claim that the
+  UNKNOWN              threshold could not be resolved. Not a claim that the
                        checker is disarmed. See the note column.
 
-KEY COLUMNS
-  masked      YES  the worst OUT-OF-SCOPE corner exceeds the threshold while
-                   the worst IN-SCOPE corner does not. The run passed because
+Main columns
+  masked      YES  the worst out-of-scope corner exceeds the threshold while
+                   the worst in-scope corner does not. The run passed because
                    the violating corner was excluded by the glob, not because
-                   the design is clean. This is the column to read.
+                   the design has no violation.
   would_fire  computed from the scoped value when a glob applies, else from
                    the bare metric.
 
