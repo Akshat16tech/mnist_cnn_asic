@@ -37,7 +37,7 @@ The FSM enters CONV1 once w_loaded reaches 1,224, starts each FC1 neuron once w_
 
 ## Misuse
 
-Measured on the RTL of record (docs/evidence/directed_tests_s2b_2026-11-21), except the last two rows, which are read from the RTL:
+Measured on the RTL of record (docs/evidence/directed_tests_s2b_2026-11-21), except the last two rows. The WSTRB row is read from the RTL, and the last row was simulated with w_loaded forced to 14,344 (docs/evidence/directed_hostx_s2b_2026-12-24):
 
 | Host action | What the block does |
 |---|---|
@@ -45,7 +45,6 @@ Measured on the RTL of record (docs/evidence/directed_tests_s2b_2026-11-21), exc
 | Write 0 to 0x0 | Nothing: STATUS stays 0 and the controller stays in IDLE. |
 | Reset during a run | STATUS and RESULT read 0 after reset; the next run is correct. |
 | Stop before all 3,586 weight words are sent | The run waits with busy at 1. With 3,000 words sent it was still waiting after 695,256 clocks; a reset recovers, and the next run is correct (directed_tests2_s2b_2026-11-23). |
-| Stop before all 3,586 weight words are sent | The run waits with busy at 1. With 3,000 words sent it was still waiting after 695,256 clocks; reset recovers it (directed_tests2_s2b_2026-11-23). |
 | Write with some WSTRB bits 0 | The block has no WSTRB input, so the write acts on all 32 bits (rtl/top/mnist_cnn_top.v:9-24). |
 | Write a weight word to 0x4 after an image and before the next start | w_loaded still holds 14,344, so the word is never accepted and the bus stalls until rst (rtl/top/mnist_cnn_top.v:175 and 178). |
 
