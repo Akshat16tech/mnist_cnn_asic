@@ -84,6 +84,19 @@ From 15.5 to 13.5 ns, worst setup falls by 1.0000 ns per ns of period at every c
 
 Values below 13.5 ns are extrapolated and assume the same path stays worst in its group.
 
+## Slack per flow stage
+
+Evidence: stage_slack_correlation_s2b_2026-11-20. All rows are at tt, 25 C, 1.80 V. Steps 30 to 56 are in the parent run p119_final_t1550. Steps 30 to 44 use estimated parasitics.
+
+| Stage (step) | Worst setup, ns | Worst hold, ns | Setup limiter |
+|---|---|---|---|
+| global placement, before repair (30) | -66.8158 | -1.8653 | _29162_ to _30240_ |
+| after CTS (35) | +4.3063 | -0.6925 | u_feat_buf.g_sram[3].u_sram to _29783_ |
+| after CTS resizer, hold repair (37) | +3.7731 | +0.2651 | s_araddr[1] to _31727_ |
+| after GRT resizer (44) | +3.6435 | +0.3293 | s_araddr[1] to _31727_ |
+| post-route, before ECO (56) | +3.6044 | +0.2917 | s_araddr[1] to _31727_ |
+| s2b signoff (ECO) | +3.6474 | +0.2793 | s_araddr[1] to _31727_ |
+
 ## Function
 
 | Model | Images | Correct vs label | Digit equals INT8 golden |
@@ -150,6 +163,22 @@ argmax uses the power of the fc2 window. The pixel load before start is not incl
 Evidence: ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30, em_limits_s2b_2026-11-19, ir_layout_compare_s2b_2026-11-21.
 
 Static at ff 1.95 V, default activity (52.68 mW, ir_edge210_r2.log:11), with the 210 sources at the met5 strap ends on the left and right core edges (ir_em_s2b_210_2026-11-28): 1.99 mV on VDD and 2.00 mV on VSS. Over seven runs with identical inputs the worst VSS drop was 1.959 to 2.001 mV. The earlier 224-source model, which also fed 14 strap breaks inside the core, gave 1.79 and 1.73 mV; sources along the straps at a 12-track pitch give 0.284 and 0.320 mV. EM against the tech LEF limits on the 210-source model (pg_checks_s2b_2026-12-22): via4 with one cut at 26.9 % on VSS and 22.9 % on VDD, met4 wire 4.7 %, met1 rail 8.4 %.
+
+## Keys in metrics.json
+
+What the main keys of final/metrics.json count on the layout of record. Folders are under docs/evidence.
+
+| Key | Value | Meaning | Source |
+|---|---|---|---|
+| design__instance__count | 47,459 | 47,448 standard cells and 11 SRAMs. Taps and diodes are counted; the 25,920 fill and 103,457 decap cells are not | eco_chain_s2b_2026-11-17/README.md:17, via_counts_s2b_2026-11-18/README.md:16 |
+| design__instance__area__stdcell | 295,468 um2 | the same cells without the SRAMs | area_hier_s2b_2026-12-20/README.md:5 |
+| design__instance__utilization | 0.627607 | cell and SRAM area over core area | ledger_checks_s2b_2026-11-30b/README.md:38 |
+| design__instance__utilization__stdcell | 0.164375 | standard-cell area over the core area outside the SRAMs | ledger_checks_s2b_2026-11-30b/README.md:38 |
+| timing__setup__ws, timing__hold__ws | +0.7534 ns, +0.0643 ns | worst of the 9 corners, max_ss for setup and max_ff for hold | rebuild_compare_s2b_2026-11-28/README.md:22 |
+| design__max_slew_violation__count | 220 | pins at one ss corner, not a sum over corners | rebuild_compare_s2b_2026-11-28/README.md:22 |
+| power__total | 52.68 mW | the max_ff corner at default activity, not the 41.159 mW TT average of image 0. That the key holds max_ff was checked on an earlier run | hand_calcs_2026-09-29/README.md:5, rebuild_compare_s2b_2026-11-28/README.md:22 |
+| route__wirelength | 1,225,395 um | the parent run before the ECO; the final DEF has 1,260,074.8 um | W-ECOMET in WAIVERS.md |
+| antenna_diodes_count | 443 | written at step 42 of the parent run; the final DEF has 615 diodes | drc_record_s2b_2026-11-20/README.md:34 |
 
 ## Limits
 
