@@ -39,7 +39,7 @@ for p in sys.argv[1:]:
     try: r=fingerprint(p)
     except Exception as e:
         print(f"{p}: PARSE ERROR {e}"); continue
-    print(f"--- {p}")
+    print(p)
     print(f"    gds_ver   : {r['ver']}")
     print(f"    libname   : {r['lib']}")
     print(f"    written   : {r['mod']}")
