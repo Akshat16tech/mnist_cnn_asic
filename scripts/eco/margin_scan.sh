@@ -5,7 +5,7 @@
 # does (corner library + TT SRAM library + corner SPEF + the config's signoff SDC, propagated clocks).
 # Check 1: at the SDC's own 0.75 ns limit the slew violator count must equal the flow's checks.rpt, corner by corner.
 # Then the same report at 0.60 ns goes into a stapostpnr-shaped folder so slewfix_v2.py makes the TSV unchanged.
-# Read-only on the repo; writes O and S.
+# Read-only on the repo; writes O and S. No set -e: each step tests its own result and stops.
 K=$(cd "$(dirname "$0")" && pwd)   # slewfix_v2.py sits next to this script
 cd ~/mnist_cnn_asic || exit 1
 R=${R:?set R}; C=${C:-pnr/openlane/config_final_t1550.json}
