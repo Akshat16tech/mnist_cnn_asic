@@ -1118,7 +1118,7 @@ for all nine corners in both. Between them they show the violation set moving fr
 `ss` to `tt`/`ff` while shrinking 55 -> 7, with `RSZ_CORNERS` unset throughout.
 
 That is a real MCMM exercise with real data behind it, and it belongs in Phase 3B
-(Multi-Corner Multi-Mode signoff harness) in the August 2026 roadmap (not in the repo). The
+(Multi-Corner Multi-Mode signoff) in the August 2026 roadmap (not in the repo). The
 concrete experiment is the one in D-013-C: `RSZ_CORNERS` set to the `max_*` triplet,
 not the full nine-corner list: compared against v5 on per-corner hold slack, setup slack and
 instance count. It is one of the few places in this project where the interesting question,
