@@ -4,7 +4,7 @@ ECO input to GDS. Full sha256 for every file is in chain.tsv; the ECO folder fil
 
 | Stage | File | sha256 (first 16) |
 |---|---|---|
-| ECO input, step-43 output | ~/eco_p119_t1550_s2b/in.odb | 766918bb6af7921f |
+| ECO input, step-43 output | eco_p119_t1550_s2b/in.odb (local ECO folder, not committed) | 766918bb6af7921f |
 | detailed route in the ECO | drt1.odb | c8019f002d2f2dc0 |
 | antenna loop 1 | loop1.odb | 952c407da7c1dd06 |
 | antenna loop 2 | loop2.odb | 57594d684d7097bd |
