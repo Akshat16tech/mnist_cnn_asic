@@ -84,15 +84,14 @@ def load_metrics(metrics_csv_path):
     if not os.path.isfile(metrics_csv_path):
         sys.exit(f"FATAL: {metrics_csv_path} does not exist. "
                   f"Cannot generate a signoff manifest without OpenLane's own "
-                  f"metrics output -- refusing to guess.")
+                  f"metrics output.")
     metrics = {}
     with open(metrics_csv_path, newline="") as f:
         reader = csv.reader(f)
         header = next(reader, None)
         if header != ["Metric", "Value"]:
             sys.exit(f"FATAL: {metrics_csv_path} header is {header!r}, "
-                      f"expected ['Metric', 'Value']. Format may have changed "
-                      f"-- refusing to parse blind.")
+                      f"expected ['Metric', 'Value']. Format may have changed, so this stops here.")
         for row in reader:
             if len(row) != 2:
                 continue
@@ -142,9 +141,9 @@ def cross_check_lvs(run_dir, metrics):
         return (f"MISMATCH between metrics.csv (lvs_error__count="
                  f"{get(metrics, 'design__lvs_error__count')}) and report text "
                  f"at {report_path} (contains 'match uniquely': {report_says_match}). "
-                 f"NOT resolving automatically -- verify manually.", False)
+                 f"Not resolved here; check it by hand.", False)
     verdict = "Circuits match uniquely (netgen LVS clean)" if report_says_match \
-        else f"LVS reports mismatches -- see {report_path}"
+        else f"LVS reports mismatches, see {report_path}"
     return (verdict, True)
 
 
@@ -167,7 +166,7 @@ def cross_check_drc(run_dir, metrics):
     if report_count != metrics_count:
         return (f"MISMATCH: {report_path} says COUNT: {report_count}, "
                  f"metrics.csv says magic__drc_error__count={metrics_count}. "
-                 f"NOT resolving automatically -- verify manually.", False)
+                 f"Not resolved here; check it by hand.", False)
     return (f"{report_count} magic DRC violations (report and metrics.csv agree)", True)
 
 
@@ -189,8 +188,8 @@ def cross_check_antenna(run_dir, metrics):
     if str(row_count) != str(metrics_count):
         return (f"MISMATCH: {report_path} table has {row_count} violation "
                  f"row(s), metrics.csv says antenna__violating__nets="
-                 f"{metrics_count}. NOT resolving automatically -- verify "
-                 f"which is stale.", False)
+                 f"{metrics_count}. Not resolved here; check by hand "
+                 f"which one is stale.", False)
     return (f"{row_count} antenna violation(s) (report table and metrics.csv agree)", True)
 
 
