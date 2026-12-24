@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Exits 1 when a tool differs from the versions the s2b record was made with. Run from anywhere in the repo.
-set -u
+set -u  # no set -e: every mismatch is printed before the exit status
 here=$(cd "$(dirname "$0")/.." && pwd); fail=0
 chk() { got=$(printf '%s' "$3" | tr -d '[:space:]'); if [ "$got" = "$2" ]; then echo "ok   $1 $got"; else echo "FAIL $1 want $2 got $got"; fail=1; fi; }
 chk openroad ad808fd83c0766ab5e0401381d56d485e92b2845 "$(openroad -version 2>/dev/null | head -1)"
