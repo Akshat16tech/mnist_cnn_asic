@@ -24,3 +24,4 @@ Checks:
 - A run of the same bench with no pixel file gave the same clock for every state change, and polls and time_ns equal the four images in rtl_xcheck_s2b_2026-11-21, so the controller timing does not depend on the image.
 - The measured windows sit inside their phases: pool1 at +99,000 for 2,000 clocks (POOL1 is 98,442 to 103,856) and fc1 at +330,000 for 5,000 clocks (FC1 is 322,778 to 347,147).
 - The controller stays in DONE for 4 clocks and then returns to IDLE; STATUS bit 0 is inference_done with no latch (rtl/top/mnist_cnn_top.v line 147).
+- Correction, 2026-12-24: the slave latches the done bit. inference_done sets it and the next start clears it (rtl/axi/axi_lite_slave.v:105, 106 and 142), so a late poll still reads 1.
