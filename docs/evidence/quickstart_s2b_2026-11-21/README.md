@@ -1,6 +1,6 @@
 # Quick start on the RTL of record (2026-11-21)
 
-Question: can a fresh checkout run a first set of checks with one command and get a pass or fail for each?
+Can a fresh checkout run a first set of checks with one command and get a pass or fail for each?
 
 Method: `bash scripts/quickstart.sh WORKDIR [--no-sim]`. WORKDIR must not exist; every build and log goes there and the checkout stays clean. Steps: scripts/env_check.sh (reported as INFO when tools differ from the signoff record, not counted as a failure), Verilator --Wall lint of the 13 files in tb/test_top/Makefile with BIAS_HEX_DIR set, the AXI slave formal proof (tb/formal/axi, sby prove), the AXI protocol test (tb/test_axi, MODULE=test_axi_protocol), and one MNIST image on the RTL (tb/test_top, N_IMAGES=1). The run used the same script from a scratch copy with QS_REPO set to this checkout, under run_guarded.
 
