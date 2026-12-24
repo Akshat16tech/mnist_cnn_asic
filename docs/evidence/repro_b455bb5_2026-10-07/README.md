@@ -1,6 +1,6 @@
 # Adopted floorplan rebuilt from a fresh clone (2026-10-07)
 
-Question: does a fresh clone of b455bb5, run in the same environment, reproduce the adopted floorplan trial p4trial_r2, and does the adopted floorplan pass the layout signoff checks with the pinned Magic 8.3.489
+Does a fresh clone of b455bb5, run in the same environment, reproduce the adopted floorplan trial p4trial_r2, and does the adopted floorplan pass the layout signoff checks with the pinned Magic 8.3.489
 
 Answer: partial: the adopted floorplan rebuilt from a fresh clone of b455bb5 on the same laptop matches every target (din, setup, address slew, DRC/LVS/XOR 0); not shown on a clean machine; environment outside the repo (Magic 8.3.489 in ~/tools, antlr4 PYTHONPATH fix, rc_calibration.env, PDK path) listed with sha256 in chain/deps.txt; no CI.
 
