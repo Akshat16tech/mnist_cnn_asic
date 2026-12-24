@@ -112,6 +112,6 @@ report_checks -from [all_inputs] -path_delay min -sort_by_slack \
     -group_count 50 -fields {slew cap input nets fanout} \
     -format full_clock_expanded -corner [$c name]
 
-banner "SUMMARY -- corner $corner"
+banner "SUMMARY, corner $corner"
 puts "worst slack (max/setup, all endpoints) : [sta::worst_slack -max]"
 puts "worst slack (min/hold,  all endpoints) : [sta::worst_slack -min]"
