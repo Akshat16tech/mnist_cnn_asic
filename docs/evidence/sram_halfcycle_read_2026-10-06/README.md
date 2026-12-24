@@ -1,6 +1,6 @@
 # SRAM half-cycle read: slack before and after the adopted floorplan (2026-10-06)
 
-Question: how much margin does the SRAM half-cycle read have, before and after the adopted floorplan, and does it need a deliberate SRAM clock-pin latency (useful skew) to reach the next period target of about 19 ns?
+How much margin does the SRAM half-cycle read have, before and after the adopted floorplan, and does it need a deliberate SRAM clock-pin latency (useful skew) to reach the next period target of about 19 ns?
 
 Answer: no deliberate skew is needed at 19 ns. At max_ss the SRAM-launched half-cycle read keeps +0.955 ns at 19 ns with the SS SRAM estimate (floor 17.090 ns) and +1.368 ns with the vendor TT SRAM Liberty (floor 16.264 ns). Revisit if a period target of 17.1 ns or less is chosen (D-065).
 
