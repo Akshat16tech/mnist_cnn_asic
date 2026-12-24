@@ -1540,7 +1540,7 @@ Substitution.
 | `weight_rom` | 540x540 um abstract | synthesised logic, 56,803 um2 measured (c) |
 
 `weight_rom` as logic is the correct call, not a fallback: as SRAM it would need
-~1.99 mm2 at 17.37 um2/bit (c). A ROM is a truth table, not storage. It is also
+~1.99 mm2 at 17.37 um2/bit (c). That density is the 2 KB macro's; at the 24.81 um2/bit of the 1 KB macro used here it would be about 2.85 mm2. A ROM is a truth table, not storage. It is also
 what puts the trained weights into the GDS: `$readmemh` is a simulation
 construct and does not survive synthesis, so the abstracts were empty in the
 literal sense that a fabricated die would have read undefined data.
@@ -1559,10 +1559,10 @@ Verification with real memories in the path (c): CONV1 0/5408, POOL1 0/1352
 captured live at ST_POOL1->ST_CONV2, CONV2 0/1936, POOL2->FC1 0/400, FC1 0/32,
 FC2 0/10, and 0 same-instance SRAM port collisions across 9 instances.
 
-Provenance caveat. This entry and the commit message it transcribes were both
-written afterwards from the same evidence. They are one reconstruction,
-not two independent ones. The layer dump, the LEF dimensions and the metrics are
-the primary sources; the interpretation is not corroborated.
+This entry was written from the message of commit 8320b76, so the two are not independent. On 25 Dec 2026
+I checked the GDS layers and file sizes, the +4.2719 ns, the die size and the instance count against
+macro_gds_v2, qor.csv and ledger.csv. The mismatch and port-collision results come from the commit
+message and were not rechecked.
 
 ### D-021: 2026-08-21, the commit subject overstates what the artifacts show
 
