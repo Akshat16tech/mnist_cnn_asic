@@ -1,6 +1,6 @@
 # Activity power of every controller phase on the s2b layout (2026-11-21)
 
-Question: activity_power_s2b_2026-11-18 measured five windows and let pool1 stand for pool2, and fc1 for fc2 and argmax. What do pool2 and fc2 measure, and does energy per inference change?
+activity_power_s2b_2026-11-18 measured five windows and let pool1 stand for pool2, and fc1 for fc2 and argmax. What do pool2 and fc2 measure, and does energy per inference change?
 
 Method: the bench and scripts of activity_power_s2b_2026-11-18/sim (run_gls3.sh, tb_gls.v, vw.vh and shift3.py with the same sha256 as the 11-18 staging manifest), image 0, OSS-CVC with the max_ss_100C_1v60 SDF at 15.5 ns, then report_power at nom_tt_025C_1v80 with the nom SPEF and read_vcd (the same pw_template.tcl). run_win2.sh is the loop. Window starts count from the W handshake of the start write. The windows are placed with fsm_phase_clocks_s2b_2026-11-21: pool2 at +321,200 for 1,500 clocks (POOL2 is 321,172 to 322,778 after ctrl_start) and fc2 at +347,152 for 460 clocks (FC2 is 347,147 to 347,617). ARGMAX lasts 11 clocks, too short for its own window; the fc2 value stands for it.
 
