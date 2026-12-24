@@ -1,0 +1,7 @@
+The hashes in SHA256SUMS were taken on 2026-12-24, not when the run was made. Check them with: cd ~ && sha256sum -c mnist_cnn_asic/docs/evidence/layout_record_s2b_2026-12-24/SHA256SUMS
+Layout of record: p119_final_t1550_s2b, GDS 1fcb24d6a591cd39. The KLayout stream-out of the same layout is 4c77f84198b8a4e7.
+eco.odb is the database the post-route ECO script wrote, before the signoff run.
+syn/constraints_t1550.sdc is git blob c41475ce in tags signoff-15.5ns-2026-10-30 and signoff-15p5ns-s2b and at HEAD; its sha256 is 7d0387b302947613.
+syn/constraints_pnr_t1550.sdc is git blob 90cedfb6 in tags signoff-15.5ns-2026-10-30 and signoff-15p5ns-s2b and at HEAD; its sha256 is a7b78bbe71e38e75.
+r23n_post2 is another run and not the layout of record: final/gds 35b18c9f4de54cb4, final/mag_gds 35b18c9f4de54cb4, final/klayout_gds fd319348c339e291.
+PDK build 78b7bc32 is also on this machine, with another sky130A_mr.drc and another sky130A_setup.tcl. No file in scripts, pnr, tb, syn or .github names it.
