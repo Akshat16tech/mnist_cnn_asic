@@ -17,12 +17,12 @@ def signed32(x):
 
 
 class GoldenMac:
-    """Bit-exact model of mac_unit.v's 3-stage pipeline.
+    """Bit-exact model of mac_unit.v's 4-stage pipeline.
     Stage1: capture weight/act/valid/clear/bias
     Stage2: compute product = s1_weight * s1_act (16-bit signed)
     Stage3: if s2_clear: acc = s2_bias
             elif s2_valid: acc = acc + sign_extend(product)
-    Output: accumulator <= s3_acc (1 more cycle of registered output)
+    Stage4: accumulator <= s3_acc, valid_out <= s3_valid
     """
     def __init__(self):
         self.s1 = dict(weight=0, act=0, valid=0, clear=0, bias=0)
@@ -40,7 +40,7 @@ class GoldenMac:
         old_s3_acc = self.s3_acc
         old_s3_valid = self.s3_valid
 
-        # Stage 3 update uses PRE-edge s2
+        # Stage 3 update uses pre-edge s2
         if self.s2['valid'] or self.s2['clear']:
             if self.s2['clear']:
                 new_s3_acc = signed32(self.s2['bias'])
@@ -50,7 +50,7 @@ class GoldenMac:
             new_s3_acc = self.s3_acc
         new_s3_valid = self.s2['valid']
 
-        # Stage 2 update uses PRE-edge s1
+        # Stage 2 update uses pre-edge s1
         new_s2_product = signed32(self.s1['weight'] * self.s1['act'])
         new_s2_valid = self.s1['valid']
         new_s2_clear = self.s1['clear']
