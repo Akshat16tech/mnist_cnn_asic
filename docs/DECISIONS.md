@@ -789,6 +789,11 @@ conv layers issue a MAC on only 47,016 of their 313,308 clocks, 15.0 %, and more
 shorten only that part. The dataflow change that would keep them busy belongs to the next
 version.
 
+## DEC-24  When I adopted an ECO (written 2026-12-25)
+
+I had no written rule. I adopted an ECO when DRC, LVS and antenna were 0, setup and
+hold met at the 9 corners, and equivalence passed.
+
 ## LIM-01  The flow times the SRAM with TT data at every corner
 
 `sky130_sram_macros` ships exactly one Liberty file for the macro,
