@@ -61,7 +61,7 @@ iterations, ~90 hours, with the improvement rate already halving. The process wa
 terminated at 11:03 after 9.5 hours. Peak memory 3.7 GB; `dmesg` shows no OOM kill.
 Termination was manual, and correct - the run was not converging.
 
-Note on wirelength: DRT routed 5,630,699 um against GRT's 6,102,953 um estimate - 8% under,
+Wirelength: DRT routed 5,630,699 um against GRT's 6,102,953 um estimate - 8% under,
 not over. A figure of "+59.9% blowout" circulated during a later analysis pass; it compared
 GRT-0018 against `route__wirelength__estimated` (3,522,390), which is an OpenSTA
 parasitic-estimation input emitted at step 44, not a routing result.
@@ -433,7 +433,7 @@ Selected values from `pnr/openlane/config.json` and the current run's `resolved.
 | `PDN_OBSTRUCTIONS` | `None` | not causal (hypothesis 4) |
 | `FP_CORE_UTIL` | 30 / 40 / 50 | inert where `FP_SIZING: absolute` - floorplan log states "Using the set CORE_AREA; ignoring core margin parameters" |
 
-Note on `FP_TAPCELL_DIST` and diode insertion: both are unconventional and inflate
+`FP_TAPCELL_DIST` and diode insertion: both are unconventional and inflate
 instance count (124,332 of 159,571 instances are taps and diodes; logic is 30,581 cells,
 19%). Neither causes the routing failure - all nine converged runs used identical
 settings - but both are worth revisiting for area.
