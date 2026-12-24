@@ -1,25 +1,12 @@
-# sta_io_report.tcl: I/O timing margins that OpenLane's built-in STA never reports.
+# sta_io_report.tcl: I/O port slacks of a finished OpenLane run.
 #
-# WHY THIS EXISTS
-# OpenLane's per-corner STA script is vendored inside the installed package
-# (openlane/scripts/openroad/sta/corner.tcl) and exposes no config hook for extra
-# reporting. Its max.rpt/min.rpt are `report_checks -group_count 1000` over ALL
-# endpoints; in this design the worst 1000 of both are entirely flip-flop
-# endpoints, so output-port margins never appear. They are therefore *unmeasured*,
-# not clean; see docs/journal/DEBUG_JOURNAL.md D-012.
+# OpenLane's max.rpt and min.rpt hold the 1,000 worst paths over all endpoints. In
+# this design those all end at flops, so output ports never appear in them
+# (docs/journal/DEBUG_JOURNAL.md D-012). This script sources the run's own
+# per-corner _env_*.tcl and OpenLane's common/io.tcl, so the netlist, Liberty, SPEF
+# and SDC are the ones signoff read, and OpenLane's installed files stay unchanged.
 #
-# Editing the vendored corner.tcl would put a signoff input outside the repo
-# (which scripts/checks/check_sources.sh exists to prevent) and would be lost on any
-# OpenLane reinstall. This runs standalone against a finished run instead.
-#
-# HOW IT WORKS
-# Rather than reimplementing the corner setup, this sources the run's own
-# per-corner _env_*.tcl, the exact environment that corner.tcl saw, and then
-# OpenLane's own common/io.tcl loader. So the netlist, liberty, SPEF and SDC are
-# guaranteed identical to what signoff used. Only the reporting differs.
-#
-# USAGE
-#   ./scripts/sta/sta_io_report.sh <run-tag> [corner]
+# Usage: ./scripts/sta/sta_io_report.sh <run-tag> [corner]
 
 if { ![info exists ::env(RUN_DIR)] || ![info exists ::env(CORNER)] } {
     puts "ERROR: RUN_DIR and CORNER must be set (use scripts/sta/sta_io_report.sh)"
@@ -32,7 +19,7 @@ set corner  $::env(CORNER)
 # The STA step directory for this run (e.g. 55-openroad-stapostpnr).
 set sta_dirs [glob -nocomplain -directory $run_dir *stapostpnr*]
 if { [llength $sta_dirs] == 0 } {
-    puts "ERROR: no *stapostpnr* step under $run_dir -- did the run reach signoff STA?"
+    puts "ERROR: no *stapostpnr* step under $run_dir. The run has to reach signoff STA first."
     exit 1
 }
 set sta_dir [lindex [lsort $sta_dirs] end]
@@ -110,17 +97,17 @@ proc banner {title} {
     puts " $title"
 }
 
-banner "OUTPUT PORT SETUP (max) -- corner $corner"
+banner "OUTPUT PORT SETUP (max), corner $corner"
 report_checks -to [all_outputs] -path_delay max -sort_by_slack \
     -group_count 50 -fields {slew cap input nets fanout} \
     -format full_clock_expanded -corner [$c name]
 
-banner "OUTPUT PORT HOLD (min) -- corner $corner"
+banner "OUTPUT PORT HOLD (min), corner $corner"
 report_checks -to [all_outputs] -path_delay min -sort_by_slack \
     -group_count 50 -fields {slew cap input nets fanout} \
     -format full_clock_expanded -corner [$c name]
 
-banner "INPUT PORT HOLD (min) -- corner $corner"
+banner "INPUT PORT HOLD (min), corner $corner"
 report_checks -from [all_inputs] -path_delay min -sort_by_slack \
     -group_count 50 -fields {slew cap input nets fanout} \
     -format full_clock_expanded -corner [$c name]
