@@ -72,7 +72,7 @@ inside the block, so a host on another clock needs a synchronizer outside it.
 rst is active high and asynchronous at the pin. It drives only the SET_B pins of the
 two flops in u_rst_sync, which both go to 1; rst_synced falls on the second clock edge
 after rst is released, and it is the only reset the rest of the block sees
-(reset_synchroniser_s2b_2026-11-17). The minimum rst pulse width is not specified; 10 clocks with the clock running is the length the bring-up plan uses, a choice and not a measured limit. The release of rst is not timed against clk, and no safe window around the clock edge is specified (WAIVERS.md, W-RSTSYNC).
+(reset_synchroniser_s2b_2026-11-17). Hold rst high for at least 8.33 ns. That is the longest SET_B minimum pulse width in the ss_100C_1v60 library for the two flops, at a 5 ns input transition (sky130_fd_sc_hd__ss_100C_1v60.lib:55051 and 55411). The bring-up plan uses 10 clocks with the clock running, a choice and not a measured limit. The release of rst is not timed against clk, and no safe window around the clock edge is specified (WAIVERS.md, W-RSTSYNC).
 
 One supply, 1.8 V nominal, timed from 1.60 to 1.95 V at the 9 corners. Operation at
 -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the
