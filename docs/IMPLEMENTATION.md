@@ -91,6 +91,9 @@ OpenROAD on the routed database (scripts/eco/):
   buffers, among them all 64 feature-SRAM din0 pins); strike 1 upsizes 193 address
   drivers to buf_12; strike 2b adds 121 address buffers and splits one net. Each pass
   ends with antenna repair.
+- Antenna, nets and pins over the limit: 139 and 165 after global routing, 32 and 36
+  after detailed routing, 47 and 55 after the ECO route with the SRAM gates counted, 0 at the end
+  (antenna_layers_2026-12-24, eco_chain_s2b_2026-11-17).
 - Result: route DRC 0, antenna 0 with 615 diodes, 0 of 220 SRAM address pins over
   0.077 ns (worst 0.0689 ns), 47,448 standard cells (final_layout_p119_t1550_s2b_2026-10-30,
   eco_chain_s2b_2026-11-17). The replay stops with rc 4 if any instance name differs from
