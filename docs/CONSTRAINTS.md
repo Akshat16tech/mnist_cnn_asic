@@ -135,6 +135,21 @@ Each row changes one value and keeps the rest. The period comes from an STA swee
 | 29, minimum output delay | 0.0 ns | -1.1810 ns | output hold +1.1810 ns at min_ff |
 | 62 and 63, derate | 5 % | 9.4 % for setup, 7.6 % for hold | setup at max_ss, hold at max_ff |
 
+The other lines of the file have no such value in this table:
+
+| Line in constraints_t1550.sdc | Value | Why |
+|---|---|---|
+| 12, clock transition | 0.15 ns | ignored, because STA propagates clk |
+| 21, period of vclk_host | 15.5 ns | the same clock as line 9 |
+| 34 and 35, input delay on rst | 6.0 and 0.3 ns | line 36 takes these paths out of timing |
+| 36, false path from rst | none | removes paths and has no number to change |
+| 46 to 48, assert_nonempty | none | stops the run if a port list is empty |
+| 52, driving cell of the inputs | inv_2 | not worked out |
+| 53, input transition on clk | 0.15 ns | not worked out |
+| 54, load on the outputs | 0.05 pF | not worked out |
+| 57, maximum transition | 0.75 ns | a design rule, not a timing check |
+| 58, maximum fanout | 16 | a design rule, not a timing check |
+
 ## History
 
 - REF-02 in docs/DECISIONS.md: the first SDC carried three exceptions that matched no object for a whole run. They were removed, and `assert_nonempty` was added so that cannot happen silently again.
