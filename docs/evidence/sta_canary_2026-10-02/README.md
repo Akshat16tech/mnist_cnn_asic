@@ -1,6 +1,6 @@
 # STA canary: a 3.0 ns tighter clock moves the signoff worst path by exactly 3.0 ns (2026-10-02)
 
-Question: does the Pack B timing script that signed off so_ef854d9_eco2 (worst setup +1.446 ns at
+Does the Pack B timing script that signed off so_ef854d9_eco2 (worst setup +1.446 ns at
 max_ss_100C_1v60, docs/evidence/signoff_checks_eco2_2026-09-30/packB) read the SDC it is given, and
 does its slack follow the clock period exactly?
 
