@@ -6,6 +6,7 @@ correction is a new row that says what it corrects.
 | File | What it holds |
 |---|---|
 | ledger.csv | One row per flow run: configuration, metrics, stop step. Written by scripts/checks/run_ledger.py |
+| post_eco_corrections.csv | Four values in the p119_final_t1550_s2b row of ledger.csv that come from its parent run p119_final_t1550, with the s2b value and its source line |
 | scripts/checks/run_ledger.py | Builds ledger rows from run folders (`scripts/checks/run_ledger.py RUN_DIR --extra-config KEYS -o OUT`) |
 | evidence_ledger.csv | One row per evidence item: date, path, the commit that added it, sha256, the code that produced it, the runs it cites |
 | netlist_sha256.csv | sha256 of each synthesized netlist, keyed by run name (DECISIONS.md DEC-11) |
