@@ -153,7 +153,7 @@ def check_keys(cfg_path):
         elif k in deprecated:
             dep_hits.append(k)
         elif k.startswith("//") or k in ("DESIGN_DIR", "meta"):
-            continue  # comment / harness keys, not OpenLane variables
+            continue  # comments, DESIGN_DIR and meta are not OpenLane variables
         else:
             unknown_hits.append(k)
 
@@ -177,9 +177,9 @@ def check_keys(cfg_path):
         print(f"flow_guard: {len(unknown_hits)} unknown key(s), accepted and ignored")
         for k in unknown_hits:
             print(f"    {k} = {json.dumps(cfg[k])}")
-            print(f"        -> not a variable in this OpenLane; it has NO effect")
+            print(f"        -> not a variable in this OpenLane; it has no effect")
 
-    print(f"\nFAIL: {total} config key(s) do not mean what they appear to mean")
+    print(f"\nFAIL: {total} config key(s) are deprecated, unknown or trigger a migration")
     return 1
 
 
