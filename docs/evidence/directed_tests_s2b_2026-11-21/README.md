@@ -1,6 +1,6 @@
 # Directed host-interface tests on the RTL of record (2026-11-21)
 
-Question: does the host interface behave as docs/HOST_INTERFACE.md describes in the cases the MNIST accuracy test never reaches: back-to-back runs, slow polling, reset mid-run, a START while busy and a write of 0 to CTRL?
+Does the host interface behave as docs/HOST_INTERFACE.md describes in the cases the MNIST accuracy test never reaches: back-to-back runs, slow polling, reset mid-run, a START while busy and a write of 0 to CTRL?
 
 Method: tb/test_top/test_directed.py on the tb/test_top Makefile (Verilator 5.048, cocotb 2.0.1), run with MODULE=test_directed COCOTB_TEST_FILTER=test_directed, build and results outside the repo, under run_guarded. MNIST test images 0 (label 7) and 1 (label 2); expected digits from the Python INT8 model. The test has its own weight loop so CTRL can be written between two weight words. The run used this file before a one-line docstring edit.
 
