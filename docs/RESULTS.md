@@ -43,7 +43,7 @@ Every max-slew violation the flow reports at the 9 corners is on an SRAM address
 
 ## Timing per corner
 
-Evidence: sta_est_9corner_s2b_2026-10-30, corner_set_s2b_2026-11-20.
+Evidence: sta_est_9corner_s2b_2026-10-30, corner_set_s2b_2026-11-20; library file hashes in pdk_lib_hashes_s2b_2026-12-05.
 
 These slacks come from a rerun that uses the PDK TT SRAM library at the TT corners and the estimate libraries at SS and FF. The flow's own signoff STA (p119_final_t1550_s2b, step 11) used the TT SRAM library at all 9 corners and gives the same worst setup and hold.
 
