@@ -117,6 +117,31 @@ From the SDF simulation of image 0, five activity windows weighted by their phas
 
 The 11 SRAMs take 26.862 mW in every window; in the conv1 window that is 64.8 % (power_breakdown_s2b_2026-11-18). The vectorless total on the same inputs is 48.6888 mW. There is no clock gating.
 
+Energy by phase, TT (activity_power_phases_s2b_2026-11-21/energy.txt):
+
+| Phase | Clocks | Average mW | Energy uJ |
+|---|---|---|---|
+| load | 2,449 | 40.356 | 1.5319 |
+| conv1 | 95,992 | 41.483 | 61.7222 |
+| pool1 | 5,414 | 41.299 | 3.4657 |
+| conv2 | 217,316 | 41.027 | 138.1957 |
+| pool2 | 1,606 | 41.239 | 1.0266 |
+| fc1 | 24,369 | 41.099 | 15.5239 |
+| fc2 | 470 | 41.313 | 0.3010 |
+| argmax | 11 | 41.313 | 0.0070 |
+| start to done | 347,627 | 41.1591 | 221.7740 |
+
+argmax uses the power of the fc2 window. The pixel load before start is not included.
+
+| Other power figures | Corner | mW | Source |
+|---|---|---|---|
+| Data activity zero, clock running | TT | 39.6744 | lowpower_idle_s2b_2026-11-21/idle.log |
+| Data activity zero, clock running | FF | 41.5610 | power_checks_s2b_2026-12-15/b_ff_zero.log |
+| Data activity zero, clock running | SS | 37.1585 | power_checks_s2b_2026-12-15/c_ss_zero.log |
+| conv1 window, image 0 | FF | 43.5665 | activity_power_corners_s2b_2026-11-18/corners/pw_ff_conv1.log |
+| conv1 window, image 0 | SS | 38.6407 | activity_power_corners_s2b_2026-11-18/corners/pw_ss_conv1.log |
+| Vectorless, input of the IR and EM runs | FF | 52.6824 | ir_em_s2b_2026-10-30/ir_edge_default.log |
+
 ## IR drop and EM
 
 Evidence: ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30, em_limits_s2b_2026-11-19, ir_layout_compare_s2b_2026-11-21.
