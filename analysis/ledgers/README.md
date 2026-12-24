@@ -21,3 +21,5 @@ separate archives of p51_19ns and p63_19ns_eco. The numbers each row quotes are 
 and in the evidence folders.
 
 hold_buf_count is design__instance__count__hold_buffer, which counts only the hold buffers inserted by the last resizer timing step (D-075). The netlist total is in hold_buf_recount.csv for every run whose final netlist was on disk on 2026-10-26, and `python3 scripts/checks/hold_recount.py -o FILE` rebuilds it.
+
+analysis/qor/qor.csv has 133 rows, and 102 of them have no change note. It leaves out the 19 runs numbered p111 to p117 (no p115): 13 at 19 ns and 6 at 15.25, 15.5 and 15.75 ns, all before the layout of record. Their slacks and settings are in docs/evidence/period_sweep_p111_p117_2026-10-29/sweep_p111_p117_2026-10-29.tsv.
