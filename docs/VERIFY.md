@@ -1,8 +1,8 @@
 # Checking the headline numbers
 
 Each row gives a number, the file it is read from and the line to look for. Paths are
-under docs/evidence. The files were written by a tool or a script, except the README behind
-the total of 6,092 equivalence checks and the facts.txt of the 40-run sample. The block at the end checks every row in a few
+under docs/evidence. The files were written by a tool or a script, except
+the facts.txt of the 40-run sample. The block at the end checks every row in a few
 seconds from a clone. It reads files only and exits with status 1 if any line is FAIL.
 
 | Claim | File | Line to find | Made by |
@@ -17,8 +17,10 @@ seconds from a clone. It reads files only and exits with status 1 if any line is
 | 99.03 % on 10,000 images, FP32 and INT8 | accuracy_fp32_10k_2026-10-28/summary.txt | `FP32 correct 9903 / 10000 = 99.03 %` and `INT8 golden correct 9903 / 10000` | fp32_eval_v1.py |
 | 2,810 hold cells | hold_attribution_s2b_2026-11-20/hold_class.txt | `hold paths 2810` | hold_class.py on the final netlist |
 | SDF gate-level simulation, 50 of 50 at max_ss | gls_sdf_50img_s2b_2026-11-23/run_smoke.out and run_full.out | 1 and 49 lines with ` MATCH ` | v11b.sh and run_gls3.sh, OSS-CVC, about 22 min per image |
+| SDF gate-level simulation, 50 of 50 at min_ff | gls_sdf_minff_50img_s2b_2026-11-24/excerpts/result_minff.csv | 50 lines with ` MATCH ` | run_gls3.sh, OSS-CVC |
 | SDF simulation with SRAM and reset checks on, 40 of 40 over 20 images at max_ss and min_ff, 0 SRAM violations | gls_sdf_sram_sample_s2b_2026-12-05/facts.txt | `39 of 39 MATCH with x_reads 0`, `RESULT image=180 digit=1 expected=1 MATCH`, `SRAM timing violations 0 at both corners` and `the SRAM SETUP and HOLD checks did apply` | sample_launch_v3.sh, OSS-CVC; facts.txt is a written summary that names the source of each line |
-| Equivalence, 6,092 of 6,092 checks proven | equiv_casesplit2_1454_1462_s2b_2026-11-24/README.md | `With check 1452, all 6,092 RTL-to-synthesis checks are proven.` | case_split2.py, Yosys and ABC |
+| Equivalence, 6,092 checks, 6,037 proven in the first run | equivalence_s2b_2026-10-29/rtl_to_synthesis/stat_gate.txt | `checks 6092: SAT 0, UNSAT 6037, UNDEC 55` | build14.py, Yosys and ABC |
+| Equivalence, the 55 left by the first run | equivalence_s2b_2026-10-29/rtl_to_synthesis/undec_gate.tsv, undec_prove17/result.tsv, and the result*.tsv files of the three equiv_casesplit folders | an UNSAT line for the check itself, or for each of its 4 multiplier constants | prove runs and case_split.py, Yosys and ABC |
 | Equivalence, the last 6 of those checks | equiv_casesplit2_1452_s2b_2026-11-24/result.tsv and equiv_casesplit2_1454_1462_s2b_2026-11-24/result_14*.tsv | 24 lines with UNSAT, 4 sub-cases for each check | case_split2.py, Yosys and ABC |
 
 The block first checks eight folders against their MANIFEST.sha256, so an
@@ -45,11 +47,17 @@ k power activity_power_s2b_2026-11-18/run_g10sdf.out 'start to done 347627 clock
 k fp32 accuracy_fp32_10k_2026-10-28/summary.txt 'FP32 correct 9903 / 10000 = 99.03 %'
 k int8 accuracy_fp32_10k_2026-10-28/summary.txt 'INT8 golden correct 9903 / 10000'
 k hold_cells hold_attribution_s2b_2026-11-20/hold_class.txt 'hold paths 2810'
-k equivalence equiv_casesplit2_1454_1462_s2b_2026-11-24/README.md 'all 6,092 RTL-to-synthesis checks are proven'
+q=equivalence_s2b_2026-10-29/rtl_to_synthesis
+k equiv_first $q/stat_gate.txt 'checks 6092: SAT 0, UNSAT 6037, UNDEC 55'
+left=$(awk 'FILENAME ~ /undec_gate/ {id[$1]; t++; next} $2 == "UNSAT" {done[$1]; next} $3 == "UNSAT" {c[$1, $2] = 4; next} $3 ~ /=/ && $4 == "UNSAT" {c[$1, $2]++}
+  END {split("0 11882 25890 27743", m); for (i in id) {if (i in done) continue; for (j in m) if (c[i, m[j]] < 4) {n++; break}} print (t == 55 ? n + 0 : "wrong count")}' $q/undec_gate.tsv $q/undec_prove17/result.tsv equiv_casesplit*/result*.tsv)
+if test "$left" = 0; then echo "PASS equiv_rest 55 of 55"; else echo "FAIL equiv_rest $left left"; fail=1; fi
 n=$(cat equiv_casesplit2_1452_s2b_2026-11-24/result.tsv equiv_casesplit2_1454_1462_s2b_2026-11-24/result_14*.tsv | grep -c UNSAT)
 if test "$n" = 24; then echo "PASS equivalence_last6 24 UNSAT"; else echo "FAIL equivalence_last6 $n UNSAT"; fail=1; fi
 n=$(cat gls_sdf_50img_s2b_2026-11-23/run_smoke.out gls_sdf_50img_s2b_2026-11-23/run_full.out | grep -c ' MATCH ')
 if test "$n" = 50; then echo "PASS gls 50 MATCH"; else echo "FAIL gls $n MATCH"; fail=1; fi
+n=$(grep -c ' MATCH ' gls_sdf_minff_50img_s2b_2026-11-24/excerpts/result_minff.csv)
+if test "$n" = 50; then echo "PASS gls_minff 50 MATCH"; else echo "FAIL gls_minff $n MATCH"; fail=1; fi
 k sample_match gls_sdf_sram_sample_s2b_2026-12-05/facts.txt '39 of 39 MATCH with x_reads 0'
 k sample_img180 gls_sdf_sram_sample_s2b_2026-12-05/facts.txt 'RESULT image=180 digit=1 expected=1 MATCH'
 k sample_sram gls_sdf_sram_sample_s2b_2026-12-05/facts.txt 'SRAM timing violations 0 at both corners'
@@ -58,7 +66,7 @@ exit $fail
 )
 ```
 
-Expected: 8 manifest lines and 20 check lines, all PASS, and `echo $?` right after the block
+Expected: 8 manifest lines and 22 check lines, all PASS, and `echo $?` right after the block
 prints 0.
 
 To rebuild the layout itself rather than read its records, see "Reproducing the layout of
