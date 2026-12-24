@@ -34,6 +34,7 @@ Layout of record p119_final_t1550_s2b at 15.5 ns, GDS sha256 1fcb24d6a591cd39 (f
 | W-ECOMET | s2b final metrics.json keeps the parent's route__net 23,881 and route__wirelength 1,225,395; the s2b DEF has 24,075 nets and 1,260,074.8 um. antenna_diodes_count is 443 there and the s2b DEF has 615 diodes | route_usage_channels_s2b_2026-11-20, drc_record_s2b_2026-11-20 | Closed as a reporting rule |
 | W-BLOCKLIB | The Liberty files of the block show more slack at its pins than the flat layout: up to 0.4682 ns of input setup and 0.4241 ns of input hold (both s_araddr[1], max_ss), and 0.1034 ns of output hold (min_ss). A parent chip that times the block with them can miss a hold or setup violation unless it keeps the margins in CONSTRAINTS.md | block_lib_margin_s2b_2026-12-23 | Open for a parent chip; the block's own signoff does not use these files |
 | W-DENSITY | Maximum-density deck: 0 items; no fill, minimum density not checked | density_s2b_2026-11-19 | Open, MINOR |
+| W-XTALK | OpenSTA has no delta-delay analysis, so the only figure is a bracket with coupling capacitance x2. At max_ss with all nets scaled, setup is -0.7838 ns and hold is -0.1283 ns (s_araddr[0] to _31728_/D); with data nets only, setup is -0.6219 ns. Aggressor timing windows are not used | si_coupling_s2b_2026-11-19, si_coupling_9corner_s2b_2026-12-19 | Open, MAJOR |
 
 LIM-06 and LIM-07 do not depend on the layout and are unchanged.
 
