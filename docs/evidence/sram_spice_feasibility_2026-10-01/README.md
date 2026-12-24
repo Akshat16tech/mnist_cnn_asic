@@ -1,6 +1,6 @@
 # SRAM SPICE feasibility: one read arc on the full macro (2026-10-01)
 
-Question: can ngspice on this laptop measure one SRAM timing arc on the PDK macro netlist, as a
+Can ngspice on this laptop measure one SRAM timing arc on the PDK macro netlist, as a
 first step to SS and FF libraries for sky130_sram_1kbyte_1rw1r_8x1024_8?
 
 Setup: arc_tt.sp includes the macro's PDK SPICE netlist (14,076 lines, 9,457 subcircuit
