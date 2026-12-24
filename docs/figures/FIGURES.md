@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S32 have none. The scripts of S12 to S32 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S34 have none. The scripts of S12 to S34 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
@@ -36,6 +36,8 @@ Made with matplotlib from the run files named per row. S1 to S10 each have a che
 | S30 | fig_antenna_hist.png | 349d38347e870080 | antenna ratios over the limit in the parent run, before and after diode insertion and after detailed routing | antenna_summary.rpt of p119_final_t1550 steps 39, 42 and 47 and of p119_final_t1550_s2b step 02 (not in git) | fig_antenna_hist.py (0ead4b45d3d192b9) | no separate check script |
 | S31 | fig_fsm_s2b.png | 07f3736afba2a179 | controller states with the condition on each transition and the clocks spent in each | rtl/control/fsm_controller.v; fsm_phase_clocks_s2b_2026-11-21/README.md | fig_fsm_s2b.py (1969f34f7f5bd4db) | no separate check script |
 | S32 | fig_architecture_s2b.png | fa14edeebb379a01 | block diagram: host interface, controller, datapath and the 11 SRAMs | ARCHITECTURE.md, Blocks and Dataflow | fig_architecture_s2b.py (6eb78b88171bba9f) | no separate check script |
+| S33 | fig_flow_s2b.png | 0aababa6f1424ddd | tool, version, step numbers and output hash of each stage from RTL to GDS | TOOLS.md and the step folders of p119_final_t1550 and p119_final_t1550_s2b (not in git) | fig_flow_s2b.py (2fdb56cbf7e84b2b) | no separate check script |
+| S34 | fig_worst_path_s2b.png | 61da7829b4469a4e | stage by stage delay of the worst setup path at max_ss | timing_paths_annotated_s2b_2026-11-20/setup_path_max_ss.txt | fig_worst_path_s2b.py (16b32865e86b13c3) | no separate check script |
 
 ## One image of the 19 ns layout
 
