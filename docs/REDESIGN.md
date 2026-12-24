@@ -25,7 +25,7 @@ Estimates from the RTL and the records named below, against 347,627 clocks per i
 | Option | Clocks per image | SRAMs and area | Power at nom_tt |
 |---|---|---|---|
 | Ignore start while busy | 0 | no SRAM change | not estimated |
-| Clear w_loaded at done, so weights before start are accepted | 0 | no SRAM change | not estimated |
+| Clear w_loaded at done and not at start. Today a weight word sent after an image stalls the bus until rst, and one sent before the first start is lost (directed_hostx_s2b_2026-12-24) | 0 | no SRAM change | not estimated |
 | Ignore pixel writes while busy | 0 | no SRAM change | not estimated |
 | WSTRB input | 0 | 4 more input pins | not estimated |
 | done output pin | 0; the host stops polling (69,527 reads per image now) | 1 more output pin | not estimated |
