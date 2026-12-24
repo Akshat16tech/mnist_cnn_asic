@@ -1,28 +1,14 @@
 #!/usr/bin/env python3
 """
-scripts/checks/checker_audit.py
+checker_audit.py: for each MetricChecker registered in OpenLane 2.3.10, print the
+threshold it uses for a run and whether the run's metrics would trip it.
+Thresholds come from MetricChecker.get_threshold() through a shim backed by the
+run's resolved.json. The result is UNKNOWN when that call fails.
 
-Introspect every MetricChecker step registered in OpenLane 2, resolve the
-threshold each one actually uses, and emit a verdict against a run's
-resolved.json plus the metrics on disk.
-
-WHY v2 EXISTS
-v1 inferred thresholds from the type of a checker's single config_var. That was
-wrong twice, and the tool caught both:
-
-  1. Checker.WireLength declares config_vars = [ERROR_ON_LONG_WIRE] (bool) but
-     OVERRIDES get_threshold() to return the PDK variable WIRE_LENGTH_THRESHOLD,
-     which is not in config_vars at all. v1 assumed bool -> threshold 0 and
-     reported would_fire=YES on a run that legitimately passed.
-
-  2. The timing checkers declare config_vars = [TIMING_VIOLATION_CORNERS], a
-     List[str] of corner globs. v1 did not recognise the type and fell through
-     to REPORTS-ONLY, a default that looks like a measurement and is not.
-
-v2 does not infer. It calls MetricChecker.get_threshold() through a config shim
-backed by the run's own resolved.json, and reports UNKNOWN when that fails.
-An audit tool that defaults to "disarmed" is the exact failure class
-it exists to detect.
+Thresholds are not inferred from config_vars. Checker.WireLength overrides
+get_threshold() to return WIRE_LENGTH_THRESHOLD, which is not in config_vars, and
+the timing checkers take a list of corner globs, so the variable type does not
+give the threshold.
 
 SOURCE FACTS THIS RELIES ON (openlane/steps/checker.py, 2.3.10)
   line  99  MetricChecker.get_threshold(self) -> Optional[Decimal]
@@ -538,11 +524,9 @@ def compute_row(sid, cls, in_flow, resolved, metrics, exec_state) -> Dict[str, A
     c_in, v_in = worst_of(inside)
     c_out, v_out = worst_of(outside)
 
-    # A bool ERROR_ON_* var resolved False disarms the checker regardless of
-    # what get_threshold() returns. checker.py's base get_threshold() yields 0
-    # for these, so consulting the threshold alone reports GATES on a disarmed
-    # checker. v1 had the mirror-image bug: it defaulted unrecognised types to
-    # Report only. Both are the tool asserting what it did not measure.
+    # An ERROR_ON_* bool resolved to False disarms the checker whatever
+    # get_threshold() returns: the base class returns 0 for these, which alone
+    # would read as armed.
     arming_off = False
     if arming is not None:
         raw_arm = resolved.get(arming_name, getattr(arming, "default", None))
