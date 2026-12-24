@@ -29,3 +29,24 @@ practice, not something run on this design.
 | DRC, LVS | KLayout, Magic, Netgen | Calibre |
 | Equivalence | Yosys and ABC miter | Formality or Conformal |
 | Gate-level simulation | OSS-CVC, Icarus | VCS or Xcelium |
+
+## Coupled nets behind the crosstalk row
+
+Coupling capacitance of 12 nets picked by hand, from the max SPEF (coupled_nets_s2b_2026-12-24/result.tsv). Which neighbours switch together is not known here.
+
+| Net | Total, pF | Coupled share | Two largest neighbours, pF |
+|---|---|---|---|
+| net3101 | 0.1225 | 87.1 % | net3109 0.0480, net3105 0.0471 |
+| net5704 | 0.2466 | 80.3 % | net5701 0.0778, net5702 0.0390 |
+| net5731 | 0.2476 | 79.3 % | net5734 0.0473, net5729 0.0378 |
+| net1182 | 0.2224 | 78.2 % | net5705 0.0806, net1187 0.0380 |
+| net5703 | 0.1896 | 70.6 % | net5702 0.0672, net1182 0.0246 |
+| net5732 | 0.2318 | 69.8 % | net5734 0.0859, net885 0.0441 |
+| net1187 | 0.2275 | 66.8 % | net880 0.0389, net5701 0.0385 |
+| net5728 | 0.1970 | 64.7 % | net5735 0.0376, net5729 0.0375 |
+| clknet_4_15_0_clk | 0.0360 | 62.2 % | ld_word[6] 0.0104, net1106 0.0060 |
+| clknet_3_7_0_clk | 0.0782 | 61.6 % | net3092 0.0186, ld_word[6] 0.0120 |
+| net5730 | 0.2134 | 61.6 % | net5735 0.0449, net5734 0.0391 |
+| clknet_5_21__leaf_clk | 0.2120 | 35.0 % | net849 0.0252, net816 0.0235 |
+
+In the eight coupling runs at max_ss and max_ff the SRAM paths keep positive slack. The lowest setup is +1.3458 ns out of an SRAM at max_ss with data coupling doubled, and the lowest hold is +0.0866 ns into one at max_ff with data coupling removed (si_coupling_s2b_2026-11-19, sid_ logs).
