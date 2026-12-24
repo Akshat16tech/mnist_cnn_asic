@@ -4,7 +4,7 @@
 set -u  # no set -e: the return code of each check is printed and the next one runs
 R=${1:?run dir}; B=${2:?base run dir}; O=${3:?out dir}; F=$R/final; H=scripts/signoff/pack_b
 mkdir -p "$O"
-# Liberty paths come from the committed standalone STA script that reproduced the flow on 2026-09-30.
+# Liberty paths come from the committed standalone STA script.
 REF=docs/evidence/signoff_run10_eco_2026-09-30/sta_standalone/so_ef854d9_eco_max.tcl
 SSLIB=$(sed -n 1p "$REF" | grep -o '{[^}]*}' | tr -d '{}'); SRAMLIB=$(sed -n 2p "$REF" | grep -o '{[^}]*}' | tr -d '{}')
 for f in "$SSLIB" "$SRAMLIB" "$F/odb/mnist_cnn_top.odb"; do test -f "$f" || { echo "error: missing $f" >&2; exit 1; }; done
