@@ -1,8 +1,8 @@
 # Design decisions
 
-Every decision that shaped this design, every claim I had to retract, and the
-artifact that proves each one. Source files point here by ID instead of carrying
-the reasoning inline.
+Decisions, retracted claims and known limits,
+each with its evidence. Source files
+cite them by ID.
 
 Three prefixes:
 
@@ -192,7 +192,7 @@ is docs/history/accuracy_report_2026-07-27.txt.
 | Clock pin over the CTS root | not adopted | moving clk to slot 43: root net 2,010 to 1,001 um but flop clock arrival moved at most 0.0106 ns, one new max-cap pin | pin order kept | D-074 |
 | CTS settings for SRAM clock leaves | p90 settings kept | CTS_CORNERS ss only: hold at max_ss fell to +0.0423 ns; cluster diameter 50: 6 max-fanout pins and 0.7773 ns SRAM clock slew | clock tree unchanged | D-076 |
 | GRT hold margin | 0.15 | in 19 ns runs, 0.1 failed hold at ff after the antenna ECO and 0.2 kept 871 more hold cells | 2,810 hold cells on s2b | D-077 |
-| Layout of record | s2b | ant4: SRAM address slew left open; s1, the first address-slew strike, left 121 address pins on the next list (band 0.070 ns), some still over the 0.077 ns target | 0 of 220 address pins over 0.077 ns, worst 0.0689 ns | eco_chain_s2b_2026-11-17, WAIVERS W-SLEW |
+| Layout of record | s2b | The layout before the address-slew fixes left them open; the layout after the first fix left 121 address pins on the next list (band 0.070 ns), some still over the 0.077 ns target | 0 of 220 address pins over 0.077 ns, worst 0.0689 ns | eco_chain_s2b_2026-11-17, WAIVERS W-SLEW |
 | Hand ECO on the cold path | none adopted | eco_a22o made the path slower (-1.1431 ns); eco_sized left it at -0.7532 ns | both checked by LVS and equivalence, kept as method | eco_method_s2b_2026-11-18 |
 
 ## DEC-01  Clock period, 30 ns (superseded: 19 ns on 2026-10-08, then 15.5 ns in DEC-20)
@@ -332,7 +332,7 @@ so I go by the count. The full global route on the 11-macro floorplan has
 0 overflow, setup worst slack 11.5509 ns and hold worst slack 0.104368 ns after the post-CTS
 resizer, at tt only.
 
-I measured the weight-bank orientation instead of assuming it. FN, with the read-port pins
+I measured both orientations of the weight banks. FN, with the read-port pins
 toward the core, and N synthesize the same netlist and differ by 315 demand units (0.16%) and
 tens of picoseconds of slack. The worst weight SRAM dout1 path on FN has 13.3812 ns of slack
 against a 15 ns half cycle. FN stays.
@@ -425,10 +425,10 @@ run at the same time.
 the FSM holding a single static `act_rd_addr` for the whole computation, so
 every MAC cycle read the same activation value. Confirmed by trace.
 
-`fc_layer` now generates `act_rd_en` and `act_rd_addr` from `req_cnt`, the same
-counter that drives `rom_addr`, so there is one source of truth. This matches
-the pattern `conv_engine` already used for `image_buffer`. The FSM keeps
-`act_rd_bank`, which is a static per-call value rather than a per-cycle address.
+In `fc_layer`, `req_cnt` drives `act_rd_en`, `act_rd_addr` and `rom_addr`, so the weight
+and activation addresses step together. `conv_engine` already did this for
+`image_buffer`.
+The FSM sets `act_rd_bank` once per layer.
 
 ## DEC-06  Latency alignment in fc_layer
 
@@ -456,9 +456,9 @@ max and nothing consumed it. The pooled byte now comes from `mp_acc_r`, clipped
 into `pool_out_captured_r` on the fourth sample, and the `max_pool` instance is
 deleted.
 
-The read-address restructure that feeds it was a separate fix: the old
-sequential `pool_rd_cnt` scheme fed four different channels at the same pixel
-into the max, so it was maxing across channels rather than across space.
+The read addresses that feed it were fixed separately. The old sequential
+`pool_rd_cnt` scheme sent four different channels
+at the same pixel into the max.
 
 ## DEC-08  One shared requantization scheme
 
@@ -529,7 +529,7 @@ Every tb/* now runs after any RTL or testbench change, and a testbench that prin
 no result counts as a failure.
 
 Closed 2026-09-26. Both engines have unit tests again, on the SRAM-weight interfaces and
-against the real SRAM buffers rather than behavioral models. tb/test_fc (c6aba7f) checks FC1 at
+against the real SRAM buffers. tb/test_fc (c6aba7f) checks FC1 at
 base 1224 with 400 taps, FC2 at base 14024 with 32, a neuron that crosses absolute address 2048,
 and two neurons back to back: 4/4, 413 clocks for 400 taps. tb/test_conv (4128902) checks conv1
 at the first and last positions, conv2 over 8 channels at the first position and with filter
