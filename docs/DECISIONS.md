@@ -366,7 +366,7 @@ address and the first byte are both 0.
 
 Resynthesis reproduces every netlist bit for bit, but removing a simulation-only dangling if and stale comments in conv_engine.v and fc_layer.v
 (02fdd24) moved the netlist from 22,164 to 22,661 cells, so cell counts cannot attribute an RTL change
-smaller than that. The final netlist (027c3a48, 22,929 cells, 11 SRAM) replaces a44935c1; the floorplan
+smaller than that. One comment line added to each RTL file moved the s2b netlist from 17,316 to 17,251 cells (resynth_line_shift_s2b_2026-12-16). The final netlist (027c3a48, 22,929 cells, 11 SRAM) replaces a44935c1; the floorplan
 numbers above were measured on a44935c1.
 
 Closure numbers (2026-09-27). Decision: stream the weights. The host streams all 14,344 weight bytes (3,586 AXI writes) per image into a 2 KB window over two sky130_sram_1kbyte_1rw1r_8x1024_8 banks (weight_buffer.v); weight_rom.v is out of rtl/ and the flow file list (kept only as history under docs/history/). Macro count 9 to 11. Measured before (9 macros, netlist cb9a875a, run p18_synth_2d81b63) and after (11 macros, netlist 027c3a48, run p3_die2200_877d835):
