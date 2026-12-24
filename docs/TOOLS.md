@@ -25,7 +25,7 @@ Tools with no pin in the last column are checked only by the version printed her
 
 ## Rule files
 
-Rule files behind the checks and the extraction, with the first 16 hex digits of their sha256. All but the last are in libs.tech of sky130A, PDK 0fe599b2.
+Rule files behind the checks and the extraction, with the first 16 hex digits of their sha256. All but the last are in libs.tech of sky130A, PDK 0fe599b2. Full hashes, with those of the layout files, are in docs/evidence/layout_record_s2b_2026-12-24.
 
 | File | Used for | sha256 (first 16) |
 |---|---|---|
