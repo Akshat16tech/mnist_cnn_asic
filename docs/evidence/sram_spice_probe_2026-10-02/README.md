@@ -1,6 +1,6 @@
 # SRAM SPICE cost probe: the cheaper deck still does not finish 6 ns in 2 h (2026-10-02)
 
-Question: after the flat 45 ns transient of the whole macro gave no measurement
+After the flat 45 ns transient of the whole macro gave no measurement
 (sram_spice_feasibility_2026-10-01), does a cheaper deck make one read arc affordable on this
 laptop, meaning under 1 h and 2 GB?
 
