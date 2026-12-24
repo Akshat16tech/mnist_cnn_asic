@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. Each figure except S11 has a check script that rebuilds its numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S18 have none. The scripts of S12 to S18 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
@@ -15,6 +15,13 @@ Made with matplotlib from the run files named per row. Each figure except S11 ha
 | S9 | tool_openroad_floorplan_s2b.png | b7bd7b1967f69306 | OpenROAD GUI view of the final odb: the 11 SRAMs and the VDD and VSS grid; caption and pin notes in checks/tool_screenshots_s2b.md | final odb | tool_s4.tcl (03f0641cdea55e89), log checks/tool_s4_log.txt | checks/check_tool_screenshots_s2b.txt, check_tool_screenshots.py (22 pass, 0 fail; shared with S10) |
 | S10 | tool_openroad_irdrop_vss_s2b.png | b9246f8d51eb176b | OpenROAD GUI heat map of static VSS IR drop on met1 at 52.68 mW (s5c_log.txt:11), from run GUI 2 of the IR evidence (VSS worst 1.959 mV, one of the 7 runs); the headline VSS value stays 2.001 mV (run 2, S5); caption in checks/tool_screenshots_s2b.md | final odb, the 210 edge sources, heat-map dump checks/heatmap_vss.csv (a56340720872ab6d) | s5c.tcl and ir_setup_s5c.tcl in docs/evidence/ir_em_s2b_210_2026-11-28 | as S9 |
 | S11 | img_gds_labelled_s2b.png | 8e70e657aab2770a | the full s2b layout on met1 to met5, with the 11 SRAMs and the 88 pins on the north edge labelled | p119_final_t1550_s2b final GDS and final DEF | fig_s2b.py (8b5f6ec23de933d8) | img_gds_labelled_s2b_run.txt: 11 of 11 SRAM boxes in the DEF match the GDS within 0.01 um; no separate check script |
+| S12 | fig_negatives_s2b.png | 4ecadc19ee1a4eea | worst slack at 1.40 V, at -40 C and with coupling doubled, with the status of each | README.md of cold_host_model_s2b_2026-11-20, sta_supply_1v40_s2b_2026-12-23 and si_coupling_s2b_2026-11-19; WAIVERS.md, W-BLOCKLIB | fig_negatives_s2b.py (00fb785cf7348e42) | no separate check script |
+| S13 | fig_corner_grid_s2b.png | ae11099c70069170 | worst setup and hold slack and TNS at the 9 signoff corners | sta_est_9corner_s2b_2026-10-30/README.md | fig_corner_grid_s2b.py (1246ff8a36f83791) | no separate check script |
+| S14 | fig_sensitivity_s2b.png | 5ad3a19996323c10 | setup at max_ss and hold at max_ff against derate and coupling; setup at max_ss against clock period | README.md of derate_crpr_s2b_2026-11-18, si_coupling_s2b_2026-11-19 and period_sweep_s2b_2026-11-19 | fig_sensitivity_s2b.py (48650db8ec68595b) | no separate check script |
+| S15 | fig_layers_s2b.png | 51b97a796afe3d7b | routed wire and vias per layer, without the power grid | IMPLEMENTATION.md, Routed wire and vias | fig_layers_s2b.py (3283c3f53977c1bd) | no separate check script |
+| S16 | fig_power_corners_s2b.png | 3999ed65da2bfc01 | power per phase and energy per inference at SS, TT and FF; image 0 activity, SRAM at the TT library at all three corners | activity_power_corners_s2b_2026-11-18/README.md | fig_power_corners_s2b.py (10dab4815a1048e6) | no separate check script |
+| S17 | fig_cycle_schedule_s2b.png | 4d776727b741a0ad | clocks in each controller state over one inference | fsm_phase_clocks_s2b_2026-11-21/README.md | fig_cycle_schedule_s2b.py (a5b8e0254473c4a9) | no separate check script |
+| S18 | fig_hold_groups_s2b.png | 09eebb114862ac45 | the 2,810 hold cells by capturing block and by the flow step that added them | hold_cells_s2b_2026-11-18/README.md | fig_hold_groups_s2b.py (3665444a4305fdc0) | no separate check script |
 
 ## One image of the 19 ns layout
 
