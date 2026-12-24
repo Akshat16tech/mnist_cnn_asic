@@ -863,7 +863,7 @@ never a start point. The false path correctly kills only the asynchronous arc
 from the `rst` port through the synchronizer.
 
 Recovery and removal apply to asynchronous set and reset pins, and only the 2
-synchronizer flops have one (SET_B, timed separately under W-RSTSYNC).
+synchronizer flops have one: SET_B, a false path in signoff (W-RSTSYNC has the measured values).
 `sky130_fd_sc_hd` has no synchronous-reset flop. Synthesis mapped 2,510
 `dfxtp_2` and 2 `dfstp_2`; `dfxtp_2` has no reset pin, so every synchronous
 reset became a mux on the data path. `rst_conv` appears at 123 sites as `.A` /
