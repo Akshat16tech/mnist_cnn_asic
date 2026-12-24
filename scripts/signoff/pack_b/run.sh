@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Timing signoff tables on a finished run's final/ database (read-only).
 # Usage (from the repo root): scripts/signoff/pack_b/run.sh <run_dir> <base_run_dir> <out_dir>
-set -u
+set -u  # no set -e: the return code of each check is printed and the next one runs
 R=${1:?run dir}; B=${2:?base run dir}; O=${3:?out dir}; F=$R/final; H=scripts/signoff/pack_b
 mkdir -p "$O"
 # Liberty paths come from the committed standalone STA script that reproduced the flow on 2026-09-30.
