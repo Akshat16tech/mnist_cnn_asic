@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack B tables. Usage: tables_b.py <run_dir> <base_run_dir> <out_dir> (run.sh has already written the per-corner STA outputs)."""
+"""Result tables. Usage: tables_b.py <run_dir> <base_run_dir> <out_dir> (run.sh has already written the per-corner STA outputs)."""
 import glob, json, os, re, sys
 
 R, B, O = sys.argv[1], sys.argv[2], sys.argv[3]
