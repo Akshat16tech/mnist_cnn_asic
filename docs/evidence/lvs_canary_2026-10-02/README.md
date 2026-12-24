@@ -1,6 +1,6 @@
 # LVS canary: a planted open is caught by the signoff LVS (2026-10-02)
 
-Question: does the Netgen LVS that signed off so_ef854d9_eco2 ("Circuits match uniquely.",
+Does the Netgen LVS that signed off so_ef854d9_eco2 ("Circuits match uniquely.",
 23-netgen-lvs/netgen-lvs.log line 3999) report a mismatch when the layout has an open?
 
 Method: in a copy of the extracted layout netlist (21-magic-spiceextraction/mnist_cnn_top.spice,
