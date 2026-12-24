@@ -6,11 +6,11 @@ One CSV row per OpenLane 2 run directory: geometry, cells, timing (worst across
 corners, with the corner named), DRC/LVS, wirelength, and why it stopped.
 
 Termination is derived from the presence/absence of state_out.json in the
-numbered step directories, NOT from error.log. Rationale: Step.start() writes
+numbered step directories, not from error.log. Step.start() writes
 state_in.json before run() and state_out.json after, so a step that raised,
 including a DeferredStepError from a Checker, leaves a directory with no
-state_out.json. error.log is only reported as corroboration, never used to
-decide the failing step.
+state_out.json. error.log is reported next to it and does not decide
+the failing step.
 
 stop_kind taxonomy
   completed              every started step dir has state_out.json
@@ -50,7 +50,7 @@ MISSING = object()
 # aggregate: "min" for slacks (worst = most negative), "max" for counts,
 #            "first" for scalars that do not vary by corner.
 # Run with --dump-metric-names to see the actual keys your build emits and
-# extend these lists rather than guessing.
+# add them to these lists.
 
 METRIC_MAP: List[Tuple[str, List[str], str]] = [
     # geometry
