@@ -1,6 +1,6 @@
 # Where detailed routing starts: DRC marker maps after iterations 0 and 1 (2026-10-02)
 
-Question: the signoff run so_ef854d9 converged in detailed routing from 16,259 violations after
+The signoff run so_ef854d9 converged in detailed routing from 16,259 violations after
 iteration 0 to 0 after iteration 5 (16,259, 7,594, 6,729, 506, 12, 0). Where are the violations
 when the router starts, and are they at the SRAM macros or in the logic?
 
