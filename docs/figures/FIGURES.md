@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S18 have none. The scripts of S12 to S18 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S25 have none. The scripts of S12 to S25 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
@@ -22,6 +22,13 @@ Made with matplotlib from the run files named per row. S1 to S10 each have a che
 | S16 | fig_power_corners_s2b.png | 3999ed65da2bfc01 | power per phase and energy per inference at SS, TT and FF; image 0 activity, SRAM at the TT library at all three corners | activity_power_corners_s2b_2026-11-18/README.md | fig_power_corners_s2b.py (10dab4815a1048e6) | no separate check script |
 | S17 | fig_cycle_schedule_s2b.png | 4d776727b741a0ad | clocks in each controller state over one inference | fsm_phase_clocks_s2b_2026-11-21/README.md | fig_cycle_schedule_s2b.py (a5b8e0254473c4a9) | no separate check script |
 | S18 | fig_hold_groups_s2b.png | 09eebb114862ac45 | the 2,810 hold cells by capturing block and by the flow step that added them | hold_cells_s2b_2026-11-18/README.md | fig_hold_groups_s2b.py (3665444a4305fdc0) | no separate check script |
+| S19 | fig_area_blocks_s2b.png | 44e54fc53c9ecbd0 | standard-cell area by RTL module after synthesis with the hierarchy kept; not the netlist of record | area_hier_s2b_2026-12-20/README.md | fig_area_blocks_s2b.py (a4b4c9c37d5301ca) | no separate check script |
+| S20 | fig_clock_corners_s2b.png | ed62f03d27c71ab5 | clock arrival and spread over all flops and SRAM clock pins at the 9 corners | clock_tree_s2b_2026-11-17/run/clock_dataset.txt | fig_clock_corners_s2b.py (c19ec51a8410d80c) | no separate check script |
+| S21 | fig_clock_hist_s2b.png | e0df5aafd01cd09b | histogram of clock arrival at flops and at SRAM clock pins, max_ss and max_ff | vclk_host_s2b_2026-11-17/record/*.sinks | fig_clock_hist_s2b.py (b504d9e4f3accec7) | no separate check script |
+| S22 | fig_flow_spread_s2b.png | f9b2532e6c856550 | setup and hold of nine flow runs with small changes of period or density, all before the post-route ECO | flow_spread_s2b_2026-12-21/spread.tsv | fig_flow_spread_s2b.py (a0ddbfb136d64e11) | no separate check script |
+| S23 | fig_power_vectorless_s2b.png | acd051dac17bfbfa | power by group and type at nom_tt with no simulated activity | p119_final_t1550_s2b step 11, nom_tt power.rpt (not in git) | fig_power_vectorless_s2b.py (68c41dfb68abc08a) | no separate check script |
+| S24 | fig_floorplan_history_s2b.png | d3e4edacafcee185 | setup, hold, max-cap pins and antenna nets of the nine floorplan runs | FLOORPLAN.md, Why the ring | fig_floorplan_history_s2b.py (553e5bd5768db790) | no separate check script |
+| S25 | fig_ir_hist_s2b.png | 0468c6407cbad937 | histogram of static IR drop over the instance supply points, run 2 of 3 of S5 | ir_em_s2b_210_2026-11-28/EXTERNAL.txt, edge210_r2 CSV files (not in git); ir_budget_s2b_2026-11-19/README.md | fig_ir_hist_s2b.py (62f4a366fbfd0cd7) | no separate check script |
 
 ## One image of the 19 ns layout
 
