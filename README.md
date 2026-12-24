@@ -41,7 +41,7 @@ For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTAT
 | Clock | 15.5 ns at 9 corners; worst setup reaches 0 at 14.7466 ns (max_ss, reg to reg). -40 C at 1.60 V is not claimed: setup closes at 16.6 ns there (DEC-21) | corner_set_s2b_2026-11-20, period_sweep_s2b_2026-11-19 |
 | Worst slack | setup +0.7534 ns (max_ss), hold +0.0643 ns (max_ff), TNS 0; hold is -0.0119 ns at max_ff with CRPR off | sta_est_9corner_s2b_2026-10-30, derate_crpr_s2b_2026-11-18 |
 | Physical checks | route, KLayout flow-deck and Magic DRC, XOR, antenna 0 (615 diodes); KLayout sky130A.lydrc (back-end and off-grid rules) 79,522 items, all inside the SRAM macros; LVS 24,468 devices and 24,320 nets match | drc_record_s2b_2026-11-20, lvs_transistor_s2b_2026-11-20 |
-| IR drop | 3.99 mV (1.99 mV VDD + 2.00 mV VSS) static, VSS bounce at fanout776, 210 sources at the met5 strap ends on the left and right core edges, ff 1.95 V (3.52 mV with the earlier 224-source model) | ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30 |
+| IR drop | 3.99 mV (1.99 mV VDD + 2.00 mV VSS) static, VSS bounce at fanout776, 210 sources at the met5 strap ends on the left and right core edges, ff 1.95 V (3.52 mV with the earlier 224-source model, 1.79 mV VDD + 1.73 mV VSS) | ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30 |
 | Latency | 347,627 clocks, 5.3882 ms per image, 185.6 images per second | activity_power_s2b_2026-11-18 |
 | Power | 41.159 mW average at nom_tt from the switching activity of image 0, 221.77 uJ per image; the SRAMs take 26.862 mW of it, a fixed energy per clock in the SRAM library | activity_power_s2b_2026-11-18, lowpower_case_s2b_2026-11-22 |
 | Accuracy | 99.03 % on the 10,000 test images (INT8 model, same as FP32) | accuracy_fp32_10k_2026-10-28 |
