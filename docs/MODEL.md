@@ -36,8 +36,8 @@ common/mnist_input.py, produced by model/calibrate_input_scale.py. That module i
 input quantizer every testbench uses; its self-test matches the float32 torchvision path
 on all 256 pixel values (docs/evidence/input_quantizer_check.txt).
 
-Running quantize.py rewrites every file in the next section. Run it only to re-quantize
-on purpose, then rerun the checks at the end of this page.
+Running quantize.py rewrites every file in the next section. After a run, repeat the
+checks at the end of this page.
 calibrate_input_scale.py writes tb/golden_outputs_regenerated.txt and never touches
 tb/golden_outputs.txt.
 
