@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run_unit_tests.sh DIR...  runs `make` in each cocotb folder and checks its TESTS= summary line.
 # A folder fails if make fails, if it prints no TESTS= line, or if FAIL is above 0 (VERIFICATION.md, rules).
-set -u
+set -u  # no set -e: a failed folder is recorded and the rest still run
 fail=0
 for d in "$@"; do
   if [ ! -f "$d/Makefile" ]; then echo "FAIL $d: no Makefile"; fail=1; continue; fi
