@@ -55,24 +55,13 @@ def load_bias_hex(path, is_32bit=True):
     return np.array(vals, dtype=np.int64)
 
 
-# INPUT DOMAIN CONTRACT
+# Input range
 #
-# The input transform lives in the RTL testbenches, not here: Normalize(0.1307,
-# 0.3081) then round(x / 0.02221643), clipped to [-128, 127]. Two copies exist:
-#   tb/test_top/test_single_image_trace.py:22-25  torchvision-normalized float32 in
-#   tb/test_top/test_real_mnist.py:64-69          raw byte in, normalized in float64
-# Verified 2026-09-14 to produce identical output for all 256 possible byte
-# values, driving torchvision's own ToTensor+Normalize rather than a model of it.
-# This model consumes files that have ALREADY had that transform applied and
-# does not add a third copy.
-#
-# 2026-09-14: a raw 0-255 MNIST file (tb/golden_outputs_real500.txt) was passed
-# here for image 460 and produced wrong output at every stage; see
-# docs/MISMATCH_DIAG.md. Nothing caught it because the only check was a print.
-#
-# Discriminator: after the transform the MNIST background maps to a negative
-# value, so a correctly quantized image has min < 0 and max <= 127. A raw file
-# has min >= 0 and max up to 255.
+# The input transform is in common/mnist_input.py, not here: Normalize(0.1307,
+# 0.3081), then round(x / 0.02221643), clipped to [-128, 127]. This model reads files
+# that have had it applied. A raw 0-255 file was once passed in and gave wrong output
+# at every stage, so assert_quantized_domain checks the range: after the transform the
+# MNIST background is negative, so min < 0 and max <= 127, and a raw file has min >= 0.
 INPUT_DOMAIN_MIN = -128
 INPUT_DOMAIN_MAX = 127
 
