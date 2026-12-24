@@ -17,18 +17,9 @@ MIGRATIONS = {
     ),
 }
 
-# Modules that legitimately have two sources. Value is the suffix of the file
-# that each flow is required to use. Adding an entry here is a deliberate
-# statement that the duplication is intended; do not add one to silence a
-# genuine duplicate.
-#
-# CHANGED 2026-08-26: pnr now requires ".v", not "_bb.v". The blackbox stubs
-# belong to the RETIRED canonical line, where the three memories were hand-drawn
-# abstracts with no contents. On the sram line the behavioural wrappers are the
-# correct pnr source: feature_buffer.v and image_buffer.v instantiate real
-# sky130_sram_1kbyte_1rw1r_8x1024_8 macros, and weight_buffer.v
-# (since 2026-09-26) adds two more that the host fills with weights over AXI. The *_bb.v files
-# remain on disk as history; this check now fails if one enters the flow.
+# Modules with two sources, and the file suffix each flow must use. An entry says
+# the duplicate is intended. pnr uses the .v wrappers, which instantiate the real
+# SRAM macros. A _bb.v blackbox stub in the flow fails this check.
 DUAL_SOURCE = {
     "feature_buffer": {"pnr": ".v", "sim": ".v"},
     "image_buffer":   {"pnr": ".v", "sim": ".v"},
