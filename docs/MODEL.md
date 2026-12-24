@@ -71,7 +71,7 @@ comparison uses full_golden_model.py.
 |---|---|---|
 | Golden model on the 10,000 MNIST test images | 9,903 correct, 99.03 % | docs/evidence/accuracy_int8_10k_2026-09-24 |
 | RTL against the golden model, 10,000 images | 10,000 of 10,000 equal digits; 9,903 correct (in the first 500, the misses are 340, 449 and 460) | RESULTS.md |
-| Can the accuracy test fail? | One fc2 weight byte changed in the RTL stream (75 to -66) turns image 1 from 2 into 6 | DEBUG_JOURNAL.md D-055, docs/evidence/tb_accuracy_canary_2026-10-03 |
+| RTL stream with one fc2 weight byte changed (75 to -66) | Image 1 reads 6 instead of 2, and the accuracy test fails | DEBUG_JOURNAL.md D-055, docs/evidence/tb_accuracy_canary_2026-10-03 |
 
 The 99.02 % in the July accuracy report described weights that changed on 2026-08-05
 (DECISIONS.md REF-05). FP32 on the current weights was measured on 2026-10-28 with a
