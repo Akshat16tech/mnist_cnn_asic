@@ -59,6 +59,7 @@ These slacks come from a rerun that uses the PDK TT SRAM library at the TT corne
 | nom_ff_n40C_1v95 | 4.3836 | 0.0705 |
 | min_ff_n40C_1v95 | 4.3267 | 0.0649 |
 | ss_n40C_1v60, outside the set, host latency of the SDC | -1.0869 | -0.2849 |
+| ss_n40C_1v60, outside the set, host latency of the cold tree (cold_host_model_s2b_2026-11-20) | -1.0869 | +0.8136 |
 | ff_100C_1v95, outside the set | +4.4011 | +0.0862 |
 
 ## Clock period
