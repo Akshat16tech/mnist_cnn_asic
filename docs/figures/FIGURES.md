@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S34 have none. The scripts of S12 to S34 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S38 have none. The scripts of S12 to S38 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
@@ -38,6 +38,10 @@ Made with matplotlib from the run files named per row. S1 to S10 each have a che
 | S32 | fig_architecture_s2b.png | fa14edeebb379a01 | block diagram: host interface, controller, datapath and the 11 SRAMs | ARCHITECTURE.md, Blocks and Dataflow | fig_architecture_s2b.py (6eb78b88171bba9f) | no separate check script |
 | S33 | fig_flow_s2b.png | 0aababa6f1424ddd | tool, version, step numbers and output hash of each stage from RTL to GDS | TOOLS.md and the step folders of p119_final_t1550 and p119_final_t1550_s2b (not in git) | fig_flow_s2b.py (2fdb56cbf7e84b2b) | no separate check script |
 | S34 | fig_worst_path_s2b.png | 61da7829b4469a4e | stage by stage delay of the worst setup path at max_ss | timing_paths_annotated_s2b_2026-11-20/setup_path_max_ss.txt | fig_worst_path_s2b.py (16b32865e86b13c3) | no separate check script |
+| S35 | fig_drt_convergence_s2b.png | fd222e4984e76ea6 | detailed routing violations after each iteration of the post-route ECO, 14,618 to 0 | eco_chain_s2b_2026-11-17/eco.log | fig_drt_convergence_s2b.py (b8e39688886f3638) | no separate check script |
+| S36 | fig_cell_mix_s2b.png | 0dc3bc1632859c47 | the 176,836 cells of the final layout by kind | via_counts_s2b_2026-11-18/count.txt; power_breakdown_s2b_2026-11-18/groups.txt | fig_cell_mix_s2b.py (deb677e1261163e6) | no separate check script |
+| S37 | fig_sram_map_s2b.png | 7c02f44ca4433623 | the 11 SRAMs at their DEF positions and the bytes each controller phase writes into them | p119_final_t1550_s2b final/def (not in git); FLOORPLAN.md, Macros; ARCHITECTURE.md, Memory map per phase | fig_sram_map_s2b.py (c21b52f117e3bdf0) | no separate check script |
+| S38 | fig_qor_history.png | 2160eb561adec172 | setup slack, standard-cell area and cell count of the routed runs, 30 ns to 15.5 ns | analysis/qor/qor.csv | fig_qor_history.py (2bc9b11bd5ff6cf8) | no separate check script |
 
 ## One image of the 19 ns layout
 
