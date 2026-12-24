@@ -1,6 +1,6 @@
 # Compute clocks per layer, start to done (2026-10-02)
 
-Question: how many clocks does one inference take from start to done, and where do they go? The
+How many clocks does one inference take from start to done, and where do they go? The
 earlier figure (344,335 clocks, cycles_per_image_2026-09-27) comes from the testbench's status
 polling, 5 clocks per poll, and has no split by layer.
 
