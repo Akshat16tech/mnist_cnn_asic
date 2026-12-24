@@ -29,7 +29,7 @@ def sha(p):
 
 corners = ["%s_%s" % (rc, p) for p in ("ss_100C_1v60", "tt_025C_1v80", "ff_n40C_1v95") for rc in ("min", "nom", "max")]
 
-# 1. unconstrained endpoints
+# Unconstrained endpoints
 p = os.path.join(O, "unconstrained.txt")
 if os.path.exists(p):
     m = re.search(r"TOTAL (\d+) CONB (\d+) UNRESOLVED (\d+)", open(p).read())
@@ -38,7 +38,7 @@ if os.path.exists(p):
 else:
     result(False, "unconstrained_endpoints", "unconstrained.txt missing")
 
-# 2. DRV at 9 corners (standard cells must be 0; SRAM pins reported separately)
+# DRV at 9 corners (standard cells must be 0; SRAM pins reported separately)
 sram = set(x.strip() for x in open(os.path.join(O, "sram_insts.txt"))) - {""} if os.path.exists(os.path.join(O, "sram_insts.txt")) else set()
 rows, bad, seen = [], 0, 0
 for c in corners:
@@ -62,14 +62,14 @@ for c in corners:
 out("drv_summary.txt", "SRAM instances: %d\n" % len(sram) + "\n".join(rows) + "\n")
 result(bad == 0 and seen == 9 and len(sram) == 11, "drv_std_cells", "%d corners read, %d standard-cell violations, %d SRAM instances (SRAM rows in drv_summary.txt)" % (seen, bad, len(sram)))
 
-# 3. ERC with yosys check
+# ERC with yosys check
 p = os.path.join(O, "erc_yosys.log")
 t = open(p, errors="replace").read() if os.path.exists(p) else ""
 m = re.findall(r"Found and reported (\d+) problems", t)
 nerr = len(re.findall(r"^ERROR", t, re.M))
 result(bool(m) and m[-1] == "0" and nerr == 0, "erc_yosys_check", "problems %s, yosys errors %d" % (m[-1] if m else "not printed", nerr))
 
-# 4. PDN connectivity (check_power_grid on VDD and VSS)
+# PDN connectivity (check_power_grid on VDD and VSS)
 logn = os.path.join(O, "sta_nom_tt_025C_1v80.log")
 lt = open(logn, errors="replace").read() if os.path.exists(logn) else ""
 pdn = re.findall(r"^RESULT pdn (\S+) (.*)$", lt, re.M)
@@ -79,7 +79,7 @@ out("pdn_check.txt", "\n".join("%s -> %s" % x for x in pdn) + "\nPSM warnings/er
 result(len(pdn) == 2 and all(v.strip() == "1" for _, v in pdn) and not psm, "pdn_connectivity", "check_power_grid %s, PSM warnings/errors %d" % (" ".join("%s=%s" % x for x in pdn) or "not run", len(psm)))
 result(True, "floating_nets", "%d ORD floating-net warning lines (listed in pdn_check.txt)" % len(flo), info=True)
 
-# 5. GDS hygiene
+# GDS hygiene
 p = os.path.join(O, "gds_check.txt")
 g = dict((l.split(" ", 1)[0], l.split(" ", 1)[1].strip() if " " in l else "") for l in open(p)) if os.path.exists(p) else {}
 ok = False
@@ -88,7 +88,7 @@ if g:
     ok = tops[0] == "1" and tops[1:] == ["mnist_cnn_top"] and abs(float(g["dbu"]) - 0.001) < 1e-9 and bb is not None and bb[0] >= -0.001 and bb[1] >= -0.001 and bb[2] <= 2200.001 and bb[3] <= 2200.001
 result(ok, "gds_hygiene", "deliverable final/klayout_gds: " + ("top %s, dbu %s, bbox %s um, cells %s, empty cells %s, layers %s" % (g.get("tops"), g.get("dbu"), g.get("bbox"), g.get("cells"), g.get("empty_cells", "").split()[0] if g.get("empty_cells") else "?", g.get("layers", "").split()[0] if g.get("layers") else "?")) if g else "gds_check.txt missing")
 
-# 6. consistency: LVS inputs vs final/, and nl.v instances inside pnl.v
+# Consistency: LVS inputs vs final/, and nl.v instances inside pnl.v
 fin = {}
 for d, _, fs in os.walk(F):
     for f in fs:
@@ -133,12 +133,12 @@ phys = all(re.match(r"(fill|decap|tapvpwrvgnd|tap)", k) for k in extra)
 out("consistency.txt", "deliverable GDS final/klayout_gds; LVS ran on the Magic extraction of final/gds; KLayout XOR between the two GDS files is 0 outside the ignored marker layers 235/4 and 81/14\n" + "\n".join(lines) + "\n")
 result(design_refs > 0 and matched == design_refs and not miss and not diff and phys, "netlist_consistency", "LVS design inputs %d, identical to a final/ file %d; nl.v %d instances all in pnl.v; pnl-only types %s" % (design_refs, matched, len(nl), sorted(extra)))
 
-# 7. manifest with hashes
+# Manifest with hashes
 man = ["%s  %s" % (fin_sha(k), os.path.relpath(k, R)) for k in sorted(fin)]
 out("manifest_sha256.txt", "deliverable GDS: final/klayout_gds/mnist_cnn_top.klayout.gds (final/gds is the Magic stream-out, kept for the Magic-based LVS extraction; its prBoundary 235/4 box is 2x the die)\n" + "\n".join(man) + "\n")
 result(len(man) == 36, "manifest_sha256", "%d files hashed under final/ (36 expected: def gds json_h klayout_gds lef 9 lib mag mag_gds 2 metrics nl odb pnl sdc 9 sdf 3 spef spice vh)" % len(man))
 
-# 8. physical cell counts from DEF COMPONENTS
+# Physical cell counts from DEF COMPONENTS
 dp = os.path.join(F, "def", "mnist_cnn_top.def")
 hdr, comp, inside = None, {}, False
 with open(dp) as f:
@@ -164,7 +164,7 @@ tot = sum(comp.values())
 out("cell_counts.txt", "DEF COMPONENTS header %s, counted %d\n" % (hdr, tot) + "".join("%-24s %d\n" % kv for kv in sorted(byc.items(), key=lambda x: -x[1])) + "\nby master:\n" + "".join("%-45s %d\n" % kv for kv in sorted(comp.items(), key=lambda x: -x[1])))
 result(hdr == tot and byc.get("sram_macro") == 11, "physical_cell_counts", "DEF header %s, counted %d, SRAM %s, classes %s" % (hdr, tot, byc.get("sram_macro"), " ".join("%s=%d" % kv for kv in sorted(byc.items()))))
 
-# 9. pins off the die edge (DEF PINS)
+# Pins off the die edge (DEF PINS)
 txt = open(dp).read()
 dm = re.search(r"DIEAREA \( (-?\d+) (-?\d+) \) \( (-?\d+) (-?\d+) \)", txt)
 x0, y0, x1, y1 = (int(v) for v in dm.groups())
@@ -197,7 +197,7 @@ for b in blocks:
 out("pins_off_edge.txt", "pins %d, signal %d\nsignal pins not touching the die edge: %s\npower/ground pins not touching the die edge: %s\n" % (len(blocks), nsig, " ".join(off_sig) or "none", " ".join(off_pwr) or "none"))
 result(not off_sig, "signal_pins_on_edge", "%d pins, %d signal; signal off edge %d %s; power/ground off edge %d %s" % (len(blocks), nsig, len(off_sig), " ".join(off_sig[:4]), len(off_pwr), " ".join(off_pwr)))
 
-# 10. which corner power__total comes from
+# Which corner power__total comes from
 mj = json.load(open(os.path.join(F, "metrics.json")))
 want = [mj.get("power__internal__total"), mj.get("power__switching__total"), mj.get("power__leakage__total"), mj.get("power__total")]
 st = (glob.glob(os.path.join(R, "*-openroad-stapostpnr")) or [""])[0]
