@@ -12,7 +12,7 @@ Because that logic is not a module, it cannot be elaborated standalone. These
 tests therefore elaborate the full top and monitor the pooling *write bus*.
 That makes them integration-level in mechanism but unit-level in scope: the
 expected values are computed from what the RTL's own conv stage actually wrote,
-NOT from a software model of conv. So a conv bug cannot make these tests fail,
+not from a software model of conv. So a conv bug cannot make these tests fail,
 and cannot make them pass either. They test pooling and only pooling.
 
 (If pooling is ever extracted into a real module, these same expectations port
