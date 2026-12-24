@@ -1,6 +1,6 @@
 # Standalone TNS at 9 corners, with a negative control (2026-10-02)
 
-Question: the standalone timing table (signoff_checks_eco2_2026-09-30/packB/sta_table.txt) shows the
+The standalone timing table (signoff_checks_eco2_2026-09-30/packB/sta_table.txt) shows the
 flow's TNS and says the standalone TNS is "0 by definition" because every worst slack is positive.
 Does the standalone script report TNS 0 when asked directly, and can that column show anything else?
 
