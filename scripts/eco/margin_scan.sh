@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # margin_scan.sh: 0.60 ns slew scan of any routed run. Usage: R=run_dir O=out_dir S=out.tsv bash margin_scan.sh
-# v2: run, output folder and TSV come from the environment; the list is made by slewfix_v2.py (SRAM clock pins
-# become sramclk rows). v1 header follows.
-# margin_scan_v1.sh: slew list for ECO pass 3 at a 0.60 ns limit.
+# Run, output folder and TSV come from the environment. slewfix_v2.py makes the list, with SRAM clock pins as sramclk rows.
 # Re-runs STA on the routed run R at all 9 corners, the way the flow's stapostpnr step
 # does (corner library + TT SRAM library + corner SPEF + the config's signoff SDC, propagated clocks).
 # Check 1: at the SDC's own 0.75 ns limit the slew violator count must equal the flow's checks.rpt, corner by corner.
