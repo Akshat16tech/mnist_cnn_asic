@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S55 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S55 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S56 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S56 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 Each figure is in the folder of its flow phase. The number in front of the name runs from the overview to the detail. The scripts keep the name without the number: a rerun writes to `docs/figures/<plain name>` and is moved by hand.
 
@@ -34,6 +34,7 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 | S7 | 03_floorplan/06_fig_crop_sram_weight0_s2b.png | 41029d7ae8a95267 | KLayout crop of u_weight_buf.g_sram[0].u_sram on met2 to met5 at hierarchy depth 1, with its pin groups per edge; raw render 03_floorplan/07_tool_klayout_sram_weight0_s2b.png (51e16662e0a78384) | final GDS (1fcb24d6a591cd39), final DEF, sky130A.lyp | crop_render_depth.py (28fb694e96a9ab97), crop_sram_label.py (b6a44a73e7394de1), crop_footer_sram_weight0.txt (b99125d505709176) | checks/check_crop_sram_weight0_s2b.txt, check_crop_sram.py (6 pass, 0 fail) |
 | S28 | 03_floorplan/08_fig_die_sweep_history.png | f4b4b6a02ad88e41 | global-route overflow and demand against die size with 9 and with 11 SRAMs, September 2026 trials, not the netlist of record | floorplan_2026-09-25, floorplan_2026-09-26 and weights_sram_2026-09-26 | fig_die_sweep_history.py (aef3ab727913ed2b) | no separate check script |
 | S24 | 03_floorplan/09_fig_floorplan_history_s2b.png | d3e4edacafcee185 | setup, hold, max-cap pins and antenna nets of the nine floorplan runs | FLOORPLAN.md, Why the ring | fig_floorplan_history_s2b.py (553e5bd5768db790) | no separate check script |
+| S56 | 03_floorplan/10_fig_lef_view_s2b.png | 0866cd81bce687d9 | the LEF abstract: blocked areas on met1, met2, met4 and met5, the power and signal pins, and the west edge, where 50 VDD and 50 VSS met5 pins start 30.12 um inside the block | p119_final_t1550_s2b final/lef/mnist_cnn_top.lef (53796169cabe82a0, not in git) | fig_lef_view_s2b.py (abab71fb4cd186ee) | no separate check script |
 
 ## 04_power_grid
 
