@@ -1,0 +1,39 @@
+base sat: tie 0 of 453, inv 0 of 18, FSM 0 of 6, other 33 of 5615
+base undec: tie 0 of 453, inv 0 of 18, FSM 0 of 6, other 0 of 5615
+noreset sat: tie 432 of 453, inv 18 of 18, FSM 2 of 6, other 614 of 5615
+noreset undec: tie 0 of 453, inv 0 of 18, FSM 0 of 6, other 11 of 5615
+RESULT: PASS, 453 ties, 18 invariants and 6 FSM rules hold after reset; 452 rules fail when reset is left out
+-- rules that fail or stay open in the base case, then every other check that does
+sat 1080 D of _29519_ (u_feat_buf.rd_sel_q[2]) vs RTL u_feat_buf.rd_sel_q[2]
+sat 4216 D of _31087_ (_00061_) vs RTL pool_total[8]
+sat 5512 SRAM u_feat_buf.g_sram[0].u_sram csb0
+sat 5513 SRAM u_feat_buf.g_sram[0].u_sram csb1
+sat 5515 SRAM u_feat_buf.g_sram[0].u_sram web0
+sat 5521 SRAM u_feat_buf.g_sram[1].u_sram csb0
+sat 5522 SRAM u_feat_buf.g_sram[1].u_sram csb1
+sat 5524 SRAM u_feat_buf.g_sram[1].u_sram web0
+sat 5530 SRAM u_feat_buf.g_sram[2].u_sram csb0
+sat 5531 SRAM u_feat_buf.g_sram[2].u_sram csb1
+sat 5533 SRAM u_feat_buf.g_sram[2].u_sram web0
+sat 5539 SRAM u_feat_buf.g_sram[3].u_sram csb0
+sat 5540 SRAM u_feat_buf.g_sram[3].u_sram csb1
+sat 5542 SRAM u_feat_buf.g_sram[3].u_sram web0
+sat 5548 SRAM u_feat_buf.g_sram[4].u_sram csb0
+sat 5549 SRAM u_feat_buf.g_sram[4].u_sram csb1
+sat 5551 SRAM u_feat_buf.g_sram[4].u_sram web0
+sat 5557 SRAM u_feat_buf.g_sram[5].u_sram csb0
+sat 5558 SRAM u_feat_buf.g_sram[5].u_sram csb1
+sat 5560 SRAM u_feat_buf.g_sram[5].u_sram web0
+sat 5566 SRAM u_feat_buf.g_sram[6].u_sram csb0
+sat 5567 SRAM u_feat_buf.g_sram[6].u_sram csb1
+sat 5569 SRAM u_feat_buf.g_sram[6].u_sram web0
+sat 5575 SRAM u_feat_buf.g_sram[7].u_sram csb0
+sat 5576 SRAM u_feat_buf.g_sram[7].u_sram csb1
+sat 5578 SRAM u_feat_buf.g_sram[7].u_sram web0
+sat 5590 SRAM u_weight_buf.g_sram[0].u_sram addr1
+sat 5594 SRAM u_weight_buf.g_sram[0].u_sram csb1
+sat 5599 SRAM u_weight_buf.g_sram[1].u_sram addr1
+sat 5603 SRAM u_weight_buf.g_sram[1].u_sram csb1
+sat 5609 output port s_bresp
+sat 5612 output port s_rdata
+sat 5613 output port s_rresp
