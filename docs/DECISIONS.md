@@ -701,7 +701,7 @@ outside this block.
 | Static IR and EM | run | ir_em_s2b_210_2026-11-28 (headline, 210 sources), ir_em_s2b_2026-10-30 (224 sources), em_signal_clock_s2b_2026-11-22 |
 | Equivalence, RTL to routed netlist | run, 6,092 of 6,092 points | equiv_casesplit2_1454_1462_s2b_2026-11-24 |
 | Synthesis of the HEAD RTL, tree 068e4c166492f331 | run, netlist a0bf2e0802fbd65d, equal to the record | rtl_head_synthesis_2026-12 |
-| SDF gate-level simulation | run, 50 images at max_ss and the same 50 at min_ff | gls_sdf_50img_s2b_2026-11-23, gls_sdf_minff_50img_s2b_2026-11-24 |
+| SDF gate-level simulation | run, images 0 to 499 at max_ss and 50 of them at min_ff | gls_sdf_500_max_ss_s2b_2026-12, gls_sdf_minff_50img_s2b_2026-11-24 |
 | Dynamic IR | hand estimate only | decap_droop_s2b_2026-11-19 |
 | Crosstalk timing | coupling bracket only | si_coupling_s2b_2026-11-19 |
 | Metal density and fill | maximum run, 0 items; minimum not run, no fill | density_s2b_2026-11-19 |

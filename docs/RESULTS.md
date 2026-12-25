@@ -37,7 +37,7 @@ names the row in WAIVERS.md that covers anything the result leaves open.
 | Equivalence, synthesis to routed netlist | Yosys and ABC, flop-cut miter | UNSAT | UNSAT, one-gate canary SAT | - | equivalence_s2b_2026-10-29 |
 | Equivalence, RTL to synthesis | Yosys and ABC, case split | all checks proven | 6,092 of 6,092 | LIM-05 / LIM-09 | equiv_casesplit2_1454_1462_s2b_2026-11-24 |
 | Tap distance for latch-up | tap_reach.py on the final DEF | 15 um | 0 of 154,043 cells over, worst 14.62 um | - | tap_reach_s2b_2026-11-19 |
-| Gate-level simulation with SDF | OSS-CVC, signoff SDF | digit equals the INT8 model | 50 of 50 at max_ss and at min_ff, 0 X reads, 0 timing violations from the checks applied (no SRAM checks, no reset recovery or removal); with them, a 40-run sample gives 40 of 40 and 4 reset-release violations at min_ff | W-GLS-RST | gls_sdf_50img_s2b_2026-11-23, gls_sdf_minff_50img_s2b_2026-11-24 |
+| Gate-level simulation with SDF | OSS-CVC, SDF of the final layout | digit equals the INT8 model | 500 of 500 at max_ss with SRAM checks and 50 of 50 at min_ff without them, 0 X reads, 0 timing violations from the checks applied; a 40-run sample with SRAM and reset checks at both corners gives 40 of 40, and its 4 reports at min_ff are simulator errors | W-GLS-RST | gls_sdf_500_max_ss_s2b_2026-12, gls_sdf_minff_50img_s2b_2026-11-24, gls_sdf_sram_sample_s2b_2026-12-05 |
 
 Every max-slew violation the flow reports at the 9 corners is on an SRAM address pin (W-SLEW). The clock-pin row above comes from a separate check.
 
@@ -109,7 +109,8 @@ Evidence: stage_slack_correlation_s2b_2026-11-20. All rows are at tt, 25 C, 1.80
 | s2b final netlist, SDF at max_ss (gls_sdf_50img_s2b_2026-11-23) | 50 (1 to 50) | - | 50 of 50, 0 X reads, 0 timing violations (SRAM and reset checks not applied) |
 | s2b final netlist, SDF at min_ff (gls_sdf_minff_50img_s2b_2026-11-24) | 50 (1 to 50) | - | 50 of 50, 0 X reads, 0 timing violations (SRAM and reset checks not applied) |
 | s2b final netlist, SDF at max_ss and min_ff (gls_sdf_s2b_2026-11-03) | 4 (0, 340, 449, 460) | - | 4 of 4 at both corners, 0 X reads, 0 timing violations (SRAM and reset checks not applied) |
-| s2b final netlist, SDF with SRAM and reset checks applied (gls_sdf_sram_sample_s2b_2026-12-05) | 20 (0, 1, 2, 40, 78, 117, 155, 180, 193, 231, 270, 308, 340, 346, 384, 423, 449, 460, 461, 499) | - | 40 of 40 across max_ss and min_ff, 0 X reads; max_ss 0 timing violations; min_ff 4 per run, all on the reset synchroniser (W-GLS-RST) |
+| s2b final netlist, SDF with SRAM and reset checks applied (gls_sdf_sram_sample_s2b_2026-12-05) | 20 (0, 1, 2, 40, 78, 117, 155, 180, 193, 231, 270, 308, 340, 346, 384, 423, 449, 460, 461, 499) | - | 40 of 40 across max_ss and min_ff, 0 X reads; max_ss 0 timing violations; min_ff 4 reports per run on the reset synchroniser, all simulator errors (W-GLS-RST) |
+| s2b final netlist, SDF at max_ss with SRAM checks and SRAM read delay applied (gls_sdf_500_max_ss_s2b_2026-12) | 500 (0 to 499) | 497 | 500 of 500, 0 X reads, 0 timing violations |
 
 The three label misses (340, 449, 460) are errors of the INT8 model. With a 12 ns clock the SDF set-up gives 71,046 timing violations, so the checks can fail.
 
@@ -184,4 +185,4 @@ What the main keys of final/metrics.json count on the layout of record. Folders 
 
 The limits are listed once, in README.md under "Known limits". One more applies here:
 
-- Gate-level timing simulation covers 50 images at max_ss and the same 50 at min_ff.
+- Gate-level timing simulation covers images 0 to 499 of the 10,000 at max_ss and 50 images at min_ff. The SRAM read delay in the SDF is applied only in the max_ss set, at its typical value.
