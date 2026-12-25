@@ -6,19 +6,21 @@ I took it from RTL to a signed-off layout with open-source tools only: OpenLane 
 
 ## Status
 
-The layout of record is p119_final_t1550_s2b, tag `signoff-15p5ns-s2b`: 15.5 ns clock (64.5 MHz), 11 SRAM macros of 1 KB, die 2084.08 x 2058.56 um. RTL, layout and SDC are frozen.
+The layout of record is p119_final_t1550_s2b, tag `signoff-15p5ns-s2b`: 15.5 ns clock (64.5 MHz), 11 SRAM macros of 1 KB, die 2084.08 x 2058.56 um. Layout, SDC and RTL logic have not changed since that tag; one later commit edits comments in rtl/mac/mac_array.v (3fd221f). The older tag signoff-15.5ns-2026-10-30 has the same GDS, netlist and RTL.
 
-The period is set by timing: max_ss reaches zero setup at 14.7466 ns, and the worst of 7 flow runs at or near 15.5 ns had +0.5531 ns of max_ss setup before the ECO, in a spread of 0.369 ns with the period varied by up to 0.02 ns and placement density from 39 to 41 % (DEC-20, flow_spread_s2b_2026-12-21). At 15.5 ns one image takes 5.3882 ms, 185.6 images per second, and 221.77 uJ (DEC-16).
+The period is set by timing: max_ss reaches zero setup at 14.7466 ns. Seven flow runs at or near 15.5 ns, their slack adjusted to 15.5 ns where they used another period, gave +0.5531 to +0.9221 ns of max_ss setup before the ECO, a spread of about 0.37 ns (DEC-20, flow_spread_s2b_2026-12-21). At 15.5 ns the layout of record has +0.7534 ns after the ECO. One image takes 5.3882 ms, 185.6 images per second, and 221.77 uJ (DEC-16).
 
 Signed off here means all of the following, each with its evidence folder under docs/evidence:
 
-- Setup and hold met at the 9 PDK corners with propagated clocks and OCV derate: worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0. The flow's signoff STA used the TT SRAM library at all 9 corners; a rerun with estimate SRAM libraries at the SS and FF corners gives the same worst setup and hold (sta_est_9corner_s2b_2026-10-30). The SRAM was never characterized at SS or FF.
-- Route DRC, KLayout DRC (flow deck), Magic DRC and XOR each give 0, and OpenROAD check_antennas gives 0 nets and 0 pins on the final database. The flow deck leaves the SRAM areas out of some rules and Magic reads the SRAMs as LEF abstracts; the KLayout sky130A.lydrc deck, run with its default back-end and off-grid rules, gives 79,522 items, all inside the SRAM macros (drc_record_s2b_2026-11-20). LVS matches at transistor level for the standard cells except the fill_1, fill_2 and tap cells, with the SRAMs, tie cells and diodes matched by pins (lvs_transistor_s2b_2026-11-20).
-- Static IR 3.99 mV (1.99 mV VDD drop plus 2.00 mV VSS bounce), 13.3 % of the 30 mV static share of a 90 mV budget, with the 210 sources at the met5 strap ends on the left and right core edges. The earlier 224-source model, which also fed 14 strap breaks inside the core, gave 3.52 mV.
+- Setup and hold met at the 9 PDK corners with propagated clocks and OCV derate: worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0. The derate is a flat 5 %; a straight line through the 5 % and 10 % results puts the first failure at 7.6 %, hold at max_ff (docs/CONSTRAINTS.md). Hold is -0.0119 ns at max_ff with CRPR off (derate_crpr_s2b_2026-11-18). The flow's signoff STA used the TT SRAM library at all 9 corners; a rerun with estimate SRAM libraries at the SS and FF corners gives the same worst setup and hold (sta_est_9corner_s2b_2026-10-30). The SRAM was never characterized at SS or FF.
+- The physical checks ran on the GDS with sha256 1fcb24d6a591cd39 (layout_record_s2b_2026-12-24) and its database. Route DRC, KLayout DRC (flow deck), Magic DRC and XOR each give 0, and OpenROAD check_antennas gives 0 nets and 0 pins on the final database. The flow deck leaves the SRAM areas out of some rules, and Magic reads the SRAMs as LEF abstracts, from the DEF and from the GDS. The KLayout sky130A.lydrc deck, run with its default back-end and off-grid rules, gives 79,522 items, all inside the SRAM macros (drc_record_s2b_2026-11-20). LVS from the GDS matches at transistor level for the standard cells except the fill_1, fill_2 and tap cells, with the SRAMs, tie cells and diodes matched by pins (lvs_transistor_s2b_2026-11-20).
+- Static IR is 3.99 mV, 1.99 mV of VDD drop plus 2.00 mV of VSS rise, or 13.3 % of an assumed 30 mV static share. The run uses ff 1.95 V, default activity (52.68 mW) and 210 sources at the met5 strap ends on the left and right core edges (ir_em_s2b_210_2026-11-28).
 - The RTL gives the INT8 model's digit on all 10,000 test images, and the routed netlist with SDF delays gives the same digit on images 0 to 499 at max_ss and on 50 of them at min_ff, with 0 X reads by the host. The 4 reset-release warnings at min_ff were simulator errors: it read the SDF recovery limits with the wrong sign (f9f7149). A sweep of 17 reset release times gives the right digit and no X reads at every one. The simulator gave no report for a release about 295 ps after the edge, so the sweep does not check release timing (W-RSTSYNC).
-- Synthesis and routed netlists: miter UNSAT with a SAT canary (equivalence_s2b_2026-10-29). RTL to synthesis: 6,092 register-cut checks; the first pass left 55 undecided (equivalence_s2b_2026-10-29/rtl_to_synthesis/run17.log:51), ABC iprove on each one left 18 (equivalence_s2b_2026-10-29/README.md:15), and case splits closed those 18 (equiv_casesplit_s2b_2026-11-22, equiv_casesplit2_1452_s2b_2026-11-24, equiv_casesplit2_1454_1462_s2b_2026-11-24); the reset base case was last run on 2026-10-05, on the earlier synthesis netlist 027c3a48 (rtl_netlist_equiv_2026-10-05).
+- Synthesis and routed netlists: miter UNSAT with a SAT canary (equivalence_s2b_2026-10-29). RTL to synthesis: all 6,092 register-cut checks are proven, the last 18 of them by case splits (docs/VERIFICATION.md). The reset base case was last run on 2026-10-05, on the earlier synthesis netlist 027c3a48 (rtl_netlist_equiv_2026-10-05).
 
-What it does not cover is listed under Known limits below.
+## Model limits
+
+The 9 STA corners are the tt, ss and ff cell libraries, each with min, nom and max extraction. The flow read one SRAM library at all 9 corners, the vendor's TT 1.8 V 25 C file (sha256 7cd70c91074a336d), and its tables stop at 0.04 ns of input slew. A rerun with SS and FF estimate libraries gives the same worst setup and hold. Setup out of the SRAM fails only when the TT clock-to-dout is multiplied by 6.5530 (sram_breakeven_waivers_s2b_2026-11-17). SRAM power is the library's fixed energy per clock: 26.6529 mW of the 48.6888 mW vectorless total is SRAM clock-pin energy.
 
 ## Read in this order
 
@@ -31,17 +33,18 @@ What it does not cover is listed under Known limits below.
 IDs such as DEC-20, LIM-03, W-SLEW and D-072 are explained in
 docs/GLOSSARY.md.
 
-For reference: ARCHITECTURE, HOST_INTERFACE, CONSTRAINTS, FLOORPLAN, IMPLEMENTATION, VERIFICATION, MODEL, REPRODUCE, TOOLS, OPEN_SOURCE_LIMITS, REDESIGN, BRINGUP and GLOSSARY under docs/. The working records are docs/journal/DEBUG_JOURNAL.md, docs/journal/PROBLEMS_SOLVED.md and docs/evidence, one folder per measurement; pages for the earlier 19 ns layout are docs/history/RESULTS_19ns_p63.md and docs/history.
+The other pages are under docs/. Start with ARCHITECTURE, CONSTRAINTS, FLOORPLAN and HOST_INTERFACE. The working records are docs/journal and docs/evidence, and the earlier 19 ns layout is in docs/history.
 
 ## Numbers
 
 | | Value | Source |
 |---|---|---|
 | Die | 2084.08 x 2058.56 um, 11 SRAM macros, 47,448 standard cells: 22,782 taps, 615 diodes and 24,051 logic, flop, buffer and clock cells. Standard cells cover 7.3 % of the core and 16.4 % of the core outside the macros. Areas in um2: die 4,290,200, core 4,033,540, macros 2,236,010, standard cells 295,468 | final/metrics.json, RESULTS.md, FLOORPLAN.md, tap_reach_s2b_2026-11-19, D-072 |
+| Synthesis | 17,316 cells, 200,353 um2 of standard cells, 2,753 flops (Yosys 0.46) | synthesis_review_s2b_2026-11-18 |
 | Clock | 15.5 ns at 9 corners; worst setup reaches 0 at 14.7466 ns (max_ss, reg to reg). -40 C at 1.60 V is not claimed: setup closes at 16.6 ns there (DEC-21) | corner_set_s2b_2026-11-20, period_sweep_s2b_2026-11-19 |
 | Worst slack | setup +0.7534 ns (max_ss), hold +0.0643 ns (max_ff), TNS 0; hold is -0.0119 ns at max_ff with CRPR off | sta_est_9corner_s2b_2026-10-30, derate_crpr_s2b_2026-11-18 |
 | Physical checks | route, KLayout flow-deck and Magic DRC, XOR 0; antenna 0 nets and 0 pins in OpenROAD check_antennas, 615 diode_2 in the DEF; KLayout sky130A.lydrc (back-end and off-grid rules) 79,522 items, all inside the SRAM macros; LVS 24,468 devices and 24,320 nets match | drc_record_s2b_2026-11-20, lvs_transistor_s2b_2026-11-20, sram_antenna_s2b_2026-11-19 |
-| IR drop | 3.99 mV (1.99 mV VDD + 2.00 mV VSS) static, VSS bounce at fanout776, 210 sources at the met5 strap ends on the left and right core edges, ff 1.95 V (3.52 mV with the earlier 224-source model, 1.79 mV VDD + 1.73 mV VSS) | ir_em_s2b_210_2026-11-28, ir_em_s2b_2026-10-30 |
+| IR drop | 3.99 mV static (1.99 mV VDD + 2.00 mV VSS), ff 1.95 V, 210 core-edge sources, SRAM power from the TT library | ir_em_s2b_210_2026-11-28 |
 | Latency | 347,627 clocks, 5.3882 ms per image, 185.6 images per second | activity_power_s2b_2026-11-18 |
 | Power | 41.159 mW average at nom_tt from the switching activity of image 0, 221.77 uJ per image; the SRAMs take 26.862 mW of it, a fixed energy per clock in the SRAM library | activity_power_s2b_2026-11-18, lowpower_case_s2b_2026-11-22 |
 | Accuracy | 99.03 % on the 10,000 test images (INT8 model, same as FP32) | accuracy_fp32_10k_2026-10-28 |
