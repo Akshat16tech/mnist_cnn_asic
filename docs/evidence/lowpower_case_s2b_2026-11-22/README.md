@@ -9,7 +9,7 @@ Numbers from the nom_tt_025C_1v80 power report of the s2b signoff STA (vectorles
 | combinational | 7.804 mW, 16.0 % | power report |
 | clock network | 5.771 mW, 11.9 % | power report |
 | leakage | 0.2096 mW, 0.43 % of total; the macro share (0.2094 mW) is twice 11 x 0.009517 mW from the library, not explained here; hot corners not measured | power report; SRAM TT lib |
-| enable flops | 2,607 of 2,758 (94.5 %), all clocked every cycle; no clock gating cells | enable_flops_s2b_2026-11-21 |
+| enable flops | 2,607 of 2,758 before technology mapping (94.5 %), all clocked every cycle; the final netlist has 2,753 flops and no clock gating cells | enable_flops_s2b_2026-11-21 |
 | idle power | 39.674 mW, 96.39 % of active | lowpower_idle_s2b_2026-11-21 |
 | weight stream | 14,344 int8 weights per image, 3,586 words, 2.662 MB/s over 5.3882 ms | docs/HOST_INTERFACE.md, fsm_phase_clocks_s2b_2026-11-21 |
 | host writes per image | 5,155 (1,568 pixel, 3,586 weight, 1 start) | docs/HOST_INTERFACE.md |
