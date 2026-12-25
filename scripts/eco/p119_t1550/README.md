@@ -71,7 +71,7 @@ The lists are replayed as made, not recomputed.
 
 ## Probe, 2026-11-04
 
-Two runs of a clean clone of 8e5c5e3 to OpenROAD.ResizerTimingPostGRT:
+Two runs of a clean clone of 1cc2665 to OpenROAD.ResizerTimingPostGRT:
 
 - the two runs are equal on 47 of 47 odb, DEF, netlist and guide files of steps 06 to 43
 - synthesis a0bf2e0802fbd65d; every netlist equal to the 10-29 run

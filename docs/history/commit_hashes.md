@@ -5,7 +5,8 @@ Every commit-like hash in the current docs (docs/history excluded), checked afte
 | Type | Count |
 |---|---|
 | commit before the rewrite | 81 |
-| commit not in this repo | 5 |
+| commit matched by author time | 3 |
+| commit not in this repo | 2 |
 | commit, resolves as quoted | 4 |
 | netlist sha | 3 |
 | tool version | 2 |
@@ -107,8 +108,8 @@ Every commit-like hash in the current docs (docs/history excluded), checked afte
 | 9d0cdb855 | tool version | native Yosys 0.65+57 build | docs/DEBUG_JOURNAL.md, docs/REPRODUCE.md | left as is |
 | b44bfb4 | upstream commit | LibreLane fix (PR #887), not this repo | docs/DECISIONS.md | left as is |
 | ebfbf5775c8c | upstream commit | efabless/sky130_sram_macros commit the SRAM notes cite | docs/evidence/sram_macro_notes_2026-11-17/README.md | left as is |
-| 0ae198d | commit not in this repo | commit that changed the weights on 2026-08-05; not in this repo or in the rewrite map | docs/DECISIONS.md, docs/MODEL.md, docs/evidence/sdf_gls_cvc_19ns_2026-10-09/README.md and 1 more | left as is |
+| 0ae198d | commit matched by author time | commit that changed the weights on 2026-08-05; not in commit_map.tsv, matched to e78f847 by author time | docs/DECISIONS.md, docs/MODEL.md, docs/evidence/sdf_gls_cvc_19ns_2026-10-09/README.md and 1 more | replaced with e78f847 on 2026-12-26 |
 | 0c717aa | commit not in this repo | branch onehot_fsm, 2026-08-11; not in this repo or in the rewrite map | docs/DECISIONS.md | left as is |
 | 0d8b4af | commit not in this repo | branch wip/onehot-fsm-0813; not in this repo or in the rewrite map | docs/DECISIONS.md | left as is |
-| 58a9425 | commit not in this repo | config snapshot commit of 2026-08-02; not in this repo or in the rewrite map | docs/DECISIONS.md, docs/IMPLEMENTATION.md | left as is |
-| f66c1d5 | commit not in this repo | commit that recorded an older STA result (DECISIONS.md line 261); not in this repo or in the rewrite map | docs/DECISIONS.md | left as is |
+| 58a9425 | commit matched by author time | config snapshot commit of 2026-08-02; not in commit_map.tsv, matched to 86767a7 by author time | docs/DECISIONS.md, docs/IMPLEMENTATION.md | replaced with 86767a7 on 2026-12-26 |
+| f66c1d5 | commit matched by author time | commit that recorded an older STA result (DECISIONS.md line 261); not in commit_map.tsv, matched to d445d65 by author time | docs/DECISIONS.md | replaced with d445d65 on 2026-12-26 |

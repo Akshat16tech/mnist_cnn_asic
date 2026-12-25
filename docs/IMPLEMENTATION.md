@@ -65,7 +65,7 @@ nets (LIM-19).
 
 ## Settings with no recorded reason
 
-These came in with the config snapshot of commit 58a9425 (2026-08-02) or earlier and
+These came in with the config snapshot of commit 86767a7 (2026-08-02) or earlier and
 were never measured on their own:
 
 - KLAYOUT_XOR_IGNORE_LAYERS: 235/4 is the placement boundary that newer Magic versions

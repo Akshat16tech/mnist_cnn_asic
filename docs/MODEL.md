@@ -56,7 +56,7 @@ per line. `python3 model/build_weight_stream.py --check` rebuilds it from the fo
 files and compares; on the committed files it matches (sha256 6ea31994e312178c).
 
 On 2026-08-05 the RTL ran stale weights because a second script, export_weights.py,
-had written weights_all.hex from an older quantization (commit 0ae198d). That script is
+had written weights_all.hex from an older quantization (commit e78f847). That script is
 removed, and the check above would catch the same mistake.
 
 ## Golden model

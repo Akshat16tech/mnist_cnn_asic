@@ -169,7 +169,7 @@ did.
 What I claimed. The INT8 model scores 99.02% on the 10,000-image MNIST test
 set (the accuracy report generated 2026-07-27).
 
-Commit 0ae198d changed the weights on 2026-08-05, and the report was not regenerated. I
+Commit e78f847 changed the weights on 2026-08-05, and the report was not regenerated. I
 measured the current weights on 2026-09-24 with the golden model, which matches the RTL bit
 for bit. It scores 9,903 of 10,000, 99.03 %, with 97 misses.
 The first 500 images reproduce the RTL regression exactly (497, misses
@@ -249,10 +249,10 @@ times the macro with TT data. At the 28.55 ns limit the max_ss half-cycle path
 still has `5.748 ns` of slack. Sensitivity bounds are in LIM-01.
 
 Earlier derivations. 15.49 ns at nom_tt from the half-cycle SRAM path on an
-older run (`44-openroad-stamidpnr-3/max.rpt`), recorded in f66c1d5; 15.09 ns at
+older run (`44-openroad-stamidpnr-3/max.rpt`), recorded in d445d65; 15.09 ns at
 max_tt and 28.33 ns at max_ss (standalone OpenSTA, WNS +1.667 ns) on
-`so_9cb842f_eco2`, recorded in 3660582. They differ from the final numbers
-because ef854d9 widened the OCV derate from data-path cell delays to all delays
+`so_9cb842f_eco2`, recorded in 3994d24. They differ from the final numbers
+because 34613b1 widened the OCV derate from data-path cell delays to all delays
 (clock and data, cell and net, 5 percent each way) and the eco2 ECO re-routed
 nets; the two effects were not measured separately.
 
@@ -478,7 +478,7 @@ Constants derive from `round(2**23 * w_scale * in_scale / act_scale)`:
 `bias_scale / weight_scale` recovers the input activation scale per layer.
 conv1 gives 0.022216, matching `FIXED_INPUT_SCALE = 0.02221643`.
 
-Implementation. Since f277e9b there is one requantizer for all five writes
+Implementation. Since 9e93084 there is one requantizer for all five writes
 (four conv lanes, then fc1); they never fall in the same cycle. It is one 32 x 19
 signed multiply into 55 bits, in three register stages, and bits [54:23] equal the
 64-bit form above. The 64-bit function stays only as the simulation reference
@@ -498,7 +498,7 @@ equivalence checking could then pair the state registers by name. The kill rule,
 written before the run: more than 1% more cells, or any loss of worst slack, and
 the pin comes out.
 
-An A/B against 2361f43, synthesized the same way: the pin cost 601 cells (+2.0%)
+An A/B against 482dc8d, synthesized the same way: the pin cost 601 cells (+2.0%)
 and 8,328 um2 (+2.6%), and post-repair setup WNS at TT fell from +13.27 ns to
 +11.12 ns (unplaced, no wire RC). Both halves of the rule fired, so the pin was
 reverted in 8d0ed0f. The rejected alternative was keeping it for formal
@@ -511,12 +511,12 @@ Evidence: docs/evidence/fsm_encoding_ab_2026-09-23.txt.
 
 Branch onehot_fsm (0c717aa, 2026-08-11) hand-coded one-hot states in fsm_controller.v and mnist_cnn_top.v to shorten the state-decode chain that fanned out to 1,226 loads. Yosys already re-encodes these states to one-hot and repair_design buffers that fanout, so the branch was deleted; it is kept as tag archive/onehot_fsm.
 
-Branch wip/onehot-fsm-0813 (0d8b4af) was the same idea, recovered from a stash on 2026-09-22 on base 7b814e5 and touching only fsm_controller.v. Deleted for the same reason; kept as tag archive/wip-onehot-fsm-0813.
+Branch wip/onehot-fsm-0813 (0d8b4af) was the same idea, recovered from a stash on 2026-09-22 on base a246d75 and touching only fsm_controller.v. Deleted for the same reason; kept as tag archive/wip-onehot-fsm-0813.
 
 ## DEC-10  Two engine unit tests, retired and rewritten
 
-test_conv drives conv_engine.act_in, a port gone since a499c2e (2026-07-08).
-test_fc drives fc_layer.requant_shift, gone since b939795 (2026-08-01). Both
+test_conv drives conv_engine.act_in, a port gone since e753a3f (2026-07-08).
+test_fc drives fc_layer.requant_shift, gone since 8486b3e (2026-08-01). Both
 failed in reset_dut before checking anything, and broken Makefiles hid that for
 weeks. They moved to docs/history/stale_tb_2026-09/ in 927f2a0.
 
@@ -553,7 +553,7 @@ The die is 2,200 x 2,200 um with the core from 30 to 2,170 um. The nine SRAM mac
 placer, so every run starts from the same macro layout and any change to it is a
 deliberate, measured factor. From the baseline on, the coordinates move from
 macro_placement_v2.cfg into the MACROS variable, unchanged (the .cfg left the tree in
-5ebddef and is in git history).
+92d78c5 and is in git history).
 
 The control layout is a perimeter: three feature banks along the bottom, three along
 the top, two stacked on the left, and the image buffer on the right edge. Standard
@@ -950,7 +950,7 @@ Closed 2026-09-26: the RTL now synthesizes to netlist 027c3a48d312 (22,929 cells
 p3_die2200_rsz_8e8feb4), so the pin has ended. EQY and gate-level simulation must be rerun on
 the new netlist in post-route verification.
 
-Removed 2026-10-01 on the address-rewrite branch. On this RTL (shared requantizer, f277e9b)
+Removed 2026-10-01 on the address-rewrite branch. On this RTL (shared requantizer, 9e93084)
 the synthesized netlist is byte-identical with and without the wire (sha256 a2866b8e), and so
 is worst setup slack at a 20 ns clock, -2.446 ns (docs/evidence/phase2_noise_20ns_2026-10-01,
 runs p2n_before_20ns and p2n_after_20ns). The 326-cell figure above stays as the measurement
@@ -1044,7 +1044,7 @@ Until run 7 the flow analysed and repaired only tt (STA_CORNERS min/nom/max tt, 
 
 ## LIM-24  Resizer slew margins 5/10 -> 20/20
 
-Run so_3660582 (all 9 corners, LIM-23) met setup and hold at every corner, cleared fanout and cap, and cut ss max-slew violations at 0.75 ns from 949 to 10 (max_ss), 2 (nom_ss) and 2 (min_ss), on 3-4 nets: the two SRAM csb1 nets (single-load, driven by or3b_4 and or4_4 across the die; worst 0.869 ns), one a21oi_4 net and one long-wire repeater. Cause: the resizer repairs slew against estimated parasitics with a margin of DESIGN_REPAIR_MAX_SLEW_PCT (project value 5, from bulk config snapshot 58a9425 with no recorded reason; OpenLane default 20) and GRT_DESIGN_REPAIR_MAX_SLEW_PCT (default 10); the extracted post-route slew exceeds the estimate by up to 16%. From run 9 both margins are 20. Exit: 0 max-slew violations at 0.75 ns at every corner, apart from the SRAM address pins' vendor 0.04 ns limit (LIM-15). Evidence: docs/evidence/signoff_run8_2026-09-29/.
+Run so_3660582 (all 9 corners, LIM-23) met setup and hold at every corner, cleared fanout and cap, and cut ss max-slew violations at 0.75 ns from 949 to 10 (max_ss), 2 (nom_ss) and 2 (min_ss), on 3-4 nets: the two SRAM csb1 nets (single-load, driven by or3b_4 and or4_4 across the die; worst 0.869 ns), one a21oi_4 net and one long-wire repeater. Cause: the resizer repairs slew against estimated parasitics with a margin of DESIGN_REPAIR_MAX_SLEW_PCT (project value 5, from bulk config snapshot 86767a7 with no recorded reason; OpenLane default 20) and GRT_DESIGN_REPAIR_MAX_SLEW_PCT (default 10); the extracted post-route slew exceeds the estimate by up to 16%. From run 9 both margins are 20. Exit: 0 max-slew violations at 0.75 ns at every corner, apart from the SRAM address pins' vendor 0.04 ns limit (LIM-15). Evidence: docs/evidence/signoff_run8_2026-09-29/.
 
 ## Known tool issues (pinned or worked around)
 
