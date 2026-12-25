@@ -148,7 +148,7 @@ Energy by phase, TT (activity_power_phases_s2b_2026-11-21/energy.txt):
 | argmax | 11 | 41.313 | 0.0070 |
 | start to done | 347,627 | 41.1591 | 221.7740 |
 
-argmax uses the power of the fc2 window. The pixel load before start is not included.
+argmax uses the power of the fc2 window. The pixel load before start is not included. It takes 3.8969 uJ more, 39.989 mW over 6,287 clocks (pixel_load_power_s2b_2026-12-25).
 
 | Other power figures | Corner | mW | Source |
 |---|---|---|---|
