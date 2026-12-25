@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S49 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S49 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S52 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S52 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
@@ -53,6 +53,9 @@ Made with matplotlib from the run files named per row. S1 to S10 each have a che
 | S47 | fig_clock_map_s2b.png | b8748af3ae4e6fe0 | latest clock arrival at the 2,753 flops and 22 SRAM clock pins at max_ss, 2.7072 to 3.3938 ns | p119_final_t1550_s2b final/def (not in git); vclk_host_s2b_2026-11-17/record/max_ss_100C_1v60.sinks | fig_clock_map_s2b.py (a973e81bf486a07e), deflib.py (b495da16bef91edb) | no separate check script |
 | S48 | fig_channel_zoom_s2b.png | c55f5083c37d11df | routing in the 34.98 um channel between feature SRAM 2 and 3, horizontal and vertical layers | p119_final_t1550_s2b final/def (not in git) | fig_channel_zoom_s2b.py (8bd89753859430f5), deflib.py (b495da16bef91edb) | no separate check script |
 | S49 | fig_row_zoom_s2b.png | 89c8092978c5b473 | five standard-cell rows with a tap, fill, decap, an antenna diode and hold cells, each cell at its true width | p119_final_t1550_s2b final/def (not in git); sky130_fd_sc_hd LEF of the PDK | fig_row_zoom_s2b.py (a659fc56039095c7), deflib.py (b495da16bef91edb) | no separate check script |
+| S50 | fig_layer_series_s2b.png | 2e76ac97d5e8892e | signal and clock routing on met1 to met5, one panel per layer, 1,260.075 mm in all, the 1,260,074.8 um of route_usage_channels_s2b_2026-11-20 | p119_final_t1550_s2b final/def (not in git) | fig_layer_series_s2b.py (7e01559d20480441), deflib.py (b495da16bef91edb) | no separate check script |
+| S51 | fig_pdn_overview_s2b.png | 7a363145083c2e1c | met4 and met5 power straps by net, 3.0 um wide at a 40 um pitch (pnr/openlane/config_final_t1550.json:46-49) | p119_final_t1550_s2b final/def (not in git) | fig_pdn_overview_s2b.py (9b8130122c7c0a45), deflib.py (b495da16bef91edb) | no separate check script |
+| S52 | fig_ir_maps_s2b.png | 48b11513d653ecd6 | static IR drop of VDD and VSS on one color scale, ff 1.95 V, 210 core-edge met5 sources, run 2 of 3: 1.989 mV VDD, 2.001 mV VSS | p119_final_t1550_s2b final/def (not in git); edge210_r2 CSVs (sha256 in ir_em_s2b_210_2026-11-28/EXTERNAL.txt) | fig_ir_maps_s2b.py (4bee75e9886345bb), deflib.py (b495da16bef91edb) | no separate check script |
 
 analysis/qor/qor_trend.png (b3a15bb8b56aefc9) has no row here; scripts/report/qor_trend.py draws it from analysis/qor/qor.csv.
 
