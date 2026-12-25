@@ -1,0 +1,64 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+STATE before: cells 176836, signal nets with no wire 0
+HOLD before:
+worst slack 0.0643
+SETUP before:
+worst slack 4.4578
+TRY repair: repair_timing -hold -hold_margin 0.0693 -verbose
+[WARNING RSZ-0021] no estimated parasitics. Using wire load models.
+[INFO RSZ-0046] Found 1 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   WNS   |   TNS   | Endpoint
+---------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |   0.064 |   0.000 | _29364_/D
+    final |       0 |       2 |            0 |   0.078 |   0.000 | _29277_/D
+---------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 2 hold buffers.
+RAN repair
+NEW hold2811 sky130_fd_sc_hd__dlygate4sd3_1 at 1088389 1010865
+NEW hold2812 sky130_fd_sc_hd__dlygate4sd3_1 at 1057356 1018788
+TRY dplace: detailed_placement
+[WARNING DPL-0037] Use remove_fillers before detailed placement.
+[INFO DPL-0034] Detailed placement failed on the following 7 instances:
+[INFO DPL-0035]  ANTENNA_347
+[INFO DPL-0035]  FILLER_369_4393
+[INFO DPL-0035]  FILLER_189_907
+[INFO DPL-0035]  ANTENNA_374
+[INFO DPL-0035]  FILLER_20_3294
+[INFO DPL-0035]  FILLER_3_4367
+[INFO DPL-0035]  FILLER_0_27
+[ERROR DPL-0036] Detailed placement failed.
+STOPPED dplace: DPL-0036
+TRY check: check_placement -verbose
+[WARNING DPL-0005] Overlap check failed (7).
+ FILLER_2_29 overlaps FILLER_1_55
+ FILLER_5_4369 overlaps FILLER_4_4365
+ FILLER_24_3294 overlaps FILLER_22_3294
+ FILLER_76_1128 overlaps ANTENNA_374
+ FILLER_188_905 overlaps FILLER_187_909
+ FILLER_368_4134 overlaps ANTENNA_347
+ FILLER_369_4381 overlaps FILLER_368_4389
+[ERROR DPL-0033] detailed placement checks failed.
+STOPPED check: DPL-0033
+MOVED 1405 old cells, farthest 340.28 um, 256 signal nets touch them: _14517_ _15044_ _15652_ _16607_ _16608_ _16613_ _16663_ _16680_ _16684_ _16686_
+TRY spef: read_spef in.spef
+[WARNING STA-1651] in.spef line 576463, _16689_ not connected to net _12563_.
+[WARNING STA-1651] in.spef line 576542, _16689_ not connected to net _12563_.
+[WARNING STA-1651] in.spef line 1213361, _16612_ not connected to net u_fsm.pool_ch\[0\].
+[WARNING STA-1651] in.spef line 1213419, _16612_ not connected to net u_fsm.pool_ch\[0\].
+RAN spef
+ANNOTATION:
+TRY annotation: report_parasitic_annotation
+Found 245 unannotated drivers.
+Found 2 partially unannotated drivers.
+RAN annotation
+STATE after: cells 176838, signal nets with no wire 2
+HOLD after:
+worst slack 0.0784
+SETUP after:
+worst slack 4.4578
+OUTCOME placement ran 0, check_placement passed 0
+TRY save: write_db out_B.odb
+RAN save
+TCL DONE

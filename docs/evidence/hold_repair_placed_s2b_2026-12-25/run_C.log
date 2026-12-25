@@ -1,0 +1,55 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+STATE before: cells 176836, signal nets with no wire 0
+HOLD before:
+worst slack 0.0643
+SETUP before:
+worst slack 4.4578
+TRY repair: repair_timing -hold -hold_margin 0.0693 -verbose
+[WARNING RSZ-0021] no estimated parasitics. Using wire load models.
+[INFO RSZ-0046] Found 1 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   WNS   |   TNS   | Endpoint
+---------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |   0.064 |   0.000 | _29364_/D
+    final |       0 |       2 |            0 |   0.078 |   0.000 | _29277_/D
+---------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 2 hold buffers.
+RAN repair
+NEW hold2811 sky130_fd_sc_hd__dlygate4sd3_1 at 1088389 1010865
+NEW hold2812 sky130_fd_sc_hd__dlygate4sd3_1 at 1057356 1018788
+cells without fillers 47461
+TRY dplace: detailed_placement
+Placement Analysis
+---------------------------------
+total displacement          8.0 u
+average displacement        0.0 u
+max displacement            3.7 u
+original HPWL         1086293.2 u
+legalized HPWL        1086295.9 u
+delta HPWL                    0 %
+
+RAN dplace
+TRY check: check_placement -verbose
+RAN check
+MOVED 1 old cells, farthest 3.68 um, 2 signal nets touch them: hold2611
+TRY spef: read_spef in.spef
+[WARNING STA-1651] in.spef line 576463, _16689_ not connected to net _12563_.
+[WARNING STA-1651] in.spef line 576542, _16689_ not connected to net _12563_.
+[WARNING STA-1651] in.spef line 1213361, _16612_ not connected to net u_fsm.pool_ch\[0\].
+[WARNING STA-1651] in.spef line 1213419, _16612_ not connected to net u_fsm.pool_ch\[0\].
+RAN spef
+ANNOTATION:
+TRY annotation: report_parasitic_annotation
+Found 245 unannotated drivers.
+Found 2 partially unannotated drivers.
+RAN annotation
+STATE after: cells 47461, signal nets with no wire 2
+HOLD after:
+worst slack 0.0784
+SETUP after:
+worst slack 4.4578
+OUTCOME placement ran 1, check_placement passed 1
+TRY save: write_db out_C.odb
+RAN save
+TCL DONE
