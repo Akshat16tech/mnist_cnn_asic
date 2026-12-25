@@ -1,0 +1,19 @@
+5a6,8
+> `ifndef RSTD
+> `define RSTD 1.0
+> `endif
+10c13
+<   parameter real T = `TPERIOD, TIN = 1.0, TS = 1.0;
+---
+>   parameter real T = `TPERIOD, TIN = 1.0, TS = 1.0, RSTIN = `RSTD;
+57a61,66
+> `ifdef RSTONLY
+>   integer rk; initial begin @(negedge rst);
+>     for (rk = 1; rk < 6; rk = rk + 1) begin @(posedge clk); #(T - TS);
+>       $display("RSTSWEEP edge %0d ff0 %b ff1 %b", rk, tb.dut._29161_.Q, tb.dut._29162_.Q); end
+>     $finish; end
+> `endif
+64c73
+<     repeat (8) @(posedge clk); #TIN; rst = 0; repeat (2) @(posedge clk);
+---
+>     repeat (8) @(posedge clk); #RSTIN; rst = 0; repeat (2) @(posedge clk);
