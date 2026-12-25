@@ -11,7 +11,7 @@
 # A power read that fails RFAIL polls in a row is reported with wall; the run continues.
 # Env: POLL (30 s), LOW (30 %), CRIT (15 %), GRACE (30 s), WALL (1 = also wall the warning),
 #      SIM_NAME (cvcsim), RFAIL (10), POWER_CMD (test hook; must print "True|False PERCENT").
-set -u
+set -u  # no set -e: a failed power read is counted (RFAIL) and the watch goes on
 if [ $# -lt 2 ]; then echo "usage: power_watch.sh PGID LOG [CSV=PATTERN ...]"; exit 2; fi
 PG=$1; LOG=$2; shift 2
 POLL=${POLL:-30}; LOW=${LOW:-30}; CRIT=${CRIT:-15}; GRACE=${GRACE:-30}; WALL=${WALL:-1}

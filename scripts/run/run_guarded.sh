@@ -10,7 +10,7 @@
 # Limit: system-required blocks idle sleep, not an explicit sleep request (Start > Sleep).
 # Optional caps: GUARD_MAX_S kills the group after that many seconds; GUARD_MAX_MB kills it when
 # the files or folders in GUARD_WATCH (default the run output) pass that many MB. Both log LIMIT.
-set -u
+set -u  # no set -e: refusals and exit codes are handled by hand (refuse, rc)
 if [ $# -lt 5 ] || [ "$4" != "--" ]; then
   echo "usage: run_guarded.sh NAME LOGDIR WATCHER -- command [args...]"; exit 2
 fi
