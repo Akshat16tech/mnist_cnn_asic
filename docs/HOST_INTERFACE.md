@@ -45,6 +45,7 @@ Measured on the RTL of record (docs/evidence/directed_tests_s2b_2026-11-21), exc
 | Write 0 to 0x0 | Nothing: STATUS stays 0 and the controller stays in IDLE. |
 | Reset during a run | STATUS and RESULT read 0 after reset; the next run is correct. |
 | Stop before all 3,586 weight words are sent | The run waits with busy at 1. With 3,000 words sent it was still waiting after 695,256 clocks; a reset recovers, and the next run is correct (directed_tests2_s2b_2026-11-23). |
+| Write a pixel to 0x8 while busy | The write is accepted; there is no guard (docs/REDESIGN.md lists one as an option). In the one run tried, pixel address 0 was overwritten before weight word 100: the run finished in 347,636 clocks with digit 7, the digit of the unmodified image (directed_tests2_s2b_2026-11-23). |
 | Write with some WSTRB bits 0 | The block has no WSTRB input, so the write acts on all 32 bits (rtl/top/mnist_cnn_top.v:9-24). |
 | Write a weight word to 0x4 after an image and before the next start | w_loaded still holds 14,344, so the word is never accepted and the bus stalls until rst (rtl/top/mnist_cnn_top.v:175 and 178). |
 
