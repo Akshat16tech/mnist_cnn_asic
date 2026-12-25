@@ -5,3 +5,10 @@ syn/constraints_t1550.sdc is git blob c41475ce in tags signoff-15.5ns-2026-10-30
 syn/constraints_pnr_t1550.sdc is git blob 90cedfb6 in tags signoff-15.5ns-2026-10-30 and signoff-15p5ns-s2b and at HEAD; its sha256 is a7b78bbe71e38e75.
 r23n_post2 is another run and not the layout of record: final/gds 35b18c9f4de54cb4, final/mag_gds 35b18c9f4de54cb4, final/klayout_gds fd319348c339e291.
 PDK build 78b7bc32 is also on this machine, with another sky130A_mr.drc and another sky130A_setup.tcl. No file in scripts, pnr, tb, syn or .github names it.
+rtl/ is git tree 568846fc4e874b8c in both tags and 068e4c166492f331 at HEAD (61a72f6). DEC-14 in docs/DECISIONS.md says what differs.
+corner_table.tsv lists the libraries each corner read, from the sta.log files of 11-openroad-stapostpnr: corner, cell library, first 16 of its sha256, SRAM library, first 16.
+The 4 Liberty files, sha256, hashed on 2026-12-25:
+fb61d91c55a7f85b1989e8149d040b13ba5e7f5478f5bf0c3c16c5da30720139  sky130_fd_sc_hd__ff_n40C_1v95.lib
+9b24f0db3967ac67b4cae1f74bb480fd47922d18d0ed577e3c121739b412c361  sky130_fd_sc_hd__ss_100C_1v60.lib
+8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135  sky130_fd_sc_hd__tt_025C_1v80.lib
+7cd70c91074a336d3ca9182237be49e1f3339fba293381fd8153f7e2e95b2a89  sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib
