@@ -16,3 +16,5 @@ At signoff, with wires, the real clock tree and the signoff constraints, the lay
 - _29723_: +1.1464 ns at nom_ss_100C_1v60 and +0.7564 ns at max_ss_100C_1v60. The worst path into it now starts at _29279_, so the path from _29439_ has at least that much slack. Source: p119_final_t1550_s2b/11-openroad-stapostpnr, nom_ss_100C_1v60/max.rpt:440 and max_ss_100C_1v60/max.rpt:358 (not in git), and path_groups_s2b_2026-11-18/max_ss_100C_1v60.log:6.
 
 The repair after placement therefore removed the -6.4627 ns. The three rows above are not signoff results.
+
+At the cold corner ss_n40C_1v60, which is outside the 9 signoff corners, _29723_ is the worst setup endpoint: the path from _29279_ has -1.0869 ns at 15.5 ns. Setup at that corner closes at 16.6 ns (16.5869 ns), and operation at -40 C and 1.60 V is not claimed (DECISIONS.md DEC-21). Source: period_sweep_s2b_2026-11-19/cold/worst5.log:75 and corner_set_s2b_2026-11-20/README.md.
