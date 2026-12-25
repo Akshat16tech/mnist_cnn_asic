@@ -10,4 +10,9 @@ Step 12 of the flow run p119_final_t1550 reports -22.6414 ns of setup at nom_ss_
 
 The -6.4627 ns is also a fanout problem: _29439_ drives 305 pins and 1.0334 pF, and its output alone takes 6.6629 ns.
 
-Only the last row can be set beside signoff. The same path has +1.1435 ns at nom_ss_100C_1v60 in the layout of record (period_sweep_s2b_2026-11-19/groups.txt), with wires, the real clock tree and the signoff constraints. The first two rows say nothing about the finished layout.
+At signoff, with wires, the real clock tree and the signoff constraints, the layout of record has positive setup slack at both register endpoints:
+
+- _29279_ to _29726_, the same path: +1.1435 ns at nom_ss_100C_1v60 (period_sweep_s2b_2026-11-19/groups.txt).
+- _29723_: +1.1464 ns at nom_ss_100C_1v60 and +0.7564 ns at max_ss_100C_1v60. The worst path into it now starts at _29279_, so the path from _29439_ has at least that much slack. Source: p119_final_t1550_s2b/11-openroad-stapostpnr, nom_ss_100C_1v60/max.rpt:440 and max_ss_100C_1v60/max.rpt:358 (not in git), and path_groups_s2b_2026-11-18/max_ss_100C_1v60.log:6.
+
+The repair after placement therefore removed the -6.4627 ns. The three rows above are not signoff results.
