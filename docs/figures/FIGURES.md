@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S61 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S61 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S65 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S65 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 Each figure is in the folder of its flow phase. The number in front of the name runs from the overview to the detail. The scripts keep the name without the number: a rerun writes to `docs/figures/<plain name>` and is moved by hand.
 
@@ -35,6 +35,8 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 | S28 | 03_floorplan/08_fig_die_sweep_history.png | f4b4b6a02ad88e41 | global-route overflow and demand against die size with 9 and with 11 SRAMs, September 2026 trials, not the netlist of record | floorplan_2026-09-25, floorplan_2026-09-26 and weights_sram_2026-09-26 | fig_die_sweep_history.py (aef3ab727913ed2b) | no separate check script |
 | S24 | 03_floorplan/09_fig_floorplan_history_s2b.png | d3e4edacafcee185 | setup, hold, max-cap pins and antenna nets of the nine floorplan runs | FLOORPLAN.md, Why the ring | fig_floorplan_history_s2b.py (553e5bd5768db790) | no separate check script |
 | S56 | 03_floorplan/10_fig_lef_view_s2b.png | 0866cd81bce687d9 | the LEF abstract: blocked areas on met1, met2, met4 and met5, the power and signal pins, and the west edge, where 50 VDD and 50 VSS met5 pins start 30.12 um inside the block | p119_final_t1550_s2b final/lef/mnist_cnn_top.lef (53796169cabe82a0, not in git) | fig_lef_view_s2b.py (abab71fb4cd186ee) | no separate check script |
+| S62 | 03_floorplan/11_fig_stage_map_s2b.png | 15efad52387e01c7 | the SRAMs each CNN stage reads and writes, and the registers it uses, one die per stage | p119_final_t1550_s2b final/def (not in git); docs/ARCHITECTURE.md; ledger_checks_s2b_2026-12-01c/README.md | fig_stage_map_s2b.py (2dee9183a4da2e20) | no separate check script |
+| S63 | 03_floorplan/12_fig_sram_logic_s2b.png | 422261d4b2f2abdf | one line per SRAM to the registers that take its data, then the conv, pooling and fc registers that use it, traced in the final DEF | p119_final_t1550_s2b final/def (not in git) | fig_sram_logic_s2b.py (db98d387ff8cd3f3) | no separate check script |
 
 ## 04_power_grid
 
@@ -49,6 +51,8 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 |---|---|---|---|---|---|---|
 | S36 | 05_placement/01_fig_cell_mix_s2b.png | 0dc3bc1632859c47 | the 176,836 cells of the final layout by kind | via_counts_s2b_2026-11-18/count.txt; power_breakdown_s2b_2026-11-18/groups.txt | fig_cell_mix_s2b.py (deb677e1261163e6) | no separate check script |
 | S49 | 05_placement/02_fig_row_zoom_s2b.png | 89c8092978c5b473 | five standard-cell rows with a tap, fill, decap, an antenna diode and hold cells, each cell at its true width | p119_final_t1550_s2b final/def (not in git); sky130_fd_sc_hd LEF of the PDK | fig_row_zoom_s2b.py (a659fc56039095c7), deflib.py (b495da16bef91edb) | no separate check script |
+| S64 | 05_placement/03_fig_density_s2b.png | 32af5bb92237e98f | standard-cell area over row area in 1,121 tiles of 40.48 x 40.80 um; 260 are above the 40 % placement target | p119_final_t1550_s2b final/def (not in git); sky130_fd_sc_hd LEF of the PDK; docs/FLOORPLAN.md | fig_density_s2b.py (07b1307e3bd52c3f) | no separate check script |
+| S65 | 05_placement/04_fig_tap_map_s2b.png | beb20669ea47595a | the 659 tap cells within 40 um of feature SRAM 0, with 15 um circles around three of them | p119_final_t1550_s2b final/def (not in git); tap_reach_s2b_2026-11-19/README.md | fig_tap_map_s2b.py (7d5eb61daecd3869) | no separate check script |
 
 ## 06_clock_tree
 
