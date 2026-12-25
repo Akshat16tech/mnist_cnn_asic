@@ -1,0 +1,24 @@
+PHASE state cyc 1 state x
+PHASE state cyc 2 state 0
+PHASE start cyc 6287
+PHASE state cyc 6288 state 1
+PHASE state cyc 8737 state 2
+PHASE state cyc 104729 state 3
+PHASE state cyc 110143 state 4
+PHASE state cyc 327459 state 5
+PHASE state cyc 329065 state 6
+PHASE state cyc 353434 state 7
+PHASE state cyc 353904 state 8
+PHASE state cyc 353915 state 9
+PHASE state cyc 353919 state 0
+PORT state 0 clocks 6287 hostlate 0 sel 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6286 6286 784 0
+PORT state 1 clocks 2449 hostlate 0 sel 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1024 200 2448 2448 0 0
+PORT state 2 clocks 95992 hostlate 0 sel 1024 1024 1024 1024 1024 286 0 0 0 0 0 0 0 0 0 0 0 824 95992 95992 0 13520
+PORT state 3 clocks 5414 hostlate 0 sel 0 0 0 0 0 2 1024 328 1029 1024 1024 1024 1024 288 0 0 0 0 5414 5414 0 0
+PORT state 4 clocks 217316 hostlate 0 sel 1024 910 0 0 0 0 0 0 0 0 0 0 0 0 29188 9532 0 0 217316 217316 0 0
+PORT state 5 clocks 1606 hostlate 0 sel 0 2 0 0 0 0 400 0 949 656 0 0 0 0 0 0 0 0 1606 1606 0 0
+PORT state 6 clocks 24369 hostlate 0 sel 31 0 0 0 0 0 0 0 0 0 0 0 0 0 12800 0 6144 6039 24369 24369 0 0
+PORT state 7 clocks 470 hostlate 0 sel 1 0 0 0 0 0 0 0 320 0 0 0 0 0 0 0 8 105 470 470 0 0
+PORT state 8 clocks 11 hostlate 0 sel 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 11 11 0 0
+PORT state 9 clocks 4 hostlate 0 sel 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 4 0 0
+RESULT image=0 digit=7 expected=7    MATCH polls=69527 x_reads=0 time_ns=5485831000 rdata=00000000000000000000000000000111
