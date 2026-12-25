@@ -1,0 +1,56 @@
+GATE max_ff_n40C_1v95 setup 4.4578
+RST max_ff_n40C_1v95 _29161_ removal -1.3157 recovery 10.1992
+RST max_ff_n40C_1v95 _29162_ removal -1.3161 recovery 10.1971
+STG max_ff_n40C_1v95 setup 14.2605 hold 0.3058
+REL max_ff_n40C_1v95 setup 10.7200 hold 0.3371
+GATE max_ss_100C_1v60 setup 0.7534
+RST max_ss_100C_1v60 _29161_ removal -3.1478 recovery 11.8054
+RST max_ss_100C_1v60 _29162_ removal -3.1477 recovery 11.7996
+STG max_ss_100C_1v60 setup 12.6621 hold 1.4796
+REL max_ss_100C_1v60 setup 2.4644 hold 1.2641
+GATE max_ss_n40C_1v60 setup -1.0869
+RST max_ss_n40C_1v60 _29161_ removal -3.6681 recovery 12.2744
+RST max_ss_n40C_1v60 _29162_ removal -3.6693 recovery 12.2702
+STG max_ss_n40C_1v60 setup 12.5305 hold 1.4538
+REL max_ss_n40C_1v60 setup 1.0416 hold 1.3179
+GATE max_tt_025C_1v80 setup 3.7417
+RST max_tt_025C_1v80 _29161_ removal -1.8821 recovery 10.6984
+RST max_tt_025C_1v80 _29162_ removal -1.8827 recovery 10.6966
+STG max_tt_025C_1v80 setup 13.8644 hold 0.6020
+REL max_tt_025C_1v80 setup 8.3963 hold 0.6170
+GATE min_ff_n40C_1v95 setup 4.3267
+RST min_ff_n40C_1v95 _29161_ removal -1.1417 recovery 10.0435
+RST min_ff_n40C_1v95 _29162_ removal -1.1424 recovery 10.0417
+STG min_ff_n40C_1v95 setup 14.2627 hold 0.3041
+REL min_ff_n40C_1v95 setup 11.0590 hold 0.2651
+GATE min_ss_100C_1v60 setup 0.8889
+RST min_ss_100C_1v60 _29161_ removal -2.8289 recovery 11.5204
+RST min_ss_100C_1v60 _29162_ removal -2.8289 recovery 11.5147
+STG min_ss_100C_1v60 setup 12.6653 hold 1.4778
+REL min_ss_100C_1v60 setup 2.9753 hold 1.1860
+GATE min_tt_025C_1v80 setup 3.5722
+RST min_tt_025C_1v80 _29161_ removal -1.6598 recovery 10.4996
+RST min_tt_025C_1v80 _29162_ removal -1.6606 recovery 10.4981
+STG min_tt_025C_1v80 setup 13.8667 hold 0.6001
+REL min_tt_025C_1v80 setup 8.7838 hold 0.5402
+GATE nom_ff_n40C_1v95 setup 4.3836
+RST nom_ff_n40C_1v95 _29161_ removal -1.2217 recovery 10.1149
+RST nom_ff_n40C_1v95 _29162_ removal -1.2222 recovery 10.1130
+STG nom_ff_n40C_1v95 setup 14.2617 hold 0.3049
+REL nom_ff_n40C_1v95 setup 10.9093 hold 0.2973
+GATE nom_ss_100C_1v60 setup 0.9968
+RST nom_ss_100C_1v60 _29161_ removal -2.9809 recovery 11.6559
+RST nom_ss_100C_1v60 _29162_ removal -2.9807 recovery 11.6501
+STG nom_ss_100C_1v60 setup 12.6639 hold 1.4782
+REL nom_ss_100C_1v60 setup 2.7341 hold 1.2269
+GATE nom_tt_025C_1v80 setup 3.6474
+RST nom_tt_025C_1v80 _29161_ removal -1.7648 recovery 10.5933
+RST nom_tt_025C_1v80 _29162_ removal -1.7656 recovery 10.5917
+STG nom_tt_025C_1v80 setup 13.8657 hold 0.6010
+REL nom_tt_025C_1v80 setup 8.6091 hold 0.5764
+TREE max_ff_n40C_1v95 nets 239 logic_inputs 1756 max_loads 10 levels 12
+SLEW max_ff_n40C_1v95 worst 0.2686 ns at _15914_/B sky130_fd_sc_hd__or4b_1 level 1
+TREE max_ss_100C_1v60 nets 239 logic_inputs 1756 max_loads 10 levels 12
+SLEW max_ss_100C_1v60 worst 0.4412 ns at _27545_/A sky130_fd_sc_hd__and3_1 level 5
+TREE max_ss_n40C_1v60 nets 239 logic_inputs 1756 max_loads 10 levels 12
+SLEW max_ss_n40C_1v60 worst 0.5748 ns at _27545_/A sky130_fd_sc_hd__and3_1 level 5
