@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S65 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S65 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S66 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S66 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 Each figure is in the folder of its flow phase. The number in front of the name runs from the overview to the detail. The scripts keep the name without the number: a rerun writes to `docs/figures/<plain name>` and is moved by hand.
 
@@ -37,6 +37,7 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 | S56 | 03_floorplan/10_fig_lef_view_s2b.png | 0866cd81bce687d9 | the LEF abstract: blocked areas on met1, met2, met4 and met5, the power and signal pins, and the west edge, where 50 VDD and 50 VSS met5 pins start 30.12 um inside the block | p119_final_t1550_s2b final/lef/mnist_cnn_top.lef (53796169cabe82a0, not in git) | fig_lef_view_s2b.py (abab71fb4cd186ee) | no separate check script |
 | S62 | 03_floorplan/11_fig_stage_map_s2b.png | 15efad52387e01c7 | the SRAMs each CNN stage reads and writes, and the registers it uses, one die per stage | p119_final_t1550_s2b final/def (not in git); docs/ARCHITECTURE.md; ledger_checks_s2b_2026-12-01c/README.md | fig_stage_map_s2b.py (2dee9183a4da2e20) | no separate check script |
 | S63 | 03_floorplan/12_fig_sram_logic_s2b.png | 422261d4b2f2abdf | one line per SRAM to the registers that take its data, then the conv, pooling and fc registers that use it, traced in the final DEF | p119_final_t1550_s2b final/def (not in git) | fig_sram_logic_s2b.py (db98d387ff8cd3f3) | no separate check script |
+| S66 | 03_floorplan/13_fig_floorplan_variants_s2b.png | 10d75d1bc7549c3e | five floorplans tried at 19 ns to one scale, the 3 x 4 grid at four die sizes and the ring, with setup, hold, max-cap pins and KLayout DRC of each run | analysis/ledgers/ledger.csv; pnr/openlane/config.json; config_die*x2060.json and config_ring_c40_h10.json in docs/history/archive/pnr_configs; FLOORPLAN.md | fig_floorplan_variants_s2b.py (841d8c3875f612f7) | no separate check script |
 
 ## 04_power_grid
 
