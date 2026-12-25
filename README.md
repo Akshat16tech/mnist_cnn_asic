@@ -66,23 +66,22 @@ AXI4-Lite host --> axi_lite_slave --> image_buffer (1 SRAM) --> conv_engine <-->
 
 The host writes the 784 pixels, starts the run and streams all 14,344 weight bytes as 3,586 32-bit words into a 2 KB window across two SRAM banks. Five MAC units do the convolutions and the fully connected layers. The register map and the legal host sequence are in docs/HOST_INTERFACE.md.
 
-## Decisions that shaped it
+## Design decisions
 
 - The weights started as a ROM in logic, and detailed routing never converged. Moving them into two SRAM banks cut routing demand by 79.1 % on the same die. Global-route overflow was 35,759 in a 5-iteration probe of the earlier nine-macro placement (grt_probe_fp_base_2026-09-25) and 0 with the banks (D-030, DEC-02).
-- Narrower dies on a 3 x 4 macro grid failed hold on the AXI inputs and max-cap on the SRAM outputs; 1,650 um did not place. The ring of SRAMs on the die edges passed at 40 um channels, and a 10 um macro halo instead of 20 took max-cap from 38 pins to 0 at all 9 corners (D-072).
+- At 19 ns, narrower dies on a 3 x 4 macro grid failed hold by 0.0276 ns at 1,900 um and 0.053 ns at 1,750 um, with 40 and 39 SRAM output pins over max-cap; 1,650 um did not place. The ring of SRAMs on the die edges met setup and hold with nominal 40 um channels (34.98 to 43.14 um between the side SRAMs). A 10 um macro halo instead of 20 took max-cap from 38 pins to 0.
 - I calibrated pre-route RC to extraction after 246 slew violations showed up only after routing. The tech LEF wire capacitance was low by a median 2.01x (D-032).
 - The hold margin at global route is the lever on hold cells. In the 19 ns runs behind this choice, 0.1 ns gave 871 fewer hold cells than 0.2 ns (2,397 against 3,268), but hold failed at the ff corners after the antenna ECO; 0.15 is the setting of record (D-077).
 - The post-route ECO on the 15.5 ns run ends with two antenna repair passes, which took the nets over the limit in OpenROAD check_antennas from 47 to 0. It keeps all 220 SRAM address pins under 0.077 ns of slew; the 0.04 ns SRAM table limit is still exceeded at the ss and tt corners (W-SLEW); the ECO is replayed by one script and checked by equivalence and LVS (eco_chain_s2b_2026-11-17).
-- Ten decisions with the option each one rejected and its outcome are in the short table just before DEC-01 in docs/DECISIONS.md.
 
 ## How it was checked
 
 - 10,000-image RTL regression against the Python INT8 model, 10,000 of 10,000 equal (rtl_regression_10k_s2b_2026-11-24); layer-by-layer scoreboard on 500 images, 0 mismatches in any layer.
 - SDF gate-level simulation of the routed netlist on images 0 to 499 at max_ss with SRAM setup and hold checks: 500 of 500 equal the INT8 model, 0 X reads, 0 timing violations (gls_sdf_500_max_ss_s2b_2026-12). The SRAM read delay in that SDF is the typical 0.394 ns, not the 0.760 ns scaled to SS; image 0 still matches at 3.55 ns and fails at 4.73 ns (gls_sram_read_delay_2026-12-21). An earlier set ran 50 images at max_ss and the same 50 at min_ff (gls_sdf_minff_50img_s2b_2026-11-24) without SRAM checks and without reset recovery or removal: 100 of 100 matches, 0 X reads, 0 timing violations; at a 12 ns clock that set-up reports 71,046 violations, so the check can fail. With those checks applied, a 40-run sample matches 40 of 40; its 4 reset-release warnings at min_ff are simulator errors (W-GLS-RST).
-- Equivalence: synthesis to routed netlist UNSAT with a one-gate canary that is SAT; RTL to synthesis 6,092 of 6,092 checks proven; the last 6, bits 28 to 33 of one multiplier product at one constant, needed a second case split.
-- Bound assertions with canaries, shadow checkers that fail CI on a mismatch, 9 of 9 injected faults caught, a randomized host with AXI timing skew on 50 images, a 4-state X check on 50 images, random power-up state, 13 directed host tests, and line 113/125 (90.4 %), toggle 8,120/9,412 (86.3 %), branch 247/252 (98.0 %) and expression 85/90 (94.4 %) coverage on 5 images, with every low-hit line explained (docs/VERIFICATION.md).
+- Equivalence: synthesis to routed netlist UNSAT; RTL to synthesis 6,092 of 6,092 checks proven. The last 6, bits 28 to 33 of one multiplier product at one constant, needed a second case split.
+- 9 of 9 injected faults are caught. 13 directed host tests, a randomized host with AXI timing skew on 50 images and a 4-state X check on 50 images pass. Coverage on 5 images is line 113/125 (90.4 %), toggle 8,120/9,412 (86.3 %), branch 247/252 (98.0 %) and expression 85/90 (94.4 %); docs/VERIFICATION.md explains every low-hit line.
 
-## Problems I found on the way
+## Bugs found
 
 - Global routing ran optimistic until run 9. GRT_ADJUSTMENT was 0.05, and raising it to 0.3 changed nothing on the metal layers, because the PDK's per-layer adjustments override it. Setting GRT_LAYER_ADJUSTMENTS to 0.3 on met1 to met5 is what reaches the metal layers (LIM-04).
 - OpenLane's checkers skipped corners whose names did not match their pattern, so violations at those corners were never reported: runs with 24 and 21 hold violations passed while runs with 3 failed (docs/upstream/openlane_checker_corner_wildcards.md). scripts/checks/checker_audit.py now checks every corner. The max-cap and max-slew checkers still match no corner with their default setting.
@@ -91,17 +90,11 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 - The AXI slave dropped a write when AW and W came in different cycles, and a new read could overwrite a pending one. The fix adds 38 flops and is in the layout of record; the protocol monitor passes on it and fails on the old slave.
 - The CI synthesis check had never passed on GitHub: GitHub's Node runtime cannot start inside the OpenLane image. The workflow now checks out on the host and runs the tools in the image. D-070 records run 39658578253 as passed on GitHub on 2026-10-22. The workflow changed on 2026-12-05 (dce0c19) and has not run since; the repo has no remote now.
 
-## Work worth a closer look
+## Other results
 
 - Keeping every weight in SRAM would take 24 macros, 4.879 mm2, more than the whole 4.034 mm2 core of the layout of record, so the design uses 11 and streams the weights (DEC-02).
-- On the 200 largest nets, Magic's capacitance over OpenRCX's has a median of 1.0312 at nom (magic_vs_rcx_cap_s2b_2026-11-23).
-- The same config run twice wrote byte-identical netlist, DEF, ODB, SDC and SPEF through step 57, and 288 of 289 final metrics match. The Magic GDS differs only in a two-letter prefix on 156 cells inside the SRAM (D-073). The PDN step can write a different DEF on the same inputs unless PYTHONHASHSEED is fixed (rebuild_compare_s2b_2026-11-28).
-- Synthesis ran Yosys 0.46 in the image while the record said 0.65. All 24 synthesis logs on disk show 0.46, and the wrapper is now tracked (D-066).
-- Setup out of the SRAM fails only when the TT clock-to-dout is multiplied by 6.5530 (sram_breakeven_waivers_s2b_2026-11-17).
-- Each check is shown able to fail. A one-gate change makes equivalence SAT, a one-net change breaks LVS, a planted met1 shape gives Magic DRC 24, a 12 ns clock gives 71,046 SDF timing violations, and 9 of 9 injected faults are caught.
-- The ECO replay stops with rc 4 if any instance name differs from the record (scripts/eco/p119_t1550/README.md).
-- On 2026-08-05 the RTL ran weights from an older quantization. The export script that wrote them is gone, and a hash check of the weight files catches the same mistake (MODEL.md).
-- Coverage was closed with real test images that saturate each layer, picked with the golden model (D-053).
+- Two runs of the same config wrote byte-identical netlist, DEF, ODB, SDC and SPEF through step 57, and 288 of 289 final metrics match. The Magic GDS differs only in a two-letter prefix on 156 cells inside the SRAM. A repeat can also differ: the power grid step can write another DEF on the same inputs unless PYTHONHASHSEED is fixed (rebuild_compare_s2b_2026-11-28).
+- Planted faults: a one-gate change makes equivalence SAT, a one-net change breaks LVS, and a planted met1 shape gives Magic DRC 24. KLayout DRC caught a planted met1 pair on an earlier layout (drc_canary_2026-10-01). There is no planted-fault run for XOR, antenna or static IR.
 - Six retracted claims are kept with their corrections as REF-01 to REF-06 in docs/DECISIONS.md.
 
 ## Known limits
