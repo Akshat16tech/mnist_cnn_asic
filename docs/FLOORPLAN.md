@@ -73,7 +73,7 @@ Narrowing the die on the 3 x 4 grid made each step worse: at 1,900 um hold faile
 |---|---|---|---|---|---|---|---|---|
 | p83_19ns_axireg | 19 | 3 x 4 grid | 2,200 x 2,200 | +1.8650 | +0.1068 | 0 | 31 | setup and hold met |
 | p85b_19ns_die1900 | 19 | 3 x 4 grid | 1,900 x 2,060 | +1.1005 | -0.0276 | 40 | 50 | hold failed |
-| p85b_19ns_die1750 | 19 | 3 x 4 grid | 1,750 x 2,060 | +0.2939 | -0.0525 | 39 | 67 | hold failed |
+| p85b_19ns_die1750 | 19 | 3 x 4 grid | 1,750 x 2,060 | +0.2939 | -0.0525 | 39 | 67 | hold failed, 1 KLayout DRC error (ledger.csv:124) |
 | p85b_19ns_die1650 | 19 | 3 x 4 grid | 1,650 x 2,060 | -15.5082 | -0.0207 | 49 | not routed | stopped at placement |
 | p87_19ns_ring_c40 | 19 | ring, 40 um | 2,084.08 x 2,058.56 | +0.9236 | +0.1133 | 44 | 52 | setup and hold met |
 | p87_19ns_ring_c60 | 19 | ring, 60 um | 2,144.34 x 2,132 | +0.2335 | +0.0851 | 0 | 30 | setup and hold met |
