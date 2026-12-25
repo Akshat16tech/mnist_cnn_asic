@@ -1,6 +1,6 @@
 # Figures: layout images of the 19 ns signoff database
 
-L3, img_gds_zoom_sram.png, is listed in docs/figures/FIGURES.md, because the image stays in that folder.
+L3, docs/figures/10_physical_verification/02_img_gds_zoom_sram.png, is listed in docs/figures/FIGURES.md, because the image stays in that folder.
 
 Every image here is rendered from `pnr/openlane/runs/p63_19ns_eco/final/gds/mnist_cnn_top.gds` (sha256 first 16 `eb52d9123cbb14a0`), the p63_19ns_eco final GDS, with the layer colours of `$PDK_ROOT/sky130A/libs.tech/klayout/tech/sky130A.lyp` (sha256 first 16 `7caca63445153c26`), KLayout 0.29.8 headless (`-zz`). Paths are relative to the repo tree that produced run p63_19ns_eco; $PDK_ROOT is a volare install of open_pdks 0fe599b2afb6708d281543108caf8310912f54af; <outdir> is the scratch folder the script wrote to. Labels and coordinates come from `pnr/openlane/runs/p63_19ns_eco/final/def/mnist_cnn_top.def` (sha256 first 16 `417bf6d73f46efb8`). Scripts: render.py (sha 0c0287563b85c818), survey.py (sha 7d411be5f2114da6), figures.py (sha 25498524e3923d57), in docs/figures.
 

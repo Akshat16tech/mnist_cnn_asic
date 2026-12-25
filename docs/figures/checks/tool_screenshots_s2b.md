@@ -2,7 +2,7 @@
 
 Notes for rows S7 to S10 of ../FIGURES.md. check_tool_screenshots.py rebuilds every number quoted below for S9 and S10 from the final DEF, heatmap_vss.csv, the two edge source files of docs/evidence/ir_em_s2b_210_2026-11-28 and strip_imgbuf_s2b.txt; its output is check_tool_screenshots_s2b.txt (22 pass, 0 fail).
 
-## S9: tool_openroad_floorplan_s2b.png
+## S9: 03_floorplan/02_tool_openroad_floorplan_s2b.png
 
 Caption:
 
@@ -33,7 +33,7 @@ The PDN met4 straps stop 10 um outside each SRAM, leaving short met4 stubs. Vert
 | VSS | 1505.87 to 1521.49 | 24 |
 | VSS | 1987.31 to 2026.64 | 36 |
 
-## S10: tool_openroad_irdrop_vss_s2b.png
+## S10: 09_power_ir/03_tool_openroad_irdrop_vss_s2b.png
 
 Caption:
 
@@ -51,4 +51,4 @@ Numbers from the heat-map dump and the source files (check_tool_screenshots_s2b.
 
 ## Raw KLayout renders
 
-tool_klayout_sram_weight0_s2b.png and tool_klayout_pdn_landing_s2b.png are the crop_render_depth.py outputs behind S7 and S8, before labels; render logs crop_sram_weight0_render.txt and crop_pdn_landing_render.txt, label logs crop_sram_weight0_label.txt and crop_pdn_landing_label.txt. The crop scripts were copied from the working folder under new names; paths inside them still point to that folder.
+03_floorplan/07_tool_klayout_sram_weight0_s2b.png and 04_power_grid/03_tool_klayout_pdn_landing_s2b.png are the crop_render_depth.py outputs behind S7 and S8, before labels; render logs crop_sram_weight0_render.txt and crop_pdn_landing_render.txt, label logs crop_sram_weight0_label.txt and crop_pdn_landing_label.txt. The crop scripts were copied from the working folder under new names; paths inside them still point to that folder.

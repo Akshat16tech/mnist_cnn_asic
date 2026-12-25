@@ -50,7 +50,7 @@ The other pages are under docs/. Start with ARCHITECTURE, CONSTRAINTS, FLOORPLAN
 | Accuracy | 99.03 % on the 10,000 test images (INT8 model, same as FP32) | [accuracy_fp32_10k_2026-10-28](docs/evidence/accuracy_fp32_10k_2026-10-28) |
 | Hold-fix cells | 2,810 | [hold_attribution_s2b_2026-11-20](docs/evidence/hold_attribution_s2b_2026-11-20) |
 
-![s2b layout with the 11 SRAMs labelled](docs/figures/img_gds_labelled_s2b.png)
+![s2b layout with the 11 SRAMs labelled](docs/figures/10_physical_verification/01_img_gds_labelled_s2b.png)
 
 The SRAMs sit on the die edges with the logic in the middle and all 88 signal pins on the north edge.
 
