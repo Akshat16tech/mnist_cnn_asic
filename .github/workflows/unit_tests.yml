@@ -1,4 +1,4 @@
-# Runs the cocotb unit tests and five MNIST images on every push.
+# Lints the RTL and runs the cocotb unit tests and five MNIST images on every push.
 # Simulators match the laptop. Icarus 11.0 comes from Ubuntu 22.04, Verilator 5.048 is built from its tag
 # and cached, and cocotb is pinned to 2.0.1 with numpy 2.2.6.
 # A folder fails if make fails, if it prints no TESTS= line, or if FAIL is not 0.
@@ -44,6 +44,15 @@ jobs:
         run: |
           echo "$VERILATOR_ROOT_DIR/bin" >> "$GITHUB_PATH"
           "$VERILATOR_ROOT_DIR/bin/verilator" --version; iverilog -V 2>&1 | head -1; python -c "import cocotb; print('cocotb', cocotb.__version__)"
+      - name: Lint of the RTL, any warning fails
+        run: bash scripts/checks/lint/run_lint.sh
+      - name: The lint must fail on a planted wire
+        run: |
+          git clone -q . /tmp/lint_mut && cd /tmp/lint_mut
+          sed -i 's/^wire rst_synced;$/wire rst_synced; wire planted_wire = clk;/' rtl/top/mnist_cnn_top.v
+          grep -q planted_wire rtl/top/mnist_cnn_top.v
+          if bash scripts/checks/lint/run_lint.sh > /tmp/lint_mut.log 2>&1; then echo "the planted wire was not caught"; exit 1; fi
+          grep '^%Warning.*planted_wire' /tmp/lint_mut.log
       - name: Fetch the MNIST test set (sha256 checked)
         run: |
           D=/home/runner/mnist/MNIST/raw; mkdir -p "$D"; cd "$D"
