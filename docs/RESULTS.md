@@ -150,6 +150,8 @@ Energy by phase, TT (activity_power_phases_s2b_2026-11-21/energy.txt):
 
 argmax uses the power of the fc2 window. The pixel load before start is not included. It takes 3.8969 uJ more, 39.989 mW over 6,287 clocks (pixel_load_power_s2b_2026-12-25).
 
+The SRAM library charges every port in every clock, selected or not. That is 143.6117 uJ of the 221.7740 uJ. In RTL simulation 791,102 of 7,647,794 port cycles are selected, 10.3 %. Charging only those gives 14.8555 uJ, if a port that is not selected costs nothing, which is not measured (sram_port_counts_s2b_2026-12-25).
+
 | Other power figures | Corner | mW | Source |
 |---|---|---|---|
 | Data activity zero, clock running | TT | 39.6744 | lowpower_idle_s2b_2026-11-21/idle.log |
