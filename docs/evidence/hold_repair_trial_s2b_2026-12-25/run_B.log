@@ -1,0 +1,32 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+STATE before: cells 176836, nets 24079, signal nets with no wire 0
+HOLD before:
+worst slack 0.0643
+SETUP before:
+worst slack 4.4578
+TRY B: repair_timing -hold -hold_margin 0.0693 -verbose
+[WARNING RSZ-0021] no estimated parasitics. Using wire load models.
+[INFO RSZ-0046] Found 1 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   WNS   |   TNS   | Endpoint
+---------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |   0.064 |   0.000 | _29364_/D
+    final |       0 |       2 |            0 |   0.078 |   0.000 | _29277_/D
+---------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 2 hold buffers.
+RAN B: 
+STATE after: cells 176838, nets 24081, signal nets with no wire 2
+HOLD after:
+worst slack 0.0784
+SETUP after:
+worst slack 4.4578
+TRY placement: check_placement -verbose
+[WARNING DPL-0006] Site aligned check failed (2).
+ hold2811
+ hold2812
+[ERROR DPL-0033] detailed placement checks failed.
+STOPPED placement: DPL-0033
+TRY save: write_db out_B.odb
+RAN save: 
+TCL DONE

@@ -1,0 +1,22 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+STATE before: cells 176836, nets 24079, signal nets with no wire 0
+HOLD before:
+worst slack 0.0643
+SETUP before:
+worst slack 4.4578
+TRY A: repair_timing -hold -verbose
+[WARNING RSZ-0021] no estimated parasitics. Using wire load models.
+[INFO RSZ-0033] No hold violations found.
+RAN A: 
+STATE after: cells 176836, nets 24079, signal nets with no wire 0
+HOLD after:
+worst slack 0.0643
+SETUP after:
+worst slack 4.4578
+TRY placement: check_placement -verbose
+RAN placement: 
+TRY save: write_db out_A.odb
+RAN save: 
+TCL DONE
