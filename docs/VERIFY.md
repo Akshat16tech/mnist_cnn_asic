@@ -72,5 +72,5 @@ exit $fail
 Expected: 9 manifest lines and 23 check lines, all PASS, and `echo $?` right after the block
 prints 0.
 
-To rebuild the layout itself rather than read its records, see "Reproducing the layout of
+To rebuild the layout, see "Reproducing the layout of
 record" in REPRODUCE.md.
