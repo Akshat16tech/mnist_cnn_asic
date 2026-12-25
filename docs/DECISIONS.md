@@ -509,9 +509,9 @@ reset is not shown (docs/VERIFICATION.md).
 
 Evidence: docs/evidence/fsm_encoding_ab_2026-09-23.txt.
 
-Branch onehot_fsm (0c717aa, 2026-08-11) hand-coded one-hot states in fsm_controller.v and mnist_cnn_top.v to shorten the state-decode chain that fanned out to 1,226 loads. Yosys already re-encodes these states to one-hot and repair_design buffers that fanout, so the branch was deleted; it is kept as tag archive/onehot_fsm.
+Branch onehot_fsm (02b3057, 2026-08-11) hand-coded one-hot states in fsm_controller.v and mnist_cnn_top.v to shorten the state-decode chain that fanned out to 1,226 loads. Yosys already re-encodes these states to one-hot and repair_design buffers that fanout, so the branch was deleted; it is kept as tag archive/onehot_fsm.
 
-Branch wip/onehot-fsm-0813 (0d8b4af) was the same idea, recovered from a stash on 2026-09-22 on base a246d75 and touching only fsm_controller.v. Deleted for the same reason; kept as tag archive/wip-onehot-fsm-0813.
+Branch wip/onehot-fsm-0813 (4e47988) was the same idea, recovered from a stash on 2026-09-22 on base a246d75 and touching only fsm_controller.v. Deleted for the same reason; kept as tag archive/wip-onehot-fsm-0813.
 
 ## DEC-10  Two engine unit tests, retired and rewritten
 
