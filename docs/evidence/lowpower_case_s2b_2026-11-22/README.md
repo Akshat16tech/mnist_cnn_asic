@@ -16,3 +16,29 @@ Numbers from the nom_tt_025C_1v80 power report of the s2b signoff STA (vectorles
 | weight wait | FC1 waits 11,121 clocks for weights: 45.6 % of FC1, 3.2 % of the inference | mac_efficiency_s2b_2026-11-20 |
 
 The SRAM clock pins are the largest single term and need RTL clock gating or chip-select gating on the clock (a v2 change). Leakage is too small at nom_tt to act on.
+
+## What the SRAM library charges
+
+From sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib, sha256 7cd70c91074a336d (first 16).
+
+| State | Condition | Energy per clock edge, pJ | Library lines |
+|---|---|---|---|
+| port 0 selected, write | !csb0 & !web0 | 9.389093 | 328 to 336 |
+| port 0 not selected, web0 low | csb0 & !web0 | 9.389093 | 337 to 345 |
+| port 0 selected, read | !csb0 & web0 | 9.389093 | 346 to 354 |
+| port 0 not selected, web0 high | csb0 & web0 | 9.389093 | 355 to 363 |
+| port 1 selected, read | !csb1 | 9.389093 | 497 to 505 |
+| port 1 not selected | csb1 | 9.389093 | 506 to 514 |
+
+| Quantity | Value | How |
+|---|---|---|
+| Clock edges per cycle | 44 | 11 macros x 2 ports x 2 edges |
+| Internal power at 15.5 ns | 26.6529 mW | 44 x 9.389093 pJ / 15.5 ns |
+| Internal power in the report | 26.65291 mW | activity_power_s2b_2026-11-18/power/pw_conv1.log:24 |
+| Total in the report, tt, ss and ff | 26.8623 mW | activity_power_corners_s2b_2026-11-18/leakage/conv1_groups.txt |
+| Library conditions | 1.8 V, 25 C | library lines 25 and 26 |
+| Internal power at 1.95 V, estimate | 31.28 mW | scaled by (1.95 / 1.8)^2 |
+| Internal power at 1.60 V, estimate | 21.06 mW | scaled by (1.60 / 1.8)^2 |
+| Energy per port and clock cycle | 18.778 pJ | 2 x 9.389093 |
+
+The energy is the same in every state, so chip select does not change the reported SRAM power. What a real macro uses when it is not selected is not measured here.
