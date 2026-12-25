@@ -1,5 +1,7 @@
 # LVS canary: a planted open is caught by the signoff LVS (2026-10-02)
 
+This is the 30 ns layout so_ef854d9_eco2, not the layout of record.
+
 Does the Netgen LVS that signed off so_ef854d9_eco2 ("Circuits match uniquely.",
 23-netgen-lvs/netgen-lvs.log line 3999) report a mismatch when the layout has an open?
 
