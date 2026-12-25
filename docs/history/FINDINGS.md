@@ -325,7 +325,7 @@ All 28 runs audited. Four runs are labeled PASS:
 It survives scrutiny. The other three passed on corner selection.
 
 `canonical_v6_rszcorners` widened `TIMING_VIOLATION_CORNERS` to `['*tt*','*ss*','*ff*']`
-and failed with 7 violations across 3 corners - the most complete hold measurement in the
+and failed with 7 violations across 3 corners. This is the fullest hold measurement in the
 set. Its per-corner vector is identical to `canonical_v5_iodelay`, which gated on `*tt*`
 only and also failed. Both runs failed on violations they detected.
 
