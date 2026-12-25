@@ -88,6 +88,15 @@ the run of 2026-10-21 and 2026-10-22. The 500-image run of 2026-10-22 on the RTL
 AXI fix gives 497 of 500, the same three misses as before the fix and every digit equal
 to the golden model (docs/evidence/regression_500_2026-10-22.log).
 
+## Reset assertions
+
+docs/evidence/reset_assertions_rtl_2026-12-25/rst_asserts.sv checks the reset synchroniser. A plain `make` in tb/test_assert does not include it. This runs it on image 0:
+
+    cd tb/test_assert && make clean
+    SB_OUT=/tmp/scoreboard.json make SB_DEFS="$PWD/../../docs/evidence/reset_assertions_rtl_2026-12-25/rst_asserts.sv"
+
+With `-DCANARY_RSTLOW ` in front of the path, after another `make clean`, the run must fail with A_RSTLOW.
+
 ## Gate level
 
 tb/test_top/Makefile.gls runs the same tests on a synthesized or routed netlist under
