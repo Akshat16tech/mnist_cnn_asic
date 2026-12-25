@@ -30,7 +30,7 @@ The 9 STA corners are the tt, ss and ff cell libraries, each with min, nom and m
 4. docs/DECISIONS.md, the short decision table, then the decisions, retractions (REF) and limits (LIM) in full.
 5. docs/WAIVERS.md, what is open or bounded, with the bound.
 
-IDs such as DEC-20, LIM-03, W-SLEW and D-072 are explained in
+IDs such as DEC-20, LIM-03 and W-SLEW are explained in
 docs/GLOSSARY.md.
 
 The other pages are under docs/. Start with ARCHITECTURE, CONSTRAINTS, FLOORPLAN and HOST_INTERFACE. The working records are docs/journal and docs/evidence, and the earlier 19 ns layout is in docs/history.
@@ -39,16 +39,16 @@ The other pages are under docs/. Start with ARCHITECTURE, CONSTRAINTS, FLOORPLAN
 
 | | Value | Source |
 |---|---|---|
-| Die | 2084.08 x 2058.56 um, 11 SRAM macros, 47,448 standard cells: 22,782 taps, 615 diodes and 24,051 logic, flop, buffer and clock cells. Standard cells cover 7.3 % of the core and 16.4 % of the core outside the macros. Areas in um2: die 4,290,200, core 4,033,540, macros 2,236,010, standard cells 295,468 | final/metrics.json, RESULTS.md, FLOORPLAN.md, tap_reach_s2b_2026-11-19, D-072 |
-| Synthesis | 17,316 cells, 200,353 um2 of standard cells, 2,753 flops (Yosys 0.46) | synthesis_review_s2b_2026-11-18 |
-| Clock | 15.5 ns at 9 corners; worst setup reaches 0 at 14.7466 ns (max_ss, reg to reg). -40 C at 1.60 V is not claimed: setup closes at 16.6 ns there (DEC-21) | corner_set_s2b_2026-11-20, period_sweep_s2b_2026-11-19 |
-| Worst slack | setup +0.7534 ns (max_ss), hold +0.0643 ns (max_ff), TNS 0; hold is -0.0119 ns at max_ff with CRPR off | sta_est_9corner_s2b_2026-10-30, derate_crpr_s2b_2026-11-18 |
-| Physical checks | route, KLayout flow-deck and Magic DRC, XOR 0; antenna 0 nets and 0 pins in OpenROAD check_antennas, 615 diode_2 in the DEF; KLayout sky130A.lydrc (back-end and off-grid rules) 79,522 items, all inside the SRAM macros; LVS 24,468 devices and 24,320 nets match | drc_record_s2b_2026-11-20, lvs_transistor_s2b_2026-11-20, sram_antenna_s2b_2026-11-19 |
-| IR drop | 3.99 mV static (1.99 mV VDD + 2.00 mV VSS), ff 1.95 V, 210 core-edge sources, SRAM power from the TT library | ir_em_s2b_210_2026-11-28 |
-| Latency | 347,627 clocks, 5.3882 ms per image, 185.6 images per second | activity_power_s2b_2026-11-18 |
-| Power | 41.159 mW average at nom_tt from the switching activity of image 0, 221.77 uJ per image; the SRAMs take 26.862 mW of it, a fixed energy per clock in the SRAM library | activity_power_s2b_2026-11-18, lowpower_case_s2b_2026-11-22 |
-| Accuracy | 99.03 % on the 10,000 test images (INT8 model, same as FP32) | accuracy_fp32_10k_2026-10-28 |
-| Hold-fix cells | 2,810 | hold_attribution_s2b_2026-11-20 |
+| Die | 2084.08 x 2058.56 um, 11 SRAM macros, 47,448 standard cells: 22,782 taps, 615 diodes and 24,051 logic, flop, buffer and clock cells. Standard cells cover 7.3 % of the core and 16.4 % of the core outside the macros. Areas in um2: die 4,290,200, core 4,033,540, macros 2,236,010, standard cells 295,468 | final/metrics.json, [RESULTS.md](docs/RESULTS.md), [FLOORPLAN.md](docs/FLOORPLAN.md), [tap_reach_s2b_2026-11-19](docs/evidence/tap_reach_s2b_2026-11-19) |
+| Synthesis | 17,316 cells, 200,353 um2 of standard cells, 2,753 flops (Yosys 0.46) | [synthesis_review_s2b_2026-11-18](docs/evidence/synthesis_review_s2b_2026-11-18) |
+| Clock | 15.5 ns at 9 corners; worst setup reaches 0 at 14.7466 ns (max_ss, reg to reg). -40 C at 1.60 V is not claimed: setup closes at 16.6 ns there (DEC-21) | [corner_set_s2b_2026-11-20](docs/evidence/corner_set_s2b_2026-11-20), [period_sweep_s2b_2026-11-19](docs/evidence/period_sweep_s2b_2026-11-19) |
+| Worst slack | setup +0.7534 ns (max_ss), hold +0.0643 ns (max_ff), TNS 0; hold is -0.0119 ns at max_ff with CRPR off | [sta_est_9corner_s2b_2026-10-30](docs/evidence/sta_est_9corner_s2b_2026-10-30), [derate_crpr_s2b_2026-11-18](docs/evidence/derate_crpr_s2b_2026-11-18) |
+| Physical checks | route, KLayout flow-deck and Magic DRC, XOR 0; antenna 0 nets and 0 pins in OpenROAD check_antennas, 615 diode_2 in the DEF; KLayout sky130A.lydrc (back-end and off-grid rules) 79,522 items, all inside the SRAM macros; LVS 24,468 devices and 24,320 nets match | [drc_record_s2b_2026-11-20](docs/evidence/drc_record_s2b_2026-11-20), [lvs_transistor_s2b_2026-11-20](docs/evidence/lvs_transistor_s2b_2026-11-20), [sram_antenna_s2b_2026-11-19](docs/evidence/sram_antenna_s2b_2026-11-19) |
+| IR drop | 3.99 mV static (1.99 mV VDD + 2.00 mV VSS), ff 1.95 V, 210 core-edge sources, SRAM power from the TT library | [ir_em_s2b_210_2026-11-28](docs/evidence/ir_em_s2b_210_2026-11-28) |
+| Latency | 347,627 clocks, 5.3882 ms per image, 185.6 images per second | [activity_power_s2b_2026-11-18](docs/evidence/activity_power_s2b_2026-11-18) |
+| Power | 41.159 mW average at nom_tt from the switching activity of image 0, 221.77 uJ per image; the SRAMs take 26.862 mW of it, a fixed energy per clock in the SRAM library | [activity_power_s2b_2026-11-18](docs/evidence/activity_power_s2b_2026-11-18), [lowpower_case_s2b_2026-11-22](docs/evidence/lowpower_case_s2b_2026-11-22) |
+| Accuracy | 99.03 % on the 10,000 test images (INT8 model, same as FP32) | [accuracy_fp32_10k_2026-10-28](docs/evidence/accuracy_fp32_10k_2026-10-28) |
+| Hold-fix cells | 2,810 | [hold_attribution_s2b_2026-11-20](docs/evidence/hold_attribution_s2b_2026-11-20) |
 
 ![s2b layout with the 11 SRAMs labelled](docs/figures/img_gds_labelled_s2b.png)
 
@@ -68,10 +68,10 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 
 ## Design decisions
 
-- The weights started as a ROM in logic, and detailed routing never converged. Moving them into two SRAM banks cut routing demand by 79.1 % on the same die. Global-route overflow was 35,759 in a 5-iteration probe of the earlier nine-macro placement (grt_probe_fp_base_2026-09-25) and 0 with the banks (D-030, DEC-02).
+- The weights started as a ROM in logic, and detailed routing never converged. Moving them into two SRAM banks cut routing demand by 79.1 % on the same die. Global-route overflow was 35,759 in a 5-iteration probe of the earlier nine-macro placement (grt_probe_fp_base_2026-09-25) and 0 with the banks (DEC-02).
 - At 19 ns, narrower dies on a 3 x 4 macro grid failed hold by 0.0276 ns at 1,900 um and 0.053 ns at 1,750 um, with 40 and 39 SRAM output pins over max-cap; 1,650 um did not place. The ring of SRAMs on the die edges met setup and hold with nominal 40 um channels (34.98 to 43.14 um between the side SRAMs). A 10 um macro halo instead of 20 took max-cap from 38 pins to 0.
-- I calibrated pre-route RC to extraction after 246 slew violations showed up only after routing. The tech LEF wire capacitance was low by a median 2.01x (D-032).
-- The hold margin at global route is the lever on hold cells. In the 19 ns runs behind this choice, 0.1 ns gave 871 fewer hold cells than 0.2 ns (2,397 against 3,268), but hold failed at the ff corners after the antenna ECO; 0.15 is the setting of record (D-077).
+- I calibrated pre-route RC to extraction after 246 slew violations showed up only after routing. The tech LEF wire capacitance was low by a median 2.01x.
+- The hold margin at global route is the lever on hold cells. In the 19 ns runs behind this choice, 0.1 ns gave 871 fewer hold cells than 0.2 ns (2,397 against 3,268), but hold failed at the ff corners after the antenna ECO; 0.15 is the setting of record.
 - The post-route ECO on the 15.5 ns run ends with two antenna repair passes, which took the nets over the limit in OpenROAD check_antennas from 47 to 0. It keeps all 220 SRAM address pins under 0.077 ns of slew; the 0.04 ns SRAM table limit is still exceeded at the ss and tt corners (W-SLEW); the ECO is replayed by one script and checked by equivalence and LVS (eco_chain_s2b_2026-11-17).
 
 ## How it was checked
@@ -85,10 +85,10 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 
 - Global routing ran optimistic until run 9. GRT_ADJUSTMENT was 0.05, and raising it to 0.3 changed nothing on the metal layers, because the PDK's per-layer adjustments override it. Setting GRT_LAYER_ADJUSTMENTS to 0.3 on met1 to met5 is what reaches the metal layers (LIM-04).
 - OpenLane's checkers skipped corners whose names did not match their pattern, so violations at those corners were never reported: runs with 24 and 21 hold violations passed while runs with 3 failed (docs/upstream/openlane_checker_corner_wildcards.md). scripts/checks/checker_audit.py now checks every corner. The max-cap and max-slew checkers still match no corner with their default setting.
-- Magic's GDS put the die boundary at twice the real size because from 8.3.606 Magic reads the FIXED_BBOX property in lambda and the flow's scripts double it. Magic is pinned to 8.3.489 (D-050, D-062).
+- Magic's GDS put the die boundary at twice the real size because from 8.3.606 Magic reads the FIXED_BBOX property in lambda and the flow's scripts double it. Magic is pinned to 8.3.489.
 - test_pool failed 3 of its 5 tests after the requantizer was pipelined. Its monitor filed writes by FSM state and lost the last two writes of each conv layer, which land after the state changes. The RTL was right; I fixed the monitor.
 - The AXI slave dropped a write when AW and W came in different cycles, and a new read could overwrite a pending one. The fix adds 38 flops and is in the layout of record; the protocol monitor passes on it and fails on the old slave.
-- The CI synthesis check had never passed on GitHub: GitHub's Node runtime cannot start inside the OpenLane image. The workflow now checks out on the host and runs the tools in the image. D-070 records run 39658578253 as passed on GitHub on 2026-10-22. The workflow changed on 2026-12-05 (dce0c19) and has not run since; the repo has no remote now.
+- The CI synthesis check had never passed on GitHub: GitHub's Node runtime cannot start inside the OpenLane image. The workflow now checks out on the host and runs the tools in the image. The debug journal records run 39658578253 as passed on GitHub on 2026-10-22. The workflow changed on 2026-12-05 (dce0c19) and has not run since; the repo has no remote now.
 
 ## Other results
 
@@ -104,7 +104,7 @@ The host writes the 784 pixels, starts the run and streams all 14,344 weight byt
 3. No crosstalk-aware timing. Doubling all coupling capacitance takes setup to -0.7838 ns and hold to -0.1283 ns at max_ss (si_coupling_s2b_2026-11-19/README.md:22). That hold path starts at the input s_araddr[0].
 4. No dynamic IR analysis, and the static run uses default activity instead of simulated switching. A lumped estimate gives a droop of 6.85 to 52.62 mV per clock edge with grid resistance, and 72.28 mV with no refill, over the 60 mV share (droop_s2b_2026-12-22).
 5. All 220 SRAM address pins exceed the vendor's 0.04 ns slew table (worst 0.0689 ns). The tables are flat across slew, so this is waived with a bound (W-SLEW in docs/WAIVERS.md).
-6. The clock pin sits at the north-edge corner, so the root net is about 2,000 um; moving it above the root buffer moved the mean flop clock arrival by about 0.01 ns at most (D-074). SRAM clock-pin slew is 0.5164 ns at max_ss, over the SRAM Liberty default_max_transition of 0.5 ns on 2 of 22 pins (W-CLKSLEW) and over a 0.35 ns target that was never given to the flow (clock_record_s2b_2026-11-20).
+6. The clock pin sits at the north-edge corner, so the root net is about 2,000 um; moving it above the root buffer moved the mean flop clock arrival by about 0.01 ns at most. SRAM clock-pin slew is 0.5164 ns at max_ss, over the SRAM Liberty default_max_transition of 0.5 ns on 2 of 22 pins (W-CLKSLEW) and over a 0.35 ns target that was never given to the flow (clock_record_s2b_2026-11-20).
 7. No clock gating. The 11 SRAMs draw 26.862 mW whatever the chip select, 55.2 % of the vectorless total, 26.6529 mW of it clock-pin energy (lowpower_case_s2b_2026-11-22). The SRAM figure comes from the TT 1.8 V library.
 8. One clock and one supply. The AXI host must run on the same clock; there is no CDC. The input delay is a fixed 6.0 ns against a virtual host clock. The block has no clock source of its own: the 0.10 ns of jitter inside the 0.5 ns setup uncertainty is assumed, not measured (clock_uncertainty_basis_2026-11-19).
 9. This is a block: no pads, no metal fill (minimum density not checked), no scan or other DFT, no tape-out.
