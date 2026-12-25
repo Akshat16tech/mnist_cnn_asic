@@ -67,7 +67,7 @@ jobs:
             "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2  t10k-labels-idx1-ubyte" | sha256sum -c -
           echo "MNIST_DATA_DIR=$D" >> "$GITHUB_ENV"
       - name: Unit and block tests
-        run: bash scripts/ci/run_unit_tests.sh tb/test_mac tb/test_mac_unit tb/test_axi tb/test_weight_buffer tb/test_conv tb/test_fc tb/test_pool
+        run: bash scripts/ci/run_unit_tests.sh tb/test_mac tb/test_mac_unit tb/test_axi tb/test_weight_buffer tb/test_conv tb/test_fc tb/test_pool tb/test_assert
       - name: Five MNIST images end to end
         env:
           N_IMAGES: "5"
