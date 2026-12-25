@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S38 have none. The scripts of S12 to S38 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S42 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S42 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
@@ -42,6 +42,10 @@ Made with matplotlib from the run files named per row. S1 to S10 each have a che
 | S36 | fig_cell_mix_s2b.png | 0dc3bc1632859c47 | the 176,836 cells of the final layout by kind | via_counts_s2b_2026-11-18/count.txt; power_breakdown_s2b_2026-11-18/groups.txt | fig_cell_mix_s2b.py (deb677e1261163e6) | no separate check script |
 | S37 | fig_sram_map_s2b.png | 7c02f44ca4433623 | the 11 SRAMs at their DEF positions and the bytes each controller phase writes into them | p119_final_t1550_s2b final/def (not in git); FLOORPLAN.md, Macros; ARCHITECTURE.md, Memory map per phase | fig_sram_map_s2b.py (c21b52f117e3bdf0) | no separate check script |
 | S38 | fig_qor_history.png | 2160eb561adec172 | setup slack, standard-cell area and cell count of the routed runs, 30 ns to 15.5 ns | analysis/qor/qor.csv | fig_qor_history.py (2bc9b11bd5ff6cf8) | no separate check script |
+| S39 | fig_power_breakdown_s2b.png | f0c8a62ab1d6c543 | power by cell group and by power type at nom_tt: without simulated activity, with the data held, and in seven phases of image 0 | pw_*.log of activity_power_s2b_2026-11-18 and activity_power_phases_s2b_2026-11-21; lowpower_idle_s2b_2026-11-21/idle.log | fig_power_split_s2b.py (263846b27b29eb12) | Python, from Script A5 tables (checks/fig_data.sh) |
+| S40 | fig_energy_phase_s2b.png | f8966f1ede809f5d | energy, clocks and power of each phase at nom_tt, 221.774 uJ from start to done; the pixel load is not included | activity_power_phases_s2b_2026-11-21/energy.txt | fig_power_split_s2b.py (263846b27b29eb12) | Python, from Script A5 tables (checks/fig_data.sh) |
+| S41 | fig_power_fixed_data_s2b.png | a5150f85ce4608c1 | power of the conv1 window with the data held and the part the data adds, at three corners; SRAM at the TT library | power_checks_s2b_2026-12-15; lowpower_idle_s2b_2026-11-21; activity_power_corners_s2b_2026-11-18 | fig_power_split_s2b.py (263846b27b29eb12) | Python, from Script A5 tables (checks/fig_data.sh) |
+| S42 | fig_sram_power_ports_s2b.png | 34a9fac6b6942758 | SRAM internal power by phase with every port charged, and with only the selected ports charged; that a port which is not selected costs nothing is assumed, not measured | sram_port_counts_s2b_2026-12-25/totals_0.txt | fig_power_split_s2b.py (263846b27b29eb12) | Python, from Script A5 tables (checks/fig_data.sh) |
 
 analysis/qor/qor_trend.png (b3a15bb8b56aefc9) has no row here; scripts/report/qor_trend.py draws it from analysis/qor/qor.csv.
 
