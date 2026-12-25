@@ -44,3 +44,5 @@ the transfer phase itself was not windowed.
 - SRAM power is the vendor library model; real SRAM power with chip select low is likely lower.
 - The netlist is flat, so the split is by power group (macros, sequential, clock tree, combinational), not by RTL module.
 - The testbench's status polling and weight streaming are part of the activity, as with a real host.
+
+Correction, 2026-12-25: this was a unit-delay simulation (-DUNIT_DELAY=#1, REF-06 in docs/DECISIONS.md). Lines 3 and 41 call it zero-delay. One time unit per cell is not real cell timing, so any glitches in it say nothing about glitch power.
