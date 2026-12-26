@@ -794,6 +794,14 @@ version.
 I had no written rule. I adopted an ECO when DRC, LVS and antenna were 0, setup and
 hold met at the 9 corners, and equivalence passed.
 
+## DEC-25  The present layout stays, and how its limits were ranked
+
+The layout of record is signed off for what it claims. At the 9 PDK corners and 15.5 ns, setup is +0.7534 ns (max_ss), hold is +0.0643 ns (max_ff) and TNS is 0. Route DRC, Magic DRC and the KLayout flow deck give 0 with the SRAMs excluded or read as abstracts, LVS matches with the SRAMs compared by pins, and antenna is 0. The full KLayout deck gives 79,522 items, all inside the OpenRAM cells (W-DRC-SRAM). With SDF at max_ss, 500 of 500 images give the INT8 digit.
+
+The results outside that set are ranked by whether they would stop a chip from working, and not by size. Hold comes first, because a longer period does not change it: with all coupling doubled it goes from +0.1748 to -0.1283 ns at max_ss. Cold hold, at -40 C and 1.60 V, is -0.2849 ns with the host latency of the SDC and +0.8136 ns with the latency measured on the cold tree, so a parent chip must supply a clock that tracks the block's. Cold setup is -1.0869 ns and closes at 16.6 ns. At 1.40 V, below the signoff set, setup is -5.2999 ns and operation is not claimed.
+
+15.5 ns stays. 16.6 ns is a 7.1 % longer period, 64.5 to 60.2 MHz, in every condition to cover one corner outside the signoff set. The layout stays frozen as well (DEC-14), because a change to it reopens STA, DRC, LVS and gate-level simulation. The limits are stated, and their fixes go to the next revision (docs/REDESIGN.md).
+
 ## LIM-01  The flow times the SRAM with TT data at every corner
 
 `sky130_sram_macros` ships exactly one Liberty file for the macro,
