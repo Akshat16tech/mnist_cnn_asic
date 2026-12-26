@@ -1,0 +1,70 @@
+* sky130_fd_sc_hd__dlygate4sd3_1, 9 points of the Liberty table, tt 25 C 1.80 V, linear input ramp
+.lib /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice
+.temp 25
+Vdd vdd 0 1.8
+Va0 a0 0 pulse(0 1.8 2n 0.016667n 0.016667n 14n 60n)
+Xd0 a0 0 0 vdd vdd x0 sky130_fd_sc_hd__dlygate4sd3_1
+Cl0 x0 0 0.0005000p
+.meas tran dr0 trig v(a0) val=0.9 rise=1 targ v(x0) val=0.9 rise=1
+.meas tran df0 trig v(a0) val=0.9 fall=1 targ v(x0) val=0.9 fall=1
+.meas tran sr0 trig v(x0) val=0.36 rise=1 targ v(x0) val=1.44 rise=1
+.meas tran sf0 trig v(x0) val=1.44 fall=1 targ v(x0) val=0.36 fall=1
+Va1 a1 0 pulse(0 1.8 2n 0.016667n 0.016667n 14n 60n)
+Xd1 a1 0 0 vdd vdd x1 sky130_fd_sc_hd__dlygate4sd3_1
+Cl1 x1 0 0.0087958p
+.meas tran dr1 trig v(a1) val=0.9 rise=1 targ v(x1) val=0.9 rise=1
+.meas tran df1 trig v(a1) val=0.9 fall=1 targ v(x1) val=0.9 fall=1
+.meas tran sr1 trig v(x1) val=0.36 rise=1 targ v(x1) val=1.44 rise=1
+.meas tran sf1 trig v(x1) val=1.44 fall=1 targ v(x1) val=0.36 fall=1
+Va2 a2 0 pulse(0 1.8 2n 0.016667n 0.016667n 14n 60n)
+Xd2 a2 0 0 vdd vdd x2 sky130_fd_sc_hd__dlygate4sd3_1
+Cl2 x2 0 0.0594954p
+.meas tran dr2 trig v(a2) val=0.9 rise=1 targ v(x2) val=0.9 rise=1
+.meas tran df2 trig v(a2) val=0.9 fall=1 targ v(x2) val=0.9 fall=1
+.meas tran sr2 trig v(x2) val=0.36 rise=1 targ v(x2) val=1.44 rise=1
+.meas tran sf2 trig v(x2) val=1.44 fall=1 targ v(x2) val=0.36 fall=1
+Va3 a3 0 pulse(0 1.8 2n 0.204123n 0.204123n 14n 60n)
+Xd3 a3 0 0 vdd vdd x3 sky130_fd_sc_hd__dlygate4sd3_1
+Cl3 x3 0 0.0005000p
+.meas tran dr3 trig v(a3) val=0.9 rise=1 targ v(x3) val=0.9 rise=1
+.meas tran df3 trig v(a3) val=0.9 fall=1 targ v(x3) val=0.9 fall=1
+.meas tran sr3 trig v(x3) val=0.36 rise=1 targ v(x3) val=1.44 rise=1
+.meas tran sf3 trig v(x3) val=1.44 fall=1 targ v(x3) val=0.36 fall=1
+Va4 a4 0 pulse(0 1.8 2n 0.204123n 0.204123n 14n 60n)
+Xd4 a4 0 0 vdd vdd x4 sky130_fd_sc_hd__dlygate4sd3_1
+Cl4 x4 0 0.0087958p
+.meas tran dr4 trig v(a4) val=0.9 rise=1 targ v(x4) val=0.9 rise=1
+.meas tran df4 trig v(a4) val=0.9 fall=1 targ v(x4) val=0.9 fall=1
+.meas tran sr4 trig v(x4) val=0.36 rise=1 targ v(x4) val=1.44 rise=1
+.meas tran sf4 trig v(x4) val=1.44 fall=1 targ v(x4) val=0.36 fall=1
+Va5 a5 0 pulse(0 1.8 2n 0.204123n 0.204123n 14n 60n)
+Xd5 a5 0 0 vdd vdd x5 sky130_fd_sc_hd__dlygate4sd3_1
+Cl5 x5 0 0.0594954p
+.meas tran dr5 trig v(a5) val=0.9 rise=1 targ v(x5) val=0.9 rise=1
+.meas tran df5 trig v(a5) val=0.9 fall=1 targ v(x5) val=0.9 fall=1
+.meas tran sr5 trig v(x5) val=0.36 rise=1 targ v(x5) val=1.44 rise=1
+.meas tran sf5 trig v(x5) val=1.44 fall=1 targ v(x5) val=0.36 fall=1
+Va6 a6 0 pulse(0 1.8 2n 1.084572n 1.084572n 14n 60n)
+Xd6 a6 0 0 vdd vdd x6 sky130_fd_sc_hd__dlygate4sd3_1
+Cl6 x6 0 0.0005000p
+.meas tran dr6 trig v(a6) val=0.9 rise=1 targ v(x6) val=0.9 rise=1
+.meas tran df6 trig v(a6) val=0.9 fall=1 targ v(x6) val=0.9 fall=1
+.meas tran sr6 trig v(x6) val=0.36 rise=1 targ v(x6) val=1.44 rise=1
+.meas tran sf6 trig v(x6) val=1.44 fall=1 targ v(x6) val=0.36 fall=1
+Va7 a7 0 pulse(0 1.8 2n 1.084572n 1.084572n 14n 60n)
+Xd7 a7 0 0 vdd vdd x7 sky130_fd_sc_hd__dlygate4sd3_1
+Cl7 x7 0 0.0087958p
+.meas tran dr7 trig v(a7) val=0.9 rise=1 targ v(x7) val=0.9 rise=1
+.meas tran df7 trig v(a7) val=0.9 fall=1 targ v(x7) val=0.9 fall=1
+.meas tran sr7 trig v(x7) val=0.36 rise=1 targ v(x7) val=1.44 rise=1
+.meas tran sf7 trig v(x7) val=1.44 fall=1 targ v(x7) val=0.36 fall=1
+Va8 a8 0 pulse(0 1.8 2n 1.084572n 1.084572n 14n 60n)
+Xd8 a8 0 0 vdd vdd x8 sky130_fd_sc_hd__dlygate4sd3_1
+Cl8 x8 0 0.0594954p
+.meas tran dr8 trig v(a8) val=0.9 rise=1 targ v(x8) val=0.9 rise=1
+.meas tran df8 trig v(a8) val=0.9 fall=1 targ v(x8) val=0.9 fall=1
+.meas tran sr8 trig v(x8) val=0.36 rise=1 targ v(x8) val=1.44 rise=1
+.meas tran sf8 trig v(x8) val=1.44 fall=1 targ v(x8) val=0.36 fall=1
+.tran 2p 40n
+.end
