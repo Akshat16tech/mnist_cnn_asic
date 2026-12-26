@@ -31,3 +31,5 @@ Against the earlier 224-source model (1.789 mV VDD, clkload108; 1.733 mV VSS, fa
 Both error reports of every run are empty and PSM-0040 reports every shape of each net connected. Each net took about 33 s. docs/figures/check_ir.py passes on run 2 (docs/figures/checks/check_ir_s2b.txt). The voltage and EM CSV files are not committed; EXTERNAL.txt lists their sha256 for all five runs, with run 2 last.
 
 Not covered: the EM limit check for this model (em_limits_s2b_2026-11-19 used the 224-source EM files), currents from real switching activity, and dynamic drop.
+
+Correction (2026-12-26): the title places all 210 sources at the core edge. 200 are at the strap ends on the two edges and 10 are further in. The IR numbers are unchanged.

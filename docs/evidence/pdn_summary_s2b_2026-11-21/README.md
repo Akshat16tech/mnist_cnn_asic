@@ -37,3 +37,4 @@ Grid census (pdn_census.tcl on the final odb, pdn_census.log): area of each powe
 - Rail stacks (met1 to met4, one via of each type per stack): 7,680 on VDD and 7,609 on VSS, all away from the SRAMs.
 - SRAM hookup: 494 met4-to-met5 vias sit on the 11 SRAMs, 242 on VDD and 252 on VSS, about 22 per macro per net; 1,084 VDD and 1,070 VSS met4-to-met5 vias are away from them.
 - Halos: no power via of any kind has its centre inside a 10 um halo; inside an SRAM outline the only power vias are met4 to met5.
+- Correction (2026-12-26): of the 210 sources named above, 200 are at the strap ends on the two edges and 10 are further in. The IR numbers are unchanged.
