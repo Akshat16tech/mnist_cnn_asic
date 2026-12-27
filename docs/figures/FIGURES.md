@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S68 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S68 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S70 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S68 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 Each figure is in the folder of its flow phase. The number in front of the name runs from the overview to the detail. The scripts keep the name without the number: a rerun writes to `docs/figures/<plain name>` and is moved by hand.
 
@@ -83,6 +83,8 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 | S44 | 07_routing/06_fig_diode_map_s2b.png | 0f1077f2da2966d9 | the 615 antenna diodes by the highest routing layer of the net each one protects: 244 met2, 248 met3, 119 met4, 4 met5 | p119_final_t1550_s2b final/def (not in git) | fig_diode_map_s2b.py (8ae38728359e695f), deflib.py (b495da16bef91edb) | no separate check script |
 | S48 | 07_routing/07_fig_channel_zoom_s2b.png | c55f5083c37d11df | routing in the 34.98 um channel between feature SRAM 2 and 3, horizontal and vertical layers | p119_final_t1550_s2b final/def (not in git) | fig_channel_zoom_s2b.py (8bd89753859430f5), deflib.py (b495da16bef91edb) | no separate check script |
 | S68 | 07_routing/08_fig_eco_map_s2b.png | 7eb5b79797cbc9d1 | cells the post-route ECO resized or added, on the die: 193 address drivers and 22 other drivers resized, 121 buffers added at SRAM address pins and 73 for slew | eco_map_s2b_2026-12-27/cells.tsv | fig_eco_map_s2b.py (43261095bc4acd78) | no separate check script; the script stops if a count differs from the ECO log |
+| S69 | 08_timing/12_fig_domains.svg | 28f675e673013118 | clock and reset domains of mnist_cnn_top with the host boundary, drawn by hand | rtl/control/rst_sync.v, rtl/top/mnist_cnn_top.v, rtl/memory, and the final netlist for _29161_, hold148 and _29162_ | none, hand-written SVG | the 28 flops without reset counted in rtl/memory |
+| S70 | 08_timing/13_fig_reset_crossings.svg | c9ded04be4b41974 | reset assertion and release against clk, drawn by hand, not a simulation | rtl/control/rst_sync.v | none, hand-written SVG | reset_sweep_s2b_2026-12-25 has the release edge |
 
 ## 08_timing
 

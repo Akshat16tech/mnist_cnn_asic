@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <rect width="960" height="430" fill="#fff"/>
+  <text x="20" y="30" font-weight="bold">Reset asserted and released at arbitrary times, as the RTL behaves</text>
+  <g font-family="Courier New, monospace"><text x="20" y="80">clk</text><text x="20" y="140">rst</text><text x="20" y="194">sync_ff[0]</text><text x="20" y="212">(_29161_)</text><text x="20" y="260">rst_synced</text><text x="20" y="320">other flops</text></g>
+  <path d="M130 85V65H180V85H230V65H280V85H330V65H380V85H430V65H480V85H530V65H580V85H630V65H680V85H730V65H780V85H830V65H880V85H930" fill="none" stroke="#222" stroke-width="1.5"/>
+  <g stroke="#bbb" stroke-dasharray="3 4"><path d="M230 60V335M330 60V335M430 60V335M530 60V335M630 60V335M730 60V335M830 60V335"/></g>
+  <path d="M130 145H290V125H490V145H930" fill="none" stroke="#b03020" stroke-width="2"/>
+  <path d="M130 205H292V185H530V205H930" fill="none" stroke="#222" stroke-width="2"/>
+  <path d="M130 265H292V245H630V265H930" fill="none" stroke="#b03020" stroke-width="2"/>
+  <rect x="130" y="305" width="200" height="22" fill="#e8f0f8" stroke="#222"/><text x="230" y="321" text-anchor="middle">running</text>
+  <rect x="330" y="305" width="100" height="22" fill="#fae6e2" stroke="#222"/><text x="380" y="321" text-anchor="middle">unsafe</text>
+  <rect x="430" y="305" width="200" height="22" fill="#fff" stroke="#222"/><text x="530" y="321" text-anchor="middle">reset values</text>
+  <rect x="630" y="305" width="300" height="22" fill="#e8f0f8" stroke="#222"/><text x="780" y="321" text-anchor="middle">out of reset</text>
+  <g font-size="13"><text x="330" y="352">A</text><text x="530" y="352">B</text><text x="630" y="352">C</text>
+  <text x="20" y="378">A: first edge after rst rises. rst_synced can change inside the setup or hold window of every flop it feeds.</text>
+  <text x="20" y="398">B: first edge after release. Only _29161_ has D and Q different, so only it can go metastable here.</text>
+  <text x="20" y="418">C: second edge. rst_synced falls after it, so this edge still resets every flop, whatever A left behind.</text></g>
+</svg>
