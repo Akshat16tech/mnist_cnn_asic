@@ -12,6 +12,7 @@ The routed netlist was simulated with the delays of the final layout. At the slo
 | SDF | max_ss | 500 | 500 match, 0 violations | cells, SRAM setup and hold ([gls_sdf_500_max_ss_s2b_2026-12](../evidence/gls_sdf_500_max_ss_s2b_2026-12)) |
 | SDF | min_ff | 500 | 500 match, image 180 in interpreted mode, 0 violations | cells ([gls_sdf_500_s2b_2026-12-04](../evidence/gls_sdf_500_s2b_2026-12-04), [gls_sdf_img180_interp_s2b_2026-12-21](../evidence/gls_sdf_img180_interp_s2b_2026-12-21)) |
 | SDF | both | 20 at each | 40 of 40 match | cells, SRAM and reset ([gls_sdf_sram_sample_s2b_2026-12-05](../evidence/gls_sdf_sram_sample_s2b_2026-12-05)) |
+| SDF | min_ff | 4 | 4 match, 0 violations | cells, SRAM setup and hold, with the SRAM read delay ([gls_sdf_minff_delay_s2b_2026-12-27](../evidence/gls_sdf_minff_delay_s2b_2026-12-27)) |
 
 The INT8 model itself reads 3 of these 500 images wrong, 340, 449 and 460, and the netlist repeats its answer there. The simulated netlist is the final one with 22 names changed for the simulator ([gls_inputs_s2b_2026-12-25](../evidence/gls_inputs_s2b_2026-12-25)).
 

@@ -111,7 +111,7 @@ Runs recorded as zero-delay before 2026-10-21 used the same setting (DECISIONS.m
 REF-06). A synthesis-netlist run takes about 29 minutes per image
 (docs/evidence/gls_2d81b63/gls_10img_results.txt).
 
-Timing simulation with SDF covers images 0 to 499 at max_ss and at min_ff, and every digit equals the INT8 model. The max_ss set checks the standard cells and the SRAM setup and hold, applies the SRAM read delay of the SDF and reports 0 violations. The min_ff set checks the standard cells alone, with 0 violations. A 40-run sample adds the SRAM and reset checks at both corners: 0 violations on the SRAMs, and 4 reset-release reports in each min_ff run, which are simulator errors (W-GLS-RST).
+Timing simulation with SDF covers images 0 to 499 at max_ss and at min_ff, and every digit equals the INT8 model. The max_ss set checks the standard cells and the SRAM setup and hold, applies the SRAM read delay of the SDF and reports 0 violations. The min_ff set checks the standard cells alone, with 0 violations. Four images at min_ff ran again with the SRAM checks and the read delay, also with 0 violations. A 40-run sample adds the SRAM and reset checks at both corners: 0 violations on the SRAMs, and 4 reset-release reports in each min_ff run, which are simulator errors (W-GLS-RST).
 
 | Runs | Corner | Images | Match | Cell checks | SRAM checks | Reset checks | SRAM read delay from the SDF | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -120,6 +120,7 @@ Timing simulation with SDF covers images 0 to 499 at max_ss and at min_ff, and e
 | SDF, earlier set | max_ss | 500 | 500 | yes | no | no | no | gls_sdf_500_s2b_2026-12-04, replaced by the final set |
 | SDF | min_ff | 500 | 500 | yes | no | no | no | gls_sdf_500_s2b_2026-12-04, image 180 in gls_sdf_img180_interp_s2b_2026-12-21 |
 | SDF, sample | max_ss and min_ff | 20 at each | 40 of 40 | yes | yes | yes, 4 simulator errors per min_ff run | no | gls_sdf_sram_sample_s2b_2026-12-05 |
+| SDF, with the read delay | min_ff | 4 | 4 | yes | yes | not usable | yes, typical | gls_sdf_minff_delay_s2b_2026-12-27 |
 
 The simulated netlist e76b4211ceb53944 is the final netlist 23871c2910780f15 with 22 names changed (gls_inputs_s2b_2026-12-25). The typical SRAM read delay is 0.394 ns; image 0 still matches at 3.55 ns and fails at 4.73 ns (gls_sram_read_delay_2026-12-21). The SDF sets that do not apply it read the SRAM at the 3 ns fixed in their models, inside that 3.55 ns (gls_sram_model_delay_s2b_2026-12-27). The compiled simulator crashes on image 180 at min_ff (gls_cvc_crash_img180_2026-11-29), so that image ran in interpreted mode. The sets without SRAM and reset checks left 2,340 SDF entries unmatched at each corner, 2,332 of them on the SRAM model and 8 on the two reset flops (gls_sdf_checks_s2b_2026-12-04). In the 500-image set, both 50-image sets and the 40-run sample, the testbench holds the flop _29394_ (base_r[0]) at 0 for five clocks under reset, because the simulator cannot clear its power-up X (gls_sdf_50img_s2b_2026-11-23).
 Equivalence of the synthesis netlist to the RTL is

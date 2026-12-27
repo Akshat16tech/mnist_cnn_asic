@@ -156,6 +156,7 @@ Evidence: stage_slack_correlation_s2b_2026-11-20. All rows are at tt, 25 C, 1.80
 | s2b final netlist, SDF at min_ff (gls_sdf_500_s2b_2026-12-04, gls_sdf_img180_interp_s2b_2026-12-21) | 500 (0 to 499) | 497 | 500 of 500, image 180 in interpreted mode, 0 X reads, 0 violations of the standard-cell checks; SRAM checks, reset checks and the SRAM read delay of the SDF not applied |
 | s2b final netlist, SDF with SRAM and reset checks applied (gls_sdf_sram_sample_s2b_2026-12-05) | 20 (0, 1, 2, 40, 78, 117, 155, 180, 193, 231, 270, 308, 340, 346, 384, 423, 449, 460, 461, 499) | - | 40 of 40 across max_ss and min_ff, 0 X reads, 0 violations of the SRAM checks; max_ss 0 timing violations; min_ff 4 reports per run on the reset synchroniser, all simulator errors (W-GLS-RST); the SRAM read delay of the SDF not applied |
 | s2b final netlist, SDF at max_ss with SRAM checks and SRAM read delay applied (gls_sdf_500_max_ss_s2b_2026-12) | 500 (0 to 499) | 497 | 500 of 500, 0 X reads, 0 timing violations |
+| s2b final netlist, SDF at min_ff with SRAM checks and SRAM read delay applied (gls_sdf_minff_delay_s2b_2026-12-27) | 4 (0, 340, 449, 460) | 1 | 4 of 4, 0 X reads, 0 timing violations |
 
 The three label misses (340, 449, 460) are errors of the INT8 model, so 497 of the 500 equal the label. A 12 ns clock gives 71,046 violations of the standard-cell checks (gls_sdf_s2b_2026-11-03). Two SRAM setup limits raised to 15 ns give 13,894, all on SRAM checks (gls_sdf_checks_s2b_2026-12-04).
 
@@ -321,4 +322,4 @@ README.md lists the limits, highest risk first. The numbered list below has its 
 
 One more applies here:
 
-- Gate-level timing simulation covers images 0 to 499 of the 10,000 at max_ss and at min_ff. SRAM setup and hold checks ran on all 500 at max_ss and on 20 images at each corner in the sample; the other min_ff runs had none. The SRAM read delay of the SDF is applied in the 500-image max_ss set alone, at its typical value. The 4-image, 50-image and min_ff sets and the sample read the SRAM at the 3 ns fixed in their models, inside the 3.55 ns at which image 0 still matches at max_ss (gls_sram_model_delay_s2b_2026-12-27).
+- Gate-level timing simulation covers images 0 to 499 of the 10,000 at max_ss and at min_ff. SRAM setup and hold checks ran on all 500 at max_ss and on 20 images at each corner in the sample, and on 4 images at min_ff in a later set; the other min_ff runs had none. The SRAM read delay of the SDF is applied in the 500-image max_ss set and in that later min_ff set, at its typical value. The older 4-image, 50-image and 500-image min_ff sets and the sample read the SRAM at the 3 ns fixed in their models, inside the 3.55 ns at which image 0 still matches at max_ss (gls_sram_model_delay_s2b_2026-12-27).
