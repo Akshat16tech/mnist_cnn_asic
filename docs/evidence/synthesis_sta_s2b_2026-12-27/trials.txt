@@ -1,0 +1,18 @@
+base, run p119_final_t1550
+  netlist sha256 a0bf2e0802fbd65d73d072c6bb7d262766c2a20e99fb0e9b5c4d8b1e5b3dc1ec
+  instances 17316, area 200353.4048 um2
+  nom_ss_100C_1v60 setup -22.6414 ns, setup TNS -28313.3512 ns, hold 0.4235 ns
+  nom_tt_025C_1v80 setup -12.8133 ns, setup TNS -19315.3634 ns, hold 0.0958 ns
+  nom_ff_n40C_1v95 setup -4.2208 ns, setup TNS -5282.4090 ns, hold -0.0207 ns
+SYNTH_SIZING, run synth_trial_v1_sizing
+  netlist sha256 e852098d9d4df7cd169cd5f2ffd8d2d27230aad2823570303688d821a9bca9a1
+  instances 17316, area 200435.9840 um2
+  nom_ss_100C_1v60 setup -4.8941 ns, setup TNS -2381.1363 ns, hold 0.4235 ns
+  nom_tt_025C_1v80 setup 2.5283 ns, setup TNS 0.0000 ns, hold 0.0958 ns
+  nom_ff_n40C_1v95 setup 4.9237 ns, setup TNS 0.0000 ns, hold -0.0207 ns
+SYNTH_ABC_BUFFERING, run synth_trial_v2_abcbuf
+  netlist sha256 dc8525d7e5bc8d15ff45566363ffbd8ac2a82296f6de685ec56399c704e42960
+  instances 17756, area 202960.9056 um2
+  nom_ss_100C_1v60 setup -3.8782 ns, setup TNS -84.5978 ns, hold 0.4235 ns
+  nom_tt_025C_1v80 setup 4.4884 ns, setup TNS 0.0000 ns, hold 0.0958 ns
+  nom_ff_n40C_1v95 setup 4.9809 ns, setup TNS 0.0000 ns, hold -0.0207 ns
