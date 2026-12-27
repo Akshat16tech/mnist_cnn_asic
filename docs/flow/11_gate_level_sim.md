@@ -17,7 +17,7 @@ The INT8 model itself reads 3 of these 500 images wrong, 340, 449 and 460, and t
 
 ## The SRAM delay that was not applied
 
-An earlier set of 500 images also matched. Reading the simulator's warnings later showed that the SRAM model of that set did not take the read delay from the SDF. The model was changed (commit 483523b) and the 500 images were run again. The result above is from the second set.
+An earlier set of 500 images also matched. Reading the simulator's warnings later showed that the SRAM model of that set did not take the read delay from the SDF. It read at the 3 ns fixed in the model, which is inside the 3.55 ns at which image 0 still matches ([gls_sram_model_delay_s2b_2026-12-27](../evidence/gls_sram_model_delay_s2b_2026-12-27)). The model was changed (commit 483523b) and the 500 images were run again. The result above is from the second set.
 
 The delay is the typical 0.394 ns, as the flow writes it, and not the 0.760 ns scaled to the slow corner. To see whether that matters, the delay was raised on image 0 until it broke. The digit is still right at 3.55 ns and wrong at 4.73 ns, so the slow value is far inside the working range ([gls_sram_read_delay_2026-12-21](../evidence/gls_sram_read_delay_2026-12-21)).
 
