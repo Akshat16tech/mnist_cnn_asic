@@ -41,14 +41,15 @@ Paths are in the run folder p119_final_t1550_s2b unless the row names another pl
 
 ## Archives
 
-Both are outside git.
+All three are outside git.
 
 | Archive | What it holds | sha256 |
 |---|---|---|
 | mnist_cnn_top_s2b_15p5ns_r1.tar.gz, 79,762,819 bytes | the release: 37 files with GDS, LEF, DEF, ODB, netlists, Liberty, SPICE, SPEF, SDF, SDC and a MANIFEST.sha256 | 311ceaebe673cc5dd1653ac598166e0bc9f37a2d67dff81f9225c9db05328703 |
 | mnist_s2b_db_2026-11-17.tar.gz, 382,733,038 bytes | the run database: 789 files, 36 of them under final/; its GDS is 1fcb24d6a591cd39 | 5c1501aba32051cfe43221190f92384cea49f3616f884417a2ee0089ccfb14be |
+| run_p119_final_t1550.tar.gz, 469,193,117 bytes | the parent run p119_final_t1550: 1,320 files, 36 of them under final/. Read back: step-43 ODB 766918bb6af7921f, parent GDS 6fbe93dffe87fd80, metrics.json 75c11b57a0c7e82d; file list compared in full; three files compared byte for byte | b331af51f3a91a566bc3881b93f7f26be871aca39786668243359d21cd77706d |
 
-The second archive was read back on 2026-12-27 from the mnist_cnn_backup folder in OneDrive.
+The second archive was read back on 2026-12-27 from the mnist_cnn_backup folder in OneDrive. The third was read back the same day, from its folder runs_2026-12-25.
 
 ## Release status
 
