@@ -23,7 +23,7 @@ The parent run, p119_final_t1550, goes from RTL through synthesis, floorplan, pl
 | 09 | [Power grid signoff: IR drop and EM](09_power_ir.md) | written | [09](../figures/09_power_ir) |
 | 10 | [DRC, LVS, XOR and antenna](10_physical_verification.md) | written | [10](../figures/10_physical_verification) |
 | 11 | [Gate-level simulation](11_gate_level_sim.md) | written | [11](../figures/11_gate_level_sim) |
-| 12 | Power analysis | [RESULTS.md](../RESULTS.md) | [12](../figures/12_power_analysis) |
+| 12 | [Power analysis](12_power_analysis.md) | written | [12](../figures/12_power_analysis) |
 
 ## Where a later stage sent work back
 
