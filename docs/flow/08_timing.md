@@ -64,6 +64,22 @@ At every corner 44 endpoints are unconstrained. All of them are driven by tie ce
 
 The block's own timing library shows more hold slack at the inputs than the flat layout, so a parent chip should keep up to 0.4241 ns of extra input hold margin (W-BLOCKLIB, [block_lib_margin_s2b_2026-12-23](../evidence/block_lib_margin_s2b_2026-12-23)).
 
+Against a host clock with the latency of this block, all outputs meet hold at the 9 corners, with +0.1698 ns at max_ff as the lowest slack. With 0.25 ns of hold uncertainty on that clock, output hold is below 0 at the 3 ff corners, -0.0802 ns at max_ff ([host_clock_outputs_s2b_2026-12-28](../evidence/host_clock_outputs_s2b_2026-12-28)).
+
+| Corner | Output hold, ns | With 0.25 ns of hold uncertainty, ns |
+|---|---|---|
+| min_ff_n40C_1v95 | 0.1720 | -0.0780 |
+| max_ss_100C_1v60 | 0.5338 | 0.2838 |
+| nom_ff_n40C_1v95 | 0.1751 | -0.0749 |
+| max_ff_n40C_1v95 | 0.1698 | -0.0802 |
+| min_tt_025C_1v80 | 0.2648 | 0.0148 |
+| nom_tt_025C_1v80 | 0.2673 | 0.0173 |
+| max_tt_025C_1v80 | 0.2819 | 0.0319 |
+| min_ss_100C_1v60 | 0.5296 | 0.2796 |
+| nom_ss_100C_1v60 | 0.5169 | 0.2669 |
+
+The SDC gives the outputs a hold requirement of 0, so this margin belongs to the parent: it keeps the hold uncertainty of its clock plus the hold time of its flop at or below 0.1698 ns, or adds delay on the outputs. A next revision would put the requirement into the SDC and add the hold cells inside.
+
 ## Outside the claim
 
 ![Worst slack at 1.40 V, at -40 C and with coupling doubled](../figures/08_timing/11_fig_negatives_s2b.png)
