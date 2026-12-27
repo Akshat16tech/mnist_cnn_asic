@@ -15,8 +15,8 @@ The parent run, p119_final_t1550, goes from RTL through synthesis, floorplan, pl
 | 01 | [Architecture, RTL and RTL verification](01_architecture_rtl.md) | written | [01](../figures/01_architecture_rtl) |
 | 02 | [Synthesis](02_synthesis.md) | written | [02](../figures/02_synthesis) |
 | 03 | [Floorplan](03_floorplan.md) | written | [03](../figures/03_floorplan) |
-| 04 | Power grid | [FLOORPLAN.md](../FLOORPLAN.md) | [04](../figures/04_power_grid) |
-| 05 | Placement | [IMPLEMENTATION.md](../IMPLEMENTATION.md) | [05](../figures/05_placement) |
+| 04 | [Power grid](04_power_grid.md) | written | [04](../figures/04_power_grid) |
+| 05 | [Placement](05_placement.md) | written | [05](../figures/05_placement) |
 | 06 | [Clock tree and reset](06_clock_tree.md) | written | [06](../figures/06_clock_tree) |
 | 07 | [Routing and the post-route ECO](07_routing.md) | written | [07](../figures/07_routing) |
 | 08 | [Timing signoff](08_timing.md) | written | [08](../figures/08_timing) |
