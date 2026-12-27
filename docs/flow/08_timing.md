@@ -82,7 +82,7 @@ Against a host clock with the latency of this block, all outputs meet hold at th
 | min_ss_100C_1v60 | 0.5296 | 0.2796 |
 | nom_ss_100C_1v60 | 0.5169 | 0.2669 |
 
-The SDC gives the outputs a hold requirement of 0, so this margin belongs to the parent: it keeps the hold uncertainty of its clock plus the hold time of its flop at or below 0.1698 ns, or adds delay on the outputs. A next revision would put the requirement into the SDC and add the hold cells inside.
+The table uses the 0.05 pF output load of the SDC. A lighter load makes the outputs switch earlier: at 0.00955 pF the slack at max_ff is +0.1356 ns, and -0.1144 ns with 0.25 ns of hold uncertainty ([host_output_load_s2b_2026-12-28](../evidence/host_output_load_s2b_2026-12-28)). The SDC gives the outputs a hold requirement of 0, so this margin belongs to the parent: it keeps the hold uncertainty of its clock plus the hold time of its flop at or below 0.1356 ns, or adds delay on the outputs. A next revision would put the requirement into the SDC and add the hold cells inside.
 
 ## Outside the claim
 

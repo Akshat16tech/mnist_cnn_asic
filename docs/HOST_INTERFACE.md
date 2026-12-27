@@ -66,7 +66,7 @@ From the SDC of record, syn/constraints_t1550.sdc. All values in ns unless state
 
 The vclk_host latencies, 0.9155 and 3.2996 ns, are the flop clock arrival range of p90_19ns_ring_c40h10_ant, early at min_ff and late at max_ss. On s2b the range is 0.9259 to 3.3646 ns (vclk_host_s2b_2026-11-17/latency.txt:10). With the s2b values the worst setup stays +0.7534 ns at max_ss and goes from +0.8889 to +0.8239 ns at min_ss (table.txt:3 in the same folder); the SDC of record keeps the older values. The host is modelled as a flop on a clock tree like this block's. Against that model the lowest output hold slack is 0.1588 ns at max_ff_n40C_1v95 (output_window_s2b_2026-11-17). rst is synchronised inside the block (reset_synchroniser_s2b_2026-11-17).
 
-On the outputs, the parent keeps the hold uncertainty of its clock plus the hold time of its flop at or below 0.1698 ns, or adds delay. With 0.25 ns of uncertainty the slack is -0.0802 ns at max_ff_n40C_1v95 (host_clock_outputs_s2b_2026-12-28). The 0.1588 ns above comes from the host model of November, with its own output delays.
+On the outputs, the parent keeps the hold uncertainty of its clock plus the hold time of its flop at or below 0.1356 ns, or adds delay. That is the slack at max_ff_n40C_1v95 with a load of 0.00955 pF (host_output_load_s2b_2026-12-28). With the 0.05 pF of the SDC it is 0.1698 ns, and -0.0802 ns with 0.25 ns of uncertainty (host_clock_outputs_s2b_2026-12-28). The 0.1588 ns above is at 0.00955 pF, for a host flop with a hold time of -0.0232 ns.
 
 ## Clock, reset and supply
 
