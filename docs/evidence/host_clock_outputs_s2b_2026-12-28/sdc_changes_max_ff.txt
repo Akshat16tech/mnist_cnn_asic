@@ -1,0 +1,16 @@
+22,23c22,23
+< set_clock_latency -source -early 0.9155 [get_clocks vclk_host]
+< set_clock_latency -source -late  3.2996 [get_clocks vclk_host]
+---
+> set_clock_latency -source -early 1.0383 [get_clocks vclk_host]
+> set_clock_latency -source -late  1.4261 [get_clocks vclk_host]
+28,29c28,29
+< set_output_delay -max 6.0 -clock clk [all_outputs]
+< set_output_delay -min 0.0 -clock clk [all_outputs]
+---
+> set_output_delay -max 6.0 -clock vclk_host [all_outputs]
+> set_output_delay -min 0.0 -clock vclk_host [all_outputs]
+== B to C
+23a24,25
+> set_clock_uncertainty -setup 0.5  [get_clocks vclk_host]
+> set_clock_uncertainty -hold  0.25 [get_clocks vclk_host]
