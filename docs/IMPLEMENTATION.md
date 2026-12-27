@@ -143,3 +143,19 @@ Measured on the s2b layout; numbers are in pd_details_s2b_2026-11-26 unless anot
 - Cells kept out. Synthesis leaves out the 185 cells of the PDK's no_synth list (199 entries, 14 of them repeats) and the 53 of its drc_exclude list, and every OpenROAD step in the flow applies drc_exclude as dont_use. The resizer used dfxtp_1 (2,344) and a22o_1 (836), which are banned for synthesis only. The post-route ECO runs outside the flow without that list and placed 7 buf_16 (W-DONTUSE).
 - Useful skew. Neither run's resolved configuration sets a skew or useful-skew option, and CTS ran without skew targets (clock_record_s2b_2026-11-20).
 - Spare cells. There are none. A block headed for tape-out would carry spare gates for metal-only fixes; this version has no tape-out (DEC-15).
+
+## Runtime and memory
+
+From runtime.txt and process_stats.json of each step; the run folders are not in git. Time is min:s, memory is the peak of the step, and OpenLane prints whole GiB from 1 GiB up. The ECO ran outside OpenLane, so its time is not here.
+
+| Step | Parent run p119_final_t1550 | After the ECO, p119_final_t1550_s2b | Peak memory |
+|---|---|---|---|
+| Detailed routing, 9 threads | 16:33 | - | 1 GiB |
+| KLayout DRC, 9 threads | 13:21 | 11:28 | 2 GiB |
+| XOR | 9:53 | 12:52 | 1 GiB |
+| Magic LEF | 9:02 | 7:24 | 4 GiB |
+| Magic SPICE extraction | 5:45 | 2:59 | 1 GiB |
+| Global placement | 1:58 | - | 869 MiB |
+| Antenna repair | 1:54 | - | 950 MiB |
+| Signoff STA, 9 corners | 1:20 | 1:19 | 317 MiB |
+| All steps | 73:35 for 74 steps | 39:57 for 29 steps | 4 GiB |
