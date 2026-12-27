@@ -1,0 +1,35 @@
+PASS manifest sta_est_9corner_s2b_2026-10-30
+PASS manifest drc_record_s2b_2026-11-20
+PASS manifest lvs_transistor_s2b_2026-11-20
+PASS manifest ir_em_s2b_2026-10-30
+PASS manifest accuracy_fp32_10k_2026-10-28
+PASS manifest hold_attribution_s2b_2026-11-20
+PASS manifest ir_em_s2b_210_2026-11-28
+PASS manifest gls_sdf_sram_sample_s2b_2026-12-05
+PASS manifest gls_sdf_500_max_ss_s2b_2026-12
+PASS manifest reset_timing_10corners_s2b_2026-12-25
+PASS setup
+PASS hold
+PASS period
+PASS diodes
+PASS lvs
+PASS lvs_match
+PASS lvs_canary
+PASS ir_vdd
+PASS ir_vss
+PASS power
+PASS energy
+PASS fp32
+PASS int8
+PASS hold_cells
+PASS reset_removal
+PASS equiv_first
+PASS equiv_rest 55 of 55
+PASS equivalence_last6 24 UNSAT
+PASS gls 50 MATCH
+PASS gls_500 500 MATCH, 0 violations
+PASS gls_minff 50 MATCH
+PASS sample_match
+PASS sample_img180
+PASS sample_sram
+PASS sample_checks_on
