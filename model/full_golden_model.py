@@ -168,7 +168,7 @@ def main():
     args = ap.parse_args()
 
     label, pixels = load_golden_image(args.golden_path, args.image_index)
-    print(f"=== Image {args.image_index}  true label={label} ===")
+    print(f"image {args.image_index}, true label {label}")
     # Input domain is enforced in load_golden_image() via assert_quantized_domain().
 
     # Load weights
