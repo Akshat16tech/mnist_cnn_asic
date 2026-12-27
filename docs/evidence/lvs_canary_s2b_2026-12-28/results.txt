@@ -1,0 +1,7 @@
+flow_control | match | as extracted | 24320/24320 nets | 44 s
+flow_open | mismatch reported | Xhold340 pin 1: u_conv.wbank_1\[13\]\[7\] is now canary_open, 1 lines changed | 24321/24320 nets | 43 s
+flow_short | mismatch reported | net u_conv.wbank_1\[13\]\[7\] joined to net3571, 3 lines changed | 24319/24320 nets | 44 s
+gds_control | match | as extracted | 24320/24320 nets | 62 s
+gds_short | mismatch reported | net net3571 joined to u_conv.wbank_1\[13\]\[7\], 2 lines changed | 24319/24320 nets | 76 s
+gds_wrong_rail | mismatch reported | Xhold340 pin 6: VDD is now VSS, 1 lines changed | 24320/24320 nets | 84 s
+gds_supply_open | mismatch reported | Xhold340 pin 6: VDD is now canary_vdd_open, 1 lines changed | 24321/24320 nets | 73 s
