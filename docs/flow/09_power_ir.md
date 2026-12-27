@@ -36,6 +36,8 @@ No net and no grid segment is over its limit. The signal check covers 24,031 net
 
 Flops and SRAMs draw their charge at the clock edge, in a fraction of the period. Two estimates bound what that does. With a grid resistance taken from the static run and 4.4273 nF of decap cells, the drop is 6.85 to 52.62 mV. If the grid delivers nothing during the edge and the decap has to supply it all, the worst case is 72.28 mV, over the 60 mV set aside ([droop_s2b_2026-12-22](../evidence/droop_s2b_2026-12-22)).
 
+The SRAM clock pins alone, with the decap as their one source, would take 25.92 mV per edge ([decap_droop_s2b_2026-11-19](../evidence/decap_droop_s2b_2026-11-19)).
+
 Both rest on assumed pulse widths, and the split of 30 mV static and 60 mV dynamic is itself an assumption: 90 mV is 5 % of 1.8 V, not a number from a system ([ir_budget_s2b_2026-11-19](../evidence/ir_budget_s2b_2026-11-19)). W-IR stays open for that reason. A dynamic analysis with the activity of a real image would replace the estimate, and it needs a setup that this flow does not have. If it confirmed a drop over the share, more decap or a denser grid would change the layout.
 
 ## What a lower supply does

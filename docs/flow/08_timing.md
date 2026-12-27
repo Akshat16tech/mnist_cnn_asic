@@ -10,6 +10,10 @@ OpenSTA reads the final database, the SPEF of each RC corner and [constraints_t1
 
 The PDK has one SRAM timing library, typical at 25 C and 1.80 V, and the flow used it at every corner. To cover the SRAM at the slow and fast corners, the 9 corners were run again with that library scaled for SS and FF. The worst setup and hold did not change ([sta_est_9corner_s2b_2026-10-30](../evidence/sta_est_9corner_s2b_2026-10-30)). The scaled libraries are estimates, so SRAM timing at SS and FF stays open as LIM-01 in [WAIVERS.md](../WAIVERS.md).
 
+The scaling factors are 1.93 for SS and 0.62 for FF. The tightest path out of an SRAM keeps +1.8718 ns at max_ss with them, and +1.0904 ns when the SS delays are doubled again. Hold into the SRAMs would reach zero if the macro needed +0.1054 ns of hold ([sram_breakeven_waivers_s2b_2026-11-17](../evidence/sram_breakeven_waivers_s2b_2026-11-17), [RESULTS.md](../RESULTS.md)).
+
+Of the 0.5 ns setup uncertainty, 0.10 ns is jitter and 0.40 ns is margin ([clock_uncertainty_basis_2026-11-19](../evidence/clock_uncertainty_basis_2026-11-19)).
+
 ## What sets the two worst paths
 
 ![Delay stage by stage along the worst setup path](../figures/08_timing/05_fig_worst_path_s2b.png)
@@ -19,6 +23,8 @@ The worst setup path is the multiply in the shared requantizer, from `_29279_` t
 The worst hold path has two gates between its registers. The capture clock arrives 0.2337 ns after the launch clock, which works against hold. Without the 0.25 ns hold uncertainty the slack would be 0.3144 ns. Both paths are taken apart line by line in [timing_paths_annotated_s2b_2026-11-20](../evidence/timing_paths_annotated_s2b_2026-11-20).
 
 CRPR is worth 0.0762 ns at that hold corner. Without it the slack is -0.0119 ns, so the hold result depends on crediting the shared part of the clock tree ([derate_crpr_s2b_2026-11-18](../evidence/derate_crpr_s2b_2026-11-18)).
+
+The derate has a break point too. On a straight line between 5 and 10 %, hold at max_ff reaches zero first, at 7.6 %, and setup at max_ss at 9.4 %. At 10 % they are -0.0593 and -0.1066 ns ([CONSTRAINTS.md](../CONSTRAINTS.md#sensitivity)).
 
 ## Why 15.5 ns
 
@@ -64,7 +70,11 @@ Three conditions were measured and are not claimed.
 
 At -40 C and 1.60 V, setup closes at 16.6 ns; at 15.5 ns it is -1.0869 ns. Hold there is -0.2849 ns with the host latency of the SDC, on an input path, and +0.8136 ns with the latency measured on the cold tree, so a parent chip has to give the block a clock that tracks it ([cold_host_model_s2b_2026-11-20](../evidence/cold_host_model_s2b_2026-11-20)). The period stays at 15.5 ns because 16.6 ns would slow the block in every condition to cover one corner outside the PDK's set of 9 (DEC-21, DEC-25).
 
+The run at 16.6 ns has +0.0131 ns of setup. Its hold is the same -0.2849 ns, because a longer period does not move hold ([cold_16p6_s2b_2026-12-20](../evidence/cold_16p6_s2b_2026-12-20)).
+
 With all coupling capacitance doubled, setup is -0.7838 ns and hold is -0.1283 ns at max_ss. OpenSTA has no crosstalk analysis, so this brackets the effect and does not measure it (W-XTALK, [si_coupling_s2b_2026-11-19](../evidence/si_coupling_s2b_2026-11-19)).
+
+That hold path starts at the input s_araddr[0]. From register to register, hold in the same run is +0.8080 ns ([si_coupling_s2b_2026-11-19](../evidence/si_coupling_s2b_2026-11-19)).
 
 At 1.40 V, setup is -5.2999 ns at ss_100C_1v40 ([sta_supply_1v40_s2b_2026-12-23](../evidence/sta_supply_1v40_s2b_2026-12-23)).
 

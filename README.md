@@ -70,22 +70,24 @@ docs/DECISIONS.md keeps six retracted claims, REF-01 to REF-06, with their corre
 
 ## Known limits
 
-Highest risk first. docs/REDESIGN.md and docs/OPEN_SOURCE_LIMITS.md have the detail.
+Highest risk first. [REDESIGN.md](docs/REDESIGN.md) and [OPEN_SOURCE_LIMITS.md](docs/OPEN_SOURCE_LIMITS.md) have the detail, [WAIVERS.md](docs/WAIVERS.md) the status.
 
-1. Hold against coupling. Hold closes at all 9 corners, with +0.1748 ns at max_ss. With all coupling capacitance doubled it is -0.1283 ns there, and setup -0.7838 ns (si_coupling_s2b_2026-11-19). This is a bracket, because OpenSTA has no crosstalk analysis. The layout is kept (DEC-25); the repair costs hold cells and a new layout, and is item 1 of the next revision.
-2. Cold corner. At -40 C and 1.60 V, outside the 9 corners, operation is not claimed: setup is -1.0869 ns and closes at 16.6 ns, and hold is -0.2849 ns with the host latency of the SDC and +0.8136 ns with the latency measured on the cold tree. 15.5 ns stays because 16.6 ns would slow the block in every condition to cover one corner outside the signoff set. At that corner hold depends on the parent's clock, so a parent must give the block a clock that tracks it. The next revision adds this corner.
-3. SRAM timing at SS and FF. The libraries are the TT one scaled by 1.93 and 0.62; with them worst setup and hold are unchanged, and setup out of the SRAM reaches zero at 6.5530 x the TT clock-to-dout. The flow's signoff STA used the TT library at all corners. Characterizing the macro would close it (LIM-01).
-4. Supply droop. Static IR is 3.99 mV of a 30 mV share. A lumped estimate with no refill from the grid gives up to 72.28 mV on a clock edge, over the 60 mV share; a dynamic IR run would replace it (W-IR).
-5. Inside the SRAMs. KLayout's sky130A.lydrc gives 79,522 items there, as does the vendor GDS alone, and LVS does not look inside (W-DRC-SRAM, W-LVS-SRAM).
-6. Slew at the SRAM pins. All 220 address pins exceed the vendor's 0.04 ns table, worst 0.0689 ns (W-SLEW); 2 of 22 clock pins exceed the library's 0.5 ns, worst 0.5164 ns at max_ss (W-CLKSLEW).
-7. Host rules. A start written while busy hangs the run until rst, weights must follow start, and every write acts on all 32 bits (docs/HOST_INTERFACE.md).
-8. Parent chip. The block's timing library shows more slack than the flat layout, so a parent keeps up to 0.4241 ns of extra input hold margin (W-BLOCKLIB).
-9. Supply of 1.40 V, not claimed: setup is -5.2999 ns at ss_100C_1v40 (sta_supply_1v40_s2b_2026-12-23).
-10. Gate-level simulation. The SRAM read delay is the typical 0.394 ns, not the 0.760 ns scaled to SS; image 0 matches at 3.55 ns and fails at 4.73 ns. Reset recovery and removal are not checked, and its 4 reports at min_ff are simulator errors (W-GLS-RST); in STA the release meets setup and hold at 10 corners (reset_timing_10corners_s2b_2026-12-25). The testbench sets one flop during reset; without that, all 31 images tried read X.
-11. Power. No clock gating. The SRAMs draw 26.862 mW whatever the chip select, a TT library figure.
-12. Area. 472 of the 2,753 flops hold array entries the RTL never declares; the netlist gives the right digit on 500 of 500 images while those flops read X. Hold-fix cells take 9.5 % of the standard-cell area.
-13. Synthesis had no clock-period target; timing was closed in placement, CTS and routing.
-14. Scope. One clock, one supply, no CDC, and an assumed 0.10 ns of clock jitter. No pads, no metal fill (minimum density not checked), no DFT, no tape-out.
+1. Hold against coupling: hold closes at all 9 corners, +0.1748 ns at max_ss; with all coupling capacitance doubled it is -0.1283 ns there and setup -0.7838 ns, a bracket, because OpenSTA has no crosstalk analysis; the repair costs hold cells and a new layout and is item 1 of the next revision ([timing](docs/flow/08_timing.md)).
+2. Cold corner: at -40 C and 1.60 V, outside the 9 corners, operation is not claimed: setup is -1.0869 ns and closes at 16.6 ns, and hold is -0.2849 ns with the host clock of the SDC and +0.8136 ns with one that tracks the block, which a parent must supply; 15.5 ns stays because 16.6 ns would slow every other condition, and the next revision adds this corner ([timing](docs/flow/08_timing.md)).
+3. SRAM timing at SS and FF: signoff used the TT library at all corners; scaled by 1.93 and 0.62 it gives the same worst slacks, and setup out of the SRAM reaches zero at 6.5530 times the TT delay; characterizing the macro would replace the estimate ([timing](docs/flow/08_timing.md), [clock tree](docs/flow/06_clock_tree.md)).
+4. Supply droop: a lumped estimate with no refill from the grid gives up to 72.28 mV on a clock edge, over the 60 mV share; a dynamic IR run would replace it ([IR drop](docs/flow/09_power_ir.md)).
+5. Inside the SRAMs: the full KLayout deck gives 79,522 items, as does the vendor GDS alone, and LVS does not look inside ([physical checks](docs/flow/10_physical_verification.md)).
+6. Slew at the SRAM pins: all 220 address pins exceed the vendor's 0.04 ns table, worst 0.0689 ns, and 2 of 22 clock pins the library's 0.5 ns, worst 0.5164 ns at max_ss ([timing](docs/flow/08_timing.md)).
+7. Host rules: a start written while busy hangs the run until reset, weights must follow start, every write sets all 32 bits, and pixel writes are accepted during a run; the guards are item 7 of the next revision ([HOST_INTERFACE.md](docs/HOST_INTERFACE.md)).
+8. Parent chip: the block's timing library shows more slack than the flat layout, so a parent keeps up to 0.4241 ns of extra input hold margin ([timing](docs/flow/08_timing.md)).
+9. Supply of 1.40 V, not claimed: setup is -5.2999 ns at ss_100C_1v40 ([timing](docs/flow/08_timing.md)).
+10. Gate-level simulation: the SRAM read delay is the typical 0.394 ns, not the 0.760 ns scaled to SS; image 0 matches at 3.55 ns and fails at 4.73 ns. Reset recovery and removal are not checked, and the 4 reports at min_ff are simulator errors; STA covers the release. The testbench sets one flop during reset; without that, all 31 images tried read X ([simulation](docs/flow/11_gate_level_sim.md)).
+11. Power: no clock gating; the SRAMs draw 26.862 of 48.6888 mW at nom_tt whatever the chip select, a TT library figure at every corner ([power](docs/flow/12_power_analysis.md)).
+12. Area: 472 of the 2,753 flops hold array entries the RTL never declares, and 500 of 500 digits are right while they read X; hold cells take 9.5 % of the standard-cell area ([synthesis](docs/flow/02_synthesis.md), [placement](docs/flow/05_placement.md)).
+13. Synthesis had no clock-period target: setup before placement is -22.6414 ns, and placement, CTS and routing closed it ([synthesis](docs/flow/02_synthesis.md)).
+14. Variation: a flat 5 % derate, because the PDK has no variation tables; at 10 %, setup is -0.1066 ns at max_ss and hold -0.0593 ns at max_ff ([CONSTRAINTS.md](docs/CONSTRAINTS.md)).
+15. Clock pin: it sits in the corner, so the root net is 2,006.6 um long, and the SRAM clock pins do not meet their 0.35 ns slew target ([clock tree](docs/flow/06_clock_tree.md)).
+16. Scope: one clock, one supply, no CDC, a 6.0 ns input delay and an assumed 0.10 ns of clock jitter; no pads, no metal fill (minimum density not checked), no DFT, no tape-out ([CONSTRAINTS.md](docs/CONSTRAINTS.md)).
 
 ## Reproduce
 
