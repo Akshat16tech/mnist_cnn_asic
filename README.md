@@ -4,28 +4,29 @@ A small CNN accelerator for MNIST, built to practice block-level physical design
 
 ## What it shows
 
-The layout of record is p119_final_t1550_s2b, tag `signoff-15p5ns-s2b`. Layout, SDC and RTL logic have not changed since that tag.
+The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`. Layout, SDC and RTL logic have not changed since that tag ([RECORD.md](docs/RECORD.md)).
 
-- Closure: 15.5 ns (64.5 MHz) at the 9 PDK corners with 11 SRAM macros in a ring. Worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0; hold is -0.0119 ns with CRPR off. max_ss reaches zero setup at 14.7466 ns (DEC-20).
-- Physical checks: route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna each give 0. The flow deck leaves the SRAM areas out of some rules, and Magic reads the SRAMs as abstracts. LVS matches at transistor level, except the fill_1, fill_2 and tap cells, with the SRAMs, tie cells and diodes matched by pins.
-- Function: the RTL gives the INT8 model's digit on 10,000 of 10,000 test images. The routed netlist with SDF delays gives it on 500 of 500 images at max_ss with SRAM checks. At min_ff, without SRAM checks, 499 of 500 match (gls_sdf_500_s2b_2026-12-04); the simulator crashes on image 180, which matches in interpreted mode.
-- Equivalence: RTL to synthesis, 6,092 of 6,092 register-cut checks proven; synthesis to routed netlist, miter UNSAT. The rules the first proof assumes hold after reset (docs/evidence/reset_base_case_s2b_2026-12-25).
-- Checks that can fail: a one-gate change makes equivalence SAT, a one-net change breaks LVS, a planted met1 shape gives Magic DRC 24, a 12 ns clock gives 71,046 timing violations, and 9 of 9 injected faults are caught. XOR, antenna and static IR have no planted-fault run.
-- Floorplan: five trials at 19 ns, each with its measured result (docs/FLOORPLAN.md).
-- Energy: 221.77 uJ per image, from the activity of image 0.
-- Rebuild: a fresh clone gave byte-identical netlists, ODB, DEF and SDC, and 288 of 289 equal metrics (docs/evidence/rebuild_compare_s2b_2026-11-18).
+- Closure: 15.5 ns (64.5 MHz) at the 9 PDK corners with 11 SRAM macros in a ring. Worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0, with a 5 % derate and CRPR; hold is -0.0119 ns with CRPR off and reaches zero first, at a 7.6 % derate. max_ss reaches zero setup at 14.7466 ns; seven flow runs near 15.5 ns gave +0.5531 to +0.9221 ns before the ECO ([timing](docs/flow/08_timing.md), [RESULTS.md](docs/RESULTS.md)).
+- Physical checks: route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna each give 0. The flow deck leaves the SRAM areas out of some rules, and Magic reads the SRAMs as abstracts. LVS matches 24,468 devices and 24,320 nets at transistor level, except the fill and tap cells, with the SRAMs, tie cells and diodes matched by pins ([physical checks](docs/flow/10_physical_verification.md)).
+- Function: the RTL gives the INT8 model's digit on 10,000 of 10,000 test images. The routed netlist with SDF delays gives it on 500 of 500 images at max_ss with SRAM checks. At min_ff, without SRAM checks, 499 of 500 match; the simulator crashes on image 180, which matches in interpreted mode ([simulation](docs/flow/11_gate_level_sim.md)).
+- Equivalence: RTL to synthesis, 6,092 of 6,092 register-cut checks proven; synthesis to routed netlist, miter UNSAT. The rules the first proof assumes hold after reset ([reset_base_case_s2b_2026-12-25](docs/evidence/reset_base_case_s2b_2026-12-25)).
+- Checks that can fail: a one-gate change makes equivalence SAT, a one-net change breaks LVS, a planted met1 shape gives Magic DRC 24, a 12 ns clock gives 71,046 timing violations, and 9 of 9 injected faults are caught. KLayout DRC, XOR, antenna, static IR and the AXI read hold assertion have no planted-fault run ([VERIFICATION.md](docs/VERIFICATION.md), [physical checks](docs/flow/10_physical_verification.md), [simulation](docs/flow/11_gate_level_sim.md)).
+- Floorplan: at 19 ns a 3 x 4 macro grid met timing on a 2,200 um die; at 1,900 and 1,750 um hold failed with 40 and 39 pins over max cap, and 1,650 um did not place. A ring met both, with channels of 34.98 to 43.14 um and a 10 um halo ([floorplan](docs/flow/03_floorplan.md)).
+- Energy: 221.77 uJ per image, from the activity of image 0 ([power](docs/flow/12_power_analysis.md)).
+- Static IR drop: 3.99 mV, 1.99 VDD plus 2.00 VSS, at ff 1.95 V and 52.68 mW without simulated activity; 13.3 % of a 30 mV static share of an assumed 90 mV budget ([IR drop](docs/flow/09_power_ir.md)).
+- Rebuild: a fresh clone gave the same netlists, ODB, DEF and SDC byte for byte, and 288 of 289 equal metrics ([rebuild_compare_s2b_2026-11-18](docs/evidence/rebuild_compare_s2b_2026-11-18)).
 - Record: 196 evidence folders have a hash manifest, VERIFY.md runs 25 checks, and FIGURES.md gives the sources of 67 figures.
 
-DEC-25 in docs/DECISIONS.md records why this layout stays.
+[DECISIONS.md](docs/DECISIONS.md) records why this layout stays.
 
 ## Read next
 
-1. docs/RESULTS.md, every result with its evidence folder.
-2. docs/VERIFY.md, which checks the claims against their files, except the 10,000-image run, DRC and XOR.
-3. docs/DECISIONS.md, the decisions, retractions (REF) and limits (LIM).
-4. docs/WAIVERS.md, what is open or bounded.
-5. docs/GLOSSARY.md, the IDs.
-6. docs/flow/README.md, the flow stage by stage: what was done, what came up, how it was solved.
+1. [RESULTS.md](docs/RESULTS.md), every result with its evidence folder.
+2. [VERIFY.md](docs/VERIFY.md), which checks the claims against their files, except the 10,000-image run, DRC and XOR.
+3. [DECISIONS.md](docs/DECISIONS.md), the decisions, the retractions and the limits.
+4. [WAIVERS.md](docs/WAIVERS.md), what is open or bounded.
+5. [GLOSSARY.md](docs/GLOSSARY.md), the IDs.
+6. [The flow, stage by stage](docs/flow/README.md): what was done, what came up, how it was solved.
 
 ## Numbers
 
@@ -52,21 +53,20 @@ AXI4-Lite host --> axi_lite_slave --> image_buffer (1 SRAM) --> conv_engine <-->
                                                               argmax --> result register
 ```
 
-The host writes 784 pixels, starts the run, then streams 14,344 weight bytes through a 2 KB window. Five MAC units do the arithmetic. docs/HOST_INTERFACE.md has the register map and host sequence.
+The host writes 784 pixels, starts the run, then streams 14,344 weight bytes through a 2 KB window. Five MAC units do the arithmetic. [HOST_INTERFACE.md](docs/HOST_INTERFACE.md) has the register map and the host sequence.
 
 ## Design decisions
 
-- The weights moved from a ROM in logic, which never finished routing, to two SRAM banks. Global-route overflow was 35,759 in a probe of the earlier placement and 0 with the banks (DEC-02). All weights in SRAM would need 24 macros, more than the whole core, so the design streams them.
-- At 19 ns, narrower dies on a 3 x 4 macro grid failed hold and max-cap or did not place. A ring of SRAMs on the die edges, with a 10 um halo, met both.
-- The post-route ECO takes antenna from 47 nets to 0 and is replayed by one script.
+- The weights moved from a ROM in logic, which never finished routing, to two SRAM banks. Global-route overflow was 35,759 in a probe of the earlier placement and 0 with the banks. All weights in SRAM would need 24 macros, 4.879 mm2 against a core of 4.034 mm2, so the design streams them ([RESULTS.md](docs/RESULTS.md), [DECISIONS.md](docs/DECISIONS.md)).
+- The post-route ECO takes antenna from 47 nets to 0 and is replayed by one script ([timing](docs/flow/08_timing.md)).
 
 ## Bugs found
 
-- OpenLane's checkers skipped corners whose names did not match their pattern: a run with 24 hold violations passed (docs/upstream/openlane_checker_corner_wildcards.md). The max-cap and max-slew checkers still match no corner by default.
+- OpenLane's checkers skipped corners whose names did not match their pattern: a run with 24 hold violations passed ([the upstream note](docs/upstream/openlane_checker_corner_wildcards.md)). The max-cap and max-slew checkers still match no corner by default.
 - The AXI slave dropped a write when AW and W came in different cycles. The layout of record has the fix; the 19 ns layout does not.
 - The CI synthesis check first passed on GitHub on 2026-10-22 and has not run since the workflow changed on 2026-12-05.
 
-docs/DECISIONS.md keeps six retracted claims, REF-01 to REF-06, with their corrections.
+[DECISIONS.md](docs/DECISIONS.md) keeps six retracted claims with their corrections.
 
 ## Known limits
 
@@ -97,4 +97,4 @@ bash scripts/get_mnist.sh            # MNIST test set, sha256-checked
 bash scripts/flow/quickstart.sh /tmp/qs   # lint, AXI proof, AXI test and one image on the RTL, under a minute
 ```
 
-Rebuilding the layout takes hours (docs/REPRODUCE.md). The byte-identical rebuild used the host tools. One in the container image matched 284 of 289 metrics; the other 5 are LVS counts from its older Netgen. A new rebuild can differ from the record, because repeat runs of the power grid step wrote different DEFs (docs/evidence/rebuild_compare_s2b_2026-11-28).
+Rebuilding the layout takes hours ([REPRODUCE.md](docs/REPRODUCE.md)); `scripts/reproduce_19ns.sh` rebuilds the earlier 19 ns layout. The rebuild above used the host tools. One in the container image matched 284 of 289 metrics; the other 5 are LVS counts from its older Netgen. A new rebuild can differ, because repeat runs of the power grid step wrote at least 10 different files unless the Python hash seed is fixed ([rebuild_compare_s2b_2026-11-28](docs/evidence/rebuild_compare_s2b_2026-11-28)).
