@@ -321,4 +321,4 @@ README.md lists the limits, highest risk first. The numbered list below has its 
 
 One more applies here:
 
-- Gate-level timing simulation covers images 0 to 499 of the 10,000 at max_ss and at min_ff. SRAM setup and hold checks ran on all 500 at max_ss and on 20 images at each corner in the sample; the other min_ff runs had none. The SRAM read delay of the SDF is applied in the max_ss set alone, at its typical value.
+- Gate-level timing simulation covers images 0 to 499 of the 10,000 at max_ss and at min_ff. SRAM setup and hold checks ran on all 500 at max_ss and on 20 images at each corner in the sample; the other min_ff runs had none. The SRAM read delay of the SDF is applied in the 500-image max_ss set alone, at its typical value. The 4-image, 50-image and min_ff sets and the sample read the SRAM at the 3 ns fixed in their models, inside the 3.55 ns at which image 0 still matches at max_ss (gls_sram_model_delay_s2b_2026-12-27).
