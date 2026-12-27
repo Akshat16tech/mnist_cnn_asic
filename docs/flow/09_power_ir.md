@@ -1,0 +1,41 @@
+# IR drop and electromigration
+
+At the fast corner, 1.95 V and 52.68 mW, the supply drops by 1.99 mV on VDD and 2.00 mV on VSS at the worst cells. Together that is 3.99 mV, 13.3 % of the 30 mV set aside for static drop ([ir_em_s2b_210_2026-11-28](../evidence/ir_em_s2b_210_2026-11-28), [ir_budget_s2b_2026-11-19](../evidence/ir_budget_s2b_2026-11-19)). The drop on a clock edge is an estimate, not a measurement, and stays open as W-IR.
+
+![Static IR drop of VDD and VSS over the die](../figures/09_power_ir/01_fig_ir_map_s2b.png)
+
+## The number depends on where the current enters
+
+The block has no pads, so the analysis has to assume where a parent chip feeds it. Three assumptions were run:
+
+| Where the supply enters | Worst VDD, mV | Worst VSS, mV |
+|---|---|---|
+| along the straps, every 12 tracks | 0.284 | 0.320 |
+| 224 strap ends, 14 of them at breaks inside the core | 1.79 | 1.73 |
+| 210 strap ends, without those 14 | 1.99 | 2.00 |
+
+An earlier model used 224 sources. Fourteen of them turned out to sit at breaks of the met5 straps inside the core, which a parent does not feed from the edge. They were removed, and the higher numbers are the ones quoted (W-IR in [WAIVERS.md](../WAIVERS.md)).
+
+The VSS result also moves between runs of the same input: 1.959 to 2.001 mV over seven runs, while VDD repeats exactly. The quoted value is the worst of the seven ([ir_em_s2b_210_2026-11-28](../evidence/ir_em_s2b_210_2026-11-28)).
+
+![Static drop over the supply points of all cells](../figures/09_power_ir/04_fig_ir_hist_s2b.png)
+
+## Electromigration
+
+| Part | Worst share of its limit | Evidence |
+|---|---|---|
+| Power grid, single via between met4 and met5, VSS | 26.9 % | [pg_checks_s2b_2026-12-22](../evidence/pg_checks_s2b_2026-12-22) |
+| The same on VDD | 22.9 % | [pg_checks_s2b_2026-12-22](../evidence/pg_checks_s2b_2026-12-22) |
+| Signal and clock nets, RMS bound | 63.8 % | [em_signal_clock_s2b_2026-11-22](../evidence/em_signal_clock_s2b_2026-11-22) |
+
+No net and no grid segment is over its limit. The signal check covers 24,031 nets and assumes the narrowest wire and a full swing in every clock, so it errs on the high side. Peak current was not checked. The grid currents come from default switching activity, not from an image.
+
+## The clock edge
+
+Flops and SRAMs draw their charge at the clock edge, in a fraction of the period. Two estimates bound what that does. With a grid resistance taken from the static run and 4.4273 nF of decap cells, the drop is 6.85 to 52.62 mV. If the grid delivers nothing during the edge and the decap has to supply it all, the worst case is 72.28 mV, over the 60 mV set aside ([droop_s2b_2026-12-22](../evidence/droop_s2b_2026-12-22)).
+
+Both rest on assumed pulse widths, and the split of 30 mV static and 60 mV dynamic is itself an assumption: 90 mV is 5 % of 1.8 V, not a number from a system ([ir_budget_s2b_2026-11-19](../evidence/ir_budget_s2b_2026-11-19)). W-IR stays open for that reason. A dynamic analysis with the activity of a real image would replace the estimate, and it needs a setup that this flow does not have. If it confirmed a drop over the share, more decap or a denser grid would change the layout.
+
+## What a lower supply does
+
+Timing is signed off down to 1.60 V at the cells, so a parent has to hold the pins above that by the drop on this page. At 1.40 V the logic no longer meets setup, -5.2999 ns, and that voltage is not claimed ([sta_supply_1v40_s2b_2026-12-23](../evidence/sta_supply_1v40_s2b_2026-12-23)). The SRAM has no timing library for 1.40 V, and the run used the 1.60 V estimate for it.

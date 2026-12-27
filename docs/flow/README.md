@@ -18,9 +18,9 @@ The parent run, p119_final_t1550, goes from RTL through synthesis, floorplan, pl
 | 04 | Power grid | [FLOORPLAN.md](../FLOORPLAN.md) | [04](../figures/04_power_grid) |
 | 05 | Placement | [IMPLEMENTATION.md](../IMPLEMENTATION.md) | [05](../figures/05_placement) |
 | 06 | [Clock tree and reset](06_clock_tree.md) | written | [06](../figures/06_clock_tree) |
-| 07 | Routing and the post-route ECO | [IMPLEMENTATION.md](../IMPLEMENTATION.md) | [07](../figures/07_routing) |
+| 07 | [Routing and the post-route ECO](07_routing.md) | written | [07](../figures/07_routing) |
 | 08 | [Timing signoff](08_timing.md) | written | [08](../figures/08_timing) |
-| 09 | Power grid signoff: IR drop and EM | [RESULTS.md](../RESULTS.md) | [09](../figures/09_power_ir) |
+| 09 | [Power grid signoff: IR drop and EM](09_power_ir.md) | written | [09](../figures/09_power_ir) |
 | 10 | DRC, LVS, XOR and antenna | [RESULTS.md](../RESULTS.md) | [10](../figures/10_physical_verification) |
 | 11 | Gate-level simulation | [VERIFICATION.md](../VERIFICATION.md) | [11](../figures/11_gate_level_sim) |
 | 12 | Power analysis | [RESULTS.md](../RESULTS.md) | [12](../figures/12_power_analysis) |
