@@ -15,7 +15,7 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`. Layo
 - Energy: 221.77 uJ per image, from the activity of image 0 ([power](docs/flow/12_power_analysis.md)).
 - Static IR drop: 3.99 mV, 1.99 VDD plus 2.00 VSS, at ff 1.95 V and 52.68 mW without simulated activity; 13.3 % of a 30 mV static share of an assumed 90 mV budget ([IR drop](docs/flow/09_power_ir.md)).
 - Rebuild: a fresh clone gave the same netlists, ODB, DEF and SDC byte for byte, and 288 of 289 equal metrics ([rebuild_compare_s2b_2026-11-18](docs/evidence/rebuild_compare_s2b_2026-11-18)).
-- Record: 207 evidence folders have a hash manifest, VERIFY.md runs 25 checks, and FIGURES.md gives the sources of 68 figures.
+- Record: 208 evidence folders have a hash manifest, VERIFY.md runs 25 checks, and FIGURES.md gives the sources of 68 figures.
 
 [DECISIONS.md](docs/DECISIONS.md) records why this layout stays.
 

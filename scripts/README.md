@@ -9,7 +9,7 @@
 | Floorplan and routing analysis | report/congestion_split.py, report/congestion_bands.py, report/fp_pin_map.py, report/parse_spef.py |
 | Records | report/qor_table.py (analysis/qor/qor.csv from the ledger), flow/gen_signoff.py, flow/gen_sdc.py (one-off SDC comment rewrite of 2026-10-08), checks/gds_fingerprint.py, checks/gds_strnames.py |
 | Figures S12 to S66 | report/fig_*.py with report/figlib.py, and report/deflib.py for the layout figures; each takes the repo and an output folder (docs/figures/FIGURES.md) |
-| Checks on the repo | ci/check_synth.py (CI pass criteria), checks/check_manifests.sh (every MANIFEST.sha256 in docs/evidence), checks/gate_tests.sh (one wrong and one clean input per gate), checks/check_readme_sources.py (every README number found in the file it cites), checks/check_sources.sh, checks/flow_guard.py, checks/known_benign.txt |
+| Checks on the repo | ci/check_synth.py (CI pass criteria), checks/check_manifests.sh (every MANIFEST.sha256 in docs/evidence), checks/gate_tests.sh (one wrong and one clean input per gate), checks/sram_gate_canary.tcl (antenna check with and without the SRAM gate areas), checks/check_readme_sources.py (every README number found in the file it cites), checks/check_sources.sh, checks/flow_guard.py, checks/known_benign.txt |
 | Long runs on the laptop | run/ (guarded launcher, power watcher, keep-awake; run/README.md) |
 
 ## Strict mode
