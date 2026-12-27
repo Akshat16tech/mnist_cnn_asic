@@ -8,7 +8,7 @@ contains "Calma output error". The allowlist is the complete set Magic printed w
 the whole vendor SRAM GDS (get_bbox.log of run so_013c252, 310 lines): 21 (SRAM cell,
 contact cell) pairs placed twice at the same position, 18 (bitcell, layer) combinations on
 5 layers Magic does not map, and Magic's error-limit notice. See LIM-11 in docs/DECISIONS.md.
-Exits 1 if any line is not allowed.
+Exits 1 if any line is not allowed, if a run folder has no Magic log, or if no folder is given.
 """
 import glob, os, re, sys
 
@@ -36,9 +36,13 @@ def kind(s):
     return None
 
 def main():
-    bad = 0
+    bad, missing = 0, int(len(sys.argv) < 2)
     for run in sys.argv[1:]:
-        for log in sorted(glob.glob(os.path.join(run, '*magic*', '*.log'))):
+        logs = sorted(glob.glob(os.path.join(run, '*magic*', '*.log')))
+        if not logs:
+            print(f'no Magic log in {run}')
+            missing += 1
+        for log in logs:
             counts = {'duplicate contact': 0, 'unmapped mask layer': 0, 'error limit notice': 0}
             other = []
             for line in open(log, errors='replace'):
@@ -55,7 +59,7 @@ def main():
                 print('   ', o[:150])
             bad += len(other)
     print('not-allowed Magic error lines:', bad)
-    sys.exit(1 if bad else 0)
+    sys.exit(1 if bad or missing else 0)
 
 if __name__ == '__main__':
     main()
