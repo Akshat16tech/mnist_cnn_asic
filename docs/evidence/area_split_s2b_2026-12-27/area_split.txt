@@ -1,0 +1,18 @@
+8e78e14442062dba  sky130_fd_sc_hd__tt_025C_1v80.lib
+23871c2910780f15  mnist_cnn_top.nl.v
+be593eb9765b4790  mnist_cnn_top.def
+
+class                               cells    area, um2    share
+logic                               14228     136822.5  46.31 %
+flops                                2753      55972.4  18.94 %
+other buffers and delay cells        3806      38847.3  13.15 %
+taps                                22782      28504.8   9.65 %
+hold cells                           2810      28080.7   9.50 %
+CTS buffers and clock loads           410       5536.6   1.87 %
+antenna diodes                        615       1539.0   0.52 %
+tie cells                              44        165.2   0.06 %
+standard cells                      47448     295468.4
+
+decap 103457, of them 5250 at the row ends and 68489 decap_12; fill 25920; both 129377; SRAMs 11
+cells with no area found: none
+netlist and DEF give the same count in every class: yes
