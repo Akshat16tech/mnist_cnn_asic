@@ -12,9 +12,9 @@ The parent run, p119_final_t1550, goes from RTL through synthesis, floorplan, pl
 
 | Page | Stage | Until its page is written, read | Figures |
 |---|---|---|---|
-| 01 | Architecture, RTL and RTL verification | [ARCHITECTURE.md](../ARCHITECTURE.md), [VERIFICATION.md](../VERIFICATION.md) | [01](../figures/01_architecture_rtl) |
+| 01 | [Architecture, RTL and RTL verification](01_architecture_rtl.md) | written | [01](../figures/01_architecture_rtl) |
 | 02 | [Synthesis](02_synthesis.md) | written | [02](../figures/02_synthesis) |
-| 03 | Floorplan | [FLOORPLAN.md](../FLOORPLAN.md) | [03](../figures/03_floorplan) |
+| 03 | [Floorplan](03_floorplan.md) | written | [03](../figures/03_floorplan) |
 | 04 | Power grid | [FLOORPLAN.md](../FLOORPLAN.md) | [04](../figures/04_power_grid) |
 | 05 | Placement | [IMPLEMENTATION.md](../IMPLEMENTATION.md) | [05](../figures/05_placement) |
 | 06 | [Clock tree and reset](06_clock_tree.md) | written | [06](../figures/06_clock_tree) |
