@@ -1008,7 +1008,7 @@ LIM-13 correction (2026-09-27): 16,146,282 above, and in the message of commit f
 
 ## LIM-14  The 44 unconstrained endpoints are tie-cell driven; no SDC change
 
-checks.rpt of run so_6345dd7 (max_tt_025C_1v80) lists 44 unconstrained endpoints: 28 s_rdata bits, 2 s_rresp, 2 s_bresp, wmask0 on all 11 SRAMs, and the D pin of one set flop. Every one is driven by a sky130_fd_sc_hd__conb_1 tie cell (33 LO, 11 HI), so no timing path ends there (docs/evidence/unconstrained_endpoints_2026-09-27/drivers.txt). The AXI responses are fixed at OKAY, only the 4 result bits of s_rdata carry data (those 4 are timed through buf_4 drivers), and the SRAMs write whole bytes. The SDC already sets output delays on all outputs. The layout of record has the same 44, listed in WAIVERS LIM-14.
+checks.rpt of run so_6345dd7 (max_tt_025C_1v80) lists 44 unconstrained endpoints: 28 s_rdata bits, 2 s_rresp, 2 s_bresp, wmask0 on all 11 SRAMs, and the D pin of one set flop. Every one is driven by a sky130_fd_sc_hd__conb_1 tie cell (33 LO, 11 HI), so no timing path ends there (docs/evidence/unconstrained_endpoints_2026-09-27/drivers.txt). The AXI responses are fixed at OKAY, only the 4 result bits of s_rdata carry data (those 4 are timed through buf_4 drivers), and the SRAMs write whole bytes. The SDC already sets output delays on all outputs. The layout of record has the same 44 at all 9 corners (docs/evidence/log_checks_s2b_2026-11-18, unconstrained_44.txt and unconstrained.txt), listed in WAIVERS LIM-14.
 
 ## LIM-15  SRAM input timing arcs are extrapolated (vendor tables stop at 0.04 ns input slew)
 
