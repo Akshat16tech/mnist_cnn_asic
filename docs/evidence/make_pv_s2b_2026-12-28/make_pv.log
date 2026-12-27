@@ -1,0 +1,14 @@
+mkdir -p /home/ak_4682/review_tmp/make_pv_full_2026-12-28
+sha256sum pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/drc/sky130A_mr.drc > /home/ak_4682/review_tmp/make_pv_full_2026-12-28/inputs.sha256
+echo "1fcb24d6a591cd39beda2079b42b8aed89eec0ac06df544972b762984c313e35  pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds" | sha256sum -c -
+pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds: OK
+python3 -c "import json, sys; m = json.load(open('pnr/openlane/runs/p119_final_t1550_s2b/final/metrics.json')); k = ['klayout__drc_error__count', 'magic__illegal_overlap__count', 'antenna__violating__nets', 'antenna__violating__pins', 'design__lvs_error__count', 'design__lvs_unmatched_net__count']; b = [(x, m.get(x)) for x in k if m.get(x) not in (0, '0')]; print('metrics that are not 0:', b); sys.exit(len(b) > 0)"
+metrics that are not 0: []
+mkdir -p /home/ak_4682/review_tmp/make_pv_full_2026-12-28
+klayout -b -zz -r /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/drc/sky130A_mr.drc -rd input=pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds -rd topcell=mnist_cnn_top -rd report=/home/ak_4682/review_tmp/make_pv_full_2026-12-28/drc.xml -rd feol=true -rd beol=true -rd floating_metal=false -rd offgrid=true -rd seal=true -rd threads=4 -rd sram_exclude=true > /home/ak_4682/review_tmp/make_pv_full_2026-12-28/klayout.log 2>&1
+echo "KLayout DRC items: $(grep -c '<item>' /home/ak_4682/review_tmp/make_pv_full_2026-12-28/drc.xml)"; test -s /home/ak_4682/review_tmp/make_pv_full_2026-12-28/drc.xml && test "$(grep -c '<item>' /home/ak_4682/review_tmp/make_pv_full_2026-12-28/drc.xml)" = 0
+KLayout DRC items: 0
+bash scripts/signoff/magic_drc_hybrid.sh pnr/openlane/runs/p119_final_t1550_s2b /home/ak_4682/review_tmp/make_pv_full_2026-12-28/magic_hybrid
+magic pin: /home/ak_4682/tools/magic-8.3.489/bin/magic 8.3.489
+control: tap cell from full mag view
+result: COUNT: 0
