@@ -9,6 +9,7 @@ mkdir -p "$O"
 REF=docs/evidence/signoff_run10_eco_2026-09-30/sta_standalone/so_ef854d9_eco_max.tcl
 SSLIB=$(sed -n 1p "$REF" | grep -o '{[^}]*}' | tr -d '{}'); SRAMLIB=$(sed -n 2p "$REF" | grep -o '{[^}]*}' | tr -d '{}')
 for f in "$SSLIB" "$SRAMLIB" "$F/odb/mnist_cnn_top.odb"; do test -f "$f" || { echo "error: missing $f" >&2; exit 1; }; done
+sha256sum "$F/odb/mnist_cnn_top.odb" "$F/klayout_gds/mnist_cnn_top.klayout.gds" "$F/nl/mnist_cnn_top.nl.v" "$SSLIB" "$SRAMLIB" > "$O/inputs.sha256" || { echo "error: an input is missing" >&2; exit 1; }
 echo "-- STA, DRV, unconstrained endpoints, PDN (9 corners)"
 for P in ss_100C_1v60 tt_025C_1v80 ff_n40C_1v95; do
  LIB=${SSLIB/ss_100C_1v60/$P}; test -f "$LIB" || { echo "error: missing $LIB" >&2; exit 1; }
@@ -35,3 +36,5 @@ echo "-- KLayout GDS hygiene on the deliverable GDS (final/klayout_gds)"
 timeout 900 klayout -b -r "$H/gds_check.py" -rd gds="$F/klayout_gds/mnist_cnn_top.klayout.gds" -rd out="$O/gds_check.txt" > "$O/gds_check.log" 2>&1; echo "   klayout rc=$?"
 echo "-- database checks and results"
 python3 "$H/db_checks.py" "$R" "$O"
+# Exits 1 when a check in results.txt says FAIL.
+if grep -q "^FAIL" "$O/results.txt"; then exit 1; fi
