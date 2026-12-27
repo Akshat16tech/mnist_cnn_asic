@@ -1,0 +1,16 @@
+ok flow_overwrite: exit 2, want 2
+ok flow_tag_in_use: exit 2, want 2
+ok flow_clean: exit 0, want 0
+ok env_wrong_openroad: exit 1, want 1
+ok env_clean: exit 0, want 0
+ok checked_wrong_openroad: exit 2, want 2
+ok checked_clean: exit 0, want 0
+ok guard_planted_key: exit 1, want nonzero
+ok guard_clean: exit 0, want 0
+ok magic_planted_line: exit 1, want 1
+ok magic_no_log: exit 1, want 1
+ok magic_clean: exit 0, want 0
+ok lint_clean: exit 0, want 0
+ok lint_planted_wire: exit 1, want nonzero
+ok manifests_clean: exit 0, want 0
+ok manifests_planted_change: exit 1, want 1

@@ -1,0 +1,5 @@
+flow_guard: 1 key(s) trigger a hidden migration
+    DIODE_INSERTION_STRATEGY = 4
+        -> force-writes GRT_REPAIR_ANTENNAS (alias of RUN_ANTENNA_REPAIR, default True), RUN_HEURISTIC_DIODE_INSERTION and DIODE_ON_PORTS. Strategy 4 leaves RUN_ANTENNA_REPAIR=False, disabling OpenROAD.RepairAntennas. Set those three keys explicitly instead.
+
+FAIL: 1 config key(s) are deprecated, unknown or trigger a migration

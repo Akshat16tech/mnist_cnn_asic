@@ -1,0 +1,7 @@
+%Warning-UNUSEDSIGNAL: rtl/top/mnist_cnn_top.v:28:23: Signal is not used: 'planted_wire'
+                                                    : ... note: In instance 'mnist_cnn_top'
+   28 | wire rst_synced; wire planted_wire = clk;
+      |                       ^~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.048
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 1 warning(s)
