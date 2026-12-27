@@ -152,7 +152,7 @@ def check_keys(cfg_path):
             continue
         elif k in deprecated:
             dep_hits.append(k)
-        elif k.startswith("//") or k in ("DESIGN_DIR", "meta"):
+        elif k.startswith(("//", "_COMMENT")) or k in ("DESIGN_DIR", "meta"):
             continue  # comments, DESIGN_DIR and meta are not OpenLane variables
         else:
             unknown_hits.append(k)
