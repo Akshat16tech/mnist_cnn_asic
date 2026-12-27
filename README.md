@@ -14,7 +14,7 @@ The layout of record is p119_final_t1550_s2b, tag `signoff-15p5ns-s2b`. Layout, 
 - Floorplan: five trials at 19 ns, each with its measured result (docs/FLOORPLAN.md).
 - Energy: 221.77 uJ per image, from the activity of image 0.
 - Rebuild: a fresh clone gave byte-identical netlists, ODB, DEF and SDC, and 288 of 289 equal metrics (docs/evidence/rebuild_compare_s2b_2026-11-18).
-- Record: 195 evidence folders have a hash manifest, VERIFY.md runs 25 checks, and FIGURES.md gives the sources of 67 figures.
+- Record: 196 evidence folders have a hash manifest, VERIFY.md runs 25 checks, and FIGURES.md gives the sources of 67 figures.
 
 DEC-25 in docs/DECISIONS.md records why this layout stays.
 

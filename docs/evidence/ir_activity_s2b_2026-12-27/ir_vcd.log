@@ -1,0 +1,52 @@
+POWER vectorless
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           8.926446e-03 6.811297e-04 4.309192e-08 9.607619e-03  18.2%
+Combinational        4.152106e-03 5.106532e-03 2.993806e-07 9.258937e-03  17.6%
+Clock                2.641488e-03 4.312083e-03 1.461567e-07 6.953717e-03  13.2%
+Macro                2.665291e-02 0.000000e+00 2.093740e-04 2.686229e-02  51.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                4.237297e-02 1.009974e-02 2.097350e-04 5.268244e-02 100.0%
+                            80.4%        19.2%         0.4%
+Annotated 85304 pin activities.
+POWER activity
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           8.222932e-03 6.273323e-05 4.273036e-08 8.285708e-03  19.1%
+Combinational        4.686921e-04 8.150783e-04 2.793697e-07 1.284050e-03   3.0%
+Clock                2.641486e-03 4.312083e-03 1.461568e-07 6.953716e-03  16.0%
+Macro                2.665291e-02 0.000000e+00 2.093740e-04 2.686229e-02  61.9%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                3.798653e-02 5.189905e-03 2.097145e-04 4.338615e-02 100.0%
+                            87.6%        12.0%         0.5%
+NET VDD
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0015] Reading location of sources from: /home/ak_4682/mnist_cnn_asic/docs/evidence/ir_em_s2b_210_2026-11-28/vsrc_edge_VDD.loc.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Supply voltage   : 1.95e+00 V
+Worstcase voltage: 1.95e+00 V
+Average voltage  : 1.95e+00 V
+Average IR drop  : 7.69e-04 V
+Worstcase IR drop: 1.36e-03 V
+Percentage drop  : 0.07 %
+######################################
+NET VSS
+[INFO PSM-0040] All shapes on net VSS are connected.
+[INFO PSM-0015] Reading location of sources from: /home/ak_4682/mnist_cnn_asic/docs/evidence/ir_em_s2b_210_2026-11-28/vsrc_edge_VSS.loc.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 1.37e-03 V
+Average voltage  : 7.74e-04 V
+Average IR drop  : 7.74e-04 V
+Worstcase IR drop: 1.37e-03 V
+Percentage drop  : 0.07 %
+######################################
+TCL DONE
