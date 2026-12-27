@@ -1,0 +1,53 @@
+{
+ "control": {
+  "digit": 7,
+  "clocks": 347627,
+  "per_state": {
+   "LOAD": 2449,
+   "CONV1": 95992,
+   "POOL1": 5414,
+   "CONV2": 217316,
+   "POOL2": 1606,
+   "FC1": 24369,
+   "FC2": 470,
+   "ARGMAX": 11
+  },
+  "fc_wait": {
+   "FC1": 11121,
+   "FC2": 10
+  }
+ },
+ "fast_aw": {
+  "n": 3586
+ },
+ "fast_w": {
+  "n": 3586
+ },
+ "fast": {
+  "digit": 7,
+  "clocks": 347627,
+  "per_state": {
+   "LOAD": 2449,
+   "CONV1": 95992,
+   "POOL1": 5414,
+   "CONV2": 217316,
+   "POOL2": 1606,
+   "FC1": 24369,
+   "FC2": 470,
+   "ARGMAX": 11
+  },
+  "fc_wait": {
+   "FC1": 11121,
+   "FC2": 10
+  }
+ },
+ "after": {
+  "digit_1": 7,
+  "w_loaded": 14344,
+  "aw_ready": 0,
+  "w_ready": 0,
+  "clocks_offered": 10000,
+  "busy": 0,
+  "digit_after_reset": 7
+ }
+}

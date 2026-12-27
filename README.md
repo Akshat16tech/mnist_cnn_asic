@@ -15,7 +15,7 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`. Layo
 - Energy: 221.77 uJ per image, from the activity of image 0 ([power](docs/flow/12_power_analysis.md)).
 - Static IR drop: 3.99 mV, 1.99 VDD plus 2.00 VSS, at ff 1.95 V and 52.68 mW without simulated activity; 13.3 % of a 30 mV static share of an assumed 90 mV budget ([IR drop](docs/flow/09_power_ir.md)).
 - Rebuild: a fresh clone gave the same netlists, ODB, DEF and SDC byte for byte, and 288 of 289 equal metrics ([rebuild_compare_s2b_2026-11-18](docs/evidence/rebuild_compare_s2b_2026-11-18)).
-- Record: 201 evidence folders have a hash manifest, VERIFY.md runs 25 checks, and FIGURES.md gives the sources of 68 figures.
+- Record: 202 evidence folders have a hash manifest, VERIFY.md runs 25 checks, and FIGURES.md gives the sources of 68 figures.
 
 [DECISIONS.md](docs/DECISIONS.md) records why this layout stays.
 
@@ -78,7 +78,7 @@ Highest risk first. [REDESIGN.md](docs/REDESIGN.md) and [OPEN_SOURCE_LIMITS.md](
 4. Supply droop: a lumped estimate with no refill from the grid gives up to 72.28 mV on a clock edge, over the 60 mV share; a dynamic IR run would replace it ([IR drop](docs/flow/09_power_ir.md)).
 5. Inside the SRAMs: the full KLayout deck gives 79,522 items, as does the vendor GDS alone, and LVS does not look inside ([physical checks](docs/flow/10_physical_verification.md)).
 6. Slew at the SRAM pins: all 220 address pins exceed the vendor's 0.04 ns table, worst 0.0689 ns, and 2 of 22 clock pins the library's 0.5 ns, worst 0.5164 ns at max_ss ([timing](docs/flow/08_timing.md)).
-7. Host rules: a start written while busy hangs the run until reset, weights must follow start, every write sets all 32 bits, and pixel writes are accepted during a run; the guards are item 7 of the next revision ([HOST_INTERFACE.md](docs/HOST_INTERFACE.md)).
+7. Host rules: a start written while busy hangs the run until reset, weights must follow start (after an image, an early weight word is never accepted and stalls the bus until reset), every write sets all 32 bits, and pixel writes are accepted during a run; the guards are item 7 of the next revision ([HOST_INTERFACE.md](docs/HOST_INTERFACE.md)).
 8. Parent chip: the block's timing library shows more slack than the flat layout, so a parent keeps up to 0.4241 ns of extra input hold margin ([timing](docs/flow/08_timing.md)).
 9. Supply of 1.40 V, not claimed: setup is -5.2999 ns at ss_100C_1v40 ([timing](docs/flow/08_timing.md)).
 10. Gate-level simulation: the SRAM read delay is the typical 0.394 ns, not the 0.760 ns scaled to SS; image 0 matches at 3.55 ns and fails at 4.73 ns. Reset recovery and removal are not checked, and the 4 reports at min_ff are simulator errors; STA covers the release. The testbench sets one flop during reset; without that, all 31 images tried read X ([simulation](docs/flow/11_gate_level_sim.md)).
