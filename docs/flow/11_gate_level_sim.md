@@ -10,7 +10,7 @@ The routed netlist was simulated with the delays of the final layout. At the slo
 |---|---|---|---|---|
 | unit delay | none | 500 | 500 match | none, function alone ([gls_ud_500_s2b_2026-11-26](../evidence/gls_ud_500_s2b_2026-11-26)) |
 | SDF | max_ss | 500 | 500 match, 0 violations | cells, SRAM setup and hold ([gls_sdf_500_max_ss_s2b_2026-12](../evidence/gls_sdf_500_max_ss_s2b_2026-12)) |
-| SDF | min_ff | 50 | 50 match, 0 violations | cells ([gls_sdf_minff_50img_s2b_2026-11-24](../evidence/gls_sdf_minff_50img_s2b_2026-11-24)) |
+| SDF | min_ff | 500 | 500 match, image 180 in interpreted mode, 0 violations | cells ([gls_sdf_500_s2b_2026-12-04](../evidence/gls_sdf_500_s2b_2026-12-04), [gls_sdf_img180_interp_s2b_2026-12-21](../evidence/gls_sdf_img180_interp_s2b_2026-12-21)) |
 | SDF | both | 20 at each | 40 of 40 match | cells, SRAM and reset ([gls_sdf_sram_sample_s2b_2026-12-05](../evidence/gls_sdf_sram_sample_s2b_2026-12-05)) |
 
 The INT8 model itself reads 3 of these 500 images wrong, 340, 449 and 460, and the netlist repeats its answer there. The simulated netlist is the final one with 22 names changed for the simulator ([gls_inputs_s2b_2026-12-25](../evidence/gls_inputs_s2b_2026-12-25)).
@@ -35,6 +35,6 @@ The flop `_29394_` starts unknown, and its own output feeds its input, so in sim
 
 ## Limits
 
-- Timing simulation covers 500 of the 10,000 test images at max_ss and 50 at min_ff. The RTL covers all 10,000.
-- An earlier set at min_ff, before the model change, matches on 499 of 500 images ([gls_sdf_500_s2b_2026-12-04](../evidence/gls_sdf_500_s2b_2026-12-04)). On image 180 the simulator itself crashes, in its own delay code ([gls_cvc_crash_img180_2026-11-29](../evidence/gls_cvc_crash_img180_2026-11-29)). In interpreted mode that image matches.
+- Timing simulation covers 500 of the 10,000 test images, at max_ss and at min_ff. The RTL covers all 10,000.
+- The min_ff set ran before the model change, without SRAM checks and without the SRAM read delay of the SDF. Compiled, it matches on 499 images ([gls_sdf_500_s2b_2026-12-04](../evidence/gls_sdf_500_s2b_2026-12-04)). On image 180 the simulator itself crashes, in its own delay code ([gls_cvc_crash_img180_2026-11-29](../evidence/gls_cvc_crash_img180_2026-11-29)). In interpreted mode that image matches.
 - 488 flops still read X at the end of every run, and none of them is an entry the RTL declares. 472 are spare entries that synthesis built in the buffers ([IMPLEMENTATION.md](../IMPLEMENTATION.md)).
