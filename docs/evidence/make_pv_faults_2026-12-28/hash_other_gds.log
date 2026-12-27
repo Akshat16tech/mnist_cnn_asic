@@ -1,0 +1,6 @@
+mkdir -p /home/ak_4682/review_tmp/make_pv_2026-12-28/out_hash_other_gds
+sha256sum /home/ak_4682/review_tmp/make_pv_2026-12-28/canary_m2.gds /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/drc/sky130A_mr.drc > /home/ak_4682/review_tmp/make_pv_2026-12-28/out_hash_other_gds/inputs.sha256
+echo "1fcb24d6a591cd39beda2079b42b8aed89eec0ac06df544972b762984c313e35  /home/ak_4682/review_tmp/make_pv_2026-12-28/canary_m2.gds" | sha256sum -c -
+/home/ak_4682/review_tmp/make_pv_2026-12-28/canary_m2.gds: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+make: *** [/home/ak_4682/review_tmp/make_pv_2026-12-28/Makefile:19: pv-hash] Error 1

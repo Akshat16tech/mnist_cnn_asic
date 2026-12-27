@@ -1,0 +1,5 @@
+mkdir -p /home/ak_4682/review_tmp/make_pv_2026-12-28/out_klayout_planted
+klayout -b -zz -r /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/drc/sky130A_mr.drc -rd input=/home/ak_4682/review_tmp/make_pv_2026-12-28/canary_m2.gds -rd topcell=canary_m2 -rd report=/home/ak_4682/review_tmp/make_pv_2026-12-28/out_klayout_planted/drc.xml -rd feol=true -rd beol=true -rd floating_metal=false -rd offgrid=true -rd seal=true -rd threads=4 -rd sram_exclude=true > /home/ak_4682/review_tmp/make_pv_2026-12-28/out_klayout_planted/klayout.log 2>&1
+echo "KLayout DRC items: $(grep -c '<item>' /home/ak_4682/review_tmp/make_pv_2026-12-28/out_klayout_planted/drc.xml)"; test -s /home/ak_4682/review_tmp/make_pv_2026-12-28/out_klayout_planted/drc.xml && test "$(grep -c '<item>' /home/ak_4682/review_tmp/make_pv_2026-12-28/out_klayout_planted/drc.xml)" = 0
+KLayout DRC items: 1
+make: *** [/home/ak_4682/review_tmp/make_pv_2026-12-28/Makefile:25: pv-klayout] Error 1

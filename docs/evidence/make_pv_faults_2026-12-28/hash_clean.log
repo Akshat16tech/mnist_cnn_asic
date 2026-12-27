@@ -1,0 +1,4 @@
+mkdir -p /home/ak_4682/review_tmp/make_pv_2026-12-28/out_hash_clean
+sha256sum pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/klayout/drc/sky130A_mr.drc > /home/ak_4682/review_tmp/make_pv_2026-12-28/out_hash_clean/inputs.sha256
+echo "1fcb24d6a591cd39beda2079b42b8aed89eec0ac06df544972b762984c313e35  pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds" | sha256sum -c -
+pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds: OK
