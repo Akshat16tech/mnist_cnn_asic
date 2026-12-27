@@ -30,6 +30,8 @@ The FSM enters CONV1 once w_loaded reaches 1,224, starts each FC1 neuron once w_
 
 ## Sequence for one image
 
+Read busy before writing start: read 0x4, and write start when bit 1 is 0. A start written while busy hangs the run until rst (Misuse, below).
+
 1. For each of the 784 pixels (28 x 28), write the address to 0xC, then the value to 0x8. The address does not auto-increment.
 2. Write 1 to 0x0, before any weight. The order for every image is pixels, then start, then weights. Start clears w_loaded, the unpack state and the done bit. Weights written after rst and before the first start are lost. After an image w_loaded stays at 14,344, so a weight word written before the next start is never accepted: the bus stalls until rst (rtl/top/mnist_cnn_top.v:175 and 178, rtl/axi/axi_lite_slave.v:59, 60, 72 and 73). tb/test_hostx shows both on the RTL, the second with w_loaded forced to 14,344 (docs/evidence/directed_hostx_s2b_2026-12-24).
 3. Write the 3,586 weight words to 0x4 in order. The stall above paces the host.
