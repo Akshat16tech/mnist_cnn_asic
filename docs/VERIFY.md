@@ -19,7 +19,7 @@ seconds from a clone. It reads files only and exits with status 1 if any line is
 | 2,810 hold cells | hold_attribution_s2b_2026-11-20/hold_class.txt | `hold paths 2810` | hold_class.py on the final netlist |
 | Reset removal -1.1424 ns at min_ff with the rst false path left out | reset_timing_10corners_s2b_2026-12-25/summary.txt | `RST min_ff_n40C_1v95 _29162_ removal -1.1424` | rst.tcl, OpenSTA |
 | SDF gate-level simulation, 50 of 50 at max_ss | gls_sdf_50img_s2b_2026-11-23/run_smoke.out and run_full.out | 1 and 49 lines with ` MATCH ` | v11b.sh and run_gls3.sh, OSS-CVC, about 22 min per image |
-| SDF gate-level simulation with SRAM checks, 500 of 500 at max_ss | gls_sdf_500_max_ss_s2b_2026-12/result.csv | 500 lines with ` MATCH ` | tb/gls/run_one.sh, OSS-CVC, one image per run |
+| SDF gate-level simulation with SRAM checks, 500 of 500 at max_ss | gls_sdf_500_max_ss_s2b_2026-12/result.csv | 500 lines with ` MATCH ` and 0 in the columns violations and sram_violations | tb/gls/run_one.sh, OSS-CVC, one image per run |
 | SDF gate-level simulation, 50 of 50 at min_ff | gls_sdf_minff_50img_s2b_2026-11-24/excerpts/result_minff.csv | 50 lines with ` MATCH ` | run_gls3.sh, OSS-CVC |
 | SDF simulation with SRAM and reset checks on, 40 of 40 over 20 images at max_ss and min_ff, 0 SRAM violations | gls_sdf_sram_sample_s2b_2026-12-05/facts.txt | `39 of 39 MATCH with x_reads 0`, `RESULT image=180 digit=1 expected=1 MATCH`, `SRAM timing violations 0 at both corners` and `the SRAM SETUP and HOLD checks did apply` | sample_launch_v3.sh, OSS-CVC; facts.txt is a written summary that names the source of each line |
 | Equivalence, 6,092 checks, 6,037 proven in the first run | equivalence_s2b_2026-10-29/rtl_to_synthesis/stat_gate.txt | `checks 6092: SAT 0, UNSAT 6037, UNDEC 55` | build14.py, Yosys and ABC |
@@ -61,8 +61,8 @@ n=$(cat equiv_casesplit2_1452_s2b_2026-11-24/result.tsv equiv_casesplit2_1454_14
 if test "$n" = 24; then echo "PASS equivalence_last6 24 UNSAT"; else echo "FAIL equivalence_last6 $n UNSAT"; fail=1; fi
 n=$(cat gls_sdf_50img_s2b_2026-11-23/run_smoke.out gls_sdf_50img_s2b_2026-11-23/run_full.out | grep -c ' MATCH ')
 if test "$n" = 50; then echo "PASS gls 50 MATCH"; else echo "FAIL gls $n MATCH"; fail=1; fi
-n=$(grep -c ' MATCH ' gls_sdf_500_max_ss_s2b_2026-12/result.csv)
-if test "$n" = 500; then echo "PASS gls_500 500 MATCH"; else echo "FAIL gls_500 $n MATCH"; fail=1; fi
+n=$(awk -F, '/ MATCH / && $10 == 0 && $11 == 0 {c++} END {print c + 0}' gls_sdf_500_max_ss_s2b_2026-12/result.csv)
+if test "$n" = 500; then echo "PASS gls_500 500 MATCH, 0 violations"; else echo "FAIL gls_500 $n MATCH with 0 violations"; fail=1; fi
 n=$(grep -c ' MATCH ' gls_sdf_minff_50img_s2b_2026-11-24/excerpts/result_minff.csv)
 if test "$n" = 50; then echo "PASS gls_minff 50 MATCH"; else echo "FAIL gls_minff $n MATCH"; fail=1; fi
 k sample_match gls_sdf_sram_sample_s2b_2026-12-05/facts.txt '39 of 39 MATCH with x_reads 0'
