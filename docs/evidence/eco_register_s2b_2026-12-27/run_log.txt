@@ -1,0 +1,91 @@
+2026-10-28_19:35:36 queue start V=t1550
+2026-10-28_19:35:36 config pnr/openlane/config_final_t1550.json sha 96b1c59800b8e5b8 period 15.5
+2026-10-28_19:35:36 D: free 8 GB before p119_final_t1550_pdn
+2026-10-28_19:36:48 pdn rc 0 PDN-0110 0 PDN-0178 0 PDN-0179 0 ERROR 0 connected 2/2
+2026-10-28_19:36:48 D: free 8 GB before p119_final_t1550
+2026-10-28_20:50:37 p119_final_t1550 rc 0 final yes
+  max_ff_n40C_1v95: 0 rows to fix, 176 address rows left to W-SLEW
+  max_ss_100C_1v60: 18 rows to fix, 220 address rows left to W-SLEW
+  max_tt_025C_1v80: 0 rows to fix, 220 address rows left to W-SLEW
+  min_ff_n40C_1v95: 0 rows to fix, 166 address rows left to W-SLEW
+  min_ss_100C_1v60: 2 rows to fix, 220 address rows left to W-SLEW
+  min_tt_025C_1v80: 0 rows to fix, 220 address rows left to W-SLEW
+  nom_ff_n40C_1v95: 0 rows to fix, 170 address rows left to W-SLEW
+  nom_ss_100C_1v60: 4 rows to fix, 220 address rows left to W-SLEW
+  nom_tt_025C_1v80: 0 rows to fix, 220 address rows left to W-SLEW
+pnr/openlane/runs/p119_final_t1550/56-openroad-stapostpnr: 9 corners; 16 sram pins, 2 standard-cell pins -> /home/ak_4682/runlogs/p119_final_t1550_slewfix.tsv
+2026-10-28_20:50:43 STOP: D: free 7 GB < 8 before eco1
+2026-10-28_20:50:43 STOP: gate
+2026-10-28_20:50:43 queue end
+2026-10-28_20:52:53 resume start V=t1550 (headroom gate)
+2026-10-28_20:52:53 config pnr/openlane/config_final_t1550.json sha 96b1c59800b8e5b8; full run p119_final_t1550 found
+STOP: /home/ak_4682/runlogs/p119_final_t1550_slewfix.tsv exists
+2026-10-28_20:52:53 STOP: slewfix failed (an SRAM clock pin over its slew limit stops it)
+2026-10-28_20:52:53 queue end
+2026-10-28_20:53:54 resume start V=t1550 (headroom gate)
+2026-10-28_20:53:54 config pnr/openlane/config_final_t1550.json sha 96b1c59800b8e5b8; full run p119_final_t1550 found
+  max_ff_n40C_1v95: 0 rows to fix, 176 address rows left to W-SLEW
+  max_ss_100C_1v60: 18 rows to fix, 220 address rows left to W-SLEW
+  max_tt_025C_1v80: 0 rows to fix, 220 address rows left to W-SLEW
+  min_ff_n40C_1v95: 0 rows to fix, 166 address rows left to W-SLEW
+  min_ss_100C_1v60: 2 rows to fix, 220 address rows left to W-SLEW
+  min_tt_025C_1v80: 0 rows to fix, 220 address rows left to W-SLEW
+  nom_ff_n40C_1v95: 0 rows to fix, 170 address rows left to W-SLEW
+  nom_ss_100C_1v60: 4 rows to fix, 220 address rows left to W-SLEW
+  nom_tt_025C_1v80: 0 rows to fix, 220 address rows left to W-SLEW
+pnr/openlane/runs/p119_final_t1550/56-openroad-stapostpnr: 9 corners; 16 sram pins, 2 standard-cell pins -> /home/ak_4682/runlogs/p119_final_t1550_slewfix.tsv
+2026-10-28_20:53:55 D: free 18 GB before eco1
+2026-10-28_21:17:59 eco eco_p119_t1550_pass1 rc 0 rows 18 state yes ECO: split: 0 buffers inserted ECO: slew buffers 17 (sram 16, net 1, sramclk 0) ECO: done antenna 0 
+/home/ak_4682/eco_p119_t1550_pass1/eco.nl.v: 3 SRAM clock pins (min 3 diodes or loads > 16) -> /home/ak_4682/runlogs/p119_final_t1550_clkpins1.tsv
+  u_feat_buf.g_sram[2].u_sram/clk0 on clknet_5_2__leaf_clk: diodes 11, loads 18
+  u_feat_buf.g_sram[3].u_sram/clk1 on clknet_5_10__leaf_clk: diodes 3, loads 9
+  u_feat_buf.g_sram[3].u_sram/clk0 on clknet_5_10__leaf_clk: diodes 3, loads 9
+2026-10-28_21:18:00 D: free 18 GB before eco2
+2026-10-28_21:44:40 eco eco_p119_t1550_pass2 rc 0 rows 21 state yes ECO: split: 0 buffers inserted ECO: slew buffers 20 (sram 16, net 1, sramclk 3) ECO: done antenna 0 
+/home/ak_4682/eco_p119_t1550_pass2/eco.nl.v: 0 SRAM clock pins (min 3 diodes or loads > 16) -> /home/ak_4682/runlogs/p119_final_t1550_clkpins2.tsv
+2026-10-28_21:44:40 clkpins after pass 2 rc 0 rows 0
+2026-10-28_21:44:42 D: free 18 GB before p119_final_t1550_ant
+2026-10-28_22:12:16 p119_final_t1550_ant from eco_p119_t1550_pass2 rc 0 final yes
+2026-10-28_22:12:16 queue end
+2026-10-28_22:57:03 p119e start (ECO pass 3, 0.60 ns margin)
+2026-10-28_22:57:03 config pnr/openlane/config_final_t1550.json sha 96b1c59800b8e5b8; list /home/ak_4682/runlogs/p119_final_t1550_m060.tsv sha 6e6d5eaf94e318f7 rows 78
+2026-10-28_22:57:04 D: free 16 GB before eco3
+2026-10-28_23:26:42 eco pass3 rc 0 state yes ECO: split: 0 buffers inserted ECO: slew buffers 59 (sram 43, net 1, sramclk 5, driver swaps 10) ECO: done antenna 0 
+/home/ak_4682/eco_p119_t1550_pass3/eco.nl.v: 0 SRAM clock pins (min 3 diodes or loads > 16) -> /home/ak_4682/runlogs/p119_final_t1550_clkpins3.tsv
+2026-10-28_23:26:43 clkpins after pass 3 rc 0 rows 0
+2026-10-28_23:26:46 D: free 16 GB before p119_final_t1550_ant3
+2026-10-28_23:55:38 p119_final_t1550_ant3 from pass3 rc 0 final yes
+2026-10-28_23:56:33 rescan of p119_final_t1550_ant3 rc 0 rows at 0.60 24
+2026-10-28_23:56:33 queue end
+2026-10-29_00:02:08 p119f start (ECO pass 4, all din0 + pass-3 leftovers)
+2026-10-29_00:02:08 config pnr/openlane/config_final_t1550.json sha 96b1c59800b8e5b8; list /home/ak_4682/runlogs/p119_final_t1550_pass4.tsv sha 0a86771bb5f53d9b rows 122
+2026-10-29_00:02:09 D: free 14 GB before eco4
+2026-10-29_00:22:58 eco pass4 rc 0 state yes ECO: split: 0 buffers inserted ECO: slew buffers 95 (sram 65, net 3, sramclk 5, driver swaps 22) ECO: done antenna 0 
+/home/ak_4682/eco_p119_t1550_pass4/eco.nl.v: 0 SRAM clock pins (min 3 diodes or loads > 16) -> /home/ak_4682/runlogs/p119_final_t1550_clkpins4.tsv
+2026-10-29_00:22:58 clkpins after pass 4 rc 0 rows 0
+2026-10-29_00:23:00 D: free 14 GB before p119_final_t1550_ant4
+2026-10-29_00:51:49 p119_final_t1550_ant4 from pass4 rc 0 final yes
+2026-10-29_00:53:15 rescan of p119_final_t1550_ant4 rc 0 rows at 0.60 16
+2026-10-29_00:53:15 queue end
+2026-10-29_13:56:20 p119g start (pass 5 strike 1: pass-4 list + 193 address driver swaps)
+2026-10-29_13:56:20 config pnr/openlane/config_final_t1550.json sha 96b1c59800b8e5b8; list /home/ak_4682/runlogs/p119_final_t1550_pass4.tsv sha 0a86771bb5f53d9b rows 122; swaps /home/ak_4682/addr_p119_lists_2026-10-29/swaps.txt sha f306d2ace42e7f92 pairs 193
+2026-10-29_13:56:21 D: free 12 GB before eco5s1
+2026-10-29_14:34:56 eco s1 rc 0 state yes ECO: split: 0 buffers inserted ECO: slew buffers 95 (sram 65, net 3, sramclk 5, driver swaps 22) ECO: swaps done (193 cells, split buffers 95, incremental GRT 0) ECO: done antenna 0 
+/home/ak_4682/eco_p119_t1550_s1/eco.nl.v: 0 SRAM clock pins (min 3 diodes or loads > 16) -> /home/ak_4682/runlogs/p119_final_t1550_clkpins_s1.tsv
+2026-10-29_14:34:57 clkpins after s1 rc 0 rows 0
+2026-10-29_14:35:00 D: free 11 GB before p119_final_t1550_s1
+2026-10-29_15:22:13 p119_final_t1550_s1 from s1 rc 0 final yes
+2026-10-29_15:23:54 rescan of p119_final_t1550_s1 rc 0 rows at 0.60 18
+2026-10-29_15:23:54 address pins of p119_final_t1550_s1 at worst corner: pins 220 >0.077 83 >0.070 121 worst 0.1422
+2026-10-29_15:23:54 queue end
+2026-10-29_16:25:02 p119h start (pass 5 strike 2b: pass-4 list + 193 swaps + 121 address pin buffers)
+2026-10-29_16:25:02 config pnr/openlane/config_final_t1550.json sha 96b1c59800b8e5b8; list /home/ak_4682/runlogs/p119_final_t1550_pass4.tsv sha 0a86771bb5f53d9b rows 122; swaps /home/ak_4682/addr_p119_lists_2026-10-29/swaps.txt sha f306d2ace42e7f92 pairs 193; list_2b /home/ak_4682/addr_p119_lists_2026-10-29/list_2b.tsv sha 01c9e0137944e186 rows 121; wrapper sha dfc650419d6c7b67
+2026-10-29_16:25:03 D: free 9 GB before eco5s2b
+2026-10-29_16:54:22 eco s2b rc 0 state yes ECO: split: 0 buffers inserted ECO: slew buffers 95 (sram 65, net 3, sramclk 5, driver swaps 22) ECO: strike2 inserted addr 121 clk1 0 ECO: slew_insert: sfk 216 after insert (addr 121 clk1 0) ECO: swaps done (193 cells, split buffers 216, incremental GRT 0) ECO: done antenna 0 
+/home/ak_4682/eco_p119_t1550_s2b/eco.nl.v: 0 SRAM clock pins (min 3 diodes or loads > 16) -> /home/ak_4682/runlogs/p119_final_t1550_clkpins_s2b.tsv
+2026-10-29_16:54:23 clkpins after s2b rc 0 rows 0
+2026-10-29_16:54:24 D: free 9 GB before p119_final_t1550_s2b
+2026-10-29_17:34:32 p119_final_t1550_s2b from s2b rc 0 final yes
+2026-10-29_17:35:38 rescan of p119_final_t1550_s2b rc 0 rows at 0.60 19
+2026-10-29_17:35:38 address pins of p119_final_t1550_s2b at worst corner: pins 220 >0.077 0 >0.070 0 worst 0.0689
+2026-10-29_17:35:38 queue end

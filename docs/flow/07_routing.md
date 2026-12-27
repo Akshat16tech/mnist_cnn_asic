@@ -25,6 +25,8 @@ OpenLane 2.3.10 has no repair step after detailed routing. The last fixes were t
 
 Every pass ended with 0 route violations and 0 antenna nets ([final_layout_p119_t1550_s2b_2026-10-30](../evidence/final_layout_p119_t1550_s2b_2026-10-30)). The 0.077 ns is the project's own target. All 220 address pins stay over the 0.04 ns where the vendor's timing table ends at the SS corners, which is W-SLEW in [WAIVERS.md](../WAIVERS.md).
 
+Each pass is in a register with its output database, edits, slack and what it left over. It also lists eleven earlier trials on other databases ([eco_register_s2b_2026-12-27](../evidence/eco_register_s2b_2026-12-27)).
+
 ![Routing violations after each iteration of the ECO route](../figures/07_routing/04_fig_drt_convergence_s2b.png)
 
 The last pass started at 14,618 violations and reached 0, and two antenna repair rounds followed, each back to 0 ([drc_record_s2b_2026-11-20](../evidence/drc_record_s2b_2026-11-20)).
