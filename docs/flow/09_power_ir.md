@@ -38,6 +38,8 @@ Flops and SRAMs draw their charge at the clock edge, in a fraction of the period
 
 The SRAM clock pins alone, with the decap as their one source, would take 25.92 mV per edge ([decap_droop_s2b_2026-11-19](../evidence/decap_droop_s2b_2026-11-19)).
 
+Lumped hand estimate: the decap near each SRAM alone allows 49.38 to 65.01 mV of drop; five of the 11 SRAMs, the highest included, are over the 60 mV share. It counts the decap within 50 um of each SRAM and rests on two assumptions: capacitance is proportional to decap sites, and the charge per edge is split evenly over the 11 SRAMs. Charge from the grid is left out, so this stays an open point of W-IR ([decap_local_s2b_2026-12-27](../evidence/decap_local_s2b_2026-12-27)).
+
 Both rest on assumed pulse widths, and the split of 30 mV static and 60 mV dynamic is itself an assumption: 90 mV is 5 % of 1.8 V, not a number from a system ([ir_budget_s2b_2026-11-19](../evidence/ir_budget_s2b_2026-11-19)). W-IR stays open for that reason. A dynamic analysis with the activity of a real image would replace the estimate, and it needs a setup that this flow does not have. If it confirmed a drop over the share, more decap or a denser grid would change the layout.
 
 ## What a lower supply does

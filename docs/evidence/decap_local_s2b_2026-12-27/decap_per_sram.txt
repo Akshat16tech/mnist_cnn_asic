@@ -1,0 +1,15 @@
+DEF be593eb9765b4790, 11 SRAMs, 103457 decap cells, 1001636 sites, 4.4273 nF in all; capacitance by site count; charge per SRAM and clock edge 10.4324 pC
+sram, box plus 50 um                  sites        nF  droop, mV
+u_feat_buf.g_sram\[0\].u_sram         38663    0.1709      61.05
+u_feat_buf.g_sram\[1\].u_sram         41076    0.1816      57.46
+u_feat_buf.g_sram\[2\].u_sram         39438    0.1743      59.85
+u_feat_buf.g_sram\[3\].u_sram         47801    0.2113      49.38
+u_feat_buf.g_sram\[4\].u_sram         38582    0.1705      61.17
+u_feat_buf.g_sram\[5\].u_sram         37575    0.1661      62.81
+u_feat_buf.g_sram\[6\].u_sram         36306    0.1605      65.01
+u_feat_buf.g_sram\[7\].u_sram         36577    0.1617      64.53
+u_img_buf.u_sram                      45292    0.2002      52.11
+u_weight_buf.g_sram\[0\].u_sram       45842    0.2026      51.49
+u_weight_buf.g_sram\[1\].u_sram       45931    0.2030      51.39
+least 0.1605 nF, most 0.2113 nF, sum 2.0027 nF; one decap can count for two SRAMs
+hand estimate: the local decap alone supplies the charge, no grid and no package
