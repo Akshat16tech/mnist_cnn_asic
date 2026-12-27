@@ -2,7 +2,7 @@
 
 | Group | Files |
 |---|---|
-| Run the flow | run_flow.sh (one OpenLane run; loads the calibrated RC; refuses to reuse a run folder), magic_pin.sh (Magic 8.3.489 pin), ../env/yosys_docker_wrapper.sh (synthesis in the pinned image), reproduce_19ns.sh (the whole signoff database from a tag; docs/REPRODUCE.md) |
+| Run the flow | run_flow.sh (one OpenLane run; loads the calibrated RC; refuses to reuse a run folder), run_flow_checked.sh (the same after env_check.sh passes), magic_pin.sh (Magic 8.3.489 pin), ../env/yosys_docker_wrapper.sh (synthesis in the pinned image), reproduce_19ns.sh (the whole signoff database from a tag; docs/REPRODUCE.md) |
 | Post-route ECO | eco/antenna_post_route.*, eco/post_route_insert.*, eco/eco_19ns/ (the 19 ns inputs; docs/IMPLEMENTATION.md) |
 | Signoff checks | signoff/pack_a (database, DRC and STA checks), signoff/pack_b (timing tables, minimum period), signoff/pack_c (IR drop, EM, density), signoff/magic_drc_hybrid.sh with signoff/drc_hybrid.tcl, checks/magic_log_check.py, sta/body_19ns.tcl, sta/sta_io_report.* |
 | Equivalence | signoff/run_eqy.sh, ../env/install_formal_tools.sh |
