@@ -1,0 +1,31 @@
+FAIL klayout_drc_flow pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds want 0000000000000000 got 1fcb24d6a591cd39
+FAIL xor_flow_a pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds want 0000000000000000 got 1fcb24d6a591cd39
+FAIL drc_klayout_full pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds want 0000000000000000 got 1fcb24d6a591cd39
+FAIL drc_mr_sram_noexclude pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds want 0000000000000000 got 1fcb24d6a591cd39
+FAIL magic_drc_gds pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds want 0000000000000000 got 1fcb24d6a591cd39
+FAIL density pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds want 0000000000000000 got 1fcb24d6a591cd39
+FAIL lvs_transistor_gds pnr/openlane/runs/p119_final_t1550_s2b/final/gds/mnist_cnn_top.gds want 0000000000000000 got 1fcb24d6a591cd39
+ok   xor_flow_b (step command)
+ok   magic_drc_hybrid (README)
+ok   tap_reach (README path)
+ok   lvs_transistor_netlist (step input)
+ok   erc_netlist (README)
+ok   sram_antenna (script path)
+ok   sta_est_9corner_odb (script path)
+ok   period_sweep (README words)
+ok   sram_breakeven (script path)
+ok   pulse_width (script path)
+ok   reset_synchroniser (script path)
+ok   corner_set (script path)
+ok   ir_em_210 (script path)
+ok   ir_em_224 (script path)
+ok   em_signal_clock (folder path)
+ok   activity_power (folder path)
+ok   sta_est_9corner_spef (script path)
+ok   si_coupling (log)
+ok   sta_est_9corner_sdc (script path)
+ok   equivalence_final (log)
+ok   equivalence_synthesis (log)
+ok   gls_50_max_ss (renamed copy)
+ok   gls_50_min_ff (renamed copy)
+checked 30 inputs
