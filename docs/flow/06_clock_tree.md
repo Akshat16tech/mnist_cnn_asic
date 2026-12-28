@@ -40,4 +40,8 @@ A target of 0.35 ns had been set for these pins. Two CTS settings were tried for
 
 rst sets two flops at once and is released through them, so the rest of the block sees a reset that ends on a clock edge. The input of the first flop is tied to 0. If rst is released close to a clock edge that flop can go metastable; the second one holds 1 and loads 1 on that edge, so it cannot. The delay cell between them, hold148, repairs hold and takes its delay out of the time the first flop has to settle. No failure rate was calculated for it (W-RSTSYNC in [WAIVERS.md](../WAIVERS.md), [reset_synchroniser_s2b_2026-11-17](../evidence/reset_synchroniser_s2b_2026-11-17)). The timing of the release is in [08_timing.md](08_timing.md#reset).
 
+Two release times of rst were simulated with SDF delays at min_ff. When SET_B rises 23 ps before the clock edge, the simulator gives X at both flops, with reports that W-GLS-RST in [WAIVERS.md](../WAIVERS.md) classes as simulator errors. Released half a period after a clock edge, neither flop goes to X ([gls_checks_rerun_s2b_2026-12](../evidence/gls_checks_rerun_s2b_2026-12)).
+
+![Reset release at the two synchronizer flops for two release times](../figures/06_clock_tree/13_fig_rst_waves_s2b.png)
+
 Behind the second flop, the reset runs as ordinary logic through 239 nets in 12 levels to 1,756 inputs, with at most 10 loads per net ([reset_timing_10corners_s2b_2026-12-25](../evidence/reset_timing_10corners_s2b_2026-12-25)).
