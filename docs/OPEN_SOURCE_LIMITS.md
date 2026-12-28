@@ -59,3 +59,16 @@ Coupling capacitance of 12 nets picked by hand, from the max SPEF (coupled_nets_
 | clknet_5_21__leaf_clk | 0.2120 | 35.0 % | net849 0.0252, net816 0.0235 |
 
 In the eight coupling runs at max_ss and max_ff the SRAM paths keep positive slack. The lowest setup is +1.3458 ns out of an SRAM at max_ss with data coupling doubled, and the lowest hold is +0.0866 ns into one at max_ff with data coupling removed (si_coupling_s2b_2026-11-19, sid_ logs).
+
+| Log | Setup into an SRAM, ns | Hold into an SRAM, ns | Setup out of an SRAM, ns | Hold out of an SRAM, ns |
+|---|---|---|---|---|
+| si_max_ff_n40C_1v95_0.0.log | +12.5788 | +0.0928 | +5.5970 | +7.8785 |
+| si_max_ff_n40C_1v95_2.0.log | +11.7521 | +0.2221 | +5.1973 | +7.9156 |
+| si_max_ss_100C_1v60_0.0.log | +8.0192 | +0.7527 | +2.2679 | +8.4863 |
+| si_max_ss_100C_1v60_2.0.log | +6.2479 | +0.9466 | +1.4575 | +8.4935 |
+| sid_max_ff_n40C_1v95_0.0.log | +12.5250 | +0.0866 | +5.6165 | +7.8278 |
+| sid_max_ff_n40C_1v95_2.0.log | +11.7904 | +0.1986 | +5.1821 | +7.9609 |
+| sid_max_ss_100C_1v60_0.0.log | +7.8755 | +0.7481 | +2.3632 | +8.3122 |
+| sid_max_ss_100C_1v60_2.0.log | +6.3553 | +1.0217 | +1.3458 | +8.6676 |
+
+The number at the end of a log name is the factor on the coupling, 0 or 2. The si_ logs scale all of it; the sid_ logs leave the coupling on the clock nets as extracted.
