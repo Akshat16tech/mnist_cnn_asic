@@ -1,0 +1,44 @@
+$ bash scripts/report/ppa_table.sh pnr/openlane/runs/p119_final_t1550_s2b
+run p119_final_t1550_s2b, odb ed0ce8b332ab6f4a, gds 1fcb24d6a591cd39
+design__die__area                                          4290200                um2
+design__core__area                                         4033540                um2
+design__instance__area                                     2531470                um2, without fill and decap
+design__instance__area__stdcell                            295468                 um2, taps and diodes included
+design__instance__area__macros                             2236010                um2, the SRAMs
+design__instance__utilization                              0.627607               share of the core
+design__instance__count                                    47459                  without fill and decap
+design__instance__count__class:sequential_cell             2753                   cells
+design__instance__count__class:multi_input_combinational_cell 14075                  cells
+design__instance__count__class:timing_repair_buffer        6142                   cells
+design__instance__count__class:clock_buffer                363                    cells
+design__instance__count__class:tap_cell                    22782                  cells
+design__instance__count__class:antenna_cell                615                    cells
+timing__setup__ws__corner:nom_tt_025C_1v80                 3.64739360149587       ns
+timing__hold__ws__corner:nom_tt_025C_1v80                  0.2792839372151098     ns
+timing__setup__ws__corner:min_tt_025C_1v80                 3.5721639990412113     ns
+timing__hold__ws__corner:min_tt_025C_1v80                  0.2709452738859217     ns
+timing__setup__ws__corner:max_tt_025C_1v80                 3.7416524271307874     ns
+timing__hold__ws__corner:max_tt_025C_1v80                  0.26388803000799693    ns
+timing__setup__ws__corner:nom_ss_100C_1v60                 0.9967760232676107     ns
+timing__hold__ws__corner:nom_ss_100C_1v60                  0.3235924952918216     ns
+timing__setup__ws__corner:min_ss_100C_1v60                 0.8888996457167206     ns
+timing__hold__ws__corner:min_ss_100C_1v60                  0.44187765808216295    ns
+timing__setup__ws__corner:max_ss_100C_1v60                 0.7533813786061572     ns
+timing__hold__ws__corner:max_ss_100C_1v60                  0.17481949715999393    ns
+timing__setup__ws__corner:nom_ff_n40C_1v95                 4.383573628161208      ns
+timing__hold__ws__corner:nom_ff_n40C_1v95                  0.07051548433647352    ns
+timing__setup__ws__corner:min_ff_n40C_1v95                 4.326746194904764      ns
+timing__hold__ws__corner:min_ff_n40C_1v95                  0.06492273569175057    ns
+timing__setup__ws__corner:max_ff_n40C_1v95                 4.457822681612786      ns
+timing__hold__ws__corner:max_ff_n40C_1v95                  0.0643420890334498     ns
+Total nom_tt_025C_1v80       48.6890 mW: internal 40.3831, switching 8.0963, leakage 0.2096, 100.0%
+Total min_tt_025C_1v80       48.2141 mW: internal 40.3789, switching 7.6255, leakage 0.2096, 100.0%
+Total max_tt_025C_1v80       49.1315 mW: internal 40.3862, switching 8.5356, leakage 0.2096, 100.0%
+Total nom_ss_100C_1v60       44.2212 mW: internal 37.5487, switching 6.3060, leakage 0.3665, 100.0%
+Total min_ss_100C_1v60       43.8482 mW: internal 37.5478, switching 5.9340, leakage 0.3665, 100.0%
+Total max_ss_100C_1v60       44.5682 mW: internal 37.5487, switching 6.6531, leakage 0.3665, 100.0%
+Total nom_ff_n40C_1v95       52.1610 mW: internal 42.3670, switching 9.5842, leakage 0.2099, 100.0%
+Total min_ff_n40C_1v95       51.6019 mW: internal 42.3604, switching 9.0316, leakage 0.2099, 100.0%
+Total max_ff_n40C_1v95       52.6826 mW: internal 42.3730, switching 10.0997, leakage 0.2099, 100.0%
+exit 0
+

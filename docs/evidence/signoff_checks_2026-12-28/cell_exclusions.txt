@@ -1,0 +1,14 @@
+$ bash scripts/checks/check_cell_exclusions.sh pnr/openlane/runs/p119_final_t1550/06-yosys-synthesis/mnist_cnn_top.nl.v /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/no_synth.cells /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/drc_exclude.cells
+no_synth.cells: 0 excluded masters present
+drc_exclude.cells: 0 excluded masters present
+exit 0
+
+$ bash scripts/checks/check_cell_exclusions.sh pnr/openlane/runs/p119_final_t1550/final/nl/mnist_cnn_top.nl.v /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/drc_exclude.cells
+drc_exclude.cells: 0 excluded masters present
+exit 0
+
+$ bash scripts/checks/check_cell_exclusions.sh pnr/openlane/runs/p119_final_t1550_s2b/final/nl/mnist_cnn_top.nl.v /home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/sky130_fd_sc_hd/drc_exclude.cells
+PRESENT 7 sky130_fd_sc_hd__buf_16
+drc_exclude.cells: 1 excluded masters present
+exit 1
+

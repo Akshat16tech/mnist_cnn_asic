@@ -1,0 +1,51 @@
+commit 7caa20fcef3ac2d4bb46fc27bda2073fb3edf004, changed files 0
+
+$ git grep -nIiE (^|[^a-z])(interview|session|harness)([^a-z]|$) -- . :(exclude)docs/evidence :(exclude)docs/history
+docs/journal/DEBUG_JOURNAL.md:1721:354,951 (`docs/PROVENANCE.md`, no surviving run) / 361,280 / 444,023 (`sim_top/test_top.py:10`, RETIRED harness, 30 ns clock), and near but not equal to the first. T
+docs/journal/DEBUG_JOURNAL.md:2066:Symptom: after kill -- -2500 on the SRAM probe's recorded process group, ngspice kept running. timeout puts the command it starts into its own process group, so the 
+docs/journal/PROBLEMS_SOLVED.md:43:| Stopping a guarded run left the simulator running | timeout puts its command in its own process group, so killing the recorded group missed it | Stop every process
+scripts/run/README.md:11:Stopping a run: kill the recorded process group, kill -- -$(cat LOGDIR/pgid_NAME). Never kill by process name. A command started under timeout runs in its own process group in
+exit 0
+
+$ git log --format=%B c06d08a..HEAD | grep -ciE "co-author[e]d-by|signed-off-b[y]|generated wit[h]"
+0
+
+$ the command block of docs/VERIFY.md
+PASS manifest sta_est_9corner_s2b_2026-10-30
+PASS manifest drc_record_s2b_2026-11-20
+PASS manifest lvs_transistor_s2b_2026-11-20
+PASS manifest ir_em_s2b_2026-10-30
+PASS manifest accuracy_fp32_10k_2026-10-28
+PASS manifest hold_attribution_s2b_2026-11-20
+PASS manifest ir_em_s2b_210_2026-11-28
+PASS manifest gls_sdf_sram_sample_s2b_2026-12-05
+PASS manifest gls_sdf_500_max_ss_s2b_2026-12
+PASS manifest reset_timing_10corners_s2b_2026-12-25
+PASS setup
+PASS hold
+PASS period
+PASS diodes
+PASS lvs
+PASS lvs_match
+PASS lvs_canary
+PASS ir_vdd
+PASS ir_vss
+PASS power
+PASS energy
+PASS fp32
+PASS int8
+PASS hold_cells
+PASS reset_removal
+PASS equiv_first
+PASS equiv_rest 55 of 55
+PASS equivalence_last6 24 UNSAT
+PASS gls 50 MATCH
+PASS gls_500 500 MATCH, 0 violations
+PASS gls_minff 50 MATCH
+PASS gls_minff_500 499 and image 180, MATCH, 0 violations
+PASS sample_match
+PASS sample_img180
+PASS sample_sram
+PASS sample_checks_on
+
+exit 0
