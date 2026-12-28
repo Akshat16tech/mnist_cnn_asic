@@ -30,7 +30,7 @@ The FSM enters CONV1 once w_loaded reaches 1,224, starts each FC1 neuron once w_
 
 ## Sequence for one image
 
-Read busy before writing start: read 0x4, and write start when bit 1 is 0. A start written while busy hangs the run until rst (Misuse, below).
+Read busy before writing start: read 0x4, and write start when bit 1 is 0, no earlier than 5 clocks after busy falls. A start written while busy hangs the run until rst (Misuse, below).
 
 1. For each of the 784 pixels (28 x 28), write the address to 0xC, then the value to 0x8. The address does not auto-increment.
 2. Write 1 to 0x0, before any weight. The order for every image is pixels, then start, then weights. Start clears w_loaded, the unpack state and the done bit. Weights written after rst and before the first start are lost. After an image w_loaded stays at 14,344, so a weight word written before the next start is never accepted: the bus stalls until rst (rtl/top/mnist_cnn_top.v:175 and 178, rtl/axi/axi_lite_slave.v:59, 60, 72 and 73). tb/test_hostx shows both on the RTL, the second with w_loaded forced to 14,344 (docs/evidence/directed_hostx_s2b_2026-12-24). After a real image the word is not accepted in 10,000 clocks either, and the next image after rst gives the right digit (docs/evidence/host_rules_s2b_2026-12-27).
@@ -39,11 +39,12 @@ Read busy before writing start: read 0x4, and write start when bit 1 is 0. A sta
 
 ## Misuse
 
-Measured on the RTL of record (docs/evidence/directed_tests_s2b_2026-11-21), except the last two rows. The WSTRB row is read from the RTL, and the last row was simulated with w_loaded forced to 14,344 (docs/evidence/directed_hostx_s2b_2026-12-24):
+Measured on the RTL of record (docs/evidence/directed_tests_s2b_2026-11-21), except the row on a start after busy falls and the last two rows. The WSTRB row is read from the RTL, and the last row was simulated with w_loaded forced to 14,344 (docs/evidence/directed_hostx_s2b_2026-12-24):
 
 | Host action | What the block does |
 |---|---|
 | Write 1 to 0x0 while busy | ctrl_start clears w_loaded and the done bit, but the controller only accepts start in IDLE and keeps running; busy stays 1 and done does not come within 700,000 clocks (about twice a normal run). Only a reset recovers; the next run after reset is correct. |
+| Write 1 to 0x0 in the first clocks after busy falls | The controller is still in ST_DONE, which lasts four clocks (rtl/control/fsm_controller.v:579 to 590), and drops the start; busy is then 0 and done is 1. In RTL simulation, 5 trials with 0 errors, a start in clocks 0 to 3 of ST_DONE is lost and one in clock 4 is taken. The state was entered by a deposit, not after a full inference (reset_sweep_rtl_2026-12-28). The dropped start still clears w_loaded, read from the RTL (rtl/top/mnist_cnn_top.v:170 and 188). Host rule: start no earlier than 5 clocks after busy falls. |
 | Write 0 to 0x0 | Nothing: STATUS stays 0 and the controller stays in IDLE. |
 | Reset during a run | STATUS and RESULT read 0 after reset; the next run is correct. |
 | Stop before all 3,586 weight words are sent | The run waits with busy at 1. With 3,000 words sent it was still waiting after 695,256 clocks; a reset recovers, and the next run is correct (directed_tests2_s2b_2026-11-23). |
@@ -78,6 +79,22 @@ rst is active high and asynchronous at the pin. It drives only the SET_B pins of
 two flops in u_rst_sync, which both go to 1; rst_synced falls on the second clock edge
 after rst is released, and it is the only reset the rest of the block sees
 (reset_synchroniser_s2b_2026-11-17). Hold rst high for at least 8.33 ns. That is the longest SET_B minimum pulse width in the ss_100C_1v60 library for the two flops, at a 5 ns input transition (sky130_fd_sc_hd__ss_100C_1v60.lib:55051 and 55411). The bring-up plan uses 10 clocks with the clock running, a choice and not a measured limit. The release of rst is not timed against clk, and no safe window around the clock edge is specified (WAIVERS.md, W-RSTSYNC).
+
+What the parent chip provides:
+
+| Item | Requirement | Source |
+|---|---|---|
+| clk period | 15.5 ns or longer | syn/constraints_t1550.sdc:9 |
+| clk duty cycle | high for 45 to 55 % of the period; at 55 % the worst SRAM read setup is +1.0968 ns at max_ss | sta_host_duty_s2b_2026-11-19 |
+| clk jitter | 0.10 ns or less for setup and 0.05 ns or less for hold; assumed, inside the uncertainty of 0.5 and 0.25 ns | clock_uncertainty_basis_2026-11-19; syn/constraints_t1550.sdc:10 and 11 |
+| clk edge at the port | 0.15 ns transition; assumed | syn/constraints_t1550.sdc:53 |
+| clk insertion to the flops | 0.9259 ns at min_ff to 3.3646 ns at max_ss on s2b. The SDC has 0.9155 and 3.2996 ns for the host clock, from the 19 ns layout named under Port timing | vclk_host_s2b_2026-11-17; syn/constraints_t1550.sdc:22 and 23 |
+| rst polarity | active high, asserted asynchronously | rtl/control/rst_sync.v:9 to 11 |
+| rst glitches | none; a pulse of 0.5 ns resets the block in RTL simulation | reset_width_rtl_2026-12-25 |
+| rst width | 8.33 ns or longer; 10 clocks with clk running is the chosen length | sky130_fd_sc_hd__ss_100C_1v60.lib:55051 and 55411; BRINGUP.md |
+| rst release | not timed against clk (false path); the block leaves reset 2 clocks later, and removal is waived | syn/constraints_t1550.sdc:36; WAIVERS.md, W-RSTSYNC |
+| first AXI access | after the 2 clocks of the release; an earlier access is not tested | BRINGUP.md |
+| LIB and LEF | the max_ss LIB has 0.0066 pF for rst, with no timing arc and no minimum pulse width; the LEF gate area is 0.6822 um2 for rst and 1.2867 um2 for clk. The limits of clk and rst are the ones in this table | final/lib and final/lef of p119_final_t1550_s2b |
 
 One supply, 1.8 V nominal, timed from 1.60 to 1.95 V at the 9 corners. Operation at
 -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the

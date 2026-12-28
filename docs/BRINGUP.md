@@ -13,7 +13,7 @@ follow, and the list of what has to exist before a tape-out.
 | SRAM timing at SS and FF | estimate libraries; the SRAM was never characterized there | LIM-01 |
 | Scan and memory BIST | not in this version | DEC-14, docs/REDESIGN.md |
 | Clock domains | one clock; the host must share it, there is no CDC | DEC-18 |
-| Reset | asynchronous assert, release through 2 flops; recovery and removal not timed | W-RSTSYNC |
+| Reset | asynchronous assert, release through 2 flops; recovery and removal not timed; limits for the parent chip in docs/HOST_INTERFACE.md | W-RSTSYNC |
 | Cold corner | Operation at -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the host latency of the SDC | DEC-21 |
 
 ## Test inputs
