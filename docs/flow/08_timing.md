@@ -39,9 +39,11 @@ The worst hold path has two gates between its registers. The capture clock arriv
 
 Among the 1,000 setup paths in the report at max_ss, the median path has 15 cells between its start and its end, buffers included, and the worst path has 34. For the 1,000 hold paths at max_ff the median is 2 and the highest count is 6 (max.rpt and min.rpt of step 11, not in git).
 
-CRPR is worth 0.0762 ns at that hold corner. Without it the slack is -0.0119 ns, so the hold result depends on crediting the shared part of the clock tree ([derate_crpr_s2b_2026-11-18](../evidence/derate_crpr_s2b_2026-11-18)).
+CRPR is worth 0.0762 ns at that hold corner. Without it the slack is -0.0119 ns, so the hold result depends on crediting the shared part of the clock tree. Setup at max_ss is +0.6442 ns with CRPR off ([derate_crpr_s2b_2026-11-18](../evidence/derate_crpr_s2b_2026-11-18)).
 
 The derate has a break point too. On a straight line between 5 and 10 %, hold at max_ff reaches zero first, at 7.6 %, and setup at max_ss at 9.4 %. At 10 % they are -0.0593 and -0.1066 ns ([CONSTRAINTS.md](../CONSTRAINTS.md#sensitivity)).
+
+![Worst hold slack at max_ff with one setting changed at a time](../figures/08_timing/15_fig_hold_effects_s2b.png)
 
 ## Why 15.5 ns
 
