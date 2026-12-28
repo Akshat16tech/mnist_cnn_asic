@@ -10,6 +10,8 @@ The layout is run p119_final_t1550_s2b. Its tag is signoff-15p5ns-s2b, on commit
 
 OpenSTA reads the final database, the SPEF of each RC corner and [constraints_t1550.sdc](../../syn/constraints_t1550.sdc). The clock is propagated, with 5 % derate each way, CRPR on, and an uncertainty of 0.5 ns for setup and 0.25 ns for hold. No clock source has been measured, so both uncertainties are assumed values ([CONSTRAINTS.md](../CONSTRAINTS.md)).
 
+The SPEF comes from OpenRCX. Magic extracted the same GDS as a cross-check. On the 200 largest nets its median capacitance is 1.0312 times the OpenRCX value at nom, with single nets from 0.6663 to 1.1549. Over all 24,043 nets compared the median is 1.8918. Short nets set that number: Magic also counts metal inside the standard cells, which is inferred and was not split per net. The timing here uses the OpenRCX values ([magic_vs_rcx_cap_s2b_2026-11-23](../evidence/magic_vs_rcx_cap_s2b_2026-11-23)).
+
 The PDK has one SRAM timing library, typical at 25 C and 1.80 V, and the flow used it at every corner. To cover the SRAM at the slow and fast corners, the 9 corners were run again with that library scaled for SS and FF. The worst setup and hold did not change ([sta_est_9corner_s2b_2026-10-30](../evidence/sta_est_9corner_s2b_2026-10-30)). The scaled libraries are estimates, so SRAM timing at SS and FF stays open as LIM-01 in [WAIVERS.md](../WAIVERS.md).
 
 The 9 corners are three standard-cell libraries, each with three extractions. The SRAM library is the same at all of them.

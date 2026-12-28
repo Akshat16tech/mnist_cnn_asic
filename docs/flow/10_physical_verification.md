@@ -39,6 +39,8 @@ SRAMs, tie cells and diodes are compared by their pins. Inside the SRAMs nothing
 
 The ECO and the signoff steps were replayed a month later from the same inputs. The new GDS has another hash, 35b18c9f4de54cb4, and a comparison of the two layouts finds 0 differing shapes on 52 layers. The bytes differ in the dates and in a prefix that Magic puts on the SRAM cell names ([gds_xor_replay_s2b_2026-12-25](../evidence/gds_xor_replay_s2b_2026-12-25), [rebuild_compare_s2b_2026-11-28](../evidence/rebuild_compare_s2b_2026-11-28)). The same comparison between this layout and the one before the ECO gives 1,672,855 items, so it does report differences where there are some ([xor_t1550_s2b_2026-11-19](../evidence/xor_t1550_s2b_2026-11-19)).
 
+Two rebuilds in November reached the database of the record byte for byte. With the host tools 288 of 289 metrics are equal; the one that differs is the average VSS drop at nom_tt ([rebuild_compare_s2b_2026-11-18](../evidence/rebuild_compare_s2b_2026-11-18)). A rebuild in the container image has 284 equal, and the other 5 are LVS counts from its older Netgen ([rebuild_compare_s2b_2026-11-28](../evidence/rebuild_compare_s2b_2026-11-28)).
+
 The hash therefore names one file, and the record is that file. The GDS is too large for git. It is in the release archive, whose hash is in [RECORD.md](../RECORD.md).
 
 ## Gates that stop a wrong run
@@ -54,6 +56,8 @@ Each gate was given one or two wrong inputs and one clean input. All 16 cases ca
 | scripts/checks/magic_log_check.py | a planted line in a Magic log, a run without a Magic log |
 | scripts/checks/lint/run_lint.sh | a planted unused wire in the RTL |
 | scripts/checks/check_manifests.sh | a changed evidence file |
+
+Long runs start through scripts/run/run_guarded.sh, which can stop a run at a set time or output size. It sets no memory limit. The Magic DRC of the GDS had one from prlimit, 4.5 GiB, and peaked at 1,212,004 kB ([magic_drc_gds_s2b_2026-11-17](../evidence/magic_drc_gds_s2b_2026-11-17)).
 
 ## Not done
 

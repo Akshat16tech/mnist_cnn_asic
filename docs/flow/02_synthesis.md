@@ -37,6 +37,8 @@ The flops take less area than after synthesis, 55,972.4 against 58,567.42 um2, b
 
 Of the 2,753 flops, 472 hold array entries that the RTL never declares, 280 in the conv engine and 192 in fc2_buf. The routed netlist gives the INT8 digit on 500 of 500 images while these flops read X. The next revision sizes the arrays to the declared entries ([REDESIGN.md](../REDESIGN.md), [ledger_checks_s2b_2026-12-01c](../evidence/ledger_checks_s2b_2026-12-01c)).
 
+Yosys also changed the encoding of the main state machine. The RTL has 10 states in four bits; the netlist has one flop per state, which the tool chose under its `auto` setting (06-yosys-synthesis/yosys-synthesis.log, lines 2202 to 2213, not in git). The default arm in the RTL covers the six unused four-bit codes, so it is not a recovery path of the netlist. The way back from a wrong state is rst. A defined return without it is an RTL change for the next revision.
+
 ## Comments changed after signoff
 
 One RTL file, mac_array.v, had its comments edited after the layout was signed off. The synthesis was repeated on that RTL, and it gave the netlist of record again. A third run shows that this comparison can fail: one added comment line at the top of each file shifts the line numbers and gives another netlist, with 17,251 instances. So an equal netlist shows that the edit did not reach the logic, while a different cell count does not show that it did. Why the shift changes the result was not traced ([resynth_line_shift_s2b_2026-12-16](../evidence/resynth_line_shift_s2b_2026-12-16)).

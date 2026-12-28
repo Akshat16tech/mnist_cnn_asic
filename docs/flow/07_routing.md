@@ -8,11 +8,15 @@ The final layout has 1,260,074.8 um of signal and clock wire on 24,075 nets, wit
 
 Global routing had room: 12.77 % of the tracks in use, met2 the fullest layer at 19.05 %, and no overflow on any layer ([congestion_grt_s2b_2026-11-19](../evidence/congestion_grt_s2b_2026-11-19)). met1 and met2 hold 86.98 % of the final wire ([route_usage_channels_s2b_2026-11-20](../evidence/route_usage_channels_s2b_2026-11-20)).
 
+The router was told to leave part of each layer free: 30 % on met1 to met5 and 99 % on li1, set per layer in config_final_t1550.json (`GRT_LAYER_ADJUSTMENTS`). The single value for all layers, `GRT_ADJUSTMENT`, is not set there; the run lists it at 0.3.
+
 Detailed routing of the parent run went from 13,052 violations to 0 in 6 iterations ([drc_record_s2b_2026-11-20](../evidence/drc_record_s2b_2026-11-20)). The antenna check then still found 32 nets over the limit, down from 139 after global routing ([antenna_layers_2026-12-24](../evidence/antenna_layers_2026-12-24)).
 
 ## Why a scripted ECO
 
 OpenLane 2.3.10 has no repair step after detailed routing. The last fixes were therefore made in OpenROAD, from the database after step 43, by scripts that list every cell they touch ([IMPLEMENTATION.md](../IMPLEMENTATION.md)). Each pass started again from that same database, repeated the lists of the passes before it and added its own, so the result can be replayed in one go.
+
+OpenROAD has a repair command, and the flow ran it in steps 36 and 43, before detailed routing. It was also tried on the finished layout at max_ff. With a hold margin of 0.0693 ns it added 2 hold buffers, after which 2 nets had no wires and the placement check reported 2 cells. A hold repair at this stage therefore needs placement and routing of the new cells and signoff again ([hold_repair_trial_s2b_2026-12-25](../evidence/hold_repair_trial_s2b_2026-12-25)).
 
 | Pass | What it added | Diodes | What was left |
 |---|---|---|---|
