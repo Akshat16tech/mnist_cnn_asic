@@ -63,6 +63,14 @@ rc_calibration.env sets LAYERS_RC and VIAS_RC in the environment before the flow
 LEF capacitance x 2.01 and wire resistance x 1.14, measured against extraction on 1,000
 nets (LIM-19).
 
+OpenROAD used these values: the database after global placement, step 27 of the parent run, stores them. In the file met1 has 1.0179e-03 kohm/um, which at the width of 0.14 um is the stored 0.142506 ohm per square. The table has the wire estimate on that database with the file and with the tech LEF. Step 27 is before clock tree synthesis, so clk is one net without buffers there ([rc_estimate_s2b_2026-12-28](evidence/rc_estimate_s2b_2026-12-28)).
+
+| Net | Wire C, file, pF | Wire C, tech LEF, pF | Wire R, file, kohm | Wire R, tech LEF, kohm |
+|---|---|---|---|---|
+| clk | 5.968 | 2.969 | 18.44 | 16.18 |
+| _11016_ | 3.070 | 1.527 | 9.370 | 8.219 |
+| rst_synced | 1.279 | 0.636 | 3.848 | 3.375 |
+
 ## Settings with no recorded reason
 
 These came in with the config snapshot of commit 86767a7 (2026-08-02) or earlier and
