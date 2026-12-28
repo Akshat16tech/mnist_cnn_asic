@@ -1,4 +1,4 @@
-$ bash scripts/env_check.sh
+$ bash scripts/env_check.sh gls
 ok   openroad ad808fd83c0766ab5e0401381d56d485e92b2845
 ok   yosys 0.65+57
 ok   magic 8.3.489
@@ -14,6 +14,10 @@ ok   pdk 0fe599b2
 ok   openlane2_image 37c3bd4e
 ok   yosys_synthesis 0.46
 ok   yosys_wrapper openlane2
+ok   cvc 7.00b
+ok   gls_netlist e76b4211ceb53944
+ok   gls_cell_library a3c1700bff5bf965
+ok   gls_sram_model a1761b62f713ed4b
 ok   python packages (requirements.lock)
 exit 0
 
