@@ -2,6 +2,8 @@
 
 Yosys 0.46 turned the RTL into 17,316 instances, among them 2,753 flops and the 11 SRAM macros, with 200,353.40 um2 of standard-cell area. The netlist, a0bf2e08, comes out byte for byte the same when the step is repeated, from the tagged RTL and from the RTL at the head of the branch ([synthesis_review_s2b_2026-11-18](../evidence/synthesis_review_s2b_2026-11-18), [resynth_line_shift_s2b_2026-12-16](../evidence/resynth_line_shift_s2b_2026-12-16)).
 
+Apart from the SRAMs these are 17,305 standard cells: 7,759 AND-OR and OR-AND gates, 5,366 AND, OR, NAND and NOR gates, 2,753 flops, 706 multiplexers, 280 buffers, 200 XOR and XNOR gates, 197 inverters and 44 tie cells.
+
 ## Two versions of Yosys
 
 The flow uses the Yosys that OpenLane 2.3.10 ships, 0.46, so the netlist can be rebuilt from the pinned container. The equivalence and formal checks use Yosys 0.65+57, installed separately and pinned on its own. Keeping the two apart lets the check tools move without touching the netlist of record ([TOOLS.md](../TOOLS.md)).
@@ -10,9 +12,13 @@ The flow uses the Yosys that OpenLane 2.3.10 ships, 0.46, so the netlist can be 
 
 ABC mapped the logic with the DELAY 3 recipe and no clock-period target: the period placeholder in the recipe was not filled in. The timing was closed later, in placement, clock tree and routing. How far apart the two stages are shows in the first timing check after synthesis, at nom_ss with ideal clocks and no wires: -22.6414 ns, from the reset flop. With the reset held at 0 the worst path was still at -6.4627 ns, from one register driving 305 pins. Later repair removed both: signoff has no negative slack at the 9 corners, and the same endpoint has +1.1464 ns at nom_ss in signoff ([prelayout_timing_s2b_2026-12-25](../evidence/prelayout_timing_s2b_2026-12-25)). The next revision gives ABC the period ([REDESIGN.md](../REDESIGN.md)).
 
+That reset path goes through net `_11016_`, which has one driver and 1,460 loads after synthesis ([synthesis_sta_s2b_2026-12-27](../evidence/synthesis_sta_s2b_2026-12-27)). In the final layout no net of the reset tree has more than 10 gate loads ([reset_timing_10corners_s2b_2026-12-25](../evidence/reset_timing_10corners_s2b_2026-12-25)).
+
 Two settings of the synthesis step were tried later on the same RTL. Before placement, setup moves by +17.7474 ns with `SYNTH_SIZING` and by +18.7632 ns with `SYNTH_ABC_BUFFERING`, against the -22.6414 ns above. The first puts a stronger inverter on the reset net, which stays the worst path. With the second the reset is no longer the worst path. A full flow with either would replace the layout of record, so the setting is the candidate for the next revision ([synthesis_sta_s2b_2026-12-27](../evidence/synthesis_sta_s2b_2026-12-27)).
 
 ABC also assumed 17.65 fF on each output it mapped, while the timing constraints put 50 fF on the block's outputs ([CONSTRAINTS.md](../CONSTRAINTS.md)).
+
+The PDK's own value for that setting is 33.442 fF, the input of its inv_16. The configuration sets 17.65 in its place, and no reason for the choice is recorded.
 
 ## Where the area goes
 
@@ -44,6 +50,8 @@ Yosys also changed the encoding of the main state machine. The RTL has 10 states
 One RTL file, mac_array.v, had its comments edited after the layout was signed off. The synthesis was repeated on that RTL, and it gave the netlist of record again. A third run shows that this comparison can fail: one added comment line at the top of each file shifts the line numbers and gives another netlist, with 17,251 instances. So an equal netlist shows that the edit did not reach the logic, while a different cell count does not show that it did. Why the shift changes the result was not traced ([resynth_line_shift_s2b_2026-12-16](../evidence/resynth_line_shift_s2b_2026-12-16)).
 
 That the netlist computes what the RTL says is a separate proof: 6,092 of 6,092 register-to-register checks ([equiv_casesplit2_1454_1462_s2b_2026-11-24](../evidence/equiv_casesplit2_1454_1462_s2b_2026-11-24)).
+
+The PDK has two lists of cells to keep out, no_synth.cells for synthesis and drc_exclude.cells for the layout. The synthesis netlist has none of either. The layout of record has 7 `buf_16` from the second list, which the ECO added (W-DONTUSE in [WAIVERS.md](../WAIVERS.md)). scripts/checks/check_cell_exclusions.sh counts them, and the next ECO runs with the list as a tool setting.
 
 ## Left for the next revision
 

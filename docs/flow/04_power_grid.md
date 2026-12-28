@@ -50,6 +50,10 @@ The grid tool first gave 59 warnings about shapes without a via, because the SRA
 
 The second finding is open. The step that generates the grid does not always write the same file from the same inputs: repeat runs gave at least 10 variants. With the hash seed of Python fixed, the file repeats; how the seed reaches the file was not determined. The layout has one of these variants, and all checks ran on that one. A new run can give another, so the next revision fixes the seed before the first run ([rebuild_compare_s2b_2026-11-28](../evidence/rebuild_compare_s2b_2026-11-28)).
 
+The project's grid script adds one connect command to the script that OpenLane ships. With one seed, the two scripts give files that differ in 11 shapes at one met4 strap. The file of the shipped script is one that repeat runs of the project's script had also written, so the command has no effect that can be told from the variation above ([pdn_stock_2026-12-28](../evidence/pdn_stock_2026-12-28)).
+
 ## For a parent chip
 
 The block has no pads and no ring. It expects its met5 straps to be fed from the outside, and the voltage drop numbers assume 210 sources: 200 at the strap ends on the left and right core edges and 10 further in. A parent that feeds fewer of them has to repeat the analysis ([pdn_summary_s2b_2026-11-21](../evidence/pdn_summary_s2b_2026-11-21), [ir_em_s2b_210_2026-11-28](../evidence/ir_em_s2b_210_2026-11-28)).
+
+In the LEF the met5 straps end 30.12 um from the west edge of the block and 30.40 um from the east edge. The met4 straps end 32.40 um from the south edge and 31.92 um from the north edge. A parent bridges that gap to feed them.

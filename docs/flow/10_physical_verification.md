@@ -15,9 +15,13 @@ The final GDS, 1fcb24d6a591cd39, passes route DRC, the KLayout DRC of the flow, 
 
 The vendor's SRAM was therefore checked alone with the full back-end deck. It gives the same 28 rows with the same counts, so none of the items comes from this layout ([drc_sram_alone_s2b_2026-12-19](../evidence/drc_sram_alone_s2b_2026-12-19), [drc_klayout_full_s2b_2026-11-19](../evidence/drc_klayout_full_s2b_2026-11-19)). Most of them, 68,650, are one rule on how far met1 reaches over its contacts. The macro is used as the PDK delivers it. A foundry has to accept those items or the next revision needs another SRAM, which is W-DRC-SRAM in [WAIVERS.md](../WAIVERS.md).
 
+Magic also prints messages about unknown layers while it reads that SRAM: 18 lines, on 5 mask and boundary layers in 4 bitcells, which its tech file does not map. scripts/checks/magic_log_check.py passes these lines by name and stops a run on any other Magic error line (LIM-11 in [DECISIONS.md](../DECISIONS.md)).
+
 The checks can fail. One met1 rectangle planted in the top cell gives 24 Magic errors, all at that spot ([magic_drc_gds_s2b_2026-11-17](../evidence/magic_drc_gds_s2b_2026-11-17)).
 
 The KLayout deck of the flow was tried on a test GDS with two met2 squares 0.10 um apart, where the rule asks for 0.14 um. It gives one item, m2.2 ([make_pv_faults_2026-12-28](../evidence/make_pv_faults_2026-12-28)). Magic reports the same gap ([drc_met2_canary_2026-12-27](../evidence/drc_met2_canary_2026-12-27)).
+
+Two more rules of Magic were tried on test cells. A tap 18 um from its diffusion is reported by LU.2 and LU.3, and one at 14 um is not. A met1 wire of 1,000 um on one gate is reported by the antenna check of Magic, and one of 100 um is not ([drc_test_cells_2026-12-28](../evidence/drc_test_cells_2026-12-28)).
 
 `make pv` repeats the GDS hash, the flow's six DRC, antenna and LVS counts, the KLayout DRC and the Magic DRC, and stops at the first one that fails. On this layout all four pass ([make_pv_s2b_2026-12-28](../evidence/make_pv_s2b_2026-12-28)). LVS and antenna are read from the flow run and are not repeated by it.
 
@@ -34,6 +38,8 @@ OpenROAD finds no antenna violation on the final layout, with a gate area on all
 The two runs count differently. The flow has 24,471 devices, three more. Its Netgen step merges all copies of three cell types, two fill cells and the tap, into one device each, and the second run drops those types from the count. The other 247 classes agree.
 
 SRAMs, tie cells and diodes are compared by their pins. Inside the SRAMs nothing is compared, so an open or a short in a macro would not show. That is W-LVS-SRAM, and it closes with an LVS that reads the macro's own netlist ([lvs_scope_s2b_2026-11-19](../evidence/lvs_scope_s2b_2026-11-19)).
+
+The netlist ERC finds no net without a driver, and it reports one that was planted in memory ([erc_netlist_s2b_2026-11-19](../evidence/erc_netlist_s2b_2026-11-19)). It covers nets and not wells. For the wells there are the distance of each cell to its tap ([tap_reach_s2b_2026-11-19](../evidence/tap_reach_s2b_2026-11-19)) and the latch-up rules in the Magic DRC.
 
 ## One layout, built again
 
@@ -58,6 +64,20 @@ Each gate was given one or two wrong inputs and one clean input. All 16 cases ca
 | scripts/checks/check_manifests.sh | a changed evidence file |
 
 Long runs start through scripts/run/run_guarded.sh, which can stop a run at a set time or output size. It sets no memory limit. The Magic DRC of the GDS had one from prlimit, 4.5 GiB, and peaked at 1,212,004 kB ([magic_drc_gds_s2b_2026-11-17](../evidence/magic_drc_gds_s2b_2026-11-17)).
+
+## Warnings the tools printed
+
+No step printed a numbered error. The numbered warnings, counted in the logs of the step folders (not in git):
+
+| Code | Parent run | After the ECO | What it says |
+|---|---|---|---|
+| STA-0450 | 33 | 3 | the virtual clock vclk_host has no network to propagate through |
+| STA-1140 | 31 | 3 | a timing library was read a second time |
+| ORD-0039 | 19 | 13 | the start file .openroad is not read with -python |
+| ODB-0220 | 11 | 9 | the technology LEF has a statement that is obsolete |
+| DRT-0349 | 10 | 0 | the router skips one form of the enclosure rule on mcon; the DRC runs above check the finished layout |
+| GRT-0097 | 3 | 0 | no global routing found for nets |
+| RSZ-0065 | 2 | 0 | a wire length limit under 4,100 um adds delay; it is set to 1,000 um |
 
 ## Not done
 
