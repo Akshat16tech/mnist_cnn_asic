@@ -123,7 +123,7 @@ The figures drawn from the run files:
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
-| S11 | 10_physical_verification/01_img_gds_labelled_s2b.png | 8e70e657aab2770a | the full s2b layout on met1 to met5, with the 11 SRAMs and the 88 pins on the north edge labelled | p119_final_t1550_s2b final GDS and final DEF | fig_s2b.py (8b5f6ec23de933d8) | img_gds_labelled_s2b_run.txt: 11 of 11 SRAM boxes in the DEF match the GDS within 0.01 um; no separate check script |
+| S11 | 10_physical_verification/01_img_gds_labelled_s2b.png | 8e70e657aab2770a | the full s2b layout on met1 to met5, with the 11 SRAMs and the 88 pins on the north edge labelled | p119_final_t1550_s2b final GDS (1fcb24d6a591cd39) and final DEF (be593eb9765b4790) | fig_s2b.py (8b5f6ec23de933d8) | img_gds_labelled_s2b_run.txt: 11 of 11 SRAM boxes in the DEF match the GDS within 0.01 um; no separate check script |
 
 ### One image of the 19 ns layout
 
