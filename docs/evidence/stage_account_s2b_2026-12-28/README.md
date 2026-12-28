@@ -14,6 +14,8 @@ The logic cell count goes from 17,305 after global placement to 24,051 in the fi
 
 The 24,051 logic cells, 615 diodes and 22,782 taps add up to the 47,448 standard cells of the layout. The ECO added 194 buffers and 125 diodes to step 43.
 
+The metrics.json of the parent run says 443 diodes. No database of step 42 has that number and step 43 has 490, so 443 is not traced (diodes_step42.txt).
+
 The spacer count of the final database, 129,377, includes the fill and is not comparable with the 5,250 of the earlier steps.
 
 ## High-fanout nets
