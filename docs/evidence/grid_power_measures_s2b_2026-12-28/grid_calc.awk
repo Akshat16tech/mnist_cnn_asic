@@ -1,0 +1,1 @@
+BEGIN{w=3.0; L=2023.08; H=1993.76; vl=2.49; printf "pitch_um I_strap_mA R_strap_ohm dV_met5_mV I_end_mA via4_end_pct\n"; n=split("40 60 80 120 153.6 200", P, " "); for (k=1; k<=n; k++) {p=P[k]; is=i*p/H; rs=r*L/w; dv=is*rs/8; ie=is/2; printf "%7.1f %10.3f %11.2f %10.3f %8.3f %12.1f\n", p, is, rs, dv, ie, 100*ie/vl}}
