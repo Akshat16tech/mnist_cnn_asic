@@ -45,6 +45,30 @@ Two things to know when reading the run folder. metrics.json still carries the p
 
 ![The 615 antenna diodes by the highest layer of the net each protects](../figures/07_routing/06_fig_diode_map_s2b.png)
 
+The 615 diodes sit on 401 nets, and the most on one net is 12, on net2441 and net2443 (counted in the final DEF).
+
+## The longest nets
+
+Length does not set the timing of this layout. The 11 longest signal nets keep at least +9.9320 ns of setup at max_ss, and no slew on them is over the 0.75 ns limit. The four longest nets of all are clock nets ([long_nets_s2b_2026-12-28](../evidence/long_nets_s2b_2026-12-28)).
+
+| Net | Length, um | Input pins, diodes included | Worst slew at a pin, ns | Worst setup slack through it, ns |
+|---|---|---|---|---|
+| clk | 2,006.6 | 2 | 0.39 | - |
+| clknet_5_10__leaf_clk | 1,617.1 | 9 | 0.43 | - |
+| clknet_5_21__leaf_clk | 1,610.7 | 9 | 0.48 | - |
+| clknet_5_0__leaf_clk | 1,602.5 | 4 | 0.51 | - |
+| net5735 | 1,415.7 | 3 | 0.54 | +10.8236 |
+| net5734 | 1,408.4 | 3 | 0.69 | +10.7054 |
+| net5706 | 1,401.5 | 3 | 0.51 | +9.9320 |
+| net5733 | 1,387.3 | 3 | 0.44 | +10.8861 |
+| net5705 | 1,374.2 | 3 | 0.55 | +10.1311 |
+| net1182 | 1,364.3 | 3 | 0.54 | +10.1485 |
+| net5704 | 1,355.5 | 3 | 0.65 | +9.9338 |
+| net5732 | 1,350.7 | 3 | 0.57 | +10.7532 |
+| net5731 | 1,349.9 | 3 | 0.60 | +10.8383 |
+| net1187 | 1,338.3 | 3 | 0.59 | +10.1625 |
+| net5730 | 1,335.2 | 3 | 0.56 | +10.9973 |
+
 ## Coupling
 
 On a typical signal net 0.448 of the capacitance is to its neighbours, and 0.588 on nets routed over 1,000 um. OpenSTA does not model what a switching neighbour does to delay. Doubling all coupling gives a bracket, -0.7838 ns of setup and -0.1283 ns of hold at max_ss, and the layout is not claimed under it ([si_coupling_s2b_2026-11-19](../evidence/si_coupling_s2b_2026-11-19), W-XTALK). More hold margin costs hold cells and area, and it is item 1 of the next revision ([REDESIGN.md](../REDESIGN.md)).

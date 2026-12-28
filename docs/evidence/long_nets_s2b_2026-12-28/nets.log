@@ -1,0 +1,199 @@
+SDC OK: 'false_path rst port' matched 1 objects
+SDC OK: 'all_inputs (driving cell)' matched 47 objects
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects
+CONTROL worst setup 0.753381
+NET clk
+PIN ANTENNA_clkbuf_0_clk_A/DIODE input
+ANTENNA_clkbuf_0_clk_A/DIODE ^ 0.39:0.39 v 0.38:0.38
+PIN clkbuf_0_clk/A input
+clkbuf_0_clk/A ^ 0.39:0.39 v 0.38:0.38
+SLACK clk none
+NET clknet_5_10__leaf_clk
+PIN ANTENNA_558/DIODE input
+ANTENNA_558/DIODE ^ 0.35:0.35 v 0.23:0.23
+PIN eco_s69/A input
+eco_s69/A ^ 0.43:0.43 v 0.33:0.33
+PIN eco_s68/A input
+eco_s68/A ^ 0.36:0.36 v 0.25:0.25
+PIN ANTENNA_315/DIODE input
+ANTENNA_315/DIODE ^ 0.40:0.40 v 0.30:0.30
+PIN ANTENNA_314/DIODE input
+ANTENNA_314/DIODE ^ 0.41:0.41 v 0.32:0.32
+PIN clkload5/A input
+clkload5/A ^ 0.35:0.35 v 0.23:0.23
+PIN clkbuf_leaf_69_clk/A input
+clkbuf_leaf_69_clk/A ^ 0.35:0.35 v 0.24:0.24
+PIN clkbuf_leaf_60_clk/A input
+clkbuf_leaf_60_clk/A ^ 0.40:0.40 v 0.30:0.30
+PIN clkbuf_leaf_59_clk/A input
+clkbuf_leaf_59_clk/A ^ 0.41:0.41 v 0.32:0.32
+PIN clkbuf_5_10__f_clk/X output
+clkbuf_5_10__f_clk/X ^ 0.35:0.35 v 0.23:0.23
+SLACK clknet_5_10__leaf_clk none
+NET clknet_5_21__leaf_clk
+PIN eco_s66/A input
+eco_s66/A ^ 0.46:0.46 v 0.34:0.34
+PIN eco_s65/A input
+eco_s65/A ^ 0.48:0.48 v 0.37:0.37
+PIN clkload10/A input
+clkload10/A ^ 0.40:0.40 v 0.26:0.26
+PIN clkbuf_leaf_236_clk/A input
+clkbuf_leaf_236_clk/A ^ 0.42:0.42 v 0.28:0.28
+PIN clkbuf_leaf_233_clk/A input
+clkbuf_leaf_233_clk/A ^ 0.41:0.41 v 0.26:0.26
+PIN clkbuf_leaf_230_clk/A input
+clkbuf_leaf_230_clk/A ^ 0.41:0.41 v 0.26:0.26
+PIN clkbuf_leaf_229_clk/A input
+clkbuf_leaf_229_clk/A ^ 0.41:0.41 v 0.26:0.26
+PIN clkbuf_leaf_226_clk/A input
+clkbuf_leaf_226_clk/A ^ 0.41:0.41 v 0.26:0.26
+PIN clkbuf_leaf_225_clk/A input
+clkbuf_leaf_225_clk/A ^ 0.41:0.41 v 0.26:0.26
+PIN clkbuf_5_21__f_clk/X output
+clkbuf_5_21__f_clk/X ^ 0.40:0.40 v 0.26:0.26
+SLACK clknet_5_21__leaf_clk none
+NET clknet_5_0__leaf_clk
+PIN u_feat_buf.g_sram[0].u_sram/clk0 input
+u_feat_buf.g_sram[0].u_sram/clk0 ^ 0.51:0.51 v 0.40:0.40
+PIN u_feat_buf.g_sram[0].u_sram/clk1 input
+u_feat_buf.g_sram[0].u_sram/clk1 ^ 0.45:0.45 v 0.33:0.33
+PIN u_weight_buf.g_sram[0].u_sram/clk0 input
+u_weight_buf.g_sram[0].u_sram/clk0 ^ 0.46:0.46 v 0.34:0.34
+PIN u_feat_buf.g_sram[1].u_sram/clk0 input
+u_feat_buf.g_sram[1].u_sram/clk0 ^ 0.50:0.50 v 0.38:0.38
+PIN clkbuf_5_0__f_clk/X output
+clkbuf_5_0__f_clk/X ^ 0.32:0.32 v 0.22:0.22
+SLACK clknet_5_0__leaf_clk none
+NET net5735
+PIN eco_s14/A input
+eco_s14/A ^ 0.48:0.48 v 0.34:0.34
+PIN eco_s4/A input
+eco_s4/A ^ 0.54:0.54 v 0.41:0.41
+PIN wire159/X output
+wire159/X ^ 0.38:0.38 v 0.16:0.16
+PIN max_length1168/A input
+max_length1168/A ^ 0.38:0.38 v 0.16:0.16
+SLACK net5735 10.823581
+NET net5734
+PIN eco_s7/A input
+eco_s7/A ^ 0.62:0.62 v 0.42:0.42
+PIN eco_s1/A input
+eco_s1/A ^ 0.69:0.69 v 0.50:0.50
+PIN wire153/X output
+wire153/X ^ 0.49:0.49 v 0.18:0.18
+PIN max_length1173/A input
+max_length1173/A ^ 0.50:0.50 v 0.19:0.19
+SLACK net5734 10.705405
+NET net5706
+PIN eco_s38/A input
+eco_s38/A ^ 0.48:0.48 v 0.32:0.32
+PIN eco_s31/A input
+eco_s31/A ^ 0.51:0.51 v 0.36:0.36
+PIN wire116/X output
+wire116/X ^ 0.40:0.40 v 0.19:0.19
+PIN max_length1166/A input
+max_length1166/A ^ 0.40:0.40 v 0.19:0.19
+SLACK net5706 9.932030
+NET net5733
+PIN eco_s28/A input
+eco_s28/A ^ 0.42:0.42 v 0.28:0.28
+PIN eco_s19/A input
+eco_s19/A ^ 0.44:0.44 v 0.31:0.31
+PIN wire152/X output
+wire152/X ^ 0.36:0.36 v 0.17:0.17
+PIN max_length1178/A input
+max_length1178/A ^ 0.36:0.36 v 0.18:0.18
+SLACK net5733 10.886094
+NET net5705
+PIN eco_s41/A input
+eco_s41/A ^ 0.52:0.52 v 0.34:0.34
+PIN eco_s37/A input
+eco_s37/A ^ 0.55:0.55 v 0.38:0.38
+PIN wire114/X output
+wire114/X ^ 0.43:0.43 v 0.17:0.17
+PIN max_length1171/A input
+max_length1171/A ^ 0.43:0.43 v 0.18:0.18
+SLACK net5705 10.131095
+NET net1182
+PIN eco_s5/A input
+eco_s5/A ^ 0.49:0.49 v 0.35:0.35
+PIN eco_s0/A input
+eco_s0/A ^ 0.54:0.54 v 0.40:0.40
+PIN wire1182/X output
+wire1182/X ^ 0.38:0.38 v 0.16:0.16
+PIN max_length1181/A input
+max_length1181/A ^ 0.38:0.38 v 0.18:0.18
+SLACK net1182 10.148534
+NET net5704
+PIN eco_s18/A input
+eco_s18/A ^ 0.58:0.58 v 0.39:0.39
+PIN eco_s10/A input
+eco_s10/A ^ 0.65:0.65 v 0.47:0.47
+PIN wire113/X output
+wire113/X ^ 0.47:0.47 v 0.18:0.18
+PIN max_length1176/A input
+max_length1176/A ^ 0.47:0.47 v 0.18:0.18
+SLACK net5704 9.933828
+NET net5732
+PIN eco_s33/A input
+eco_s33/A ^ 0.51:0.51 v 0.37:0.37
+PIN eco_s20/A input
+eco_s20/A ^ 0.57:0.57 v 0.43:0.43
+PIN wire151/X output
+wire151/X ^ 0.38:0.38 v 0.16:0.16
+PIN max_length1183/A input
+max_length1183/A ^ 0.39:0.39 v 0.17:0.17
+SLACK net5732 10.753191
+NET net5731
+PIN eco_s40/A input
+eco_s40/A ^ 0.53:0.53 v 0.38:0.38
+PIN eco_s35/A input
+eco_s35/A ^ 0.60:0.60 v 0.46:0.46
+PIN wire150/X output
+wire150/X ^ 0.40:0.40 v 0.16:0.16
+PIN max_length1188/A input
+max_length1188/A ^ 0.41:0.41 v 0.17:0.17
+SLACK net5731 10.838269
+NET net1187
+PIN eco_s13/A input
+eco_s13/A ^ 0.54:0.54 v 0.36:0.36
+PIN eco_s2/A input
+eco_s2/A ^ 0.59:0.59 v 0.42:0.42
+PIN wire1187/X output
+wire1187/X ^ 0.44:0.44 v 0.17:0.17
+PIN max_length1186/A input
+max_length1186/A ^ 0.44:0.44 v 0.19:0.19
+SLACK net1187 10.162494
+NET net5730
+PIN eco_s22/A input
+eco_s22/A ^ 0.51:0.51 v 0.33:0.33
+PIN eco_s11/A input
+eco_s11/A ^ 0.56:0.56 v 0.40:0.40
+PIN wire149/X output
+wire149/X ^ 0.42:0.42 v 0.16:0.16
+PIN max_length1193/A input
+max_length1193/A ^ 0.42:0.42 v 0.17:0.17
+SLACK net5730 10.997288
+	Command being timed: "openroad -no_splash -exit nets.tcl"
+	User time (seconds): 8.67
+	System time (seconds): 0.41
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 409892
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 92020
+	Voluntary context switches: 16
+	Involuntary context switches: 43
+	Swaps: 0
+	File system inputs: 92464
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
