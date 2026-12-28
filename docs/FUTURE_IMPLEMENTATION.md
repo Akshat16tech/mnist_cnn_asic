@@ -73,10 +73,10 @@ Estimates for this laptop, one flow run at a time.
 
 | Stage | Contents | Time |
 |---|---|---|
-| 1 | Group A on a branch, all changes in one run, metal fill on a copy | 1 to 1.5 days |
-| 2 | Group A changes run one at a time, to show what each one gains | 1.5 more days |
-| 3 | Group C and D: RTL changes and retraining, then unit tests, the 10,000-image RTL regression, equivalence and lint | 3 to 5 days |
-| 4 | One flow build with groups A and B on the new RTL, two or three closure runs, then signoff | 4 to 7 days |
+| 1 | A1 to A4 on a branch, in one run, metal fill on a copy | 1 to 1.5 days |
+| 2 | A1 to A4 run one at a time, to show what each one gains | 1.5 more days |
+| 3 | C1 to C5 and D1: RTL changes and retraining, then unit tests, the 10,000-image RTL regression, equivalence and lint | 3 to 5 days |
+| 4 | One flow build with A1 to A4 and group B on the new RTL, two or three closure runs, then signoff | 4 to 7 days |
 | 5 | Gate-level simulation: 50 images per corner first, then 500 per corner (about 11 to 12 days per corner on this laptop; median 2,005.5 s per image, gls_sdf_500_s2b_2026-12-04) | 1 to 2 days, then 11 to 12 days per corner |
 
 Stages 1 to 4 take 9.5 to 15 days. Stage 5 adds 1 to 2 days with 50 images per corner, or about 11 to 12 days per corner with 500. A5, C6, C7 and C8 are not in these estimates. The cold corner (B1) carries the most risk: closing it at 15.5 ns may need more runs, or a longer period.
