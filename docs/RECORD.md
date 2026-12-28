@@ -54,6 +54,24 @@ The second archive was read back on 2026-12-27 from the mnist_cnn_backup folder 
 
 [final_views.sha256](release/final_views.sha256) has the sha256 of the 36 files under final/ of the layout of record and of its two SDC files. In the repo root, with the run folder present, `sha256sum -c docs/release/final_views.sha256` checks them.
 
+## Against the 19 ns layout
+
+The shorter period takes worst setup from +2.9342 to +0.7534 ns at max_ss. Setup and hold are met at the 9 corners in both layouts.
+
+| Item | 19 ns layout | 15.5 ns layout, release r1 |
+|---|---|---|
+| Run | p63_19ns_eco | p119_final_t1550_s2b |
+| Tag | signoff-19ns-2026-10-15 | signoff-15p5ns-s2b |
+| Clock period | 19 ns | 15.5 ns |
+| AXI write | dropped when AW and W arrive in different cycles | AW and W in any order |
+| Flip-flops | 2,715 | 2,753 |
+| SRAM placement | 3 x 4 grid, 2,200 um die | ring, 2,084.08 x 2,058.56 um die |
+| Worst setup | +2.9342 ns (max_ss) | +0.7534 ns (max_ss) |
+| Worst hold, SRAM SS and FF estimate libraries | +0.0458 ns (max_ff) | +0.0643 ns (max_ff) |
+| GDS sha256, first 16 | eb52d9123cbb14a0 | 1fcb24d6a591cd39 |
+
+Sources: [RESULTS_19ns_p63.md](history/RESULTS_19ns_p63.md), [RESULTS.md](RESULTS.md), [FLOORPLAN.md](FLOORPLAN.md) and [FIGURES.md](figures/FIGURES.md).
+
 ## Release status
 
 | Field | Value |

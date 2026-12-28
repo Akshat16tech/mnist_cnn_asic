@@ -4,6 +4,8 @@ The block takes one 28 x 28 image over AXI4-Lite, runs a seven-layer INT8 networ
 
 ![Host interface, controller, datapath and the 11 SRAMs](../figures/01_architecture_rtl/01_fig_architecture_s2b.png)
 
+The image comes in as 784 bytes and stays in one SRAM. The 14,344 weight bytes come in for each image and pass through the 2,048-byte window.
+
 ## The shape of the design
 
 Five MAC units do all the arithmetic, four in the convolution engine and one in the fully connected layer. Every layer writes its output to one of two feature banks and reads its input from the other. The 14,344 weight bytes do not stay on the chip: the host streams them for each image through a 2,048-byte window in two SRAMs, 3,586 words in all. The start command, the window and the register map are in [ARCHITECTURE.md](../ARCHITECTURE.md) and [HOST_INTERFACE.md](../HOST_INTERFACE.md).
