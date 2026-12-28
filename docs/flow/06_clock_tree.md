@@ -10,6 +10,10 @@ CTS ran in step 34 of the parent run. It clustered the sinks at up to 13 per gro
 
 ![Clock arrival at every flop and SRAM clock pin at max_ss](../figures/06_clock_tree/04_fig_clock_map_s2b.png)
 
+The SDC gives the host clock a latency of 0.9155 ns early and 3.2996 ns late, measured on the 19 ns layout. On s2b the range is 0.9259 to 3.3646 ns, which costs the inputs 0.065 ns of setup ([vclk_host_s2b_2026-11-17](../evidence/vclk_host_s2b_2026-11-17)).
+
+![Clock arrival at max_ss against the host clock of the SDC](../figures/06_clock_tree/12_fig_clock_latency_s2b.png)
+
 ## Reading the skew numbers
 
 The skew report at max_ss gives 1.3134 ns for setup and -1.3460 ns for hold, about twice the spread of the arrivals. These figures contain more than arrival times: they compare a late edge at one pin with an early edge at another under the 5 % derate, and add the clock uncertainty. For setup the sum is 3.3241 ns of launch, minus 2.4494 ns of capture, plus 0.5 ns of uncertainty, minus 0.0613 ns of CRPR. The hold figure includes the derate and the 0.25 ns hold uncertainty in the same way. No path fails there: the worst hold slack at max_ss is +0.1748 ns ([clock_tree_s2b_2026-11-17](../evidence/clock_tree_s2b_2026-11-17)).
