@@ -1,6 +1,7 @@
 # make pv: hash of the GDS of record, signoff metrics, KLayout DRC and hybrid Magic DRC. Stops with an error at the first one that fails.
 # About 25 minutes. Results go to OUT. LVS and antenna enter through the metrics of the run.
 # make ppa: area, timing and power of RUN, printed with the metrics.json keys.
+# make counts: DRC, LVS, XOR and antenna counts of RUN and the sha256 of its final views, written to OUT/counts.
 .RECIPEPREFIX = >
 RUN ?= pnr/openlane/runs/p119_final_t1550_s2b
 ifndef OUT
@@ -11,7 +12,7 @@ GDS ?= $(RUN)/final/gds/mnist_cnn_top.gds
 GDS_SHA256 ?= 1fcb24d6a591cd39beda2079b42b8aed89eec0ac06df544972b762984c313e35
 TOP ?= mnist_cnn_top
 DECK = $(PDK)/libs.tech/klayout/drc/sky130A_mr.drc
-.PHONY: pv pv-hash pv-metrics pv-klayout pv-magic ppa
+.PHONY: pv pv-hash pv-metrics pv-klayout pv-magic ppa counts
 .NOTPARALLEL:
 pv: pv-hash pv-metrics pv-klayout pv-magic
 pv-hash:
@@ -28,3 +29,5 @@ pv-magic:
 > bash scripts/signoff/magic_drc_hybrid.sh $(RUN) $(OUT)/magic_hybrid
 ppa:
 > bash scripts/report/ppa_table.sh $(RUN)
+counts:
+> bash scripts/signoff/collect_counts.sh $(RUN)/final $(OUT)/counts
