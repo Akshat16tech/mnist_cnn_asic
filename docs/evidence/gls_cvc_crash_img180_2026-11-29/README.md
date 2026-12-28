@@ -64,6 +64,7 @@ To confirm: a gdb run that logs every `linkout_cur_time` call with the simulatio
 ## What changed in the flow
 
 - The crashed run folder, including the `cvcsim` that faulted, is kept as `run3_sdf_min_ff_n40C_1v95_15.5_img180_crash1`.
+- Added 28 December 2026: the `cvcsim` in that folder was deleted in the disk cleanup of 28 December 2026 (group 5, 1,522 compiled simulators); the logs and inputs of the run are still there. A build of the same day that also faulted under gdb is kept in `s_gdb/img180c` and `s_gdb/img180d`, outside the repository (sha256 4e84b5a67d9920d54ea8879789d3dd9070e58e763d3a935c685c84e22246006b). No evidence file records the hash of the deleted one.
 - The overnight chunk now calls the unchanged runner once per image in a loop, so one simulator fault is logged and the next image still runs. A real failure (MISMATCH, X reads, violations) is still recorded in its row.
 - Image 180 at min_ff is reported as "not simulated: CVC 7.00b segfault, see this note", not as a pass.
 
