@@ -52,6 +52,8 @@ All four are outside git.
 
 The second archive was read back on 2026-12-27 from the mnist_cnn_backup folder in OneDrive. The third and the fourth were read back the same day, from its folder runs_2026-12-25.
 
+[final_views.sha256](release/final_views.sha256) has the sha256 of the 36 files under final/ of the layout of record and of its two SDC files. In the repo root, with the run folder present, `sha256sum -c docs/release/final_views.sha256` checks them.
+
 ## Release status
 
 | Field | Value |
