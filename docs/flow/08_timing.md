@@ -25,6 +25,8 @@ The scaling factors are 1.93 for SS and 0.62 for FF. The tightest path out of an
 
 Of the 0.5 ns setup uncertainty, 0.10 ns is jitter and 0.40 ns is margin ([clock_uncertainty_basis_2026-11-19](../evidence/clock_uncertainty_basis_2026-11-19)).
 
+One library cell was compared with a circuit simulation: sky130_fd_sc_hd__dlygate4sd3_1, which is 2,779 of the 2,810 hold cells. At tt, 25 C and 1.80 V, the cell extracted with its parasitic capacitance has delays 0.7 to 8.6 % above Liberty, and output slews from 13.4 % below to 11.2 % above, 18 values each. The SPICE netlist of the PDK has no parasitics. Its delays are 16.9 to 31.6 % below Liberty and its slews 4.3 to 42.8 % below, which is why the extracted run is the comparison. The ss and ff corners were not simulated ([dlygate_spice_s2b_2026-12-28](../evidence/dlygate_spice_s2b_2026-12-28), [hold_cells_s2b_2026-11-18](../evidence/hold_cells_s2b_2026-11-18)).
+
 ## What sets the two worst paths
 
 ![Delay stage by stage along the worst setup path](../figures/08_timing/05_fig_worst_path_s2b.png)

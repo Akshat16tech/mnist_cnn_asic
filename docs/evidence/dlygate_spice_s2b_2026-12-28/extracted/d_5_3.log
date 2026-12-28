@@ -1,0 +1,53 @@
+
+Compatibility modes selected: hs a
+
+
+Circuit: * sky130_fd_sc_hd__dlygate4sd3_1, input slew 0.650743 ns 20-80, load 0.00879585 pf, tt 25c 1.8v
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vpwr                                       1.8
+a                                            0
+x                                   2.6671e-09
+vin#branch                                   0
+vdd#branch                        -8.76767e-12
+
+
+No. of Data Rows : 16104
+
+  Measurements for Transient Analysis
+
+tpd_r               =  7.118197e-10 targ=  3.254105e-09 trig=  2.542285e-09
+tpd_f               =  8.739346e-10 targ=  1.558539e-08 trig=  1.471145e-08
+slew_r              =  1.065050e-10 targ=  3.311006e-09 trig=  3.204501e-09
+slew_f              =  8.279968e-11 targ=  1.562322e-08 trig=  1.554042e-08
+
+
+Total analysis time (seconds) = 0.421
+
+Total elapsed time (seconds) = 17.690 
+
+Total DRAM available = 5928.547 MB.
+DRAM currently available = 3386.395 MB.
+Maximum ngspice program size =  682.090 MB.
+Current ngspice program size =  667.156 MB.
+
+Shared ngspice pages =   11.152 MB.
+Text (code) pages =    5.316 MB.
+Stack = 0 bytes.
+Library pages =  664.121 MB.
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+Warning: vin: no DC value, transient time 0 value used
+ Reference value :  0.00000e+00
+ Reference value :  1.03756e-08
+ Reference value :  1.94607e-08
+ Reference value :  2.91827e-08
