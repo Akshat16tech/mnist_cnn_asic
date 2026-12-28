@@ -113,6 +113,8 @@ With all coupling capacitance doubled, setup is -0.7838 ns and hold is -0.1283 n
 
 That hold path starts at the input s_araddr[0]. From register to register, hold in the same run is +0.8080 ns ([si_coupling_s2b_2026-11-19](../evidence/si_coupling_s2b_2026-11-19)).
 
+The paths into and out of the SRAMs stay positive in that run. At max_ss, setup is +6.2479 ns into them and +1.4575 ns out of them, and hold is +0.9466 and +8.4935 ns. At max_ff, hold into them is +0.2221 ns ([si_coupling_9corner_s2b_2026-12-19](../evidence/si_coupling_9corner_s2b_2026-12-19)). The delays of the SRAM itself are library values at every corner (LIM-01), so these numbers cover the wires and the standard cells around it.
+
 At 1.40 V, setup is -5.2999 ns at ss_100C_1v40 ([sta_supply_1v40_s2b_2026-12-23](../evidence/sta_supply_1v40_s2b_2026-12-23)).
 
 ## Next revision
