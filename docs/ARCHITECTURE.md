@@ -21,7 +21,7 @@ Weights and activations are signed INT8, accumulators INT32. Between layers one 
 requantizer computes ReLU(clip(acc x MULT >>> 23)) into 0 to 127 (DECISIONS.md DEC-08);
 fc2 is not requantized and argmax runs on its INT32 outputs. The bit-exact Python model
 is model/full_golden_model.py; on the 10,000-image MNIST test set it scores 99.03 %
-(DECISIONS.md REF-05), and the RTL matches it image for image.
+(DECISIONS.md REF-05), on images that also picked the training epoch (LIM-25), and the RTL matches it image for image.
 
 ## Blocks
 

@@ -145,10 +145,10 @@ Evidence: stage_slack_correlation_s2b_2026-11-20. All rows are at tt, 25 C, 1.80
 
 | Model | Images | Correct vs label | Digit equals INT8 golden |
 |---|---|---|---|
-| INT8 golden model (accuracy_fp32_10k_2026-10-28) | 10,000 | 9,903 (99.03 %) | reference |
+| INT8 golden model (accuracy_fp32_10k_2026-10-28) | 10,000 | 9,903 (99.03 %, LIM-25) | reference |
 | RTL of record, Verilator and cocotb (rtl_regression_sharded_2026-11-20) | 500 | 497 | 500 of 500 |
 | RTL of record, images 500 to 9,999 (rtl_regression_10k_s2b_2026-11-24) | 9,500 | 9,406 | 9,500 of 9,500 |
-| RTL of record, both runs together | 10,000 | 9,903 (99.03 %) | 10,000 of 10,000 |
+| RTL of record, both runs together | 10,000 | 9,903 (99.03 %, LIM-25) | 10,000 of 10,000 |
 | RTL of record, layer scoreboard on every feature-buffer write, FC1, FC2 (scoreboard_500_s2b_2026-11-23) | 500 | - | 500 of 500, 0 mismatches in any layer |
 | s2b final netlist, SDF at max_ss (gls_sdf_50img_s2b_2026-11-23) | 50 (1 to 50) | - | 50 of 50, 0 X reads, 0 violations of the standard-cell checks; SRAM checks, reset checks and the SRAM read delay of the SDF not applied |
 | s2b final netlist, SDF at min_ff (gls_sdf_minff_50img_s2b_2026-11-24) | 50 (1 to 50) | - | 50 of 50, 0 X reads, 0 violations of the standard-cell checks; SRAM checks, reset checks and the SRAM read delay of the SDF not applied |
@@ -259,7 +259,7 @@ The 9 STA corners are the tt, ss and ff cell libraries, each with min, nom and m
 | IR drop | 3.99 mV static (1.99 mV VDD + 2.00 mV VSS), ff 1.95 V, 210 met5 sources, 200 at the strap ends on the two edges and 10 further in, SRAM power from the TT library | [ir_em_s2b_210_2026-11-28](evidence/ir_em_s2b_210_2026-11-28) |
 | Latency | 347,627 clocks, 5.3882 ms per image, 185.6 images per second <!-- derived: 185.6 = 1000 / 5.3882 --> | [activity_power_s2b_2026-11-18](evidence/activity_power_s2b_2026-11-18) |
 | Power | 41.159 mW average at nom_tt from the switching activity of image 0, 221.77 uJ per image; the SRAMs take 26.862 mW of it, a fixed energy per clock in the SRAM library | [activity_power_s2b_2026-11-18](evidence/activity_power_s2b_2026-11-18), [lowpower_case_s2b_2026-11-22](evidence/lowpower_case_s2b_2026-11-22) |
-| Accuracy | 99.03 % on the 10,000 test images (INT8 model, same as FP32) | [accuracy_fp32_10k_2026-10-28](evidence/accuracy_fp32_10k_2026-10-28) |
+| Accuracy | 99.03 % on the 10,000 test images (INT8 model, same as FP32), which also picked the training epoch (LIM-25) | [accuracy_fp32_10k_2026-10-28](evidence/accuracy_fp32_10k_2026-10-28) |
 | Hold-fix cells | 2,810 | [hold_attribution_s2b_2026-11-20](evidence/hold_attribution_s2b_2026-11-20) |
 
 ## Design decisions

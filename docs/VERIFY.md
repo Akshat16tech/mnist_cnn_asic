@@ -15,7 +15,7 @@ seconds from a clone. It reads files only and exits with status 1 if any line is
 | Static IR 1.99 mV on VDD and 2.00 mV on VSS, 210 met5 sources, 200 at the strap ends on the two edges and 10 further in, ff 1.95 V, run 2 of 3 | ir_em_s2b_210_2026-11-28/ir_edge210_r2.log | `Worstcase IR drop: 1.99e-03 V` and `Worstcase IR drop: 2.00e-03 V` | ir_edge210_r2.tcl, OpenROAD PSM |
 | 347,627 clocks, 5.3882 ms, 221.77 uJ, 41.159 mW | activity_power_s2b_2026-11-18/run_g10sdf.out | `start to done 347627 clocks = 5.3882 ms; energy 221.77 uJ per inference; average 41.159 mW` | power/energy2.py on the SDF simulation of image 0 |
 | 221.7740 uJ from start to done, summed over the phases | activity_power_phases_s2b_2026-11-21/energy.txt | `total_uJ 221.7740` | energy_phases.py on the power report of each phase |
-| 99.03 % on 10,000 images, FP32 and INT8 | accuracy_fp32_10k_2026-10-28/summary.txt | `FP32 correct 9903 / 10000 = 99.03 %` and `INT8 golden correct 9903 / 10000` | fp32_eval_v1.py |
+| 99.03 % on 10,000 test images, which also picked the training epoch (LIM-25), FP32 and INT8 | accuracy_fp32_10k_2026-10-28/summary.txt | `FP32 correct 9903 / 10000 = 99.03 %` and `INT8 golden correct 9903 / 10000` | fp32_eval_v1.py |
 | 2,810 hold cells | hold_attribution_s2b_2026-11-20/hold_class.txt | `hold paths 2810` | hold_class.py on the final netlist |
 | Reset removal -1.1424 ns at min_ff with the rst false path left out | reset_timing_10corners_s2b_2026-12-25/summary.txt | `RST min_ff_n40C_1v95 _29162_ removal -1.1424` | rst.tcl, OpenSTA |
 | SDF gate-level simulation, 50 of 50 at max_ss | gls_sdf_50img_s2b_2026-11-23/run_smoke.out and run_full.out | 1 and 49 lines with ` MATCH ` | v11b.sh and run_gls3.sh, OSS-CVC, about 22 min per image |

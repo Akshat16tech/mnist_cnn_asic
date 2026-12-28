@@ -171,10 +171,10 @@ set (the accuracy report generated 2026-07-27).
 
 Commit e78f847 changed the weights on 2026-08-05, and the report was not regenerated. I
 measured the current weights on 2026-09-24 with the golden model, which matches the RTL bit
-for bit. It scores 9,903 of 10,000, 99.03 %, with 97 misses.
+for bit. It scores 9,903 of 10,000, 99.03 %, with 97 misses; the same images picked the epoch (LIM-25).
 The first 500 images reproduce the RTL regression exactly (497, misses
 340, 449, 460). The FP32 figure was re-measured on 2026-10-28 without running
-model/quantize.py, which rewrites the weight files: 9,903/10,000, 99.03 %, the same as INT8
+model/quantize.py, which rewrites the weight files: 9,903/10,000, 99.03 % (LIM-25), the same as INT8
 (docs/evidence/accuracy_fp32_10k_2026-10-28).
 
 Evidence: docs/evidence/accuracy_int8_10k_2026-09-24/summary.txt. The old report
@@ -1053,6 +1053,14 @@ Until run 7 the flow analysed and repaired only tt (STA_CORNERS min/nom/max tt, 
 ## LIM-24  Resizer slew margins from 5/10 to 20/20
 
 Run so_3660582 (all 9 corners, LIM-23) met setup and hold at every corner, cleared fanout and cap, and cut ss max-slew violations at 0.75 ns from 949 to 10 (max_ss), 2 (nom_ss) and 2 (min_ss), on 3-4 nets: the two SRAM csb1 nets (single-load, driven by or3b_4 and or4_4 across the die; worst 0.869 ns), one a21oi_4 net and one long-wire repeater. Cause: the resizer repairs slew against estimated parasitics with a margin of DESIGN_REPAIR_MAX_SLEW_PCT (project value 5, from bulk config snapshot 86767a7 with no recorded reason; OpenLane default 20) and GRT_DESIGN_REPAIR_MAX_SLEW_PCT (default 10); the extracted post-route slew exceeds the estimate by up to 16%. From run 9 both margins are 20. Exit: 0 max-slew violations at 0.75 ns at every corner, apart from the SRAM address pins' vendor 0.04 ns limit (LIM-15). Evidence: docs/evidence/signoff_run8_2026-09-29/.
+
+## LIM-25  The training epoch was picked on the test set
+
+The RTL gives the digit of the bit-exact INT8 model on 10,000 of 10,000 test images (rtl_regression_sharded_2026-11-20 and rtl_regression_10k_s2b_2026-11-24), and this limit does not change that. The accuracy is 99.03 % on the MNIST test set (accuracy_fp32_10k_2026-10-28).
+
+model/train.py measures the accuracy on the test set after each of the 20 epochs and saves the best one, because the training has no validation split. The accuracy on unseen images was not measured. The quantization scales come from 1,000 training images and are not affected.
+
+New weights cost a new netlist and layout, because the 66 biases are in logic. Rev 2 holds out 5,000 training images for the choice of the epoch and measures the test set once.
 
 ## Known tool issues (pinned or worked around)
 

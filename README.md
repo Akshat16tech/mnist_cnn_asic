@@ -12,7 +12,7 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b 
 - Equivalence: RTL to synthesis, 6,092 of 6,092 register-cut checks proven; synthesis to routed netlist, miter UNSAT. The rules the first proof assumes hold after reset ([reset_base_case_s2b_2026-12-25](docs/evidence/reset_base_case_s2b_2026-12-25)).
 - Checks that can fail: a one-gate change makes equivalence SAT, five planted faults break LVS, a planted met2 gap fails KLayout DRC, a planted met1 shape gives Magic DRC 24, a 12 ns clock gives 71,046 timing violations, and 9 of 9 injected faults are caught. XOR, static IR and the AXI read hold assertion have no planted-fault run. OpenROAD's antenna check, which signoff uses, has no planted-fault run; Magic's antenna rule fires on a 1,000 um met1 test wire ([VERIFICATION.md](docs/VERIFICATION.md), [physical checks](docs/flow/10_physical_verification.md), [simulation](docs/flow/11_gate_level_sim.md)).
 - Floorplan ([floorplan](docs/flow/03_floorplan.md)): at 19 ns a 3 x 4 macro grid met timing on a 2,200 um die; at 1,900 and 1,750 um hold failed with 40 and 39 pins over max cap, and 1,650 um did not place. A ring met both, with channels of 34.98 to 43.14 um and a 10 um halo.
-- Energy ([power](docs/flow/12_power_analysis.md)): 221.77 uJ per image, from the activity of image 0.
+- Energy ([power](docs/flow/12_power_analysis.md)): 221.77 uJ per image, from image 0's activity.
 - Static IR drop ([IR drop](docs/flow/09_power_ir.md)): 3.99 mV, 1.99 VDD plus 2.00 VSS, at ff 1.95 V and 52.68 mW without simulated activity; 13.3 % of a 30 mV static share of an assumed 90 mV budget.
 - Rebuild ([rebuild_compare_s2b_2026-11-18](docs/evidence/rebuild_compare_s2b_2026-11-18)): a fresh clone gave the same netlists, ODB, DEF and SDC byte for byte, and 288 of 289 equal metrics.
 - Record: 230 evidence folders have a hash manifest, VERIFY.md runs 28 checks, and FIGURES.md gives the sources of 75 figures.
@@ -22,11 +22,11 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b 
 ## Read next
 
 1. [RESULTS.md](docs/RESULTS.md), every result with its evidence folder.
-2. [VERIFY.md](docs/VERIFY.md), which checks the claims against their files, except the 10,000-image run, DRC and XOR.
+2. [VERIFY.md](docs/VERIFY.md), which checks claims against their files, except the 10,000-image run, DRC and XOR.
 3. [DECISIONS.md](docs/DECISIONS.md), decisions, retractions and limits.
 4. [WAIVERS.md](docs/WAIVERS.md), what is open or bounded.
 5. [GLOSSARY.md](docs/GLOSSARY.md), the IDs.
-6. [The flow, stage by stage](docs/flow/README.md).
+6. [The flow by stage](docs/flow/README.md).
 
 ## Numbers
 
@@ -36,7 +36,7 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b 
 | Synthesis | 17,316 cells, 200,353 um2 | [synthesis_review_s2b_2026-11-18](docs/evidence/synthesis_review_s2b_2026-11-18) |
 | Latency | 347,627 clocks, 5.3882 ms per image | [activity_power_s2b_2026-11-18](docs/evidence/activity_power_s2b_2026-11-18) |
 | Power | 41.159 mW at nom_tt with simulated activity, image 0; 26.862 mW is SRAM; 48.6888 mW vectorless | [activity_power_s2b_2026-11-18](docs/evidence/activity_power_s2b_2026-11-18), [lowpower_case_s2b_2026-11-22](docs/evidence/lowpower_case_s2b_2026-11-22) |
-| Accuracy | 99.03 % on 10,000 test images, INT8 and FP32 | [accuracy_fp32_10k_2026-10-28](docs/evidence/accuracy_fp32_10k_2026-10-28) |
+| Accuracy | 99.03 % on 10,000 test images, INT8 and FP32; training epoch picked on them ([LIM-25](docs/WAIVERS.md)) | [accuracy_fp32_10k_2026-10-28](docs/evidence/accuracy_fp32_10k_2026-10-28) |
 | Hold-fix cells | 2,810 | [hold_attribution_s2b_2026-11-20](docs/evidence/hold_attribution_s2b_2026-11-20) |
 
 ![s2b layout with the 11 SRAMs labelled](docs/figures/10_physical_verification/01_img_gds_labelled_s2b.png)
@@ -97,4 +97,4 @@ bash scripts/get_mnist.sh            # MNIST test set, sha256-checked
 bash scripts/flow/quickstart.sh /tmp/qs   # lint, AXI proof and test, one image on the RTL, under a minute
 ```
 
-Rebuilding the layout takes hours ([REPRODUCE.md](docs/REPRODUCE.md)); `scripts/reproduce_19ns.sh` rebuilds the earlier 19 ns layout. The rebuild above used the host tools. One in the container image matched 284 of 289 metrics; the other 5 are LVS counts from its older Netgen. A new rebuild can differ, because repeat runs of the power grid step wrote at least 10 different files unless the Python hash seed is fixed ([rebuild_compare_s2b_2026-11-28](docs/evidence/rebuild_compare_s2b_2026-11-28)).
+Rebuilding the layout takes hours ([REPRODUCE.md](docs/REPRODUCE.md)); `scripts/reproduce_19ns.sh` rebuilds the 19 ns layout. The rebuild above used host tools. One in the container image matched 284 of 289 metrics; the other 5 are LVS counts from its older Netgen. A new rebuild can differ, because repeat runs of the power grid step wrote at least 10 different files unless the Python hash seed is fixed ([rebuild_compare_s2b_2026-11-28](docs/evidence/rebuild_compare_s2b_2026-11-28)).

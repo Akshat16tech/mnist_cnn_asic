@@ -9,7 +9,7 @@
 
 ## Next revision
 
-The items are ordered by the risk to a working chip, then by cost. Hold margin against coupling comes first, because a longer period does not repair hold. DEC-25 records why the present layout stays; items 8 to 10 improve routing, area or speed and follow the seven that answer a limit.
+The items are ordered by the risk to a working chip, then by cost. Hold margin against coupling comes first, because a longer period does not repair hold. DEC-25 records why the present layout stays; items 8 to 10 improve routing, area or speed and follow the seven that answer a limit. Item 11 answers LIM-25 and was added last.
 
 1. Hold margin against coupling. Hold closes at all 9 corners after the 0.25 ns hold uncertainty of the SDC, with +0.0643 ns at max_ff and +0.1748 ns at max_ss. OpenSTA has no crosstalk analysis, so coupling is bracketed: with all of it doubled, hold is -0.1283 ns and setup -0.7838 ns at max_ss; with the clock nets left as they are and the rest doubled, hold there is +0.2453 ns (si_coupling_s2b_2026-11-19). The bracket is stated because a repair changes the layout (DEC-14). The next revision repairs hold with the doubled-coupling run as a target, at the cost of more hold cells and a new layout, checked by the same eight coupling runs.
 2. The cold corner. The block closes at all 9 PDK corners at 15.5 ns, with +0.7534 ns of setup at max_ss. At -40 C and 1.60 V, outside that set, setup closes at 16.6 ns; at 15.5 ns it is -1.0869 ns on _29723_ (DEC-21). Hold there is +0.8136 ns with the host latency measured on the cold tree and -0.2849 ns with the latency of the SDC. 15.5 ns stays because moving to 16.6 ns would slow the block in every condition to cover one corner outside the signoff set. At that corner hold depends on the parent's clock tree, so a parent must give the block a clock that tracks it. A period of 16.6 ns closes cold setup with no layout change; the next revision adds the cold corner to its signoff set.
@@ -21,6 +21,7 @@ The items are ordered by the risk to a working chip, then by cost. Hold margin a
 8. An address register per SRAM bank, placed next to its macros. Today 121 address buffers come from a post-route ECO; the register would make the 0.077 ns slew target a placement result instead (final_layout_p119_t1550_s2b_2026-10-30). Needs an RTL change and a new layout.
 9. Hold repair on the corrected constraints. 2,390 of the 2,810 hold cells protect paths that end between 0.25 and 0.5 ns of hold slack, which is the 0.25 ns hold uncertainty (hold_attribution_s2b_2026-11-20). A new layout run with the measured uncertainty is the test. It follows item 1, which sets the hold margin to keep.
 10. A conv dataflow that keeps weights in place. The two conv layers take 90.1 % of the clocks at 0.600 MAC per clock; the whole run does 0.579 MAC per clock on 5 MACs (DEC-23). Needs an RTL change.
+11. The training epoch chosen on held-out images. The RTL gives the digit of the bit-exact INT8 model on 10,000 of 10,000 test images, and 99.03 % of the digits are right. The same images picked the epoch (LIM-25). Choose the epoch on 5,000 images held out of the training set, then measure the test set once. The 66 biases are in logic, so new weights mean a new netlist and layout.
 
 ## Next version
 

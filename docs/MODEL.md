@@ -8,7 +8,7 @@ reference model every simulation is compared with.
 model/train.py defines MNISTNet: conv1 3x3 1 to 8 channels, conv2 3x3 8 to 16, 2x2
 max pooling after each, fc1 400 to 32, fc2 32 to 10, ReLU after conv1, conv2 and fc1,
 no padding. It trains for 20 epochs with Adam and a step learning-rate schedule (step
-7, gamma 0.1) and saves model/mnist_model.pth. Inputs are normalized with mean 0.1307
+7, gamma 0.1) and saves the epoch with the best test-set accuracy as model/mnist_model.pth. Inputs are normalized with mean 0.1307
 and standard deviation 0.3081.
 
 ## Quantization
@@ -69,14 +69,22 @@ comparison uses full_golden_model.py.
 
 | Check | Result | Source |
 |---|---|---|
-| Golden model on the 10,000 MNIST test images | 9,903 correct, 99.03 % | docs/evidence/accuracy_int8_10k_2026-09-24 |
+| Golden model on the 10,000 MNIST test images | 9,903 correct, 99.03 % (LIM-25) | docs/evidence/accuracy_int8_10k_2026-09-24 |
 | RTL against the golden model, 10,000 images | 10,000 of 10,000 equal digits; 9,903 correct (in the first 500, the misses are 340, 449 and 460) | RESULTS.md |
 | RTL stream with one fc2 weight byte changed (75 to -66) | Image 1 reads 6 instead of 2, and the accuracy test fails | DEBUG_JOURNAL.md D-055, docs/evidence/tb_accuracy_canary_2026-10-03 |
 
 The 99.02 % in the July accuracy report described weights that changed on 2026-08-05
 (DECISIONS.md REF-05). FP32 on the current weights was measured on 2026-10-28 with a
-script that does not run quantize.py: 99.03 %, the same as INT8, with 7 images where
+script that does not run quantize.py: 99.03 % (LIM-25), the same as INT8, with 7 images where
 the two differ (docs/evidence/accuracy_fp32_10k_2026-10-28).
+
+What the accuracy says (LIM-25): the RTL gives the digit of this model on 10,000 of 10,000
+test images, and the choice of the epoch does not change that. The accuracy is 99.03 % on the
+MNIST test set. model/train.py keeps the epoch with the best accuracy on that same set, because the
+training has no validation split. 99.03 % is therefore not a figure for unseen images, and
+the difference was not measured. New weights cost a new netlist and layout, because the 66
+biases are in logic. Rev 2 holds out 5,000 training images for the choice of the epoch and
+measures the test set once.
 
 ## After any change to the weights
 
