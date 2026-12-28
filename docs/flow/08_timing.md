@@ -61,6 +61,10 @@ The longer period came out with less slack than 15.5 ns, which showed that run-t
 
 On the final layout, setup reaches zero at 14.7466 ns at max_ss, on the requantizer path. At the other 8 corners an input path sets the limit, through the 6.0 ns the SDC gives the host ([period_sweep_s2b_2026-11-19](../evidence/period_sweep_s2b_2026-11-19)). A host on another clock, 100 MHz for example, needs a synchronizer outside the block (DEC-18).
 
+A host on the same clock tree needs less than those 6.0 ns. At SS the host model takes 0.7413 ns on the inputs and 0.2811 ns on the outputs ([io_budget_host_s2b_2026-11-17](../evidence/io_budget_host_s2b_2026-11-17)).
+
+![Max delay outside the block: SDC of record against the host model](../figures/08_timing/16_fig_io_budget_s2b.png)
+
 ## What the ECO cost
 
 The post-route ECO repaired the antennas and brought the worst SRAM address-pin slew to 0.0689 ns against a 0.077 ns target; 220 pins stay over the 0.04 ns vendor table at the SS corners (W-SLEW in [WAIVERS.md](../WAIVERS.md)). It took setup at max_ss from +0.8120 to +0.7534 ns, and hold fell at 8 of the 9 corners, most at max_ss, from +0.2803 to +0.1748 ns. At max_ff, the corner with the least hold margin, hold went from +0.0617 to +0.0643 ns. No slack turned negative, and antenna went from 47 nets over the limit to 0 ([IMPLEMENTATION.md](../IMPLEMENTATION.md), [eco_before_after_s2b_2026-12-23](../evidence/eco_before_after_s2b_2026-12-23)).
