@@ -8,6 +8,16 @@ These pages follow one layout, [p119_final_t1550_s2b](../RECORD.md), through the
 
 The parent run, p119_final_t1550, goes from RTL through synthesis, floorplan, placement, clock tree, routing and a first signoff in 74 steps. Its routed database after step 43 went into a post-route ECO, which ran in OpenROAD outside OpenLane. The second run, p119_final_t1550_s2b, took the ECO result through 29 signoff steps: extraction, timing, DRC, LVS and the output files. The hashes of each hand-over are in [RECORD.md](../RECORD.md).
 
+| Stage | Run | Step folder | Output |
+|---|---|---|---|
+| Synthesis | p119_final_t1550 | 06-yosys-synthesis | netlist a0bf2e0802fbd65d |
+| Fill, after the ECO | p119_final_t1550_s2b | 08-openroad-fillinsertion | netlist 23871c2910780f15 |
+| Extraction | p119_final_t1550_s2b | 10-openroad-rcx | SPEF for min, nom and max |
+| Signoff timing | p119_final_t1550_s2b | 11-openroad-stapostpnr | reports at 9 corners |
+| GDS from Magic, the GDS of record | p119_final_t1550_s2b | 13-magic-streamout | GDS 1fcb24d6a591cd39 |
+| GDS from KLayout, for the XOR | p119_final_t1550_s2b | 14-klayout-streamout | GDS 4c77f84198b8a4e7 |
+| LVS | p119_final_t1550_s2b | 23-netgen-lvs | match, with the scope on page 10 |
+
 ## Stages
 
 | Page | Stage | Until its page is written, read | Figures |

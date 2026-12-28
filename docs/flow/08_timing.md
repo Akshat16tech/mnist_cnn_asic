@@ -12,6 +12,15 @@ OpenSTA reads the final database, the SPEF of each RC corner and [constraints_t1
 
 The PDK has one SRAM timing library, typical at 25 C and 1.80 V, and the flow used it at every corner. To cover the SRAM at the slow and fast corners, the 9 corners were run again with that library scaled for SS and FF. The worst setup and hold did not change ([sta_est_9corner_s2b_2026-10-30](../evidence/sta_est_9corner_s2b_2026-10-30)). The scaled libraries are estimates, so SRAM timing at SS and FF stays open as LIM-01 in [WAIVERS.md](../WAIVERS.md).
 
+The 9 corners are three standard-cell libraries, each with three extractions. The SRAM library is the same at all of them.
+
+| Corners | Liberty file, from the PDK of the record | sha256 (first 16) |
+|---|---|---|
+| ss_100C_1v60, with min, nom and max extraction | sky130_fd_sc_hd__ss_100C_1v60.lib | 9b24f0db3967ac67 |
+| tt_025C_1v80, with min, nom and max extraction | sky130_fd_sc_hd__tt_025C_1v80.lib | 8e78e14442062dba |
+| ff_n40C_1v95, with min, nom and max extraction | sky130_fd_sc_hd__ff_n40C_1v95.lib | fb61d91c55a7f85b |
+| all 9, for the SRAMs | sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib | 7cd70c91074a336d |
+
 The scaling factors are 1.93 for SS and 0.62 for FF. The tightest path out of an SRAM keeps +1.8718 ns at max_ss with them, and +1.0904 ns when the SS delays are doubled again. Hold into the SRAMs would reach zero if the macro needed +0.1054 ns of hold ([sram_breakeven_waivers_s2b_2026-11-17](../evidence/sram_breakeven_waivers_s2b_2026-11-17), [RESULTS.md](../RESULTS.md)).
 
 Of the 0.5 ns setup uncertainty, 0.10 ns is jitter and 0.40 ns is margin ([clock_uncertainty_basis_2026-11-19](../evidence/clock_uncertainty_basis_2026-11-19)).
@@ -83,6 +92,8 @@ Against a host clock with the latency of this block, all outputs meet hold at th
 | nom_ss_100C_1v60 | 0.5169 | 0.2669 |
 
 The table uses the 0.05 pF output load of the SDC. A lighter load makes the outputs switch earlier: at 0.00955 pF the slack at max_ff is +0.1356 ns, and -0.1144 ns with 0.25 ns of hold uncertainty ([host_output_load_s2b_2026-12-28](../evidence/host_output_load_s2b_2026-12-28)). The SDC gives the outputs a hold requirement of 0, so this margin belongs to the parent: it keeps the hold uncertainty of its clock plus the hold time of its flop at or below 0.1356 ns, or adds delay on the outputs. A next revision would put the requirement into the SDC and add the hold cells inside.
+
+With 0.25 ns of hold uncertainty at 0.00955 pF, output hold is below 0 at the 3 ff corners (-0.1095 to -0.1144 ns, worst at max_ff) and the 3 tt corners (-0.0130 to -0.0300 ns), and above 0 at the 3 ss corners (+0.1908 to +0.2075 ns).
 
 ## Outside the claim
 
