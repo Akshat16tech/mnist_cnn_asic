@@ -47,6 +47,8 @@ Two things to know when reading the run folder. metrics.json still carries the p
 
 The 615 diodes sit on 401 nets, and the most on one net is 12, on net2441 and net2443 (counted in the final DEF).
 
+Most of the added logic cells came before detailed routing, from the repair and clock tree steps of the flow: 17,305 logic cells after placement, 20,492 after the first design repair, 23,289 after the timing repair behind the clock tree, 23,857 at step 43 and 24,051 in the final layout ([stage_account_s2b_2026-12-28](../evidence/stage_account_s2b_2026-12-28)).
+
 ## The longest nets
 
 Length does not set the timing of this layout. The 11 longest signal nets keep at least +9.9320 ns of setup at max_ss, and no slew on them is over the 0.75 ns limit. The four longest nets of all are clock nets ([long_nets_s2b_2026-12-28](../evidence/long_nets_s2b_2026-12-28)).
