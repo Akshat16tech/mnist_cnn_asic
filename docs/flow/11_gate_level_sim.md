@@ -1,6 +1,6 @@
 # Gate-level simulation
 
-The routed netlist was simulated with the delays of the final layout. At the slow corner it gives the digit of the INT8 model on 500 of 500 images, with no X read by the host and no timing violation ([gls_sdf_500_max_ss_s2b_2026-12](../evidence/gls_sdf_500_max_ss_s2b_2026-12), commit 431aebb).
+The routed netlist was simulated with the delays of the final layout. At the slow corner it gives the digit of the INT8 model on 500 of 500 images, with no X read by the host and no violation of the standard-cell checks or of the SRAM setup and hold checks ([gls_sdf_500_max_ss_s2b_2026-12](../evidence/gls_sdf_500_max_ss_s2b_2026-12), commit 431aebb).
 
 ![The digit the netlist returned for each of the 500 images](../figures/11_gate_level_sim/01_fig_gls500_grid_s2b.png)
 
