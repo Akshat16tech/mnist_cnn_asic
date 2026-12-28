@@ -10,14 +10,14 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b 
 - Physical checks: route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna each give 0. The flow deck leaves the SRAM areas out of some rules, and Magic reads the SRAMs as abstracts. LVS matches 24,468 devices and 24,320 nets at transistor level, except the fill and tap cells, with the SRAMs, tie cells and diodes matched by pins ([physical checks](docs/flow/10_physical_verification.md)).
 - Function: the RTL gives the INT8 model's digit on 10,000 of 10,000 test images. The routed netlist with SDF delays gives it on 500 of 500 images at max_ss with SRAM checks. At min_ff, without SRAM checks, 500 of 500 match, image 180 in interpreted mode; the compiled simulator crashes on that image ([simulation](docs/flow/11_gate_level_sim.md)).
 - Equivalence: RTL to synthesis, 6,092 of 6,092 register-cut checks proven; synthesis to routed netlist, miter UNSAT. The rules the first proof assumes hold after reset ([reset_base_case_s2b_2026-12-25](docs/evidence/reset_base_case_s2b_2026-12-25)).
-- Checks that can fail: a one-gate change makes equivalence SAT, five planted faults break LVS, a planted met2 gap fails KLayout DRC, a planted met1 shape gives Magic DRC 24, a 12 ns clock gives 71,046 timing violations, and 9 of 9 injected faults are caught. XOR, antenna, static IR and the AXI read hold assertion have no planted-fault run ([VERIFICATION.md](docs/VERIFICATION.md), [physical checks](docs/flow/10_physical_verification.md), [simulation](docs/flow/11_gate_level_sim.md)).
+- Checks that can fail: a one-gate change makes equivalence SAT, five planted faults break LVS, a planted met2 gap fails KLayout DRC, a planted met1 shape gives Magic DRC 24, a 12 ns clock gives 71,046 timing violations, and 9 of 9 injected faults are caught. XOR, static IR and the AXI read hold assertion have no planted-fault run. OpenROAD's antenna check, which signoff uses, has no planted-fault run; Magic's antenna rule fires on a 1,000 um met1 test wire ([VERIFICATION.md](docs/VERIFICATION.md), [physical checks](docs/flow/10_physical_verification.md), [simulation](docs/flow/11_gate_level_sim.md)).
 - Floorplan: at 19 ns a 3 x 4 macro grid met timing on a 2,200 um die; at 1,900 and 1,750 um hold failed with 40 and 39 pins over max cap, and 1,650 um did not place. A ring met both, with channels of 34.98 to 43.14 um and a 10 um halo ([floorplan](docs/flow/03_floorplan.md)).
 - Energy: 221.77 uJ per image, from the activity of image 0 ([power](docs/flow/12_power_analysis.md)).
 - Static IR drop: 3.99 mV, 1.99 VDD plus 2.00 VSS, at ff 1.95 V and 52.68 mW without simulated activity; 13.3 % of a 30 mV static share of an assumed 90 mV budget ([IR drop](docs/flow/09_power_ir.md)).
 - Rebuild: a fresh clone gave the same netlists, ODB, DEF and SDC byte for byte, and 288 of 289 equal metrics ([rebuild_compare_s2b_2026-11-18](docs/evidence/rebuild_compare_s2b_2026-11-18)).
 - Record: 222 evidence folders have a hash manifest, VERIFY.md runs 26 checks, and FIGURES.md gives the sources of 73 figures.
 
-[DECISIONS.md](docs/DECISIONS.md) records why this layout stays.
+
 
 ## Read next
 
@@ -41,7 +41,7 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b 
 
 ![s2b layout with the 11 SRAMs labelled](docs/figures/10_physical_verification/01_img_gds_labelled_s2b.png)
 
-All 88 signal pins are on the north edge.
+
 
 ## How it works
 
@@ -58,7 +58,7 @@ The host writes 784 pixels, starts the run, then streams 14,344 weight bytes thr
 ## Design decisions
 
 - The weights moved from a ROM in logic, which never finished routing, to two SRAM banks. Global-route overflow was 35,759 in a probe of the earlier placement and 0 with the banks. All weights in SRAM would need 24 macros, 4.879 mm2 against a core of 4.034 mm2, so the design streams them ([RESULTS.md](docs/RESULTS.md), [DECISIONS.md](docs/DECISIONS.md)).
-- The post-route ECO takes antenna from 47 nets to 0 and is replayed by one script ([timing](docs/flow/08_timing.md)).
+- The post-route ECO takes antenna from 47 nets to 0 ([timing](docs/flow/08_timing.md)).
 
 ## Bugs found
 
