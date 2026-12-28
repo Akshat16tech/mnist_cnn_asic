@@ -1058,7 +1058,7 @@ Run so_3660582 (all 9 corners, LIM-23) met setup and hold at every corner, clear
 
 The RTL gives the digit of the bit-exact INT8 model on 10,000 of 10,000 test images (rtl_regression_sharded_2026-11-20 and rtl_regression_10k_s2b_2026-11-24), and this limit does not change that. The accuracy is 99.03 % on the MNIST test set (accuracy_fp32_10k_2026-10-28).
 
-model/train.py measures the accuracy on the test set after each of the 20 epochs and saves the best one, because the training has no validation split. The accuracy on unseen images was not measured. The quantization scales come from 1,000 training images and are not affected.
+model/train.py measures the accuracy on the test set after each of the 20 epochs and saves the best one, because the training has no validation split. On 50,000 QMNIST test images that neither training nor the epoch choice used, these weights give 98.70 %, 49,351 right, 95 % interval 98.60 to 98.80 % (accuracy_qmnist_2026-12-28); the cause of the difference is not separated. The quantization scales come from 1,000 training images and are not affected.
 
 New weights cost a new netlist and layout, because the 66 biases are in logic. Rev 2 holds out 5,000 training images for the choice of the epoch and measures the test set once.
 

@@ -1,0 +1,18 @@
+f355c4a7f61bd3cf42483a668d7ce6ce70476038622f5165a6a9ed4cb9651a2c  model/full_golden_model.py
+076865ec0c0383f87c941c533858da87ce8294d176aa714d64c5e2d5ab41e53c  common/mnist_input.py
+8c9ec12dae5f9ade38b870337293af68dbf6093e0941185f6788f71c46a325c3  weights/conv1_weights_int8.npy
+86e36b5ea58cb4dc85ff07aea30a5b7d43f0d1550734aa6c64557358c8f03039  weights/conv2_weights_int8.npy
+653febcd490453f9863a59d3824381999cc46ef2ff9fcf58027da755c6ec2a89  weights/fc1_weights_int8.npy
+ee45fd8bd76e7aae740ca6e38b46b7558e7a3c52158592a37c1d3f31d12726bd  weights/fc2_weights_int8.npy
+e7aeca2596f3c766bed7fa547eb7d0934db31a38291def668beb152748f136fa  weights/hex/conv1_bias.hex
+7872f9fc23b4eadd6323112cebc52cfd13f69250b049b0e49375252b4e5864f2  weights/hex/conv2_bias.hex
+962923fc54161d03603d6b4431035fa97b73cc5f7f6ec69e11d7a284beed0aa2  weights/hex/fc1_bias.hex
+b6edfd0b296c0c5d2a6321185371253651e906ea946ac5853df6b3bee5adb6e5  weights/hex/fc2_bias.hex
+control, MNIST test (record: 9,903): 9903 / 10000 correct, 99.030 %, 95 % interval 98.818 to 99.204 %
+control, QMNIST 0 to 9,999: 9904 / 10000 correct, 99.040 %, 95 % interval 98.829 to 99.213 %
+MNIST against QMNIST 0 to 9,999: 5 digits differ in the prediction; largest pixel difference: median 1, max 255 of 255
+RESULT, QMNIST 10,000 to 59,999: 49351 / 50000 correct, 98.702 %, 95 % interval 98.599 to 98.798 %
+  writers also in entries 0 to 9,999 (250): 24121 / 24582 correct, 98.125 %, 95 % interval 97.947 to 98.287 %
+  other writers (238): 25230 / 25418 correct, 99.260 %, 95 % interval 99.147 to 99.359 %
+  wrong by digit 0 to 9: 26 22 67 83 66 43 50 89 118 85
+must fail, labels shifted by one entry: 5018 / 50000 correct

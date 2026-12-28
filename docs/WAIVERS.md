@@ -6,7 +6,7 @@ Classes: MAJOR is a real risk that is bounded but not closed. MINOR is bounded w
 
 I read and accepted every row of WAIVERS.md on 25 Dec 2026; W-HOSTBUSY was added on 27 Dec 2026. No second engineer reviewed it.
 
-LIM-25 was added on 28 Dec 2026, after this acceptance.
+LIM-25 was added on 28 Dec 2026, after this acceptance, and set to bounded on 29 Dec 2026.
 
 ## Status on the layout of record, p119_final_t1550_s2b at 15.5 ns
 
@@ -41,7 +41,7 @@ Layout of record p119_final_t1550_s2b at 15.5 ns, GDS sha256 1fcb24d6a591cd39 (f
 | W-HOSTBUSY | With the documented sequence the block gives the INT8 digit on 10,000 of 10,000 images. A start written while busy clears the weight count and the run does not finish: busy stays 1 and done does not come within 700,000 clocks, about twice a normal run. rst recovers it, and the next image is right. Host rule: read busy before writing start (docs/HOST_INTERFACE.md:33). The guard is an RTL change with a new layout and is item 7 of the next revision (docs/REDESIGN.md) | directed_tests_s2b_2026-11-21, rtl_regression_10k_s2b_2026-11-24 | Open, MAJOR, bounded by the host rule |
 | W-DENSITY | Maximum-density deck: 0 items; no fill, minimum density not checked | density_s2b_2026-11-19 | Open, MINOR |
 | W-XTALK | OpenSTA has no delta-delay analysis, so the only figure is a bracket with coupling capacitance x2. At max_ss with all nets scaled, setup is -0.7838 ns and hold is -0.1283 ns (s_araddr[0] to _31728_/D); with data nets only, setup is -0.6219 ns. Aggressor timing windows are not used | si_coupling_s2b_2026-11-19, si_coupling_9corner_s2b_2026-12-19 | Open, MAJOR |
-| LIM-25 | Accuracy on the images that also picked the training epoch. The RTL gives the digit of the bit-exact INT8 model on 10,000 of 10,000 test images. The accuracy is 99.03 % on the MNIST test set. model/train.py keeps the epoch with the best accuracy on that set, because the training has no validation split; the accuracy on unseen images was not measured. New weights cost a new netlist and layout, because the 66 biases are in logic. Rev 2 holds out 5,000 training images for the choice of the epoch and measures the test set once | accuracy_fp32_10k_2026-10-28, rtl_regression_sharded_2026-11-20, rtl_regression_10k_s2b_2026-11-24 | Open, rev 2 |
+| LIM-25 | Accuracy on the images that also picked the training epoch. The RTL gives the digit of the bit-exact INT8 model on 10,000 of 10,000 test images. The accuracy is 99.03 % on the MNIST test set. model/train.py keeps the epoch with the best accuracy on that set, because the training has no validation split. On 50,000 QMNIST test images that neither training nor the epoch choice used, these weights give 98.70 %, 49,351 right, 95 % interval 98.60 to 98.80 %; the cause of the difference is not separated. New weights cost a new netlist and layout, because the 66 biases are in logic. Rev 2 holds out 5,000 training images for the choice of the epoch and measures the test set once | accuracy_fp32_10k_2026-10-28, accuracy_qmnist_2026-12-28, rtl_regression_sharded_2026-11-20, rtl_regression_10k_s2b_2026-11-24 | Bounded: 98.70 % on 50,000 images that no training or epoch choice used; the choice of the epoch is repaired in rev 2 |
 
 LIM-06 and LIM-07 do not depend on the layout and are unchanged.
 

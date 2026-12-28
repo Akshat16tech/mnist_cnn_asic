@@ -70,6 +70,7 @@ comparison uses full_golden_model.py.
 | Check | Result | Source |
 |---|---|---|
 | Golden model on the 10,000 MNIST test images | 9,903 correct, 99.03 % (LIM-25) | docs/evidence/accuracy_int8_10k_2026-09-24 |
+| The same model on QMNIST test entries 10,000 to 59,999 | 49,351 of 50,000 correct, 98.70 %, 95 % interval 98.60 to 98.80 % (LIM-25) | docs/evidence/accuracy_qmnist_2026-12-28 |
 | RTL against the golden model, 10,000 images | 10,000 of 10,000 equal digits; 9,903 correct (in the first 500, the misses are 340, 449 and 460) | RESULTS.md |
 | RTL stream with one fc2 weight byte changed (75 to -66) | Image 1 reads 6 instead of 2, and the accuracy test fails | DEBUG_JOURNAL.md D-055, docs/evidence/tb_accuracy_canary_2026-10-03 |
 
@@ -81,10 +82,22 @@ the two differ (docs/evidence/accuracy_fp32_10k_2026-10-28).
 What the accuracy says (LIM-25): the RTL gives the digit of this model on 10,000 of 10,000
 test images, and the choice of the epoch does not change that. The accuracy is 99.03 % on the
 MNIST test set. model/train.py keeps the epoch with the best accuracy on that same set, because the
-training has no validation split. 99.03 % is therefore not a figure for unseen images, and
-the difference was not measured. New weights cost a new netlist and layout, because the 66
+training has no validation split. 99.03 % is therefore not a figure for unseen images. On
+50,000 QMNIST test images that neither training nor the epoch choice used, the same weights give
+98.70 %, 95 % interval 98.60 to 98.80 %. New weights cost a new netlist and layout, because the 66
 biases are in logic. Rev 2 holds out 5,000 training images for the choice of the epoch and
 measures the test set once.
+
+The same comparison by NIST series (docs/evidence/accuracy_qmnist_2026-12-28/checks.txt):
+
+| NIST series | QMNIST entries 0 to 9,999, the reconstruction of the MNIST test set | QMNIST entries 10,000 to 59,999 |
+|---|---|---|
+| 0 | 99.50 % | 99.23 % |
+| 1 | no series 1 images, nothing to compare | 99.29 %, 11,871 of 11,956 |
+| 4 | 98.58 % | 98.13 % |
+
+Both series that can be compared are lower on the 50,000 images. The cause is not separated: the
+choice of the epoch is one difference between the two sets, and the images themselves are another.
 
 ## After any change to the weights
 

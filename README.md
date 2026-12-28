@@ -15,7 +15,7 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b 
 - [Energy](docs/flow/12_power_analysis.md): 221.77 uJ per image, from image 0's activity.
 - Static [IR drop](docs/flow/09_power_ir.md): 3.99 mV, 1.99 VDD plus 2.00 VSS, at ff 1.95 V and 52.68 mW without simulated activity; 13.3 % of a 30 mV static share of an assumed 90 mV budget.
 - [Rebuild](docs/evidence/rebuild_compare_s2b_2026-11-18): a fresh clone gave byte-equal netlists, ODB, DEF and SDC, and 288 of 289 equal metrics.
-- Record: 230 evidence folders have a hash manifest, VERIFY.md runs 28 checks, and FIGURES.md gives the sources of 75 figures.
+- Record: 231 evidence folders have a hash manifest, VERIFY.md runs 28 checks, and FIGURES.md gives the sources of 75 figures.
 
 
 
@@ -23,11 +23,12 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b 
 
 1. [RESULTS.md](docs/RESULTS.md), every result with its evidence.
 2. [VERIFY.md](docs/VERIFY.md), checks claims against their files, except the 10,000-image run, DRC and XOR.
-3. [DECISIONS.md](docs/DECISIONS.md), decisions, retractions and limits.
+3. [DECISIONS.md](docs/DECISIONS.md), retractions and limits.
 4. [WAIVERS.md](docs/WAIVERS.md), open or bounded items.
 5. [GLOSSARY.md](docs/GLOSSARY.md), the IDs.
 6. [Flow by stage](docs/flow/README.md).
 7. [PROBLEMS_SOLVED.md](docs/journal/PROBLEMS_SOLVED.md), problems and fixes.
+8. [FUTURE_IMPLEMENTATION.md](docs/FUTURE_IMPLEMENTATION.md), the revision 2 plan.
 
 ## Numbers
 
@@ -37,7 +38,7 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b 
 | Synthesis | 17,316 cells, 200,353 um2 | [synthesis_review_s2b_2026-11-18](docs/evidence/synthesis_review_s2b_2026-11-18) |
 | Latency | 347,627 clocks, 5.3882 ms per image | [activity_power_s2b_2026-11-18](docs/evidence/activity_power_s2b_2026-11-18) |
 | Power | 41.159 mW at nom_tt with simulated activity, image 0; 26.862 mW is SRAM; 48.6888 mW vectorless | [activity_power_s2b_2026-11-18](docs/evidence/activity_power_s2b_2026-11-18), [lowpower_case_s2b_2026-11-22](docs/evidence/lowpower_case_s2b_2026-11-22) |
-| Accuracy | 99.03 % on 10,000 test images, INT8 and FP32; training epoch picked on them ([LIM-25](docs/WAIVERS.md)) | [accuracy_fp32_10k_2026-10-28](docs/evidence/accuracy_fp32_10k_2026-10-28) |
+| Accuracy | 99.03 % on 10,000 test images, INT8 and FP32; training epoch picked on them ([LIM-25](docs/WAIVERS.md)); INT8 98.70 % on 50,000 unused QMNIST images | [accuracy_fp32_10k_2026-10-28](docs/evidence/accuracy_fp32_10k_2026-10-28), [accuracy_qmnist_2026-12-28](docs/evidence/accuracy_qmnist_2026-12-28) |
 | Hold-fix cells | 2,810 | [hold_attribution_s2b_2026-11-20](docs/evidence/hold_attribution_s2b_2026-11-20) |
 
 ![s2b layout with the 11 SRAMs labelled](docs/figures/10_physical_verification/01_img_gds_labelled_s2b.png)
@@ -75,21 +76,21 @@ The host writes 784 pixels, starts the run, then streams 14,344 weight bytes thr
 
 Highest risk first. [REDESIGN.md](docs/REDESIGN.md) and [OPEN_SOURCE_LIMITS.md](docs/OPEN_SOURCE_LIMITS.md) have detail, [WAIVERS.md](docs/WAIVERS.md) status.
 
-1. Hold against coupling ([timing](docs/flow/08_timing.md)): hold closes at all 9 corners, +0.1748 ns at max_ss; with all coupling capacitance doubled it is -0.1283 ns there and setup -0.7838 ns, a bracket, because OpenSTA has no crosstalk analysis; the repair costs hold cells and a new layout and is item 1 of the next revision.
-2. Cold corner ([timing](docs/flow/08_timing.md)): at -40 C and 1.60 V, outside the 9 corners, operation is not claimed: setup is -1.0869 ns and closes at 16.6 ns, and hold is -0.2849 ns with the host clock of the SDC and +0.8136 ns with one that tracks the block, which a parent must supply; 15.5 ns stays because 16.6 ns would slow every other condition, and the next revision adds this corner.
+1. [Hold against coupling](docs/flow/08_timing.md): hold closes at all 9 corners, +0.1748 ns at max_ss; with all coupling capacitance doubled it is -0.1283 ns there and setup -0.7838 ns, a bracket, because OpenSTA has no crosstalk analysis; the repair costs hold cells and a new layout and is item 1 of the next revision.
+2. [Cold corner](docs/flow/08_timing.md): at -40 C and 1.60 V, outside the 9 corners, operation is not claimed: setup is -1.0869 ns and closes at 16.6 ns, and hold is -0.2849 ns with the host clock of the SDC and +0.8136 ns with one that tracks the block, which a parent must supply; 15.5 ns stays because 16.6 ns would slow every other condition, and the next revision adds this corner.
 3. SRAM timing at SS and FF ([timing](docs/flow/08_timing.md), [clock tree](docs/flow/06_clock_tree.md)): signoff used the TT library at all corners; scaled by 1.93 and 0.62 it gives the same worst slacks, and setup out of the SRAM reaches zero at 6.5530 times the TT delay; characterizing the macro would replace the estimate.
-4. Supply droop ([IR drop](docs/flow/09_power_ir.md)): a lumped estimate with no refill from the grid gives up to 72.28 mV on a clock edge, over the 60 mV share; a dynamic IR run would replace it.
-5. Inside the SRAMs ([physical checks](docs/flow/10_physical_verification.md)): the full KLayout deck gives 79,522 items, as does the vendor GDS alone, and LVS does not look inside.
-6. Slew at the SRAM pins ([timing](docs/flow/08_timing.md)): all 220 address pins exceed the vendor's 0.04 ns table, worst 0.0689 ns, and 2 of 22 clock pins the library's 0.5 ns, worst 0.5164 ns at max_ss.
+4. [Supply droop](docs/flow/09_power_ir.md): a lumped estimate with no refill from the grid gives up to 72.28 mV on a clock edge, over the 60 mV share; a dynamic IR run would replace it.
+5. [Inside the SRAMs](docs/flow/10_physical_verification.md): the full KLayout deck gives 79,522 items, as does the vendor GDS alone, and LVS does not look inside.
+6. [Slew at the SRAM pins](docs/flow/08_timing.md): all 220 address pins exceed the vendor's 0.04 ns table, worst 0.0689 ns, and 2 of 22 clock pins the library's 0.5 ns, worst 0.5164 ns at max_ss.
 7. [Host rules](docs/HOST_INTERFACE.md): a start written while busy hangs the run until reset, weights must follow start (after an image, an early weight word is never accepted and stalls the bus until reset), every write sets all 32 bits, and pixel writes are accepted during a run; the guards are item 7 of the next revision.
-8. Parent chip ([timing](docs/flow/08_timing.md)): the block's timing library overstates input hold by up to 0.4241 ns, margin the parent keeps; output hold at max_ff is -0.1144 ns if the host clock carries 0.25 ns of hold uncertainty, +0.1356 ns without it.
-9. Supply of 1.40 V, not claimed ([timing](docs/flow/08_timing.md)): setup is -5.2999 ns at ss_100C_1v40.
+8. [Parent chip](docs/flow/08_timing.md): the block's timing library overstates input hold by up to 0.4241 ns, margin the parent keeps; output hold at max_ff is -0.1144 ns if the host clock carries 0.25 ns of hold uncertainty, +0.1356 ns without it.
+9. [Supply of 1.40 V](docs/flow/08_timing.md), not claimed: setup is -5.2999 ns at ss_100C_1v40.
 10. [Gate-level simulation](docs/flow/11_gate_level_sim.md): the SRAM read delay is the typical 0.394 ns, not the 0.760 ns scaled to SS; image 0 matches at 3.55 ns and fails at 4.73 ns. Reset recovery and removal are not checked, and the 4 reports at min_ff are simulator errors; STA covers the release. The testbench sets one flop during reset; without that, all 31 images tried read X.
 11. [Power](docs/flow/12_power_analysis.md): no clock gating; the SRAMs draw 26.862 of 48.6888 mW at nom_tt whatever the chip select, a TT library figure at every corner.
 12. Area ([synthesis](docs/flow/02_synthesis.md), [placement](docs/flow/05_placement.md)): 472 of the 2,753 flops hold array entries the RTL never declares, and 500 of 500 digits are right while they read X; hold cells take 9.5 % of the standard-cell area.
-13. Synthesis had no clock-period target ([synthesis](docs/flow/02_synthesis.md)): setup before placement is -22.6414 ns, and placement, CTS and routing closed it.
-14. Variation ([CONSTRAINTS.md](docs/CONSTRAINTS.md)): a flat 5 % derate, because the PDK has no variation tables; at 10 %, setup is -0.1066 ns at max_ss and hold -0.0593 ns at max_ff.
-15. Clock pin ([clock tree](docs/flow/06_clock_tree.md)): it sits in the corner, so the root net is 2,006.6 um long, and the SRAM clock pins do not meet their 0.35 ns slew target.
+13. [Synthesis](docs/flow/02_synthesis.md) had no clock-period target: setup before placement is -22.6414 ns, and placement, CTS and routing closed it.
+14. [Variation](docs/CONSTRAINTS.md): a flat 5 % derate, because the PDK has no variation tables; at 10 %, setup is -0.1066 ns at max_ss and hold -0.0593 ns at max_ff.
+15. [Clock pin](docs/flow/06_clock_tree.md): it sits in the corner, so the root net is 2,006.6 um long, and the SRAM clock pins do not meet their 0.35 ns slew target.
 16. [Scope](docs/CONSTRAINTS.md): one clock, one supply, no CDC, a 6.0 ns input delay and an assumed 0.10 ns of clock jitter; no pads, no metal fill (minimum density not checked), no DFT, no tape-out.
 
 ## Reproduce
