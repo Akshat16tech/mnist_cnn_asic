@@ -1,0 +1,244 @@
+[13:34:26] INFO     Loading the design configuration file has      config.py:716
+                    generated the following warnings:                           
+[13:34:26] WARNING  An unknown key '_COMMENT_FP_SIZING' was        config.py:720
+                    provided.                                                   
+[13:34:26] WARNING  An unknown key                                 config.py:720
+                    '_COMMENT_GRT_RESIZER_HOLD_SLACK_MARGIN' was                
+                    provided.                                                   
+[13:34:26] WARNING  An unknown key '_COMMENT_OUTPUT_CAP_LOAD' was  config.py:720
+                    provided.                                                   
+[13:34:26] WARNING  An unknown key '_COMMENT_RING_VARIANT' was     config.py:720
+                    provided.                                                   
+[13:34:26] WARNING  An unknown key '_COMMENT_RSZ_CORNERS' was      config.py:720
+                    provided.                                                   
+[13:34:26] WARNING  An unknown key                                 config.py:720
+                    '_COMMENT_WIRE_LENGTH_THRESHOLD' was provided.              
+[13:34:26] INFO     Starting a new run of the 'Classic' flow with    flow.py:628
+                    the tag 'pdn_stock'.                                        
+[13:34:26] INFO     Starting…                                  sequential.py:294
+[13:34:26] INFO     Skipping step 'Verilator Lint'…            sequential.py:325
+[13:34:26] INFO     Skipping step 'Lint Timing Error Checker'… sequential.py:325
+[13:34:26] INFO     Skipping step 'Lint Errors Checker'…       sequential.py:325
+[13:34:26] INFO     Skipping step 'Lint Warnings Checker'…     sequential.py:325
+[13:34:26] INFO     Skipping step 'Generate JSON Header'…      sequential.py:325
+[13:34:26] INFO     Skipping step 'Synthesis'…                 sequential.py:325
+[13:34:26] INFO     Skipping step 'Unmapped Cells Checker'…    sequential.py:325
+[13:34:26] INFO     Skipping step 'Yosys Synth Checks'…        sequential.py:325
+[13:34:26] INFO     Skipping step 'Netlist Assign Statement    sequential.py:325
+                    Checker'…                                                   
+[13:34:26] INFO     Skipping step 'Check SDC Files'…           sequential.py:325
+[13:34:26] INFO     Skipping step 'Check Macro Instances'…     sequential.py:325
+[13:34:26] INFO     Skipping step 'STA (Pre-PnR)'…             sequential.py:325
+[13:34:26] INFO     Skipping step 'Floorplan Init'…            sequential.py:325
+[13:34:26] INFO     Skipping step 'Check Antenna Properties of sequential.py:325
+                    Macros Pins in Their LEF Views'…                            
+[13:34:26] INFO     Skipping step 'Set Power Connections'…     sequential.py:325
+[13:34:26] INFO     Skipping step 'Manual Macro Placement'…    sequential.py:325
+[13:34:26] INFO     Skipping step 'Cut Rows'…                  sequential.py:325
+[13:34:26] INFO     Skipping step 'Tap/Decap Insertion'…       sequential.py:325
+[13:34:26] INFO     Skipping step 'Add PDN obstructions'…      sequential.py:325
+──────────────────── Power Distribution Network Generation ─────────────────────
+[13:34:26] VERBOSE  Running 'OpenROAD.GeneratePDN' at               step.py:1122
+                    'pnr/openlane/runs/pdn_stock/01-openroad-genera             
+                    tepdn'…                                                     
+[13:34:26] VERBOSE  Logging subprocess to                           step.py:1318
+                    'pnr/openlane/runs/pdn_stock/01-openroad-genera             
+                    tepdn/openroad-generatepdn.log'…                            
+Reading OpenROAD database at                                                    
+'/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/p119_final_t1550/18-openroad-tap
+endcapinsertion/mnist_cnn_top.odb'…                                             
+Reading library file at                                                         
+'/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf
+8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.
+lib'…                                                                           
+Reading library file at                                                         
+'/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf
+8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x
+1024_8_TT_1p8V_25C.lib'…                                                        
+Reading macro library file at                                                   
+'/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf
+8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x
+1024_8_TT_1p8V_25C.lib'…                                                        
+[13:34:27] WARNING  [STA-1140]                                   openroad.py:235
+                    /home/ak_4682/OpenLane/pdks/volare/sky130/ve                
+                    rsions/0fe599b2afb6708d281543108caf8310912f5                
+                    4af/sky130A/libs.ref/sky130_sram_macros/lib/                
+                    sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25                
+                    C.lib line 1, library                                       
+                    sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25                
+                    C_lib already exists.                                       
+Reading design constraints file at                                              
+'/home/ak_4682/mnist_cnn_asic/syn/constraints_pnr_t1550.sdc'…                   
+SDC OK: 'false_path rst port' matched 1 objects                                 
+SDC OK: 'all_inputs (driving cell)' matched 47 objects                          
+SDC OK: 'all_outputs (output delay + load)' matched 41 objects                  
+[INFO] No information on clock propagation in input SDC file-- propagating all  
+clocks.                                                                         
+[13:34:27] WARNING  [STA-0450] virtual clock vclk_host can not   openroad.py:235
+                    be propagated.                                              
+[INFO] Setting global connections...                                            
+.*u_sram$ matched with u_feat_buf.g_sram\[0\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[1\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[2\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[3\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[4\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[5\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[6\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[7\].u_sram                            
+.*u_sram$ matched with u_img_buf.u_sram                                         
+.*u_sram$ matched with u_weight_buf.g_sram\[0\].u_sram                          
+.*u_sram$ matched with u_weight_buf.g_sram\[1\].u_sram                          
+[INFO PDN-0001] Inserting grid: stdcell_grid                                    
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[0\].u_sram           
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[1\].u_sram           
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[2\].u_sram           
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[3\].u_sram           
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[4\].u_sram           
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[5\].u_sram           
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[6\].u_sram           
+[INFO PDN-0001] Inserting grid: macro - u_feat_buf.g_sram\[7\].u_sram           
+[INFO PDN-0001] Inserting grid: macro - u_img_buf.u_sram                        
+[INFO PDN-0001] Inserting grid: macro - u_weight_buf.g_sram\[0\].u_sram         
+[INFO PDN-0001] Inserting grid: macro - u_weight_buf.g_sram\[1\].u_sram         
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+.*u_sram$ matched with u_feat_buf.g_sram\[0\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[1\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[2\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[3\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[4\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[5\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[6\].u_sram                            
+.*u_sram$ matched with u_feat_buf.g_sram\[7\].u_sram                            
+.*u_sram$ matched with u_img_buf.u_sram                                         
+.*u_sram$ matched with u_weight_buf.g_sram\[0\].u_sram                          
+.*u_sram$ matched with u_weight_buf.g_sram\[1\].u_sram                          
+Updating metrics…                                                               
+Cell type report:                       Count       Area                        
+Macro                                    11 2236005.62                          
+Fill cell                              5250   19706.40                          
+Tap cell                              22782   28504.84                          
+Buffer                                  280    1051.01                          
+Inverter                                197     739.46                          
+Sequential cell                        2753   58567.42                          
+Multi-Input combinational cell        14075  139995.52                          
+Total                                 45348 2484570.26                          
+Writing OpenROAD database to                                                    
+'/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/pdn_stock/01-openroad-generatepd
+n/mnist_cnn_top.odb'…                                                           
+Writing netlist to                                                              
+'/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/pdn_stock/01-openroad-generatepd
+n/mnist_cnn_top.nl.v'…                                                          
+Writing powered netlist to                                                      
+'/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/pdn_stock/01-openroad-generatepd
+n/mnist_cnn_top.pnl.v'…                                                         
+Writing layout to                                                               
+'/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/pdn_stock/01-openroad-generatepd
+n/mnist_cnn_top.def'…                                                           
+Writing timing constraints to                                                   
+'/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs/pdn_stock/01-openroad-generatepd
+n/mnist_cnn_top.sdc'…                                                           
+[INFO PSM-0040] All shapes on net VDD are connected.                            
+[INFO PSM-0040] All shapes on net VSS are connected.                            
+[13:34:34] INFO     Skipping step 'Remove PDN obstructions'…   sequential.py:325
+[13:34:34] INFO     Skipping step 'Add Obstructions'…          sequential.py:325
+[13:34:34] INFO     Skipping step 'Global Placement Skip IO'…  sequential.py:325
+[13:34:34] INFO     Skipping step 'I/O Placement'…             sequential.py:325
+[13:34:34] INFO     Skipping step 'Custom I/O Placement'…      sequential.py:325
+[13:34:34] INFO     Skipping step 'Apply DEF Template'…        sequential.py:325
+[13:34:34] INFO     Skipping step 'Global Placement'…          sequential.py:325
+[13:34:34] INFO     Skipping step 'Write Verilog Header'…      sequential.py:325
+[13:34:34] INFO     Skipping step 'Power Grid Violation        sequential.py:325
+                    Checker'…                                                   
+[13:34:34] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:325
+[13:34:34] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:325
+                    Placement)'…                                                
+[13:34:34] INFO     Skipping step 'Manual Global Placement'…   sequential.py:325
+[13:34:34] INFO     Skipping step 'Detailed Placement'…        sequential.py:325
+[13:34:34] INFO     Skipping step 'Clock Tree Synthesis'…      sequential.py:325
+[13:34:34] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:325
+[13:34:34] INFO     Skipping step 'Resizer Timing              sequential.py:325
+                    Optimizations (Post-Clock Tree                              
+                    Synthesis)'…                                                
+[13:34:34] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:325
+[13:34:34] INFO     Skipping step 'Global Routing'…            sequential.py:325
+[13:34:34] INFO     Skipping step 'Check Antennas'…            sequential.py:325
+[13:34:34] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:325
+                    Routing)'…                                                  
+[13:34:34] INFO     Skipping step 'Diodes on Ports'…           sequential.py:325
+[13:34:34] INFO     Gating variable for step                   sequential.py:317
+                    'Odb.HeuristicDiodeInsertion' set to                        
+                    'False'- the step will be skipped.                          
+[13:34:34] INFO     Skipping step 'Heuristic Diode Insertion'… sequential.py:325
+[13:34:34] INFO     Skipping step 'Antenna Repair'…            sequential.py:325
+[13:34:34] INFO     Skipping step 'Resizer Timing              sequential.py:325
+                    Optimizations (Post-Global Routing)'…                       
+[13:34:34] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:325
+[13:34:34] INFO     Skipping step 'Detailed Routing'…          sequential.py:325
+[13:34:34] INFO     Skipping step 'Remove Obstructions'…       sequential.py:325
+[13:34:34] INFO     Skipping step 'Check Antennas'…            sequential.py:325
+[13:34:34] INFO     Skipping step 'Routing DRC Checker'…       sequential.py:325
+[13:34:34] INFO     Skipping step 'Report Disconnected Pins'…  sequential.py:325
+[13:34:34] INFO     Skipping step 'Disconnected Pins Checker'… sequential.py:325
+[13:34:34] INFO     Skipping step 'Report Wire Length'…        sequential.py:325
+[13:34:34] INFO     Skipping step 'Wire Length Threshold       sequential.py:325
+                    Checker'…                                                   
+[13:34:34] INFO     Skipping step 'Fill Insertion'…            sequential.py:325
+[13:34:34] INFO     Skipping step 'Generate Cell Frequency     sequential.py:325
+                    Tables'…                                                    
+[13:34:34] INFO     Skipping step 'Parasitics (RC)             sequential.py:325
+                    Extraction'…                                                
+[13:34:34] INFO     Skipping step 'STA (Post-PnR)'…            sequential.py:325
+[13:34:34] INFO     Skipping step 'IR Drop Report'…            sequential.py:325
+[13:34:34] INFO     Skipping step 'GDSII Stream Out (Magic)'…  sequential.py:325
+[13:34:34] INFO     Skipping step 'GDSII Stream Out            sequential.py:325
+                    (KLayout)'…                                                 
+[13:34:34] INFO     Skipping step 'Write LEF (Magic)'…         sequential.py:325
+[13:34:34] INFO     Skipping step 'Check Antenna Properties of sequential.py:325
+                    Pins in The Generated Design LEF view'…                     
+[13:34:34] INFO     Skipping step 'KLayout vs. Magic XOR'…     sequential.py:325
+[13:34:34] INFO     Skipping step 'XOR Difference Checker'…    sequential.py:325
+[13:34:34] INFO     Gating variable for step 'Magic.DRC' set   sequential.py:317
+                    to 'False'- the step will be skipped.                       
+[13:34:34] INFO     Skipping step 'DRC'…                       sequential.py:325
+[13:34:34] INFO     Skipping step 'Design Rule Check           sequential.py:325
+                    (KLayout)'…                                                 
+[13:34:34] INFO     Gating variable for step                   sequential.py:317
+                    'Checker.MagicDRC' set to 'False'- the                      
+                    step will be skipped.                                       
+[13:34:34] INFO     Skipping step 'Magic DRC Checker'…         sequential.py:325
+[13:34:34] INFO     Skipping step 'KLayout DRC Checker'…       sequential.py:325
+[13:34:34] INFO     Skipping step 'SPICE Extraction'…          sequential.py:325
+[13:34:34] INFO     Skipping step 'Illegal Overlap Checker'…   sequential.py:325
+[13:34:34] INFO     Skipping step 'Netgen LVS'…                sequential.py:325
+[13:34:34] INFO     Skipping step 'LVS Error Checker'…         sequential.py:325
+[13:34:34] INFO     Gating variable for step 'Yosys.EQY' set   sequential.py:317
+                    to 'False'- the step will be skipped.                       
+[13:34:34] INFO     Skipping step 'Equivalence Check'…         sequential.py:325
+[13:34:34] INFO     Skipping step 'Setup Timing Violations     sequential.py:325
+                    Checker'…                                                   
+[13:34:34] INFO     Skipping step 'Hold Timing Violations      sequential.py:325
+                    Checker'…                                                   
+[13:34:34] INFO     Skipping step 'Max Slew Violations         sequential.py:325
+                    Checker'…                                                   
+[13:34:34] INFO     Skipping step 'Max Cap Violations          sequential.py:325
+                    Checker'…                                                   
+[13:34:34] INFO     Skipping step 'Report Manufacturability'…  sequential.py:325
+[13:34:34] INFO     Saving views to                                 state.py:212
+                    '/home/ak_4682/mnist_cnn_asic/pnr/openlane/runs             
+                    /pdn_stock/final'…                                          
+[13:34:34] INFO     Flow complete.                             sequential.py:366
+Classic - Stage 78 - Report Manufacturability ━━━━━━━━━━━━━━━━━━━━ 78/78 0:00:07
+
+[13:34:34] WARNING  The following warnings were generated by the     flow.py:673
+                    flow:                                                       
+[13:34:34] WARNING  [OpenROAD.GeneratePDN] [STA-1140]                flow.py:675
+                    /home/ak_4682/OpenLane/pdks/volare/sky130/versio            
+                    ns/0fe599b2afb6708d281543108caf8310912f54af/sky1            
+                    30A/libs.ref/sky130_sram_macros/lib/sky130_sram_            
+                    1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib line 1,               
+                    library                                                     
+                    sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C_li            
+                    b already exists.                                           
+[13:34:34] WARNING  [OpenROAD.GeneratePDN] [STA-0450] virtual clock  flow.py:675
+                    vclk_host can not be propagated.                            

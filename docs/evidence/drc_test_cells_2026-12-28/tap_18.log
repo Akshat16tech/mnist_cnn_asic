@@ -1,0 +1,52 @@
+
+Magic 8.3 revision 489 - Compiled on Tue Oct  6 02:01:43 PM IST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "lu.tcl" from command line.
+DRC style is now "drc(full)"
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   1.000 x 1.000   ( 0.000,  0.000), ( 1.000,  1.000)  1.000     
+lambda:   100.00 x 100.00  (  0.00,  0.00 ), ( 100.00,  100.00)  10000.00  
+internal:    200 x 200     (     0,  0    ), (   200,  200  )  40000     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   1.000 x 1.000   ( 18.000,  0.000), ( 19.000,  1.000)  1.000     
+lambda:   100.00 x 100.00  ( 1800.00,  0.00 ), ( 1900.00,  100.00)  10000.00  
+internal:    200 x 200     (  3600,  0    ), (  3800,  200  )  40000     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:  21.000 x 3.000   (-1.000,  9.000), ( 20.000,  12.000)  63.000    
+lambda:   2100.00 x 300.00  (-100.00,  900.00), ( 2000.00,  1200.00)  630000.00 
+internal:   4200 x 600     (  -200,  1800 ), (  4000,  2400 )  2520000   
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   1.000 x 1.000   ( 0.000,  10.000), ( 1.000,  11.000)  1.000     
+lambda:   100.00 x 100.00  (  0.00,  1000.00), ( 100.00,  1100.00)  10000.00  
+internal:    200 x 200     (     0,  2000 ), (   200,  2200 )  40000     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   1.000 x 1.000   ( 18.000,  10.000), ( 19.000,  11.000)  1.000     
+lambda:   100.00 x 100.00  ( 1800.00,  1000.00), ( 1900.00,  1100.00)  10000.00  
+internal:    200 x 200     (  3600,  2000 ), (  3800,  2200 )  40000     
+Loading DRC CIF style.
+TAP 18 um: P-tap overlap of P-tap contact < 0.12um in one direction (licon.7)
+TAP 18 um: Local interconnect overlap of diffusion contact < 0.08um in one direction (li.5)
+TAP 18 um: P-diff distance to N-tap must be < 15.0um (LU.3)
+TAP 18 um: N-diff distance to P-tap must be < 15.0um (LU.2)
+TAP 18 um: N-tap overlap of N-tap contact < 0.12um in one direction (licon.7)
+TAP 18 um: done
