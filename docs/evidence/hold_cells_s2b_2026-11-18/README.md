@@ -17,3 +17,5 @@ dlygate4sd3_1 was simulated in ngspice 36 at 9 points of its Liberty table (3 in
 The deck is a schematic deck. It uses the transistor netlist of the PDK, which has no layout parasitics: no wiring capacitance or resistance and no source or drain areas. A faster cell is therefore expected; how much of the difference this explains was not measured. The run does not confirm the Liberty delays, and signoff uses Liberty.
 
 ngspice_dlygate4sd3_1_results.csv has the 36 values, ngspice_dlygate4sd3_1_deck.cir is the deck and ngspice_dlygate4sd3_1_inputs.sha256 names the PDK files.
+
+2026-12-28: measured in dlygate_spice_s2b_2026-12-28. With the layout parasitics the delays are 0.7 to 8.6 % above Liberty.
