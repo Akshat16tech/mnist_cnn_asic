@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S70 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S68 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S71 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S68 and S71 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 Each figure is in the folder of its flow phase. The number in front of the name runs from the overview to the detail. The scripts keep the name without the number: a rerun writes to `docs/figures/<plain name>` and is moved by hand.
 
@@ -108,6 +108,7 @@ The figures drawn from the run files:
 | S18 | 08_timing/09_fig_hold_groups_s2b.png | 09eebb114862ac45 | the 2,810 hold cells by capturing block and by the flow step that added them | hold_cells_s2b_2026-11-18/README.md | fig_hold_groups_s2b.py (3665444a4305fdc0) | no separate check script |
 | S43 | 08_timing/10_fig_hold_map_s2b.png | 0f081f6cfba6d9e4 | the 2,810 hold cells on the die, one panel per block whose endpoints they protect at max_ff | p119_final_t1550_s2b final/def (not in git); hold_cells_s2b_2026-11-18/hold_sta.log | fig_hold_map_s2b.py (f02a818c9daa36a2), deflib.py (b495da16bef91edb) | no separate check script |
 | S12 | 08_timing/11_fig_negatives_s2b.png | 4ecadc19ee1a4eea | worst slack at 1.40 V, at -40 C and with coupling doubled, with the status of each | README.md of cold_host_model_s2b_2026-11-20, sta_supply_1v40_s2b_2026-12-23 and si_coupling_s2b_2026-11-19; WAIVERS.md, W-BLOCKLIB | fig_negatives_s2b.py (00fb785cf7348e42) | no separate check script |
+| S71 | 08_timing/14_fig_eco_slack_s2b.png | 1a117103652e66d3 | change of the worst setup and hold slack by the post-route ECO at the 9 signoff corners: setup falls at 1 corner, hold at 8 | closure_tables_s2b_2026-12-27/eco_by_corner.tsv | fig_eco_slack_s2b.py (fef547d6e6ca5c7f) | no separate check script; the script stops if a change is not after minus before |
 
 ## 09_power_ir
 
