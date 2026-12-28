@@ -21,6 +21,7 @@ seconds from a clone. It reads files only and exits with status 1 if any line is
 | SDF gate-level simulation, 50 of 50 at max_ss | gls_sdf_50img_s2b_2026-11-23/run_smoke.out and run_full.out | 1 and 49 lines with ` MATCH ` | v11b.sh and run_gls3.sh, OSS-CVC, about 22 min per image |
 | SDF gate-level simulation with SRAM checks, 500 of 500 at max_ss | gls_sdf_500_max_ss_s2b_2026-12/result.csv | 500 lines with ` MATCH ` and 0 in the columns violations and sram_violations | tb/gls/run_one.sh, OSS-CVC, one image per run |
 | SDF gate-level simulation, 50 of 50 at min_ff | gls_sdf_minff_50img_s2b_2026-11-24/excerpts/result_minff.csv | 50 lines with ` MATCH ` | run_gls3.sh, OSS-CVC |
+| SDF gate-level simulation, 500 of 500 at min_ff without SRAM checks, 499 compiled and image 180 in interpreted mode | gls_sdf_500_s2b_2026-12-04/results_15p5.csv and gls_sdf_img180_interp_s2b_2026-12-21/summary.txt | 499 images at min_ff with ` MATCH ` and 0 in the column timing_violations; the RESULT line of image 180 with ` MATCH ` and `timing violations 0` | run_gls3.sh, and OSS-CVC with +interp for image 180 |
 | SDF simulation with SRAM and reset checks on, 40 of 40 over 20 images at max_ss and min_ff, 0 SRAM violations | gls_sdf_sram_sample_s2b_2026-12-05/facts.txt | `39 of 39 MATCH with x_reads 0`, `RESULT image=180 digit=1 expected=1 MATCH`, `SRAM timing violations 0 at both corners` and `the SRAM SETUP and HOLD checks did apply` | sample_launch_v3.sh, OSS-CVC; facts.txt is a written summary that names the source of each line |
 | Equivalence, 6,092 checks, 6,037 proven in the first run | equivalence_s2b_2026-10-29/rtl_to_synthesis/stat_gate.txt | `checks 6092: SAT 0, UNSAT 6037, UNDEC 55` | build14.py, Yosys and ABC |
 | Equivalence, the 55 left by the first run | equivalence_s2b_2026-10-29/rtl_to_synthesis/undec_gate.tsv, undec_prove17/result.tsv, and the result*.tsv files of the three equiv_casesplit folders | an UNSAT line for the check itself, or for each of its 4 multiplier constants | prove runs and case_split.py, Yosys and ABC |
@@ -65,6 +66,8 @@ n=$(awk -F, '/ MATCH / && $10 == 0 && $11 == 0 {c++} END {print c + 0}' gls_sdf_
 if test "$n" = 500; then echo "PASS gls_500 500 MATCH, 0 violations"; else echo "FAIL gls_500 $n MATCH with 0 violations"; fail=1; fi
 n=$(grep -c ' MATCH ' gls_sdf_minff_50img_s2b_2026-11-24/excerpts/result_minff.csv)
 if test "$n" = 50; then echo "PASS gls_minff 50 MATCH"; else echo "FAIL gls_minff $n MATCH"; fail=1; fi
+n=$(awk -F, '$1 ~ /^min_ff/ && / MATCH / && $12 == 0 && s[$2]++ == 0 {c++} END {print c + 0}' gls_sdf_500_s2b_2026-12-04/results_15p5.csv)
+if test "$n" = 499 && grep -q '^RESULT image=180 .* MATCH ' gls_sdf_img180_interp_s2b_2026-12-21/summary.txt && grep -qx 'timing violations 0' gls_sdf_img180_interp_s2b_2026-12-21/summary.txt; then echo "PASS gls_minff_500 499 and image 180, MATCH, 0 violations"; else echo "FAIL gls_minff_500 $n MATCH with 0 violations, or image 180"; fail=1; fi
 k sample_match gls_sdf_sram_sample_s2b_2026-12-05/facts.txt '39 of 39 MATCH with x_reads 0'
 k sample_img180 gls_sdf_sram_sample_s2b_2026-12-05/facts.txt 'RESULT image=180 digit=1 expected=1 MATCH'
 k sample_sram gls_sdf_sram_sample_s2b_2026-12-05/facts.txt 'SRAM timing violations 0 at both corners'
@@ -73,7 +76,7 @@ exit $fail
 )
 ```
 
-Expected: 10 manifest lines and 25 check lines, all PASS, and `echo $?` right after the block
+Expected: 10 manifest lines and 26 check lines, all PASS, and `echo $?` right after the block
 prints 0.
 
 To rebuild the layout, see "Reproducing the layout of
