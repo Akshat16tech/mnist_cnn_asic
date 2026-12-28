@@ -1,6 +1,7 @@
 # Gives each gate one wrong and one clean input, in a clone of HEAD, and prints one line per case.
 # Exits 1 if a gate accepts a wrong input or refuses a clean one. A stand-in replaces openlane, so no flow starts.
 # Usage: bash scripts/checks/gate_tests.sh [OUT_DIR]. The output of every case stays in OUT_DIR.
+# no set -e: a gate that exits 1 is the expected result of a wrong input
 set -u
 root=$(cd "$(dirname "$0")/../.." && pwd); out=$(readlink -f "${1:-$(mktemp -d)}")
 mkdir -p "$out/bad" "$out/stub" "$out/planted/9-magic-x" "$out/clean/9-magic-x" "$out/none"
