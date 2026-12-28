@@ -12,6 +12,32 @@ The router was told to leave part of each layer free: 30 % on met1 to met5 and 9
 
 Detailed routing of the parent run went from 13,052 violations to 0 in 6 iterations ([drc_record_s2b_2026-11-20](../evidence/drc_record_s2b_2026-11-20)). The antenna check then still found 32 nets over the limit, down from 139 after global routing ([antenna_layers_2026-12-24](../evidence/antenna_layers_2026-12-24)).
 
+The table has the routing settings of the parent run. "Chosen" is a value set in config_final_t1550.json that differs from the default, which is the tool's unless the cell says PDK. The entries LIM and D are in [DECISIONS.md](../DECISIONS.md) and the [debug journal](../journal/DEBUG_JOURNAL.md).
+
+| Setting | Value | Default | Origin | Reason |
+|---|---|---|---|---|
+| GRT_LAYER_ADJUSTMENTS | 0.99, then 0.3 on met1 to met5 | PDK: 0.99, then 0 | chosen | the PDK list reserves nothing on met1 to met5 (LIM-04) |
+| GRT_ADJUSTMENT | 0.3 | 0.3 | default | the layer list overrides it (LIM-04) |
+| GRT_MACRO_EXTENSION | 0 | 0 | default | - |
+| GRT_ALLOW_CONGESTION | off | off | default | - |
+| GRT_OVERFLOW_ITERS | 50 | 50 | default | - |
+| GRT_ANTENNA_ITERS | 5 | 3 | chosen | repair before detailed routing (LIM-08) |
+| GRT_ANTENNA_MARGIN | 25 % | 10 % | chosen | repair with margin (LIM-08, LIM-16) |
+| GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH | 1,000 um | 0 | chosen | at 0 no wire-length buffering ran and long nets were over the slew limit (LIM-15) |
+| GRT_DESIGN_REPAIR_MAX_SLEW_PCT | 20 % | 10 % | chosen | slew after routing was up to 16 % over the estimate (LIM-24) |
+| GRT_DESIGN_REPAIR_MAX_CAP_PCT | 10 % | 10 % | default | - |
+| GRT_RESIZER_HOLD_SLACK_MARGIN | 0.15 ns | 0.05 ns | chosen | at 0.1 ns hold did not close at ff after the antenna ECO (D-077) |
+| GRT_RESIZER_SETUP_SLACK_MARGIN | 0.025 ns | 0.025 ns | default | - |
+| DRT_OPT_ITERS | 64 | 64 | default | - |
+| DIODE_ON_PORTS | in | none | chosen | no reason is recorded |
+| RUN_ANTENNA_REPAIR | on | on | default | heuristic diodes left 1,761 nets over the limit (LIM-08) |
+| RUN_HEURISTIC_DIODE_INSERTION | off | off | default | as above (LIM-08) |
+| RUN_POST_GRT_DESIGN_REPAIR | on | off | chosen | wire length and slew (LIM-15, LIM-24) |
+| RUN_POST_GRT_RESIZER_TIMING | on | off | chosen | hold repair after global routing (D-077) |
+| RT_MIN_LAYER, RT_MAX_LAYER | met1, met5 | PDK: met1, met5 | default | - |
+| RT_CLOCK_MIN_LAYER, RT_CLOCK_MAX_LAYER | not set | not set | default | - |
+| DRT_MIN_LAYER, DRT_MAX_LAYER, DRT_THREADS | not set | not set | default | - |
+
 ## Why a scripted ECO
 
 OpenLane 2.3.10 has no repair step after detailed routing. The last fixes were therefore made in OpenROAD, from the database after step 43, by scripts that list every cell they touch ([IMPLEMENTATION.md](../IMPLEMENTATION.md)). Each pass started again from that same database, repeated the lists of the passes before it and added its own, so the result can be replayed in one go.
@@ -70,6 +96,24 @@ Length does not set the timing of this layout. The 11 longest signal nets keep a
 | net5731 | 1,349.9 | 3 | 0.60 | +10.8383 |
 | net1187 | 1,338.3 | 3 | 0.59 | +10.1625 |
 | net5730 | 1,335.2 | 3 | 0.56 | +10.9973 |
+
+The 13 nets with 6 or more antenna diodes carry 115 of the 615. None of them is in the table above. The counts are from the final DEF; length, slew and slack of these nets were not extracted.
+
+| Net | Diodes |
+|---|---|
+| net2441 | 12 |
+| net2443 | 12 |
+| net1155 | 11 |
+| net796 | 11 |
+| net1151 | 10 |
+| net3027 | 9 |
+| net1148 | 8 |
+| net1152 | 8 |
+| net1162 | 8 |
+| net1159 | 7 |
+| net1469 | 7 |
+| net1144 | 6 |
+| net799 | 6 |
 
 ## Coupling
 
