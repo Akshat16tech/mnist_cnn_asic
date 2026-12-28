@@ -23,6 +23,8 @@ seconds from a clone. It reads files only and exits with status 1 if any line is
 | SDF gate-level simulation, 50 of 50 at min_ff | gls_sdf_minff_50img_s2b_2026-11-24/excerpts/result_minff.csv | 50 lines with ` MATCH ` | run_gls3.sh, OSS-CVC |
 | SDF gate-level simulation, 500 of 500 at min_ff without SRAM checks, 499 compiled and image 180 in interpreted mode | gls_sdf_500_s2b_2026-12-04/results_15p5.csv and gls_sdf_img180_interp_s2b_2026-12-21/summary.txt | 499 images at min_ff with ` MATCH ` and 0 in the column timing_violations; the RESULT line of image 180 with ` MATCH ` and `timing violations 0` | run_gls3.sh, and OSS-CVC with +interp for image 180 |
 | SDF simulation with SRAM and reset checks on, 40 of 40 over 20 images at max_ss and min_ff, 0 SRAM violations | gls_sdf_sram_sample_s2b_2026-12-05/facts.txt | `39 of 39 MATCH with x_reads 0`, `RESULT image=180 digit=1 expected=1 MATCH`, `SRAM timing violations 0 at both corners` and `the SRAM SETUP and HOLD checks did apply` | sample_launch_v3.sh, OSS-CVC; facts.txt is a written summary that names the source of each line |
+| SDF simulation of image 0 at min_ff with the reset checks on: 4 violation reports, all on the reset flops _29161_ and _29162_, waived as W-GLS-RST | gls_sdf_checks_s2b_2026-12-04/runs/runs.csv | `run3_sdf_min_ff_n40C_1v95_15.5_img0_lib3,0,4,0,4` | OSS-CVC, the runs of set lib3 |
+| The reset reports in 21 run folders at min_ff: 4 on the reset flops and 0 on the SRAM in each (W-GLS-RST) | gls_sdf_sram_sample_s2b_2026-12-05/violations/md5_check.txt | 21 result lines with `min_ff` that end in `sram 0 dfstp 4` | sample_launch_v3.sh, OSS-CVC |
 | Equivalence, 6,092 checks, 6,037 proven in the first run | equivalence_s2b_2026-10-29/rtl_to_synthesis/stat_gate.txt | `checks 6092: SAT 0, UNSAT 6037, UNDEC 55` | build14.py, Yosys and ABC |
 | Equivalence, the 55 left by the first run | equivalence_s2b_2026-10-29/rtl_to_synthesis/undec_gate.tsv, undec_prove17/result.tsv, and the result*.tsv files of the three equiv_casesplit folders | an UNSAT line for the check itself, or for each of its 4 multiplier constants | prove runs and case_split.py, Yosys and ABC |
 | Equivalence, the last 6 of those checks | equiv_casesplit2_1452_s2b_2026-11-24/result.tsv and equiv_casesplit2_1454_1462_s2b_2026-11-24/result_14*.tsv | 24 lines with UNSAT, 4 sub-cases for each check | case_split2.py, Yosys and ABC |
@@ -72,11 +74,14 @@ k sample_match gls_sdf_sram_sample_s2b_2026-12-05/facts.txt '39 of 39 MATCH with
 k sample_img180 gls_sdf_sram_sample_s2b_2026-12-05/facts.txt 'RESULT image=180 digit=1 expected=1 MATCH'
 k sample_sram gls_sdf_sram_sample_s2b_2026-12-05/facts.txt 'SRAM timing violations 0 at both corners'
 k sample_checks_on gls_sdf_sram_sample_s2b_2026-12-05/facts.txt 'the SRAM SETUP and HOLD checks did apply'
+k gls_reset_4_reports_W-GLS-RST gls_sdf_checks_s2b_2026-12-04/runs/runs.csv 'run3_sdf_min_ff_n40C_1v95_15.5_img0_lib3,0,4,0,4'
+n=$(grep -c 'min_ff.* ea15e3c3 sram 0 dfstp 4' gls_sdf_sram_sample_s2b_2026-12-05/violations/md5_check.txt)
+if test "$n" = 21; then echo "PASS gls_reset_folders 21 result lines, sram 0 dfstp 4"; else echo "FAIL gls_reset_folders $n result lines"; fail=1; fi
 exit $fail
 )
 ```
 
-Expected: 10 manifest lines and 26 check lines, all PASS, and `echo $?` right after the block
+Expected: 10 manifest lines and 28 check lines, all PASS, and `echo $?` right after the block
 prints 0.
 
 To rebuild the layout, see "Reproducing the layout of
