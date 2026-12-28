@@ -83,10 +83,17 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 | S44 | 07_routing/06_fig_diode_map_s2b.png | 0f1077f2da2966d9 | the 615 antenna diodes by the highest routing layer of the net each one protects: 244 met2, 248 met3, 119 met4, 4 met5 | p119_final_t1550_s2b final/def (not in git) | fig_diode_map_s2b.py (8ae38728359e695f), deflib.py (b495da16bef91edb) | no separate check script |
 | S48 | 07_routing/07_fig_channel_zoom_s2b.png | c55f5083c37d11df | routing in the 34.98 um channel between feature SRAM 2 and 3, horizontal and vertical layers | p119_final_t1550_s2b final/def (not in git) | fig_channel_zoom_s2b.py (8bd89753859430f5), deflib.py (b495da16bef91edb) | no separate check script |
 | S68 | 07_routing/08_fig_eco_map_s2b.png | 7eb5b79797cbc9d1 | cells the post-route ECO resized or added, on the die: 193 address drivers and 22 other drivers resized, 121 buffers added at SRAM address pins and 73 for slew | eco_map_s2b_2026-12-27/cells.tsv | fig_eco_map_s2b.py (43261095bc4acd78) | no separate check script; the script stops if a count differs from the ECO log |
+
+## 08_timing
+
+Two diagrams drawn by hand:
+
+| id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
+|---|---|---|---|---|---|---|
 | S69 | 08_timing/12_fig_domains.svg | 28f675e673013118 | clock and reset domains of mnist_cnn_top with the host boundary, drawn by hand | rtl/control/rst_sync.v, rtl/top/mnist_cnn_top.v, rtl/memory, and the final netlist for _29161_, hold148 and _29162_ | none, hand-written SVG | the 28 flops without reset counted in rtl/memory |
 | S70 | 08_timing/13_fig_reset_crossings.svg | c9ded04be4b41974 | reset assertion and release against clk, drawn by hand, not a simulation | rtl/control/rst_sync.v | none, hand-written SVG | reset_sweep_s2b_2026-12-25 has the release edge |
 
-## 08_timing
+The figures drawn from the run files:
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|

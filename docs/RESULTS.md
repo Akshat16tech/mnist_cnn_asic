@@ -290,7 +290,7 @@ The 9 STA corners are the tt, ss and ff cell libraries, each with min, nom and m
 
 - Keeping every weight in SRAM would take 24 macros, 4.879 mm2, more than the whole 4.034 mm2 core of the layout of record, so the design uses 11 and streams the weights (DEC-02).
 - Two runs of the same config wrote byte-identical netlist, DEF, ODB, SDC and SPEF through step 57, and 288 of 289 final metrics match. The Magic GDS differs only in a two-letter prefix on 156 cells inside the SRAM. A repeat can also differ: the power grid step can write another DEF on the same inputs unless PYTHONHASHSEED is fixed (rebuild_compare_s2b_2026-11-28).
-- Planted faults: a one-gate change makes equivalence SAT, a one-net change breaks LVS, and a planted met1 shape gives Magic DRC 24. KLayout DRC caught a planted met1 pair on an earlier layout (drc_canary_2026-10-01). There is no planted-fault run for XOR, antenna or static IR.
+- Planted faults: a one-gate change makes equivalence SAT, a one-net change breaks LVS, and a planted met1 shape gives Magic DRC 24. Netgen also reports five faults planted in the netlist extracted from this layout (lvs_canary_s2b_2026-12-28). The KLayout deck of the flow finds a planted met2 gap in a test GDS (make_pv_faults_2026-12-28), and it caught a planted met1 pair on an earlier layout (drc_canary_2026-10-01). There is no planted-fault run for XOR, antenna or static IR.
 - Six retracted claims are kept with their corrections as REF-01 to REF-06 in docs/DECISIONS.md.
 
 ## Rebuild
