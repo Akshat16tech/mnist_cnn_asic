@@ -75,7 +75,7 @@ The flow repaired hold to a margin of 0.15 ns at global routing. That margin was
 
 ## Reset
 
-rst arrives asynchronously and is released through two flops, so the SDC makes it a false path. With that false path removed, removal at the two flops is -1.1424 to -3.1478 ns over the 9 corners, which places the release against the clock edge and is the case the synchronizer is there for (W-RSTSYNC in [WAIVERS.md](../WAIVERS.md)). The first flop, `_29161_`, is the one that can go metastable. The released reset then meets setup and hold at all 10 corners checked, -40 C at 1.60 V included, with +1.0416 ns of setup and +0.2651 ns of hold at worst ([reset_timing_10corners_s2b_2026-12-25](../evidence/reset_timing_10corners_s2b_2026-12-25)).
+rst arrives asynchronously and is released through two flops, so the SDC makes it a false path. With that false path removed, removal at the two flops is -1.1424 to -3.1478 ns over the 9 corners and -3.6693 ns at -40 C and 1.60 V, a corner not claimed, which places the release against the clock edge and is the case the synchronizer is there for (W-RSTSYNC in [WAIVERS.md](../WAIVERS.md)). The first flop, `_29161_`, is the one that can go metastable. The released reset then meets setup and hold at all 10 corners checked, -40 C at 1.60 V included, with +1.0416 ns of setup and +0.2651 ns of hold at worst ([reset_timing_10corners_s2b_2026-12-25](../evidence/reset_timing_10corners_s2b_2026-12-25)).
 
 ![Clock and reset domains, with the host outside the block](../figures/08_timing/12_fig_domains.svg)
 
