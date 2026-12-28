@@ -2,7 +2,7 @@
 
 This page says how the RTL and the netlists are checked, and what each test asserts.
 Results are in docs/RESULTS.md.
-The headline checks are in docs/VERIFY.md.
+The headline checks are in docs/VERIFY.md, which reads 15 of the evidence folders named on this page: accuracy_fp32_10k_2026-10-28, drc_record_s2b_2026-11-20, equivalence_s2b_2026-10-29, equiv_casesplit2_1452_s2b_2026-11-24, equiv_casesplit2_1454_1462_s2b_2026-11-24, gls_sdf_500_max_ss_s2b_2026-12, gls_sdf_500_s2b_2026-12-04, gls_sdf_50img_s2b_2026-11-23, gls_sdf_checks_s2b_2026-12-04, gls_sdf_img180_interp_s2b_2026-12-21, gls_sdf_minff_50img_s2b_2026-11-24, gls_sdf_sram_sample_s2b_2026-12-05, ir_em_s2b_210_2026-11-28, lvs_transistor_s2b_2026-11-20, sta_est_9corner_s2b_2026-10-30.
 
 Tools: cocotb 2.0.1, Verilator 5.048, Icarus Verilog 11.0. Run `make` inside a
 folder; `MODULE=<file>` picks a test file other than the folder's default.
