@@ -11,6 +11,8 @@ chk netgen 1.5.322 "$(echo quit | DISPLAY='' timeout 20 netgen -noconsole 2>&1 |
 chk iverilog 11.0 "$(iverilog -V 2>/dev/null | head -1 | awk '{print $4}')"
 chk verilator 5.048 "$(verilator --version 2>/dev/null | awk '{print $2}')"
 chk sby 0.65 "$(sby --version 2>/dev/null | sed 's/^SBY v//')"
+chk eqy v0.68-2-g4a72eb9 "$(eqy --version 2>/dev/null | awk '{print $2}')"
+chk z3 4.8.12 "$(z3 --version 2>/dev/null | awk '{print $3}')"
 chk python3 3.10.12 "$(python3 -V 2>&1 | awk '{print $2}')"
 chk pdk 0fe599b2 "$(ls -d $HOME/OpenLane/pdks/volare/sky130/versions/0fe599b2* 2>/dev/null | head -1 | xargs -r basename | cut -c1-8)"
 chk openlane2_image 37c3bd4e "$(docker image inspect ghcr.io/efabless/openlane2:2.3.10 --format '{{range .RepoDigests}}{{.}} {{end}}' 2>/dev/null | grep -o -m1 'sha256:37c3bd4e' | cut -d: -f2)"
