@@ -1,3 +1,4 @@
+"""Runs N_IMAGES MNIST test images (default 50) through mnist_cnn_top over AXI4-Lite and checks the digits. Reads the weight stream from its hex file."""
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge

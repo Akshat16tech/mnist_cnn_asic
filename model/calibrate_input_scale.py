@@ -1,3 +1,4 @@
+"""Derives the fixed input scale from 1,000 MNIST training images. Reads ../accuracy_report.json, writes ../tb/golden_outputs_regenerated.txt."""
 import torch
 import torchvision
 import torchvision.transforms as transforms

@@ -1,7 +1,7 @@
 """MNIST input quantization, shared by the tests.
 
 FIXED_INPUT_SCALE is conv1's input scale, produced by
-model/calibrate_input_scale.py and recorded at model/quantize.py:101 and :315.
+model/calibrate_input_scale.py and recorded at model/quantize.py:102 and :316.
 
 quantize_pixel models torchvision ToTensor+Normalize in float64. self_test()
 proves that model agrees with the float32 torchvision path on all 256 byte

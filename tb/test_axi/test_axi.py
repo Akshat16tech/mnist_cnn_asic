@@ -1,3 +1,4 @@
+"""Tests of axi_lite_slave: start, status and result registers, back-pressure on the response channels, and AW and W in either order."""
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, ClockCycles

@@ -1,3 +1,4 @@
+"""Quantizes mnist_model.pth to INT8 and measures the FP32 and INT8 accuracy. Writes the npy, hex and scale files in ../weights; needs --overwrite when they exist."""
 import torch
 import torch.nn as nn
 import torchvision

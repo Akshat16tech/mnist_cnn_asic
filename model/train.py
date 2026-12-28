@@ -1,3 +1,4 @@
+"""Trains MNISTNet on the MNIST training set. Writes the epoch with the best accuracy on the test set to mnist_model.pth."""
 import torch
 import torch.nn as nn
 import torch.optim as optim
