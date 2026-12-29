@@ -18,6 +18,8 @@ Without a simulation the tool assumes a switching rate, and the typical total is
 
 ## Where it goes
 
+![Power by cell group and power type at nom_tt, by phase of image 0](../figures/12_power_analysis/01_fig_power_breakdown_s2b.png)
+
 Holding all data still while the clock runs leaves 39.6744 mW ([lowpower_idle_s2b_2026-11-21](../evidence/lowpower_idle_s2b_2026-11-21)). The block pays for its clock, and the data adds about 1.5 mW.
 
 Of the 48.6888 mW, 26.6529 mW is energy at the SRAM clock pins. The SRAM library charges 9.389093 pJ per clock edge in every state, whether a port is selected or not, and 44 edges per cycle at 15.5 ns give that number ([lowpower_case_s2b_2026-11-22](../evidence/lowpower_case_s2b_2026-11-22)).

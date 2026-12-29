@@ -8,7 +8,7 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
-| S32 | 01_architecture_rtl/01_fig_architecture_s2b.png | fa14edeebb379a01 | block diagram: host interface, controller, datapath and the 11 SRAMs | ARCHITECTURE.md, Blocks and Dataflow | fig_architecture_s2b.py (6eb78b88171bba9f) | no separate check script |
+| S32 | 01_architecture_rtl/01_fig_architecture_s2b.png | 60b3cdf1e48f70c7 | block diagram: host interface, controller, datapath and the 11 SRAMs | ARCHITECTURE.md, Blocks and Dataflow; flow/08_timing.md | fig_architecture_s2b.py (db2a21a1e506bdda) | no separate check script |
 | S33 | 01_architecture_rtl/02_fig_flow_s2b.png | 0aababa6f1424ddd | tool, version, step numbers and output hash of each stage from RTL to GDS | TOOLS.md and the step folders of p119_final_t1550 and p119_final_t1550_s2b (not in git) | fig_flow_s2b.py (2fdb56cbf7e84b2b) | no separate check script |
 | S31 | 01_architecture_rtl/03_fig_fsm_s2b.png | 07f3736afba2a179 | controller states with the condition on each transition and the clocks spent in each | rtl/control/fsm_controller.v; fsm_phase_clocks_s2b_2026-11-21/README.md | fig_fsm_s2b.py (1969f34f7f5bd4db) | no separate check script |
 | S17 | 01_architecture_rtl/04_fig_cycle_schedule_s2b.png | 4d776727b741a0ad | clocks in each controller state over one inference | fsm_phase_clocks_s2b_2026-11-21/README.md | fig_cycle_schedule_s2b.py (a5b8e0254473c4a9) | no separate check script |
@@ -19,7 +19,7 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
-| S19 | 02_synthesis/01_fig_area_blocks_s2b.png | 44e54fc53c9ecbd0 | standard-cell area by RTL module after synthesis with the hierarchy kept; not the netlist of record | area_hier_s2b_2026-12-20/README.md | fig_area_blocks_s2b.py (a4b4c9c37d5301ca) | no separate check script |
+| S19 | 02_synthesis/01_fig_area_blocks_s2b.png | e1b7dd44f08138b5 | standard-cell area by RTL module after synthesis with the hierarchy kept; not the netlist of record | area_hier_s2b_2026-12-20/README.md; flow/02_synthesis.md | fig_area_blocks_s2b.py (9c846726c25eb54d) | no separate check script |
 | S29 | 02_synthesis/02_fig_sdc_s2b.png | 0230b181128740cb | the signoff timing constraints: clocks, IO delays, false path and limits | syn/constraints_t1550.sdc | fig_sdc_s2b.py (e40f85ccd8bc2c4b) | no separate check script |
 
 ## 03_floorplan
@@ -50,7 +50,7 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
-| S36 | 05_placement/01_fig_cell_mix_s2b.png | 0dc3bc1632859c47 | the 176,836 cells of the final layout by kind | via_counts_s2b_2026-11-18/count.txt; power_breakdown_s2b_2026-11-18/groups.txt | fig_cell_mix_s2b.py (deb677e1261163e6) | no separate check script |
+| S36 | 05_placement/01_fig_cell_mix_s2b.png | 43d258a2331efb8a | the 176,836 cells of the final layout by kind | via_counts_s2b_2026-11-18/count.txt; power_breakdown_s2b_2026-11-18/groups.txt; eco_map_s2b_2026-12-27/cells.tsv | fig_cell_mix_s2b.py (26a6abaf387feb6a) | no separate check script |
 | S49 | 05_placement/02_fig_row_zoom_s2b.png | 89c8092978c5b473 | five standard-cell rows with a tap, fill, decap, an antenna diode and hold cells, each cell at its true width | p119_final_t1550_s2b final/def (not in git); sky130_fd_sc_hd LEF of the PDK | fig_row_zoom_s2b.py (a659fc56039095c7), deflib.py (b495da16bef91edb) | no separate check script |
 | S64 | 05_placement/03_fig_density_s2b.png | 32af5bb92237e98f | standard-cell area over row area in 1,121 tiles of 40.48 x 40.80 um; 260 are above the 40 % placement target | p119_final_t1550_s2b final/def (not in git); sky130_fd_sc_hd LEF of the PDK; docs/FLOORPLAN.md | fig_density_s2b.py (07b1307e3bd52c3f) | no separate check script |
 | S65 | 05_placement/04_fig_tap_map_s2b.png | beb20669ea47595a | the 659 tap cells within 40 um of feature SRAM 0, with 15 um circles around three of them | p119_final_t1550_s2b final/def (not in git); tap_reach_s2b_2026-11-19/README.md | fig_tap_map_s2b.py (7d5eb61daecd3869) | no separate check script |
@@ -70,7 +70,7 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 | S60 | 06_clock_tree/09_fig_rst_release_s2b.png | b0892b4e9e684d6b | the clock edge after which rst_synced is 0, for 23 release times of rst; it does not show that recovery and removal are met | reset_sweep_s2b_2026-12-25/sweep.csv | fig_rst_release_s2b.py (a21c93118c69ba17) | no separate check script |
 | S61 | 06_clock_tree/10_fig_rst_tree_s2b.png | 8dbf28d9805aedf5 | nets and logic inputs per level of the rst_synced tree: 239 nets, 1,756 inputs, 12 levels | p119_final_t1550_s2b final/nl (23871c2910780f15, not in git); reset_timing_10corners_s2b_2026-12-25/summary.txt | fig_rst_tree_s2b.py (378e11c62d1ab988) | no separate check script |
 | S67 | 06_clock_tree/11_fig_clock_hist9_s2b.png | 7dbb0fd62cd66608 | histogram of clock arrival at the flops, with the 22 SRAM clock pins marked, one panel for each of the 9 signoff corners | vclk_host_s2b_2026-11-17/record/*.sinks; clock_tree_s2b_2026-11-17/run/clock_dataset.txt | fig_clock_hist9_s2b.py (6957e6832539ddd2) | no separate check script; the script stops if a corner differs from clock_dataset.txt |
-| S73 | 06_clock_tree/12_fig_clock_latency_s2b.png | e674f4fc82115de5 | clock at the pin, at the first and last flop to see it at max_ss, and at the virtual host clock of the SDC | syn/constraints_t1550.sdc; latency.txt and README.md of vclk_host_s2b_2026-11-17 | fig_clock_latency_s2b.py (296ed4887fb1b3fd) | no separate check script |
+| S73 | 06_clock_tree/12_fig_clock_latency_s2b.png | 2d12b243b81e0805 | clock at the pin, at the first and last flop to see it at max_ss, and at the virtual host clock of the SDC | syn/constraints_t1550.sdc; latency.txt and README.md of vclk_host_s2b_2026-11-17; clock_tree_s2b_2026-11-17/README.md | fig_clock_latency_s2b.py (d9536ef086e12d31) | no separate check script |
 | S74 | 06_clock_tree/13_fig_rst_waves_s2b.png | 13d25e0048bfabcb | clock, rst, SET_B and Q at the two synchroniser flops for two release times of rst, in SDF simulation at min_ff; the X in the first case comes with reports that W-GLS-RST classes as simulator errors | sim.log.gz of the edgemon and halfmon runs in gls_checks_rerun_s2b_2026-12 | fig_rst_waves_s2b.py (8ecf64dec9a24289) | no separate check script |
 
 ## 07_routing
