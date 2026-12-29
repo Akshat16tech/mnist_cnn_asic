@@ -47,7 +47,7 @@ The ECO and the signoff steps were replayed a month later from the same inputs. 
 
 Two rebuilds in November reached the database of the record byte for byte. With the host tools 288 of 289 metrics are equal; the one that differs is the average VSS drop at nom_tt ([rebuild_compare_s2b_2026-11-18](../evidence/rebuild_compare_s2b_2026-11-18)). A rebuild in the container image has 284 equal, and the other 5 are LVS counts from its older Netgen ([rebuild_compare_s2b_2026-11-28](../evidence/rebuild_compare_s2b_2026-11-28)).
 
-The hash therefore names one file, and the record is that file. The GDS is too large for git. It is in the release archive, whose hash is in [RECORD.md](../RECORD.md).
+The hash therefore names one file, and the record is that file. The GDS is too large for git. It is in the release archive, whose hash is in [RESULTS.md](../RESULTS.md#archives).
 
 ## Gates that stop a wrong run
 

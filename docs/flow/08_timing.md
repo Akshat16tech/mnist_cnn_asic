@@ -2,7 +2,7 @@
 
 The block meets setup and hold at the 9 PDK corners at 15.5 ns, with no negative slack at any of them. The worst setup slack is +0.7534 ns at max_ss (100 C, 1.60 V, maximum RC) and the worst hold slack is +0.0643 ns at max_ff (-40 C, 1.95 V, maximum RC). The full table is in [RESULTS.md, Timing per corner](../RESULTS.md#timing-per-corner).
 
-The layout is run p119_final_t1550_s2b. Its tag is signoff-15p5ns-s2b, on commit d2ce806. The older tag signoff-15.5ns-2026-10-30, on 1cc2665, names the same layout, with the same RTL and the same two SDC files, constraints_t1550.sdc and constraints_pnr_t1550.sdc ([RECORD.md](../RECORD.md)).
+The layout is run p119_final_t1550_s2b. Its tag is signoff-15p5ns-s2b, on commit d2ce806. The older tag signoff-15.5ns-2026-10-30, on 1cc2665, names the same layout, with the same RTL and the same two SDC files, constraints_t1550.sdc and constraints_pnr_t1550.sdc ([RESULTS.md](../RESULTS.md#release-record)).
 
 ![Worst setup and hold slack at the 9 corners](../figures/08_timing/01_fig_corner_grid_s2b.png)
 

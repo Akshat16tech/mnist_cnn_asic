@@ -23,6 +23,48 @@ fc2 is not requantized and argmax runs on its INT32 outputs. The bit-exact Pytho
 is model/full_golden_model.py; on the 10,000-image MNIST test set it scores 99.03 %
 (DECISIONS.md REF-05), on images that also picked the training epoch (LIM-25), and the RTL matches it image for image.
 
+## Model and weights
+
+model/train.py trains the network for 20 epochs with Adam and a step schedule (step 7, gamma 0.1). Inputs are normalized with mean 0.1307 and standard deviation 0.3081. There is no validation split: the saved epoch is the best one on the test set (LIM-25).
+
+model/quantize.py turns the result into INT8. Weights are symmetric per layer, scale = largest absolute weight / 127, zero point 0. Biases are INT32. Activation scales are the 99th percentile of each layer's activation maximum over training images 0 to 999. DEC-08 has the MULT and scale values per layer.
+
+The input scale is 0.02221643 for every image. It is in common/mnist_input.py, the quantizer of every testbench, and matches the float32 torchvision path on all 256 pixel values (docs/evidence/input_quantizer_check.txt). model/calibrate_input_scale.py derives it.
+
+| File | Written by | Read by |
+|---|---|---|
+| weights/<layer>_weights_int8.npy | quantize.py | full_golden_model.py, build_weight_stream.py |
+| weights/hex/<layer>_weights.hex | quantize.py | quantize.py, to build weights_all.hex |
+| weights/hex/weights_all.hex | quantize.py | the testbench host, which streams it to AXI address 0x4 |
+| weights/hex/<layer>_bias.hex | quantize.py | rtl/memory/bias_rom.v, full_golden_model.py |
+| weights/scale_factors.txt | quantize.py | people |
+
+weights_all.hex holds conv1, conv2, fc1 and fc2 in that order, 14,344 bytes, one per line. On 2026-08-05 the RTL ran on stale weights, written by a second script from an older quantization (commit e78f847). That script is removed, and `python3 model/build_weight_stream.py --check` now compares the stream with the four .npy files. The committed files match (sha256 6ea31994e312178c).
+
+model/full_golden_model.py is the reference for every RTL and gate-level run. It uses the arithmetic of the RTL. The accuracy that quantize.py prints uses PyTorch's quantization, which the hardware does not.
+
+| Check | Result | Source |
+|---|---|---|
+| INT8 model, 10,000 MNIST test images | 9,903 correct, 99.03 % | accuracy_int8_10k_2026-09-24 |
+| FP32 model, same images | 9,903 correct; 7 digits differ from INT8 | accuracy_fp32_10k_2026-10-28 |
+| INT8 model, QMNIST entries 10,000 to 59,999 | 49,351 of 50,000 correct, 98.70 %, 95 % interval 98.60 to 98.80 % | accuracy_qmnist_2026-12-28 |
+| RTL against the INT8 model, 10,000 images | 10,000 equal digits; in the first 500 images the wrong ones are 340, 449 and 460 | RESULTS.md |
+| One fc2 weight byte changed, 75 to -66 | image 1 reads 6 instead of 2, and the test fails | tb_accuracy_canary_2026-10-03, D-055 |
+
+![Confusion matrices of the FP32 and the INT8 model on the test set](figures/01_architecture_rtl/05_fig_confusion_s2b.png)
+
+The epoch choice saw the MNIST test images, so 98.70 % is the figure for unseen images. By NIST series (accuracy_qmnist_2026-12-28/checks.txt):
+
+| NIST series | QMNIST entries 0 to 9,999, the MNIST test set rebuilt | QMNIST entries 10,000 to 59,999 |
+|---|---|---|
+| 0 | 99.50 % | 99.23 % |
+| 1 | no images | 99.29 %, 11,871 of 11,956 |
+| 4 | 98.58 % | 98.13 % |
+
+Series 0 and 4 are both lower on the 50,000 images. Whether the epoch choice or the images cause it is not known.
+
+After any change to the weights: run the `--check` above, then `make` in tb/test_top (50 images), then `N_IMAGES=500 make`. quantize.py rewrites every file in the table.
+
 ## Blocks
 
 | RTL | Instance | What it does |
@@ -120,7 +162,7 @@ Bring-up sequence:
 
 1. 1.8 V core supply; the signoff corners cover 1.60 to 1.95 V. The block needs a
    host design that provides a clock pin, a reset pin and an AXI4-Lite master.
-2. Clock period 15.5 ns or longer (64.5 MHz or less); duty cycle between 45 and 55 %. Operation at -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the host latency of the SDC (DEC-21). The limits of clk and rst are in the parent table of docs/HOST_INTERFACE.md, and the full bench plan is in docs/BRINGUP.md.
+2. Clock period 15.5 ns or longer (64.5 MHz or less); duty cycle between 45 and 55 %. Operation at -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the host latency of the SDC (DEC-21). The limits of clk and rst are in the parent table of docs/HOST_INTERFACE.md, and the bench plan is in docs/VERIFICATION.md, Bring-up plan.
 3. Hold rst high for 10 clocks with the clock running, a chosen length and not a measured limit
    (docs/HOST_INTERFACE.md). Release passes through the synchronizer, so
    the design leaves reset 2 clocks after rst falls.

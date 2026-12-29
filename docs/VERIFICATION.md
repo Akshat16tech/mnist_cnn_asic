@@ -194,3 +194,37 @@ The logic of the RTL last changed on 2026-10-27, and the RTL of record is tree 5
 | SRAM supply vias | via5_6 inside each SRAM outline in the final DEF: 22 VDD on each of the 11, 22 or 24 VSS; 242 VDD and 252 VSS in total (sram_vias.txt) | final layout | yes | pg_checks_s2b_2026-12-22 |
 | IR budget split | 30 mV static and 60 mV dynamic of a 90 mV budget, a stated assumption (ir_budget_s2b_2026-11-19/README.md:3), committed in af03a0d about an hour after the static result in a0ec2b2 | - | yes | ir_budget_s2b_2026-11-19 |
 | timing at supply minus drop | At ss_100C_1v40 and max RC the worst setup is -5.2999 ns and TNS -224.6143 ns, against +0.7534 ns and 0 at 1.60 V, so 1.40 V is not claimed. Logic only: the SRAM library stays at 1.60 V. A straight line between the two points loses 30.3 ps per mV, which leaves 0.63 ns at the static 3.99 mV and reaches 0 at 24.8 mV. The droop estimate goes up to 52.62 mV, so timing under that droop is not shown | final layout | yes | sta_supply_1v40_s2b_2026-12-23 |
+
+## Bring-up plan
+
+There is no tape-out in this version (DEC-15). This is the plan for a first part. The register map, the host sequence and the limits of clk and rst are in [HOST_INTERFACE.md](HOST_INTERFACE.md).
+
+What has to exist before a tape-out:
+
+| Item | State in this version | Where |
+|---|---|---|
+| Pad ring, seal ring, ESD, Caravel wrapper, top-level STA, shuttle precheck | none | DEC-15 |
+| Metal fill and minimum density | not run; maximum density 0 items | W-DENSITY |
+| SRAM timing at SS and FF | estimate libraries; the SRAM was never characterized there | LIM-01 |
+| Scan and memory BIST | none | DEC-14, REDESIGN.md |
+| Host clock | the host must share the one clock, there is no CDC | DEC-18 |
+| Reset | asynchronous assert, release through 2 flops. The release from the second flop meets setup and hold at 10 corners (worst +1.0416 / +0.2651 ns). rst itself is a false path; timed anyway, removal would be -1.1424 to -3.1478 ns at the 9 corners and -3.6693 ns at -40 C and 1.60 V, which is why the synchroniser is there. Gate-level simulation cannot check recovery and removal | W-RSTSYNC, LIM-03 |
+| -40 C at 1.60 V | not claimed | DEC-21 |
+
+Inputs: the MNIST test images from scripts/get_mnist.sh, checked against four sha256 values, and the weights in weights/hex.
+
+Pass: at a given period and supply, done arrives on every image, the digit equals the INT8 model's, and STATUS and RESULT follow the register map. With a host that keeps up, done arrives about 347,627 clocks after start.
+
+1. Measure the supply current with the clock stopped and rst high. The estimate at nom_tt, 25 C is 0.2096 mW of leakage, 0.2094 mW of it in the SRAMs. That is twice the 0.1047 mW of their library (lowpower_case_s2b_2026-11-22).
+2. Start the clock at 20 ns with 45 to 55 % duty cycle, the range timed in sta_host_duty_s2b_2026-11-19. Hold rst high for 10 clocks, a chosen length, then release it.
+3. Read 0x4, 0x0 and 0xC. All three should read 0. This tests the AXI read path first.
+4. Run image 0. Expect done and digit 7.
+5. Run the 10,000 test images and compare every digit with the model.
+6. Measure the supply current during a run. The simulated average at nom_tt is 41.159 mW (activity_power_s2b_2026-11-18). The SRAM library sets 26.862 mW of it, a fixed energy per clock, so a lower reading is not by itself a fault.
+7. Step the period down from 20 ns in 0.5 ns steps at 1.60, 1.80 and 1.95 V, and record the first period that fails. Static timing has zero setup slack at 14.7466 ns at max_ss (DEC-20).
+
+If a part fails, busy, done and the digit are all that can be read, so change the conditions:
+
+- No done: check that all 3,586 weight words were accepted, then the misuse table of HOST_INTERFACE.md, then reset and try again.
+- Wrong digits on some images: lengthen the period and raise the supply. A failure that moves with them is timing.
+- Wrong digits on every image at a long period: check the weight files against their hash and the pixel format first.

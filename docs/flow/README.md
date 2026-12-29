@@ -1,12 +1,12 @@
 # Flow pages
 
-These pages follow one layout, [p119_final_t1550_s2b](../RECORD.md), through the flow. Each page says what a stage did, what came up in it and how that was solved. [RESULTS.md](../RESULTS.md) holds the result tables; a page here repeats a number where the story needs it and links its evidence.
+These pages follow one layout, [p119_final_t1550_s2b](../RESULTS.md#release-record), through the flow. Each page says what a stage did, what came up in it and how that was solved. [RESULTS.md](../RESULTS.md) holds the result tables; a page here repeats a number where the story needs it and links its evidence.
 
 ![Tools, versions and output hash of each stage from RTL to GDS](../figures/01_architecture_rtl/02_fig_flow_s2b.png)
 
 ## One layout, two runs
 
-The parent run, p119_final_t1550, goes from RTL through synthesis, floorplan, placement, clock tree, routing and a first signoff in 74 steps. Its routed database after step 43 went into a post-route ECO, which ran in OpenROAD outside OpenLane. The second run, p119_final_t1550_s2b, took the ECO result through 29 signoff steps: extraction, timing, DRC, LVS and the output files. The hashes of each hand-over are in [RECORD.md](../RECORD.md).
+The parent run, p119_final_t1550, goes from RTL through synthesis, floorplan, placement, clock tree, routing and a first signoff in 74 steps. Its routed database after step 43 went into a post-route ECO, which ran in OpenROAD outside OpenLane. The second run, p119_final_t1550_s2b, took the ECO result through 29 signoff steps: extraction, timing, DRC, LVS and the output files. The hashes of each hand-over are in [RESULTS.md](../RESULTS.md#tags-and-hashes).
 
 | Stage | Run | Step folder | Output |
 |---|---|---|---|

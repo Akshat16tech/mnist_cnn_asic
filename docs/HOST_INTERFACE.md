@@ -91,9 +91,9 @@ What the parent chip provides:
 | clk insertion to the flops | 0.9259 ns at min_ff to 3.3646 ns at max_ss on s2b. The SDC has 0.9155 and 3.2996 ns for the host clock, from the 19 ns layout named under Port timing | vclk_host_s2b_2026-11-17; syn/constraints_t1550.sdc:22 and 23 |
 | rst polarity | active high, asserted asynchronously | rtl/control/rst_sync.v:9 to 11 |
 | rst glitches | none; a pulse of 0.5 ns resets the block in RTL simulation | reset_width_rtl_2026-12-25 |
-| rst width | 8.33 ns or longer; 10 clocks with clk running is the chosen length | sky130_fd_sc_hd__ss_100C_1v60.lib:55051 and 55411; BRINGUP.md |
+| rst width | 8.33 ns or longer; 10 clocks with clk running is the chosen length | sky130_fd_sc_hd__ss_100C_1v60.lib:55051 and 55411; VERIFICATION.md, Bring-up plan |
 | rst release | not timed against clk (false path); the block leaves reset 2 clocks later, and removal is waived | syn/constraints_t1550.sdc:36; WAIVERS.md, W-RSTSYNC |
-| first AXI access | after the 2 clocks of the release; an earlier access is not tested | BRINGUP.md |
+| first AXI access | after the 2 clocks of the release; an earlier access is not tested | VERIFICATION.md, Bring-up plan |
 | LIB and LEF | the max_ss LIB has 0.0066 pF for rst, with no timing arc and no minimum pulse width; the LEF gate area is 0.6822 um2 for rst and 1.2867 um2 for clk. The limits of clk and rst are the ones in this table | final/lib and final/lef of p119_final_t1550_s2b |
 
 One supply, 1.8 V nominal, timed from 1.60 to 1.95 V at the 9 corners. Operation at

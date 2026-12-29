@@ -1,6 +1,6 @@
 # model
 
-Training, quantization and the golden model. The full description is docs/MODEL.md.
+Training, quantization and the golden model. The full description is in docs/ARCHITECTURE.md, Model and weights.
 
 - train.py trains the network and writes mnist_model.pth.
 - quantize.py quantizes it and rewrites every weight and bias file under weights/.

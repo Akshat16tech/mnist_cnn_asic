@@ -1,6 +1,6 @@
 # weights
 
-The quantized network, written by model/quantize.py. docs/MODEL.md has the details.
+The quantized network, written by model/quantize.py. docs/ARCHITECTURE.md, Model and weights, has the details.
 
 - <layer>_weights_int8.npy: INT8 weights per layer
 - hex/<layer>_weights.hex: the same, one byte per line

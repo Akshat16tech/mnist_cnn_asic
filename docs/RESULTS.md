@@ -299,6 +299,95 @@ The 9 STA corners are the tt, ss and ff cell libraries, each with min, nom and m
 
 Rebuilding the layout of record takes hours and has two stages, the flow and then the post-route ECO (docs/REPRODUCE.md). In the checked rebuild the netlists, ODB, DEF and SDC are byte-identical, the GDS differs only in dates and Magic's cell-name prefix, and 288 of 289 metrics are equal (docs/evidence/rebuild_compare_s2b_2026-11-18). A rebuild inside the container image matched 284 of 289; the 5 that differ are LVS counts from an older Netgen (docs/evidence/rebuild_compare_s2b_2026-11-28). The earlier 19 ns layout is rebuilt from tag `signoff-19ns-2026-10-15` with `bash scripts/reproduce_19ns.sh WORKDIR`.
 
+## Release record
+
+Release release-15p5ns-r1 is a block layout, cut on 2026-12-27 from commit 11d6ae8. It is released for review and has not been fabricated. Owner: Bodtee Akshat Rao.
+
+The decision for a tape-out is no-go: the block has no pad ring, seal ring, metal fill or shuttle precheck (DEC-15). A go needs a new layout, the list in [VERIFICATION.md, Bring-up plan](VERIFICATION.md#bring-up-plan), and these rows closed:
+
+| Row | Closed by |
+|---|---|
+| LIM-01, SRAM timing at SS and FF | a library characterized at those corners |
+| W-XTALK | a delta-delay analysis that meets setup and hold |
+| W-IR, dynamic | a measured droop inside its budget |
+| W-DRC-SRAM | a macro that passes both decks |
+| W-LVS-SRAM | an LVS that reads the macro's own netlist |
+
+### Tags and hashes
+
+The older tag signoff-15.5ns-2026-10-30 is on 1cc2665, created 2026-11-17. The current tag signoff-15p5ns-s2b is on d2ce806, created 2026-11-20 and 116 commits later on the same branch. Both hold rtl tree 568846fc. The release commit holds 068e4c16, after a comment-only change (3fd221f). The config file and the resolved configuration differ in no value (config_provenance_s2b_2026-11-21).
+
+Paths are in the run folder p119_final_t1550_s2b unless the row names another place. Rows with 16 characters have the start of the sha256.
+
+| File | sha256 |
+|---|---|
+| GDS, final/gds | 1fcb24d6a591cd39beda2079b42b8aed89eec0ac06df544972b762984c313e35 |
+| Netlist, final/nl | 23871c2910780f15058c5d05a90b85a28aa390988094d942f6be66d46908db25 |
+| Netlist with power pins, final/pnl | 1e871711309ef3ee |
+| LEF, final/lef | 53796169cabe82a0 |
+| DEF, final/def | be593eb9765b4790 |
+| ODB, final/odb | ed0ce8b332ab6f4a |
+| SPICE, final/spice | d8d013566c03a1b3 |
+| SPEF, max, final/spef | fb02344a16aedc6e |
+| Metrics, final/metrics.json. It says 443 antenna diodes, carried over from the parent run; the DEF has 615 | ec12422e34d381c1 |
+| Synthesis netlist, p119_final_t1550 step 06 | a0bf2e0802fbd65d |
+| ODB after the ECO, eco.odb in the ECO folder | 57594d684d7097bd |
+| Netlist for gate-level simulation, 22 names changed (gls_inputs_s2b_2026-12-25) | e76b4211ceb53944 |
+| Signoff SDC, syn/constraints_t1550.sdc, the one to use | 7d0387b302947613 |
+| Place-and-route SDC, syn/constraints_pnr_t1550.sdc, not for signoff: 0.6 ns max transition and max fanout 10 | a7b78bbe71e38e75 |
+| final/sdc/mnist_cnn_top.sdc, written by the flow from the row above, not for signoff | 6ff3320c12428f13 |
+| Run configuration, pnr/openlane/config_final_t1550.json | 96b1c59800b8e5b8 |
+
+[final_views.sha256](release/final_views.sha256) has the sha256 of the 36 files under final/ and of the two SDC files. In the repo root, with the run folder present, `sha256sum -c docs/release/final_views.sha256` checks them.
+
+| Git object | Hash |
+|---|---|
+| tree of rtl/ at both signoff tags | 568846fc4e874b8c52d70a17780250d0d8a90523 |
+| tree of rtl/ at the release commit | 068e4c166492f3311414558b861824a11958c005 |
+| blob of syn/constraints_t1550.sdc | c41475ce8e29e5a63c3736fd4ec17ae327b9e57f |
+| blob of syn/constraints_pnr_t1550.sdc | 90cedfb6bdeeddc73aa45cd518de88533c2521c3 |
+
+### Archives
+
+All four are outside git, and so is the GDS. Rows two to four were read back from OneDrive on 2026-12-27.
+
+| Archive | What it holds | sha256 |
+|---|---|---|
+| mnist_cnn_top_s2b_15p5ns_r1.tar.gz, 79,762,819 bytes | the release: 37 files with GDS, LEF, DEF, ODB, netlists, Liberty, SPICE, SPEF, SDF, SDC and a MANIFEST.sha256 | 311ceaebe673cc5dd1653ac598166e0bc9f37a2d67dff81f9225c9db05328703 |
+| mnist_s2b_db_2026-11-17.tar.gz, 382,733,038 bytes | the run database: 789 files, 36 of them under final/ | 5c1501aba32051cfe43221190f92384cea49f3616f884417a2ee0089ccfb14be |
+| run_p119_final_t1550.tar.gz, 469,193,117 bytes | the parent run: 1,320 files, 36 of them under final/. Step-43 ODB 766918bb6af7921f, GDS 6fbe93dffe87fd80, metrics.json 75c11b57a0c7e82d. File list compared in full, three files compared byte for byte | b331af51f3a91a566bc3881b93f7f26be871aca39786668243359d21cd77706d |
+| run_p119_final_t1550_s2b.tar.gz, 324,577,526 bytes | the run of the layout of record: 729 files, 36 of them under final/. Names and sizes match the disk; GDS and netlist are equal byte for byte | a2117156244c4d2ccc525103e7ac88c09a7f106b237b4819d6edc375f25e67b5 |
+
+### Runs
+
+| Run folder under pnr/openlane/runs | Date | Parent | Hash | Role |
+|---|---|---|---|---|
+| p119_final_t1550 | 2026-10-28 | RTL commit 0c99b5e | step 06 netlist a0bf2e08, step 43 ODB 766918bb | flow run before the ECO, 74 steps |
+| p119_final_t1550_s2b | 2026-10-29 | p119_final_t1550, through the ECO | GDS 1fcb24d6 | signoff layout, 29 steps after the ECO |
+| r23_image_flow | 2026-11-26 | none, a run from the RTL | step 20 DEF f68a902fe5b0aa30 | first flow run in the OpenLane image, stopped at step 25 by a Python package version |
+| r23_image_flow2 | 2026-11-26 | none, a run from the RTL | step 20 DEF 09bc866be3c26c2a | second flow run in the OpenLane image, all 74 steps, 53 LVS errors with the Netgen 1.5.278 of the image |
+| r23n_post | 2026-11-28 | replay of the ECO with the host tools | resolved.json d117a48dda3c0d53 | resumed signoff, stopped by its time limit in step 19 |
+| r23n_post2 | 2026-11-28 | r23n_post, step 18 | GDS 35b18c9f4de54cb4 | the 11 remaining steps of the replay; same netlist as the record, and an XOR of the two GDS files finds 0 differing shapes on 52 layers (gds_xor_replay_s2b_2026-12-25) |
+
+The ECO ran in OpenROAD outside OpenLane (eco_chain_s2b_2026-11-17). Folder names with ede98fd carry the hash that commit 0c99b5e had before the history rewrite of 17 November; the tree is the same (s2b_record_counts_2026-11-17).
+
+### Against the 19 ns layout
+
+| Item | 19 ns layout | 15.5 ns layout, release r1 |
+|---|---|---|
+| Run | p63_19ns_eco | p119_final_t1550_s2b |
+| Tag | signoff-19ns-2026-10-15 | signoff-15p5ns-s2b |
+| AXI write | dropped when AW and W arrive in different cycles | AW and W in any order |
+| Flip-flops | 2,715 | 2,753 |
+| SRAM placement | 3 x 4 grid, 2,200 um die | ring, 2,084.08 x 2,058.56 um die |
+| Worst setup | +2.9342 ns (max_ss) | +0.7534 ns (max_ss) |
+| Worst hold, SRAM SS and FF estimate libraries | +0.0458 ns (max_ff) | +0.0643 ns (max_ff) |
+| GDS sha256, first 16 | eb52d9123cbb14a0 | 1fcb24d6a591cd39 |
+
+### Changes from signoff-15p5ns-s2b to the release
+
+642 commits up to 11d6ae8. The layout, both SDC files and config_final_t1550.json are unchanged. In rtl/, 3fd221f edits comments in mac/mac_array.v and bb728eb removes the executable bit from README.md. In syn/, pnr/ and weights/ the README is the one file that changed.
+
 ## Limits
 
 README.md lists the limits, highest risk first. The numbered list below has its own order and gives each one at length. The next step for each is in [REVISION_2_PLAN.md](REVISION_2_PLAN.md), except limit 11, which s2b has fixed, and limit 13, which has no planned fix.

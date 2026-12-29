@@ -4,11 +4,15 @@ Decisions, retracted claims and known limits,
 each with its evidence. Source files
 cite them by ID.
 
-Three prefixes:
+Prefixes:
 
 - `DEC-nn` a decision, the option it rejected, and why
 - `REF-nn` a claim of mine that was wrong, and the evidence that showed it
 - `LIM-nn` a limitation still in the design
+- `W-` a signoff waiver, in docs/WAIVERS.md
+- `BUG-` an RTL bug, since fixed, in rtl/top/mnist_cnn_top.v and the journal
+- `S` a figure of the s2b layout, in docs/figures/FIGURES.md
+- `C`, `L` a figure of the 19 ns layout, in docs/history/figures_19ns/FIGURES.md
 
 `D-nnn` references point at `docs/journal/DEBUG_JOURNAL.md`, which keeps its own numbering.
 Where a journal entry turned into a decision, the ID map below says which.
@@ -33,6 +37,19 @@ current ones, so old commit messages and journal entries still resolve.
 | D-013-D (RSZ_CORNERS) | LIM-01 |
 | defect 10 (reset tree skew) | LIM-03 |
 | D-021 (GRT_ADJUSTMENT) | LIM-04 |
+
+## Terms
+
+| Term | Meaning here |
+|---|---|
+| Corner | A process, temperature and voltage point. max_ss_100C_1v60 is slow process, 100 C, 1.60 V with maximum RC; min_ff_n40C_1v95 is fast process, -40 C, 1.95 V with minimum RC |
+| OCV derate, CRPR | Derate scales cell and wire delays, here 0.95 early and 1.05 late, to cover on-chip variation. CRPR removes it on the clock path that launch and capture share |
+| Clock uncertainty | Margin taken off every check for jitter and anything not modelled: 0.5 ns setup, 0.25 ns hold |
+| vclk_host | A virtual clock in the SDC for the host's copy of clk, delayed by the measured clock-tree insertion |
+| Slew | Rise or fall time of a signal. The table of the SRAM library stops at 0.04 ns; this design targets 0.077 ns |
+| Miter, UNSAT | A miter outputs 1 when two netlists differ. UNSAT means no input makes it 1, so they are equivalent |
+| Canary | A fault planted in a copy, to show that a check can fail |
+| Golden model | model/full_golden_model.py, the Python model with the RTL's arithmetic |
 
 ## REF-01  The RTL fanout split never happened
 

@@ -32,7 +32,7 @@ This version has no clock gating. Gating is a change to the RTL, so it brings a 
 
 The PDK has power data for the SRAM at one condition, 1.8 V and 25 C. The table above therefore uses the same 26.862 mW at all three corners. Scaling the clock-pin part with the square of the voltage would give 31.28 mW at 1.95 V and 21.06 mW at 1.60 V. Both are assumptions, and no total here uses them ([lowpower_case_s2b_2026-11-22](../evidence/lowpower_case_s2b_2026-11-22)).
 
-The tool reports 0.2094 mW of leakage for the SRAMs, twice the 0.1047 mW that the library adds up to. The cause is not known. The totals keep the reported value, the higher of the two; all leakage together is 0.43 % of the 48.6888 mW ([lowpower_case_s2b_2026-11-22](../evidence/lowpower_case_s2b_2026-11-22)). On a chip, the supply current with the clock stopped settles it, and that is the first measurement in [BRINGUP.md](../BRINGUP.md).
+The tool reports 0.2094 mW of leakage for the SRAMs, twice the 0.1047 mW that the library adds up to. The cause is not known. The totals keep the reported value, the higher of the two; all leakage together is 0.43 % of the 48.6888 mW ([lowpower_case_s2b_2026-11-22](../evidence/lowpower_case_s2b_2026-11-22)). On a chip, the supply current with the clock stopped settles it, and that is the first measurement in the [bring-up plan](../VERIFICATION.md#bring-up-plan).
 
 ## Limits
 

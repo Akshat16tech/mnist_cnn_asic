@@ -15,7 +15,7 @@ My own files in this repository (RTL, scripts, constraints, configuration, docum
 
 ## Run data kept outside this repository
 
-The run folders under pnr/openlane/runs are ignored by git. These are the six runs named in docs/RECORD.md, with their size on disk on 2026-12-28 and their archive. The sha256 of the first two archives is in docs/RECORD.md, and that of the other four is in docs/evidence/run_archives_2026-12-24. The folder holds 11 run folders on that date; the other 5 take 605,620 KB and are not in this table.
+The run folders under pnr/openlane/runs are ignored by git. These are the six runs named in docs/RESULTS.md, Release record, with their size on disk on 2026-12-28 and their archive. The sha256 of the first two archives is there, and that of the other four is in docs/evidence/run_archives_2026-12-24. The folder holds 11 run folders on that date; the other 5 take 605,620 KB and are not in this table.
 
 | Run folder | Size, KB | Archive | Archive, bytes |
 |---|---|---|---|

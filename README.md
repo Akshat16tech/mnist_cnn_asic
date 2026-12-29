@@ -4,7 +4,7 @@ A CNN accelerator for MNIST, built to practice block-level physical design from 
 
 ## What it shows
 
-The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b is the sixth ECO round. Layout, SDC and RTL logic have not changed since that tag ([RECORD.md](docs/RECORD.md)).
+The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b is the sixth ECO round. Layout, SDC and RTL logic have not changed since that tag ([release record](docs/RESULTS.md#release-record)).
 
 - Closure: 15.5 ns (64.5 MHz) at the 9 PDK corners with 11 SRAM macros in a ring. Worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0, with a 5 % derate and CRPR; hold is -0.0119 ns with CRPR off and reaches zero first, at a 7.6 % derate. max_ss reaches zero setup at 14.7466 ns; seven flow runs near 15.5 ns gave +0.5531 to +0.9221 ns before the ECO ([timing](docs/flow/08_timing.md), [derate_crpr_s2b_2026-11-18](docs/evidence/derate_crpr_s2b_2026-11-18), [RESULTS.md](docs/RESULTS.md)).
 - [Physical checks](docs/flow/10_physical_verification.md): route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna each give 0. The flow deck leaves the SRAM areas out of some rules, and Magic reads the SRAMs as abstracts. LVS matches 24,468 devices and 24,320 nets at transistor level, except the fill and tap cells, with the SRAMs, tie cells and diodes matched by pins.
@@ -25,10 +25,10 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b 
 2. [VERIFY.md](docs/VERIFY.md), checks claims against their files, except the 10,000-image run, DRC and XOR.
 3. [DECISIONS.md](docs/DECISIONS.md), retractions and limits.
 4. [WAIVERS.md](docs/WAIVERS.md), open or bounded items.
-5. [GLOSSARY.md](docs/GLOSSARY.md), the IDs.
+5. [docs/README.md](docs/README.md), every page.
 6. [Flow by stage](docs/flow/README.md).
 7. [PROBLEMS_SOLVED.md](docs/journal/PROBLEMS_SOLVED.md).
-8. [REVISION_2_PLAN.md](docs/REVISION_2_PLAN.md), the revision 2 plan.
+8. [REVISION_2_PLAN.md](docs/REVISION_2_PLAN.md).
 
 ## Numbers
 
@@ -74,7 +74,7 @@ The host writes 784 pixels, starts the run, then streams 14,344 weight bytes thr
 
 ## Known limits
 
-Highest risk first. [REDESIGN.md](docs/REDESIGN.md) and [OPEN_SOURCE_LIMITS.md](docs/OPEN_SOURCE_LIMITS.md) have detail, [WAIVERS.md](docs/WAIVERS.md) status.
+Highest risk first. [REDESIGN.md](docs/REDESIGN.md) has detail, [WAIVERS.md](docs/WAIVERS.md) status and tool limits.
 
 1. [Timing against coupling](docs/flow/08_timing.md): OpenSTA has no crosstalk analysis, so all coupling capacitance was doubled at max_ss as a bound. Setup is -0.7838 ns on the requantizer multiply, reg to reg; that case needs about 16.3 ns. Hold is -0.1283 ns at the s_araddr inputs with the SDC's fixed host latency, and +0.8080 ns with the host clock measured on the same tree. Item 1 of the next revision. <!--derived:16.3=15.5+0.7838-->
 2. [Cold corner](docs/flow/08_timing.md): at -40 C and 1.60 V, outside the 9 corners, operation is not claimed: setup is -1.0869 ns and closes at 16.6 ns, and hold is -0.2849 ns with the host clock of the SDC and +0.8136 ns with one that tracks the block, which a parent must supply; 15.5 ns stays because 16.6 ns would slow every other condition; the next revision adds this corner.
