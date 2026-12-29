@@ -821,6 +821,8 @@ The layout of record is signed off for what it claims. At the 9 PDK corners and 
 
 The results outside that set are ranked by whether they would stop a chip from working, and not by size. Hold comes first, because a longer period does not change it: with all coupling doubled it goes from +0.1748 to -0.1283 ns at max_ss. Cold hold, at -40 C and 1.60 V, is -0.2849 ns with the host latency of the SDC and +0.8136 ns with the latency measured on the cold tree, so a parent chip must supply a clock that tracks the block's. Cold setup is -1.0869 ns and closes at 16.6 ns. At 1.40 V, below the signoff set, setup is -5.2999 ns and operation is not claimed.
 
+The order changed after the coupling runs with a measured host clock: hold is then +0.8080 ns and setup is still -0.7838 ns, so setup comes first (coupling_host_model_s2b_2026-12-29, REDESIGN.md item 1).
+
 15.5 ns stays. 16.6 ns is a 7.1 % longer period, 64.5 to 60.2 MHz, in every condition to cover one corner outside the signoff set. The layout stays frozen as well (DEC-14), because a change to it reopens STA, DRC, LVS and gate-level simulation. The limits are stated, and their fixes go to the next revision (docs/REDESIGN.md).
 
 ## LIM-01  The flow times the SRAM with TT data at every corner
