@@ -50,7 +50,7 @@ def train():
 
     print("=" * 60)
     print("mnist-cnn-asic  |  train.py")
-    print("Conv1: 8 filters  Conv2: 16 filters  FC: 128 neurons")
+    print("Conv1: 8 filters  Conv2: 16 filters  FC: 32 neurons")
     print("Target FP32 accuracy: >= 98.5%")
     print("=" * 60)
 

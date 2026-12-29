@@ -5,4 +5,6 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 [ -n "${RUN_FLOW_CONFIG:-}" ] || { echo "run_flow_checked.sh: set RUN_FLOW_CONFIG, no run started" >&2; exit 2; }
 bash "$here/env_check.sh" >&2 || { echo "run_flow_checked.sh: env_check.sh failed, no run started" >&2; exit 2; }
+# New runs use Python hash seed 0, so a repeat writes the same PDN file. Seed 0 does not rebuild the record: its step 20 DEF is 09bc866b, and seed 0 gives 9b49c5ae.
+export PYTHONHASHSEED="${PYTHONHASHSEED:-0}"
 exec bash "$here/run_flow.sh" "$@"

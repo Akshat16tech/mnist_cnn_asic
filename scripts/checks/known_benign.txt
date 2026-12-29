@@ -42,6 +42,8 @@ A case-insensitive file has been read and so the\s+verilog
 netgen command '\w+' use fully-qualified name
 # KLayout XOR skips layer 235/4 (the SRAM boundary layer), which is not in the XOR layer list; XOR count 0.
 --- Skipping 235/4
+# KLayout XOR skips layer 81/14 (areaid.lowTapDensity), which is in KLAYOUT_XOR_IGNORE_LAYERS. The full XOR gives 16 differences, all on 81/14.
+--- Skipping 81/14
 # OpenLane config comment keys (_COMMENT_*), not variables.
 An unknown key
 # STA-1140, classed in docs/evidence/warnings_19ns_2026-10-09.

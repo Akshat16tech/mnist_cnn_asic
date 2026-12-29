@@ -19,3 +19,5 @@ The live shell scripts under scripts/ and tb/ are shellcheck clean (0.11.0) and 
 ## Fixed paths and older names
 
 The hashes of these scripts are in eco/p119_t1550/MANIFEST.tsv or eco/renames.tsv, so they stay as they ran. eco/margin_scan.sh has the repo and the PDK at the paths of one machine. eco/mk_pass4.py calls itself mk_pass4_v1.py in its usage text. eco/antenna_post_route.tcl names docs/DEBUG_JOURNAL.md, which is docs/journal/DEBUG_JOURNAL.md, and slew_buffers_v3.tcl, which is slew_buffers.tcl. eco/clkpins.py calls itself clkpins_v1.py. eco/p119_t1550/replay_s2b.sh takes the PDK folder as the argument LIBS_REF.
+
+signoff/pack_a/run.sh, signoff/pack_b/run.sh and signoff/pack_b/tables_b.py read syn/constraints.sdc, the 19 ns SDC. On the 15.5 ns layout they would report slack at the wrong period.
