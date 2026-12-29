@@ -140,7 +140,7 @@ OpenSTA has no crosstalk analysis, so all coupling capacitance was doubled at ma
 
 The hold result depends on the host clock tracking the block's tree; the setup result does not.
 
-The setup path is the requantizer multiply, register to register. It would close at about 16.3 ns, which is 15.5 + 0.7838. The negative hold path starts at the input s_araddr[0].
+The setup path is the requantizer multiply, register to register. It would close at about 16.3 ns, which is 15.5 + 0.7838. With coupling doubled, 16 of 3,102 endpoints are negative, all from `_29279_`. The worst path from any other startpoint has +1.1265 ns ([coupling_endpoints_s2b_2026-12-30](../evidence/coupling_endpoints_s2b_2026-12-30)). The negative hold path starts at the input s_araddr[0].
 
 The paths into and out of the SRAMs stay positive in that run. At max_ss, setup is +6.2479 ns into them and +1.4575 ns out of them, and hold is +0.9466 and +8.4935 ns. At max_ff, hold into them is +0.2221 ns ([si_coupling_9corner_s2b_2026-12-19](../evidence/si_coupling_9corner_s2b_2026-12-19)). The SRAM delays in it are the typical library scaled to SS and FF, which are estimates (LIM-01, [si_coupling_s2b_2026-11-19](../evidence/si_coupling_s2b_2026-11-19)).
 

@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S80 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S68 and S71 to S80 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S81 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S68 and S71 to S81 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 Each figure is in the folder of its flow phase. The number in front of the name runs from the overview to the detail. The scripts keep the name without the number: a rerun writes to `docs/figures/<plain name>` and is moved by hand.
 
@@ -72,6 +72,7 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 | S67 | 06_clock_tree/11_fig_clock_hist9_s2b.png | 7dbb0fd62cd66608 | histogram of clock arrival at the flops, with the 22 SRAM clock pins marked, one panel for each of the 9 signoff corners | vclk_host_s2b_2026-11-17/record/*.sinks; clock_tree_s2b_2026-11-17/run/clock_dataset.txt | fig_clock_hist9_s2b.py (6957e6832539ddd2) | no separate check script; the script stops if a corner differs from clock_dataset.txt |
 | S73 | 06_clock_tree/12_fig_clock_latency_s2b.png | 2d12b243b81e0805 | clock at the pin, at the first and last flop to see it at max_ss, and at the virtual host clock of the SDC | syn/constraints_t1550.sdc; latency.txt and README.md of vclk_host_s2b_2026-11-17; clock_tree_s2b_2026-11-17/README.md | fig_clock_latency_s2b.py (d9536ef086e12d31) | no separate check script |
 | S74 | 06_clock_tree/13_fig_rst_waves_s2b.png | 13d25e0048bfabcb | clock, rst, SET_B and Q at the two synchroniser flops for two release times of rst, in SDF simulation at min_ff; the X in the first case comes with reports that W-GLS-RST classes as simulator errors | sim.log.gz of the edgemon and halfmon runs in gls_checks_rerun_s2b_2026-12 | fig_rst_waves_s2b.py (8ecf64dec9a24289) | no separate check script |
+| S81 | 06_clock_tree/14_fig_clock_paths_s2b.png | c4687beeefda8858 | clock arrival buffer by buffer at the earliest and the last sink at max_ss, 0.6866 ns apart, and the spread at the 9 corners | clock_paths_s2b_2026-12-30/paths.log; RESULTS.md, Clock tree per corner | fig_clock_paths_s2b.py (1521cced6cea9f1b) | no separate check script; the script stops if the paths differ from the table |
 
 ## 07_routing
 

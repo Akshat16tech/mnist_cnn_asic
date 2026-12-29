@@ -10,6 +10,10 @@ CTS ran in step 34 of the parent run. It clustered the sinks at up to 13 per gro
 
 ![Clock arrival at every flop and SRAM clock pin at max_ss](../figures/06_clock_tree/04_fig_clock_map_s2b.png)
 
+Most of the 0.6866 ns spread comes after the last CTS buffer. There the paths to the earliest and the last sink are 0.1560 ns apart. The earliest then has 0.0141 ns of wire. The last has eco_s65, an ECO buffer, and its wire, 0.5447 ns ([clock_paths_s2b_2026-12-30](../evidence/clock_paths_s2b_2026-12-30)).
+
+![Clock arrival buffer by buffer at the earliest and the last sink, and the spread at 9 corners](../figures/06_clock_tree/14_fig_clock_paths_s2b.png)
+
 The SDC gives the host clock a latency of 0.9155 ns early and 3.2996 ns late, measured on the 19 ns layout. On s2b the range is 0.9259 to 3.3646 ns, which costs the inputs 0.065 ns of setup ([vclk_host_s2b_2026-11-17](../evidence/vclk_host_s2b_2026-11-17)).
 
 ![Clock arrival at max_ss against the host clock of the SDC](../figures/06_clock_tree/12_fig_clock_latency_s2b.png)
