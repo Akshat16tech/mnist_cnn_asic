@@ -20,8 +20,9 @@ try flow_tag_in_use 2 bash scripts/run_flow.sh tag_in_use
 try flow_clean 0 bash scripts/run_flow.sh new_tag
 try env_wrong_openroad 1 env PATH="$out/bad:$PATH" bash scripts/env_check.sh
 try env_clean 0 bash scripts/env_check.sh
-try checked_wrong_openroad 2 env PATH="$out/bad:$PATH" bash scripts/run_flow_checked.sh new_tag
-try checked_clean 0 bash scripts/run_flow_checked.sh new_tag
+try checked_no_config 2 env -u RUN_FLOW_CONFIG bash scripts/run_flow_checked.sh new_tag
+try checked_wrong_openroad 2 env RUN_FLOW_CONFIG=pnr/openlane/config_final_t1550.json PATH="$out/bad:$PATH" bash scripts/run_flow_checked.sh new_tag
+try checked_clean 0 env RUN_FLOW_CONFIG=pnr/openlane/config_final_t1550.json bash scripts/run_flow_checked.sh new_tag
 cfg=pnr/openlane/config_final_t1550.json
 python3 -c "import json, sys; c = json.load(open(sys.argv[1])); c['DIODE_INSERTION_STRATEGY'] = 4; json.dump(c, open(sys.argv[2], 'w'))" $cfg "$out/planted.json"
 try guard_planted_key nonzero python3 scripts/checks/flow_guard.py --check-keys "$out/planted.json"
