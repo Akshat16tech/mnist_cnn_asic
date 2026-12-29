@@ -1559,8 +1559,10 @@ Verification with real memories in the path (c): CONV1 0/5408, POOL1 0/1352
 captured live at ST_POOL1->ST_CONV2, CONV2 0/1936, POOL2->FC1 0/400, FC1 0/32,
 FC2 0/10, and 0 same-instance SRAM port collisions across 9 instances.
 
-This entry was written from the message of commit 8320b76, so the two are not independent. On 25 Dec 2026
-I checked the GDS layers and file sizes, the +4.2719 ns, the die size and the instance count against
+This entry was written from the message of commit 8320b76, and both come from the same evidence, so
+they are one reconstruction, not two independent records. The layer dump, the LEF dimensions and the
+metrics are the primary sources; the interpretation is not corroborated. On 25 Dec 2026 a script I ran
+compared the GDS layers and file sizes, the +4.2719 ns, the die size and the instance count against
 macro_gds_v2, qor.csv and ledger.csv. The mismatch and port-collision results come from the commit
 message and were not rechecked.
 
