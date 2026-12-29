@@ -1,6 +1,6 @@
 # Figures: s2b layout of record (p119_final_t1550_s2b, 15.5 ns)
 
-Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S78 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S68 and S71 to S78 read their numbers from the files named here and stop if a table does not have the expected rows.
+Made with matplotlib from the run files named per row. S1 to S10 each have a check script that rebuilds their numbers from a second source (the final ODB, its own OpenSTA run, cts.rpt) and fails on any mismatch; the check outputs, with the md5 of every input, are in checks/. S11 to S80 have none; the numbers of S39 to S42 are compared with the tables made by checks/fig_data.sh (checks/fig_power_split_s2b.txt). The scripts of S12 to S68 and S71 to S80 read their numbers from the files named here and stop if a table does not have the expected rows.
 
 Each figure is in the folder of its flow phase. The number in front of the name runs from the overview to the detail. The scripts keep the name without the number: a rerun writes to `docs/figures/<plain name>` and is moved by hand.
 
@@ -86,6 +86,7 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 | S48 | 07_routing/07_fig_channel_zoom_s2b.png | c55f5083c37d11df | routing in the 34.98 um channel between feature SRAM 2 and 3, horizontal and vertical layers | p119_final_t1550_s2b final/def (not in git) | fig_channel_zoom_s2b.py (8bd89753859430f5), deflib.py (b495da16bef91edb) | no separate check script |
 | S68 | 07_routing/08_fig_eco_map_s2b.png | 7eb5b79797cbc9d1 | cells the post-route ECO resized or added, on the die: 193 address drivers and 22 other drivers resized, 121 buffers added at SRAM address pins and 73 for slew | eco_map_s2b_2026-12-27/cells.tsv | fig_eco_map_s2b.py (43261095bc4acd78) | no separate check script; the script stops if a count differs from the ECO log |
 | S76 | 07_routing/09_fig_addr_slew_s2b.png | fda4732318638fb5 | slew at the 220 SRAM address pins at max_ss after ECO pass 4 and after s2b: 201 and 0 pins over 0.077 ns | final_layout_p119_t1550_2026-10-29/signoff_sta/max_ss_100C_1v60_checks.rpt; sram_breakeven_waivers_s2b_2026-11-17/slew/max_ss_100C_1v60.log | fig_addr_slew_s2b.py (99f9537219ad9f97) | no separate check script; the script stops if a pin count differs |
+| S79 | 07_routing/10_fig_track_usage_s2b.png | 680c6b7e4251ddf4 | routed track usage per 25 um tile on met1 to met4 of the final layout, one color scale | p119_final_t1550_s2b final/def and the SRAM LEF (not in git); route_usage_channels_s2b_2026-11-20/usage_summary.txt | fig_track_usage_s2b.py (a6a67749db4ff63a) with a13.py of that folder | no separate check script; the script stops if the usage differs from usage_summary.txt |
 
 ## 08_timing
 
@@ -116,6 +117,7 @@ The figures drawn from the run files:
 | S75 | 08_timing/16_fig_io_budget_s2b.png | 5372f1fb69633bfa | max delay outside the block on inputs and outputs: 6.0 ns in the SDC of record against the host model at SS, TT and FF | syn/constraints_t1550.sdc; io_budget_host_s2b_2026-11-17/README.md | fig_io_budget_s2b.py (5305702623e1496e) | no separate check script; the script stops if a host value is not under the budget |
 | S77 | 08_timing/17_fig_hold_path_s2b.png | d5e388b9a3024608 | worst hold path at max_ff, arrival and required time part by part | timing_paths_annotated_s2b_2026-11-20/hold_path_max_ff.txt | fig_hold_path_s2b.py (fca1339bf96bfd7c) | no separate check script; the script stops if the parts do not add up to the slack |
 | S78 | 08_timing/18_fig_endpoint_slack_s2b.png | 88c80688d4bb0c38 | worst slack of the 3,102 endpoints by path group, setup at max_ss and hold at max_ff | slack_endpoints_s2b_2026-12-29; path_groups_s2b_2026-11-18/table.txt | fig_endpoint_slack_s2b.py (1e6506ff87af1c0a) | no separate check script; the script stops if the worst slack differs from table.txt |
+| S80 | 08_timing/19_fig_qor_closure_s2b.png | edfc4099a7e6ac99 | setup, hold, antenna nets, cell area and power of 14 runs from p63_19ns_eco to s2b | analysis/qor/qor.csv | fig_qor_closure_s2b.py (ad93fb7217a86f60) | no separate check script; the script stops if a run is missing |
 
 ## 09_power_ir
 

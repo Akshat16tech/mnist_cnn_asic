@@ -65,6 +65,10 @@ The longer period came out with less slack than 15.5 ns, which showed that run-t
 
 ![Slack of flow runs with the period or the density varied](../figures/08_timing/08_fig_flow_spread_s2b.png)
 
+Going from 19 to 15.5 ns raised power at max_ff and default activity from 37.35 mW on the last 19 ns run (p98) to 52.68 mW on s2b. Cell area is 292,722 um2 on p98 and 295,468 um2 on s2b ([qor.csv](../../analysis/qor/qor.csv)).
+
+![Setup, hold, antenna nets, cell area and power of 14 runs from the 19 ns layout to s2b](../figures/08_timing/19_fig_qor_closure_s2b.png)
+
 On the final layout, setup reaches zero at 14.7466 ns at max_ss, on the requantizer path. At the other 8 corners an input path sets the limit, through the 6.0 ns the SDC gives the host ([period_sweep_s2b_2026-11-19](../evidence/period_sweep_s2b_2026-11-19)). A host on another clock, 100 MHz for example, needs a synchronizer outside the block (DEC-18).
 
 A host on the same clock tree needs less than those 6.0 ns. At SS the host model takes 0.7413 ns on the inputs and 0.2811 ns on the outputs ([io_budget_host_s2b_2026-11-17](../evidence/io_budget_host_s2b_2026-11-17)).
