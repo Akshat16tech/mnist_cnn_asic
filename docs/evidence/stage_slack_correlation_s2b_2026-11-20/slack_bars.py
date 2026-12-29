@@ -9,7 +9,7 @@ for l in open(src):
     if sec and len(p)==len(corners)+1: data[sec][p[0]]=[float(x.split('/')[0]) if x.split('/')[0] not in ('-','') else None for x in p[1:]]
 fig,ax=plt.subplots(2,1,figsize=(12,8))
 for a,sec in zip(ax,['setup','hold']):
-    groups=[g for g in data[sec] if g!='all']; w=0.8/max(1,len(groups))
+    groups=[g for g in data[sec] if g!='all' and any(v is not None for v in data[sec][g])]; w=0.8/max(1,len(groups))
     for i,g in enumerate(groups):
         xs=[j+i*w for j,v in enumerate(data[sec][g]) if v is not None]; ys=[v for v in data[sec][g] if v is not None]
         a.bar(xs,ys,w,label=g)

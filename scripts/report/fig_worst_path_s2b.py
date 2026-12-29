@@ -7,8 +7,8 @@ g = lambda p: float(re.search(r'(-?[\d.]+)\s+' + p, t).group(1)); arr, req, slac
 k = next(i for i, x in enumerate(r) if x[2].endswith('/CLK')); s = [('launch clock, %d buffers' % (k - 1), 0, r[k][1], '#a8a8a8')]
 kind = lambda n: AQUA if n == r[k + 1][2] else ORANGE if re.match('fanout|max_cap|wire', n) else BLUE
 s += [('%s  %s' % (n.split('/')[0], c.replace('sky130_fd_sc_hd__', '')), e - d, d, kind(n)) for d, e, n, c in r[k + 1:-1]]
-tot = {c: sum(x[2] for x in s if x[3] == c) for c in (AQUA, BLUE, ORANGE)}; cnt = {c: sum(x[3] == c for x in s) for c in (BLUE, ORANGE)}; wire = r[-1][0]
-if abs(sum(x[2] for x in s) + wire - arr) > 0.002 or abs(req - arr - slack) > 0.0002 or (cnt[BLUE], cnt[ORANGE]) != (24, 10): sys.exit('REFUSE: the stages do not add up: %s %s' % (tot, cnt))
+tot = {c: sum(x[2] for x in s if x[3] == c) for c in (AQUA, BLUE, ORANGE)}; cnt = {c: sum(x[3] == c for x in s) for c in (BLUE, ORANGE)}; wire = r[-1][0]; tot[BLUE] += wire
+if abs(tot[BLUE] - 8.3428) > 0.0001 or abs(sum(x[2] for x in s) + wire - arr) > 0.002 or abs(req - arr - slack) > 0.0002 or (cnt[BLUE], cnt[ORANGE]) != (24, 10): sys.exit('REFUSE: the stages do not add up: %s %s' % (tot, cnt))
 fig, ax = plt.subplots(figsize=(9, 8.2)); fig.subplots_adjust(left=0.24, right=0.97, top=0.93, bottom=0.115)
 names = {'#a8a8a8': 'launch clock, %.4f ns' % s[0][2], AQUA: 'clock to Q, %.4f ns' % tot[AQUA], BLUE: '%d logic cells, %.4f ns' % (cnt[BLUE], tot[BLUE]), ORANGE: '%d buffers, %.4f ns' % (cnt[ORANGE], tot[ORANGE])}
 for i, (n, a, d, c) in enumerate(s): ax.barh(i, d, 0.7, left=a, color=c, label=names.pop(c, None)); ax.text(*((a + d + 0.12, i) if a + d < 16.3 else (a - 0.12, i)), '%.4f' % d, va='center', ha='left' if a + d < 16.3 else 'right', fontsize=7)
