@@ -160,7 +160,7 @@ a design where the memories were invisible to STA. That number cannot support a
 clock period, an area figure, or a utilization claim.
 
 What changed. The entire run line is retired. No number from it is quoted
-anywhere. `baseline_v3b` was the first run on real macro views, and it reports
+as a result. `baseline_v3b` was the first run on real macro views, and it reports
 setup WNS `-0.535` and hold WNS `-0.160` at `max_ss`, which is what the design
 did.
 
@@ -189,7 +189,7 @@ is docs/history/accuracy_report_2026-07-27.txt.
 | Host I/O model | split min and max delays on vclk_host, latency measured on the tree | moving the what-if host model into the SDC of record while frozen | all 108 what-if slacks positive, output hold 0.1588 ns | DEC-03, DEC-17 |
 | SRAM read on the half cycle | kept, no deliberate clock skew | skewing the SRAM clock | sram2reg 1.8718 ns at 15.5 ns, limit 11.7564 ns | D-065, period_sweep_s2b_2026-11-19 |
 | Floorplan | 11 SRAMs in a ring, 10 um halo | 3 x 4 grid: hold failed at 1,900 um, no placement at 1,650 um | max-cap 0 at 9 corners, 16.4 % standard-cell utilization | DEC-22 |
-| Clock pin over the CTS root | not adopted | moving clk to slot 43: root net 2,010 to 1,001 um but flop clock arrival moved at most 0.0106 ns, one new max-cap pin | pin order kept | D-074 |
+| Clock pin over the CTS root | not adopted | moving clk to slot 43: root net 2,010 to 1,001 um but mean flop clock arrival moved at most 0.0106 ns, one new max-cap pin | pin order kept | D-074 |
 | CTS settings for SRAM clock leaves | p90 settings kept | CTS_CORNERS ss only: hold at max_ss fell to +0.0423 ns; cluster diameter 50: 6 max-fanout pins and 0.7773 ns SRAM clock slew | clock tree unchanged | D-076 |
 | GRT hold margin | 0.15 | in 19 ns runs, 0.1 failed hold at ff after the antenna ECO and 0.2 kept 871 more hold cells | 2,810 hold cells on s2b | D-077 |
 | Layout of record | s2b | The layout before the address-slew fixes left them open; the layout after the first fix left 121 address pins on the next list (band 0.070 ns), some still over the 0.077 ns target | 0 of 220 address pins over 0.077 ns, worst 0.0689 ns | eco_chain_s2b_2026-11-17, WAIVERS W-SLEW |
@@ -295,8 +295,8 @@ Status 2026-09-24: deferred. Floorplan and routing experiments now run first,
 on the current nine-macro design, and this decision waits for their evidence. Two
 measurements changed the case. Synthesized alone, the weight ROM is 9,510 cells and
 56,803 um2 (docs/evidence/rom_standalone_2026-09-24/summary.txt). Each sky130_sram_1kbyte_1rw1r_8x1024_8 macro is
-455.3 x 446.46 um, 203,273 um2 (its LEF), so two more macros add about 350,000 um2
-of macro area and raise bare macro coverage of the 2,200 x 2,200 um die from 37.8%
+455.3 x 446.46 um, 203,273 um2 (its LEF), so two more macros add 406,546 um2,
+or about 350,000 um2 net of the ROM, and raise bare macro coverage of the 2,200 x 2,200 um die from 37.8%
 to 46.2%, which is the confound docs/history/FINDINGS.md could not separate from macro count.
 FC1's 12,800 weight bytes are also 13 refills of a 1 KB bank, so a two-bank
 ping-pong has to refill mid-layer. Still to measure before deciding: cycles per
@@ -996,7 +996,7 @@ scripts/checks/magic_log_check.py holds those exact pairs and fails a run on any
 
 MAGIC_DRC_USE_GDS is false, so Magic builds the layout from the routed DEF with each SRAM as its abstract view. On the full GDS, Magic flattened the 11 SRAMs, reached 5.2 GB with 7.1 GB of swap on this 5.9 GB machine, and was stopped (so_7176486b, step 64). On s2b the KLayout flow deck gives 21 items with the SRAMs included and sky130A.lydrc gives 79,522, all in SRAM cells (WAIVERS W-DRC-SRAM).
 
-MAGIC_MACRO_STD_CELL_SOURCE changes from macro to PDK. In macro mode Magic placed the two FN weight banks 455.3 um right of their DEF position, past the die edge, while KLayout matched the DEF, which gave 9,294,475 XOR differences; in PDK mode Magic places them at the DEF position. Evidence: docs/evidence/magic_macro_mode_2026-09-27/summary.txt.
+Superseded by LIM-13: the setting is macro again. MAGIC_MACRO_STD_CELL_SOURCE changes from macro to PDK. In macro mode Magic placed the two FN weight banks 455.3 um right of their DEF position, past the die edge, while KLayout matched the DEF, which gave 9,294,475 XOR differences; in PDK mode Magic places them at the DEF position. Evidence: docs/evidence/magic_macro_mode_2026-09-27/summary.txt.
 
 ## LIM-13  Weight banks placed N; Magic stream-out back to macro mode (supersedes the PDK part of LIM-12)
 

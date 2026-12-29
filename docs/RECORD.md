@@ -101,7 +101,7 @@ The decision for a tape-out is no-go, because this version is a block without pa
 | r23n_post | 2026-11-28 | replay of the ECO with the host tools | resolved.json d117a48dda3c0d53 | resumed signoff, stopped by its time limit in step 19 |
 | r23n_post2 | 2026-11-28 | r23n_post, step 18 | GDS 35b18c9f4de54cb4 | the 11 remaining steps of the replay |
 
-Current tag: signoff-15p5ns-s2b; signoff-15.5ns-2026-10-30 names the same layout and stays for older references. The ECO ran in OpenROAD outside OpenLane, from the step 43 ODB to eco.odb 57594d68 (eco_chain_s2b_2026-11-17). The RTL of the layout is commit 0c99b5e, tree 568846fc. Folder names with ede98fd carry the hash that commit had before the history rewrite of 17 November; the tree is the same (s2b_record_counts_2026-11-17). The replay evidence is in rebuild_compare_s2b_2026-11-28. The GDS is not in git: it is in both archives above, and sha256sum checks it.
+Current tag: signoff-15p5ns-s2b; signoff-15.5ns-2026-10-30 names the same layout and stays for older references. The ECO ran in OpenROAD outside OpenLane, from the step 43 ODB to eco.odb 57594d68 (eco_chain_s2b_2026-11-17). The RTL of the layout is commit 0c99b5e, tree 568846fc. Folder names with ede98fd carry the hash that commit had before the history rewrite of 17 November; the tree is the same (s2b_record_counts_2026-11-17). The replay evidence is in rebuild_compare_s2b_2026-11-28. The GDS is not in git. It is in mnist_cnn_top_s2b_15p5ns_r1.tar.gz, mnist_s2b_db_2026-11-17.tar.gz and run_p119_final_t1550_s2b.tar.gz above, and sha256sum checks it.
 
 ## Tools
 

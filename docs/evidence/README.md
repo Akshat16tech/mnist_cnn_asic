@@ -1,8 +1,8 @@
 # Evidence
 
-Each folder holds one check, named by topic and date. Its README or summary.txt says what was run and what it showed. MANIFEST.sha256 lists the hash of every file in the folder, so `sha256sum -c MANIFEST.sha256` run inside it shows whether anything changed since.
+Each folder holds one check, named by topic and date. Its README or summary.txt says what was run and what it showed. Where a folder has a MANIFEST.sha256, it lists the hash of every file, so `sha256sum -c MANIFEST.sha256` run inside it shows whether anything changed since.
 
-Scripts named sNNNN carry my run number, so each log points back to the command that produced it. Files listed under external/ were too large for git; they sit in a backup archive and the manifests still list their hashes. Older run records, the floorplan sweep and earlier experiments are in tag signoff-19ns-2026-10-15. RENAMES.md lists the files renamed on 2026-09-24.
+A name like s309 in a log or a script is my run number. The script files have plain names now. Files listed under external/ were too large for git; they sit in a backup archive and the manifests still list their hashes. Older run records, the floorplan sweep and earlier experiments are in tag signoff-19ns-2026-10-15. RENAMES.md lists the renames of 2026-09-24 and 2026-10-22.
 
 Folders written before the history rewrite of 17 November 2026 can quote old commit hashes. docs/history/commit_map.tsv gives the hash used today.
 

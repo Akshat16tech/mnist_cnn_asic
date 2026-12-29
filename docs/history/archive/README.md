@@ -1,6 +1,6 @@
 # archive
 
-Flow configs from experiments that finished, kept so the runs in forensics/ledger.csv
+Flow configs from experiments that finished, kept so the runs in analysis/ledgers/ledger.csv
 and the evidence folders that name them can be traced to the exact settings. None of
 them is a signoff config: the 19 ns signoff used pnr/openlane/config.json (tag
 signoff-19ns-2026-10-15), and the 15.5 ns layout of record uses
