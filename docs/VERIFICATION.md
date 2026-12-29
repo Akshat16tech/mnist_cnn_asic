@@ -20,6 +20,8 @@ folder; `MODULE=<file>` picks a test file other than the folder's default.
 | tb/test_pool | Verilator | mnist_cnn_top | test_pool | 5 |
 | tb/test_scoreboard | Verilator | mnist_cnn_top | test_scoreboard | 1 |
 
+tb/test_hostx has no Makefile. tb_hostx.v runs in Icarus with the command in docs/evidence/directed_hostx_s2b_2026-12-24/compile.log. It sends weight words before the first start and after an image.
+
 test_mac covers pipeline latency, a single MAC, accumulation over 9 inputs, clear
 with no stale product, negative weights, negative times negative, and 50 random
 single MACs. test_mac_trace runs two taps (bias 1000, 10 x 5 and 2 x 3) and asserts

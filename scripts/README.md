@@ -15,3 +15,7 @@
 ## Strict mode
 
 The live shell scripts under scripts/ and tb/ are shellcheck clean (0.11.0) and run with set -u, except margin_scan.sh, which has not been checked for unset names. set -e is not used where a failing command is expected: env_check.sh and the two guard scripts in run/ collect failures and report them, and reproduce_19ns.sh assigns counts with grep -c, which exits 1 on a count of 0. magic_pin.sh is sourced, so it sets no shell options. ../env/install_formal_tools.sh runs with set -euo pipefail. Scripts under docs/evidence are kept as they ran.
+
+## Fixed paths and older names
+
+The hashes of these scripts are in eco/p119_t1550/MANIFEST.tsv or eco/renames.tsv, so they stay as they ran. eco/margin_scan.sh has the repo and the PDK at the paths of one machine. eco/mk_pass4.py calls itself mk_pass4_v1.py in its usage text. eco/antenna_post_route.tcl names docs/DEBUG_JOURNAL.md, which is docs/journal/DEBUG_JOURNAL.md, and slew_buffers_v3.tcl, which is slew_buffers.tcl. eco/clkpins.py calls itself clkpins_v1.py. eco/p119_t1550/replay_s2b.sh takes the PDK folder as the argument LIBS_REF.
