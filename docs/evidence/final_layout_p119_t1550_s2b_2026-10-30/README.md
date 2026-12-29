@@ -16,9 +16,11 @@ incremental detailed route. Counts are from the eco.log of each ECO folder.
 | pass 1 | buffers on 16 SRAM pins and 2 nets over the 0.75 ns slew limit | 0 | 0, 639 | superseded by pass 2 |
 | pass 2 | the pass-1 list plus 3 SRAM clock pins, 20 buffers in all | 0 | 0, 619 | 15 non-address pins still over 0.75 ns |
 | pass 3 | every non-address pin over 0.60 ns in the flow run | 0 | 0, 609 | 1 pin over 0.75 ns after the reroute |
-| pass 4 | all 64 feature-SRAM din0 pins and the pass-3 leftovers, 95 buffers | 0 | 0, 605 | ant4: 201 of 220 address pins over 0.077 ns at max_ss |
+| pass 4 | all 64 feature-SRAM din0 pins and the pass-3 leftovers, 73 buffers and 22 driver swaps | 0 | 0, 605 | ant4: 201 of 220 address pins over 0.077 ns at max_ss |
 | strike 1 (s1) | 193 upsizes to buf_12 on the address drivers (scripts/eco/p119_t1550/swaps.txt) | 0 | 0, 614 | 121 address pins left on the next list (list_2b.tsv) |
 | strike 2b (s2b) | 121 address buffers from list_2b.tsv, one net split (driver fanout 10) | 0 | 0, 615 | 0 of 220 address pins over 0.077 ns, worst 0.0689 ns |
+
+Corrected 29 Dec 2026: pass 4 read 95 buffers. It is 95 edits, 73 buffers and 22 driver swaps.
 
 Passes 2 to 4 and the ant4 result are recorded in final_layout_p119_t1550_2026-10-29.
 The address slew result is in sram_breakeven_waivers_s2b_2026-11-17 (W-SLEW in WAIVERS.md).
