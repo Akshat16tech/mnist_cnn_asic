@@ -67,7 +67,7 @@ A host on the same clock tree needs less than those 6.0 ns. At SS the host model
 
 ## What the ECO cost
 
-The post-route ECO repaired the antennas and brought the worst SRAM address-pin slew to 0.0689 ns against a 0.077 ns target; 220 pins stay over the 0.04 ns vendor table at the SS corners (W-SLEW in [WAIVERS.md](../WAIVERS.md)). It took setup at max_ss from +0.8120 to +0.7534 ns, and hold fell at 8 of the 9 corners, most at max_ss, from +0.2803 to +0.1748 ns. At max_ff, the corner with the least hold margin, hold went from +0.0617 to +0.0643 ns. No slack turned negative, and antenna went from 47 nets over the limit to 0 ([IMPLEMENTATION.md](../IMPLEMENTATION.md), [eco_before_after_s2b_2026-12-23](../evidence/eco_before_after_s2b_2026-12-23)).
+The post-route ECO repaired the antennas and brought the worst SRAM address-pin slew to 0.0689 ns against a 0.077 ns target; 220 pins stay over the 0.04 ns vendor table at the SS corners (W-SLEW in [WAIVERS.md](../WAIVERS.md)). It took setup at max_ss from +0.8120 to +0.7534 ns, and hold fell at 8 of the 9 corners, most at max_ss, from +0.2803 to +0.1748 ns. At max_ff, the corner with the least hold margin, hold went from +0.0617 to +0.0643 ns. No slack turned negative. Antenna: 32 nets over the limit at the end of the flow, 47 after the first ECO route with the SRAM gates counted, 0 at the end ([IMPLEMENTATION.md](../IMPLEMENTATION.md), [eco_before_after_s2b_2026-12-23](../evidence/eco_before_after_s2b_2026-12-23)).
 
 ![Worst setup and hold slack before and after the post-route ECO, 9 corners](../figures/08_timing/14_fig_eco_slack_s2b.png)
 

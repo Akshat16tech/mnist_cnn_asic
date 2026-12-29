@@ -80,4 +80,4 @@ The container sees only paths under `$HOME`, plus `YOSYS_EXTRA_MOUNT` if set, so
 
 ## Known limit
 
-The rebuild is not bit-identical: steps 01-33 match the signed-off run and the first difference is at CTS (step 34). See E1 in `docs/evidence/risk_register_checks_2026-10-12/RISK_REGISTER.md`.
+The rebuild of 12 October is not bit-identical: steps 01-33 match the signed-off run and the first difference is at CTS (step 34). See E1 in `docs/evidence/risk_register_checks_2026-10-12/RISK_REGISTER.md`. The rebuild from the tag on 21 November has all 18 corner slacks equal, and 2 of 291 metrics differ (repro_19ns_tag_2026-11-21).

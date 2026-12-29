@@ -20,7 +20,7 @@ The skew report at max_ss gives 1.3134 ns for setup and -1.3460 ns for hold, abo
 
 ## Clock pin in the corner
 
-The pins are placed in alphabetical order along the north edge, which puts clk at the north-west corner. The root net is 2,006.6 um long as a result ([clock_tree_s2b_2026-11-17](../evidence/clock_tree_s2b_2026-11-17)). Moving the pin above the root buffer was tried on an earlier layout: the root net fell from 2,010 to 1,001 um, flop arrival moved by at most 0.0106 ns, and one new max-cap pin appeared. The pin order stayed (D-074 in [DECISIONS.md](../DECISIONS.md)).
+The pins are placed in alphabetical order along the north edge, which puts clk at the north-west corner. The root net is 2,006.6 um long as a result ([clock_tree_s2b_2026-11-17](../evidence/clock_tree_s2b_2026-11-17)). Moving the pin above the root buffer was tried on an earlier layout: the root net fell from 2,010 to 1,001 um, mean flop arrival moved by at most 0.0106 ns, and one new max-cap pin appeared. The pin order stayed (D-074 in [DECISIONS.md](../DECISIONS.md)).
 
 ## The SRAM read takes half a cycle
 
@@ -30,7 +30,7 @@ The SRAMs deliver their data after the falling edge, and the logic captures it o
 
 ## Slew at the SRAM clock pins
 
-All 22 SRAM clock pins meet the 0.75 ns limit of the SDC at max_ss. Two of them are over the 0.5 ns default of the SRAM library, the higher at 0.5164 ns, so the tool reads the SRAM timing beyond the end of its table. The setup out of the SRAM is +1.8718 ns there and reaches zero when the SRAM is 6.5530 times slower than typical (W-CLKSLEW in [WAIVERS.md](../WAIVERS.md), [sram_breakeven_waivers_s2b_2026-11-17](../evidence/sram_breakeven_waivers_s2b_2026-11-17)).
+All 22 SRAM clock pins meet the 0.75 ns limit of the SDC at max_ss. Two of them are over the 0.5 ns default of the SRAM library, the higher at 0.5164 ns. All 22 are past 0.04 ns, the end of the SRAM timing table, so STA reads the SRAM arcs beyond it. The setup out of the SRAM is +1.8718 ns there and reaches zero when the SRAM is 6.5530 times slower than typical (W-CLKSLEW in [WAIVERS.md](../WAIVERS.md), [sram_breakeven_waivers_s2b_2026-11-17](../evidence/sram_breakeven_waivers_s2b_2026-11-17)).
 
 A target of 0.35 ns had been set for these pins. Two CTS settings were tried for it. Building the tree for the SS corner alone took hold at max_ss down to +0.0423 ns, and a cluster diameter of 50 um gave 0.7773 ns of slew and 6 max-fanout pins. Both were rejected and the earlier settings kept (D-076 in [DECISIONS.md](../DECISIONS.md)). The next revision treats the SRAM pins as balanced sinks of their own ([REDESIGN.md](../REDESIGN.md)).
 

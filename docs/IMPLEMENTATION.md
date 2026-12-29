@@ -96,7 +96,7 @@ OpenROAD on the routed database (scripts/eco/):
   the SRAM input gate areas that the vendor LEF lacks (WAIVERS.md W-ANT).
 - scripts/eco/p119_t1550 replays the recorded lists on the routed database of
   p119_final_t1550. The first four passes buffer SRAM pins over the slew limits (the fourth
-  has 95 buffers, among them all 64 feature-SRAM din0 pins). The next pass upsizes 193 address
+  has 73 buffers and 22 driver swaps and covers all 64 feature-SRAM din0 pins). The next pass upsizes 193 address
   drivers to buf_12, and the last adds 121 address buffers and splits one net. Each pass
   ends with antenna repair.
 - Antenna, nets and pins over the limit: 139 and 165 after global routing, 32 and 36

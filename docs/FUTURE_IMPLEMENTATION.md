@@ -17,7 +17,7 @@ This page lists every item of the next revision of the block, why each one is ne
 | A2 | Synthesis had no clock-period target. WNS before placement is -22.6414 ns at nom_ss, ideal clocks and no wires, on the reset net with 1,460 loads. Placement, CTS and routing closed it. With SYNTH_ABC_BUFFERING it is -3.8782 ns ([synthesis_sta_s2b_2026-12-27](evidence/synthesis_sta_s2b_2026-12-27)) | Give ABC the 15.5 ns period and set SYNTH_ABC_BUFFERING | The ABC script has 15.5 ns in place of `{D}`. WNS before placement is better than -3.8782 ns at nom_ss. Cell count and area reported against 17,316 cells and 200,353 um2 |
 | A3 | clk sits in the die corner and the root net is 2,006.6 um long. A 19 ns trial with clk above the root buffer cut the root net from 2,010.0 to 1,001.2 um. Mean flop arrival moved 0.0106 ns at most, and one max-cap violation appeared (D-074) | Put clk above the root buffer if the new floorplan leaves that slot free. No timing gain is expected | Root net under 1,100 um, 0 max-cap violations at 9 corners, max_ss WNS no worse than in the same run without the move |
 | A4 | No metal fill; minimum density is not checked | Insert metal fill on a copy of the layout and run density and DRC | Density checks pass, DRC 0, and STA rerun with the fill to show its timing effect |
-| A5 | 2,390 of the 2,810 hold cells protect paths that end between 0.25 and 0.5 ns of hold slack, which is the 0.25 ns hold uncertainty (REDESIGN.md item 9) | Hold repair on the corrected constraints: a new layout run with the measured uncertainty. It follows A1, which sets the hold margin to keep | Hold at or above 0 at every signoff corner, and the hold cell count reported against 2,810 |
+| A5 | 2,390 of the 2,810 hold cells protect paths that end between 0.25 and 0.5 ns of hold slack, which is the 0.25 ns hold uncertainty (REDESIGN.md item 9) | Hold repair on the corrected constraints: a new layout run with a hold uncertainty that has a stated source. It follows A1, which sets the hold margin to keep | Hold at or above 0 at every signoff corner, and the hold cell count reported against 2,810 |
 
 ## Group B: more corners and more margin, flow changes and analysis
 
@@ -64,7 +64,7 @@ These stay stated limits in revision 2. E1 to E3 need a tool, a library or a mac
 | # | Today | Change | Done when |
 |---|---|---|---|
 | P1 | The CI synthesis check first passed on GitHub on 2026-10-22 and has not run since the workflow changed on 2026-12-05 | Push to GitHub and let the workflow run | One green run on the current workflow, linked from the README |
-| P2 | Rebuilds can differ: repeat runs of the power grid step wrote at least 10 different files unless the Python hash seed is fixed | Fix the hash seed in the flow scripts | Two rebuilds with byte-equal netlist, ODB, DEF and SDC, including the power grid step |
+| P2 | Rebuilds can differ: repeat runs of the power grid step wrote at least 10 different files unless the Python hash seed is fixed. None of the seeds tried (0 to 5, 12345) gives the step 20 DEF of the record, 09bc866b ([rebuild_compare_s2b_2026-11-28](evidence/rebuild_compare_s2b_2026-11-28)) | export PYTHONHASHSEED=0 in run_flow.sh, on the revision 2 branch | Two rebuilds with byte-equal netlist, ODB, DEF and SDC, including the power grid step |
 | P3 | XOR, static IR, the AXI read hold assertion and OpenROAD's antenna check have no planted-fault run | One planted fault for each | Each check shown to fail on its planted fault |
 
 ## Order and time

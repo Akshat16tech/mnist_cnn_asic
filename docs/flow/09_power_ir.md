@@ -2,7 +2,7 @@
 
 At the fast corner, 1.95 V and 52.68 mW, the supply drops by 1.99 mV on VDD and 2.00 mV on VSS at the worst cells. Together that is 3.99 mV, 13.3 % of the 30 mV set aside for static drop ([ir_em_s2b_210_2026-11-28](../evidence/ir_em_s2b_210_2026-11-28), [ir_budget_s2b_2026-11-19](../evidence/ir_budget_s2b_2026-11-19)). The drop on a clock edge is an estimate, not a measurement, and stays open as W-IR.
 
-![Static IR of s2b, VDD and VSS, ff 1.95 V, 52.68 mW without simulated activity, 210 sources at the met5 strap ends](../figures/09_power_ir/01_fig_ir_map_s2b.png)
+![Static IR of s2b, VDD and VSS, ff 1.95 V, 52.68 mW without simulated activity, 210 met5 sources](../figures/09_power_ir/01_fig_ir_map_s2b.png)
 
 ## The number depends on where the current enters
 
@@ -12,7 +12,7 @@ The block has no pads, so the analysis has to assume where a parent chip feeds i
 |---|---|---|
 | along the straps, every 12 tracks | 0.284 | 0.320 |
 | 224 strap ends, 14 of them at breaks inside the core | 1.79 | 1.73 |
-| 210 strap ends, without those 14 | 1.99 | 2.00 |
+| 210 sources, without those 14 | 1.99 | 2.00 |
 
 An earlier model used 224 sources. Fourteen of them turned out to sit at breaks of the met5 straps inside the core, which a parent does not feed from the edge. They were removed, and the higher numbers are the ones quoted (W-IR in [WAIVERS.md](../WAIVERS.md)).
 

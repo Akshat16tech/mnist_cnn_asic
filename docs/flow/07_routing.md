@@ -49,7 +49,7 @@ OpenROAD has a repair command, and the flow ran it in steps 36 and 43, before de
 | 1 | buffers on 16 SRAM pins and 2 nets over the 0.75 ns slew limit | 639 | taken over by pass 2 |
 | 2 | 3 SRAM clock pins, 20 buffers in all | 619 | 15 pins over 0.75 ns |
 | 3 | every non-address pin over 0.60 ns | 609 | 1 pin over 0.75 ns |
-| 4 | 64 SRAM data inputs and the rest, 95 buffers | 605 | 201 of 220 address pins over 0.077 ns |
+| 4 | 64 SRAM data inputs and the rest: 73 buffers, 22 driver swaps | 605 | 201 of 220 address pins over 0.077 ns |
 | s1 | 193 address drivers changed to buf_12 | 614 | 121 address pins on the next list |
 | s2b | 121 address buffers, one net split | 615 | 0 pins over 0.077 ns, worst 0.0689 ns |
 
