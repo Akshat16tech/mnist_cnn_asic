@@ -37,6 +37,12 @@ The worst setup path is the multiply in the shared requantizer, from `_29279_` t
 
 The worst hold path has two gates between its registers. The capture clock arrives 0.2337 ns after the launch clock, which works against hold. Without the 0.25 ns hold uncertainty the slack would be 0.3144 ns. Both paths are taken apart line by line in [timing_paths_annotated_s2b_2026-11-20](../evidence/timing_paths_annotated_s2b_2026-11-20).
 
+![Worst hold path at max_ff, arrival against required time](../figures/08_timing/17_fig_hold_path_s2b.png)
+
+Setup at max_ss has 5 of 3,102 endpoints under 1 ns, all from `_29279_`. Hold at max_ff has 10 under 0.1 ns and 247 under 0.15 ns ([slack_endpoints_s2b_2026-12-29](../evidence/slack_endpoints_s2b_2026-12-29)).
+
+![Worst slack at every endpoint by path group, setup at max_ss and hold at max_ff](../figures/08_timing/18_fig_endpoint_slack_s2b.png)
+
 Among the 1,000 setup paths in the report at max_ss, the median path has 15 cells between its start and its end, buffers included, and the worst path has 34. For the 1,000 hold paths at max_ff the median is 2 and the highest count is 6 ([signoff_checks_2026-12-28](../evidence/signoff_checks_2026-12-28), from max.rpt and min.rpt of step 11).
 
 CRPR is worth 0.0762 ns at that hold corner. Without it the slack is -0.0119 ns, so the hold result depends on crediting the shared part of the clock tree. Setup at max_ss is +0.6442 ns with CRPR off ([derate_crpr_s2b_2026-11-18](../evidence/derate_crpr_s2b_2026-11-18)).
