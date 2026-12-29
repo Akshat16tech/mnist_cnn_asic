@@ -2,7 +2,7 @@
 
 One clock, 15.5 ns at 50 % duty, reaches 2,753 flops and 22 SRAM clock pins through 299 buffers. At max_ss the sinks see the edge between 2.7072 and 3.3938 ns after the clk pin, a spread of 0.6866 ns; at max_ff the spread is 0.3128 ns. There is no divider, multiplexer, gating cell or generated clock. All nine corners are in [RESULTS.md, Clock tree per corner](../RESULTS.md#clock-tree-per-corner).
 
-![The clock tree of the final database, with its dummy loads and the ECO buffers](../figures/06_clock_tree/01_fig_clock_tree_s2b.png)
+![The clock tree of the final database, with its dummy loads, the ECO buffers and the root net from the clk pin](../figures/06_clock_tree/01_fig_clock_tree_s2b.png)
 
 ## Building it
 
