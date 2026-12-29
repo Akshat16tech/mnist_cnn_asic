@@ -31,15 +31,15 @@ The flow's own LVS compares cells and their connections. A second run extracted 
 
 Five faults were planted in copies of the extracted netlist: an open and a short on the netlist of the flow, and a short, a wrong rail and an open supply on the one from the GDS. Netgen reports each of them and matches the two unchanged netlists ([lvs_canary_s2b_2026-12-28](../evidence/lvs_canary_s2b_2026-12-28)). All five sit at one hold cell, outside the SRAMs.
 
-## Antenna
-
-OpenROAD finds no antenna violation on the final layout, with a gate area on all 34 SRAM input pins. The vendor LEF has no gate areas, and the check skips a net without one: on the layout before the ECO it reports 32 nets as read and 36 with the areas added ([sram_gate_canary_2026-12-28](../evidence/sram_gate_canary_2026-12-28)).
-
 The two runs count differently. The flow has 24,471 devices, three more. Its Netgen step merges all copies of three cell types, two fill cells and the tap, into one device each, and the second run drops those types from the count. The other 247 classes agree.
 
 SRAMs, tie cells and diodes are compared by their pins. Inside the SRAMs nothing is compared, so an open or a short in a macro would not show. That is W-LVS-SRAM, and it closes with an LVS that reads the macro's own netlist ([lvs_scope_s2b_2026-11-19](../evidence/lvs_scope_s2b_2026-11-19)).
 
 The netlist ERC finds no net without a driver, and it reports one that was planted in memory ([erc_netlist_s2b_2026-11-19](../evidence/erc_netlist_s2b_2026-11-19)). It covers nets and not wells. For the wells there are the distance of each cell to its tap ([tap_reach_s2b_2026-11-19](../evidence/tap_reach_s2b_2026-11-19)) and the latch-up rules in the Magic DRC.
+
+## Antenna
+
+OpenROAD finds no antenna violation on the final layout, with a gate area on all 34 SRAM input pins. The vendor LEF has no gate areas, and the check skips a net without one: on the layout before the ECO it reports 32 nets as read and 36 with the areas added ([sram_gate_canary_2026-12-28](../evidence/sram_gate_canary_2026-12-28)).
 
 ## One layout, built again
 

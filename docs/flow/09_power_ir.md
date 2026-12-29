@@ -2,7 +2,9 @@
 
 At the fast corner, 1.95 V and 52.68 mW, the supply drops by 1.99 mV on VDD and 2.00 mV on VSS at the worst cells. Together that is 3.99 mV, 13.3 % of the 30 mV set aside for static drop ([ir_em_s2b_210_2026-11-28](../evidence/ir_em_s2b_210_2026-11-28), [ir_budget_s2b_2026-11-19](../evidence/ir_budget_s2b_2026-11-19)). The drop on a clock edge is an estimate, not a measurement, and stays open as W-IR.
 
-![Static IR of s2b, VDD and VSS, ff 1.95 V, 52.68 mW without simulated activity, 210 met5 sources](../figures/09_power_ir/01_fig_ir_map_s2b.png)
+![Static IR of s2b, VDD and VSS, ff 1.95 V, 52.68 mW without simulated activity, 210 met5 sources, one color scale](../figures/09_power_ir/02_fig_ir_maps_s2b.png)
+
+[The same run with a color scale per net](../figures/09_power_ir/01_fig_ir_map_s2b.png) has the check scripts.
 
 ## The number depends on where the current enters
 
