@@ -6,7 +6,9 @@ Classes: MAJOR is a real risk that is bounded but not closed. MINOR is bounded w
 
 I read and accepted every row of WAIVERS.md on 25 Dec 2026; W-HOSTBUSY was added on 27 Dec 2026. No second engineer reviewed it.
 
-LIM-25 was added on 28 Dec 2026, after this acceptance, and set to bounded on 29 Dec 2026.
+W-RSTSYNC, changed on 27 Dec 2026, read and accepted again on 30 Dec 2026.
+
+LIM-25 was added on 28 Dec 2026, after the acceptance of 25 Dec, and set to bounded on 29 Dec 2026.
 
 ## Status on the layout of record, p119_final_t1550_s2b at 15.5 ns
 
