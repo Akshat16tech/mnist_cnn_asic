@@ -4,6 +4,8 @@ Notes for rows S7 to S10 of ../FIGURES.md. check_tool_screenshots.py rebuilds ev
 
 ## S9: 03_floorplan/02_tool_openroad_floorplan_s2b.png
 
+![OpenROAD GUI view of the SRAMs and the power grid](../03_floorplan/02_tool_openroad_floorplan_s2b.png)
+
 Caption:
 
 > OpenROAD GUI view (build ad808fd) of the final odb of p119_final_t1550_s2b: the 11 SRAMs and the VDD and VSS power grid shown; standard cells and signal and clock routing hidden. VDD and VSS are each a single pin whose shapes are the whole met4 and met5 grid (243 and 240 shapes); the triangles along the north and south edges and the single one on the east edge are the GUI's pin markers for these two pins. The 88 signal pins (met2, all on the north edge) are hidden with the signal nets.
@@ -34,6 +36,8 @@ The PDN met4 straps stop 10 um outside each SRAM, leaving short met4 stubs. Vert
 | VSS | 1987.31 to 2026.64 | 36 |
 
 ## S10: 09_power_ir/03_tool_openroad_irdrop_vss_s2b.png
+
+![OpenROAD GUI heat map of static VSS IR drop on met1](../09_power_ir/03_tool_openroad_irdrop_vss_s2b.png)
 
 Caption:
 

@@ -15,6 +15,8 @@ Die 2084.08 x 2058.56 um, core (30.36, 32.64) to (2053.44, 2026.40). Sizing is a
 
 11 SRAM macros (sky130_sram_1kbyte_1rw1r_8x1024_8, 455.3 x 446.46 um) in a ring on the core edges, with the logic in the middle. Macro halo 10 um horizontal and 10.69 um vertical. Lower-left corners in um:
 
+![The 11 SRAMs in the core with their port edges](figures/03_floorplan/01_fig_floorplan_s2b.png)
+
 | Macro | Holds | x | y | Orientation | Read address and clk1 edge | dout1 edge | Write port edges |
 |---|---|---|---|---|---|---|---|
 | feature SRAM 0 | conv1, conv2 and fc1 output | 70.38 | 75.97 | N | east | north | west, south |
@@ -34,6 +36,8 @@ Three of the ten read address bits come out on the dout1 edge. What each SRAM ho
 Feature SRAMs 0 to 3 form the west column and 4 to 7 the east column. The image buffer sits in the top row and the two weight banks in the bottom row. scripts/floorplan/make_ring_variant.py writes these positions; the weight row and the image row are placed clear of the macro-halo strap lines (D-072).
 
 ## Channels
+
+![Routing in the 34.98 um channel between feature SRAM 2 and 3](figures/07_routing/07_fig_channel_zoom_s2b.png)
 
 | Gap | Width, um | Between the halos | SRAM pins facing it | Tracks along it | Tracks after the 0.3 adjustment |
 |---|---|---|---|---|---|

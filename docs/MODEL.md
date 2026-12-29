@@ -79,6 +79,8 @@ The 99.02 % in the July accuracy report described weights that changed on 2026-0
 script that does not run quantize.py: 99.03 % (LIM-25), the same as INT8, with 7 images where
 the two differ (docs/evidence/accuracy_fp32_10k_2026-10-28).
 
+![Confusion matrices of the FP32 and the INT8 model on the test set](figures/01_architecture_rtl/05_fig_confusion_s2b.png)
+
 What the accuracy says (LIM-25): the RTL gives the digit of this model on 10,000 of 10,000
 test images, and the choice of the epoch does not change that. The accuracy is 99.03 % on the
 MNIST test set. model/train.py keeps the epoch with the best accuracy on that same set, because the

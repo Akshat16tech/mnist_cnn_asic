@@ -8,6 +8,8 @@ The final layout has 1,260,074.8 um of signal and clock wire on 24,075 nets, wit
 
 Global routing had room: 12.77 % of the tracks in use, met2 the fullest layer at 19.05 %, and no overflow on any layer ([congestion_grt_s2b_2026-11-19](../evidence/congestion_grt_s2b_2026-11-19)). met1 and met2 hold 86.98 % of the final wire ([route_usage_channels_s2b_2026-11-20](../evidence/route_usage_channels_s2b_2026-11-20)).
 
+![Nets crossing each global-routing cell of the parent run, step 38](../figures/07_routing/03_fig_congestion_s2b.png)
+
 On the final layout the fullest 25 um tile uses 61.85 % of its met2 tracks, and the 99th percentile on met2 is 50.59 % ([route_usage_channels_s2b_2026-11-20](../evidence/route_usage_channels_s2b_2026-11-20)).
 
 ![Routed track usage per tile on met1 to met4, final layout](../figures/07_routing/10_fig_track_usage_s2b.png)
@@ -15,6 +17,8 @@ On the final layout the fullest 25 um tile uses 61.85 % of its met2 tracks, and 
 The router was told to leave part of each layer free: 30 % on met1 to met5 and 99 % on li1, set per layer in config_final_t1550.json (`GRT_LAYER_ADJUSTMENTS`). The single value for all layers, `GRT_ADJUSTMENT`, is not set there; the run lists it at 0.3.
 
 Detailed routing of the parent run went from 13,052 violations to 0 in 6 iterations ([drc_record_s2b_2026-11-20](../evidence/drc_record_s2b_2026-11-20)). The antenna check then still found 32 nets over the limit, down from 139 after global routing ([antenna_layers_2026-12-24](../evidence/antenna_layers_2026-12-24)).
+
+![Antenna ratios over the limit in the parent run, before and after diode insertion](../figures/07_routing/05_fig_antenna_hist.png)
 
 The table has the routing settings of the parent run. "Chosen" is a value set in config_final_t1550.json that differs from the default, which is the tool's unless the cell says PDK. The entries LIM and D are in [DECISIONS.md](../DECISIONS.md) and the [debug journal](../journal/DEBUG_JOURNAL.md).
 
@@ -70,6 +74,8 @@ The last pass started at 14,618 violations and reached 0, and two antenna repair
 ## What the ECO changed
 
 The two layouts differ by 34,679 um of wire, 2.83 %, and by 319 added cells: 189 buffers for signals, 5 for the clock and 125 diodes ([xor_t1550_s2b_2026-11-19](../evidence/xor_t1550_s2b_2026-11-19)). Part of the extra wire has another cause. The ECO placed cells again after the size changes, without the mirroring step of the flow, so 11,414 cells were flipped back and their nets rerouted. How much of the 2.83 % comes from that was not separated.
+
+![Cells the post-route ECO resized or added](../figures/07_routing/08_fig_eco_map_s2b.png)
 
 The function did not change: a formal comparison finds the final netlist equal to the synthesis netlist ([equivalence_s2b_2026-10-29](../evidence/equivalence_s2b_2026-10-29)). The price in timing is on the timing page ([08_timing.md](08_timing.md#what-the-eco-cost)).
 

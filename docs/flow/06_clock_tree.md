@@ -14,6 +14,8 @@ Most of the 0.6866 ns spread comes after the last CTS buffer. There the paths to
 
 ![Clock arrival buffer by buffer at the earliest and the last sink, and the spread at 9 corners](../figures/06_clock_tree/14_fig_clock_paths_s2b.png)
 
+![Clock arrival at the flops and SRAM clock pins at the 9 corners](../figures/06_clock_tree/11_fig_clock_hist9_s2b.png)
+
 The SDC gives the host clock a latency of 0.9155 ns early and 3.2996 ns late, measured on the 19 ns layout. On s2b the range is 0.9259 to 3.3646 ns, which costs the inputs 0.065 ns of setup ([vclk_host_s2b_2026-11-17](../evidence/vclk_host_s2b_2026-11-17)).
 
 ![Clock arrival at max_ss against the host clock of the SDC](../figures/06_clock_tree/12_fig_clock_latency_s2b.png)
@@ -29,6 +31,8 @@ The pins are placed in alphabetical order along the north edge, which puts clk a
 ## The SRAM read takes half a cycle
 
 The SRAMs deliver their data after the falling edge, and the logic captures it on the next rising edge. That path depends on the duty cycle of clk. With 55 % high time, the worst of the cases run, it keeps +1.0968 ns of setup at max_ss, using the estimated SS timing of the SRAM ([sta_host_duty_s2b_2026-11-19](../evidence/sta_host_duty_s2b_2026-11-19)).
+
+![Clock edges of an SRAM read](../figures/06_clock_tree/06_fig_clock_edges_s2b.png)
 
 ![Setup slack of the SRAM read at 45 and 55 % duty](../figures/06_clock_tree/07_fig_duty_dout_s2b.png)
 
@@ -48,4 +52,8 @@ Two release times of rst were simulated with SDF delays at min_ff. When SET_B ri
 
 ![Reset release at the two synchronizer flops for two release times](../figures/06_clock_tree/13_fig_rst_waves_s2b.png)
 
+More on the same circuit: [the two flops in the GDS](../figures/06_clock_tree/05_fig_crop_rstsync_s2b.png) and [all 23 release times](../figures/06_clock_tree/09_fig_rst_release_s2b.png).
+
 Behind the second flop, the reset runs as ordinary logic through 239 nets in 12 levels to 1,756 inputs, with at most 10 loads per net ([reset_timing_10corners_s2b_2026-12-25](../evidence/reset_timing_10corners_s2b_2026-12-25)).
+
+![The reset tree by level](../figures/06_clock_tree/10_fig_rst_tree_s2b.png)

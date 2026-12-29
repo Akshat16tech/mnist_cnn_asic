@@ -2,6 +2,8 @@
 
 The layout of record, p119_final_t1550_s2b, uses two files: `syn/constraints_t1550.sdc` (signoff STA) and `syn/constraints_pnr_t1550.sdc` (placement, CTS, routing and resizer). They are identical except for two PnR-only limits (max transition and max fanout, under Design rules). Each is a copy of `syn/constraints.sdc` or `syn/constraints_pnr.sdc` with only the two create_clock periods changed to 15.5 ns. The comment lines inside the files were not edited with the period, so some still say 19 ns; the active lines are the ones below. The 19 ns layout p63_19ns_eco used `syn/constraints.sdc` and `syn/constraints_pnr.sdc` at 19 ns.
 
+![The clocks, delays and uncertainties of the signoff SDC](figures/02_synthesis/02_fig_sdc_s2b.png)
+
 ## Clock
 
 | Line | Value | Reason | Evidence |

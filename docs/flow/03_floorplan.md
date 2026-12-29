@@ -33,6 +33,10 @@ The channels are nominally 40 um and measure 34.98 to 43.14 um, because the macr
 
 Feature SRAMs 0 to 3 form the west column and 4 to 7 the east column. The image buffer is in the top row, the two weight SRAMs in the bottom row. Read addresses and the read clock enter each side-column SRAM on the edge that faces the logic. Positions, orientations and port edges are listed in [FLOORPLAN.md](../FLOORPLAN.md).
 
+![Data flow from each SRAM to the logic](../figures/03_floorplan/12_fig_sram_logic_s2b.png)
+
 ## Pins
 
 All 88 signal pins are on the north edge, on met2, 23.46 um apart. They follow the alphabetical order of their names, which was not planned ([FLOORPLAN.md](../FLOORPLAN.md)). clk sorts first and lands in the corner, so the clock root net is 2,006.57 um long. What that costs, and the trial that moved the pin, is on the clock page ([06_clock_tree.md](06_clock_tree.md)). A planned order would move every pin and needs a new layout, so it is left for the next revision.
+
+![The 88 signal pins on the north edge, in order](../figures/03_floorplan/03_fig_pins_s2b.png)

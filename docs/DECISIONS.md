@@ -378,6 +378,10 @@ Closure numbers (2026-09-27). Decision: stream the weights. The host streams all
 - Regression 497/500 with the same misses (340, 449, 460) and 500/500 agreement with the reference (docs/evidence/weights_sram_exit_2026-09-26/summary.txt).
 - Cost: 350,625 clocks per image against 335,160 with weights in logic (+15,465, +4.61%); the weight writes overlap compute (docs/evidence/cycles_per_image_2026-09-27/summary.txt).
 
+![Global-route overflow against die size with 9 and with 11 SRAMs](figures/03_floorplan/08_fig_die_sweep_history.png)
+
+![Routing demand on the 2,600 um die with 9 and with 11 macros](evidence/floorplan_2026-09-26/guide_density_9_vs_11_macros_die2600.png)
+
 The 38-cycle PRELOAD state stays: the reason given above for deleting it (weights and activations arriving with the same latency) was measured false, since conv reads 36 weights per channel per output position through one 8-bit port (docs/evidence/weight_reads_2026-09-25/summary.txt). This is the RTL change driven by PD data: the ROM logic, not the placement, was the routing root cause (D-030).
 
 The long-net share rises from 4.63% to 7.44% because total demand fell faster than long-net demand. In absolute terms, demand on nets spanning > 1300 um fell from 43,921 to 14,762 (-66.39%) and those nets from 81 to 52 (docs/evidence/dec02_closure_2026-09-27/).

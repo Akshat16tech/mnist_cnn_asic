@@ -33,6 +33,8 @@ One library cell was compared with a circuit simulation: sky130_fd_sc_hd__dlygat
 
 ![Delay stage by stage along the worst setup path](../figures/08_timing/05_fig_worst_path_s2b.png)
 
+![The worst setup path on the layout](../figures/08_timing/06_fig_path_map_s2b.png)
+
 The worst setup path is the multiply in the shared requantizer, from `_29279_` to `_29726_`. Its data path takes 12.7467 ns: 8.3428 ns in 24 logic stages and 4.4039 ns, or 34.5 %, in buffers, of which the five-deep fanout tree on the first register takes 2.5105 ns. A two-cycle requantizer would split this path. That is an RTL change and waits for the next version ([DEC-21](../DECISIONS.md)).
 
 The worst hold path has two gates between its registers. The capture clock arrives 0.2337 ns after the launch clock, which works against hold. Without the 0.25 ns hold uncertainty the slack would be 0.3144 ns. Both paths are taken apart line by line in [timing_paths_annotated_s2b_2026-11-20](../evidence/timing_paths_annotated_s2b_2026-11-20).
@@ -42,6 +44,8 @@ The worst hold path has two gates between its registers. The capture clock arriv
 Setup at max_ss has 5 of 3,102 endpoints under 1 ns, all from `_29279_`. Hold at max_ff has 10 under 0.1 ns and 247 under 0.15 ns ([slack_endpoints_s2b_2026-12-29](../evidence/slack_endpoints_s2b_2026-12-29)).
 
 ![Worst slack at every endpoint by path group, setup at max_ss and hold at max_ff](../figures/08_timing/18_fig_endpoint_slack_s2b.png)
+
+All 9 corners: [setup slack](../figures/08_timing/02_fig_slack_setup_s2b.png) and [hold slack](../figures/08_timing/03_fig_slack_hold_s2b.png) of the 3,102 endpoints.
 
 Among the 1,000 setup paths in the report at max_ss, the median path has 15 cells between its start and its end, buffers included, and the worst path has 34. For the 1,000 hold paths at max_ff the median is 2 and the highest count is 6 ([signoff_checks_2026-12-28](../evidence/signoff_checks_2026-12-28), from max.rpt and min.rpt of step 11).
 

@@ -30,6 +30,10 @@ An earlier setting shows the cost of asking for more: a repair margin of 0.8 ns 
 
 A tap cell every 13 um ties the wells to the supply. The rule allows 15 um. The farthest of 154,043 cells is 13.57 um from its tap along the row, and 14.62 um in the worst diagonal case ([tap_reach_s2b_2026-11-19](../evidence/tap_reach_s2b_2026-11-19)). Both row ends carry a decap cell, 5,250 in all ([area_split_s2b_2026-12-27](../evidence/area_split_s2b_2026-12-27)).
 
+![The 659 tap cells near feature SRAM 0, with 15 um circles around three](../figures/05_placement/04_fig_tap_map_s2b.png)
+
 ![Five rows with a tap, fill, decap, an antenna diode and hold cells](../figures/05_placement/02_fig_row_zoom_s2b.png)
 
 The remaining space holds 103,457 decap cells, which store charge for the clock edge ([via_counts_s2b_2026-11-18](../evidence/via_counts_s2b_2026-11-18)).
+
+![The 176,836 cells of the final layout by kind](../figures/05_placement/01_fig_cell_mix_s2b.png)

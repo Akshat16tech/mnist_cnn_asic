@@ -70,6 +70,8 @@ These slacks come from a rerun that uses the PDK TT SRAM library at the TT corne
 
 Evidence: path_groups_s2b_2026-11-18, with the estimate SRAM libraries at the SS and FF corners. Worst slack in ns. There are no paths from an input to an SRAM or from an SRAM to an output.
 
+![Worst setup and hold slack per path group at the 9 corners](evidence/stage_slack_correlation_s2b_2026-11-20/slack_bars.png)
+
 | Path group | Setup, max_ss | Hold, max_ss | Setup, max_ff | Hold, max_ff |
 |---|---|---|---|---|
 | register to register | +0.7534 | +0.8296 | +10.2010 | +0.0643 |

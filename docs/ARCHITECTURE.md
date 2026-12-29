@@ -68,6 +68,8 @@ address to data is two cycles, the same for weights and activations.
 | FC1 | feature bank 1; weight_buffer | feature bank 0 | 32 | g_sram[0] |
 | FC2 | feature bank 0; weight_buffer | fc2_buf, 10 x 32-bit flops | 40 | flops |
 
+![SRAMs read and written in each phase](figures/03_floorplan/11_fig_stage_map_s2b.png)
+
 | Buffer | SRAMs | Capacity, bytes | Most used, bytes | Share |
 |---|---|---|---|---|
 | image_buffer | 1 | 1,024 | 784 | 76.6 % |

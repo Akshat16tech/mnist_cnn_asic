@@ -57,3 +57,5 @@ The project's grid script adds one connect command to the script that OpenLane s
 The block has no pads and no ring. It expects its met5 straps to be fed from the outside, and the voltage drop numbers assume 210 sources: 200 at the strap ends on the left and right core edges and 10 further in. A parent that feeds fewer of them has to repeat the analysis ([pdn_summary_s2b_2026-11-21](../evidence/pdn_summary_s2b_2026-11-21), [ir_em_s2b_210_2026-11-28](../evidence/ir_em_s2b_210_2026-11-28)).
 
 In the LEF the met5 straps end 30.12 um from the west edge of the block and 30.40 um from the east edge. The met4 straps end 32.40 um from the south edge and 31.92 um from the north edge. A parent bridges that gap to feed them.
+
+![The block as a parent chip sees it, from the LEF](../figures/03_floorplan/10_fig_lef_view_s2b.png)
