@@ -14,12 +14,14 @@ Superseded, 2026-11-24: final_layout_p119_t1550_2026-10-29 records the ant4 layo
 
 ## Folders
 
+A folder or file without a date in its name is listed under the date of its first commit.
+
 | Date | Folder | What it shows |
 | --- | --- | --- |
-| - | `detailed_route_drt_a068e00` | Detailed routing of the chosen floorplan at commit 0b3aa53, same settings as the floorplan run except 4 router threads. |
-| - | `eqy_2d81b63` | EQY equivalence check: RTL at commit 7915923 against the synthesis netlist of run synth_2d81b63. |
-| - | `gls_2d81b63` | Gate-level simulation of 10 images on netlist 8d0ed0f, with the image 0 log. |
-| - | `synth_2d81b63` | Synthesis through pre-placement STA at commit 8d0ed0f (OpenLane 2.3.10, 7 min 22 s). |
+| 2026-09-26 | `detailed_route_drt_a068e00` | Detailed routing of the chosen floorplan at commit 0b3aa53, same settings as the floorplan run except 4 router threads. |
+| 2026-09-24 | `eqy_2d81b63` | EQY equivalence check: RTL at commit 7915923 against the synthesis netlist of run synth_2d81b63. |
+| 2026-09-24 | `gls_2d81b63` | Gate-level simulation of 10 images on netlist 8d0ed0f, with the image 0 log. |
+| 2026-09-24 | `synth_2d81b63` | Synthesis through pre-placement STA at commit 8d0ed0f (OpenLane 2.3.10, 7 min 22 s). |
 | 2026-09-07 | `eqy_2026-09-07` | First equivalence attempt with EQY, and its counterexample on is_conv2_state_bank. |
 | 2026-09-24 | `accuracy_int8_10k_2026-09-24` | INT8 accuracy on the 10,000-image MNIST test set, golden model (bit-exact with RTL), current weights |
 | 2026-09-24 | `rom_standalone_2026-09-24` | Standalone Yosys synthesis of the weight ROM, an area estimate outside the OpenLane flow. |
@@ -148,10 +150,10 @@ Superseded, 2026-11-24: final_layout_p119_t1550_2026-10-29 records the ant4 layo
 | 2026-09-23 | `fsm_encoding_ab_2026-09-23.txt` | FSM encoding A/B at TT with a standalone repair_design (unplaced, no wire RC). |
 | 2026-09-23 | `golden_model_reference.txt` | Golden-model reference run at commit 0886b62. |
 | 2026-09-24 | `grt_layer_adjustments_2026-09-24.txt` | Where OpenLane 2.3.10 sets the global-route layer adjustments (set_layer_adjustments.tcl lines 14-30). |
-| - | `grt_zero_overflow_perimeter.txt` | Global-route congestion report of the perimeter floorplan: 0 overflow. |
+| 2026-08-29 | `grt_zero_overflow_perimeter.txt` | Global-route congestion report of the perimeter floorplan: 0 overflow. |
 | 2026-09-23 | `input_quantizer_check.txt` | Input quantizer check in the testbench at commit 38c3a67. |
-| - | `macro_placement_perimeter_PASSING.cfg` | Macro placement of the perimeter floorplan that passed global routing. |
-| - | `mismatch_extract.txt` | Stale CONV2 mismatch extract from before commit 91ba5b2, superseded by a check with 0 of 1,936 mismatches. |
+| 2026-08-29 | `macro_placement_perimeter_PASSING.cfg` | Macro placement of the perimeter floorplan that passed global routing. |
+| 2026-08-12 | `mismatch_extract.txt` | Stale CONV2 mismatch extract from before commit 91ba5b2, superseded by a check with 0 of 1,936 mismatches. |
 | 2026-09-25 | `netlist_pin_pool_done_sig_2026-09-25.txt` | How the unused wire pool_done_sig pinned the netlist. |
 | 2026-09-23 | `regression_500_2026-09-23.log` | 500-image RTL regression. |
 | 2026-09-23 | `regression_500_2026-09-23_results.xml` | Results of that regression (cocotb XML). |

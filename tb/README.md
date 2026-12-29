@@ -14,7 +14,7 @@ cocotb testbenches. docs/VERIFICATION.md lists what every test asserts and the l
 | test_assert | The assertions in assertions.sv, bound to the RTL |
 | test_rtlx | The RTL in Icarus with 4-state values, to look for X (run_x.sh) |
 | formal/axi | The SymbiYosys proof of the AXI4-Lite slave (axi_fv.sby) |
-| test_hostx | Weight words sent before the first start and after an image, in Icarus (tb_hostx.v; the command is in docs/evidence/directed_hostx_s2b_2026-12-24/compile.log) |
+| test_hostx | Weight words sent before the first start and with w_loaded forced to its value after an image, in Icarus (tb_hostx.v; the command is in docs/evidence/directed_hostx_s2b_2026-12-24/compile.log) |
 | gls | The routed netlist with SDF delays in OSS-CVC, one image per run (run_one.sh) |
 
 Run `make` in a folder; test_rtlx, test_hostx, formal/axi and gls run from the file named in their row. hex_paths.mk gives the weight and bias paths and must be included
