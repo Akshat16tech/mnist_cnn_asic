@@ -45,7 +45,7 @@ eco = sorted(k for k in B if k.startswith('eco_'))
 loads = [k for k in B if k.startswith('clkload')]
 real = [s for s in S if not s['pin'] == 'DIODE']
 
-f, ax = plt.subplots(figsize=(10, 10.6))
+f, ax = plt.subplots(figsize=(10, 11.1))
 ax.add_patch(Rectangle((die[0], die[1]), die[2] - die[0], die[3] - die[1], fill=False, ec='black', lw=1.0))
 ax.add_patch(Rectangle((core[0], core[1]), core[2] - core[0], core[3] - core[1], fill=False, ec='#777777', lw=0.6, ls=(0, (4, 3))))
 ax.text(die[0] + 4, die[3] + 6, 'die %.2f x %.2f um' % (die[2] - die[0], die[3] - die[1]), fontsize=7, va='bottom')
@@ -85,5 +85,5 @@ ax.legend(handles=h, loc='upper center', bbox_to_anchor=(0.5, -0.03), ncol=4, fo
 ax.set_xlim(die[0] - 25, die[2] + 25); ax.set_ylim(die[1] - 25, die[3] + 45); ax.set_aspect('equal'); ax.tick_params(labelsize=7)
 ax.set_title('Clock tree, p119_final_t1550_s2b final database (axes in um)', fontsize=11, loc='left')
 f.text(0.06, 0.012, '\n'.join(textwrap.fill(x, 165) for x in open(FT).read().strip().splitlines()), fontsize=7, color='#555555', va='bottom')
-f.subplots_adjust(bottom=0.125, top=0.955)
+f.subplots_adjust(left=0.06, right=0.985, bottom=0.125, top=0.965)
 p = os.path.join(O, 'fig_clock_tree_s2b.png'); f.savefig(p, dpi=200, facecolor='white'); print('wrote', p, os.path.getsize(p)); print('CLOCK_TREE_FIG_DONE')

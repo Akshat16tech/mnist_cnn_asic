@@ -22,6 +22,8 @@ The VSS result also moves between runs of the same input: 1.959 to 2.001 mV over
 
 These numbers use the default switching activity of the tool. With the recorded activity of one window, image 1 in the second convolution phase, the power is 43.39 mW, and the drop is 1.36 mV on VDD and 1.37 mV on VSS, 2.73 mV together. The SRAMs draw 26.862 mW in both cases, so the difference is in the logic. It is one window and not a worst case, and repeat runs of the record moved VSS by up to 0.04 mV. It is also a static result: W-IR stays open for the dynamic drop ([ir_activity_s2b_2026-12-27](../evidence/ir_activity_s2b_2026-12-27)).
 
+![Static IR drop of VDD and VSS with the default activity and with image 1 in the conv2 window, one color scale](../figures/09_power_ir/05_fig_ir_activity_s2b.png)
+
 ![Static drop over the supply points of all cells](../figures/09_power_ir/04_fig_ir_hist_s2b.png)
 
 ## Electromigration
