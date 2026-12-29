@@ -19,6 +19,6 @@ From step 37 the setup limiter at this corner is one in2reg port path, and the g
 
 ## Slack bars (slack_bars.png)
 
-slack_bars.py draws slack_bars.png (sha256 first 16 c7c16d51c7ba32c2) with the worst setup and hold slack per path group (reg2reg, reg2sram, sram2reg, in2reg, reg2out) at 9 corners from path_groups_s2b_2026-11-18/table.txt. Groups with no paths (in2sram, sram2out) are left out. Run: python3 slack_bars.py ../path_groups_s2b_2026-11-18/table.txt slack_bars.png
+slack_bars.py draws slack_bars.png (sha256 first 16 6e54c0cacd864294) with the worst setup and hold slack per path group (reg2reg, reg2sram, sram2reg, in2reg, reg2out) at 9 corners from path_groups_s2b_2026-11-18/table.txt. Groups with no paths (in2sram, sram2out) are left out. Run: python3 slack_bars.py ../path_groups_s2b_2026-11-18/table.txt slack_bars.png
 
-Redrawn 29 Dec 2026: the legend no longer names the two groups without paths.
+Redrawn 29 Dec 2026: the legend no longer names the two groups without paths, and it no longer covers a bar.

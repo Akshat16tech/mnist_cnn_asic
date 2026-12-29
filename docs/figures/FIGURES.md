@@ -163,4 +163,4 @@ Zoom image: the window 578.12 to 728.12 um (x) by 582.00 to 732.00 um (y) holds 
 
 ## Elsewhere
 
-analysis/qor/qor_trend.png (8937fc60e2e19a5e) has no row here; scripts/report/qor_trend.py draws it from analysis/qor/qor.csv.
+analysis/qor/qor_trend.png (ceac671f4d4b9e20) has no row here; scripts/report/qor_trend.py draws it from analysis/qor/qor.csv.

@@ -55,12 +55,12 @@ def main():
             ax.axhline(0, color='#b03a2e', lw=0.8)
         v = num(rows[last].get(k))
         if v is not None:
-            ax.annotate(rows[last]['run'], (last, v), xytext=(-60, 22),
-                        textcoords='offset points', ha='right', fontsize=8,
-                        arrowprops=dict(arrowstyle='-', lw=0.6, color='#555555'))
+            ax.annotate(rows[last]['run'], (last, v), xytext=(6, 0),
+                        textcoords='offset points', ha='left', va='center', fontsize=8)
         ax.set_ylabel(lab, fontsize=9)
         ax.grid(alpha=0.3)
         print('%-12s plotted %3d clipped %d' % (k, len(xs), len(cx)))
+    axs[-1].set_xlim(-5, last * 1.18)
     axs[-1].set_xlabel('run, ledger order (%d runs in %s)' % (len(rows), a.qor))
     fig.tight_layout()
     fig.savefig(a.out, dpi=120)
