@@ -78,6 +78,10 @@ without them fails.
 
 ## Last full run
 
+2026-12-30, on a fresh clone of 8fa4a30: 49 of 50 cocotb tests pass, 1 is skipped and none fails. test_real_mnist gives the label on 50 of 50 images, and test_hostx gives the result of 24 December ([tb_rerun_8fa4a30_2026-12-30](evidence/tb_rerun_8fa4a30_2026-12-30)). Gate-level, formal and test_rtlx runs, and five modules of tb/test_top, were not part of it.
+
+The run before it:
+
 2026-11-26, every tb Makefile on a fresh clone of 49170e8, one entry at a time
 (docs/evidence/tb_rerun_49170e8_2026-11-26): test_mac 7/7, test_mac_trace 1/1,
 test_mac_unit 1/1, test_axi 8/8, test_weight_buffer 2/2, test_conv 5/5, test_fc 4/4,
