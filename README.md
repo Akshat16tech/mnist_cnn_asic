@@ -28,7 +28,7 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b 
 5. [GLOSSARY.md](docs/GLOSSARY.md), the IDs.
 6. [Flow by stage](docs/flow/README.md).
 7. [PROBLEMS_SOLVED.md](docs/journal/PROBLEMS_SOLVED.md).
-8. [FUTURE_IMPLEMENTATION.md](docs/FUTURE_IMPLEMENTATION.md), the revision 2 plan.
+8. [REVISION_2_PLAN.md](docs/REVISION_2_PLAN.md), the revision 2 plan.
 
 ## Numbers
 

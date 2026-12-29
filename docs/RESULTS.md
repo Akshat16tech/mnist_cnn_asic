@@ -301,7 +301,7 @@ Rebuilding the layout of record takes hours and has two stages, the flow and the
 
 ## Limits
 
-README.md lists the limits, highest risk first. The numbered list below has its own order and gives each one at length. The next step for each is in [FUTURE_IMPLEMENTATION.md](FUTURE_IMPLEMENTATION.md), except limit 11, which s2b has fixed, and limit 13, which has no planned fix.
+README.md lists the limits, highest risk first. The numbered list below has its own order and gives each one at length. The next step for each is in [REVISION_2_PLAN.md](REVISION_2_PLAN.md), except limit 11, which s2b has fixed, and limit 13, which has no planned fix.
 
 1. SRAM timing at the SS and FF corners is an estimate, the TT library scaled by 1.93 and 0.62. The tightest SRAM path is setup from dout at +1.8718 ns at max_ss; with the SS estimate arcs doubled it is still +1.0904 ns (LIM-01). Hold into the SRAM fails if the real hold requirement reaches +0.1054 ns (sram_breakeven_waivers_s2b_2026-11-17).
 2. The cold corner ss_n40C_1v60 is outside the 9 and fails setup by 1.0869 ns at 15.5 ns. Operation at -40 C and 1.60 V is not claimed: setup closes at 16.6 ns, and hold is -0.2849 ns with the host latency of the SDC (DEC-21). That hold is on an input-to-register path (RESULTS.md, timing per corner) and does not change at 16.6 ns (cold_16p6_s2b_2026-12-20/README.md:4); with the host latency measured at the cold corner, input hold is +1.6529 ns and the worst hold is +0.8136 ns, register to register (cold_host_model_s2b_2026-11-20/README.md:8).

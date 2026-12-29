@@ -1,5 +1,5 @@
 # Layer coverage table, DEF cross-check, labelled full-die figure and FIGURES.md (read-only on the run).
-#   python3 fig_s2b.py <outdir> <def> <s1532 img dir> <gds> <gds sha16> <lyp> <lyp sha16> <klayout cmd file>
+#   python3 img_gds_labelled_s2b.py <outdir> <def> <s1532 img dir> <gds> <gds sha16> <lyp> <lyp sha16> <klayout cmd file>
 import sys, os, re, json, hashlib
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, matplotlib.image as mpimg, matplotlib.patches as pa
