@@ -13,6 +13,10 @@ def gap(p, q, t, **k): a.annotate('', p, q, arrowprops=dict(arrowstyle='<->', co
 c = sorted((x for x in s if x[2] < 100), key=lambda x: x[3]); z = sorted((x for x in s if x[3] < 100), key=lambda x: x[2])
 for u, v in zip(c, c[1:]): X = u[2] + SW / 2; gap((X, u[3] + SH), (X, v[3]), '%.2f' % (v[3] - u[3] - SH), at=(X + 10, (v[3] + u[3] + SH) / 2), va='center')
 for u, v in zip(z, z[1:]): Y = 95 + SH + 22; gap((u[2] + SW, Y), (v[2], Y), '%.2f' % (v[2] - u[2] - SW), at=((v[2] + u[2] + SW) / 2, Y + 14), ha='center')
+b = dict(ha='center', va='center', bbox=dict(fc='white', ec='none', pad=0.8)); e = [z[0][2] - x0, x1 - z[-1][2] - SW, c[0][3] - y0, y1 - c[-1][3] - SH]
+if '%.2f + ' % e[0] not in F or '+ %.2f = ' % e[1] not in F or '%.2f + ' % e[2] not in F or '+ %.2f = ' % e[3] not in F: sys.exit('REFUSE: gaps to the core edge %s are not in FLOORPLAN.md' % e)
+for u, v, t in ((x0, z[0][2], e[0]), (z[-1][2] + SW, x1, e[1])): gap((u, 200), (v, 200), '%.2f' % t, at=((u + v) / 2, 265), rotation=90, **b)
+for u, v, t in ((y0, c[0][3], e[2]), (c[-1][3] + SH, y1, e[3])): X = c[0][2] + 330; gap((X, u), (X, v), '%.2f' % t, at=(X + 10, (u + v) / 2), va='center')
 for q, u, v, t in ((-45, 0, W, 'die'), (-110, x0, x1, 'core')): gap((u, q), (v, q), '%s %s um' % (t, format(v - u, ',.2f')), at=(W / 2, q + 9), ha='center')
 for q, u, v, t in ((-45, 0, H, 'die'), (-110, y0, y1, 'core')): gap((q, u), (q, v), '%s %s um' % (t, format(v - u, ',.2f')), at=(q - 9, H / 2), ha='right', va='center', rotation=90)
 a.set_xlim(-170, W + 15); a.set_ylim(-140, H + 15)

@@ -21,13 +21,14 @@ if len(sys.argv) > 3:
     ok = [same('breakdown', [[r[g][3] for g in GR] for r in R.values()]), same('component', [r['Total'][:3] for r in R.values()]), same('energy', list(en.values())), same('fixed_data', [(a, b - a) for _, a, b in fx]), same('ports', [(x, 26.65291) for x in sp])]
     print('same numbers as fig_data.sh: %d of 5 tables' % sum(ok)); all(ok) or sys.exit('REFUSE: the numbers differ from the .dat files')
 name = ['no simulated activity', 'data held, clock on'] + PH
-fig, ax = plt.subplots(1, 2, figsize=(11, 4.6), sharey=True); fig.subplots_adjust(left=0.13, right=0.985, top=0.8, bottom=0.13, wspace=0.06)
+fig, ax = plt.subplots(1, 2, figsize=(11, 5), sharey=True); fig.subplots_adjust(left=0.13, right=0.985, top=0.815, bottom=0.2, wspace=0.06)
 for a, head, cols in ((ax[0], 'By cell group', [('SRAM', BLUE, [r['Macro'][3] for r in R.values()]), ('clock', ORANGE, [r['Clock'][3] for r in R.values()]), ('sequential', AQUA, [r['Sequential'][3] for r in R.values()]), ('combinational', VIOLET, [r['Combinational'][3] for r in R.values()])]), (ax[1], 'By power type', [('internal', BLUE, [r['Total'][0] for r in R.values()]), ('switching', ORANGE, [r['Total'][1] for r in R.values()]), ('leakage', AQUA, [r['Total'][2] for r in R.values()])])):
     y = range(len(R)); left = [0] * len(R)
     for n, col, v in cols: a.barh(y, v, 0.68, left=left, color=col, label=n, edgecolor='white', lw=0.8); left = [p + z for p, z in zip(left, v)]
     for j, t in zip(y, left): a.text(t + 0.5, j, '%.2f' % t, va='center', fontsize=8)
     a.set_title(head, pad=22); a.legend(frameon=False, loc='lower left', bbox_to_anchor=(-0.01, 0.99), ncols=4, fontsize=8, handlelength=1, columnspacing=1.2); a.set_xlim(0, 54); a.set_xlabel('mW'); a.grid(axis='x', color=GRID, lw=0.6); a.tick_params(length=0)
 ax[0].set_yticks(list(y), name); ax[0].invert_yaxis()
+z = R['vectorless']; fig.text(0.01, 0.05, 'No simulated activity, %.3f mW: SRAM %.3f, clock %.3f, sequential %.3f, combinational %.3f; internal %.3f, switching %.3f, leakage %.3f.' % ((tot(z),) + tuple(z[g][3] for g in GR) + tuple(z['Total'][:3])), fontsize=8)
 save(fig, 'fig_power_breakdown_s2b.png', 'Power by group and by type, nom_tt, image 0, ' + LAY, 'pw_*.log of activity_power_s2b_2026-11-18 and activity_power_phases_s2b_2026-11-21, idle.log of lowpower_idle_s2b_2026-11-21. SRAM power is a library constant')
 fig, a = plt.subplots(figsize=(9, 4.2)); fig.subplots_adjust(left=0.08, right=0.985, top=0.88, bottom=0.14); a.bar(range(8), [v[2] for v in en.values()], 0.62, color=BLUE)
 for j, v in enumerate(en.values()): a.text(j, v[2] + 2, '%s uJ\n%s clocks\n%.2f mW' % ('%.1f' % v[2] if v[2] >= 0.05 else '%.3f' % v[2], format(v[0], ','), v[1]), ha='center', fontsize=8)
