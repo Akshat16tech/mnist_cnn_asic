@@ -53,6 +53,6 @@ Numbers from the heat-map dump and the source files (check_tool_screenshots_s2b.
 - Sources: 52 + 52 VSS and 53 + 53 VDD, all within 100 um of the west or east die edge; the nearest VSS source to the 1.703 mV tile is on the east edge, about 740 um away (exact value in the check).
 - Strip above the image buffer (strip_imgbuf_s2b.txt): x 1,061.22 to 1,516.52 um, y 1,977.63 to 2,058.56 um; 210 standard cells, 62 of them dfxtp flops; 11 met4 stubs per net ending at y 2,026.64 um, at the same x as the DEF.
 
-## Raw KLayout renders
+## Raw KLayout render
 
-03_floorplan/07_tool_klayout_sram_weight0_s2b.png and 04_power_grid/03_tool_klayout_pdn_landing_s2b.png are the crop_render_depth.py outputs behind S7 and S8, before labels; render logs crop_sram_weight0_render.txt and crop_pdn_landing_render.txt, label logs crop_sram_weight0_label.txt and crop_pdn_landing_label.txt. The crop scripts were copied from the working folder under new names; paths inside them still point to that folder.
+04_power_grid/03_tool_klayout_pdn_landing_s2b.png is the crop_render_depth.py output behind S8, before labels. The render log is crop_pdn_landing_render.txt and the label log is crop_pdn_landing_label.txt. The crop scripts were copied from the working folder under new names; paths inside them still point to that folder.

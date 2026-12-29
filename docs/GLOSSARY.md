@@ -24,4 +24,4 @@
 | W- | signoff waiver | docs/WAIVERS.md |
 | BUG- | RTL bug, since fixed | rtl/top/mnist_cnn_top.v, docs/journal/DEBUG_JOURNAL.md |
 | S | figure of the s2b layout | docs/figures/FIGURES.md |
-| C, L | figure of the 19 ns layout | docs/history/figures_19ns/FIGURES.md; L3 is in docs/figures/FIGURES.md |
+| C, L | figure of the 19 ns layout | docs/history/figures_19ns/FIGURES.md |
