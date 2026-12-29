@@ -55,7 +55,7 @@ Three flow runs before any ECO gave the first picture at max_ss:
 | 15.5 ns | +0.9491 ns |
 | 15.75 ns | +0.9050 ns |
 
-The longer period came out with less slack than 15.5 ns, which showed that run-to-run spread is as large as the step between periods. Seven runs at or near 15.5 ns later put a number on it: +0.5531 to +0.9221 ns before the ECO, a range of 0.369 ns. 15.25 ns was rejected: its +0.4476 ns came from one run with no ECO and no signoff, and sits 0.079 ns above the 0.369 ns run-to-run range. 15.5 ns is not shown to be the fastest period the block can reach (DEC-20 in [DECISIONS.md](../DECISIONS.md), [flow_spread_s2b_2026-12-21](../evidence/flow_spread_s2b_2026-12-21)).
+The longer period came out with less slack than 15.5 ns, which showed that run-to-run spread is as large as the step between periods. Seven runs at or near 15.5 ns later put a number on it: +0.5531 to +0.9221 ns before the ECO, a range of 0.369 ns. The +0.9491 ns run in the table is p117_ring_c40h10_t1550, an earlier floorplan, not one of the seven p119 runs. 15.25 ns was rejected: its +0.4476 ns came from one run with no ECO and no signoff, and sits 0.079 ns above the 0.369 ns run-to-run range. 15.5 ns is not shown to be the fastest period the block can reach (DEC-20 in [DECISIONS.md](../DECISIONS.md), [flow_spread_s2b_2026-12-21](../evidence/flow_spread_s2b_2026-12-21)).
 
 ![Slack of flow runs with the period or the density varied](../figures/08_timing/08_fig_flow_spread_s2b.png)
 

@@ -38,4 +38,4 @@ The flop `_29394_` starts unknown, and its own output feeds its input, so in sim
 
 - Timing simulation covers 500 of the 10,000 test images, at max_ss and at min_ff. The RTL covers all 10,000.
 - The min_ff set ran before the model change, without SRAM checks and without the SRAM read delay of the SDF. Compiled, it matches on 499 images ([gls_sdf_500_s2b_2026-12-04](../evidence/gls_sdf_500_s2b_2026-12-04)). On image 180 the simulator itself crashes, in its own delay code ([gls_cvc_crash_img180_2026-11-29](../evidence/gls_cvc_crash_img180_2026-11-29)). In interpreted mode that image matches.
-- 488 flops still read X at the end of every run, and none of them is an entry the RTL declares. 472 are spare entries that synthesis built in the buffers ([IMPLEMENTATION.md](../IMPLEMENTATION.md)).
+- 488 flops still read X at the end of every run, and none of them is an entry the RTL declares. 472 are spare array entries that synthesis built. The other 16 are the SRAM read-data capture flops, _29770_ to _29785_ ([IMPLEMENTATION.md](../IMPLEMENTATION.md)).

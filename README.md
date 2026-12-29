@@ -4,7 +4,7 @@ A CNN accelerator for MNIST, built to practice block-level physical design from 
 
 ## What it shows
 
-The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b is the second ECO pass. Layout, SDC and RTL logic have not changed since that tag ([RECORD.md](docs/RECORD.md)).
+The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b is the sixth ECO round. Layout, SDC and RTL logic have not changed since that tag ([RECORD.md](docs/RECORD.md)).
 
 - Closure: 15.5 ns (64.5 MHz) at the 9 PDK corners with 11 SRAM macros in a ring. Worst setup +0.7534 ns (max_ss), worst hold +0.0643 ns (max_ff), TNS 0, with a 5 % derate and CRPR; hold is -0.0119 ns with CRPR off and reaches zero first, at a 7.6 % derate. max_ss reaches zero setup at 14.7466 ns; seven flow runs near 15.5 ns gave +0.5531 to +0.9221 ns before the ECO ([timing](docs/flow/08_timing.md), [derate_crpr_s2b_2026-11-18](docs/evidence/derate_crpr_s2b_2026-11-18), [RESULTS.md](docs/RESULTS.md)).
 - [Physical checks](docs/flow/10_physical_verification.md): route DRC, KLayout DRC (flow deck), Magic DRC, XOR and antenna each give 0. The flow deck leaves the SRAM areas out of some rules, and Magic reads the SRAMs as abstracts. LVS matches 24,468 devices and 24,320 nets at transistor level, except the fill and tap cells, with the SRAMs, tie cells and diodes matched by pins.
@@ -88,7 +88,7 @@ Highest risk first. [REDESIGN.md](docs/REDESIGN.md) and [OPEN_SOURCE_LIMITS.md](
 10. [Gate-level simulation](docs/flow/11_gate_level_sim.md): the SRAM read delay is the typical 0.394 ns, not the 0.760 ns scaled to SS; image 0 matches at 3.55 ns and fails at 4.73 ns. Reset recovery and removal are not checked, and the 4 reports at min_ff are simulator errors; STA covers the release. The testbench sets one flop during reset; without that, all 31 images tried read X.
 11. [Power](docs/flow/12_power_analysis.md): no clock gating; the SRAMs draw 26.862 of 48.6888 mW at nom_tt whatever the chip select, a TT library figure at every corner.
 12. Area ([synthesis](docs/flow/02_synthesis.md), [placement](docs/flow/05_placement.md)): 472 of the 2,753 flops hold array entries the RTL never declares, and 500 of 500 digits are right while they read X; hold cells take 9.5 % of the standard-cell area.
-13. [Synthesis](docs/flow/02_synthesis.md) had no clock-period target: setup before placement is -22.6414 ns, and placement, CTS and routing closed it.
+13. [Synthesis](docs/flow/02_synthesis.md) had no clock-period target: WNS before placement: -22.6414 ns at nom_ss. Placement, CTS and routing closed it.
 14. [Variation](docs/CONSTRAINTS.md): a flat 5 % derate, because the PDK has no variation tables; at 10 %, setup is -0.1066 ns at max_ss and hold -0.0593 ns at max_ff.
 15. [Clock pin](docs/flow/06_clock_tree.md): it sits in the corner, so the root net is 2,006.6 um long, and the SRAM clock pins do not meet their 0.35 ns slew target.
 16. [Scope](docs/CONSTRAINTS.md): one clock, one supply, no CDC, a 6.0 ns input delay and an assumed 0.10 ns of clock jitter; no pads, no metal fill (minimum density not checked), no DFT, no tape-out.
@@ -103,4 +103,4 @@ bash scripts/flow/quickstart.sh /tmp/qs   # lint, AXI proof and test, one RTL im
 
 Rebuilding the layout takes hours ([REPRODUCE.md](docs/REPRODUCE.md)); `scripts/reproduce_19ns.sh` rebuilds the 19 ns layout. The rebuild above used host tools; the container image matched 284 of 289 metrics; the other 5 are LVS counts from its older Netgen. A new rebuild can differ, because repeat runs of the power grid step wrote at least 10 different files unless the Python hash seed is fixed ([rebuild_compare_s2b_2026-11-28](docs/evidence/rebuild_compare_s2b_2026-11-28)).
 
-The CI synthesis check first passed on GitHub on 2026-10-22 and has not run since the workflow changed on 2026-12-05.
+The CI synthesis check passed on GitHub on 2026-10-22. None of the workflows has run there in its current form.

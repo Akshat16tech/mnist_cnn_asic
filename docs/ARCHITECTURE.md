@@ -125,8 +125,10 @@ Bring-up sequence:
 4. Read 0x4 and expect 0.
 5. For each of the 784 pixels, write the address to 0xC and then the signed 8-bit
    pixel to 0x8.
-6. Write 1 to 0x0, then stream the 3,586 weight words to 0x4, honouring back-pressure.
-7. Poll 0x4 until bit 0 is 1, then read the digit from 0x8 bits 3:0.
+6. Read 0x4. When busy (bit 1) is 0, and 5 clocks or more after it fell, write 1 to 0x0.
+7. Poll 0x4 until busy is 1. If it stays 0, the start was dropped.
+8. Stream the 3,586 weight words to 0x4. The slave stalls the write channel when it is full.
+9. Poll 0x4 until done (bit 0) is 1, then read the digit from 0x8 bits 3:0.
 
 ## Time per image
 
