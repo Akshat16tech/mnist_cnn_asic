@@ -5,6 +5,10 @@
 == north-edge pin names (buses collapsed): clk rst s_araddr s_arready s_arvalid s_awaddr s_awready s_awvalid s_bready s_bresp s_bvalid s_rdata s_rready s_rresp s_rvalid s_wdata s_wready s_wvalid
 == img_gds_full_labelled.png: 2400 px, 4.25 MB (base img_gds_full_metal.png)
 --- diff docs/figures/figures.py docs/figures/fig_s2b.py
+2c2
+< #   python3 figures.py <outdir> <def> <s1532 img dir> <gds> <gds sha16> <lyp> <lyp sha16> <klayout cmd file>
+---
+> #   python3 fig_s2b.py <outdir> <def> <s1532 img dir> <gds> <gds sha16> <lyp> <lyp sha16> <klayout cmd file>
 25,27d24
 < old = mpimg.imread(os.path.join(OLD, 'img_gds_full.png'))[..., :3]
 < mag = ((old[..., 0] > 0.85) & (old[..., 1] < 0.25) & (old[..., 2] > 0.85)).mean()
@@ -13,12 +17,15 @@
 < ax.text((da[0] + da[2]) / 2, da[3] + 8, 'die %.0f x %.0f um (p63_19ns_eco final GDS)' % (da[2] - da[0], da[3] - da[1]), ha='center', va='bottom', color='white', fontsize=7)
 ---
 > ax.text((da[0] + da[2]) / 2, da[3] + 8, 'die %.0f x %.0f um (p119_final_t1550_s2b final GDS)' % (da[2] - da[0], da[3] - da[1]), ha='center', va='bottom', color='white', fontsize=7)
-83a81,86
+83a81,89
 > nx = sorted(x for n, x, y in P if side(x, y) == 'N')
 > if nx:
 >     ax.plot([nx[0], nx[-1]], [da[3] - 8, da[3] - 8], color='#ffd400', lw=2)
 >     nb = sorted(set(re.sub(r'\[.*', '', n) for n, x, y in P if side(x, y) == 'N'))
 >     print('== north-edge pin names (buses collapsed): %s' % ' '.join(nb))
 >     ax.text((nx[0] + nx[-1]) / 2, da[3] - 20, 'I/O pins: north edge, %d pins, x %.0f-%.0f um' % (len(nx), nx[0], nx[-1]), ha='center', va='top', color='#ffd400', fontsize=6.5, family='monospace')
-89a93
+> key = [('met1', '#0000ff'), ('met2', '#ff00ff'), ('met3', '#00ffff'), ('met4', '#5e00e6'), ('met5', '#d9cc00')]  # fill colours of 68/20 to 72/20 in sky130A.lyp
+> for i, (n, c) in enumerate(key):
+>     kx = da[0] + 760 + 200 * i; ax.add_patch(pa.Rectangle((kx, da[1] - 32), 50, 18, fc=c, ec='white', lw=0.6)); ax.text(kx + 60, da[1] - 23, n, ha='left', va='center', color='white', fontsize=7)
+89a96
 > sys.exit(0)  # s2b: labelled figure only

@@ -36,7 +36,7 @@ for chunk in D[s:e].split(';'):
         i += 1
 vias = sorted(set(vias))
 img = plt.imread(PNG)
-f, ax = plt.subplots(figsize=(10, 10 * (y1 - y0) / (x1 - x0) + 1.2))
+f, ax = plt.subplots(figsize=(13.8, 10 * (y1 - y0) / (x1 - x0) + 1.2))
 ax.imshow(img, extent=(x0, x1, y0, y1), origin='upper')
 col = {'vccd1': '#d62728', 'vssd1': '#1f77b4', 'VDD': '#d62728', 'VSS': '#1f77b4'}
 for nm, lay, a, b, c, d in rings:
@@ -61,4 +61,4 @@ foot = open(FT).read().strip().splitlines() + ['Landing vias on the SRAM ring (i
 f.text(0.06, 0.01, '\n'.join(textwrap.fill(x, 150) for x in foot), fontsize=7, color='#555555', va='bottom')
 f.subplots_adjust(bottom=0.16, top=0.93, right=0.74)
 print('MACRO %s origin %.3f %.3f %s size %.3f %.3f' % (INST, ox, oy, o, W, H)); print('WINDOW %.3f %.3f %.3f %.3f' % (x0, y0, x1, y1))
-f.savefig(OUT, dpi=200, facecolor='white'); print('wrote', OUT, os.path.getsize(OUT)); print('CROP3_LABEL_DONE')
+f.savefig(OUT, dpi=200, facecolor='white', bbox_inches='tight', pad_inches=0.15); print('wrote', OUT, os.path.getsize(OUT)); print('CROP3_LABEL_DONE')

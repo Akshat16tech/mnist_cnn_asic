@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""IR and EM tables from the PDNSim runs. Usage: ir_report.py <out_dir> <def> <tech_lef> <budget_mV>"""
+"""IR and EM tables from the PDNSim runs. Usage: ir_report.py <out_dir> <def> <tech_lef> <budget_mV> [activity named in the map titles]"""
 import collections, csv, glob, os, re, sys
 O, DEF, LEF, BUDGET = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
+ACT = sys.argv[5] if len(sys.argv) > 5 else "vectorless"
 lines = []
 def say(s=""):
     print(s); lines.append(s)
@@ -86,7 +87,7 @@ try:
             fig, ax = plt.subplots(figsize=(6, 5.4))
             hb = ax.hexbin(xs, ys, C=ds, gridsize=110, reduce_C_function=max, cmap="viridis")
             fig.colorbar(hb, ax=ax, label="IR drop (mV)")
-            ax.set_title("%s %s, max_ff 1.95 V, vectorless: worst %.3f mV" % (net, M, max(ds))); ax.set_xlabel("x (um)"); ax.set_ylabel("y (um)"); ax.set_aspect("equal")
+            ax.set_title("%s %s, max_ff 1.95 V, %s: worst %.3f mV" % (net, M, ACT, max(ds))); ax.set_xlabel("x (um)"); ax.set_ylabel("y (um)"); ax.set_aspect("equal")
             fig.savefig(os.path.join(O, "ir_map_%s_%s.png" % (M, net)), dpi=110, bbox_inches="tight"); plt.close(fig)
     print("maps written: 4 PNG")
 except ImportError:

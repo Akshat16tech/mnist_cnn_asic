@@ -60,7 +60,7 @@ def main():
         ax.set_ylabel(lab, fontsize=9)
         ax.grid(alpha=0.3)
         print('%-12s plotted %3d clipped %d' % (k, len(xs), len(cx)))
-    axs[-1].set_xlim(-5, last * 1.18)
+    axs[-1].set_xlim(-5, last * 1.25)
     axs[-1].set_xlabel('run, ledger order (%d runs in %s)' % (len(rows), a.qor))
     fig.tight_layout()
     fig.savefig(a.out, dpi=120)

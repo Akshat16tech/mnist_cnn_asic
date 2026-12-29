@@ -44,7 +44,7 @@ Each figure is in the folder of its flow phase. The number in front of the name 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
 | S51 | 04_power_grid/01_fig_pdn_overview_s2b.png | 7a363145083c2e1c | met4 and met5 power straps by net, 3.0 um wide at a 40 um pitch (pnr/openlane/config_final_t1550.json:46-49) | p119_final_t1550_s2b final/def (not in git) | fig_pdn_overview_s2b.py (9b8130122c7c0a45), deflib.py (b495da16bef91edb) | no separate check script |
-| S8 | 04_power_grid/02_fig_crop_pdn_landing_weight0_s2b.png | 221d40052f7826d7 | KLayout crop of the top-left corner of the same SRAM: the block's VDD and VSS vias landing on its vccd1 and vssd1 met4 rings, and the 10 um PDN halo; the whole SRAM has 22 VDD and 22 VSS via5_6 (docs/evidence/pg_checks_s2b_2026-12-22/sram_vias.txt); raw render 04_power_grid/03_tool_klayout_pdn_landing_s2b.png (be6a98bb6360e544) | final GDS, final DEF, the SRAM LEF, sky130A.lyp | crop_render_depth.py, crop_pdn_label.py (37f403bfa7a16ac7), crop_footer_pdn_landing.txt (666b154933116173) | checks/check_crop_pdn_landing_s2b.txt, check_crop_pdn.py (9 pass, 0 fail) |
+| S8 | 04_power_grid/02_fig_crop_pdn_landing_weight0_s2b.png | e0e63bf527b375cf | KLayout crop of the top-left corner of the same SRAM: the block's VDD and VSS vias landing on its vccd1 and vssd1 met4 rings, and the 10 um PDN halo; the whole SRAM has 22 VDD and 22 VSS via5_6 (docs/evidence/pg_checks_s2b_2026-12-22/sram_vias.txt); raw render 04_power_grid/03_tool_klayout_pdn_landing_s2b.png (be6a98bb6360e544) | final GDS, final DEF, the SRAM LEF, sky130A.lyp | crop_render_depth.py, crop_pdn_label.py (4ff20c61ace94ee2), crop_footer_pdn_landing.txt (666b154933116173) | checks/check_crop_pdn_landing_s2b.txt, check_crop_pdn.py (9 pass, 0 fail) |
 
 ## 05_placement
 
@@ -133,7 +133,7 @@ The figures drawn from the run files:
 
 | id | file | sha256 first 16 | shows | source | scripts (sha256 first 16) | check (result) |
 |---|---|---|---|---|---|---|
-| S11 | 10_physical_verification/01_img_gds_labelled_s2b.png | 8e70e657aab2770a | the full s2b layout on met1 to met5, with the 11 SRAMs and the 88 pins on the north edge labelled | p119_final_t1550_s2b final GDS (1fcb24d6a591cd39) and final DEF (be593eb9765b4790) | fig_s2b.py (8b5f6ec23de933d8) | img_gds_labelled_s2b_run.txt: 11 of 11 SRAM boxes in the DEF match the GDS within 0.01 um; no separate check script |
+| S11 | 10_physical_verification/01_img_gds_labelled_s2b.png | 66d040cfc8d88afe | the full s2b layout on met1 to met5, with the 11 SRAMs and the 88 pins on the north edge labelled, and a key of the five metal colors | p119_final_t1550_s2b final GDS (1fcb24d6a591cd39) and final DEF (be593eb9765b4790) | fig_s2b.py (d9e0e7fd97d8d090) | img_gds_labelled_s2b_run.txt: 11 of 11 SRAM boxes in the DEF match the GDS within 0.01 um; no separate check script |
 
 ### One image of the 19 ns layout
 
@@ -164,4 +164,4 @@ Zoom image: the window 578.12 to 728.12 um (x) by 582.00 to 732.00 um (y) holds 
 
 ## Elsewhere
 
-analysis/qor/qor_trend.png (ceac671f4d4b9e20) has no row here; scripts/report/qor_trend.py draws it from analysis/qor/qor.csv.
+analysis/qor/qor_trend.png (8b4432511af32624) has no row here; scripts/report/qor_trend.py draws it from analysis/qor/qor.csv.

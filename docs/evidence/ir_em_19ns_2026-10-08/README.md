@@ -46,6 +46,7 @@ so the cut count cannot change the verdict.
 - The STRAPS worst node sits on SRAM supply pins in both activity sets. SRAM power does not depend on activity (5.3), so
   that number does not change with the VCD.
 - Default activity gives 3.4 % more power than the conv1 window, so the default runs are the upper bound here.
+- Added 30 Dec 2026: the titles of the four maps in conv1/ say vectorless. The activity of those runs is the conv1 VCD.
 
 ## Limits
 

@@ -1,5 +1,5 @@
 # Layer coverage table, DEF cross-check, labelled full-die figure and FIGURES.md (read-only on the run).
-#   python3 figures.py <outdir> <def> <s1532 img dir> <gds> <gds sha16> <lyp> <lyp sha16> <klayout cmd file>
+#   python3 fig_s2b.py <outdir> <def> <s1532 img dir> <gds> <gds sha16> <lyp> <lyp sha16> <klayout cmd file>
 import sys, os, re, json, hashlib
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, matplotlib.image as mpimg, matplotlib.patches as pa
@@ -84,6 +84,9 @@ if nx:
     nb = sorted(set(re.sub(r'\[.*', '', n) for n, x, y in P if side(x, y) == 'N'))
     print('== north-edge pin names (buses collapsed): %s' % ' '.join(nb))
     ax.text((nx[0] + nx[-1]) / 2, da[3] - 20, 'I/O pins: north edge, %d pins, x %.0f-%.0f um' % (len(nx), nx[0], nx[-1]), ha='center', va='top', color='#ffd400', fontsize=6.5, family='monospace')
+key = [('met1', '#0000ff'), ('met2', '#ff00ff'), ('met3', '#00ffff'), ('met4', '#5e00e6'), ('met5', '#d9cc00')]  # fill colours of 68/20 to 72/20 in sky130A.lyp
+for i, (n, c) in enumerate(key):
+    kx = da[0] + 760 + 200 * i; ax.add_patch(pa.Rectangle((kx, da[1] - 32), 50, 18, fc=c, ec='white', lw=0.6)); ax.text(kx + 60, da[1] - 23, n, ha='left', va='center', color='white', fontsize=7)
 lp = os.path.join(O, 'img_gds_full_labelled.png')
 for d in (300, 225, 175):
     fig.savefig(lp, dpi=d, facecolor='black'); n = os.path.getsize(lp)
