@@ -27,7 +27,7 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b 
 4. [WAIVERS.md](docs/WAIVERS.md), open or bounded items.
 5. [GLOSSARY.md](docs/GLOSSARY.md), the IDs.
 6. [Flow by stage](docs/flow/README.md).
-7. [PROBLEMS_SOLVED.md](docs/journal/PROBLEMS_SOLVED.md), problems and fixes.
+7. [PROBLEMS_SOLVED.md](docs/journal/PROBLEMS_SOLVED.md).
 8. [FUTURE_IMPLEMENTATION.md](docs/FUTURE_IMPLEMENTATION.md), the revision 2 plan.
 
 ## Numbers
@@ -55,7 +55,7 @@ AXI4-Lite host --> axi_lite_slave --> image_buffer (1 SRAM) --> conv_engine <-->
                                                               argmax --> result register
 ```
 
-The host writes 784 pixels, starts the run, then streams 14,344 weight bytes through a 2 KB window. Five MAC units do the arithmetic. [HOST_INTERFACE.md](docs/HOST_INTERFACE.md) has the registers and sequence.
+The host writes 784 pixels, starts the run, then streams 14,344 weight bytes through a 2 KB window. Five MAC units do the arithmetic. Registers and sequence: [HOST_INTERFACE.md](docs/HOST_INTERFACE.md).
 
 ## Design decisions
 
@@ -68,7 +68,7 @@ The host writes 784 pixels, starts the run, then streams 14,344 weight bytes thr
 - The AXI slave dropped a write when AW and W came in different cycles. s2b has the fix; the 19 ns layout does not.
 - Magic from 8.3.606 on drew the GDS boundary at twice the die; pinned to 8.3.489 ([PROBLEMS_SOLVED.md](docs/journal/PROBLEMS_SOLVED.md)).
 - Gate-level simulation ignored the SRAM read delay until model fix 483523b ([gls_sram_read_delay_2026-12-21](docs/evidence/gls_sram_read_delay_2026-12-21), [simulation](docs/flow/11_gate_level_sim.md)).
-- Macros on the perimeter took global-route overflow from 301,158 to 0; detailed routing then needed the weights in SRAM (D-027, D-030, [PROBLEMS_SOLVED.md](docs/journal/PROBLEMS_SOLVED.md)).
+- Macros on the perimeter took global-route overflow from 301,158 to 0 (D-027, D-030, [PROBLEMS_SOLVED.md](docs/journal/PROBLEMS_SOLVED.md)).
 
 [DECISIONS.md](docs/DECISIONS.md) keeps six retracted claims, corrected.
 
@@ -76,8 +76,8 @@ The host writes 784 pixels, starts the run, then streams 14,344 weight bytes thr
 
 Highest risk first. [REDESIGN.md](docs/REDESIGN.md) and [OPEN_SOURCE_LIMITS.md](docs/OPEN_SOURCE_LIMITS.md) have detail, [WAIVERS.md](docs/WAIVERS.md) status.
 
-1. [Hold against coupling](docs/flow/08_timing.md): hold closes at all 9 corners, +0.1748 ns at max_ss; with all coupling capacitance doubled it is -0.1283 ns there and setup -0.7838 ns, a bracket, because OpenSTA has no crosstalk analysis; the repair costs hold cells and a new layout and is item 1 of the next revision.
-2. [Cold corner](docs/flow/08_timing.md): at -40 C and 1.60 V, outside the 9 corners, operation is not claimed: setup is -1.0869 ns and closes at 16.6 ns, and hold is -0.2849 ns with the host clock of the SDC and +0.8136 ns with one that tracks the block, which a parent must supply; 15.5 ns stays because 16.6 ns would slow every other condition, and the next revision adds this corner.
+1. [Timing against coupling](docs/flow/08_timing.md): OpenSTA has no crosstalk analysis, so all coupling capacitance was doubled at max_ss as a bound. Setup is -0.7838 ns on the requantizer multiply, reg to reg; that case needs about 16.3 ns. Hold is -0.1283 ns at the s_araddr inputs with the SDC's fixed host latency, and +0.8080 ns with the host clock measured on the same tree. Item 1 of the next revision. <!--derived:16.3=15.5+0.7838-->
+2. [Cold corner](docs/flow/08_timing.md): at -40 C and 1.60 V, outside the 9 corners, operation is not claimed: setup is -1.0869 ns and closes at 16.6 ns, and hold is -0.2849 ns with the host clock of the SDC and +0.8136 ns with one that tracks the block, which a parent must supply; 15.5 ns stays because 16.6 ns would slow every other condition; the next revision adds this corner.
 3. SRAM timing at SS and FF ([timing](docs/flow/08_timing.md), [clock tree](docs/flow/06_clock_tree.md)): signoff used the TT library at all corners; scaled by 1.93 and 0.62 it gives the same worst slacks, and setup out of the SRAM reaches zero at 6.5530 times the TT delay; characterizing the macro would replace the estimate.
 4. [Supply droop](docs/flow/09_power_ir.md): a lumped estimate with no refill from the grid gives up to 72.28 mV on a clock edge, over the 60 mV share; a dynamic IR run would replace it.
 5. [Inside the SRAMs](docs/flow/10_physical_verification.md): the full KLayout deck gives 79,522 items, as does the vendor GDS alone, and LVS does not look inside.
@@ -88,7 +88,7 @@ Highest risk first. [REDESIGN.md](docs/REDESIGN.md) and [OPEN_SOURCE_LIMITS.md](
 10. [Gate-level simulation](docs/flow/11_gate_level_sim.md): the SRAM read delay is the typical 0.394 ns, not the 0.760 ns scaled to SS; image 0 matches at 3.55 ns and fails at 4.73 ns. Reset recovery and removal are not checked, and the 4 reports at min_ff are simulator errors; STA covers the release. The testbench sets one flop during reset; without that, all 31 images tried read X.
 11. [Power](docs/flow/12_power_analysis.md): no clock gating; the SRAMs draw 26.862 of 48.6888 mW at nom_tt whatever the chip select, a TT library figure at every corner.
 12. Area ([synthesis](docs/flow/02_synthesis.md), [placement](docs/flow/05_placement.md)): 472 of the 2,753 flops hold array entries the RTL never declares, and 500 of 500 digits are right while they read X; hold cells take 9.5 % of the standard-cell area.
-13. [Synthesis](docs/flow/02_synthesis.md) had no clock-period target: WNS before placement: -22.6414 ns at nom_ss. Placement, CTS and routing closed it.
+13. [Synthesis](docs/flow/02_synthesis.md) had no clock-period target: WNS before placement was -22.6414 ns at nom_ss; PnR closed it.
 14. [Variation](docs/CONSTRAINTS.md): a flat 5 % derate, because the PDK has no variation tables; at 10 %, setup is -0.1066 ns at max_ss and hold -0.0593 ns at max_ff.
 15. [Clock pin](docs/flow/06_clock_tree.md): it sits in the corner, so the root net is 2,006.6 um long, and the SRAM clock pins do not meet their 0.35 ns slew target.
 16. [Scope](docs/CONSTRAINTS.md): one clock, one supply, no CDC, a 6.0 ns input delay and an assumed 0.10 ns of clock jitter; no pads, no metal fill (minimum density not checked), no DFT, no tape-out.

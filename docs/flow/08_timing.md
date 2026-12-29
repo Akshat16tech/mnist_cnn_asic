@@ -129,9 +129,18 @@ At -40 C and 1.60 V, setup closes at 16.6 ns; at 15.5 ns it is -1.0869 ns. Hold 
 
 The run at 16.6 ns has +0.0131 ns of setup. Its hold is the same -0.2849 ns, because a longer period does not move hold ([cold_16p6_s2b_2026-12-20](../evidence/cold_16p6_s2b_2026-12-20)).
 
-With all coupling capacitance doubled, setup is -0.7838 ns and hold is -0.1283 ns at max_ss. OpenSTA has no crosstalk analysis, so this brackets the effect and does not measure it (W-XTALK, [si_coupling_s2b_2026-11-19](../evidence/si_coupling_s2b_2026-11-19)).
+OpenSTA has no crosstalk analysis, so all coupling capacitance was doubled at max_ss as a bound (W-XTALK, [si_coupling_s2b_2026-11-19](../evidence/si_coupling_s2b_2026-11-19)). The second column sets the host latency to the flop clock arrivals of that tree, 2.8635 to 3.9138 ns ([coupling_host_model_s2b_2026-12-29](../evidence/coupling_host_model_s2b_2026-12-29)).
 
-That hold path starts at the input s_araddr[0]. From register to register, hold in the same run is +0.8080 ns ([si_coupling_s2b_2026-11-19](../evidence/si_coupling_s2b_2026-11-19)).
+| Worst slack, coupling x2, max_ss (ns) | Host latency of the SDC | Host clock of that tree |
+|---|---|---|
+| Setup | -0.7838 | -0.7838 |
+| Hold | -0.1283 | +0.8080 |
+| Input setup | +1.3569 | +0.7427 |
+| Input hold | -0.1283 | +1.8197 |
+
+The hold result depends on the host clock tracking the block's tree; the setup result does not.
+
+The setup path is the requantizer multiply, register to register. It would close at about 16.3 ns, which is 15.5 + 0.7838. The negative hold path starts at the input s_araddr[0].
 
 The paths into and out of the SRAMs stay positive in that run. At max_ss, setup is +6.2479 ns into them and +1.4575 ns out of them, and hold is +0.9466 and +8.4935 ns. At max_ff, hold into them is +0.2221 ns ([si_coupling_9corner_s2b_2026-12-19](../evidence/si_coupling_9corner_s2b_2026-12-19)). The SRAM delays in it are the typical library scaled to SS and FF, which are estimates (LIM-01, [si_coupling_s2b_2026-11-19](../evidence/si_coupling_s2b_2026-11-19)).
 
@@ -139,4 +148,4 @@ At 1.40 V, setup is -5.2999 ns at ss_100C_1v40 ([sta_supply_1v40_s2b_2026-12-23]
 
 ## Next revision
 
-Hold margin against coupling comes first, because a longer period does not repair hold. The cold corner comes second. [REDESIGN.md](../REDESIGN.md) has the order and what each step costs, and LIM-01 closes with an SRAM library characterized at SS and FF.
+Timing against coupling comes first, setup before hold. The cold corner comes second. [REDESIGN.md](../REDESIGN.md) has the order and what each step costs, and LIM-01 closes with an SRAM library characterized at SS and FF.

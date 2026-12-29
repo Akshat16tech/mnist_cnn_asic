@@ -123,4 +123,4 @@ The 13 nets with 6 or more antenna diodes carry 115 of the 615. None of them is 
 
 ## Coupling
 
-On a typical signal net 0.448 of the capacitance is to its neighbours, and 0.588 on nets routed over 1,000 um. OpenSTA does not model what a switching neighbour does to delay. Doubling all coupling gives a bracket, -0.7838 ns of setup and -0.1283 ns of hold at max_ss, and the layout is not claimed under it ([si_coupling_s2b_2026-11-19](../evidence/si_coupling_s2b_2026-11-19), W-XTALK). More hold margin costs hold cells and area, and it is item 1 of the next revision ([REDESIGN.md](../REDESIGN.md)).
+On a typical signal net 0.448 of the capacitance is to its neighbours, and 0.588 on nets routed over 1,000 um. OpenSTA does not model what a switching neighbour does to delay. Doubling all coupling gives a bound at max_ss: setup -0.7838 ns, and hold -0.1283 ns with the host latency of the SDC. The layout is not claimed under it ([si_coupling_s2b_2026-11-19](../evidence/si_coupling_s2b_2026-11-19), W-XTALK). Timing against coupling is item 1 of the next revision ([page 08](08_timing.md), [REDESIGN.md](../REDESIGN.md)).
