@@ -99,11 +99,12 @@ design.
 
 What the logs say. `canonical_v2/warning.log`, one full 75-step run:
 ```
-[STA-0361] net 'u_rst_sync/sync_ff[0]' not found. x78
-[STA-0471] no valid objects specified for -from. x156
-[STA-0473] no valid objects specified for -to. x156
-[STA-0472] no valid objects specified for -through x78
+[STA-0361] net 'u_rst_sync/sync_ff[0]' not found. x26
+[STA-0471] no valid objects specified for -from. x52
+[STA-0473] no valid objects specified for -to. x52
+[STA-0472] no valid objects specified for -through x26
 ```
+Counts from warning.log. flow.log and each of the 26 step logs repeat the same lines; added together they give 78 and 156.
 
 Three of the four bound to zero objects, warned at every OpenROAD invocation
 across all 75 steps, and nothing failed.

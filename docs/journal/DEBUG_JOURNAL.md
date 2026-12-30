@@ -1906,12 +1906,12 @@ Elapsed           10 h 13 m 47 s
 Iterations        6 started (0th through 5th); iteration 4 completed
 DRT_OPT_ITERS     64 configured, 5 consumed
 
-Highest observed  301,045   (60% of an early iteration)
+Highest observed  306,544   (end of iteration 0, DRT-0199)
 Iter 4 entry      272,855
 Iter 4 complete   264,654   [INFO DRT-0199] Number of violations = 264654.
 Iter 5 progress   264,654 -> 263,536 -> 262,705 -> 261,808 (80%)
 Terminal          261,808
-Total reduction   39,237 from peak (13.0%)
+Total reduction   44,736 from peak (14.6%)
 Per-iteration     iter 4: -8,201 (-3.0%)
                   iter 5: -2,846 across 80% of the pass
 Final log line    "Completing 80% with 261808 violations."
