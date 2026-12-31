@@ -10,7 +10,7 @@ K=$(cd "$(dirname "$0")" && pwd)   # slewfix_v2.py sits next to this script
 cd ~/mnist_cnn_asic || exit 1
 R=${R:?set R}; C=${C:-pnr/openlane/config_final_t1550.json}
 O=${O:?set O}; S=${S:?set S}
-VP=/home/ak_4682/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref
+VP=$HOME/OpenLane/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref
 SR=$VP/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib
 for x in $O $S; do [ -e $x ] && { echo "STOP: $x exists"; exit 1; }; done
 FS=$(ls -d $R/*-openroad-stapostpnr | sort -t/ -k5 -n | tail -1); echo "flow STA step: $FS"
