@@ -1,0 +1,44 @@
+3D views of the final layout (p119_final_t1550_s2b)
+
+Geometry
+  Every shape is a real polygon clipped from the final GDS
+  (sha256 1fcb24d6a591cd39...) with KLayout 0.29.8 in batch mode:
+    scripts/extract3d.py       w30_acc7 and die_coarse (it also writes sram_corner, not used: no diff or poly in it)
+    scripts/extract3d_sram.py  sram_inner (6 x 6 scan inside the SRAM, window with most poly kept)
+  Clipped data is in data/*.json (trapezoids, um).
+
+  w30_acc7     x 1112.92 to 1142.92, y 1389.88 to 1419.88 um, all 16 layers nwell to met5
+  sram_inner   x 248.50 to 268.50, y 327.846 to 347.846 um, inside sky130_sram_1kbyte_1rw1r_8x1024_8
+  die_coarse   whole die 2084.08 x 2058.56 um, met4, via4, met5 only, plus the 11 SRAM outlines
+
+Heights
+  z bottom and thickness of each layer are the "height" lines of
+  sky130A/libs.tech/magic/sky130A.tech, lines 4915 to 4944 (open_pdks 0fe599b2).
+  licon uses the alldiffcont line (0.3262, 0.61). tap uses the alldiff line.
+  These are Magic's 3D display values for sky130, not foundry cross-section data.
+
+Scales
+  z1    real heights (x, y, z all 1:1)
+  z4    heights x4, x and y real
+  z40   heights x40, x and y real (whole die only; at 1:1 the 6.63 um stack is 0.3% of the die width)
+  Exploded views add a fixed display gap between layers. Shapes are not changed.
+
+Decap check (w30 window)
+  scripts/cells_w30.tcl lists the 160 instances overlapping the window from the final ODB (data/cells_w30.txt).
+  scripts/decap_check.py assigns each poly trapezoid to the cell box that holds its centre.
+  decap_4 to decap_12 own 63.3% of the 367.82 um2 of poly in the window (data/decap_check.txt).
+
+Drawn as approximations
+  SRAM macros in die_coarse are boxes from z 0 to the met4 top (4.8661 um). Their insides are not drawn there.
+  Standard cells are not drawn in die_coarse.
+
+Files
+  stills/<window>_<scale>_stage1..9.png   cumulative build stages (die: stage1..3)
+  stills/<window>_<scale>_exploded.png
+  video/w30_acc7_buildup_z1.mp4           layers added in process order, then a 360 degree orbit
+  video/sram_inner_buildup_z1.mp4
+  video/die_coarse_buildup_z40.mp4
+  mnist_cnn_asic_3d_stack.html            rotate, z scale, explode, layer on/off; three.js 0.160.0 embedded, works offline
+
+Check: sha256sum -c SHA256SUMS.txt (the list does not include itself).
+Tools: KLayout 0.29.8, OpenROAD ad808fd8, pyvista 0.49.3 (VTK), Pillow, ffmpeg (libx264), three.js 0.160.0.
