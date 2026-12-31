@@ -29,6 +29,7 @@ The layout of record is p119_final_t1550_s2b, git tag `signoff-15p5ns-s2b`; s2b 
 6. [Flow by stage](docs/flow/README.md).
 7. [PROBLEMS_SOLVED.md](docs/journal/PROBLEMS_SOLVED.md).
 8. [REVISION_2_PLAN.md](docs/REVISION_2_PLAN.md).
+9. [GDSII package](docs/gdsii_package), one page per flow stage with the failed and passed attempts, tool views, figures and 3D layer views.
 
 ## Numbers
 
