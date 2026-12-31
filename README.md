@@ -103,4 +103,4 @@ bash scripts/flow/quickstart.sh /tmp/qs   # lint, AXI proof and test, one RTL im
 
 Rebuilding the layout takes hours ([REPRODUCE.md](docs/REPRODUCE.md)); `scripts/reproduce_19ns.sh` rebuilds the 19 ns layout. The rebuild above used host tools; the container image matched 284 of 289 metrics; the other 5 are LVS counts from its older Netgen. A new rebuild can differ, because repeat runs of the power grid step wrote at least 10 different files unless the Python hash seed is fixed ([rebuild_compare_s2b_2026-11-28](docs/evidence/rebuild_compare_s2b_2026-11-28)).
 
-The CI synthesis check passed on GitHub on 2026-10-22. None of the workflows has run there in its current form.
+On GitHub, the formal, synthesis-check and unit-tests workflows passed on 2026-12-31 at commit be06c46.
